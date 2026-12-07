@@ -71,30 +71,34 @@ def residual_growth(run):
 
 ## The bug zoo
 
-`neuralsurgeon zoo` runs small training scripts with deliberately planted bugs and checks that each one is diagnosed. It also runs **healthy controls**: correct loops that use patterns a careless detector would flag (gradient accumulation, frozen parameters, a loss that legitimately goes negative, warmup and cosine decay with dropout). These must produce no warnings. The test suite runs the zoo too. A bug case passes when its expected detector fires; other warnings in that run are not yet counted against it, so the score measures detection and, through the controls, false alarms on healthy code, but not stray findings in buggy runs.
+`neuralsurgeon zoo` runs small training scripts with deliberately planted bugs and checks that each one is diagnosed. It also runs **healthy controls**: correct loops that use patterns a careless detector would flag (gradient accumulation, frozen parameters, a loss that legitimately goes negative, warmup and cosine decay with dropout). These must produce no warnings. The test suite runs the zoo too. Scoring is strict: a bug case passes only if its expected detector is the top-ranked finding and every other warning is a declared consequence of the bug (an exploding learning rate also produces NaNs); a crashed detector fails any case.
 
 ```
-PASS  healthy              expected=nothing
-PASS  exploding_lr         expected=exploding_gradients
-PASS  vanishing_sigmoid    expected=vanishing_gradients
-PASS  dead_relu            expected=dead_units
-PASS  missing_zero_grad    expected=grads_not_cleared
-PASS  eval_mode            expected=eval_mode_during_training
-PASS  nan_loss             expected=nonfinite
-PASS  detached_branch      expected=params_without_grad
-PASS  shuffled_labels      expected=loss_at_chance
-PASS  repeated_batch       expected=repeated_batch
-PASS  flipped_loss_sign    expected=loss_sign
-PASS  fp16_unscaled_inputs expected=precision_headroom
-PASS  healthy_grad_accum   expected=nothing
-PASS  healthy_frozen_backbone expected=nothing
-PASS  healthy_negative_loss expected=nothing
-PASS  healthy_warmup_cosine expected=nothing
-PASS  intended_overfit_one_batch expected=nothing
-PASS  healthy_cnn          expected=nothing
-PASS  dead_conv_channels   expected=dead_units
+PASS  healthy                    expected=nothing                    clean
+PASS  exploding_lr               expected=exploding_gradients        caught
+PASS  vanishing_sigmoid          expected=vanishing_gradients        caught
+PASS  dead_relu                  expected=dead_units                 caught
+PASS  missing_zero_grad          expected=grads_not_cleared          caught
+PASS  eval_mode                  expected=eval_mode_during_training  caught
+PASS  nan_loss                   expected=nonfinite                  caught
+PASS  detached_branch            expected=params_without_grad        caught
+PASS  shuffled_labels            expected=loss_at_chance             caught
+PASS  repeated_batch             expected=repeated_batch             caught
+PASS  flipped_loss_sign          expected=loss_sign                  caught
+PASS  fp16_unscaled_inputs       expected=precision_headroom         caught
+PASS  healthy_grad_accum         expected=nothing                    clean
+PASS  healthy_frozen_backbone    expected=nothing                    clean
+PASS  healthy_negative_loss      expected=nothing                    clean
+PASS  healthy_warmup_cosine      expected=nothing                    clean
+PASS  intended_overfit_one_batch expected=nothing                    clean
+PASS  healthy_cnn                expected=nothing                    clean
+PASS  dead_conv_channels         expected=dead_units                 caught
+PASS  healthy_regression         expected=nothing                    clean
+PASS  healthy_tiny_decoder       expected=nothing                    clean
 
-19/19 cases diagnosed correctly (bugs caught, healthy controls left alone)
+bugs caught as the top finding, no unexplained warnings: 12/12
+healthy controls with no warnings: 9/9
+21/21 cases passed under strict scoring
 ```
 
 When a pattern is intended, declare it: `inspect(..., expect=["repeated_batch"])` (for example, when overfitting one batch on purpose) reports that detector's findings as info, marked "(expected)", instead of warnings. The zoo is small and synthetic: passing it shows the detectors work on clear cases, not that they have no false positives on real models.

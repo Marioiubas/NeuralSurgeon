@@ -809,6 +809,8 @@ def _loss_at_chance(run: Run):
     steps, loss = steps[ok], loss[ok]
     if len(loss) < 50:
         return None
+    if run.meta.get("loss_kind") in ("regression", "binary"):
+        return None  # ln(c) is only the chance level of a c-class cross-entropy
     try:
         out = run.tensor("<output>")
     except KeyError:
@@ -846,8 +848,13 @@ def _loss_at_chance(run: Run):
 def _activation_growth(run: Run):
     hot = []
     # Hidden layers only: logits are expected to grow as the model gets confident.
+    # The last layer that ran is taken to produce the logits, and so is any layer
+    # with the model output's shape (an auxiliary head may run after the main one).
     acts = [t for t in run.tensors_of_kind("act") if t.name not in ("<input>", "<output>")]
-    for t in acts[:-1]:
+    out = next((t for t in run.tensors_of_kind("act") if t.name == "<output>"), None)
+    out_shape = list(out.shape) if out is not None and out.shape else None
+    hidden = [t for t in acts[:-1] if out_shape is None or list(t.shape) != out_shape]
+    for t in hidden:
         _s, r = run.series(t.id, "rms")
         ok = np.isfinite(r) & (r > 0)
         if ok.sum() < 20:
@@ -1111,7 +1118,15 @@ def analyze(path: str | Path, write: bool = True) -> list[dict]:
         try:
             res = fn(run)
         except Exception as e:  # a broken detector must not hide the others
-            res = [Finding(name, "info", f"Detector '{name}' failed: {e!r}", confidence="low")]
+            res = [
+                Finding(
+                    name,
+                    "info",
+                    f"Detector '{name}' failed: {e!r}",
+                    confidence="low",
+                    evidence={"detector_error": repr(e)},
+                )
+            ]
         if res is None:
             continue
         if isinstance(res, Finding):

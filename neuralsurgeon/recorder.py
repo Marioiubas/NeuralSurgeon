@@ -110,6 +110,37 @@ def _optimizer_classes() -> list[type[torch.optim.Optimizer]]:
     return out
 
 
+_LOSS_NODES = {
+    "NllLossBackward0": "classification",  # cross_entropy, nll_loss
+    "NllLoss2DBackward0": "classification",
+    "BinaryCrossEntropyBackward0": "binary",
+    "BinaryCrossEntropyWithLogitsBackward0": "binary",
+    "MseLossBackward0": "regression",
+    "L1LossBackward0": "regression",
+    "SmoothL1LossBackward0": "regression",
+    "HuberLossBackward0": "regression",
+}
+
+
+def _loss_kind(loss: torch.Tensor, max_nodes: int = 32) -> str | None:
+    """What kind of loss produced `loss`, read from its autograd graph.
+
+    Looks through a few nodes (a loss is often scaled, negated or summed before
+    backward) for a known loss function; None if there is none."""
+    todo = [loss.grad_fn]
+    seen = 0
+    while todo and seen < max_nodes:
+        fn = todo.pop(0)
+        if fn is None:
+            continue
+        seen += 1
+        kind = _LOSS_NODES.get(type(fn).__name__)
+        if kind is not None:
+            return kind
+        todo.extend(f for f, _ in fn.next_functions)
+    return None
+
+
 def _restore_step_hooks(optimizers: Iterable[torch.optim.Optimizer] = ()) -> None:
     """Put back optimizer step-hook dispatch where torch.compile removed it.
 
@@ -295,6 +326,8 @@ class Session:
         self._t0 = 0.0
         self._closed = False
         self._bwd_loss: tuple[torch.Tensor, int] | None = None
+        # "classification" / "binary" / "regression", from the loss's autograd graph
+        self._loss_kind: str | None = None
 
         self.control = control
         # other stateful objects saved in snapshots: {"scheduler": sched, "scaler": scaler, ...}
@@ -432,6 +465,7 @@ class Session:
             "hist_every": self.hist_every,
             "profile": self.profile,
             "compiled": self.compiled,
+            "loss_kind": self._loss_kind,
             "expect": self.expect,
             **(
                 {"rank": self.dist.rank, "world_size": self.dist.world_size, "coordinated": self.dist.store is not None}
@@ -569,6 +603,8 @@ class Session:
             self._root_act_hook(module, inputs, output)
         if loss is not None and "loss" not in self._scalars_pending:
             self._scalars_pending["loss"] = loss.detach()
+            if self._loss_kind is None and loss.grad_fn is not None and self.step_idx < 5:
+                self._loss_kind = _loss_kind(loss)
 
     def _make_probe_hook(self, p: torch.Tensor):
         def hook(grad):
@@ -844,6 +880,8 @@ class Session:
                 _ORIG_BACKWARD = None
 
     def _record_backward(self, tensor: torch.Tensor) -> None:
+        if self._loss_kind is None and tensor.grad_fn is not None and self.step_idx < 5:
+            self._loss_kind = _loss_kind(tensor)
         v = tensor.detach().float().reshape(())
         acc = self._bwd_loss
         self._bwd_loss = (v, 1) if acc is None else (acc[0] + v, acc[1] + 1)

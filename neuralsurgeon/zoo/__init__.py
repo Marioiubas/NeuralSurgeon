@@ -30,6 +30,9 @@ class Case:
     make: Callable[[], tuple[nn.Module, Callable[[nn.Module], torch.optim.Optimizer]]]
     inspect_kw: dict | None = None  # extra inspect() arguments, e.g. expect=
     unsupported: Callable[[], str | None] | None = None  # why it can't run here, if it can't
+    # detectors that may also fire because they see real consequences of the bug
+    # (an exploding LR also produces NaNs); anything else fails the case
+    also: tuple[str, ...] = ()
 
     def skip_reason(self) -> str | None:
         return self.unsupported() if self.unsupported is not None else None
@@ -38,10 +41,10 @@ class Case:
 CASES: dict[str, Case] = {}
 
 
-def case(name: str, expected: str | None, description: str, unsupported=None, **inspect_kw):
+def case(name: str, expected: str | None, description: str, unsupported=None, also=(), **inspect_kw):
     def wrap(make):
         def deco(train):
-            CASES[name] = Case(name, description, expected, train, make, inspect_kw or None, unsupported)
+            CASES[name] = Case(name, description, expected, train, make, inspect_kw or None, unsupported, tuple(also))
             return train
 
         return deco
@@ -77,8 +80,8 @@ def mlp(d_in=20, hidden=64, depth=3, d_out=4, act=nn.ReLU, dropout=0.0):
     return nn.Sequential(*layers)
 
 
-def _standard_loop(model, opt, steps, *, zero_grad=True, loss_fn=None, x_scale=1.0, before_loop=None):
-    x, y = _data()
+def _standard_loop(model, opt, steps, *, zero_grad=True, loss_fn=None, x_scale=1.0, before_loop=None, data=None):
+    x, y = data if data is not None else _data()
     if before_loop:
         before_loop(model)
     it = _batches(x * x_scale, y)
@@ -117,6 +120,7 @@ def _explode_make():
     "exploding_lr",
     "exploding_gradients",
     "SGD with a learning rate of 3.0 and momentum: gradients blow up and the run goes to NaN.",
+    also=("nonfinite", "dead_units", "update_ratio"),  # the NaN, ReLUs killed by huge steps, the huge steps
 )(_explode_make)
 def _explode(model, opt, steps):
     _standard_loop(model, opt, steps, x_scale=3.0)
@@ -132,6 +136,7 @@ def _vanish_make():
     "vanishing_sigmoid",
     "vanishing_gradients",
     "A 12-layer sigmoid MLP: gradients shrink by orders of magnitude toward the input.",
+    also=("loss_at_chance",),  # nothing learns, so the loss stays at chance
 )(_vanish_make)
 def _vanish(model, opt, steps):
     _standard_loop(model, opt, steps)
@@ -145,9 +150,12 @@ def _dead_make():
     return m, lambda m: torch.optim.SGD(m.parameters(), lr=0.05)
 
 
-@case("dead_relu", "dead_units", "A ReLU layer initialised with a large negative bias: most units never fire.")(
-    _dead_make
-)
+@case(
+    "dead_relu",
+    "dead_units",
+    "A ReLU layer initialised with a large negative bias: most units never fire.",
+    also=("vanishing_gradients", "loss_at_chance"),  # no gradient flows through the dead layer
+)(_dead_make)
 def _dead(model, opt, steps):
     _standard_loop(model, opt, steps)
 
@@ -156,6 +164,7 @@ def _dead(model, opt, steps):
     "missing_zero_grad",
     "grads_not_cleared",
     "The training loop never calls zero_grad(), so gradients pile up across steps.",
+    also=("loss_dynamics", "activation_growth"),  # ever-larger effective steps: unstable loss, growing activations
 )(_healthy_make)
 def _no_zero(model, opt, steps):
     _standard_loop(model, opt, steps, zero_grad=False)
@@ -258,6 +267,7 @@ def _repeat(model, opt, steps):
     "flipped_loss_sign",
     "loss_sign",
     "The loss is negated, so the optimizer maximizes cross-entropy and activations blow up.",
+    also=("exploding_gradients", "activation_growth"),  # the blow-up itself
 )(_healthy_make)
 def _flipped(model, opt, steps):
     x, y = _big_data()
@@ -461,6 +471,72 @@ def _dead_conv(model, opt, steps):
     _image_loop(model, opt, steps)
 
 
+def _regression_make():
+    torch.manual_seed(0)
+    return mlp(d_out=2), lambda m: torch.optim.Adam(m.parameters(), lr=1e-3)
+
+
+@case(
+    "healthy_regression",
+    None,
+    "2-output MSE regression whose noise floor is 0.69, the same as ln(2): not a classifier at chance.",
+)(_regression_make)
+def _regression(model, opt, steps):
+    # fresh samples every step, so the loss settles at the noise floor instead of memorizing
+    g = torch.Generator().manual_seed(1)
+    w = torch.randn(20, 2, generator=g) / math.sqrt(20)
+    for _ in range(steps):
+        x = torch.randn(64, 20, generator=g)
+        y = x @ w + math.sqrt(0.66) * torch.randn(64, 2, generator=g)  # noise MSE 0.66, ~ln 2 with fit error
+        opt.zero_grad()
+        F.mse_loss(model(x), y).backward()
+        opt.step()
+
+
+class _TinyDecoder(nn.Module):
+    mask: torch.Tensor
+
+    def __init__(self, vocab=32, d=32, T=8):
+        super().__init__()
+        self.emb = nn.Embedding(vocab, d)
+        self.pos = nn.Parameter(torch.zeros(T, d))
+        self.block = nn.TransformerEncoderLayer(d, 2, 64, dropout=0.0, batch_first=True, norm_first=True)
+        self.norm = nn.LayerNorm(d)
+        self.head = nn.Linear(d, vocab)
+        self.register_buffer("mask", nn.Transformer.generate_square_subsequent_mask(T), persistent=False)
+
+    def forward(self, tok):
+        h = self.emb(tok) + self.pos[: tok.shape[1]]
+        h = self.block(h, src_mask=self.mask[: tok.shape[1], : tok.shape[1]], is_causal=True)
+        return self.head(self.norm(h))
+
+
+def _decoder_make():
+    torch.manual_seed(0)
+    return _TinyDecoder(), lambda m: torch.optim.AdamW(m.parameters(), lr=3e-3, weight_decay=0.01)
+
+
+@case(
+    "healthy_tiny_decoder",
+    None,
+    "A one-block causal transformer (embedding, pre-LayerNorm, AdamW, linear warmup) learning next-token prediction.",
+)(_decoder_make)
+def _decoder(model, opt, steps):
+    g = torch.Generator().manual_seed(0)
+    start = torch.randint(0, 32, (512, 1), generator=g)
+    stride = torch.randint(1, 4, (512, 1), generator=g)
+    seq = (start + stride * torch.arange(9)) % 32  # each sequence counts up by its own stride
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 20))
+    model.train()
+    for i in range(steps):
+        b = seq[(i % 8) * 64 : (i % 8 + 1) * 64]
+        opt.zero_grad()
+        logits = model(b[:, :-1])
+        F.cross_entropy(logits.reshape(-1, 32), b[:, 1:].reshape(-1)).backward()
+        opt.step()
+        sched.step()
+
+
 def run_case(name: str, runs_dir: str | Path = "runs/zoo", steps: int = 200, verbose: bool = False):
     c = CASES[name]
     model, make_opt = c.make()
@@ -482,8 +558,29 @@ def run_case(name: str, runs_dir: str | Path = "runs/zoo", steps: int = 200, ver
     return s.path, findings
 
 
-def score(findings: list[dict], expected: str | None) -> bool:
+def diagnose(findings: list[dict], expected: str | None, also: tuple[str, ...] = ()) -> tuple[bool, str]:
+    """Strict verdict on one case's findings: (passed, reason).
+
+    - a detector that crashed fails the case;
+    - healthy (``expected`` None): no warning or error at all;
+    - bug: ``expected`` must be the top-ranked warning/error, and every other
+      warning/error must come from ``also``, the case's declared side effects.
+    """
+    crashed = sorted({f["detector"] for f in findings if (f.get("evidence") or {}).get("detector_error")})
+    if crashed:
+        return False, f"detector crashed: {', '.join(crashed)}"
     serious = [f for f in findings if f["severity"] in ("warning", "error")]
     if expected is None:
-        return not serious
-    return any(f["detector"] == expected for f in serious)
+        return (True, "clean") if not serious else (False, f"false alarm: {serious[0]['detector']}")
+    if not any(f["detector"] == expected for f in serious):
+        return False, "missed"
+    if serious[0]["detector"] != expected:
+        return False, f"ranked below {serious[0]['detector']}"
+    stray = sorted({f["detector"] for f in serious} - {expected} - set(also))
+    if stray:
+        return False, f"unexpected: {', '.join(stray)}"
+    return True, "caught"
+
+
+def score(findings: list[dict], expected: str | None, also: tuple[str, ...] = ()) -> bool:
+    return diagnose(findings, expected, also)[0]

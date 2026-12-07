@@ -132,29 +132,31 @@ def _cmd_check(a):
 
 
 def _cmd_zoo(a):
-    from .zoo import CASES, run_case, score
+    from .zoo import CASES, diagnose, run_case
 
     names = a.cases or list(CASES)
-    passed = 0
+    tally = {"bug": [0, 0], "healthy": [0, 0]}  # [passed, ran]
     skipped = []
     for n in names:
         c = CASES[n]
         why = c.skip_reason()
         if why:
             skipped.append(n)
-            print(f"SKIP  {n:<20} {why}")
+            print(f"SKIP  {n:<26} {why}")
             continue
         _, findings = run_case(n, runs_dir=a.runs_dir, steps=a.steps)
-        ok = score(findings, c.expected)
-        passed += ok
-        top = next((f["title"] for f in findings if f["severity"] in ("warning", "error")), "no findings")
-        print(f"{'PASS' if ok else 'FAIL'}  {n:<20} expected={c.expected or 'nothing'}  top: {top}")
-    ran = len(names) - len(skipped)
+        ok, reason = diagnose(findings, c.expected, c.also)
+        t = tally["bug" if c.expected else "healthy"]
+        t[0] += ok
+        t[1] += 1
+        print(f"{'PASS' if ok else 'FAIL'}  {n:<26} expected={c.expected or 'nothing':<26} {reason}")
+    (bp, bn), (hp, hn) = tally["bug"], tally["healthy"]
     print(
-        f"\n{passed}/{ran} cases diagnosed correctly (bugs caught, healthy controls left alone)"
-        + (f"; {len(skipped)} skipped" if skipped else "")
+        f"\nbugs caught as the top finding, no unexplained warnings: {bp}/{bn}"
+        f"\nhealthy controls with no warnings: {hp}/{hn}"
+        f"\n{bp + hp}/{bn + hn} cases passed under strict scoring" + (f"; {len(skipped)} skipped" if skipped else "")
     )
-    return 0 if passed == ran else 1
+    return 0 if bp + hp == bn + hn else 1
 
 
 def _cmd_diff(a):

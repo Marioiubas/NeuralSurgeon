@@ -9,6 +9,8 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - The UI server requires a token (printed URL, cookie, `Authorization: Token …` header). `--token`, `$NEURALSURGEON_TOKEN` and `--no-token` control it. See [SECURITY.md](SECURITY.md).
 
 ### Added
+- Strict zoo scoring (`neuralsurgeon.zoo.diagnose`): the expected detector must rank first, other warnings must be declared side effects of the bug (`also=`), and a crashed detector fails the case. `neuralsurgeon zoo` reports bugs caught and healthy controls clean separately. New controls `healthy_regression` (MSE settling at ln 2) and `healthy_tiny_decoder` (causal transformer, AdamW, warmup).
+- Runs record `loss_kind` (classification, binary, regression) read from the loss's autograd graph.
 - Zoo cases `healthy_cnn` (CNN with BatchNorm, must stay clean) and `dead_conv_channels`.
 - `docs/API.md`: API reference generated from the docstrings by `tools/gen_api.py`; a test fails when it is out of date.
 - `torch.compile` support: compiled models record under their eager parameter names and, by default, with parameter-level statistics only, which keeps the compiled graph free of breaks. Activations on request with `capture=`.
@@ -32,6 +34,9 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - `frac_zero` is computed only for activations and parameter gradients, the kinds that show it. Weights, updates, Adam state and activation gradients skip the `count_nonzero` and read NaN. `standard` steps are about 8–11% faster on CPU ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
 
 ### Fixed
+- `loss_at_chance` no longer fires on regression or binary losses that happen to settle near ln(outputs).
+- `activation_growth` treated the logits as a hidden layer when another head ran after them; layers shaped like the model output are now skipped as logits too.
+- Detector crashes carry `evidence.detector_error`, so tools can tell them from ordinary info findings.
 - Surgery validates before mutating: `reinit_units` (used by `reinit_dead` and by replay) checks that the plan's producer, norms and consumer exist in the live model with matching sizes, and that unit indices are unique and in range; replayed `lr` / `weight_decay` refuse when the recorded param-group count differs. A plan from another model now fails cleanly instead of partly rewriting weights.
 - Dead units in conv networks were counted along the wrong axis. Activations (ReLU, GELU, ...) never matched the Conv/BatchNorm check, so an (N, C, H, W) output was treated as W units: dead conv channels went unreported, and `reinit_dead` could rewrite the wrong channels of a live model. The channel dim now follows the layer that produced the activation (dropout and other layout-preserving modules are skipped), in recording, surgery and checkpoint diff. `reinit_dead` now refuses to apply when the counted units don't match the producing layer.
 - torch 2.1:
