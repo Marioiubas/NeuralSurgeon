@@ -137,6 +137,17 @@ def _cmd_zoo(a):
     return 0 if passed == len(names) else 1
 
 
+def _cmd_diff(a):
+    from .diff import diff
+
+    rep = diff(a.a, a.b, spectral=not a.no_spectral)
+    if a.json:
+        print(json.dumps(rep.to_dict(), indent=1))
+    else:
+        print(rep.summary(top=a.top))
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="neuralsurgeon", description="Flight recorder and debugger for neural network training")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -172,6 +183,14 @@ def main(argv=None) -> int:
     z.add_argument("--steps", type=int, default=200)
     z.add_argument("--runs-dir", default="runs/zoo")
     z.set_defaults(fn=_cmd_zoo)
+
+    d = sub.add_parser("diff", help="compare two checkpoints (files, or run@step snapshots)")
+    d.add_argument("a")
+    d.add_argument("b")
+    d.add_argument("--top", type=int, default=15)
+    d.add_argument("--json", action="store_true")
+    d.add_argument("--no-spectral", action="store_true", help="skip SVD-based rank metrics")
+    d.set_defaults(fn=_cmd_diff)
 
     argv = list(sys.argv[1:] if argv is None else argv)
     script_args: list[str] = []

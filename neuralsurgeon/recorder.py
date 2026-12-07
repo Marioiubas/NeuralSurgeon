@@ -80,6 +80,8 @@ class Session:
         update_every: int = 10,
         flush_every: int = 200,
         max_steps: int | None = None,
+        start_step: int = 0,
+        meta: dict | None = None,
         halt_on_nonfinite: bool = False,
         exact_nonfinite: bool = False,
         analyze: bool = True,
@@ -125,7 +127,9 @@ class Session:
         self._blackbox: collections.deque = collections.deque(maxlen=max(1, blackbox_steps))
         self._snapshots: list[Path] = []
 
-        self.step_idx = 0
+        self.step_idx = start_step
+        self.start_step = start_step
+        self.extra_meta = dict(meta or {})
         self._writer: RunWriter | None = None
         self._handles: list[Any] = []
         self._tensor_ids: dict[tuple[str, str], int] = {}
@@ -226,6 +230,8 @@ class Session:
                 "torch": torch.__version__,
                 "python": sys.version.split()[0],
                 "config": self.config,
+                "start_step": self.start_step,
+                **self.extra_meta,
                 "status": "error" if exc is not None else "ok",
                 "error": repr(exc) if exc is not None else None,
                 "hist_every": self.hist_every,

@@ -332,6 +332,14 @@ class Run:
         d = self.path / "snapshots"
         return sorted(int(f.stem.split("-")[1]) for f in d.glob("step-*.pt")) if d.exists() else []
 
+    def snapshot_path(self, step: int | None = None) -> Path:
+        """File of the snapshot at `step` (latest at or before it; latest overall if None)."""
+        steps = self.snapshots()
+        if not steps:
+            raise FileNotFoundError(f"no snapshots in {self.path}")
+        cand = [s for s in steps if step is None or s <= step]
+        return self.path / "snapshots" / f"step-{(cand[-1] if cand else steps[0]):07d}.pt"
+
     def load_snapshot(self, step: int | None = None, model=None, optimizers=None, restore_rng: bool = True) -> dict:
         """Load the snapshot at `step` (or the latest one at or before it) into
         `model` / `optimizers`. Returns the raw snapshot dict."""
@@ -373,5 +381,5 @@ def list_runs(root: str | os.PathLike) -> list[Path]:
         return [root]
     if not root.exists():
         return []
-    runs = [p.parent for pat in ("*/meta.json", "*/*/meta.json") for p in root.glob(pat)]
+    runs = [p.parent for pat in ("*/meta.json", "*/*/meta.json", "*/replays/*/meta.json", "*/*/replays/*/meta.json") for p in root.glob(pat)]
     return sorted(runs, key=lambda p: p.stat().st_mtime, reverse=True)

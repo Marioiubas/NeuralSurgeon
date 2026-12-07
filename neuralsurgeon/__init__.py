@@ -9,7 +9,9 @@
 from . import analysis
 from .analysis import Finding, analyze, detector
 from .recorder import NonFiniteError, Session, current, inspect, log, step
+from .diff import DiffReport, diff
 from .store import Run, list_runs
+from .timetravel import Replay
 
 __version__ = "0.1.0"
 
@@ -33,4 +35,7 @@ __all__ = [
     "NonFiniteError",
     "list_runs",
     "analysis",
+    "diff",
+    "DiffReport",
+    "Replay",
 ]

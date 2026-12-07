@@ -19,7 +19,7 @@ with inspect(model, optimizer=opt):
 
 ![NeuralSurgeon UI](docs/screenshot.png)
 
-Status: **Phase 1** of [VISION.md](VISION.md): capture, 17 detectors, a black box, snapshots, a local UI, a CI check, and Lightning / Hugging Face integrations. Bisect, checkpoint diff and live surgery come next.
+Status: **Phases 1–2** of [VISION.md](VISION.md): capture, 17 detectors, a black box, snapshots, a local UI, a CI check, Lightning / Hugging Face integrations, plus time travel (exact replay, bisect to the first bad step, counterfactual re-runs) and checkpoint diff. Live surgery comes next.
 
 ## Install
 
@@ -94,6 +94,8 @@ neuralsurgeon analyze runs/my-run             # print findings (--json, --fail-o
 neuralsurgeon check train.py --steps 200      # CI: run any script N steps, exit 1 on findings
 neuralsurgeon check train.py -- --lr 0.1      # arguments after -- go to the script
 neuralsurgeon zoo                             # bug zoo benchmark
+neuralsurgeon diff a.pt b.pt                  # what changed between two checkpoints
+neuralsurgeon diff runs/my-run@1000 runs/my-run@2000   # ...or two snapshots of a run
 neuralsurgeon ls runs
 ```
 
@@ -123,6 +125,56 @@ bb = run.blackbox()                    # {"step", "where", "batches": [{"step", 
 run.snapshots()                        # [1000, 2000, 3000]
 run.load_snapshot(2500, model=model, optimizers=opt)   # loads step 2000 + RNG state
 ```
+
+## Time travel: replay, bisect, what-if
+
+With snapshots, NeuralSurgeon can rewind training. You give it one training step and a way to get the batch for step *k*:
+
+```python
+def train_step(model, opt, batch):
+    x, y = batch
+    loss = F.cross_entropy(model(x), y)
+    opt.zero_grad(); loss.backward(); opt.step()
+    return loss
+
+rp = ns.Replay("runs/my-run", model, opt, train_step, batch_at=lambda k: dataset[k])
+bad = rp.bisect()                                   # binary search over snapshots, then step by step
+# BisectResult(step=15, last_good_snapshot=12, ...)
+fix = rp.run(bad.last_good_snapshot + 1, bad.step + 50, changes={"lr": 0.1})
+clip = rp.run(bad.last_good_snapshot + 1, bad.step + 50, changes={"clip_grad_norm": 1.0})
+print(ns.timetravel.compare(fix, clip))
+```
+
+`changes` takes `lr`, `lr_scale`, `clip_grad_norm`, `freeze` (parameter-name prefixes), `weight_decay`, or `fn(model, optimizers)` returning an undo function. Each replay is recorded at full detail (histograms every step, exact NaN counts) as a child run under `runs/my-run/replays/`, so it shows up in the UI next to the original. Replay without changes reproduces the original losses bit-for-bit on CPU; on GPU this needs deterministic kernels.
+
+## Checkpoint diff
+
+```python
+rep = ns.diff("ckpt_10k.pt", "ckpt_20k.pt", model=MyNet(), probe=val_loader)
+print(rep.summary())
+```
+
+```
+  Most changed parameters (of 8):
+    parameter                            rel.change   cosine  norm B/A  update rank
+    6.weight                                   1.26   0.9064     2.099        3.7/4
+    4.weight                                   1.01   0.7463     1.499      13.9/64
+  Representation similarity (linear CKA, 1 = same up to rotation/scale):
+    6 (Linear)                            0.063 █
+    1 (ReLU)                              0.736 ███████████████
+  Units that died / came back:
+    5 (ReLU)                             died 4, revived 1 of 64
+  Behaviour on the probe set:
+    examples: 512, prediction agreement: 23.6%
+    accuracy A 22.5% -> B 93.6%  (fixed 369, broke 5)
+```
+
+- **Weights:** relative change, cosine, norm ratio, effective rank before/after, and the effective rank of the update itself. Updates with an effective rank under 10% of the maximum are listed (typical of fine-tuning, or of a single feature being learned).
+- **Representations** (needs `model` and `probe`): linear CKA per leaf module.
+- **Units:** ReLU-family units that died or came back.
+- **Behaviour:** prediction agreement, and with labels, accuracy of each checkpoint plus the indices of examples that were fixed or broken.
+
+Inputs can be modules, state dicts, `.pt` files (raw state dicts or dicts with a `model`/`state_dict` key) or `run@step` snapshot specs. SVD metrics are skipped for matrices larger than 2048 on a side.
 
 ## Python API
 
@@ -189,4 +241,5 @@ cd ui && npm run build                  # rebuilds neuralsurgeon/ui_dist (commit
 - While a session is active, `torch.Tensor.backward` is wrapped to capture the loss. It is restored on exit.
 - With several optimizers (for example GANs), steps are counted on the first optimizer that steps.
 - `frac_nonfinite` is 1.0 when a tensor contains any NaN/Inf. Pass `exact_nonfinite=True` for exact fractions (costs one extra pass per tensor).
+- Replay needs `batch_at(step)` to return the same batch the original run used; data loaders with shuffling must be seeded per epoch.
 - Analysis runs when the run closes and on `neuralsurgeon analyze`, not continuously during training (except the immediate NaN alert).
