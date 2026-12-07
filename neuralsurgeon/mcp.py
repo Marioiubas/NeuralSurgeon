@@ -116,10 +116,21 @@ class Tools:
             "snapshots": info["snapshots"],
             "replays": [{"id": x["id"], "replay": x["replay"]} for x in info["replays"]],
             "surgery_events": sum(e["type"] == "surgery" for e in info["events"]),
+            "memory": self._memory_brief(r),
             "live": None if info["live"] is None else {k: info["live"].get(k) for k in
                                                        ("step", "paused", "active", "age_s", "pid")},
             "hint": "get_findings for causes, fixes and suggested actions; rank_tensors to find the layer",
         }
+
+    @staticmethod
+    def _memory_brief(r) -> dict | None:
+        from .memory import fmt_bytes, report
+
+        rep = report(r)
+        if not rep.get("measured"):
+            return None
+        return {k: fmt_bytes(rep[k]) for k in ("params", "grads", "optimizer", "activations", "peak",
+                                               "device_total", "per_sample") if rep.get(k) is not None}
 
     def get_findings(self, run: str, min_severity: str = "info") -> list[dict]:
         if min_severity not in SEVERITIES:
@@ -188,6 +199,11 @@ class Tools:
         if isinstance(d.get("layers"), list):
             d["layers"] = d["layers"][:top]
         return d
+
+    def memory_forecast(self, run: str, batch_sizes: list[int] | None = None, budget: str | None = None) -> dict:
+        from .memory import report
+
+        return report(self._run(run), batch_sizes=batch_sizes or (), budget=budget)
 
     def surgery(self, run: str, op: str, args: dict | None = None) -> dict:
         if not self.allow_surgery:
@@ -262,6 +278,15 @@ TOOLS: dict[str, dict] = {
         "schema": {"type": "object", "properties": {"a": {"type": "string"}, "b": {"type": "string"},
                                                     "top": {"type": "integer"}},
                    "required": ["a", "b"]},
+    },
+    "memory_forecast": {
+        "description": "Memory breakdown (params, grads, optimizer state, activations saved for backward, CUDA "
+                       "peak) and a linear forecast for other batch sizes, with the largest batch that fits "
+                       "a budget such as '24GB' (default: the CUDA device).",
+        "schema": {"type": "object", "properties": {"run": _RUN, "batch_sizes": {"type": "array",
+                                                                                 "items": {"type": "integer"}},
+                                                    "budget": {"type": "string"}},
+                   "required": ["run"]},
     },
     "surgery": {
         "description": "Change a RUNNING training job at the next step boundary: lr, lr_scale, freeze, "

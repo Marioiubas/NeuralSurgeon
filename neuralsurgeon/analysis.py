@@ -903,6 +903,40 @@ def _rank_desync(run: Run):
         ))
     return out or None
 
+
+@detector(name="memory_pressure")
+def _memory_pressure(run: Run):
+    full = getattr(run, "full", run)
+    peak, total = full.scalars.get("mem/peak"), full.scalars.get("mem/device_total")
+    if peak is None or total is None or not len(peak[1]) or not len(total[1]):
+        return None
+    i = int(np.nanargmax(peak[1]))
+    frac = float(peak[1][i]) / max(float(total[1][-1]), 1.0)
+    if frac < 0.9:
+        return None
+    from .memory import fmt_bytes, report
+
+    rep = report(full)
+    parts = {k: rep.get(k) for k in ("params", "grads", "optimizer", "activations")}
+    biggest = max((k for k in parts if parts[k]), key=lambda k: parts[k], default=None)
+    return Finding(
+        "memory_pressure", "warning",
+        f"Peak GPU memory reached {frac:.0%} of the device ({fmt_bytes(peak[1][i])} of {fmt_bytes(total[1][-1])})",
+        summary="A longer sequence, a bigger batch or fragmentation can push this run out of memory. "
+        + ", ".join(f"{k} {fmt_bytes(v)}" for k, v in parts.items() if v is not None) + "."
+        + (f" The largest part is {biggest}." if biggest else ""),
+        step=int(peak[0][i]),
+        evidence={"peak": float(peak[1][i]), "device_total": float(total[1][-1]), **parts},
+        causes=["Activations grow with batch size and sequence length",
+                "Adam keeps two extra copies of every parameter",
+                "Float32 training where bf16/fp16 autocast would do"],
+        fixes=["Lower the batch size and use gradient accumulation",
+               "Activation checkpointing (torch.utils.checkpoint) for the largest blocks",
+               "Mixed precision (torch.autocast) or a lower-memory optimizer",
+               "neuralsurgeon memory <run> --batch N to see the forecast"],
+        stat="loss",
+    )
+
 _PRIORITY = {"rank_desync": 0, "grads_not_cleared": 0, "eval_mode_during_training": 0, "params_without_grad": 0,
              "loss_sign": 0, "repeated_batch": 0, "loss_at_chance": 1, "precision_headroom": 1,
              "nonfinite": 1, "exploding_gradients": 1}

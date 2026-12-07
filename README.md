@@ -50,6 +50,7 @@ The UI is prebuilt in `neuralsurgeon/ui_dist`, so you don't need Node to use it.
 | `input_scale` | Inputs that aren't normalized |
 | `activation_growth` | Hidden activations growing by orders of magnitude during training |
 | `precision_headroom` | fp16/fp8 tensors approaching the dtype's maximum |
+| `memory_pressure` | GPU memory peak above 90% of the device, with the breakdown of where it goes |
 
 After the first NaN, every statistic is meaningless, so all detectors except `nonfinite` only look at the run before it.
 
@@ -105,6 +106,7 @@ neuralsurgeon diff a.pt b.pt                  # what changed between two checkpo
 neuralsurgeon diff runs/my-run@1000 runs/my-run@2000   # ...or two snapshots of a run
 neuralsurgeon surgery runs/my-run                     # status of a running run
 neuralsurgeon surgery runs/my-run clip max_norm=1.0   # change it while it trains
+neuralsurgeon memory runs/my-run --batch 256 --budget 24GB   # memory breakdown and batch forecast
 neuralsurgeon mcp runs                        # MCP server for coding agents (see below)
 neuralsurgeon ls runs
 ```
@@ -130,6 +132,7 @@ claude mcp add neuralsurgeon -- neuralsurgeon mcp /abs/path/to/runs --allow-surg
 | `list_tensors`, `get_series`, `get_scalar` | recorded tensors; a statistic over steps, downsampled but keeping the extremes and the first NaN |
 | `rank_tensors` | layers ranked by a statistic at a step ("which layer's gradient is largest at step 812?") |
 | `diff_checkpoints` | what changed between two snapshots |
+| `memory_forecast` | memory breakdown and the bytes needed at other batch sizes |
 | `live_status`, `surgery` | a running job's state; change it at the next step (only with `--allow-surgery`) |
 
 It uses only the standard library and speaks JSON-RPC over stdio. Run ids are resolved inside the runs directory, so the agent can't read other paths. Surgery is off unless you pass the flag, and its tool is marked destructive so clients can ask before using it.
@@ -164,6 +167,33 @@ runs/my-run/rank-1/
 - **No collectives:** the ranks agree on the directory through the store, so a rank that never calls `inspect()` can't hang the others.
 
 FSDP, tensor and pipeline parallelism aren't supported yet. Each rank sees its own shards, and the detectors don't know that.
+
+## Memory: where it goes, and what fits
+
+Every `memory_every` steps (step 1, then every 200 in the `standard` profile; `0` turns it off) a session measures:
+
+- **params, grads, optimizer state:** bytes of the tensors themselves, each storage counted once.
+- **activations:** bytes autograd saves for backward during the forward pass, measured with `saved_tensors_hooks`. Weights are excluded and shared storages counted once. With gradient accumulation it keeps the largest micro-batch, since each one frees its activations in backward.
+- **peak (CUDA):** `torch.cuda.max_memory_allocated` over the step, and the device's capacity.
+
+A three-layer MLP (2.1M parameters, Adam, batch 64) on CPU:
+
+```
+$ neuralsurgeon memory runs/my-run --batch 1024 65536 --budget 1GB
+memory at step 10 (batch 64)
+  params             6.0 MiB
+  grads              6.0 MiB
+  optimizer         12.1 MiB
+  activations      640.0 KiB
+  per sample        10.0 KiB  (from the saved activations)
+forecast (static + per sample x batch):
+  batch     64:     24.8 MiB  fits
+  batch   1024:     34.2 MiB  fits
+  batch  65536:    664.2 MiB  fits
+largest batch within 1.0 GiB: ~102380 (an estimate: keep a margin)
+```
+
+The forecast is linear in batch size. On CUDA it uses the measured peak minus the static part, which includes temporaries and the allocator; elsewhere it uses the saved activations, which undercounts temporaries. Treat it as an estimate. `GB` means 2^30 bytes, as GPU memory is quoted. If you use `saved_tensors_hooks` yourself (CPU offload, for example), activations aren't measured, so your hooks stay in effect.
 
 ## Black box and snapshots
 

@@ -149,6 +149,14 @@ def _cmd_diff(a):
     return 0
 
 
+def _cmd_memory(a):
+    from .memory import format_report, report
+
+    rep = report(a.run, batch_sizes=a.batch, budget=a.budget)
+    print(json.dumps(rep, indent=1, default=str) if a.json else format_report(rep))
+    return 0 if rep.get("measured") else 1
+
+
 def _cmd_mcp(a):
     from .mcp import main as mcp_main
 
@@ -226,6 +234,13 @@ def main(argv=None) -> int:
                    help="capture profile (standard: every detector, denser weight/update sampling)")
     c.add_argument("--quiet", action="store_true")
     c.set_defaults(fn=_cmd_check)
+
+    me = sub.add_parser("memory", help="memory breakdown of a run and a forecast for other batch sizes")
+    me.add_argument("run")
+    me.add_argument("--batch", type=int, nargs="*", default=[], help="batch sizes to forecast")
+    me.add_argument("--budget", default=None, help="memory budget, e.g. 24GB (default: the CUDA device's)")
+    me.add_argument("--json", action="store_true")
+    me.set_defaults(fn=_cmd_memory)
 
     mc = sub.add_parser("mcp", help="MCP server (stdio) for coding agents: read runs, findings and stats")
     mc.add_argument("path", nargs="?", default=os.environ.get("NEURALSURGEON_RUNS", "runs"))

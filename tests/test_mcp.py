@@ -75,6 +75,11 @@ def test_mcp_read_tools(root):
         ov, err = c.call("run_overview", run="zoo-dead_relu")
         assert not err and any(f["detector"] == "dead_units" for f in ov["findings"])
         assert ov["loss"]["steps"] == 60
+        assert ov["memory"]["params"].endswith("B")  # measured at step 1 by default
+
+        mem, err = c.call("memory_forecast", run="zoo-dead_relu", batch_sizes=[1024], budget="1GB")
+        assert not err and mem["measured"] and mem["forecast"][-1]["batch"] == 1024
+        assert mem["forecast"][-1]["fits"] and mem["max_batch"] > 1024
 
         fs, _ = c.call("get_findings", run="zoo-dead_relu", min_severity="warning")
         dead = next(f for f in fs if f["detector"] == "dead_units")

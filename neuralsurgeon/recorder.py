@@ -83,13 +83,16 @@ def _slug(s: str) -> str:
 PROFILES = {
     # monitoring for long runs: statistics every 10th step, no activation gradients
     "light": dict(stats_every=10, capture=("act", "grad", "weight", "update", "opt"),
-                  hist_every=500, weight_every=10, update_every=10, exact_nonfinite=False),
+                  hist_every=500, weight_every=10, update_every=10, exact_nonfinite=False,
+                  memory_every=1000),
     # debugging (the default): everything, every step; weights/updates every 10th
     "standard": dict(stats_every=1, capture=("act", "act_grad", "grad", "weight", "update", "opt"),
-                     hist_every=50, weight_every=10, update_every=10, exact_nonfinite=False),
+                     hist_every=50, weight_every=10, update_every=10, exact_nonfinite=False,
+                     memory_every=200),
     # forensics: everything every step, histograms included, exact NaN counts
     "full": dict(stats_every=1, capture=("act", "act_grad", "grad", "weight", "update", "opt"),
-                 hist_every=1, weight_every=1, update_every=1, exact_nonfinite=True),
+                 hist_every=1, weight_every=1, update_every=1, exact_nonfinite=True,
+                 memory_every=10),
 }
 
 
@@ -128,6 +131,7 @@ class Session:
         stop_raises: bool = True,
         state: dict | None = None,
         expect: Iterable[str] = (),
+        memory_every: int | None = None,
     ):
         if profile not in PROFILES:
             raise ValueError(f"profile must be one of {', '.join(PROFILES)}")
@@ -139,6 +143,10 @@ class Session:
         weight_every = prof["weight_every"] if weight_every is None else weight_every
         update_every = prof["update_every"] if update_every is None else update_every
         exact_nonfinite = prof["exact_nonfinite"] if exact_nonfinite is None else exact_nonfinite
+        # memory breakdown on step 1 (optimizer state exists by then) and every N steps; 0 = off
+        self.memory_every = prof["memory_every"] if memory_every is None else int(memory_every)
+        self._mem_meter = None
+        self._mem_pending: dict = {}
         self.model = model
         if optimizer is None:
             self.optimizers: list[torch.optim.Optimizer] = []
@@ -275,6 +283,9 @@ class Session:
         if self._closed:
             return
         self._closed = True
+        if self._mem_meter is not None:
+            self._mem_meter.__exit__(None, None, None)
+            self._mem_meter = None
         if self._pending or self._scalars_pending:
             self._end_step()  # partial step (forward without optimizer step)
         self._unpatch_backward()
@@ -332,6 +343,7 @@ class Session:
             **({"rank": self.dist.rank, "world_size": self.dist.world_size,
                 "coordinated": self.dist.store is not None} if self.dist is not None else {}),
             "exact_nonfinite": self.exact_nonfinite,
+            "memory_every": self.memory_every,
             "pid": os.getpid(),
             "dropped_records": dict(self._writer.dropped) if self._writer is not None else None,
         }
@@ -443,6 +455,8 @@ class Session:
         return hook
 
     def _root_fwd_hook(self, module, inputs, output):
+        if self._mem_meter is not None:
+            self._mem_end()
         if not self._recording():
             return
         loss = _loss_of(output)
@@ -597,6 +611,8 @@ class Session:
             lr = opt.param_groups[0].get("lr")
             if lr is not None:
                 self._scalars_pending.setdefault("lr", float(lr))
+        if primary and self._mem_pending:
+            self._mem_finish()
         self._hook_time += time.perf_counter() - t0
         if primary:
             self._end_step()
@@ -710,7 +726,65 @@ class Session:
         acc = self._bwd_loss
         self._bwd_loss = (v, 1) if acc is None else (acc[0] + v, acc[1] + 1)
 
+    def _measuring_memory(self) -> bool:
+        m = self.memory_every
+        return bool(m) and (self.step_idx == 1 or (self.step_idx > 1 and self.step_idx % m == 0))
+
+    def _mem_start(self, args, kwargs) -> None:
+        from .memory import SavedTensorMeter, param_storage_keys
+
+        if self._mem_meter is not None:  # a forward that raised never reached its end hook
+            self._mem_meter.__exit__(None, None, None)
+            self._mem_meter = None
+        if not torch.is_grad_enabled() or not self._measuring_memory():
+            return
+        top = getattr(torch._C._autograd, "_top_saved_tensors_default_hooks", None)
+        if top is not None and top(False) is not None:
+            # the user has saved-tensor hooks of their own (CPU offload, ...): only the
+            # innermost apply, so measuring would switch theirs off for this step
+            self._mem_pending["activations_unknown"] = 1
+            return
+        x = _first_tensor(args) if args else None
+        if x is None and kwargs:
+            x = _first_tensor(kwargs)
+        if x is not None and x.dim() >= 1:
+            self._mem_pending["batch"] = max(self._mem_pending.get("batch", 0), int(x.shape[0]))
+        if "peak" not in self._mem_pending and any(p.is_cuda for p in self.model.parameters()):
+            dev = next(p.device for p in self.model.parameters() if p.is_cuda)
+            torch.cuda.reset_peak_memory_stats(dev)
+            self._mem_pending["peak"] = dev  # read after the optimizer step
+        self._mem_meter = SavedTensorMeter(param_storage_keys(self.model)).__enter__()
+
+    def _mem_end(self) -> None:
+        m = self._mem_meter
+        if m is None:
+            return
+        m.__exit__(None, None, None)
+        self._mem_meter = None
+        # micro-batches free their saved tensors in backward: the peak is the largest one
+        self._mem_pending["activations"] = max(self._mem_pending.get("activations", 0), m.bytes)
+
+    def _mem_finish(self) -> None:
+        """After the primary optimizer step of a measuring step."""
+        from .memory import static_bytes
+
+        if not self._mem_pending:
+            return
+        pend, self._mem_pending = self._mem_pending, {}
+        vals = static_bytes(self.model, self.optimizers)
+        vals.update({k: v for k, v in pend.items() if k in ("batch", "activations")})
+        if pend.get("activations_unknown"):
+            vals.pop("activations", None)
+        dev = pend.get("peak")
+        if isinstance(dev, torch.device):
+            vals["peak"] = torch.cuda.max_memory_allocated(dev)
+            vals["device_total"] = torch.cuda.get_device_properties(dev).total_memory
+        for k, v in vals.items():
+            self._scalars_pending[f"mem/{k}"] = float(v)
+
     def _root_pre_hook(self, module, args, kwargs):
+        if self.memory_every:
+            self._mem_start(args, kwargs)
         if self.blackbox_steps:
             # References, not copies (a copy per step would cost memory traffic on every
             # step). Version counters tell, at dump time, whether a tensor was modified
