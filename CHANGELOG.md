@@ -9,6 +9,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - The UI server requires a token (printed URL, cookie, `Authorization: Token …` header). `--token`, `$NEURALSURGEON_TOKEN` and `--no-token` control it. See [SECURITY.md](SECURITY.md).
 
 ### Added
+- A test reads the interfaces in `ui/src/api.ts` and checks that the server's `/runs`, `/run`, heatmap and histogram JSON has exactly the keys the UI declares.
 - `Session.set_cadence()` / `restore_cadence()`, `emit_event()` and `flush()`: a public control API, which surgery and replay now use instead of the session's internals.
 - `bisect()` replays one step first and raises `ReplayMismatchError` when its loss differs from the recording (wrong `batch_at` or `train_step`); `precheck=False` skips it. The replay contract (0-based steps, opt-in snapshots, Trainer-based runs cannot be replayed) is in the README, and `examples/replay.py` runs record, verify, bisect and a fix end to end.
 - Terminal findings are actionable: each shows its detector id and a one-sentence summary; findings with a suggested intervention print the ready-to-paste `neuralsurgeon surgery …` command; warnings end with an `expect=[...]` hint for intended ones.

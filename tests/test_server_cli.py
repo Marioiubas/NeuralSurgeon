@@ -110,3 +110,46 @@ def test_server_token(zoo_runs):
     finally:
         httpd.shutdown()
         httpd.server_close()
+
+
+def _ts_interfaces() -> dict[str, tuple[set[str], set[str]]]:
+    """{interface: (required keys, optional keys)} from ui/src/api.ts."""
+    import re
+
+    src = (ROOT / "ui" / "src" / "api.ts").read_text()
+    out = {}
+    for name, body in re.findall(r"export interface (\w+) \{\n(.*?)\n\}", src, re.S):
+        req, opt = set(), set()
+        for key, q in re.findall(r"^  (\w+)(\??):", body, re.M):
+            (opt if q else req).add(key)
+        out[name] = (req, opt)
+    return out
+
+
+def test_ui_contract_matches_server(zoo_runs):
+    """The JSON the server sends has the keys the UI's types declare."""
+    ts = _ts_interfaces()
+    assert {"RunSummary", "RunData", "Finding", "TensorInfo", "Heatmap", "Hist"} <= set(ts)
+    assert "live" in ts["RunData"][0] and "actions" in ts["Finding"][1]  # the parser sees both kinds
+    app = App(zoo_runs)
+
+    def check(iface, obj):
+        req, opt = ts[iface]
+        keys = set(obj)
+        assert req <= keys, f"{iface}: server omits {sorted(req - keys)}"
+        assert keys <= req | opt, f"{iface}: server sends undeclared {sorted(keys - req - opt)}"
+
+    runs = app.runs({})
+    for r in runs:
+        check("RunSummary", r)
+    data = app.run({"id": "zoo/zoo-dead_relu"})
+    check("RunData", data)
+    for f in data["findings"]:
+        check("Finding", f)
+    for t in data["tensors"]:
+        check("TensorInfo", t)
+    for s in data["scalars"].values():
+        check("Series", s)
+    check("Heatmap", app.heatmap({"id": "zoo/zoo-dead_relu", "kind": "act", "stat": "dead_frac"}))
+    tid = data["tensors"][0]["id"]
+    check("Hist", app.hist({"id": "zoo/zoo-dead_relu", "tensor": str(tid)}))
