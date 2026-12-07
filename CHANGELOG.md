@@ -9,6 +9,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - The UI server requires a token (printed URL, cookie, `Authorization: Token …` header). `--token`, `$NEURALSURGEON_TOKEN` and `--no-token` control it. See [SECURITY.md](SECURITY.md).
 
 ### Added
+- `neuralsurgeon zoo --seeds N` runs every case on N random draws (model init, data, sampling), and `--profile` records the zoo with a capture profile; `run_case(seed=, profile=)` does the same from Python.
 - Release mechanics: the version is `0.1.0.dev0` until the first tag; `docs/RELEASING.md` holds the 0.1.0 checklist; pushing a `v*` tag runs `.github/workflows/release.yml`, which checks that tag, version and CHANGELOG agree (`tools/release_check.py`), builds and smoke-tests the wheel, and creates a GitHub Release (no PyPI). SECURITY.md lists supported versions; blank issues are off and the issue chooser links to private advisories.
 - A test reads the interfaces in `ui/src/api.ts` and checks that the server's `/runs`, `/run`, heatmap and histogram JSON has exactly the keys the UI declares.
 - `Session.set_cadence()` / `restore_cadence()`, `emit_event()` and `flush()`: a public control API, which surgery and replay now use instead of the session's internals.
@@ -44,6 +45,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - `frac_zero` is computed only for activations and parameter gradients, the kinds that show it. Weights, updates, Adam state and activation gradients skip the `count_nonzero` and read NaN. `standard` steps are about 8–11% faster on CPU ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
 
 ### Fixed
+- `exploding_gradients` missed runs that go non-finite within a dozen steps (too few grad-norm samples); a short series that grows by more than 1000x before the NaN now counts. Found by running the zoo on more seeds.
 - `neuralsurgeon surgery RUN op module=3` keeps the module name a string, so numbered `nn.Sequential` children can be targeted from the CLI.
 - Distributed: a rank that cannot find rank 0's session (rank 0 not recording, or the ranks opened different numbers of sessions) now warns and logs a `distributed` event instead of silently recording alone. The writer's pending-bytes counter is updated under a lock.
 - `loss_at_chance` no longer fires on regression or binary losses that happen to settle near ln(outputs).

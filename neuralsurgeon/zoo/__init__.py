@@ -20,6 +20,10 @@ from torch import nn
 
 import neuralsurgeon as ns
 
+# Offset for every seed in the zoo (model init, data, sampling); run_case(seed=)
+# sets it, so `neuralsurgeon zoo --seeds 3` runs each case on 3 different draws.
+_SEED = 0
+
 
 @dataclass
 class Case:
@@ -53,7 +57,7 @@ def case(name: str, expected: str | None, description: str, unsupported=None, al
 
 
 def _data(n=512, d=20, classes=4, seed=0):
-    g = torch.Generator().manual_seed(seed)
+    g = torch.Generator().manual_seed(seed + _SEED)
     x = torch.randn(n, d, generator=g)
     w = torch.randn(d, classes, generator=g)
     y = (x @ w).argmax(1)
@@ -100,7 +104,7 @@ def _standard_loop(model, opt, steps, *, zero_grad=True, loss_fn=None, x_scale=1
 
 
 def _healthy_make():
-    torch.manual_seed(0)
+    torch.manual_seed(_SEED)
     m = mlp()
     return m, lambda m: torch.optim.Adam(m.parameters(), lr=1e-3)
 
@@ -111,7 +115,7 @@ def _healthy(model, opt, steps):
 
 
 def _explode_make():
-    torch.manual_seed(0)
+    torch.manual_seed(_SEED)
     m = mlp(depth=4, hidden=128)
     return m, lambda m: torch.optim.SGD(m.parameters(), lr=3.0, momentum=0.9)
 
@@ -127,7 +131,7 @@ def _explode(model, opt, steps):
 
 
 def _vanish_make():
-    torch.manual_seed(0)
+    torch.manual_seed(_SEED)
     m = mlp(depth=12, hidden=64, act=nn.Sigmoid)
     return m, lambda m: torch.optim.SGD(m.parameters(), lr=0.1)
 
@@ -143,7 +147,7 @@ def _vanish(model, opt, steps):
 
 
 def _dead_make():
-    torch.manual_seed(0)
+    torch.manual_seed(_SEED)
     m = mlp(depth=3, hidden=64)
     with torch.no_grad():
         m[2].bias.fill_(-4.0)  # second hidden layer starts mostly dead
@@ -171,7 +175,7 @@ def _no_zero(model, opt, steps):
 
 
 def _dropout_make():
-    torch.manual_seed(0)
+    torch.manual_seed(_SEED)
     m = mlp(dropout=0.3)
     return m, lambda m: torch.optim.Adam(m.parameters(), lr=1e-3)
 
@@ -211,7 +215,7 @@ class _Detached(nn.Module):
 
 
 def _detached_make():
-    torch.manual_seed(0)
+    torch.manual_seed(_SEED)
     m = _Detached()
     return m, lambda m: torch.optim.Adam(m.parameters(), lr=1e-3)
 
@@ -226,7 +230,7 @@ def _detached(model, opt, steps):
 
 
 def _big_data(seed=0, shuffled=False):
-    g = torch.Generator().manual_seed(seed)
+    g = torch.Generator().manual_seed(seed + _SEED)
     x = torch.randn(4096, 20, generator=g)
     w = torch.randn(20, 4, generator=g)
     y = torch.randint(0, 4, (4096,), generator=g) if shuffled else (x @ w).argmax(1)
@@ -283,7 +287,7 @@ def _no_cpu_half_matmul() -> str | None:
 
 
 def _fp16_make():
-    torch.manual_seed(0)
+    torch.manual_seed(_SEED)
     m = mlp().half()
     return m, lambda m: torch.optim.SGD(m.parameters(), lr=1e-4)
 
@@ -321,7 +325,7 @@ def _accum(model, opt, steps):
 
 
 def _frozen_make():
-    torch.manual_seed(0)
+    torch.manual_seed(_SEED)
     m = mlp()
     for p in m[0].parameters():  # a frozen "pretrained" first layer
         p.requires_grad_(False)
@@ -348,7 +352,7 @@ class _GaussianHead(nn.Module):
 
 
 def _nll_make():
-    torch.manual_seed(0)
+    torch.manual_seed(_SEED)
     m = _GaussianHead()
     return m, lambda m: torch.optim.Adam(m.parameters(), lr=1e-3)
 
@@ -359,7 +363,7 @@ def _nll_make():
     "Heteroscedastic regression with Gaussian NLL: a correct loss that goes negative as the fit tightens.",
 )(_nll_make)
 def _nll(model, opt, steps):
-    g = torch.Generator().manual_seed(0)
+    g = torch.Generator().manual_seed(0 + _SEED)
     x = torch.randn(512, 20, generator=g)
     y = x @ torch.randn(20, generator=g) * 0.3 + 0.01 * torch.randn(512, generator=g)
     for i in range(steps):
@@ -372,7 +376,7 @@ def _nll(model, opt, steps):
 
 
 def _sched_make():
-    torch.manual_seed(0)
+    torch.manual_seed(_SEED)
     m = mlp(dropout=0.1)
     return m, lambda m: torch.optim.SGD(m.parameters(), lr=0.05, momentum=0.9, nesterov=True)
 
@@ -410,7 +414,7 @@ def _overfit(model, opt, steps):
 
 def _images(n=512, classes=4, seed=0):
     """Tiny 3x8x8 images whose class sets which colour channel carries a blob."""
-    g = torch.Generator().manual_seed(seed)
+    g = torch.Generator().manual_seed(seed + _SEED)
     y = torch.randint(0, classes, (n,), generator=g)
     x = 0.5 * torch.randn(n, 3, 8, 8, generator=g)
     for c in range(classes):
@@ -445,7 +449,7 @@ def _image_loop(model, opt, steps):
 
 
 def _cnn_make():
-    torch.manual_seed(0)
+    torch.manual_seed(_SEED)
     return cnn(), lambda m: torch.optim.Adam(m.parameters(), lr=1e-3)
 
 
@@ -455,7 +459,7 @@ def _healthy_cnn(model, opt, steps):
 
 
 def _dead_conv_make():
-    torch.manual_seed(0)
+    torch.manual_seed(_SEED)
     m = cnn()
     with torch.no_grad():
         m[3].bias[:12].fill_(-20.0)  # 12 of the 16 channels of the second conv never fire
@@ -472,7 +476,7 @@ def _dead_conv(model, opt, steps):
 
 
 def _regression_make():
-    torch.manual_seed(0)
+    torch.manual_seed(_SEED)
     return mlp(d_out=2), lambda m: torch.optim.Adam(m.parameters(), lr=1e-3)
 
 
@@ -483,7 +487,7 @@ def _regression_make():
 )(_regression_make)
 def _regression(model, opt, steps):
     # fresh samples every step, so the loss settles at the noise floor instead of memorizing
-    g = torch.Generator().manual_seed(1)
+    g = torch.Generator().manual_seed(1 + _SEED)
     w = torch.randn(20, 2, generator=g) / math.sqrt(20)
     for _ in range(steps):
         x = torch.randn(64, 20, generator=g)
@@ -512,7 +516,7 @@ class _TinyDecoder(nn.Module):
 
 
 def _decoder_make():
-    torch.manual_seed(0)
+    torch.manual_seed(_SEED)
     return _TinyDecoder(), lambda m: torch.optim.AdamW(m.parameters(), lr=3e-3, weight_decay=0.01)
 
 
@@ -522,7 +526,7 @@ def _decoder_make():
     "A one-block causal transformer (embedding, pre-LayerNorm, AdamW, linear warmup) learning next-token prediction.",
 )(_decoder_make)
 def _decoder(model, opt, steps):
-    g = torch.Generator().manual_seed(0)
+    g = torch.Generator().manual_seed(0 + _SEED)
     start = torch.randint(0, 32, (512, 1), generator=g)
     stride = torch.randint(1, 4, (512, 1), generator=g)
     seq = (start + stride * torch.arange(9)) % 32  # each sequence counts up by its own stride
@@ -537,23 +541,38 @@ def _decoder(model, opt, steps):
         sched.step()
 
 
-def run_case(name: str, runs_dir: str | Path = "runs/zoo", steps: int = 200, verbose: bool = False):
+def run_case(
+    name: str,
+    runs_dir: str | Path = "runs/zoo",
+    steps: int = 200,
+    verbose: bool = False,
+    seed: int = 0,
+    profile: str | None = None,
+):
+    """Run one case and analyze it. ``seed`` offsets every random draw in the
+    case; ``profile`` records with that capture profile instead of the zoo's
+    default cadence."""
+    global _SEED
     c = CASES[name]
-    model, make_opt = c.make()
-    opt = make_opt(model)
-    with ns.inspect(
-        model,
-        opt,
-        run=f"zoo-{name}",
-        runs_dir=runs_dir,
-        verbose=verbose,
-        hist_every=20,
-        weight_every=5,
-        update_every=5,
-        analyze=False,
-        **(c.inspect_kw or {}),
-    ) as s:
-        c.fn(model, opt, steps)
+    cadence = {"profile": profile} if profile else {"hist_every": 20, "weight_every": 5, "update_every": 5}
+    _SEED, prev = seed, _SEED
+    try:
+        model, make_opt = c.make()
+        opt = make_opt(model)
+        suffix = (f"-s{seed}" if seed else "") + (f"-{profile}" if profile else "")
+        with ns.inspect(
+            model,
+            opt,
+            run=f"zoo-{name}{suffix}",
+            runs_dir=runs_dir,
+            verbose=verbose,
+            analyze=False,
+            **cadence,
+            **(c.inspect_kw or {}),
+        ) as s:
+            c.fn(model, opt, steps)
+    finally:
+        _SEED = prev
     findings = ns.analysis.analyze(s.path)
     return s.path, findings
 

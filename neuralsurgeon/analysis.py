@@ -229,17 +229,21 @@ def _nonfinite(run: Run):
 @detector(name="exploding_gradients")
 def _exploding(run: Run):
     steps, gn = run.scalar("grad_norm")
-    if len(gn) < 12:
-        return None
     lg = _log10(gn)
+    fin = lg[np.isfinite(lg)]
+    # A run that goes non-finite within a few steps leaves a short series; its
+    # growth still counts (ten steps from 0.3 to 1e15 is unambiguous).
+    short = getattr(run, "full", run).first_nonfinite_step() is not None and len(fin) >= 4
+    if len(gn) < 12 and not short:
+        return None
     base = _rolling_median(lg, 20)
     jump = lg - base
     warm = 5
     idx = np.nonzero((jump > 1.5) & (np.arange(len(lg)) >= warm))[0]
     growth = None
-    fin = lg[np.isfinite(lg)]
-    if len(fin) >= 10:
-        head, tail = np.median(fin[: max(3, len(fin) // 10)]), np.median(fin[-max(3, len(fin) // 10) :])
+    if len(fin) >= 4:
+        k = max(3, len(fin) // 10) if len(fin) >= 10 else 2
+        head, tail = np.median(fin[:k]), np.median(fin[-k:])
         growth = tail - head
     if len(idx) == 0 and not (growth is not None and growth > 3):
         return None

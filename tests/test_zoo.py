@@ -82,3 +82,18 @@ def test_detector_crash_is_marked(tmp_path, monkeypatch):
     monkeypatch.setitem(analysis._REGISTRY, "boom", boom)
     out = ns.analysis.analyze(path, write=False)
     assert diagnose(out, None) == (False, "detector crashed: boom")
+
+
+def test_seed_and_profile(runs):
+    import neuralsurgeon as ns
+
+    p0, _ = run_case("healthy", runs_dir=runs, steps=30)
+    p1, f1 = run_case("healthy", runs_dir=runs, steps=30, seed=1, profile="light")
+    assert p1.name == "zoo-healthy-s1-light"
+    assert diagnose(f1, None)[0]
+    l0, l1 = ns.Run(p0).scalar("loss")[1], ns.Run(p1).scalar("loss")[1]
+    assert l0[0] != l1[0]  # a different draw
+    assert ns.Run(p1).meta["profile"] == "light"
+    import neuralsurgeon.zoo as zoo
+
+    assert zoo._SEED == 0  # restored

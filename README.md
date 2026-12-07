@@ -117,7 +117,7 @@ PASS  healthy_tiny_decoder       expected=nothing                    clean
 
 bugs caught as the top finding, no unexplained warnings: 12/12
 healthy controls with no warnings: 9/9
-21/21 cases passed under strict scoring
+21/21 passed under strict scoring
 ```
 
 When a pattern is intended, declare it: `inspect(..., expect=["repeated_batch"])` (for example, when overfitting one batch on purpose) reports that detector's findings as info, marked "(expected)", instead of warnings. The zoo is small and synthetic: passing it shows the detectors work on clear cases, not that they have no false positives on real models.

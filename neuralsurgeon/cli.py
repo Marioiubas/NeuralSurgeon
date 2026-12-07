@@ -166,7 +166,8 @@ def _cmd_zoo(a):
     from .zoo import CASES, diagnose, run_case
 
     names = a.cases or list(CASES)
-    tally = {"bug": [0, 0], "healthy": [0, 0]}  # [passed, ran]
+    seeds = list(range(a.seeds))
+    tally = {"bug": [0, 0], "healthy": [0, 0]}  # [passed, ran], counted per case and seed
     skipped = []
     for n in names:
         c = CASES[n]
@@ -175,17 +176,22 @@ def _cmd_zoo(a):
             skipped.append(n)
             print(f"SKIP  {n:<26} {why}")
             continue
-        _, findings = run_case(n, runs_dir=a.runs_dir, steps=a.steps)
-        ok, reason = diagnose(findings, c.expected, c.also)
         t = tally["bug" if c.expected else "healthy"]
-        t[0] += ok
-        t[1] += 1
-        print(f"{'PASS' if ok else 'FAIL'}  {n:<26} expected={c.expected or 'nothing':<26} {reason}")
+        for seed in seeds:
+            _, findings = run_case(n, runs_dir=a.runs_dir, steps=a.steps, seed=seed, profile=a.profile)
+            ok, reason = diagnose(findings, c.expected, c.also)
+            t[0] += ok
+            t[1] += 1
+            tag = f"{n} (seed {seed})" if len(seeds) > 1 else n
+            print(f"{'PASS' if ok else 'FAIL'}  {tag:<26} expected={c.expected or 'nothing':<26} {reason}")
     (bp, bn), (hp, hn) = tally["bug"], tally["healthy"]
+    unit = f" (cases x {len(seeds)} seeds)" if len(seeds) > 1 else ""
     print(
-        f"\nbugs caught as the top finding, no unexplained warnings: {bp}/{bn}"
-        f"\nhealthy controls with no warnings: {hp}/{hn}"
-        f"\n{bp + hp}/{bn + hn} cases passed under strict scoring" + (f"; {len(skipped)} skipped" if skipped else "")
+        f"\nbugs caught as the top finding, no unexplained warnings: {bp}/{bn}{unit}"
+        f"\nhealthy controls with no warnings: {hp}/{hn}{unit}"
+        f"\n{bp + hp}/{bn + hn} passed under strict scoring"
+        + (f" with profile={a.profile}" if a.profile else "")
+        + (f"; {len(skipped)} skipped" if skipped else "")
     )
     return 0 if bp + hp == bn + hn else 1
 
@@ -316,6 +322,10 @@ def main(argv=None) -> int:
     z.add_argument("cases", nargs="*")
     z.add_argument("--steps", type=int, default=200)
     z.add_argument("--runs-dir", default="runs/zoo")
+    z.add_argument("--seeds", type=int, default=1, help="run each case with seeds 0..N-1 (default 1)")
+    z.add_argument(
+        "--profile", choices=["light", "standard", "full"], help="record with this capture profile (default: the zoo's)"
+    )
     z.set_defaults(fn=_cmd_zoo)
 
     d = sub.add_parser("diff", help="compare two checkpoints (files, or run@step snapshots)")
