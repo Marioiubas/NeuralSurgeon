@@ -143,6 +143,7 @@ class ExperimentResult:
         return min(ok, key=lambda k: ok[k])
 
     def table(self) -> str:
+        """Text table comparing every variant with the baseline."""
         name = {"eval": "eval", "tail": "tail loss", "final": "final loss", "mean": "mean loss"}[self.metric]
         lines = [
             f"steps {self.start}..{self.start + self.horizon - 1}, {len(self.seeds)} seed(s), "
@@ -172,6 +173,7 @@ class ExperimentResult:
         return self.table()
 
     def to_dict(self) -> dict:
+        """JSON-ready dict of the experiment and its results."""
         return {
             "start": self.start,
             "horizon": self.horizon,

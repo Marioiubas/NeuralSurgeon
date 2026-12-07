@@ -9,6 +9,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - The UI server requires a token (printed URL, cookie, `Authorization: Token …` header). `--token`, `$NEURALSURGEON_TOKEN` and `--no-token` control it. See [SECURITY.md](SECURITY.md).
 
 ### Added
+- `docs/API.md`: API reference generated from the docstrings by `tools/gen_api.py`; a test fails when it is out of date.
 - `torch.compile` support: compiled models record under their eager parameter names and, by default, with parameter-level statistics only, which keeps the compiled graph free of breaks. Activations on request with `capture=`.
 - Tested on the oldest supported versions (torch 2.1, NumPy 1.24, pyarrow 14) and on Python 3.13 in CI.
 - Code quality: ruff lint and format, mypy (`check_untyped_defs`), `py.typed`, coverage with an 85% floor, all in CI.

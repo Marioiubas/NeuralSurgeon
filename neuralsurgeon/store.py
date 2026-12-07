@@ -337,10 +337,12 @@ class Run:
     # -- basic accessors -----------------------------------------------------
     @property
     def name(self) -> str:
+        """Run name from meta.json, else the directory name."""
         return self.meta.get("name", self.path.name)
 
     @property
     def num_steps(self) -> int:
+        """Number of recorded steps (last recorded step + 1)."""
         return int(np.max(self.steps_col)) + 1 if len(self.steps_col) else int(self.meta.get("steps", 0))
 
     # A parameter name has several rows (grad, weight, update, opt) and a module
@@ -348,6 +350,12 @@ class Run:
     _KIND_PREF = ("act", "grad", "weight", "update", "opt", "act_grad")
 
     def tensor(self, name_or_id: str | int, kind: str | None = None) -> TensorInfo:
+        """Look up a tensor by id or name.
+
+        A name can have several kinds (grad, weight, update, opt, act, act_grad);
+        pass `kind` to choose one, otherwise the first available kind is used.
+        Raises KeyError if nothing matches.
+        """
         if isinstance(name_or_id, (int, np.integer)):
             return self.tensors[int(name_or_id)]
         if kind is not None:
@@ -359,9 +367,14 @@ class Run:
         raise KeyError(name_or_id)
 
     def tensors_of_kind(self, kind: str) -> list[TensorInfo]:
+        """All tensors of one kind, in model order."""
         return sorted((t for t in self.tensors if t.kind == kind), key=lambda t: t.order)
 
     def series(self, tensor: str | int, stat: str, kind: str | None = None) -> tuple[np.ndarray, np.ndarray]:
+        """`(steps, values)` of one statistic for one tensor, sorted by step.
+
+        `stat` is a name from `STAT_NAMES`, e.g. "rms" or "absmax".
+        """
         tid = self.tensor(tensor, kind).id
         m = self.tensor_col == tid
         steps = self.steps_col[m]
@@ -388,9 +401,14 @@ class Run:
         return ts, steps, mat
 
     def scalar(self, key: str) -> tuple[np.ndarray, np.ndarray]:
+        """`(steps, values)` of a logged scalar such as "loss" or "lr"; empty arrays if never logged."""
         return self.scalars.get(key, (np.zeros(0, np.int32), np.zeros(0)))
 
     def hist(self, tensor: str | int, step: int | None = None, kind: str | None = None) -> dict:
+        """Log-magnitude histograms of a tensor: `{"edges", "steps", "counts"}`.
+
+        With `step`, only the last histogram recorded at or before that step is returned.
+        """
         if self._hist_table is None:
             self._hist_table = _read_parts(self.path / "hist")
         t = self._hist_table
@@ -431,10 +449,12 @@ class Run:
         return r
 
     def label(self, tensor: str | int) -> str:
+        """Display label: the tensor name, with its module type when known."""
         t = self.tensor(tensor)
         return f"{t.name} ({t.module_type})" if t.module_type and t.module_type != "param" else t.name
 
     def snapshots(self) -> list[int]:
+        """Steps that have a saved snapshot, ascending."""
         d = self.path / "snapshots"
         return sorted(int(f.stem.split("-")[1]) for f in d.glob("step-*.pt")) if d.exists() else []
 
@@ -493,11 +513,16 @@ class Run:
         return safe_load(files[0], trust=trust) if files else None
 
     def findings(self) -> list[dict]:
+        """Findings saved by the last `analyze` (findings.json); empty if none."""
         f = self.path / "findings.json"
         return json.loads(f.read_text()) if f.exists() else []
 
 
 def list_runs(root: str | os.PathLike) -> list[Path]:
+    """Run directories under `root` (or `root` itself if it is a run), newest first.
+
+    Includes ranks of distributed runs and replays.
+    """
     root = Path(root)
     if (root / "meta.json").exists():
         return [root]

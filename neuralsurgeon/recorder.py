@@ -48,6 +48,7 @@ class NonFiniteError(RuntimeError):
 
 
 def current() -> Session | None:
+    """The innermost open session (this thread's first, then any), or None."""
     st = _thread_stack()
     if st:
         return st[-1]
@@ -305,6 +306,7 @@ class Session:
 
     # ------------------------------------------------------------------ setup
     def start(self) -> Session:
+        """Install hooks and begin recording. Returns self; `with` calls this for you."""
         self._writer = RunWriter(self.path, flush_every=self.flush_every, on_flush=self._write_live_meta)
         self._t0 = time.time()
         from .surgery import Surgeon
@@ -359,6 +361,10 @@ class Session:
         return self
 
     def close(self, exc: BaseException | None = None) -> None:
+        """Remove hooks, flush data, write meta.json and run the analysis.
+
+        Idempotent. `exc` records why training stopped, if it crashed.
+        """
         if self._closed:
             return
         self._closed = True

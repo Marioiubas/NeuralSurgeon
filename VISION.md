@@ -213,12 +213,18 @@ Design rules:
 import neuralsurgeon as ns
 
 # 1. Watch
-with ns.inspect(model, optimizer=opt, run="gpt-small-lr3e-4",
-                capture=ns.Capture(tier0=True, sample_every=100, blackbox_steps=8),
-                snapshot_every=1000):
+with ns.inspect(
+    model,
+    optimizer=opt,
+    run="gpt-small-lr3e-4",
+    capture=ns.Capture(tier0=True, sample_every=100, blackbox_steps=8),
+    snapshot_every=1000,
+):
     for batch in loader:
         loss = model(batch).loss
-        loss.backward(); opt.step(); opt.zero_grad()
+        loss.backward()
+        opt.step()
+        opt.zero_grad()
 
 # 2. Query
 run = ns.open("runs/gpt-small-lr3e-4")
@@ -231,7 +237,10 @@ trace = run.replay(step=bad.step, capture="full")
 
 # 4. Diff
 d = ns.diff("ckpt_10k.pt", "ckpt_20k.pt", probe=val_loader)
-d.summary(); d.flipped_examples(); d.cka()
+d.summary()
+d.flipped_examples()
+d.cka()
+
 
 # 5. Custom detector
 @ns.detector(severity="warning")

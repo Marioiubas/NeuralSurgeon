@@ -61,6 +61,7 @@ You can add your own detector:
 ```python
 import neuralsurgeon as ns
 
+
 @ns.detector(severity="warning")
 def residual_growth(run):
     steps, rms = run.series("blocks.11", "rms")
@@ -144,10 +145,12 @@ It uses only the standard library and speaks JSON-RPC over stdio. Run ids are re
 ```python
 # Lightning
 from neuralsurgeon.integrations.lightning import NeuralSurgeonCallback
+
 trainer = L.Trainer(callbacks=[NeuralSurgeonCallback()])
 
 # Hugging Face transformers.Trainer
 from neuralsurgeon.integrations.huggingface import NeuralSurgeonCallback
+
 trainer = Trainer(model=model, args=args, train_dataset=ds, callbacks=[NeuralSurgeonCallback()])
 ```
 
@@ -211,9 +214,9 @@ When a NaN/Inf first appears, the inputs of the last `blackbox_steps` steps (4 b
 
 ```python
 run = ns.open("runs/my-run")
-bb = run.blackbox()                    # {"step", "where", "batches": [{"step", "args", "kwargs"}], ...}
-run.snapshots()                        # [1000, 2000, 3000]
-run.load_snapshot(2500, model=model, optimizers=opt)   # loads step 2000 + RNG state
+bb = run.blackbox()  # {"step", "where", "batches": [{"step", "args", "kwargs"}], ...}
+run.snapshots()  # [1000, 2000, 3000]
+run.load_snapshot(2500, model=model, optimizers=opt)  # loads step 2000 + RNG state
 ```
 
 - **Schedulers and scalers:** pass `inspect(..., state={"sched": scheduler, "scaler": scaler})` so snapshots include LR schedulers, AMP grad scalers and anything else with `state_dict()`. Pass the same dict to `load_snapshot(state=...)` or `Replay(state=...)`.
@@ -229,11 +232,14 @@ With snapshots, NeuralSurgeon can rewind training. You give it one training step
 def train_step(model, opt, batch):
     x, y = batch
     loss = F.cross_entropy(model(x), y)
-    opt.zero_grad(); loss.backward(); opt.step()
+    opt.zero_grad()
+    loss.backward()
+    opt.step()
     return loss
 
+
 rp = ns.Replay("runs/my-run", model, opt, train_step, batch_at=lambda k: dataset[k])
-bad = rp.bisect()                                   # binary search over snapshots, then step by step
+bad = rp.bisect()  # binary search over snapshots, then step by step
 # BisectResult(step=15, last_good_snapshot=12, ...)
 fix = rp.run(bad.last_good_snapshot + 1, bad.step + 50, changes={"lr": 0.1})
 clip = rp.run(bad.last_good_snapshot + 1, bad.step + 50, changes={"clip_grad_norm": 1.0})
@@ -250,8 +256,7 @@ print(ns.timetravel.compare(fix, clip))
 `ns.experiment` runs several arms from one snapshot over the same batches, next to an unchanged control, and compares them seed by seed:
 
 ```python
-res = ns.experiment(rp, {"lr/10": {"lr_scale": 0.1}, "clip 1": {"clip_grad_norm": 1.0}},
-                    start=1, horizon=30)
+res = ns.experiment(rp, {"lr/10": {"lr_scale": 0.1}, "clip 1": {"clip_grad_norm": 1.0}}, start=1, horizon=30)
 print(res)
 ```
 
@@ -294,7 +299,7 @@ neuralsurgeon surgery runs/my-run stop                                          
 ```
 
 ```python
-ns.surgery.send("runs/my-run", {"op": "lr", "value": 1e-4})   # from any process
+ns.surgery.send("runs/my-run", {"op": "lr", "value": 1e-4})  # from any process
 session.surgeon.apply({"op": "freeze", "params": ["backbone"]})  # in process, between steps
 ```
 
@@ -344,29 +349,39 @@ Inputs can be modules, state dicts, `.pt` files (raw state dicts or dicts with a
 
 ## Python API
 
+The full reference, generated from the docstrings, is in [docs/API.md](docs/API.md).
+
 ```python
 import neuralsurgeon as ns
 
-with ns.inspect(model, opt, run="gpt-small", runs_dir="runs",
-                profile="standard", # light | standard | full: defaults for the arguments below
-                stats_every=1,      # record tensor stats every N steps
-                hist_every=50,      # log-scale histograms every N steps
-                weight_every=10,    # weights + Adam state every N steps
-                update_every=10,    # update/weight ratio every N steps
-                capture=("act", "act_grad", "grad", "weight", "update", "opt"),
-                halt_on_nonfinite=False,
-                blackbox_steps=4,   # inputs kept for the black box
-                snapshot_every=None) as session:
+with ns.inspect(
+    model,
+    opt,
+    run="gpt-small",
+    runs_dir="runs",
+    profile="standard",  # light | standard | full: defaults for the arguments below
+    stats_every=1,  # record tensor stats every N steps
+    hist_every=50,  # log-scale histograms every N steps
+    weight_every=10,  # weights + Adam state every N steps
+    update_every=10,  # update/weight ratio every N steps
+    capture=("act", "act_grad", "grad", "weight", "update", "opt"),
+    halt_on_nonfinite=False,
+    blackbox_steps=4,  # inputs kept for the black box
+    snapshot_every=None,
+) as session:
     for batch in loader:
-        loss = criterion(model(x), y)     # the loss is captured from the tensor you call backward() on
-        ns.log(acc=acc)                   # log any other scalars (ns.log(loss=...) takes precedence)
-        loss.backward(); opt.step(); opt.zero_grad()
+        loss = criterion(model(x), y)  # the loss is captured from the tensor you call backward() on
+        ns.log(acc=acc)  # log any other scalars (ns.log(loss=...) takes precedence)
+        loss.backward()
+        opt.step()
+        opt.zero_grad()
 
 run = ns.open("runs/gpt-small")
 run.findings()
-run.series("blocks.3.mlp.fc2.weight", "rms", kind="grad")   # kind: act, act_grad, grad, weight, update, opt
-tensors, steps, matrix = run.matrix("grad", "rms")   # layer x step
-run.scalar("loss"); run.hist("blocks.3.mlp", step=500)
+run.series("blocks.3.mlp.fc2.weight", "rms", kind="grad")  # kind: act, act_grad, grad, weight, update, opt
+tensors, steps, matrix = run.matrix("grad", "rms")  # layer x step
+run.scalar("loss")
+run.hist("blocks.3.mlp", step=500)
 ```
 
 - **Profiles** set defaults; any argument you pass explicitly wins.

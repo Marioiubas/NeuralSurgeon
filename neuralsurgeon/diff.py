@@ -103,17 +103,21 @@ class DiffReport:
     missing_in_a: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
+        """JSON-ready dict (non-finite numbers become None)."""
         return _clean(asdict(self))
 
     def save(self, path: str | Path) -> Path:
+        """Write the report as JSON to `path` and return it."""
         path = Path(path)
         path.write_text(json.dumps(self.to_dict(), indent=1))
         return path
 
     def most_changed(self, n: int = 10) -> list[ParamDiff]:
+        """The `n` parameters with the largest relative change."""
         return sorted(self.params, key=lambda p: -(p.rel_change if math.isfinite(p.rel_change) else 1e30))[:n]
 
     def summary(self, top: int = 10) -> str:
+        """Human-readable text report listing the `top` most-changed parameters."""
         lines = [f"diff {self.a}  ->  {self.b}"]
         if self.missing_in_a or self.missing_in_b:
             lines.append(f"  parameters only in A: {len(self.missing_in_b)}, only in B: {len(self.missing_in_a)}")

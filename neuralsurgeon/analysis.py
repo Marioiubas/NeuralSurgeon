@@ -35,6 +35,7 @@ class Finding:
     actions: list[dict] = field(default_factory=list)
 
     def to_dict(self) -> dict:
+        """JSON-ready dict, with a stable `id` built from detector, location and step."""
         d = asdict(self)
         d["id"] = f"{self.detector}:{self.location or ''}:{self.step if self.step is not None else ''}"
         return d
@@ -1095,6 +1096,10 @@ _PRIORITY = {
 
 
 def analyze(path: str | Path, write: bool = True) -> list[dict]:
+    """Run every detector over a recorded run and return its findings, most severe first.
+
+    With `write`, the findings are also saved to the run's findings.json.
+    """
     full = Run(path)
     bad = full.first_nonfinite_step()
     # Other detectors only look at the run before the first NaN/Inf: after it,

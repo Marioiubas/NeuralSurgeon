@@ -128,6 +128,14 @@ def _loss_value(out) -> float | None:
 
 
 class Replay:
+    """Re-run a recorded training run from its snapshots.
+
+    `model` and `optimizers` are fresh instances of the ones recorded;
+    `train_step(model, optimizer, batch)` performs one optimizer step, and
+    `batch_at(step)` returns the batch that step used. Snapshots are loaded
+    with PyTorch's weights-only loader unless `trust=True`.
+    """
+
     def __init__(
         self,
         run: str | Path | Run,
