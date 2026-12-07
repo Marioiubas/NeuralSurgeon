@@ -114,7 +114,7 @@ jobs:
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
             fetch -q --depth=1 "https://github.com/${{ github.repository }}" "${{ github.sha }}"
           git checkout -q FETCH_HEAD
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - working-directory: ui
