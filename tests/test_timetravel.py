@@ -87,7 +87,9 @@ def test_verify_and_bisect_reporting(runs):
     wrong = ns.Replay(path, model, opt, train_step, lambda s: (x0 * 0, y0))
     v2 = wrong.verify(1, 10)
     assert v2.status == "diverged" and v2.first_mismatch == 1
-    b2 = wrong.bisect(record=False)
+    with pytest.raises(ns.ReplayMismatchError, match="batch_at"):
+        wrong.bisect(record=False)
+    b2 = wrong.bisect(record=False, precheck=False)
     assert not b2.reproduced and b2.step is None and any("did not reproduce" in n for n in b2.notes)
 
     # a predicate that needs the loss: snapshots can't be judged, replay from the start
@@ -188,3 +190,14 @@ def test_server_lists_replays(runs):
     assert rep["replay"]["changes"] and len(rep["loss"]["steps"]) == 3  # start..stop inclusive
     child = app.run({"id": rep["id"]})
     assert child["parent"] == "ok"
+
+
+def test_replay_example_runs(tmp_path):
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    ex = Path(__file__).parent.parent / "examples" / "replay.py"
+    out = subprocess.run([sys.executable, str(ex)], cwd=tmp_path, capture_output=True, text=True, timeout=300)
+    assert out.returncode == 0, out.stderr
+    assert "VerifyResult(exact" in out.stdout and "first bad step" in out.stdout and "all finite: True" in out.stdout

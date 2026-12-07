@@ -263,7 +263,14 @@ run.load_snapshot(2500, model=model, optimizers=opt)  # loads step 2000 + RNG st
 
 ## Time travel: replay, bisect, what-if
 
-With snapshots, NeuralSurgeon can rewind training. You give it one training step and a way to get the batch for step *k*:
+With snapshots, NeuralSurgeon can rewind training. You give it one training step and a way to get the batch for step *k*. [`examples/replay.py`](examples/replay.py) runs all of this end to end.
+
+The contract:
+
+- **Snapshots are opt-in:** record with `inspect(..., snapshot_every=N)`. A snapshot at step *k* holds the state after step *k*.
+- **Steps are 0-based:** the first `optimizer.step()` is step 0, and `batch_at(k)` returns the batch step *k* used.
+- **`train_step` does what the loop did.** `bisect()` first replays one step and raises `ReplayMismatchError` if its loss differs from the recording, so wrong data fails loudly instead of giving a wrong answer.
+- **Runs recorded through the Lightning or Hugging Face integrations cannot be replayed:** the Trainer owns the loop, so there is no `train_step` to call.
 
 ```python
 def train_step(model, opt, batch):
@@ -275,7 +282,11 @@ def train_step(model, opt, batch):
     return loss
 
 
-rp = ns.Replay("runs/my-run", model, opt, train_step, batch_at=lambda k: dataset[k])
+def batch_at(k):  # the batch step k used (an unshuffled loader here)
+    return dataset[k * bs : (k + 1) * bs]
+
+
+rp = ns.Replay("runs/my-run", model, opt, train_step, batch_at)
 bad = rp.bisect()  # binary search over snapshots, then step by step
 # BisectResult(step=15, last_good_snapshot=12, ...)
 fix = rp.run(bad.last_good_snapshot + 1, bad.step + 50, changes={"lr": 0.1})

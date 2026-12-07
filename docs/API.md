@@ -267,7 +267,7 @@ Replay steps start..stop (inclusive). Steps between the snapshot and
 `start` are fast-forwarded without recording. Surgery done during the
 original run is applied again at the same steps.
 
-#### `.bisect(is_bad: 'BadFn' = default_is_bad, *, until: 'int | None' = None, record: 'bool' = True, strategy: 'str' = 'binary') -> 'BisectResult'`
+#### `.bisect(is_bad: 'BadFn' = default_is_bad, *, until: 'int | None' = None, record: 'bool' = True, strategy: 'str' = 'binary', precheck: 'bool' = True) -> 'BisectResult'`
 
 Find the first step after which `is_bad(model, optimizer, loss)` holds.
 
@@ -283,6 +283,12 @@ snapshot (``monotone``) and whether the failure reproduced at all
 not return the original batches can make it vanish on replay. A
 predicate that returns None for ``loss=None`` (it needs a loss to
 decide) makes bisect replay from the earliest snapshot instead.
+
+Before replaying, bisect replays the first step after the last good
+snapshot and compares its loss with the recording (``precheck``);
+if they differ by more than 0.1%, ``batch_at`` or ``train_step`` does
+not reproduce the run, and it raises `ReplayMismatchError` rather
+than search with the wrong data.
 
 #### `.verify(start: 'int', stop: 'int', *, rtol: 'float' = 0.0, atol: 'float' = 0.0) -> 'VerifyResult'`
 

@@ -10,7 +10,7 @@ loop gets its data:
         optimizer.zero_grad(); loss.backward(); optimizer.step()
         return loss
 
-    def batch_at(step):                         # the batch that step `step` used
+    def batch_at(step):                         # the batch step `step` used (0-based)
         return dataset[step * bs:(step + 1) * bs]
 
     rp = ns.Replay("runs/my-run", model, opt, train_step, batch_at)
@@ -18,10 +18,13 @@ loop gets its data:
     trace = rp.run(bad.step, bad.step, hist_every=1)              # full detail of that step
     fix = rp.run(bad.step - 50, bad.step + 50, changes={"lr": 1e-4})  # counterfactual
 
-Snapshots come from ``inspect(..., snapshot_every=N)``. A snapshot at step k
+Snapshots are opt-in: they come from ``inspect(..., snapshot_every=N)``. Steps
+are 0-based (the first ``optimizer.step()`` is step 0). A snapshot at step k
 holds the state *after* step k, including RNG state, so replaying steps
 k+1, k+2, ... reproduces the original run exactly as long as ``batch_at`` is
 deterministic (or draws from the restored RNG in the same order as the loop).
+Runs recorded through the Lightning or Hugging Face integrations cannot be
+replayed: the Trainer owns the loop. See examples/replay.py.
 """
 
 from __future__ import annotations
@@ -50,6 +53,11 @@ def default_is_bad(model: nn.Module, optimizers, loss: float | None) -> bool:
         return True
     with torch.no_grad():
         return any(not bool(torch.isfinite(p).all()) for p in model.parameters())
+
+
+class ReplayMismatchError(RuntimeError):
+    """Replaying a recorded step gave a different loss than the recording:
+    ``batch_at`` or ``train_step`` does not reproduce the original run."""
 
 
 @dataclass
@@ -284,7 +292,13 @@ class Replay:
     run = run_steps
 
     def bisect(
-        self, is_bad: BadFn = default_is_bad, *, until: int | None = None, record: bool = True, strategy: str = "binary"
+        self,
+        is_bad: BadFn = default_is_bad,
+        *,
+        until: int | None = None,
+        record: bool = True,
+        strategy: str = "binary",
+        precheck: bool = True,
     ) -> BisectResult:
         """Find the first step after which `is_bad(model, optimizer, loss)` holds.
 
@@ -300,6 +314,12 @@ class Replay:
         not return the original batches can make it vanish on replay. A
         predicate that returns None for ``loss=None`` (it needs a loss to
         decide) makes bisect replay from the earliest snapshot instead.
+
+        Before replaying, bisect replays the first step after the last good
+        snapshot and compares its loss with the recording (``precheck``);
+        if they differ by more than 0.1%, ``batch_at`` or ``train_step`` does
+        not reproduce the run, and it raises `ReplayMismatchError` rather
+        than search with the wrong data.
         """
         snaps = self.snapshots
         checked = 0
@@ -380,6 +400,16 @@ class Replay:
                 interval=(good + 1, end),
                 notes=[*notes, "nothing to replay after the last good snapshot"],
             )
+        if precheck:
+            v = self.verify(good + 1, good + 1, rtol=1e-3, atol=1e-6)
+            if v.status == "diverged":
+                k = good + 1
+                raise ReplayMismatchError(
+                    f"replaying step {k} from snapshot {good} gave loss {v.replayed.get(k)!r}, but the run recorded "
+                    f"{v.recorded.get(k)!r}. batch_at({k}) must return the batch that step {k} used (steps are "
+                    "0-based: the first optimizer step is step 0), and train_step must match the training loop. "
+                    "Pass precheck=False to bisect anyway."
+                )
         res = self.run_steps(good + 1, end, record=record, is_bad=is_bad, name=f"bisect-{good + 1}-{end}")
         reproduced = res.went_bad_at is not None
         if not reproduced:

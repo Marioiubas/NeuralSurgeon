@@ -12,7 +12,7 @@ from .diff import DiffReport, diff
 from .experiment import ExperimentResult, experiment
 from .recorder import NonFiniteError, Session, StopTraining, current, inspect, log, step
 from .store import Run, UnsupportedFormatError, list_runs
-from .timetravel import BisectResult, Replay, VerifyResult
+from .timetravel import BisectResult, Replay, ReplayMismatchError, VerifyResult
 
 __version__ = "0.1.0"
 
@@ -42,6 +42,7 @@ __all__ = [
     "Replay",
     "BisectResult",
     "VerifyResult",
+    "ReplayMismatchError",
     "experiment",
     "ExperimentResult",
     "StopTraining",
