@@ -1,8 +1,12 @@
 name: CI
 
 on:
+  # pushes to main and the agent branches; other branches are tested through their PR,
+  # so a branch with an open PR does not run twice
   push:
+    branches: [main, "claude/**"]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -29,23 +33,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install ruff==0.17.6
-      - name: Ruff lint
-        run: ruff check neuralsurgeon tests benchmarks examples
-      - name: Ruff format
-        run: ruff format --check neuralsurgeon tests benchmarks examples
-      - name: Type check
+      - name: Install (ruff and mypy versions come from the dev extra)
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -e . mypy
-          mypy
+          pip install -e ".[dev]"
+      - name: Ruff lint
+        run: ruff check neuralsurgeon tests benchmarks examples tools
+      - name: Ruff format
+        run: ruff format --check neuralsurgeon tests benchmarks examples tools
+      - name: Type check
+        run: mypy
 
   python:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       matrix:
-        python: ["3.10", "3.12", "3.13"]
+        python: ["3.10", "3.11", "3.12", "3.13"]
     steps:
       # actions/checkout does not support SHA-256 repositories yet, so fetch by hand.
       - name: Checkout

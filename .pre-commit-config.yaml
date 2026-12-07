@@ -1,7 +1,15 @@
+# Ruff is pinned once, in pyproject.toml's dev extra; these hooks use that install
+# (pip install -e ".[dev]") so local runs, pre-commit and CI agree on the version.
 repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+  - repo: local
     hooks:
       - id: ruff
-        args: [--fix]
+        name: ruff check
+        entry: ruff check --fix
+        language: system
+        types_or: [python, pyi]
       - id: ruff-format
+        name: ruff format
+        entry: ruff format
+        language: system
+        types_or: [python, pyi]

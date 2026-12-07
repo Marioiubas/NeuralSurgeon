@@ -17,6 +17,7 @@ from __future__ import annotations
 import itertools
 import json
 import os
+import warnings
 from datetime import timedelta
 from pathlib import Path
 
@@ -57,6 +58,7 @@ class DistContext:
         self._next_seq = 0  # next command to read
         self._pub_seq = 0  # next command to publish (rank 0)
         self.pending: list[dict] = []
+        self.problem: str | None = None  # why this rank records without coordination
 
     # ------------------------------------------------------------ joining
     def join(self) -> None:
@@ -104,6 +106,7 @@ def setup(runs_dir: Path, name: str, slug: str) -> tuple[Path | None, str, DistC
     store = _store()
     prefix = f"neuralsurgeon/s{n}"
     group = None
+    problem = None
     if store is not None:
         if rank == 0:
             group = runs_dir / slug
@@ -118,11 +121,21 @@ def setup(runs_dir: Path, name: str, slug: str) -> tuple[Path | None, str, DistC
                 store.wait([f"{prefix}/group"], timedelta(seconds=_JOIN_TIMEOUT))
                 info = json.loads(store.get(f"{prefix}/group"))
                 group, name = Path(info["path"]), info["name"]
-            except Exception:
-                store = None  # rank 0 isn't recording: record alone, without coordination
+            except Exception as e:
+                # Rank 0 isn't recording, or this process opened a different number of
+                # sessions than rank 0 did (the key prefix counts them). Record alone.
+                store = None
+                problem = (
+                    f"rank {rank}: rank 0 did not publish session {n} ({prefix}/group) within "
+                    f"{_JOIN_TIMEOUT:g}s ({type(e).__name__}). Either rank 0 is not recording, or the ranks "
+                    "opened different numbers of sessions; this rank records alone, without "
+                    "group directory or synchronized surgery."
+                )
+                warnings.warn(problem, stacklevel=3)
     if group is None:
         group = runs_dir / slug
     ctx = DistContext(rank, ws, store, prefix)
+    ctx.problem = problem
     return group / f"rank-{rank}", name, ctx
 
 

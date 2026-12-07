@@ -357,6 +357,8 @@ class Session:
         )
         if self.dist is not None:
             self.dist.join()
+            if self.dist.problem:
+                self._writer.add_event(0, "distributed", problem=self.dist.problem)
         model = self.model
 
         if self.capture & {"act", "act_grad"}:

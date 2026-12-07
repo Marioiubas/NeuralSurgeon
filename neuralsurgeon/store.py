@@ -132,14 +132,17 @@ class RunWriter:
             + sum(h[2].nbytes + 8 for h in batch[3])
             + 32 * len(batch[4])
         )
-        if self.pending_bytes + size > self.max_pending_bytes and size > 0:
+        with self._lock:
+            pending = self.pending_bytes
+        if pending + size > self.max_pending_bytes and size > 0:
             self.dropped["batches"] += 1
             self.dropped["steps"] += nsteps
             self.dropped["bytes"] += size
             last = int(batch[0][-1][0]) if batch[0] else -1
             self.add_event(last, "dropped_records", **self.dropped)
             return
-        self.pending_bytes += size
+        with self._lock:  # the writer thread decrements it
+            self.pending_bytes += size
         self._q.put((batch, size))
 
     def close(self) -> None:
@@ -159,7 +162,8 @@ class RunWriter:
             except Exception as e:  # never take the training loop down
                 print(f"[neuralsurgeon] failed to write data: {e!r}")
             finally:
-                self.pending_bytes -= size
+                with self._lock:
+                    self.pending_bytes -= size
 
     @staticmethod
     def _write(table, path: Path) -> None:

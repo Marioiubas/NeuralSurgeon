@@ -9,7 +9,7 @@ import torch
 from torch import nn
 
 import neuralsurgeon as ns
-from neuralsurgeon.store import FORMAT_VERSION, UnsupportedFormatError, atomic_write
+from neuralsurgeon.store import FORMAT_VERSION, RunWriter, UnsupportedFormatError, atomic_write
 
 
 def _record(runs, steps=8, sched=False, **kw):
@@ -97,3 +97,12 @@ def test_snapshot_without_state_sidecar_falls_back(runs):
     assert snap["step"] < snaps[-1]
     # without state= the newest snapshot is still used
     assert run.load_snapshot(model=model, optimizers=opt)["step"] == snaps[-1]
+
+
+def test_writer_pending_bytes_returns_to_zero(tmp_path):
+    w = RunWriter(tmp_path / "r", flush_every=1)
+    for step in range(200):
+        w.add_stats(step, np.arange(50), np.ones((50, 12)))
+        w.end_step()
+    w.close()
+    assert w.pending_bytes == 0

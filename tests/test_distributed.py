@@ -105,3 +105,34 @@ def test_surgery_refused_when_only_rank0_records(tmp_path):
     out = list((group / "rank-0" / "control" / "outbox").glob("*.json"))
     res = json.loads(out[0].read_text())
     assert res["ok"] is False and "only 1 of 2 ranks" in res["message"]
+
+
+class _SilentStore:
+    """A store on which rank 0 never publishes the session key."""
+
+    def wait(self, keys, timeout):
+        raise RuntimeError("Socket Timeout")
+
+    def add(self, key, n):
+        return 0
+
+
+def test_rank_that_cannot_join_warns_and_records_event(tmp_path, monkeypatch):
+    from neuralsurgeon import distributed as D
+
+    monkeypatch.setattr(D, "world", lambda: (1, 2))
+    monkeypatch.setattr(D, "_store", lambda: _SilentStore())
+    model = mlp()
+    opt = torch.optim.SGD(model.parameters(), 0.1)
+    x, y = _data()
+    with (
+        pytest.warns(UserWarning, match="different numbers of sessions"),
+        ns.inspect(model, opt, run="dp", runs_dir=tmp_path, verbose=False, analyze=False) as s,
+    ):
+        loss = F.cross_entropy(model(x[:32]), y[:32])
+        loss.backward()
+        opt.step()
+    run = ns.open(s.path)
+    assert s.path.name == "rank-1" and run.meta["coordinated"] is False
+    ev = [e for e in run.events if e["type"] == "distributed"]
+    assert len(ev) == 1 and "records alone" in ev[0]["problem"]

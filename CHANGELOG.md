@@ -32,11 +32,13 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - CI builds the wheel and sdist and smoke-tests the installed package.
 
 ### Changed
+- CI: pushes run only on `main` and agent branches (other branches are tested through their PR), Python 3.11 joins the matrix, and ruff and mypy are installed from the `dev` extra so ruff is pinned in one place (pre-commit uses the same install).
 - README leads with a one-minute `check` tour and an accurate status; experimental areas (live surgery, `experiment()`, DDP recording, memory forecast, MCP surgery) are labelled in the README, VISION and API reference. VISION states which phase gates are unmet. A test keeps the README detector table in sync with the detectors.
 - Recording steps are cheaper on CPU: dead-unit counting uses `amax` (5–50× faster per activation, no transposed copy for conv maps) and the Adam eps statistic counts instead of building float copies (about 1.6× faster). Results are unchanged. Steps that record nothing skip the parameter loops and the eval-mode/missing-gradient checks.
 - `frac_zero` is computed only for activations and parameter gradients, the kinds that show it. Weights, updates, Adam state and activation gradients skip the `count_nonzero` and read NaN. `standard` steps are about 8–11% faster on CPU ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
 
 ### Fixed
+- Distributed: a rank that cannot find rank 0's session (rank 0 not recording, or the ranks opened different numbers of sessions) now warns and logs a `distributed` event instead of silently recording alone. The writer's pending-bytes counter is updated under a lock.
 - `loss_at_chance` no longer fires on regression or binary losses that happen to settle near ln(outputs).
 - `activation_growth` treated the logits as a hidden layer when another head ran after them; layers shaped like the model output are now skipped as logits too.
 - Detector crashes carry `evidence.detector_error`, so tools can tell them from ordinary info findings.
