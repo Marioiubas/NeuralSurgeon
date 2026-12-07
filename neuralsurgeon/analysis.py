@@ -1,0 +1,659 @@
+"""Diagnosis engine: detectors that turn recorded statistics into findings."""
+
+from __future__ import annotations
+
+import json
+import math
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any, Callable
+
+import numpy as np
+
+from .store import Run
+
+SEVERITY_RANK = {"info": 0, "warning": 1, "error": 2}
+
+
+@dataclass
+class Finding:
+    detector: str
+    severity: str  # info | warning | error
+    title: str
+    summary: str = ""
+    step: int | None = None  # onset step
+    location: str | None = None  # module / parameter where it starts
+    layers: list[str] = field(default_factory=list)  # other affected tensors
+    evidence: dict[str, Any] = field(default_factory=dict)
+    causes: list[str] = field(default_factory=list)
+    fixes: list[str] = field(default_factory=list)
+    confidence: str = "high"
+    kind: str | None = None  # tensor kind for the UI (act, grad, ...)
+    stat: str | None = None  # stat for the UI to show
+
+    def to_dict(self) -> dict:
+        d = asdict(self)
+        d["id"] = f"{self.detector}:{self.location or ''}:{self.step if self.step is not None else ''}"
+        return d
+
+
+DetectorFn = Callable[[Run], "list[Finding] | Finding | None"]
+_REGISTRY: dict[str, DetectorFn] = {}
+
+
+def detector(fn: DetectorFn | None = None, *, name: str | None = None, severity: str = "warning"):
+    """Register a detector. It receives a :class:`Run` and returns findings.
+
+    It may return a Finding, a list of them, None, or a string (the title of
+    a finding with the given severity)::
+
+        @neuralsurgeon.detector(severity="warning")
+        def residual_growth(run):
+            steps, rms = run.series("blocks.11", "rms")
+            if rms[-1] > 10 * rms[0]:
+                return "Residual stream RMS grew more than 10x"
+    """
+
+    def wrap(f: DetectorFn) -> DetectorFn:
+        dname = name or f.__name__
+
+        def run_it(run: Run):
+            out = f(run)
+            if isinstance(out, str):
+                return [Finding(dname, severity, out)]
+            if out is True:
+                return [Finding(dname, severity, dname.replace("_", " "))]
+            return out
+
+        _REGISTRY[dname] = run_it
+        return f
+
+    return wrap(fn) if fn is not None else wrap
+
+
+def detectors() -> list[str]:
+    return list(_REGISTRY)
+
+
+# --------------------------------------------------------------------------
+# helpers
+# --------------------------------------------------------------------------
+
+_KIND_RANK = {"act": 0, "loss": 1, "act_grad": 2, "grad": 3, "update": 4, "weight": 5, "opt": 6}
+
+
+def execution_rank(kind: str, order: int) -> tuple[int, int]:
+    """Sort key that follows execution order within one step:
+    forward (by depth), loss, backward (reverse depth), optimizer update."""
+    r = _KIND_RANK.get(kind, 9)
+    return (r, -order if kind in ("act_grad", "grad") else order)
+
+
+def _log10(a: np.ndarray) -> np.ndarray:
+    with np.errstate(divide="ignore", invalid="ignore"):
+        out = np.log10(a.astype(np.float64))
+    out[~np.isfinite(out)] = np.nan
+    return out
+
+
+def _rolling_median(x: np.ndarray, w: int) -> np.ndarray:
+    """Median of the previous w values (excluding the current one)."""
+    out = np.full(len(x), np.nan)
+    for i in range(1, len(x)):
+        seg = x[max(0, i - w) : i]
+        seg = seg[np.isfinite(seg)]
+        if len(seg):
+            out[i] = np.median(seg)
+    return out
+
+
+def _tail(a: np.ndarray, frac: float = 0.25) -> np.ndarray:
+    n = max(1, int(math.ceil(len(a) * frac)))
+    return a[-n:]
+
+
+def _fmt(v: float) -> str:
+    if v is None or not np.isfinite(v):
+        return str(v)
+    if v == 0:
+        return "0"
+    if abs(v) >= 1e4 or abs(v) < 1e-3:
+        return f"{v:.2e}"
+    return f"{v:.4g}"
+
+
+def _is_matrix(t) -> bool:
+    return len(t.shape) >= 2
+
+
+# --------------------------------------------------------------------------
+# built-in detectors
+# --------------------------------------------------------------------------
+
+
+@detector(name="nonfinite")
+def _nonfinite(run: Run):
+    run = getattr(run, "full", run)
+    bad_rows = np.nonzero(run.stat_cols["frac_nonfinite"] > 0)[0]
+    ls, lv = run.scalar("loss")
+    loss_bad = ls[~np.isfinite(lv)]
+    first_t = int(run.steps_col[bad_rows].min()) if len(bad_rows) else None
+    first_l = int(loss_bad.min()) if len(loss_bad) else None
+    cands = [s for s in (first_t, first_l) if s is not None]
+    if not cands:
+        return None
+    step = min(cands)
+
+    rows = bad_rows[run.steps_col[bad_rows] == step]
+    entries = [(run.tensors[int(run.tensor_col[r])], float(run.stat_cols["frac_nonfinite"][r])) for r in rows]
+    if first_l == step:
+        entries.append((None, 1.0))  # the loss itself
+    entries.sort(key=lambda e: execution_rank("loss", 0) if e[0] is None else execution_rank(e[0].kind, e[0].order))
+    origin, frac = entries[0]
+
+    if origin is None:
+        loc, kind = "loss", "loss"
+        causes = [
+            "The loss function produced NaN/Inf from finite model outputs: log(0), division by zero, "
+            "or sqrt of a negative number",
+            "Invalid targets (labels out of range, NaN in the data)",
+        ]
+        fixes = ["Add an epsilon inside log/div in the loss, or use a numerically stable built-in "
+                 "(F.cross_entropy, F.binary_cross_entropy_with_logits, logsumexp)",
+                 "Check the batch's targets at this step"]
+    else:
+        loc, kind = origin.name, origin.kind
+        causes, fixes = {
+            "act": (
+                ["An operation inside this module overflowed (exp, pow, division, large matmul)",
+                 "The module's input was already huge: activations grew over previous steps",
+                 "Weights became non-finite after an optimizer update (check the update kind)"],
+                ["Look at this module's activation absmax in the steps before",
+                 "Lower the learning rate or clip gradients", "Normalize inputs / add LayerNorm"],
+            ),
+            "act_grad": (
+                ["Backward of a non-differentiable point (sqrt(0), log(0), division by ~0)",
+                 "Gradient overflow in low precision (fp16)"],
+                ["Add epsilons to sqrt/log/div", "Use bf16 or a gradient scaler in mixed precision"],
+            ),
+            "grad": (
+                ["Gradient overflow for this parameter", "Backward of a non-differentiable point"],
+                ["Clip gradients (torch.nn.utils.clip_grad_norm_)", "Lower the learning rate"],
+            ),
+        }.get(kind, (["Optimizer update produced non-finite weights"], ["Lower the learning rate", "Clip gradients"]))
+
+    label = loc if origin is None else run.label(origin.id)
+    evidence: dict[str, Any] = {"nonfinite_fraction": frac, "tensors_affected": len(entries)}
+    if origin is not None:
+        s, a = run.series(origin.id, "absmax")
+        prior = a[(s < step) & np.isfinite(a)]
+        if len(prior) >= 2 and prior[0] > 0:
+            evidence["absmax_growth_before"] = float(prior[-1] / prior[0])
+            if prior[-1] / prior[0] > 100:
+                causes.insert(0, f"Values in '{origin.name}' grew {_fmt(prior[-1] / prior[0])}x before "
+                                 "going non-finite: instability built up gradually")
+    return Finding(
+        "nonfinite",
+        "error",
+        f"NaN/Inf first appears in {kind} of '{label}'",
+        summary=f"At step {step}, the earliest non-finite value in execution order is in the "
+        f"{kind} of '{label}'. {len(entries)} tensors were non-finite at that step.",
+        step=step,
+        location=loc,
+        layers=[e[0].name for e in entries[1:12] if e[0] is not None],
+        evidence=evidence,
+        causes=causes,
+        fixes=fixes,
+        kind=None if origin is None else origin.kind,
+        stat="frac_nonfinite",
+    )
+
+
+@detector(name="exploding_gradients")
+def _exploding(run: Run):
+    steps, gn = run.scalar("grad_norm")
+    if len(gn) < 12:
+        return None
+    lg = _log10(gn)
+    base = _rolling_median(lg, 20)
+    jump = lg - base
+    warm = 5
+    idx = np.nonzero((jump > 1.5) & (np.arange(len(lg)) >= warm))[0]
+    growth = None
+    fin = lg[np.isfinite(lg)]
+    if len(fin) >= 10:
+        head, tail = np.median(fin[: max(3, len(fin) // 10)]), np.median(fin[-max(3, len(fin) // 10):])
+        growth = tail - head
+    if len(idx) == 0 and not (growth is not None and growth > 3):
+        return None
+    if len(idx):
+        onset = int(steps[idx[0]])
+        factor = float(10 ** jump[idx[0]])
+        title = f"Gradient norm spiked {_fmt(factor)}x above its recent baseline"
+    else:
+        # sustained growth: onset where it first exceeds 10x the starting level
+        start = np.nanmedian(lg[: max(3, len(lg) // 10)])
+        over = np.nonzero(lg > start + 1)[0]
+        onset = int(steps[over[0]]) if len(over) else int(steps[0])
+        factor = float(10**growth)
+        title = f"Gradient norm grew {_fmt(factor)}x over the run"
+
+    # localize: per-parameter onset of its own jump
+    best = None
+    for t in run.tensors_of_kind("grad"):
+        s, r = run.series(t.id, "rms")
+        if len(r) < 8:
+            continue
+        lr_ = _log10(r)
+        j = lr_ - _rolling_median(lr_, 20)
+        hit = np.nonzero((j > 1.0) & (np.arange(len(j)) >= warm))[0]
+        if len(hit) == 0:
+            continue
+        cand = (int(s[hit[0]]), -float(j[hit[0]]), t.order, t.name)
+        if best is None or cand < best:
+            best = cand
+    loc = best[3] if best else None
+    if best is not None:
+        onset = min(onset, best[0])
+    went_bad = getattr(run, "full", run).first_nonfinite_step()
+    severe = factor > 1e3 or (went_bad is not None and went_bad >= onset)
+    return Finding(
+        "exploding_gradients",
+        "error" if severe else "warning",
+        title,
+        summary=(f"Starting at step {onset}" + (f", first in '{loc}'" if loc else "") + ". "
+                 + (f"The run went non-finite at step {went_bad}." if went_bad is not None and went_bad >= onset
+                    else "Exploding gradients usually come before a loss spike or NaNs.")),
+        step=onset,
+        location=loc,
+        evidence={"factor": factor, "grad_norm_at_onset": float(gn[np.searchsorted(steps, onset)])
+                  if onset in steps else None},
+        causes=["Learning rate too high (or warmup too short)",
+                "Missing normalization or residual scaling in deep networks",
+                "A bad batch (outliers, wrong labels)"],
+        fixes=["Clip gradients: torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)",
+               "Lower the learning rate or lengthen warmup",
+               "Add normalization (LayerNorm/BatchNorm) near the origin layer"],
+        confidence="high" if len(idx) else "medium",
+        kind="grad",
+        stat="rms",
+    )
+
+
+@detector(name="vanishing_gradients")
+def _vanishing(run: Run):
+    ts = [t for t in run.tensors_of_kind("grad") if _is_matrix(t) and t.order < 10**6]
+    if len(ts) < 3:
+        return None
+    med = []
+    for t in ts:
+        _, r = run.series(t.id, "rms")
+        r = r[np.isfinite(r)]
+        if len(r) == 0:
+            return None
+        med.append(float(np.median(_tail(r, 0.5))))
+    med = np.array(med)
+    k = max(1, len(ts) // 3)
+    early, late = med[:k], med[-k:]
+    if np.max(late) <= 0:
+        return None
+    ratio = float(np.max(early) / np.max(late)) if np.max(early) > 0 else 0.0
+    if ratio >= 1e-3:
+        return None
+    # where does the biggest drop between neighbouring layers happen?
+    with np.errstate(divide="ignore"):
+        lm = np.log10(np.maximum(med, 1e-30))
+    drops = lm[1:] - lm[:-1]  # positive = grows toward the output
+    j = int(np.argmax(drops))
+    dead = []
+    for a in run.tensors_of_kind("act"):
+        _, d = run.series(a.id, "dead_frac")
+        d = d[np.isfinite(d)]
+        if len(d) and np.median(_tail(d)) > 0.8:
+            dead.append(a.name)
+    title = f"Gradients vanish toward the input: early layers get {_fmt(ratio)}x the gradient of late layers"
+    causes = ["Saturating activations (sigmoid/tanh) in a deep stack",
+              "Poor initialization for the depth (weights too small)",
+              "No residual connections or normalization"]
+    if dead:
+        title = f"Gradients are blocked before reaching early layers (dead units in '{dead[0]}')"
+        causes.insert(0, f"Dead ReLU units in {', '.join(repr(d) for d in dead)} pass no gradient backward")
+    return Finding(
+        "vanishing_gradients",
+        "error" if ratio < 1e-5 else "warning",
+        title,
+        summary=f"Median gradient RMS falls from {_fmt(med[-1])} at '{ts[-1].name}' to {_fmt(med[0])} at "
+        f"'{ts[0].name}'. The steepest drop is between '{ts[j].name}' and '{ts[j + 1].name}'.",
+        step=None,
+        location=ts[j].name,
+        layers=[t.name for t in ts[:k]],
+        evidence={"ratio_early_to_late": ratio, "grad_rms_by_depth": {t.name: float(m) for t, m in zip(ts, med)}},
+        causes=causes,
+        fixes=["Use ReLU/GELU instead of sigmoid/tanh in hidden layers",
+               "Use Kaiming/Xavier initialization matched to the activation",
+               "Add residual connections or normalization layers"],
+        kind="grad",
+        stat="rms",
+    )
+
+
+@detector(name="dead_units")
+def _dead(run: Run):
+    out = []
+    for t in run.tensors_of_kind("act"):
+        s, d = run.series(t.id, "dead_frac")
+        ok = np.isfinite(d)
+        if ok.sum() < 3:
+            continue
+        s, d = s[ok], d[ok]
+        level = float(np.median(_tail(d)))
+        if level < 0.4:
+            continue
+        above = np.nonzero(d >= min(0.4, level))[0]
+        onset = int(s[above[0]]) if len(above) else int(s[0])
+        out.append(
+            Finding(
+                "dead_units",
+                "error" if level > 0.8 else "warning",
+                f"{level:.0%} of units in '{run.label(t.id)}' are dead",
+                summary=f"These {t.module_type} units output zero (never positive) for every input in the batch. "
+                "Dead units get no gradient and do not recover.",
+                step=onset,
+                location=t.name,
+                evidence={"dead_fraction": level, "dead_fraction_first": float(d[0])},
+                causes=["Learning rate too high: large updates push pre-activations negative",
+                        "Large negative bias, or bad initialization",
+                        "Inputs not normalized"],
+                fixes=["Lower the learning rate", "Use LeakyReLU/GELU instead of ReLU",
+                       "Use Kaiming initialization; add BatchNorm/LayerNorm before the activation"],
+                kind="act",
+                stat="dead_frac",
+            )
+        )
+    return out
+
+
+@detector(name="saturation")
+def _saturation(run: Run):
+    out = []
+    for t in run.tensors_of_kind("act"):
+        s, d = run.series(t.id, "sat_frac")
+        ok = np.isfinite(d)
+        if ok.sum() < 3:
+            continue
+        level = float(np.median(_tail(d[ok])))
+        if level < 0.5:
+            continue
+        out.append(
+            Finding(
+                "saturation",
+                "warning",
+                f"{level:.0%} of '{run.label(t.id)}' outputs are saturated",
+                summary="Saturated sigmoid/tanh outputs have near-zero derivatives, which blocks gradient flow.",
+                step=int(s[ok][0]),
+                location=t.name,
+                evidence={"saturated_fraction": level},
+                causes=["Pre-activations too large (initialization or input scale)", "Learning rate too high"],
+                fixes=["Normalize the input of this activation", "Use ReLU/GELU in hidden layers",
+                       "Use Xavier initialization for tanh/sigmoid"],
+                kind="act",
+                stat="sat_frac",
+            )
+        )
+    return out
+
+
+def _event_finding(run: Run, type_: str) -> dict | None:
+    for e in run.events:
+        if e["type"] == type_:
+            return e
+    return None
+
+
+@detector(name="grads_not_cleared")
+def _zero_grad(run: Run):
+    e = _event_finding(run, "grads_not_cleared")
+    if not e or e.get("count", 1) < 2:
+        return None
+    return Finding(
+        "grads_not_cleared",
+        "error",
+        "Gradients are never cleared between optimizer steps (missing zero_grad)",
+        summary=f"On {e.get('count')} steps, starting at step {e['step']}, backward() added to gradients left over "
+        "from the previous step. Gradients pile up and updates grow every step.",
+        step=e["step"],
+        location=e.get("param"),
+        evidence={"steps_affected": e.get("count")},
+        causes=["optimizer.zero_grad() (or model.zero_grad()) is not called each iteration"],
+        fixes=["Call optimizer.zero_grad(set_to_none=True) before loss.backward() each iteration",
+               "If you accumulate gradients on purpose, zero them after each optimizer.step()"],
+    )
+
+
+@detector(name="eval_mode_during_training")
+def _eval_mode(run: Run):
+    e = _event_finding(run, "eval_mode_during_training")
+    if not e:
+        return None
+    mod = e.get("module", "<root>")
+    return Finding(
+        "eval_mode_during_training",
+        "error",
+        "Optimizer steps run while the model is in eval mode",
+        summary=f"At step {e['step']} ({e.get('count')} steps in total), '{mod}' was in eval mode during "
+        "optimizer.step(). Dropout is off and BatchNorm uses frozen running stats, so the model trains "
+        "differently from what you intend.",
+        step=e["step"],
+        location=mod,
+        layers=e.get("modules", []),
+        evidence={"steps_affected": e.get("count")},
+        causes=["model.eval() was called for validation and model.train() was not called afterwards"],
+        fixes=["Call model.train() at the start of each training epoch/iteration"],
+    )
+
+
+@detector(name="params_without_grad")
+def _no_grad(run: Run):
+    e = _event_finding(run, "params_without_grad")
+    if not e:
+        return None
+    params = e.get("params", [])
+    return Finding(
+        "params_without_grad",
+        "warning",
+        f"{e.get('count_params', len(params))} parameter(s) in the optimizer never receive a gradient",
+        summary="These parameters require grad but their .grad is None at optimizer.step(). "
+        "They are not being trained.",
+        step=e["step"],
+        location=params[0] if params else None,
+        layers=params[:20],
+        causes=["The module is not used in forward()",
+                "The computation graph is cut (.detach(), .item(), torch.no_grad(), numpy round-trip)",
+                "They should have been frozen (requires_grad=False) and left out of the optimizer"],
+        fixes=["Check forward() for detach()/no_grad around this module",
+               "Remove unused parameters from the optimizer or set requires_grad=False"],
+    )
+
+
+@detector(name="loss_dynamics")
+def _loss(run: Run):
+    steps, loss = run.scalar("loss")
+    ok = np.isfinite(loss)
+    steps, loss = steps[ok], loss[ok]
+    if len(loss) < 20:
+        return None
+    out = []
+    med = _rolling_median(loss, 50)
+    mad = np.array([np.nan] + [np.median(np.abs(loss[max(0, i - 50): i] - med[i])) for i in range(1, len(loss))])
+    with np.errstate(divide="ignore", invalid="ignore"):
+        z = (loss - med) / (1.4826 * mad + 1e-12)
+    spikes = np.nonzero((z > 10) & (loss > 2 * med) & (np.arange(len(loss)) >= 10))[0]
+    if len(spikes):
+        i = spikes[0]
+        out.append(Finding(
+            "loss_dynamics", "warning",
+            f"Loss spike at step {int(steps[i])}: {_fmt(loss[i])} vs recent median {_fmt(med[i])}",
+            summary=f"{len(spikes)} spike(s) in total.",
+            step=int(steps[i]),
+            evidence={"loss": float(loss[i]), "median": float(med[i]), "spikes": int(len(spikes))},
+            causes=["Learning rate too high", "A bad or unusual batch", "Gradient explosion in one layer"],
+            fixes=["Check the gradient-norm chart at this step", "Clip gradients", "Inspect this step's batch"],
+            stat="loss",
+        ))
+    n = max(5, len(loss) // 10)
+    first, last = float(np.median(loss[:n])), float(np.median(loss[-n:]))
+    best = float(np.min(np.convolve(loss, np.ones(n) / n, mode="valid")))
+    if last > 1.5 * best and last > first:
+        out.append(Finding(
+            "loss_dynamics", "warning",
+            "Loss is diverging",
+            summary=f"Smoothed loss reached {_fmt(best)} but ended at {_fmt(last)}, above where it started ({_fmt(first)}).",
+            step=int(steps[int(np.argmin(np.convolve(loss, np.ones(n) / n, mode='valid')))]),
+            causes=["Learning rate too high for this stage of training", "Instability building up (see gradient findings)"],
+            fixes=["Lower the learning rate or use a decay schedule", "Clip gradients"],
+            stat="loss",
+        ))
+    elif len(loss) >= 100 and last >= 0.98 * first:
+        out.append(Finding(
+            "loss_dynamics", "info",
+            "Loss is not decreasing",
+            summary=f"Median loss went from {_fmt(first)} to {_fmt(last)} over {len(loss)} steps.",
+            confidence="medium",
+            causes=["Learning rate too low or too high", "Gradients not reaching parameters (see other findings)",
+                    "Labels and inputs misaligned"],
+            fixes=["Try to overfit a single batch first", "Sweep the learning rate"],
+            stat="loss",
+        ))
+    return out
+
+
+@detector(name="update_ratio")
+def _update_ratio(run: Run):
+    hot = []
+    for t in run.tensors_of_kind("update"):
+        if not _is_matrix(t):
+            continue
+        s, r = run.series(t.id, "update_ratio")
+        r = r[np.isfinite(r)]
+        if len(r) < 3:
+            continue
+        level = float(np.median(r))
+        if level > 0.1:
+            hot.append((level, t))
+    if not hot:
+        return None
+    hot.sort(key=lambda x: -x[0])
+    level, t = hot[0]
+    n = len(hot)
+    return Finding(
+        "update_ratio", "warning",
+        (f"Each step changes '{t.name}' by {_fmt(level)}x its norm"
+         + (f" ({n} weight matrices above 0.1x)" if n > 1 else "")),
+        summary="A healthy update-to-weight ratio is usually around 1e-3 per step. Much larger means the "
+        "learning rate is too high for these parameters.",
+        location=t.name,
+        layers=[h[1].name for h in hot[1:]],
+        evidence={"median_update_ratio": {h[1].name: h[0] for h in hot}},
+        causes=["Learning rate too high"],
+        fixes=["Lower the learning rate (or use a per-layer learning rate)", "Use warmup"],
+        kind="update",
+        stat="update_ratio",
+    )
+
+
+@detector(name="adam_eps")
+def _adam_eps(run: Run):
+    out = []
+    for t in run.tensors_of_kind("opt"):
+        if not _is_matrix(t):
+            continue
+        s, e = run.series(t.id, "eps_frac")
+        e = e[np.isfinite(e)]
+        if len(e) < 2:
+            continue
+        level = float(np.median(_tail(e, 0.5)))
+        if level > 0.5:
+            out.append(Finding(
+                "adam_eps", "warning",
+                f"Adam's eps dominates the update for {level:.0%} of '{t.name}'",
+                summary="For these elements sqrt(v) is below 10x eps, so the effective step is scaled down "
+                "by eps: the layer learns far slower than the learning rate suggests.",
+                step=int(s[0]),
+                location=t.name,
+                evidence={"eps_dominated_fraction": level},
+                causes=["Gradients for this layer are tiny (vanishing gradients, loss scaled down)",
+                        "eps too large for the gradient scale"],
+                fixes=["Fix gradient flow to this layer first", "Lower eps (e.g. 1e-8 → 1e-10)"],
+                confidence="medium",
+                kind="opt",
+                stat="eps_frac",
+            ))
+    return out
+
+
+# --------------------------------------------------------------------------
+# entry points
+# --------------------------------------------------------------------------
+
+
+# Code bugs and NaN origins first: they explain most of the other findings.
+_PRIORITY = {"grads_not_cleared": 0, "eval_mode_during_training": 0, "params_without_grad": 0,
+             "nonfinite": 1, "exploding_gradients": 1}
+
+
+def analyze(path: str | Path, write: bool = True) -> list[dict]:
+    full = Run(path)
+    bad = full.first_nonfinite_step()
+    # Other detectors only look at the run before the first NaN/Inf: after it,
+    # every statistic is garbage and would produce misleading findings.
+    run = full.until(bad) if bad is not None else full
+    run.full = full
+    findings: list[Finding] = []
+    for name, fn in _REGISTRY.items():
+        try:
+            res = fn(run)
+        except Exception as e:  # a broken detector must not hide the others
+            res = [Finding(name, "info", f"Detector '{name}' failed: {e!r}", confidence="low")]
+        if res is None:
+            continue
+        if isinstance(res, Finding):
+            res = [res]
+        findings.extend(res)
+    findings.sort(key=lambda f: (-SEVERITY_RANK.get(f.severity, 0), _PRIORITY.get(f.detector, 2),
+                                 f.step if f.step is not None else 10**12))
+    out = [f.to_dict() for f in findings]
+    if write:
+        (Path(path) / "findings.json").write_text(json.dumps(out, indent=1, default=_jd))
+    return out
+
+
+def _jd(o):
+    if isinstance(o, (np.floating, float)):
+        f = float(o)
+        return f if math.isfinite(f) else None
+    if isinstance(o, np.integer):
+        return int(o)
+    return str(o)
+
+
+_ICON = {"error": "✖", "warning": "⚠", "info": "ℹ"}
+
+
+def format_findings(findings: list[dict], header: str | None = None) -> str:
+    lines = []
+    if header:
+        lines.append(header)
+    if not findings:
+        lines.append("  ✔ no problems found")
+        return "\n".join(lines)
+    for f in findings:
+        where = []
+        if f.get("step") is not None:
+            where.append(f"step {f['step']}")
+        if f.get("location"):
+            where.append(f["location"])
+        lines.append(f"  {_ICON.get(f['severity'], '-')} [{f['severity']}] {f['title']}"
+                     + (f"  ({', '.join(where)})" if where else ""))
+        if f.get("fixes"):
+            lines.append(f"      try: {f['fixes'][0]}")
+    return "\n".join(lines)

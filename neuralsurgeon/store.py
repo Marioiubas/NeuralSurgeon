@@ -1,0 +1,332 @@
+"""Run store: an append-only directory of Parquet and JSON files.
+
+Layout of a run directory::
+
+    meta.json         run name, creation time, config, model summary
+    tensors.json      [{id, name, kind, module, module_type, order, shape}]
+    stats/*.parquet   long format: step, tensor, <one column per stat>
+    hist/*.parquet    step, tensor, counts (list<float32>), sampled steps only
+    scalars/*.parquet step, key, value (loss, lr, user-logged values)
+    events.jsonl      discrete events (mode problems, uncleared grads, ...)
+    findings.json     output of the diagnosis engine
+
+The format is documented so other tools and frameworks can read or write it.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import queue
+import threading
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from ._stats import HIST_BINS, STAT_NAMES, hist_edges
+
+FORMAT_VERSION = 1
+
+
+def _stats_schema() -> pa.Schema:
+    fields = [pa.field("step", pa.int32()), pa.field("tensor", pa.int32())]
+    fields += [pa.field(n, pa.float32()) for n in STAT_NAMES]
+    return pa.schema(fields)
+
+
+class RunWriter:
+    """Buffers rows and writes Parquet parts from a background thread."""
+
+    def __init__(self, path: str | os.PathLike, flush_every: int = 200):
+        self.path = Path(path)
+        for sub in ("stats", "hist", "scalars"):
+            (self.path / sub).mkdir(parents=True, exist_ok=True)
+        self.flush_every = flush_every
+        self._stats_steps: list[np.ndarray] = []
+        self._stats_tensors: list[np.ndarray] = []
+        self._stats_values: list[np.ndarray] = []
+        self._hist: list[tuple[int, int, np.ndarray]] = []
+        self._scalars: list[tuple[int, str, float]] = []
+        self._pending_steps = 0
+        self._part = 0
+        self._q: queue.Queue = queue.Queue()
+        self._thread = threading.Thread(target=self._worker, name="neuralsurgeon-writer", daemon=True)
+        self._thread.start()
+        self._events = open(self.path / "events.jsonl", "a", buffering=1)
+        self._lock = threading.Lock()
+
+    # -- writing -----------------------------------------------------------
+    def write_json(self, name: str, obj: Any) -> None:
+        tmp = self.path / (name + ".tmp")
+        tmp.write_text(json.dumps(obj, indent=1, default=_json_default))
+        tmp.replace(self.path / name)
+
+    def add_stats(self, step: int, tensor_ids: np.ndarray, values: np.ndarray) -> None:
+        with self._lock:
+            self._stats_steps.append(np.full(len(tensor_ids), step, dtype=np.int32))
+            self._stats_tensors.append(tensor_ids.astype(np.int32))
+            self._stats_values.append(values.astype(np.float32))
+
+    def add_hist(self, step: int, tensor_id: int, counts: np.ndarray) -> None:
+        with self._lock:
+            self._hist.append((step, tensor_id, counts.astype(np.float32)))
+
+    def add_scalar(self, step: int, key: str, value: float) -> None:
+        with self._lock:
+            self._scalars.append((step, key, float(value)))
+
+    def add_event(self, step: int, type_: str, **data: Any) -> None:
+        rec = {"step": step, "type": type_, "time": time.time(), **data}
+        self._events.write(json.dumps(rec, default=_json_default) + "\n")
+
+    def end_step(self) -> None:
+        self._pending_steps += 1
+        if self._pending_steps >= self.flush_every:
+            self.flush()
+
+    def flush(self) -> None:
+        with self._lock:
+            batch = (
+                self._stats_steps,
+                self._stats_tensors,
+                self._stats_values,
+                self._hist,
+                self._scalars,
+                self._part,
+            )
+            self._stats_steps, self._stats_tensors, self._stats_values = [], [], []
+            self._hist, self._scalars = [], []
+            self._part += 1
+            self._pending_steps = 0
+        self._q.put(batch)
+
+    def close(self) -> None:
+        self.flush()
+        self._q.put(None)
+        self._thread.join()
+        self._events.close()
+
+    def _worker(self) -> None:
+        while True:
+            item = self._q.get()
+            if item is None:
+                return
+            try:
+                self._write_batch(*item)
+            except Exception as e:  # never take the training loop down
+                print(f"[neuralsurgeon] failed to write data: {e!r}")
+
+    def _write_batch(self, steps, tensors, values, hist, scalars, part) -> None:
+        name = f"part-{part:05d}.parquet"
+        if steps:
+            v = np.concatenate(values)
+            cols = {"step": np.concatenate(steps), "tensor": np.concatenate(tensors)}
+            for i, n in enumerate(STAT_NAMES):
+                cols[n] = v[:, i]
+            pq.write_table(pa.table(cols, schema=_stats_schema()), self.path / "stats" / name)
+        if hist:
+            t = pa.table(
+                {
+                    "step": pa.array([h[0] for h in hist], pa.int32()),
+                    "tensor": pa.array([h[1] for h in hist], pa.int32()),
+                    "counts": pa.array([h[2].tolist() for h in hist], pa.list_(pa.float32(), HIST_BINS)),
+                }
+            )
+            pq.write_table(t, self.path / "hist" / name)
+        if scalars:
+            t = pa.table(
+                {
+                    "step": pa.array([s[0] for s in scalars], pa.int32()),
+                    "key": pa.array([s[1] for s in scalars], pa.string()),
+                    "value": pa.array([s[2] for s in scalars], pa.float64()),
+                }
+            )
+            pq.write_table(t, self.path / "scalars" / name)
+
+
+def _json_default(o: Any) -> Any:
+    if isinstance(o, (np.integer,)):
+        return int(o)
+    if isinstance(o, (np.floating,)):
+        f = float(o)
+        return f if np.isfinite(f) else None
+    if isinstance(o, np.ndarray):
+        return o.tolist()
+    if isinstance(o, Path):
+        return str(o)
+    return str(o)
+
+
+# ---------------------------------------------------------------------------
+# Reading
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class TensorInfo:
+    id: int
+    name: str
+    kind: str
+    module: str
+    module_type: str
+    order: int
+    shape: list[int] = field(default_factory=list)
+
+
+def _read_parts(folder: Path) -> pa.Table | None:
+    files = sorted(folder.glob("*.parquet")) if folder.exists() else []
+    if not files:
+        return None
+    return pa.concat_tables([pq.read_table(f) for f in files])
+
+
+class Run:
+    """Read-only view of a run directory. Loads everything into numpy."""
+
+    def __init__(self, path: str | os.PathLike):
+        self.path = Path(path)
+        if not (self.path / "meta.json").exists():
+            raise FileNotFoundError(f"not a NeuralSurgeon run: {self.path}")
+        self.meta: dict = json.loads((self.path / "meta.json").read_text())
+        tinfo = json.loads((self.path / "tensors.json").read_text()) if (self.path / "tensors.json").exists() else []
+        self.tensors: list[TensorInfo] = [TensorInfo(**t) for t in tinfo]
+        self._by_name = {t.name: t for t in self.tensors}
+
+        st = _read_parts(self.path / "stats")
+        if st is None:
+            self.steps_col = np.zeros(0, np.int32)
+            self.tensor_col = np.zeros(0, np.int32)
+            self.stat_cols = {n: np.zeros(0, np.float32) for n in STAT_NAMES}
+        else:
+            self.steps_col = st.column("step").to_numpy()
+            self.tensor_col = st.column("tensor").to_numpy()
+            self.stat_cols = {n: st.column(n).to_numpy(zero_copy_only=False) for n in STAT_NAMES}
+
+        sc = _read_parts(self.path / "scalars")
+        self.scalars: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+        if sc is not None:
+            steps = sc.column("step").to_numpy()
+            keys = np.array(sc.column("key").to_pylist())
+            vals = sc.column("value").to_numpy()
+            for k in np.unique(keys):
+                m = keys == k
+                order = np.argsort(steps[m], kind="stable")
+                self.scalars[str(k)] = (steps[m][order], vals[m][order])
+
+        self.events: list[dict] = []
+        ev = self.path / "events.jsonl"
+        if ev.exists():
+            for line in ev.read_text().splitlines():
+                if line.strip():
+                    self.events.append(json.loads(line))
+
+        self._hist_table = None
+
+    # -- basic accessors -----------------------------------------------------
+    @property
+    def name(self) -> str:
+        return self.meta.get("name", self.path.name)
+
+    @property
+    def num_steps(self) -> int:
+        return int(self.steps_col.max()) + 1 if len(self.steps_col) else int(self.meta.get("steps", 0))
+
+    def tensor(self, name_or_id: str | int) -> TensorInfo:
+        if isinstance(name_or_id, int):
+            return self.tensors[name_or_id]
+        return self._by_name[name_or_id]
+
+    def tensors_of_kind(self, kind: str) -> list[TensorInfo]:
+        return sorted((t for t in self.tensors if t.kind == kind), key=lambda t: t.order)
+
+    def series(self, tensor: str | int, stat: str) -> tuple[np.ndarray, np.ndarray]:
+        tid = self.tensor(tensor).id
+        m = self.tensor_col == tid
+        steps = self.steps_col[m]
+        vals = self.stat_cols[stat][m]
+        order = np.argsort(steps, kind="stable")
+        return steps[order], vals[order]
+
+    def matrix(self, kind: str, stat: str) -> tuple[list[TensorInfo], np.ndarray, np.ndarray]:
+        """(tensors, steps, values[tensor, step]) with NaN where not recorded."""
+        ts = self.tensors_of_kind(kind)
+        if not ts:
+            return ts, np.zeros(0, np.int32), np.zeros((0, 0), np.float32)
+        ids = np.array([t.id for t in ts])
+        row_of = np.full(len(self.tensors), -1)
+        row_of[ids] = np.arange(len(ids))
+        m = np.isin(self.tensor_col, ids)
+        steps = np.unique(self.steps_col[m])
+        col_of = {s: i for i, s in enumerate(steps)}
+        mat = np.full((len(ts), len(steps)), np.nan, np.float32)
+        rows = row_of[self.tensor_col[m]]
+        cols = np.searchsorted(steps, self.steps_col[m])
+        mat[rows, cols] = self.stat_cols[stat][m]
+        del col_of
+        return ts, steps, mat
+
+    def scalar(self, key: str) -> tuple[np.ndarray, np.ndarray]:
+        return self.scalars.get(key, (np.zeros(0, np.int32), np.zeros(0)))
+
+    def hist(self, tensor: str | int, step: int | None = None) -> dict:
+        if self._hist_table is None:
+            self._hist_table = _read_parts(self.path / "hist")
+        t = self._hist_table
+        tid = self.tensor(tensor).id
+        if t is None:
+            return {"edges": hist_edges(), "steps": [], "counts": []}
+        tens = t.column("tensor").to_numpy()
+        steps = t.column("step").to_numpy()
+        m = np.nonzero(tens == tid)[0]
+        if step is not None and len(m):
+            # nearest sampled step at or before `step`
+            cand = m[steps[m] <= step]
+            m = cand[-1:] if len(cand) else m[:1]
+        counts = t.column("counts").take(pa.array(m)).to_pylist()
+        return {"edges": hist_edges(), "steps": steps[m].tolist(), "counts": counts}
+
+    def first_nonfinite_step(self) -> int | None:
+        """First step with a NaN/Inf in any tensor or in the loss."""
+        cands = []
+        bad = self.stat_cols["frac_nonfinite"] > 0
+        if bad.any():
+            cands.append(int(self.steps_col[bad].min()))
+        ls, lv = self.scalar("loss")
+        if len(lv) and not np.isfinite(lv).all():
+            cands.append(int(ls[~np.isfinite(lv)].min()))
+        return min(cands) if cands else None
+
+    def until(self, step: int) -> "Run":
+        """A copy holding only steps before `step` (used to ignore the
+        aftermath of a NaN when diagnosing other problems)."""
+        import copy
+
+        r = copy.copy(self)
+        m = self.steps_col < step
+        r.steps_col, r.tensor_col = self.steps_col[m], self.tensor_col[m]
+        r.stat_cols = {k: v[m] for k, v in self.stat_cols.items()}
+        r.scalars = {k: (s[s < step], v[s < step]) for k, (s, v) in self.scalars.items()}
+        return r
+
+    def label(self, tensor: str | int) -> str:
+        t = self.tensor(tensor)
+        return f"{t.name} ({t.module_type})" if t.module_type and t.module_type != "param" else t.name
+
+    def findings(self) -> list[dict]:
+        f = self.path / "findings.json"
+        return json.loads(f.read_text()) if f.exists() else []
+
+
+def list_runs(root: str | os.PathLike) -> list[Path]:
+    root = Path(root)
+    if (root / "meta.json").exists():
+        return [root]
+    if not root.exists():
+        return []
+    runs = [p.parent for pat in ("*/meta.json", "*/*/meta.json") for p in root.glob(pat)]
+    return sorted(runs, key=lambda p: p.stat().st_mtime, reverse=True)

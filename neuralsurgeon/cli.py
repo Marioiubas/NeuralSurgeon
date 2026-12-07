@@ -1,0 +1,187 @@
+"""Command line: neuralsurgeon open | analyze | check | zoo | ls"""
+
+from __future__ import annotations
+
+import argparse
+import gc
+import json
+import os
+import runpy
+import sys
+from pathlib import Path
+
+from .analysis import SEVERITY_RANK, analyze, format_findings
+from .store import list_runs
+
+
+def _cmd_open(a):
+    from .server import serve
+
+    serve(a.path, host=a.host, port=a.port, open_browser=not a.no_browser)
+
+
+def _cmd_analyze(a):
+    findings = analyze(a.run)
+    if a.json:
+        print(json.dumps(findings, indent=1))
+    else:
+        print(format_findings(findings, header=f"{a.run}:"))
+    return _exit_code(findings, a.fail_on)
+
+
+def _cmd_ls(a):
+    for p in list_runs(a.path):
+        meta = json.loads((p / "meta.json").read_text())
+        f = json.loads((p / "findings.json").read_text()) if (p / "findings.json").exists() else []
+        n = {s: sum(x["severity"] == s for x in f) for s in ("error", "warning")}
+        print(f"{p}  steps={meta.get('steps')}  errors={n['error']}  warnings={n['warning']}")
+
+
+def _exit_code(findings, fail_on: str) -> int:
+    if fail_on == "never":
+        return 0
+    lvl = SEVERITY_RANK[fail_on]
+    return 1 if any(SEVERITY_RANK.get(f["severity"], 0) >= lvl for f in findings) else 0
+
+
+def _find_root_module(opt):
+    """The largest nn.Module that owns this optimizer's parameters."""
+    from torch import nn
+
+    import warnings
+
+    ids = {id(p) for g in opt.param_groups for p in g["params"]}
+    best, best_n = None, -1
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")  # isinstance() on some lazy objects warns
+        modules = []
+        for obj in gc.get_objects():
+            try:
+                if isinstance(obj, nn.Module):
+                    modules.append(obj)
+            except Exception:
+                continue
+    for obj in modules:
+        params = list(obj.parameters())
+        if not params or not any(id(p) in ids for p in params):
+            continue
+        n = sum(p.numel() for p in params)
+        if n > best_n:
+            best, best_n = obj, n
+    return best
+
+
+def _cmd_check(a):
+    """Run a training script for a few steps with every detector on."""
+    import torch
+    from torch.optim.optimizer import register_optimizer_step_pre_hook
+
+    from .recorder import Session, _MaxStepsReached
+
+    state: dict = {"session": None}
+
+    def attach(opt, args, kwargs):
+        if state["session"] is not None:
+            return
+        model = _find_root_module(opt)
+        if model is None:
+            return
+        state["session"] = Session(
+            model, opt, run=a.run or f"check-{Path(a.script).stem}", runs_dir=a.runs_dir,
+            max_steps=a.steps, analyze=False, verbose=not a.quiet, hist_every=max(1, a.steps // 10),
+            weight_every=5, update_every=5,
+        ).start()
+
+    handle = register_optimizer_step_pre_hook(attach)
+    sys.argv = [a.script, *a.args]
+    sys.path.insert(0, str(Path(a.script).resolve().parent))
+    crashed = None
+    try:
+        runpy.run_path(a.script, run_name="__main__")
+    except _MaxStepsReached:
+        pass
+    except SystemExit as e:
+        if e.code not in (0, None):
+            crashed = e
+    except Exception as e:  # the script crashed: still diagnose what was recorded
+        crashed = e
+    finally:
+        handle.remove()
+    s = state["session"]
+    if s is None:
+        print("[neuralsurgeon] no optimizer.step() call was seen; nothing was recorded", file=sys.stderr)
+        return 2
+    s.close(crashed)
+    findings = analyze(s.path)
+    print(format_findings(findings, header=f"[neuralsurgeon check] {a.script}: {s.step_idx} steps recorded"))
+    if crashed is not None:
+        print(f"[neuralsurgeon check] the script raised {crashed!r}", file=sys.stderr)
+    del torch
+    code = _exit_code(findings, a.fail_on)
+    return code or (2 if crashed is not None else 0)
+
+
+def _cmd_zoo(a):
+    from .zoo import CASES, run_case, score
+
+    names = a.cases or list(CASES)
+    passed = 0
+    for n in names:
+        c = CASES[n]
+        path, findings = run_case(n, runs_dir=a.runs_dir, steps=a.steps)
+        ok = score(findings, c.expected)
+        passed += ok
+        top = next((f["title"] for f in findings if f["severity"] in ("warning", "error")), "no findings")
+        print(f"{'PASS' if ok else 'FAIL'}  {n:<20} expected={c.expected or 'nothing'}  top: {top}")
+    print(f"\n{passed}/{len(names)} bugs diagnosed correctly")
+    return 0 if passed == len(names) else 1
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(prog="neuralsurgeon", description="Flight recorder and debugger for neural network training")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    o = sub.add_parser("open", help="open the UI for a run or a directory of runs")
+    o.add_argument("path", nargs="?", default=os.environ.get("NEURALSURGEON_RUNS", "runs"))
+    o.add_argument("--host", default="127.0.0.1")
+    o.add_argument("--port", type=int, default=7777)
+    o.add_argument("--no-browser", action="store_true")
+    o.set_defaults(fn=_cmd_open)
+
+    an = sub.add_parser("analyze", help="run the detectors on a recorded run")
+    an.add_argument("run")
+    an.add_argument("--json", action="store_true")
+    an.add_argument("--fail-on", choices=["info", "warning", "error", "never"], default="never")
+    an.set_defaults(fn=_cmd_analyze)
+
+    ls = sub.add_parser("ls", help="list runs")
+    ls.add_argument("path", nargs="?", default=os.environ.get("NEURALSURGEON_RUNS", "runs"))
+    ls.set_defaults(fn=_cmd_ls)
+
+    c = sub.add_parser("check", help="run a training script for N steps and fail on findings (for CI)")
+    c.add_argument("script")
+    c.add_argument("--steps", type=int, default=200)
+    c.add_argument("--run", default=None)
+    c.add_argument("--runs-dir", default=os.environ.get("NEURALSURGEON_RUNS", "runs"))
+    c.add_argument("--fail-on", choices=["info", "warning", "error", "never"], default="warning")
+    c.add_argument("--quiet", action="store_true")
+    c.set_defaults(fn=_cmd_check)
+
+    z = sub.add_parser("zoo", help="run the bug zoo benchmark")
+    z.add_argument("cases", nargs="*")
+    z.add_argument("--steps", type=int, default=200)
+    z.add_argument("--runs-dir", default="runs/zoo")
+    z.set_defaults(fn=_cmd_zoo)
+
+    argv = list(sys.argv[1:] if argv is None else argv)
+    script_args: list[str] = []
+    if "--" in argv:  # neuralsurgeon check train.py --steps 50 -- --lr 0.1
+        i = argv.index("--")
+        argv, script_args = argv[:i], argv[i + 1:]
+    a = p.parse_args(argv)
+    a.args = script_args
+    return a.fn(a) or 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

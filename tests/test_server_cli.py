@@ -1,0 +1,74 @@
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from neuralsurgeon.server import App
+from neuralsurgeon.zoo import run_case
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture(scope="module")
+def zoo_runs(tmp_path_factory):
+    d = tmp_path_factory.mktemp("runs")
+    run_case("dead_relu", runs_dir=d / "zoo", steps=60)
+    run_case("healthy", runs_dir=d / "zoo", steps=60)
+    return d
+
+
+def test_api(zoo_runs):
+    app = App(zoo_runs)
+    runs = app.runs({})
+    assert {r["id"] for r in runs} == {"zoo/zoo-dead_relu", "zoo/zoo-healthy"}
+    dead = next(r for r in runs if r["id"] == "zoo/zoo-dead_relu")
+    assert dead["counts"]["error"] >= 1
+
+    data = app.run({"id": "zoo/zoo-dead_relu"})
+    assert data["findings"] and data["kinds"]["act"] == 8
+    hm = app.heatmap({"id": "zoo/zoo-dead_relu", "kind": "act", "stat": "dead_frac", "cols": "20"})
+    assert len(hm["values"]) == 8 and len(hm["steps"]) == 20 and not hm["log"]
+    hm = app.heatmap({"id": "zoo/zoo-dead_relu", "kind": "grad", "stat": "rms"})
+    assert hm["log"] and len(hm["steps"]) == 60
+    t = data["tensors"][0]["id"]
+    assert len(app.series({"id": "zoo/zoo-dead_relu", "tensor": str(t), "stat": "rms"})["steps"]) == 60
+
+
+def test_api_rejects_paths_outside_root(zoo_runs):
+    with pytest.raises(PermissionError):
+        App(zoo_runs / "zoo").run({"id": "../../etc"})
+
+
+def _cli(*args, cwd):
+    return subprocess.run([sys.executable, "-m", "neuralsurgeon.cli", *args], cwd=cwd,
+                          capture_output=True, text=True, timeout=300)
+
+
+def test_check_fails_on_buggy_script(tmp_path):
+    p = _cli("check", str(ROOT / "examples" / "buggy_train.py"), "--steps", "60", "--quiet", cwd=tmp_path)
+    assert p.returncode == 1, p.stdout + p.stderr
+    assert "eval mode" in p.stdout
+    assert "60 steps recorded" in p.stdout
+
+
+def test_check_passes_on_healthy_script(tmp_path):
+    script = tmp_path / "ok.py"
+    script.write_text(
+        "import torch, torch.nn.functional as F\n"
+        "torch.manual_seed(0)\n"
+        "m = torch.nn.Sequential(torch.nn.Linear(8, 32), torch.nn.GELU(), torch.nn.Linear(32, 2))\n"
+        "opt = torch.optim.Adam(m.parameters(), 1e-3)\n"
+        "x = torch.randn(256, 8); y = (x.sum(1) > 0).long()\n"
+        "for i in range(500):\n"
+        "    b = slice((i * 32) % 256, (i * 32) % 256 + 32)\n"
+        "    loss = F.cross_entropy(m(x[b]), y[b])\n"
+        "    opt.zero_grad(); loss.backward(); opt.step()\n"
+    )
+    p = _cli("check", str(script), "--steps", "80", "--quiet", cwd=tmp_path)
+    assert p.returncode == 0, p.stdout + p.stderr
+
+
+def test_analyze_cli(zoo_runs):
+    p = _cli("analyze", str(zoo_runs / "zoo" / "zoo-dead_relu"), "--fail-on", "error", cwd=zoo_runs)
+    assert p.returncode == 1 and "dead" in p.stdout

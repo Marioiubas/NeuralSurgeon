@@ -1,0 +1,212 @@
+"""The bug zoo: small training scripts with known, deliberately planted bugs.
+
+Each case states which detector should catch its bug. ``neuralsurgeon zoo``
+runs all of them and scores the diagnosis engine; the test suite does the
+same. The healthy case must produce no warnings or errors.
+
+All cases run on CPU in a few seconds with synthetic data.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable
+
+import torch
+from torch import nn
+import torch.nn.functional as F
+
+import neuralsurgeon as ns
+
+
+@dataclass
+class Case:
+    name: str
+    description: str
+    expected: str | None  # detector that must fire; None = healthy, nothing may fire
+    fn: Callable[[nn.Module, torch.optim.Optimizer | None, int], None]
+    make: Callable[[], tuple[nn.Module, Callable[[nn.Module], torch.optim.Optimizer]]]
+
+
+CASES: dict[str, Case] = {}
+
+
+def case(name: str, expected: str | None, description: str):
+    def wrap(make):
+        def deco(train):
+            CASES[name] = Case(name, description, expected, train, make)
+            return train
+
+        return deco
+
+    return wrap
+
+
+def _data(n=512, d=20, classes=4, seed=0):
+    g = torch.Generator().manual_seed(seed)
+    x = torch.randn(n, d, generator=g)
+    w = torch.randn(d, classes, generator=g)
+    y = (x @ w).argmax(1)
+    return x, y
+
+
+def _batches(x, y, bs=64):
+    i = 0
+    while True:
+        j = (i % (len(x) // bs)) * bs
+        yield x[j: j + bs], y[j: j + bs]
+        i += 1
+
+
+def mlp(d_in=20, hidden=64, depth=3, d_out=4, act=nn.ReLU, dropout=0.0):
+    layers: list[nn.Module] = []
+    d = d_in
+    for _ in range(depth):
+        layers += [nn.Linear(d, hidden), act()]
+        if dropout:
+            layers.append(nn.Dropout(dropout))
+        d = hidden
+    layers.append(nn.Linear(d, d_out))
+    return nn.Sequential(*layers)
+
+
+def _standard_loop(model, opt, steps, *, zero_grad=True, loss_fn=None, x_scale=1.0, before_loop=None):
+    x, y = _data()
+    if before_loop:
+        before_loop(model)
+    it = _batches(x * x_scale, y)
+    for _ in range(steps):
+        xb, yb = next(it)
+        out = model(xb)
+        loss = loss_fn(out, yb) if loss_fn else F.cross_entropy(out, yb)
+        ns.log(loss=loss)
+        if zero_grad:
+            opt.zero_grad()
+        loss.backward()
+        opt.step()
+
+
+# ---------------------------------------------------------------- cases
+
+
+def _healthy_make():
+    torch.manual_seed(0)
+    m = mlp()
+    return m, lambda m: torch.optim.Adam(m.parameters(), lr=1e-3)
+
+
+@case("healthy", None, "A correct MLP classifier with Adam. Nothing should be flagged.")(_healthy_make)
+def _healthy(model, opt, steps):
+    _standard_loop(model, opt, steps)
+
+
+def _explode_make():
+    torch.manual_seed(0)
+    m = mlp(depth=4, hidden=128)
+    return m, lambda m: torch.optim.SGD(m.parameters(), lr=3.0, momentum=0.9)
+
+
+@case("exploding_lr", "exploding_gradients",
+      "SGD with a learning rate of 3.0 and momentum: gradients blow up and the run goes to NaN.")(_explode_make)
+def _explode(model, opt, steps):
+    _standard_loop(model, opt, steps, x_scale=3.0)
+
+
+def _vanish_make():
+    torch.manual_seed(0)
+    m = mlp(depth=12, hidden=64, act=nn.Sigmoid)
+    return m, lambda m: torch.optim.SGD(m.parameters(), lr=0.1)
+
+
+@case("vanishing_sigmoid", "vanishing_gradients",
+      "A 12-layer sigmoid MLP: gradients shrink by orders of magnitude toward the input.")(_vanish_make)
+def _vanish(model, opt, steps):
+    _standard_loop(model, opt, steps)
+
+
+def _dead_make():
+    torch.manual_seed(0)
+    m = mlp(depth=3, hidden=64)
+    with torch.no_grad():
+        m[2].bias.fill_(-4.0)  # second hidden layer starts mostly dead
+    return m, lambda m: torch.optim.SGD(m.parameters(), lr=0.05)
+
+
+@case("dead_relu", "dead_units",
+      "A ReLU layer initialised with a large negative bias: most units never fire.")(_dead_make)
+def _dead(model, opt, steps):
+    _standard_loop(model, opt, steps)
+
+
+@case("missing_zero_grad", "grads_not_cleared",
+      "The training loop never calls zero_grad(), so gradients pile up across steps.")(_healthy_make)
+def _no_zero(model, opt, steps):
+    _standard_loop(model, opt, steps, zero_grad=False)
+
+
+def _dropout_make():
+    torch.manual_seed(0)
+    m = mlp(dropout=0.3)
+    return m, lambda m: torch.optim.Adam(m.parameters(), lr=1e-3)
+
+
+@case("eval_mode", "eval_mode_during_training",
+      "model.eval() is called before the loop (e.g. after validation) and never undone.")(_dropout_make)
+def _eval(model, opt, steps):
+    _standard_loop(model, opt, steps, before_loop=lambda m: m.eval())
+
+
+def _naive_bce(out, y):
+    p = torch.sigmoid(out[:, 0])
+    t = (y % 2).float()
+    return -(t * torch.log(p) + (1 - t) * torch.log(1 - p)).mean()
+
+
+@case("nan_loss", "nonfinite",
+      "A hand-written binary cross-entropy with log(sigmoid(x)): large logits make log(0) = -inf.")(_healthy_make)
+def _nan_loss(model, opt, steps):
+    _standard_loop(model, opt, steps, loss_fn=_naive_bce, x_scale=50.0)
+
+
+class _Detached(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.body = mlp()
+        self.aux = nn.Linear(20, 4)
+
+    def forward(self, x):
+        return self.body(x) + self.aux(x).detach()  # bug: aux is cut out of the graph
+
+
+def _detached_make():
+    torch.manual_seed(0)
+    m = _Detached()
+    return m, lambda m: torch.optim.Adam(m.parameters(), lr=1e-3)
+
+
+@case("detached_branch", "params_without_grad",
+      "A branch's output is .detach()ed by mistake, so its parameters never train.")(_detached_make)
+def _detached(model, opt, steps):
+    _standard_loop(model, opt, steps)
+
+
+# ---------------------------------------------------------------- runner
+
+
+def run_case(name: str, runs_dir: str | Path = "runs/zoo", steps: int = 200, verbose: bool = False):
+    c = CASES[name]
+    model, make_opt = c.make()
+    opt = make_opt(model)
+    with ns.inspect(model, opt, run=f"zoo-{name}", runs_dir=runs_dir, verbose=verbose,
+                    hist_every=20, weight_every=5, update_every=5, analyze=False) as s:
+        c.fn(model, opt, steps)
+    findings = ns.analysis.analyze(s.path)
+    return s.path, findings
+
+
+def score(findings: list[dict], expected: str | None) -> bool:
+    serious = [f for f in findings if f["severity"] in ("warning", "error")]
+    if expected is None:
+        return not serious
+    return any(f["detector"] == expected for f in serious)

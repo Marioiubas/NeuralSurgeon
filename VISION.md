@@ -202,7 +202,7 @@ Design rules:
 - **False positives.** One noisy detector and users ignore all of them. Ship confidence scores, show evidence, and let users mute findings.
 - **Determinism for replay.** Nondeterministic CUDA kernels and dataloader worker state make exact replay hard. Fall back to "statistically equivalent" replay and say so clearly.
 - **Scope creep.** Eight modules is a vision, not a v1. Phase 0–1 alone (capture plus diagnosis) is already a useful product.
-- **Naming.** The repo is *NeuralSurgeon* and the mock-up says *TensorScope*. Pick one before publishing to PyPI (and check that the name is free). "NeuralSurgeon" fits the intervention features; "TensorScope" fits a read-only monitor.
+- **Naming.** Settled: the product, package and CLI are all called **NeuralSurgeon** (`pip install neuralsurgeon`, `import neuralsurgeon`).
 
 ---
 
