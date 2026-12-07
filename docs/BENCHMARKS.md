@@ -21,26 +21,31 @@ Only numbers this script printed on real hardware belong in this file.
 
 ### CPU: 4 vCPU shared cloud VM, x86_64, torch 2.15.0 (CPU build), Python 3.13
 
-**MLP:** 2.1M parameters (8 × [Linear 512, GELU, LayerNorm]), batch 256, AdamW. 15 trials × 50 steps.
+Re-measured after zero counts were dropped for weight, update, optimizer and activation-gradient tensors (see below). Both models: 15 interleaved trials × 50 steps.
+
+**MLP:** 2.1M parameters (8 × [Linear 512, GELU, LayerNorm]), batch 256, AdamW.
 
 | profile | ms/step (median) | IQR | overhead (90% CI) | disk/step |
 |---|---|---|---|---|
-| off | 20.6 | 19.0–21.7 | — | — |
-| `light` | 22.8 | 20.7–24.3 | +10.4% [−2.1, +16.8] | 0.3 KB |
-| `standard` | 41.2 | 38.1–45.2 | +103% [+96, +120] | 2.4 KB |
-| `full` | 140.1 | 127.4–148.7 | +594% [+483, +667] | 7.5 KB |
+| off | 20.0 | 18.8–22.6 | — | — |
+| `light` | 24.6 | 19.8–26.8 | +12.1% [+1.9, +25.0] | 0.3 KB |
+| `standard` | 35.0 | 31.6–39.7 | +75% [+54, +81] | 2.4 KB |
+| `full` | 136.5 | 125.0–142.3 | +588% [+462, +607] | 7.4 KB |
 
-Snapshot (model + optimizer + RNG): 30 ms.
+Snapshot (model + optimizer + RNG): 38 ms.
 
-**Transformer:** 3.2M parameters (4 encoder layers, d=256, 4 heads, sequence 32), batch 32, AdamW. 11 trials × 20 steps.
+**Transformer:** 3.2M parameters (4 encoder layers, d=256, 4 heads, sequence 32), batch 32, AdamW.
 
 | profile | ms/step (median) | IQR | overhead (90% CI) | disk/step |
 |---|---|---|---|---|
-| off | 89.6 | 86.0–96.1 | — | — |
-| `light` | 95.4 | 90.8–96.9 | +3.7% [+1.3, +6.9] | 0.6 KB |
-| `standard` | 122.1 | 117.2–131.8 | +42% [+27, +48] | 3.2 KB |
+| off | 85.9 | 82.5–93.2 | — | — |
+| `light` | 87.9 | 84.3–94.1 | +0.4% [−4.4, +10.1] | 0.4 KB |
+| `standard` | 117.7 | 112.2–120.1 | +37% [+32, +41] | 3.0 KB |
+| `full` | 369.7 | 343.5–386.9 | +319% [+304, +348] | 10.2 KB |
 
-Snapshot: 45 ms. `full` was left out of this run to keep it short; an earlier run, disturbed by other load, measured it at +340%.
+Snapshot: 59 ms.
+
+Previous run, before the zero-count change: `standard` +103% (MLP) and +42% (Transformer); `light` +10% and +3.7%. The `light` intervals overlap between runs, so no change there is claimed. The MLP `light` interval is wide (+2% to +25%): the 20 ms step is short enough that VM noise dominates.
 
 ### GPU
 

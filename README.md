@@ -411,11 +411,11 @@ run.hist("blocks.3.mlp", step=500)
 
 | profile | MLP, 2.1M params | Transformer, 3.2M params | disk/step |
 |---|---|---|---|
-| `light` | +10% [−2, +17] | +3.7% [+1.3, +6.9] | 0.3–0.6 KB |
-| `standard` (default) | +103% [+96, +120] | +42% [+27, +48] | 2.4–3.2 KB |
-| `full` | +594% [+483, +667] | not measured | 7.5 KB |
+| `light` | +12% [+2, +25] | +0.4% [−4, +10] | 0.3–0.4 KB |
+| `standard` (default) | +75% [+54, +81] | +37% [+32, +41] | 2.4–3.0 KB |
+| `full` | +588% [+462, +607] | +319% [+304, +348] | 7.4–10.2 KB |
 
-- **`light`** is for leaving monitoring on. On these CPU runs it is close to, but not under, the 3% target.
+- **`light`** is for leaving monitoring on. On these CPU runs it is within noise of zero on the Transformer but not under the 3% target on the small MLP, whose 20 ms step leaves little to hide the work behind.
 - **`standard` and `full`** are debugging modes.
 - **On CPU**, the reductions compete with training for the same cores, so this is a worst case.
 - **GPU** numbers aren't measured yet; run the benchmark with `--device cuda`.
