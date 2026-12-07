@@ -9,6 +9,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - The UI server requires a token (printed URL, cookie, `Authorization: Token …` header). `--token`, `$NEURALSURGEON_TOKEN` and `--no-token` control it. See [SECURITY.md](SECURITY.md).
 
 ### Added
+- `neuralsurgeon mcp`: an MCP server for coding agents (runs, findings, per-layer series, rankings, snapshot diffs, live status; surgery with `--allow-surgery`).
 - Capture profiles: `profile="light" | "standard" | "full"`. `light` is meant to stay on for long runs; explicit arguments override the profile. `neuralsurgeon check --profile`.
 - `ns.experiment()`: compare intervention arms against a control from one snapshot, paired by seed, with optional `eval_fn`, and notes on the result's limits.
 - Surgery: `pause` and `resume` ops (also a button in the UI); interventions log `requested_at` and `applied_at` wall-clock times.
@@ -20,6 +21,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - CI builds the wheel and sdist and smoke-tests the installed package.
 
 ### Fixed
+- `exact_nonfinite` is per session; a second session no longer changes the first one's setting.
 - Nested and multi-threaded sessions: the `backward` patch is shared and reference-counted, so closing sessions out of order no longer leaves it patched or loses the loss.
 - The writer queue is bounded (256 MiB). Overflow drops batches, and the drops are counted in `meta.json` and logged as a `dropped_records` event.
 - The black box records tensor versions and marks inputs modified in place after capture.

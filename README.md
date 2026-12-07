@@ -105,12 +105,34 @@ neuralsurgeon diff a.pt b.pt                  # what changed between two checkpo
 neuralsurgeon diff runs/my-run@1000 runs/my-run@2000   # ...or two snapshots of a run
 neuralsurgeon surgery runs/my-run                     # status of a running run
 neuralsurgeon surgery runs/my-run clip max_norm=1.0   # change it while it trains
+neuralsurgeon mcp runs                        # MCP server for coding agents (see below)
 neuralsurgeon ls runs
 ```
 
 `check` needs no changes to the script. It attaches at the first `optimizer.step()` by finding the module that owns the optimizer's parameters.
 
 The UI server only answers requests that carry its token, which `open` prints as part of the URL (as Jupyter does). That keeps other users on a shared machine out. `--token` sets it, `--no-token` turns it off. Files that need more than `weights_only` loading are refused unless you pass `--trust`. See [SECURITY.md](SECURITY.md).
+
+## For coding agents (MCP)
+
+`neuralsurgeon mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server. A coding agent can read your runs the way you read the UI: findings with causes and fixes, per-layer statistics, the loss curve, snapshot diffs. With `--allow-surgery`, it can also change a run while it trains.
+
+```bash
+claude mcp add neuralsurgeon -- neuralsurgeon mcp /abs/path/to/runs                   # read-only
+claude mcp add neuralsurgeon -- neuralsurgeon mcp /abs/path/to/runs --allow-surgery   # can change live runs
+```
+
+| tool | what it returns |
+|---|---|
+| `list_runs` | runs and replays with status, steps and finding counts |
+| `run_overview` | metadata, finding titles, loss summary, first NaN step, snapshots, replays, live status |
+| `get_findings` | full diagnoses: evidence, causes, fixes, suggested surgery |
+| `list_tensors`, `get_series`, `get_scalar` | recorded tensors; a statistic over steps, downsampled but keeping the extremes and the first NaN |
+| `rank_tensors` | layers ranked by a statistic at a step ("which layer's gradient is largest at step 812?") |
+| `diff_checkpoints` | what changed between two snapshots |
+| `live_status`, `surgery` | a running job's state; change it at the next step (only with `--allow-surgery`) |
+
+It uses only the standard library and speaks JSON-RPC over stdio. Run ids are resolved inside the runs directory, so the agent can't read other paths. Surgery is off unless you pass the flag, and its tool is marked destructive so clients can ask before using it.
 
 ## Integrations
 
@@ -339,7 +361,7 @@ cd ui && npm run build                  # rebuilds neuralsurgeon/ui_dist (commit
 ## Known limitations
 
 - PyTorch only. Hooks on `torch.compile`d modules and FSDP/DeepSpeed aren't tested yet.
-- Nested and concurrent sessions work: each thread records into its innermost open session. `exact_nonfinite` is a process-wide switch, though, so the last session started sets it for all.
+- Nested and concurrent sessions work: each thread records into its innermost open session, with its own settings.
 - The loss is copied to the host every step, in every profile.
 - While a session is active, `torch.Tensor.backward` is wrapped to capture the loss. It is restored on exit.
 - With several optimizers (for example GANs), steps are counted on the first optimizer that steps.

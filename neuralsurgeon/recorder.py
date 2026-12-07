@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import collections
 import contextlib
+import functools
 import os
 import re
 import sys
@@ -162,7 +163,8 @@ class Session:
         self.update_every = max(1, update_every)
         self.max_steps = max_steps
         self.halt_on_nonfinite = halt_on_nonfinite
-        S.EXACT_NONFINITE = exact_nonfinite
+        self.exact_nonfinite = bool(exact_nonfinite)
+        self._raw = functools.partial(S.raw, exact=self.exact_nonfinite)
         self.analyze_on_exit = analyze
         self.verbose = verbose
         self.config = dict(config or {})
@@ -317,6 +319,7 @@ class Session:
             "hist_every": self.hist_every,
             "profile": self.profile,
             "expect": self.expect,
+            "exact_nonfinite": self.exact_nonfinite,
             "pid": os.getpid(),
             "dropped_records": dict(self._writer.dropped) if self._writer is not None else None,
         }
@@ -404,7 +407,7 @@ class Session:
                         if info["module"] == name:
                             info["order"] = self._fwd_order[name]
                 if want_act:
-                    v = S.raw(
+                    v = self._raw(
                         out,
                         dead=S.dead_fraction(out, S.channel_dim_for(module, out)) if dead else None,
                         sat=S.saturated_fraction(out, sat) if sat else None,
@@ -417,7 +420,7 @@ class Session:
 
                     def ghook(g, gtid=gtid):
                         t1 = time.perf_counter()
-                        self._accumulate(gtid, S.raw(g), g.numel())
+                        self._accumulate(gtid, self._raw(g), g.numel())
                         self._hist(gtid, g)
                         self._hook_time += time.perf_counter() - t1
 
@@ -533,7 +536,7 @@ class Session:
                     self._prev_params[id(p)] = p.detach().clone()
                 if not want:
                     continue
-                v = S.raw(p.grad)
+                v = self._raw(p.grad)
                 tid = self._tid(name, "grad", module, "param", p.shape, p.grad.dtype)
                 self._accumulate(tid, v, p.numel())
                 self._hist(tid, p.grad)
@@ -563,10 +566,10 @@ class Session:
                 prev = self._prev_params.pop(id(p), None)
                 if prev is not None:
                     d = p.detach() - prev
-                    v = S.raw(d, upd=d.norm() / p.detach().norm().clamp_min(1e-12))
+                    v = self._raw(d, upd=d.norm() / p.detach().norm().clamp_min(1e-12))
                     self._accumulate(self._tid(name, "update", module, "param", p.shape), v, p.numel())
                 if do_w:
-                    self._accumulate(self._tid(name, "weight", module, "param", p.shape, p.dtype), S.raw(p), p.numel())
+                    self._accumulate(self._tid(name, "weight", module, "param", p.shape, p.dtype), self._raw(p), p.numel())
                     st = opt.state.get(p, {}) if do_opt else {}
                     vv = st.get("exp_avg_sq")
                     if isinstance(vv, torch.Tensor) and eps is not None and betas is not None:
@@ -577,7 +580,7 @@ class Session:
                         used = vv > 0  # elements that never got a gradient are not "eps-dominated"
                         ef = ((denom < 10 * eps) & used).float().sum() / used.float().sum().clamp_min(1)
                         self._accumulate(self._tid(name, "opt", module, "param", p.shape),
-                                         S.raw(denom, eps=ef), p.numel())
+                                         self._raw(denom, eps=ef), p.numel())
         if primary:
             lr = opt.param_groups[0].get("lr")
             if lr is not None:
@@ -709,7 +712,7 @@ class Session:
         if x is not None:
             t0 = time.perf_counter()
             tid = self._tid("<input>", "act", "<input>", "input", x.shape, x.dtype)
-            self._accumulate(tid, S.raw(x), x.numel())
+            self._accumulate(tid, self._raw(x), x.numel())
             self._hook_time += time.perf_counter() - t0
         return None
 

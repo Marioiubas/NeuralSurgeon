@@ -44,6 +44,6 @@ Found during the audit, not in the review: Python's `random` and NumPy RNG state
 
 ## Known gaps after this round
 
-- `exact_nonfinite` is a module-level switch, so nested sessions with different settings share it.
+- ~~`exact_nonfinite` is a module-level switch~~: now per session.
 - The `standard` profile costs +40–100% per step on small CPU models: every tensor is reduced every step. Use `light` for always-on monitoring.
 - The loss is copied to the host every step (one sync), in every profile.

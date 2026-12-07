@@ -176,3 +176,26 @@ def test_profiles_set_cadence_and_explicit_args_win(runs):
     assert list(mixed.series(mixed.tensors_of_kind("grad")[0].id, "rms")[0]) == [0, 5, 10, 15, 20, 25]
     with pytest.raises(ValueError):
         ns.Session(mlp(), None, profile="nope")
+
+
+def test_exact_nonfinite_is_per_session(tmp_path):
+    def run(name, exact):
+        m = nn.Linear(4, 4)
+        with torch.no_grad():
+            m.weight[0, 0] = float("nan")  # 1 of 16 weights
+        opt = torch.optim.SGD(m.parameters(), 0.0)
+        return m, opt, ns.Session(m, opt, run=name, runs_dir=tmp_path, verbose=False, analyze=False,
+                                  exact_nonfinite=exact, weight_every=1).start()
+
+    a = run("exact", True)
+    b = run("presence", False)  # started second: a global switch would override the first
+    for m, opt, _ in (a, b):
+        opt.zero_grad()
+        m(torch.ones(2, 4)).sum().backward()
+        opt.step()
+    a[2].close()
+    b[2].close()
+    fa = ns.Run(a[2].path).series("weight", "frac_nonfinite", kind="weight")[1]
+    fb = ns.Run(b[2].path).series("weight", "frac_nonfinite", kind="weight")[1]
+    assert np.isclose(fa[0], 1 / 16) and fb[0] == 1.0
+    assert ns.Run(a[2].path).meta["exact_nonfinite"] is True

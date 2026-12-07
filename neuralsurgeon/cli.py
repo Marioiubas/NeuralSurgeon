@@ -149,6 +149,12 @@ def _cmd_diff(a):
     return 0
 
 
+def _cmd_mcp(a):
+    from .mcp import main as mcp_main
+
+    return mcp_main(a.path, allow_surgery=a.allow_surgery)
+
+
 def _cmd_surgery(a):
     from .surgery import OPS, SurgeryError, live, parse_args, send
 
@@ -220,6 +226,12 @@ def main(argv=None) -> int:
                    help="capture profile (standard: every detector, denser weight/update sampling)")
     c.add_argument("--quiet", action="store_true")
     c.set_defaults(fn=_cmd_check)
+
+    mc = sub.add_parser("mcp", help="MCP server (stdio) for coding agents: read runs, findings and stats")
+    mc.add_argument("path", nargs="?", default=os.environ.get("NEURALSURGEON_RUNS", "runs"))
+    mc.add_argument("--allow-surgery", action="store_true",
+                    help="let the agent change running training (lr, freeze, clip, pause, stop, ...)")
+    mc.set_defaults(fn=_cmd_mcp)
 
     z = sub.add_parser("zoo", help="run the bug zoo benchmark")
     z.add_argument("cases", nargs="*")
