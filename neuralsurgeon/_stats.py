@@ -74,10 +74,13 @@ def _nan(device) -> torch.Tensor:
 
 
 @torch.no_grad()
-def raw(x: torch.Tensor, dead=None, sat=None, upd=None, eps=None, exact: bool | None = None) -> torch.Tensor:
+def raw(x: torch.Tensor, dead=None, sat=None, upd=None, eps=None, exact: bool | None = None,
+        zeros: bool = True) -> torch.Tensor:
     """Device vector of RAW reductions for one tensor (no host sync).
 
-    ``exact``: count non-finite elements (one extra pass); None uses EXACT_NONFINITE."""
+    ``exact``: count non-finite elements (one extra pass); None uses EXACT_NONFINITE.
+    ``zeros``: count zeros for ``frac_zero``. ``count_nonzero`` is the most expensive
+    reduction here on CPU; kinds that don't show the statistic skip it (NaN)."""
     if exact is None:
         exact = EXACT_NONFINITE
     x = x.detach()
@@ -97,7 +100,7 @@ def raw(x: torch.Tensor, dead=None, sat=None, upd=None, eps=None, exact: bool | 
         sumsq,
         mn.float(),
         mx.float(),
-        torch.count_nonzero(x).to(torch.float32),
+        torch.count_nonzero(x).to(torch.float32) if zeros else nan,
         # x - x is NaN exactly where x is NaN/Inf
         torch.count_nonzero(x - x).to(torch.float32) if exact else nan,
         nan if dead is None else dead.float(),

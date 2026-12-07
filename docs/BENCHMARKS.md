@@ -55,7 +55,21 @@ Not measured yet: no GPU was available. Run the script with `--device cuda` and 
 - **GPU is untested.** On a GPU, the reductions are small kernels next to large matmuls, so the relative cost should be lower. One loss copy to the host per step remains in every profile.
 - **Snapshots** cost about one `torch.save` of the model and optimizer: 30–45 ms here for 2–3M parameters (about 25 MB with Adam state). Pick `snapshot_every` so that this is a small fraction of the time between snapshots.
 
+## Skipping zero counts where nothing shows them
+
+`count_nonzero` was the most expensive reduction on CPU: about 2/3 of a 1M-element tensor's statistics, and no cheaper equivalent was faster (`bool().sum()`, `ne(0).sum()`, `sign().abs().sum()`, and an L0 norm were all measured). `frac_zero` is shown only for activations and parameter gradients, and no detector reads it, so weights, updates, Adam state and activation gradients no longer compute it (it reads NaN there).
+
+`python benchmarks/ab_raw.py MODEL 15 STEPS`: old and new behaviour in one process, interleaved, paired. Same shared 4-vCPU VM, CPU:
+
+| | MLP (15 × 30 steps) | Transformer (15 × 20 steps) |
+|---|---|---|
+| `standard`, new/old step time | 0.892 [0.866, 0.975] | 0.917 [0.860, 1.010] |
+| `light`, new/old step time | 0.934 [0.863, 1.068] | 1.020 [0.923, 1.041] |
+
+About 8–11% off a `standard` step. `light` is within noise: it records one step in ten. The overhead table above predates this change.
+
 ## Known costs, not yet optimized
 
-- Each tensor's statistics are about 9 small kernels: sum, sum of squares, min/max, nonzero count, stacking. A fused or `_foreach` batched version would cut recording-step cost on GPUs and on small CPU models.
+- Each tensor's statistics are still about 8 small kernels: sum, sum of squares, min/max, the nonzero count where shown, stacking. A fused or `_foreach` batched version would cut recording-step cost on GPUs and on small CPU models.
+- In `light`, the remaining cost is spread over the hooks; profiling showed no single hot spot in the recorder's own code.
 - The loss is copied to the host every step, which forces a synchronization on GPU. Training loops usually call `loss.item()` anyway.

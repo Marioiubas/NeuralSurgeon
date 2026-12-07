@@ -1,3 +1,4 @@
+import numpy as np
 import torch
 import torch.nn.functional as F
 import pytest
@@ -101,7 +102,7 @@ def test_memory_pressure_detector(tmp_path):
     _, r = _train(tmp_path, memory_every=1)
     assert analysis._memory_pressure(r) is None  # CPU run: no peak recorded
     steps = r.scalars["mem/params"][0]
-    import numpy as np
+
 
     r.scalars["mem/peak"] = (steps, np.full(len(steps), 9.5e9))
     r.scalars["mem/device_total"] = (steps, np.full(len(steps), 10e9))
@@ -118,3 +119,11 @@ def test_cli_memory(tmp_path, capsys):
     assert main(["memory", str(r.path), "--batch", "128", "--budget", "1GB"]) == 0
     out = capsys.readouterr().out
     assert "batch    128" in out and "fits" in out
+
+
+def test_zero_counts_only_where_shown(tmp_path):
+    # frac_zero costs a count_nonzero per tensor; only activations and parameter gradients show it
+    _, r = _train(tmp_path, memory_every=0)
+    assert np.isfinite(r.series("0.weight", "frac_zero", kind="grad")[1]).all()
+    assert np.isnan(r.series("0.weight", "frac_zero", kind="weight")[1]).all()
+    assert np.isfinite(r.series("0.weight", "rms", kind="weight")[1]).all()

@@ -22,6 +22,9 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - Benchmark: interleaved randomized trials, medians, IQRs, paired-ratio bootstrap intervals, an MLP and a transformer, snapshot cost and disk use per step. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 - CI builds the wheel and sdist and smoke-tests the installed package.
 
+### Changed
+- `frac_zero` is computed only for activations and parameter gradients, the kinds that show it. Weights, updates, Adam state and activation gradients skip the `count_nonzero` and read NaN. `standard` steps are about 8–11% faster on CPU ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
+
 ### Fixed
 - `exact_nonfinite` is per session; a second session no longer changes the first one's setting.
 - Nested and multi-threaded sessions: the `backward` patch is shared and reference-counted, so closing sessions out of order no longer leaves it patched or loses the loss.

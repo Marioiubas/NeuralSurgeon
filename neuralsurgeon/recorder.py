@@ -444,7 +444,7 @@ class Session:
 
                     def ghook(g, gtid=gtid):
                         t1 = time.perf_counter()
-                        self._accumulate(gtid, self._raw(g), g.numel())
+                        self._accumulate(gtid, self._raw(g, zeros=False), g.numel())
                         self._hist(gtid, g)
                         self._hook_time += time.perf_counter() - t1
 
@@ -592,10 +592,10 @@ class Session:
                 prev = self._prev_params.pop(id(p), None)
                 if prev is not None:
                     d = p.detach() - prev
-                    v = self._raw(d, upd=d.norm() / p.detach().norm().clamp_min(1e-12))
+                    v = self._raw(d, upd=d.norm() / p.detach().norm().clamp_min(1e-12), zeros=False)
                     self._accumulate(self._tid(name, "update", module, "param", p.shape), v, p.numel())
                 if do_w:
-                    self._accumulate(self._tid(name, "weight", module, "param", p.shape, p.dtype), self._raw(p), p.numel())
+                    self._accumulate(self._tid(name, "weight", module, "param", p.shape, p.dtype), self._raw(p, zeros=False), p.numel())
                     st = opt.state.get(p, {}) if do_opt else {}
                     vv = st.get("exp_avg_sq")
                     if isinstance(vv, torch.Tensor) and eps is not None and betas is not None:
@@ -606,7 +606,7 @@ class Session:
                         used = vv > 0  # elements that never got a gradient are not "eps-dominated"
                         ef = ((denom < 10 * eps) & used).float().sum() / used.float().sum().clamp_min(1)
                         self._accumulate(self._tid(name, "opt", module, "param", p.shape),
-                                         self._raw(denom, eps=ef), p.numel())
+                                         self._raw(denom, eps=ef, zeros=False), p.numel())
         if primary:
             lr = opt.param_groups[0].get("lr")
             if lr is not None:
