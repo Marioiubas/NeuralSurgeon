@@ -146,7 +146,24 @@ from neuralsurgeon.integrations.huggingface import NeuralSurgeonCallback
 trainer = Trainer(model=model, args=args, train_dataset=ds, callbacks=[NeuralSurgeonCallback()])
 ```
 
-Runs go to `<default_root_dir or output_dir>/neuralsurgeon`. Both callbacks pass their keyword arguments to `inspect()` (for example `NeuralSurgeonCallback(profile="light")`). Only rank 0 records.
+Runs go to `<default_root_dir or output_dir>/neuralsurgeon`. Both callbacks pass their keyword arguments to `inspect()` (for example `NeuralSurgeonCallback(profile="light")`). Under DDP every rank records (see below).
+
+## Distributed training (DDP)
+
+Call `inspect()` on every rank, as you would call `DDP(...)`. Each rank records its own run, and the ranks agree on one directory:
+
+```
+runs/my-run/rank-0/
+runs/my-run/rank-1/
+...
+```
+
+- **Rank desync detector:** under data parallelism every rank must hold the same weights and, after the all-reduce, the same gradients. `rank_desync` compares the ranks and reports the first step and layer where they differ. Usual causes: a model that isn't wrapped in DDP, `no_sync()` on the last micro-batch, or a change (LR, scheduler step, weight edit) made on one rank only.
+- **Surgery applies to every rank at the same step.** Send commands to the group directory (`neuralsurgeon surgery runs/my-run lr value=1e-4`). Rank 0 publishes each one through the process group's key-value store for a step two boundaries ahead, and every rank applies it there. If only some ranks are recording, surgery is refused, since changing one replica would desync the rest.
+- **Integrations:** the Lightning and Hugging Face callbacks record every rank too; `all_ranks=False` records rank 0 only.
+- **No collectives:** the ranks agree on the directory through the store, so a rank that never calls `inspect()` can't hang the others.
+
+FSDP, tensor and pipeline parallelism aren't supported yet. Each rank sees its own shards, and the detectors don't know that.
 
 ## Black box and snapshots
 
@@ -360,7 +377,7 @@ cd ui && npm run build                  # rebuilds neuralsurgeon/ui_dist (commit
 
 ## Known limitations
 
-- PyTorch only. Hooks on `torch.compile`d modules and FSDP/DeepSpeed aren't tested yet.
+- PyTorch only. Hooks on `torch.compile`d modules and FSDP/DeepSpeed aren't tested yet. DDP is supported (tested with two CPU processes on gloo, not on multi-GPU or multi-node).
 - Nested and concurrent sessions work: each thread records into its innermost open session, with its own settings.
 - The loss is copied to the host every step, in every profile.
 - While a session is active, `torch.Tensor.backward` is wrapped to capture the loss. It is restored on exit.

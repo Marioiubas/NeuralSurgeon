@@ -817,7 +817,93 @@ def _precision(run: Run):
 
 
 # Code bugs and NaN origins first: they explain most of the other findings.
-_PRIORITY = {"grads_not_cleared": 0, "eval_mode_during_training": 0, "params_without_grad": 0,
+
+# ----------------------------------------------------------- distributed
+
+
+def _first_mismatch(run: Run, ref: Run, kind: str, rtol: float = 1e-5):
+    """Earliest (step, tensor, stat, mine, theirs) where the two ranks differ."""
+    first = None
+    for t in run.tensors_of_kind(kind):
+        try:
+            rt = ref.tensor(t.name, kind)
+        except (KeyError, IndexError):
+            continue
+        for stat in ("rms", "mean"):
+            s1, v1 = run.series(t.id, stat)
+            s2, v2 = ref.series(rt.id, stat)
+            common, i1, i2 = np.intersect1d(s1, s2, return_indices=True)
+            if not len(common):
+                continue
+            a, b = v1[i1].astype(float), v2[i2].astype(float)
+            both = np.isfinite(a) & np.isfinite(b)
+            bad = np.nonzero(both & (np.abs(a - b) > rtol * np.maximum(np.abs(a), np.abs(b)) + 1e-12))[0]
+            if len(bad):
+                j = bad[0]
+                cand = (int(common[j]), t.name, stat, float(a[j]), float(b[j]))
+                if first is None or cand[0] < first[0]:
+                    first = cand
+    return first
+
+
+@detector(name="rank_desync")
+def _rank_desync(run: Run):
+    """Data-parallel replicas must hold the same weights and, after the
+    all-reduce, the same gradients. Compares this rank with another rank."""
+    from .distributed import group_of
+
+    full = getattr(run, "full", run)
+    g = group_of(full.path)
+    if g is None or len(g[1]) < 2:
+        return None
+    me = full.path.resolve()
+    others = [p for p in g[1] if p.resolve() != me]
+    ref = Run(others[0])
+    rank, other = full.meta.get("rank"), ref.meta.get("rank")
+    out = []
+    grad = _first_mismatch(run, ref, "grad")
+    if grad is not None:
+        step, name, stat, a, b = grad
+        out.append(Finding(
+            "rank_desync", "error",
+            f"Gradients differ between rank {rank} and rank {other} at step {step}: they are not being averaged",
+            summary=f"'{name}' gradient {stat} is {_fmt(a)} on rank {rank} and {_fmt(b)} on rank {other}. "
+            "With DistributedDataParallel every rank holds the all-reduced (averaged) gradient when "
+            "optimizer.step() runs, so the values must match.",
+            step=step, location=name,
+            evidence={"rank": rank, "other_rank": other, "tensor": name, "stat": stat, "value": a, "other": b},
+            causes=["The model isn't wrapped in DistributedDataParallel (or the optimizer holds the unwrapped "
+                    "module's parameters while forward runs a different copy)",
+                    "The last micro-batch ran inside no_sync(), so gradients were never all-reduced",
+                    "Some parameters live outside the DDP module (e.g. in the loss) and are not synchronized"],
+            fixes=["Wrap the model: model = DDP(model) and call forward on the wrapped model",
+                   "Leave no_sync() for every micro-batch except the last one before optimizer.step()",
+                   "Move all trainable parameters into the wrapped module"],
+            kind="grad", stat=stat,
+        ))
+    weight = _first_mismatch(run, ref, "weight")
+    if weight is not None:
+        step, name, stat, a, b = weight
+        out.append(Finding(
+            "rank_desync", "error",
+            f"Replicas have drifted apart: rank {rank} and rank {other} hold different weights from step {step}",
+            summary=f"'{name}' {stat} is {_fmt(a)} on rank {rank} and {_fmt(b)} on rank {other}. Each rank "
+            "trains its own copy, so the ranks now train different models and checkpoints from one rank "
+            "don't represent the others.",
+            step=step, location=name,
+            evidence={"rank": rank, "other_rank": other, "tensor": name, "stat": stat, "value": a, "other": b},
+            causes=["Gradients are not averaged (see the gradient finding, if any)",
+                    "A change applied on one rank only: learning rate, a scheduler stepped a different number "
+                    "of times, gradient clipping by a per-rank norm, or weights edited in place",
+                    "Different initial weights on each rank, with parameters created after DDP was constructed"],
+            fixes=["Apply schedule and hyperparameter changes identically on every rank",
+                   "Send live surgery to the group (rank 0), which applies it on every rank at the same step",
+                   "Seed every rank identically before building the model, then wrap it in DDP"],
+            kind="weight", stat=stat,
+        ))
+    return out or None
+
+_PRIORITY = {"rank_desync": 0, "grads_not_cleared": 0, "eval_mode_during_training": 0, "params_without_grad": 0,
              "loss_sign": 0, "repeated_batch": 0, "loss_at_chance": 1, "precision_headroom": 1,
              "nonfinite": 1, "exploding_gradients": 1}
 

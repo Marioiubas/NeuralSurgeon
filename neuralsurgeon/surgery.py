@@ -101,8 +101,9 @@ class Surgeon:
 
     def __init__(self, model: nn.Module, optimizers=None, *, session=None,
                  control_dir: str | os.PathLike | None = None, poll_interval: float = 0.25,
-                 heartbeat_interval: float = 1.0):
+                 heartbeat_interval: float = 1.0, dist=None):
         self.model = model
+        self.dist = dist  # distributed.DistContext: commands go through rank 0 to every rank
         self.session = session
         self._optimizers = [] if optimizers is None else (
             [optimizers] if isinstance(optimizers, torch.optim.Optimizer) else list(optimizers))
@@ -204,22 +205,99 @@ class Surgeon:
                 self._finish_reinit(job)
         if self._boost is not None and step >= self._boost[0]:
             self._end_boost()
-        while True:
-            with self._lock:
-                cmd = self._queue.popleft() if self._queue else None
-            if cmd is None:
-                break
-            self.apply(cmd)
+        self._drain_queue()
         if self.control_dir is not None:
             now = time.time()
             if now - self._last_poll >= self.poll_interval:
                 self._last_poll = now
                 self._poll_inbox()
+        self._run_due()  # every boundary: a distributed command must not miss its step
+        if self.control_dir is not None:
+            now = time.time()
             if now - self._last_beat >= self.heartbeat_interval:
                 self._last_beat = now
                 self.heartbeat()
         if self.paused:
             self._wait_paused()
+
+    def _drain_queue(self) -> None:
+        while True:
+            with self._lock:
+                cmd = self._queue.popleft() if self._queue else None
+            if cmd is None:
+                break
+            self._take(cmd)
+
+    def _coordinated(self) -> bool:
+        return self.dist is not None and self.dist.store is not None and self.dist.world_size > 1
+
+    def _take(self, cmd: dict) -> None:
+        """A command from the queue or the inbox: apply it now, or (distributed)
+        schedule it on every rank."""
+        if not self._coordinated():
+            self._reply(self.apply(cmd))
+            return
+        from .distributed import LEAD_STEPS
+
+        base = {"op": cmd.get("op"), "step": self.step, "cid": cmd.get("cid"), "ok": False}
+        if self.dist.rank != 0:
+            self._reply({**base, "message": "send commands to rank 0 (the group directory or rank-0): "
+                                           "they are applied on every rank at the same step"})
+            return
+        try:
+            joined = self.dist.joined()
+        except Exception as e:
+            self._lose_store(e)
+            joined = 0
+        if joined < self.dist.world_size:
+            self._reply({**base, "message": f"only {joined} of {self.dist.world_size} ranks are recording: "
+                                           "a change on some ranks only would desync the replicas. "
+                                           "Call inspect() on every rank."})
+            return
+        if cmd.get("op") not in OPS:
+            self._reply(self.apply(cmd))  # rejected locally with the usual message
+            return
+        cmd = dict(cmd)
+        cmd.setdefault("requested_at", time.time())
+        # while paused every rank waits at this same boundary, so apply right away
+        try:
+            self.dist.publish(cmd, self.step if self.paused else self.step + LEAD_STEPS)
+        except Exception as e:
+            self._lose_store(e)
+            self._reply({**base, "message": f"could not reach the other ranks: {e!r}"})
+
+    def _lose_store(self, e: Exception) -> None:
+        self.dist.store = None
+        s = self.session
+        if s is not None and getattr(s, "_writer", None) is not None:
+            s._writer.add_event(self.step, "distributed", message=f"lost the process-group store: {e!r}; "
+                                "surgery now applies to this rank only")
+
+    def _run_due(self) -> None:
+        if not self._coordinated():
+            return
+        try:
+            self.dist.fetch()
+        except Exception as e:  # store gone (a peer exited): keep training, stop coordinating
+            self._lose_store(e)
+            return
+        for e in self.dist.due(self.step):
+            cmd = dict(e["cmd"])
+            if self.dist.rank != 0:
+                cmd.pop("cid", None)  # rank 0 answers the sender
+            extra = {"ranks": self.dist.world_size, "seq": e["seq"]}
+            if e.get("late"):
+                extra["late_steps"] = e["late"]  # ranks were not in lockstep (no DDP all-reduce?)
+            self._reply(self.apply(cmd, extra=extra))
+
+    def _reply(self, res: dict) -> None:
+        cid = res.get("cid")
+        if not cid or self.control_dir is None:
+            return
+        out = self.control_dir / "outbox" / cid
+        tmp = out.with_name(cid + ".tmp")
+        tmp.write_text(json.dumps(res, default=str))
+        tmp.replace(out)
 
     def _wait_paused(self) -> None:
         """Hold the training thread at this boundary until ``resume`` or ``stop``.
@@ -228,14 +306,11 @@ class Surgeon:
             self.session._writer.flush()
         while self.paused and not self.stop_requested:
             time.sleep(min(self.poll_interval, 0.25) or 0.05)
-            while True:
-                with self._lock:
-                    cmd = self._queue.popleft() if self._queue else None
-                if cmd is None:
-                    break
-                self.apply(cmd)
+            self._drain_queue()
             if self.control_dir is not None:
                 self._poll_inbox()
+            self._run_due()
+            if self.control_dir is not None:
                 now = time.time()
                 if now - self._last_beat >= self.heartbeat_interval:
                     self._last_beat = now
@@ -258,16 +333,16 @@ class Surgeon:
             f = inbox / n
             try:
                 cmd = json.loads(f.read_text())
+                if not isinstance(cmd, dict):
+                    raise ValueError("not a JSON object")
             except Exception as e:
-                cmd, res = None, {"ok": False, "message": f"unreadable command: {e!r}"}
+                cmd = None
+                self._reply({"ok": False, "cid": n, "message": f"unreadable command: {e!r}"})
             with contextlib.suppress(OSError):
                 f.unlink()
             if cmd is not None:
-                res = self.apply(cmd)
-            out = self.control_dir / "outbox" / n
-            tmp = out.with_name(n + ".tmp")
-            tmp.write_text(json.dumps(res, default=str))
-            tmp.replace(out)
+                cmd["cid"] = n  # the reply goes to outbox/<same name>
+                self._take(cmd)
         if names:
             self.heartbeat()
 
@@ -284,7 +359,7 @@ class Surgeon:
         tmp.replace(f)
 
     # ----------------------------------------------------------------- apply
-    def apply(self, cmd: dict, *, replay: bool = False) -> dict:
+    def apply(self, cmd: dict, *, replay: bool = False, extra: dict | None = None) -> dict:
         """Apply one command now (call between steps, from the training thread)."""
         cmd = dict(cmd)
         op = cmd.pop("op", None)
@@ -311,6 +386,8 @@ class Surgeon:
             res.update(ok=False, message=str(e))
         except Exception as e:  # never take training down
             res.update(ok=False, message=f"{type(e).__name__}: {e}")
+        if extra:
+            res.update(extra)
         self._record(res)
         return res
 
@@ -692,7 +769,9 @@ class Surgeon:
 
 def live(run: str | os.PathLike, max_age: float = 15.0) -> dict | None:
     """The heartbeat of a running session, or None if it isn't running."""
-    f = Path(run) / "control" / "live.json"
+    from .distributed import control_target
+
+    f = control_target(run) / "control" / "live.json"
     try:
         data = json.loads(f.read_text())
     except (OSError, ValueError):
@@ -705,6 +784,9 @@ def send(run: str | os.PathLike, cmd: dict, *, wait: bool = True, timeout: float
     """Send a command to a running session. Returns its result when `wait`."""
     if not isinstance(cmd, dict) or cmd.get("op") not in OPS:
         raise SurgeryError(f"unknown operation {cmd.get('op') if isinstance(cmd, dict) else cmd!r}")
+    from .distributed import control_target
+
+    run = control_target(run)  # a distributed group: rank 0 forwards to every rank
     inbox = Path(run) / "control" / "inbox"
     if not inbox.is_dir():
         raise FileNotFoundError(f"{run} has no control channel (is it a run recorded with inspect()?)")

@@ -9,6 +9,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - The UI server requires a token (printed URL, cookie, `Authorization: Token …` header). `--token`, `$NEURALSURGEON_TOKEN` and `--no-token` control it. See [SECURITY.md](SECURITY.md).
 
 ### Added
+- Distributed data parallel: one run per rank under a shared directory, a `rank_desync` detector (gradients not averaged, replicas drifting apart), and surgery applied on every rank at the same step. Integrations record every rank by default (`all_ranks=False` for rank 0 only).
 - `neuralsurgeon mcp`: an MCP server for coding agents (runs, findings, per-layer series, rankings, snapshot diffs, live status; surgery with `--allow-surgery`).
 - Capture profiles: `profile="light" | "standard" | "full"`. `light` is meant to stay on for long runs; explicit arguments override the profile. `neuralsurgeon check --profile`.
 - `ns.experiment()`: compare intervention arms against a control from one snapshot, paired by seed, with optional `eval_fn`, and notes on the result's limits.

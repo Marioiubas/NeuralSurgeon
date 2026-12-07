@@ -149,11 +149,18 @@ class Session:
         runs_dir = Path(runs_dir or os.environ.get("NEURALSURGEON_RUNS", "runs"))
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
         name = run or f"{type(model).__name__}-{stamp}"
-        path = runs_dir / _slug(name)
-        i = 1
-        while path.exists():
-            i += 1
-            path = runs_dir / f"{_slug(name)}-{i}"
+        from . import distributed as D
+
+        # data-parallel: one run per rank under a directory the ranks agree on
+        dpath, name, self.dist = D.setup(runs_dir, name, _slug(name))
+        if dpath is not None:
+            path = dpath
+        else:
+            path = runs_dir / _slug(name)
+            i = 1
+            while path.exists():
+                i += 1
+                path = runs_dir / f"{_slug(name)}-{i}"
         self.path = path
         self.name = name
         self.stats_every = max(1, stats_every)
@@ -219,7 +226,10 @@ class Session:
         from .surgery import Surgeon
 
         self.surgeon = Surgeon(self.model, session=self,
-                               control_dir=self.path / "control" if self.control else None)
+                               control_dir=self.path / "control" if self.control else None,
+                               dist=self.dist)
+        if self.dist is not None:
+            self.dist.join()
         model = self.model
 
         for name, mod in model.named_modules():
@@ -319,6 +329,8 @@ class Session:
             "hist_every": self.hist_every,
             "profile": self.profile,
             "expect": self.expect,
+            **({"rank": self.dist.rank, "world_size": self.dist.world_size,
+                "coordinated": self.dist.store is not None} if self.dist is not None else {}),
             "exact_nonfinite": self.exact_nonfinite,
             "pid": os.getpid(),
             "dropped_records": dict(self._writer.dropped) if self._writer is not None else None,

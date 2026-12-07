@@ -6,8 +6,8 @@
     trainer.fit(model, datamodule)
 
 Works with ``lightning`` and the older ``pytorch_lightning`` package. The loss
-is captured from the tensor Lightning calls ``backward()`` on. Only
-global rank 0 records. Runs are written to ``<default_root_dir>/neuralsurgeon``
+is captured from the tensor Lightning calls ``backward()`` on. Under DDP every
+rank records (``all_ranks=False`` for rank 0 only). Runs are written to ``<default_root_dir>/neuralsurgeon``
 unless ``runs_dir`` is given.
 """
 
@@ -25,13 +25,17 @@ from ..recorder import Session
 
 
 class NeuralSurgeonCallback(Callback):
-    def __init__(self, **inspect_kwargs: Any):
+    def __init__(self, all_ranks: bool = True, **inspect_kwargs: Any):
+        """all_ranks: under data parallelism, record every rank (runs/<name>/rank-<k>);
+        live surgery then applies on all ranks at the same step. False records rank 0 only,
+        and surgery is refused, since changing one replica would desync the others."""
+        self.all_ranks = all_ranks
         super().__init__()
         self.kwargs = inspect_kwargs
         self.session: Session | None = None
 
     def on_fit_start(self, trainer, pl_module):
-        if trainer.global_rank != 0 or self.session is not None:
+        if (not self.all_ranks and trainer.global_rank != 0) or self.session is not None:
             return
         kw = dict(self.kwargs)
         kw.setdefault("runs_dir", os.path.join(trainer.default_root_dir, "neuralsurgeon"))

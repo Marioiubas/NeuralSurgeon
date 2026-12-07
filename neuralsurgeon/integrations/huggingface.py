@@ -7,7 +7,7 @@
     trainer.train()
 
 Runs are written to ``<output_dir>/neuralsurgeon`` unless ``runs_dir`` is given.
-Only the main process records.
+Under DDP every rank records (``all_ranks=False`` for the main process only).
 """
 
 from __future__ import annotations
@@ -21,12 +21,16 @@ from ..recorder import Session
 
 
 class NeuralSurgeonCallback(TrainerCallback):
-    def __init__(self, **inspect_kwargs: Any):
+    def __init__(self, all_ranks: bool = True, **inspect_kwargs: Any):
+        """all_ranks: under data parallelism, record every rank (runs/<name>/rank-<k>);
+        live surgery then applies on all ranks at the same step. False records rank 0 only,
+        and surgery is refused, since changing one replica would desync the others."""
+        self.all_ranks = all_ranks
         self.kwargs = inspect_kwargs
         self.session: Session | None = None
 
     def on_train_begin(self, args, state, control, model=None, **kwargs):
-        if not state.is_world_process_zero or model is None or self.session is not None:
+        if (not self.all_ranks and not state.is_world_process_zero) or model is None or self.session is not None:
             return
         kw = dict(self.kwargs)
         kw.setdefault("runs_dir", os.path.join(args.output_dir, "neuralsurgeon"))
