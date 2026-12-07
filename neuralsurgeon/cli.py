@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 from .analysis import SEVERITY_RANK, analyze, format_findings
-from .store import list_runs
+from .store import UntrustedFileError, list_runs
 
 
 def _cmd_open(a):
@@ -224,6 +224,9 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(
         prog="neuralsurgeon", description="Flight recorder and debugger for neural network training"
     )
+    from . import __version__
+
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     o = sub.add_parser("open", help="open the UI for a run or a directory of runs")
@@ -311,7 +314,17 @@ def main(argv=None) -> int:
         argv, script_args = argv[:i], argv[i + 1 :]
     a = p.parse_args(argv)
     a.args = script_args
-    return a.fn(a) or 0
+    try:
+        return a.fn(a) or 0
+    except (FileNotFoundError, NotADirectoryError, PermissionError, ValueError, UntrustedFileError) as e:
+        # mistakes in what was asked for: one line, not a traceback (NEURALSURGEON_DEBUG=1 shows it)
+        if os.environ.get("NEURALSURGEON_DEBUG"):
+            raise
+        msg = f"{e.strerror}: {e.filename}" if isinstance(e, OSError) and e.strerror and e.filename else str(e)
+        print(f"neuralsurgeon {a.cmd}: error: {msg}", file=sys.stderr)
+        return 2
+    except KeyboardInterrupt:
+        return 130
 
 
 if __name__ == "__main__":

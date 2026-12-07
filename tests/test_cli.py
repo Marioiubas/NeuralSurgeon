@@ -72,3 +72,19 @@ def test_surgery_cli_errors_and_queueing(snapped, capsys):
     io = capsys.readouterr()
     assert "queued" in io.out and "inbox" in io.err
     assert len(list((snapped / "control" / "inbox").glob("*.json"))) == 1
+
+
+def test_version_and_one_line_errors(tmp_path, capsys, monkeypatch):
+    with pytest.raises(SystemExit) as e:
+        main(["--version"])
+    assert e.value.code == 0 and ns.__version__ in capsys.readouterr().out
+
+    assert main(["analyze", str(tmp_path / "missing")]) == 2
+    err = capsys.readouterr().err
+    assert err.startswith("neuralsurgeon analyze: error: not a NeuralSurgeon run") and "Traceback" not in err
+    assert main(["diff", str(tmp_path / "a.pt"), str(tmp_path / "b.pt")]) == 2
+    assert "No such file" in capsys.readouterr().err
+
+    monkeypatch.setenv("NEURALSURGEON_DEBUG", "1")
+    with pytest.raises(FileNotFoundError):
+        main(["analyze", str(tmp_path / "missing")])

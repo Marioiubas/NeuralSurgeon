@@ -4,19 +4,44 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "neuralsurgeon"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Flight recorder, diagnostician and debugger for neural network training"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["torch>=2.1", "numpy>=1.24", "pyarrow>=14"]
+keywords = ["pytorch", "deep-learning", "debugging", "training", "observability", "mcp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Debuggers",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/Marioiubas/NeuralSurgeon"
+Source = "https://github.com/Marioiubas/NeuralSurgeon"
+Issues = "https://github.com/Marioiubas/NeuralSurgeon/issues"
+Changelog = "https://github.com/Marioiubas/NeuralSurgeon/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "pytest-cov>=5", "ruff==0.17.6", "mypy>=1.10"]
+dev = ["pytest>=8", "pytest-cov>=5", "coverage>=7.10", "ruff==0.17.6", "mypy>=1.10", "pre-commit>=3"]
 lightning = ["lightning>=2.0"]
 huggingface = ["transformers>=4.40", "accelerate>=0.26"]
 
 [project.scripts]
 neuralsurgeon = "neuralsurgeon.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "neuralsurgeon.__version__" }  # one place: neuralsurgeon/__init__.py
 
 [tool.setuptools.packages.find]
 include = ["neuralsurgeon*"]

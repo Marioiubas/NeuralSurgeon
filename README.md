@@ -411,9 +411,9 @@ Method, full results and caveats: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ```bash
 pip install -e ".[dev]" && pytest -q
-cd ui && npm install && npm run dev     # proxies /api to `neuralsurgeon open --no-browser`
-cd ui && npm run build                  # rebuilds neuralsurgeon/ui_dist (commit it)
 ```
+
+Lint, type checks, coverage, the UI build and what a change needs: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Known limitations
 
