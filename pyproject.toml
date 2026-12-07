@@ -65,3 +65,8 @@ omit = ["neuralsurgeon/ui_dist/*"]
 skip_covered = true
 fail_under = 85
 show_missing = true
+
+[[tool.mypy.overrides]]
+# optional dependencies: whether an ignore is needed depends on what is installed
+module = ["neuralsurgeon.integrations.*"]
+warn_unused_ignores = false
