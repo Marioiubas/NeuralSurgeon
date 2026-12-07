@@ -1,0 +1,50 @@
+"""Lightning integration.
+
+    from neuralsurgeon.integrations.lightning import NeuralSurgeonCallback
+
+    trainer = L.Trainer(callbacks=[NeuralSurgeonCallback()])
+    trainer.fit(model, datamodule)
+
+Works with ``lightning`` and the older ``pytorch_lightning`` package. The loss
+is captured from the tensor Lightning calls ``backward()`` on. Only
+global rank 0 records. Runs are written to ``<default_root_dir>/neuralsurgeon``
+unless ``runs_dir`` is given.
+"""
+
+from __future__ import annotations
+
+import os
+from typing import Any
+
+try:
+    from lightning.pytorch import Callback
+except ImportError:  # pragma: no cover
+    from pytorch_lightning import Callback  # type: ignore
+
+from ..recorder import Session
+
+
+class NeuralSurgeonCallback(Callback):
+    def __init__(self, **inspect_kwargs: Any):
+        super().__init__()
+        self.kwargs = inspect_kwargs
+        self.session: Session | None = None
+
+    def on_fit_start(self, trainer, pl_module):
+        if trainer.global_rank != 0 or self.session is not None:
+            return
+        kw = dict(self.kwargs)
+        kw.setdefault("runs_dir", os.path.join(trainer.default_root_dir, "neuralsurgeon"))
+        kw.setdefault("run", type(pl_module).__name__)
+        self.session = Session(pl_module, None, **kw).start()
+
+    def on_fit_end(self, trainer, pl_module):
+        self._close()
+
+    def on_exception(self, trainer, pl_module, exception):
+        self._close(exception)
+
+    def _close(self, exc=None):
+        if self.session is not None:
+            self.session.close(exc)
+            self.session = None

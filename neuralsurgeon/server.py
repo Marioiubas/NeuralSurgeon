@@ -109,10 +109,12 @@ class App:
             "meta": r.meta,
             "findings": r.findings(),
             "tensors": [dict(id=t.id, name=t.name, kind=t.kind, module_type=t.module_type, order=t.order,
-                             shape=t.shape, label=r.label(t.id)) for t in r.tensors],
+                             shape=t.shape, dtype=t.dtype, label=r.label(t.id)) for t in r.tensors],
             "kinds": kinds,
             "scalars": {k: {"steps": s, "values": v} for k, (s, v) in r.scalars.items()},
             "events": r.events,
+            "snapshots": r.snapshots(),
+            "path": str(r.path),
         }
 
     def heatmap(self, q):

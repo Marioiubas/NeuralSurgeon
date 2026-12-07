@@ -26,9 +26,9 @@ def test_api(zoo_runs):
     assert dead["counts"]["error"] >= 1
 
     data = app.run({"id": "zoo/zoo-dead_relu"})
-    assert data["findings"] and data["kinds"]["act"] == 8
+    assert data["findings"] and data["kinds"]["act"] == 9
     hm = app.heatmap({"id": "zoo/zoo-dead_relu", "kind": "act", "stat": "dead_frac", "cols": "20"})
-    assert len(hm["values"]) == 8 and len(hm["steps"]) == 20 and not hm["log"]
+    assert len(hm["values"]) == 9 and len(hm["steps"]) == 20 and not hm["log"]
     hm = app.heatmap({"id": "zoo/zoo-dead_relu", "kind": "grad", "stat": "rms"})
     assert hm["log"] and len(hm["steps"]) == 60
     t = data["tensors"][0]["id"]

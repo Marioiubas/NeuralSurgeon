@@ -19,7 +19,7 @@ with inspect(model, optimizer=opt):
 
 ![NeuralSurgeon UI](docs/screenshot.png)
 
-Status: **Phase 0** of [VISION.md](VISION.md): capture, diagnosis, a local UI, and a CI check. Replay, checkpoint diff and live surgery come next.
+Status: **Phase 1** of [VISION.md](VISION.md): capture, 17 detectors, a black box, snapshots, a local UI, a CI check, and Lightning / Hugging Face integrations. Bisect, checkpoint diff and live surgery come next.
 
 ## Install
 
@@ -44,6 +44,12 @@ The UI is prebuilt in `neuralsurgeon/ui_dist`, so you don't need Node to use it.
 | `loss_dynamics` | Loss spikes, divergence, no progress |
 | `update_ratio` | Per-step update/weight norm far above ~1e-3 |
 | `adam_eps` | Adam's eps dominating the denominator, which silently slows a layer down |
+| `loss_sign` | Loss negative and falling without bound: the objective has the wrong sign |
+| `loss_at_chance` | Loss stuck at ln(#classes): labels misaligned with inputs, or nothing learned |
+| `repeated_batch` | The same batch fed every step (for example `next(iter(loader))` inside the loop) |
+| `input_scale` | Inputs that aren't normalized |
+| `activation_growth` | Hidden activations growing by orders of magnitude during training |
+| `precision_headroom` | fp16/fp8 tensors approaching the dtype's maximum |
 
 After the first NaN, every statistic is meaningless, so all detectors except `nonfinite` only look at the run before it.
 
@@ -72,8 +78,12 @@ PASS  missing_zero_grad    expected=grads_not_cleared
 PASS  eval_mode            expected=eval_mode_during_training
 PASS  nan_loss             expected=nonfinite
 PASS  detached_branch      expected=params_without_grad
+PASS  shuffled_labels      expected=loss_at_chance
+PASS  repeated_batch       expected=repeated_batch
+PASS  flipped_loss_sign    expected=loss_sign
+PASS  fp16_unscaled_inputs expected=precision_headroom
 
-8/8 bugs diagnosed correctly
+12/12 bugs diagnosed correctly
 ```
 
 ## Command line
@@ -89,6 +99,31 @@ neuralsurgeon ls runs
 
 `check` needs no changes to the script. It attaches at the first `optimizer.step()` by finding the module that owns the optimizer's parameters.
 
+## Integrations
+
+```python
+# Lightning
+from neuralsurgeon.integrations.lightning import NeuralSurgeonCallback
+trainer = L.Trainer(callbacks=[NeuralSurgeonCallback()])
+
+# Hugging Face transformers.Trainer
+from neuralsurgeon.integrations.huggingface import NeuralSurgeonCallback
+trainer = Trainer(model=model, args=args, train_dataset=ds, callbacks=[NeuralSurgeonCallback()])
+```
+
+Runs go to `<default_root_dir or output_dir>/neuralsurgeon`. Both callbacks pass their keyword arguments to `inspect()`. Only rank 0 records.
+
+## Black box and snapshots
+
+When a NaN/Inf first appears, the inputs of the last `blackbox_steps` steps (4 by default), including the bad step's, are saved to `blackbox/`. With `snapshot_every=N`, the model, optimizer and RNG state are saved every N steps (the last `keep_snapshots` are kept). Restoring a snapshot reproduces the following steps exactly, which the tests check.
+
+```python
+run = ns.open("runs/my-run")
+bb = run.blackbox()                    # {"step", "where", "batches": [{"step", "args", "kwargs"}], ...}
+run.snapshots()                        # [1000, 2000, 3000]
+run.load_snapshot(2500, model=model, optimizers=opt)   # loads step 2000 + RNG state
+```
+
 ## Python API
 
 ```python
@@ -100,15 +135,17 @@ with ns.inspect(model, opt, run="gpt-small", runs_dir="runs",
                 weight_every=10,    # weights + Adam state every N steps
                 update_every=10,    # update/weight ratio every N steps
                 capture=("act", "act_grad", "grad", "weight", "update", "opt"),
-                halt_on_nonfinite=False) as session:
+                halt_on_nonfinite=False,
+                blackbox_steps=4,   # inputs kept for the black box
+                snapshot_every=None) as session:
     for batch in loader:
-        loss = model(batch).loss          # .loss outputs and scalar outputs are captured automatically
-        ns.log(loss=loss, acc=acc)        # or log scalars yourself
+        loss = criterion(model(x), y)     # the loss is captured from the tensor you call backward() on
+        ns.log(acc=acc)                   # log any other scalars (ns.log(loss=...) takes precedence)
         loss.backward(); opt.step(); opt.zero_grad()
 
 run = ns.open("runs/gpt-small")
 run.findings()
-run.series("blocks.3.mlp.fc2.weight", "rms")         # (steps, values)
+run.series("blocks.3.mlp.fc2.weight", "rms", kind="grad")   # kind: act, act_grad, grad, weight, update, opt
 tensors, steps, matrix = run.matrix("grad", "rms")   # layer x step
 run.scalar("loss"); run.hist("blocks.3.mlp", step=500)
 ```
@@ -119,7 +156,7 @@ run.scalar("loss"); run.hist("blocks.3.mlp", step=500)
 
 ## How it works
 
-- **Capture:** forward hooks on leaf modules (activations), tensor hooks on their outputs (activation gradients), and optimizer pre/post hooks (parameter gradients, weights, updates, Adam state).
+- **Capture:** forward hooks on leaf modules (activations), the model's input and output, tensor hooks on outputs (activation gradients), and optimizer pre/post hooks (parameter gradients, weights, updates, Adam state). `optimizer.step(closure)` is supported: gradients are read after the closure runs.
   - Each tensor is reduced on its own device to one small vector (sum, sum of squares, min/max, nonzero count, plus extras such as dead units).
   - All vectors are stacked and copied to the host **once per step**. Derived stats are computed on the host.
 - **Store:** one directory per run: Parquet stats (long format: step, tensor, stats), histograms, scalars, `events.jsonl` and `findings.json`. A background thread writes the files. See `neuralsurgeon/store.py` for the layout.
@@ -146,9 +183,10 @@ cd ui && npm install && npm run dev     # proxies /api to `neuralsurgeon open --
 cd ui && npm run build                  # rebuilds neuralsurgeon/ui_dist (commit it)
 ```
 
-## Known limitations (Phase 0)
+## Known limitations
 
 - PyTorch only. Hooks on `torch.compile`d modules and FSDP/DeepSpeed aren't tested yet.
+- While a session is active, `torch.Tensor.backward` is wrapped to capture the loss. It is restored on exit.
 - With several optimizers (for example GANs), steps are counted on the first optimizer that steps.
 - `frac_nonfinite` is 1.0 when a tensor contains any NaN/Inf. Pass `exact_nonfinite=True` for exact fractions (costs one extra pass per tensor).
 - Analysis runs when the run closes and on `neuralsurgeon analyze`, not continuously during training (except the immediate NaN alert).

@@ -137,6 +137,8 @@ function RunView({ id }: { id: string }) {
         </section>
       </div>
 
+      <Recorder run={run} />
+
       <section className="panel panel-heatmap">
         <div className="panel-bar">
           <h2>Layers × steps</h2>
@@ -162,7 +164,7 @@ function RunView({ id }: { id: string }) {
       {sel && selTensor && (
         <section className="panel">
           <h2>
-            {selTensor.label} <span className="muted">· {KIND_LABEL[selTensor.kind]} · shape [{selTensor.shape.join(", ")}]</span>
+            {selTensor.label} <span className="muted">· {KIND_LABEL[selTensor.kind]} · shape [{selTensor.shape.join(", ")}]{selTensor.dtype ? ` · ${selTensor.dtype}` : ""}</span>
           </h2>
           <div className="grid2">
             {series && (
@@ -176,5 +178,36 @@ function RunView({ id }: { id: string }) {
         </section>
       )}
     </div>
+  );
+}
+
+// Black box and snapshots: what was saved to disk, and how to load it.
+function Recorder({ run }: { run: RunData }) {
+  const bb = run.events.find((e) => e.type === "blackbox");
+  const snaps = run.snapshots;
+  if (!bb && !snaps.length) return null;
+  return (
+    <section className="panel">
+      <h2>Saved state</h2>
+      <div className="grid2">
+        {bb && (
+          <div className="saved">
+            <div className="saved-title">⏺ Black box: step {bb.step}</div>
+            <div className="muted">Inputs of steps {bb.steps.join(", ")} were saved when the run first went non-finite.</div>
+            <pre>{`import neuralsurgeon as ns
+bb = ns.open("${run.path}").blackbox()
+bad = bb["batches"][-1]   # {"step", "args", "kwargs"}`}</pre>
+          </div>
+        )}
+        {snaps.length > 0 && (
+          <div className="saved">
+            <div className="saved-title">⧉ Snapshots: steps {snaps.join(", ")}</div>
+            <div className="muted">Model, optimizer and RNG state. Restoring one reproduces the following steps exactly.</div>
+            <pre>{`run = ns.open("${run.path}")
+run.load_snapshot(${snaps[snaps.length - 1]}, model=model, optimizers=opt)`}</pre>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }

@@ -33,6 +33,7 @@ export interface TensorInfo {
   module_type: string;
   order: number;
   shape: number[];
+  dtype: string | null;
   label: string;
 }
 
@@ -48,6 +49,8 @@ export interface RunData {
   kinds: Record<string, number>;
   scalars: Record<string, Series>;
   events: Record<string, any>[];
+  snapshots: number[];
+  path: string;
 }
 
 export interface Heatmap {

@@ -176,6 +176,7 @@ class TensorInfo:
     module_type: str
     order: int
     shape: list[int] = field(default_factory=list)
+    dtype: str | None = None
 
 
 def _read_parts(folder: Path) -> pa.Table | None:
@@ -195,7 +196,7 @@ class Run:
         self.meta: dict = json.loads((self.path / "meta.json").read_text())
         tinfo = json.loads((self.path / "tensors.json").read_text()) if (self.path / "tensors.json").exists() else []
         self.tensors: list[TensorInfo] = [TensorInfo(**t) for t in tinfo]
-        self._by_name = {t.name: t for t in self.tensors}
+        self._by_key = {(t.name, t.kind): t for t in self.tensors}
 
         st = _read_parts(self.path / "stats")
         if st is None:
@@ -236,16 +237,26 @@ class Run:
     def num_steps(self) -> int:
         return int(self.steps_col.max()) + 1 if len(self.steps_col) else int(self.meta.get("steps", 0))
 
-    def tensor(self, name_or_id: str | int) -> TensorInfo:
-        if isinstance(name_or_id, int):
-            return self.tensors[name_or_id]
-        return self._by_name[name_or_id]
+    # A parameter name has several rows (grad, weight, update, opt) and a module
+    # name has two (act, act_grad). Without `kind`, the first of these is used.
+    _KIND_PREF = ("act", "grad", "weight", "update", "opt", "act_grad")
+
+    def tensor(self, name_or_id: str | int, kind: str | None = None) -> TensorInfo:
+        if isinstance(name_or_id, (int, np.integer)):
+            return self.tensors[int(name_or_id)]
+        if kind is not None:
+            return self._by_key[(name_or_id, kind)]
+        for k in self._KIND_PREF:
+            t = self._by_key.get((name_or_id, k))
+            if t is not None:
+                return t
+        raise KeyError(name_or_id)
 
     def tensors_of_kind(self, kind: str) -> list[TensorInfo]:
         return sorted((t for t in self.tensors if t.kind == kind), key=lambda t: t.order)
 
-    def series(self, tensor: str | int, stat: str) -> tuple[np.ndarray, np.ndarray]:
-        tid = self.tensor(tensor).id
+    def series(self, tensor: str | int, stat: str, kind: str | None = None) -> tuple[np.ndarray, np.ndarray]:
+        tid = self.tensor(tensor, kind).id
         m = self.tensor_col == tid
         steps = self.steps_col[m]
         vals = self.stat_cols[stat][m]
@@ -273,11 +284,11 @@ class Run:
     def scalar(self, key: str) -> tuple[np.ndarray, np.ndarray]:
         return self.scalars.get(key, (np.zeros(0, np.int32), np.zeros(0)))
 
-    def hist(self, tensor: str | int, step: int | None = None) -> dict:
+    def hist(self, tensor: str | int, step: int | None = None, kind: str | None = None) -> dict:
         if self._hist_table is None:
             self._hist_table = _read_parts(self.path / "hist")
         t = self._hist_table
-        tid = self.tensor(tensor).id
+        tid = self.tensor(tensor, kind).id
         if t is None:
             return {"edges": hist_edges(), "steps": [], "counts": []}
         tens = t.column("tensor").to_numpy()
@@ -316,6 +327,40 @@ class Run:
     def label(self, tensor: str | int) -> str:
         t = self.tensor(tensor)
         return f"{t.name} ({t.module_type})" if t.module_type and t.module_type != "param" else t.name
+
+    def snapshots(self) -> list[int]:
+        d = self.path / "snapshots"
+        return sorted(int(f.stem.split("-")[1]) for f in d.glob("step-*.pt")) if d.exists() else []
+
+    def load_snapshot(self, step: int | None = None, model=None, optimizers=None, restore_rng: bool = True) -> dict:
+        """Load the snapshot at `step` (or the latest one at or before it) into
+        `model` / `optimizers`. Returns the raw snapshot dict."""
+        import torch
+
+        steps = self.snapshots()
+        if not steps:
+            raise FileNotFoundError(f"no snapshots in {self.path} (pass snapshot_every= to inspect())")
+        cand = [s for s in steps if step is None or s <= step]
+        s = cand[-1] if cand else steps[0]
+        snap = torch.load(self.path / "snapshots" / f"step-{s:07d}.pt", weights_only=False)
+        if model is not None:
+            model.load_state_dict(snap["model"])
+        if optimizers is not None:
+            opts = optimizers if isinstance(optimizers, (list, tuple)) else [optimizers]
+            for o, st in zip(opts, snap["optimizers"]):
+                o.load_state_dict(st)
+        if restore_rng:
+            torch.set_rng_state(snap["rng"]["torch"])
+            if snap["rng"].get("cuda") is not None and torch.cuda.is_available():
+                torch.cuda.set_rng_state_all(snap["rng"]["cuda"])
+        return snap
+
+    def blackbox(self) -> dict | None:
+        """The inputs saved when the run first went non-finite, if any."""
+        import torch
+
+        files = sorted((self.path / "blackbox").glob("*.pt")) if (self.path / "blackbox").exists() else []
+        return torch.load(files[0], weights_only=False) if files else None
 
     def findings(self) -> list[dict]:
         f = self.path / "findings.json"

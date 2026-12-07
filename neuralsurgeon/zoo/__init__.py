@@ -191,6 +191,58 @@ def _detached(model, opt, steps):
     _standard_loop(model, opt, steps)
 
 
+def _big_data(seed=0, shuffled=False):
+    g = torch.Generator().manual_seed(seed)
+    x = torch.randn(4096, 20, generator=g)
+    w = torch.randn(20, 4, generator=g)
+    y = torch.randint(0, 4, (4096,), generator=g) if shuffled else (x @ w).argmax(1)
+    return x, y
+
+
+def _cycle_loop(model, opt, steps, *, x, y, loss_sign=1.0, x_fn=lambda b: b, same_batch=False):
+    for i in range(steps):
+        j = 0 if same_batch else (i * 64) % len(x)
+        xb, yb = x_fn(x[j: j + 64]), y[j: j + 64]
+        loss = loss_sign * F.cross_entropy(model(xb).float(), yb)  # loss captured from backward()
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+
+
+@case("shuffled_labels", "loss_at_chance",
+      "Labels are shuffled independently of the inputs, so there is nothing to learn.")(_healthy_make)
+def _shuffled(model, opt, steps):
+    x, y = _big_data(shuffled=True)
+    _cycle_loop(model, opt, steps, x=x, y=y)
+
+
+@case("repeated_batch", "repeated_batch",
+      "The batch is taken from a fresh iterator every step, so the model sees the same batch forever.")(_healthy_make)
+def _repeat(model, opt, steps):
+    x, y = _big_data()
+    _cycle_loop(model, opt, steps, x=x, y=y, same_batch=True)
+
+
+@case("flipped_loss_sign", "loss_sign",
+      "The loss is negated, so the optimizer maximizes cross-entropy and activations blow up.")(_healthy_make)
+def _flipped(model, opt, steps):
+    x, y = _big_data()
+    _cycle_loop(model, opt, steps, x=x, y=y, loss_sign=-1.0)
+
+
+def _fp16_make():
+    torch.manual_seed(0)
+    m = mlp().half()
+    return m, lambda m: torch.optim.SGD(m.parameters(), lr=1e-4)
+
+
+@case("fp16_unscaled_inputs", "precision_headroom",
+      "A float16 model fed unscaled inputs: activations run into the float16 limit of 65504.")(_fp16_make)
+def _fp16(model, opt, steps):
+    x, y = _big_data()
+    _cycle_loop(model, opt, steps, x=x, y=y, x_fn=lambda b: (b * 2000).half())
+
+
 # ---------------------------------------------------------------- runner
 
 

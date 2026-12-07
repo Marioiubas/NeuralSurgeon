@@ -195,9 +195,9 @@ def _nonfinite(run: Run):
     return Finding(
         "nonfinite",
         "error",
-        f"NaN/Inf first appears in {kind} of '{label}'",
+        "NaN/Inf first appears in the loss" if origin is None else f"NaN/Inf first appears in {kind} of '{label}'",
         summary=f"At step {step}, the earliest non-finite value in execution order is in the "
-        f"{kind} of '{label}'. {len(entries)} tensors were non-finite at that step.",
+        + ("loss." if origin is None else f"{kind} of '{label}'.") + f" {len(entries)} tensors were non-finite at that step.",
         step=step,
         location=loc,
         layers=[e[0].name for e in entries[1:12] if e[0] is not None],
@@ -502,6 +502,22 @@ def _loss(run: Run):
         ))
     n = max(5, len(loss) // 10)
     first, last = float(np.median(loss[:n])), float(np.median(loss[-n:]))
+    if last < 0 and last < first - 10 * max(abs(first), 0.1):
+        out.append(Finding(
+            "loss_sign", "error",
+            "Loss goes negative and decreases without bound: the optimizer may be maximizing the objective",
+            summary=f"Loss started at {_fmt(first)} and reached {_fmt(last)}. Losses such as cross-entropy and "
+            "MSE are bounded below by 0, so a negative, ever-falling loss means the objective has the wrong sign "
+            "or the loss is unbounded.",
+            step=int(steps[np.argmax(loss < 0)]),
+            causes=["The loss is negated (loss = -criterion(...)), e.g. copied from a reward/likelihood objective",
+                    "A log-likelihood is maximized with a minimizer without flipping the sign",
+                    "The loss term can be made arbitrarily negative by scaling outputs"],
+            fixes=["Check the sign of the loss passed to backward()",
+                   "Minimize the negative log-likelihood, not the log-likelihood"],
+            stat="loss",
+        ))
+        return out
     best = float(np.min(np.convolve(loss, np.ones(n) / n, mode="valid")))
     if last > 1.5 * best and last > first:
         out.append(Finding(
@@ -591,6 +607,186 @@ def _adam_eps(run: Run):
     return out
 
 
+# ---- inputs, outputs and precision ----------------------------------------
+
+
+def _input_tensor(run: Run):
+    try:
+        return run.tensor("<input>") if run.tensor("<input>").kind == "act" else None
+    except KeyError:
+        return None
+
+
+@detector(name="repeated_batch")
+def _repeated_batch(run: Run):
+    t = _input_tensor(run)
+    if t is None:
+        return None
+    steps, s1 = run.series(t.id, "mean")
+    _, s2 = run.series(t.id, "rms")
+    if len(s1) < 10:
+        return None
+    same = (s1[1:] == s1[:-1]) & (s2[1:] == s2[:-1])
+    frac = float(same.mean())
+    if frac < 0.5:
+        return None
+    first = int(steps[1:][same][0])
+    return Finding(
+        "repeated_batch", "warning",
+        f"The model sees the same input batch on {frac:.0%} of steps",
+        summary="Consecutive steps received inputs with identical statistics. Unless you are deliberately "
+        "overfitting one batch, the data pipeline is not advancing.",
+        step=first,
+        location="<input>",
+        evidence={"repeated_fraction": frac},
+        causes=["next(iter(loader)) called inside the loop (creates a fresh iterator each time)",
+                "The batch variable is assigned once outside the loop",
+                "Indexing the dataset with a constant offset"],
+        fixes=["Create the iterator once: it = iter(loader), then next(it) each step",
+               "Iterate with `for batch in loader:`"],
+        kind="act",
+        stat="mean",
+    )
+
+
+@detector(name="input_scale")
+def _input_scale(run: Run):
+    t = _input_tensor(run)
+    if t is None or not (t.dtype or "").startswith(("float", "bfloat", "half")):
+        return None
+    _, rms = run.series(t.id, "rms")
+    _, mean = run.series(t.id, "mean")
+    _, std = run.series(t.id, "std")
+    ok = np.isfinite(rms)
+    if ok.sum() < 3:
+        return None
+    r, m, sd = float(np.median(rms[ok])), float(np.median(mean[ok])), float(np.median(std[ok]))
+    if r < 20 and not (abs(m) > 5 * max(sd, 1e-12) and abs(m) > 1):
+        return None
+    return Finding(
+        "input_scale", "info",
+        f"Inputs are not normalized (RMS {_fmt(r)}, mean {_fmt(m)}, std {_fmt(sd)})",
+        summary="Networks train most easily on inputs with mean ~0 and std ~1. Large or offset inputs "
+        "saturate activations and make the first layer's gradients huge.",
+        location="<input>",
+        evidence={"rms": r, "mean": m, "std": sd},
+        causes=["Raw pixel values (0-255) or unscaled features"],
+        fixes=["Standardize inputs: (x - mean) / std computed on the training set",
+               "For images: ToTensor() + Normalize(mean, std)"],
+        confidence="medium",
+        kind="act",
+        stat="rms",
+    )
+
+
+@detector(name="loss_at_chance")
+def _loss_at_chance(run: Run):
+    steps, loss = run.scalar("loss")
+    ok = np.isfinite(loss)
+    steps, loss = steps[ok], loss[ok]
+    if len(loss) < 50:
+        return None
+    try:
+        out = run.tensor("<output>")
+    except KeyError:
+        return None
+    if not out.shape or out.shape[-1] < 2:
+        return None
+    c = out.shape[-1]
+    chance = math.log(c)
+    tail = float(np.median(_tail(loss)))
+    if abs(tail - chance) / chance > 0.03:
+        return None
+    return Finding(
+        "loss_at_chance", "warning",
+        f"Loss is stuck at ln({c}) = {chance:.3f}: the model predicts every class equally",
+        summary=f"With {c} outputs, cross-entropy of a uniform prediction is ln({c}). The loss has stayed "
+        f"there ({_fmt(tail)}), so the model has learned nothing beyond the class prior.",
+        step=int(steps[0]),
+        location="<output>",
+        evidence={"loss_tail": tail, "chance_loss": chance, "classes": c},
+        causes=["Labels shuffled independently of inputs, or misaligned with them",
+                "Gradients not reaching the network (see other findings)",
+                "Learning rate far too low, or far too high"],
+        fixes=["Check that inputs and labels come from the same index",
+               "Try to overfit a single batch: if loss stays at chance, the bug is in the model or loss"],
+        stat="loss",
+    )
+
+
+@detector(name="activation_growth")
+def _activation_growth(run: Run):
+    hot = []
+    # Hidden layers only: logits are expected to grow as the model gets confident.
+    acts = [t for t in run.tensors_of_kind("act") if t.name not in ("<input>", "<output>")]
+    for t in acts[:-1]:
+        s, r = run.series(t.id, "rms")
+        ok = np.isfinite(r) & (r > 0)
+        if ok.sum() < 20:
+            continue
+        r = r[ok]
+        n = max(3, len(r) // 10)
+        g = float(np.median(r[-n:]) / max(np.median(r[:n]), 1e-30))
+        if g > 30:
+            hot.append((g, t))
+    if not hot:
+        return None
+    hot.sort(key=lambda x: -x[0])
+    g, t = hot[0]
+    return Finding(
+        "activation_growth", "warning",
+        f"Activations of '{run.label(t.id)}' grew {_fmt(g)}x during training"
+        + (f" ({len(hot)} layers above 30x)" if len(hot) > 1 else ""),
+        summary="Activations that keep growing usually come before overflow in low precision or a "
+        "loss spike.",
+        location=t.name,
+        layers=[h[1].name for h in hot[1:12]],
+        evidence={"growth": {h[1].name: h[0] for h in hot}},
+        causes=["Weights growing without weight decay", "No normalization in a deep or residual stack",
+                "Learning rate too high"],
+        fixes=["Add weight decay (AdamW)", "Add LayerNorm/RMSNorm", "Lower the learning rate"],
+        kind="act",
+        stat="rms",
+    )
+
+
+_FP_MAX = {"float16": 65504.0, "bfloat16": 3.39e38, "float8_e4m3fn": 448.0, "float8_e5m2": 57344.0}
+
+
+@detector(name="precision_headroom")
+def _precision(run: Run):
+    hot = []
+    for t in run.tensors:
+        lim = _FP_MAX.get(t.dtype or "")
+        if lim is None or t.kind not in ("act", "act_grad", "grad"):
+            continue
+        s, a = run.series(t.id, "absmax")
+        a = a[np.isfinite(a)]
+        if not len(a):
+            continue
+        peak = float(a.max())
+        if peak > 0.1 * lim:
+            hot.append((peak / lim, t, peak))
+    if not hot:
+        return None
+    hot.sort(key=lambda x: -x[0])
+    frac, t, peak = hot[0]
+    return Finding(
+        "precision_headroom", "error" if frac > 0.5 else "warning",
+        f"'{run.label(t.id)}' ({t.kind}) reached {frac:.0%} of the {t.dtype} maximum",
+        summary=f"Peak |value| {_fmt(peak)} against a limit of {_fmt(_FP_MAX[t.dtype])}. Values past the "
+        "limit become Inf.",
+        location=t.name,
+        layers=[h[1].name for h in hot[1:12]],
+        evidence={"peak": peak, "fraction_of_max": frac, "dtype": t.dtype},
+        causes=["Large activations in low precision", "Loss scale too high (fp16 gradients)"],
+        fixes=["Use bfloat16 instead of float16", "Keep this layer in float32 (autocast exclusion)",
+               "Use torch.cuda.amp.GradScaler / lower the initial loss scale"],
+        kind=t.kind,
+        stat="absmax",
+    )
+
+
 # --------------------------------------------------------------------------
 # entry points
 # --------------------------------------------------------------------------
@@ -598,6 +794,7 @@ def _adam_eps(run: Run):
 
 # Code bugs and NaN origins first: they explain most of the other findings.
 _PRIORITY = {"grads_not_cleared": 0, "eval_mode_during_training": 0, "params_without_grad": 0,
+             "loss_sign": 0, "repeated_batch": 0, "loss_at_chance": 1, "precision_headroom": 1,
              "nonfinite": 1, "exploding_gradients": 1}
 
 

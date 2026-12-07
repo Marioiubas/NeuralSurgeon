@@ -77,7 +77,7 @@ def test_run_roundtrip(runs):
     s_, rms = r.series("1", "rms")
     assert len(s_) == 12
     # weight recorded every 2 steps
-    ws, _ = r.series("0.weight", "rms")
+    ws, _ = r.series("0.weight", "rms", kind="weight")
     assert list(ws) == list(range(0, 12, 2))
     h = r.hist("0", step=10)
     assert h["steps"] == [10] and len(h["counts"][0]) == S.HIST_BINS
@@ -93,8 +93,8 @@ def test_execution_order(runs):
         _train(m, opt, 2)
     r = ns.open(s.path)
     acts = [t.name for t in r.tensors_of_kind("act")]
-    assert acts == ["0", "1", "2", "<output>"]
-    assert r.tensor("2.weight").order == 2
+    assert acts == ["<input>", "0", "1", "2", "<output>"]
+    assert r.tensor("2.weight").order == r.tensor("2").order > r.tensor("0").order
 
 
 def test_optimizer_found_automatically(runs):
@@ -125,7 +125,7 @@ def test_manual_steps_for_inference(runs):
             ns.step()
     r = ns.open(s.path)
     assert r.num_steps == 3
-    assert [t.name for t in r.tensors_of_kind("act")] == ["0", "1", "<output>"]
+    assert [t.name for t in r.tensors_of_kind("act")] == ["<input>", "0", "1", "<output>"]
 
 
 def test_stats_every(runs):

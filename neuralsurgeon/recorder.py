@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import collections
 import contextlib
 import os
 import re
@@ -84,6 +85,9 @@ class Session:
         analyze: bool = True,
         verbose: bool = True,
         config: dict | None = None,
+        blackbox_steps: int = 4,
+        snapshot_every: int | None = None,
+        keep_snapshots: int = 3,
     ):
         self.model = model
         if optimizer is None:
@@ -113,6 +117,13 @@ class Session:
         self.analyze_on_exit = analyze
         self.verbose = verbose
         self.config = dict(config or {})
+        self.blackbox_steps = blackbox_steps
+        self.snapshot_every = snapshot_every
+        self.keep_snapshots = max(1, keep_snapshots)
+        # Black box: references to the inputs of the last few steps. Dumped to
+        # disk when a NaN/Inf appears, so the bad batch can be replayed.
+        self._blackbox: collections.deque = collections.deque(maxlen=max(1, blackbox_steps))
+        self._snapshots: list[Path] = []
 
         self.step_idx = 0
         self._writer: RunWriter | None = None
@@ -130,6 +141,8 @@ class Session:
         self._hook_time = 0.0
         self._t0 = 0.0
         self._closed = False
+        self._bwd_loss = None
+        self._orig_backward = None
 
         self._param_name: dict[int, str] = {id(p): n for n, p in model.named_parameters()}
         self._module_name: dict[int, str] = {id(m): n for n, m in model.named_modules()}
@@ -146,6 +159,8 @@ class Session:
             if len(list(mod.children())) == 0 and mod is not model:
                 self._handles.append(mod.register_forward_hook(self._make_fwd_hook(name, mod)))
         self._root_act_hook = self._make_fwd_hook("<output>", model)
+        self._fwd_order["<input>"] = -1
+        self._handles.append(model.register_forward_pre_hook(self._root_pre_hook, with_kwargs=True))
         self._handles.append(model.register_forward_hook(self._root_fwd_hook))
 
         # Probe parameters for the "gradients not cleared" check. Tensor hooks
@@ -169,6 +184,7 @@ class Session:
             self._handles.append(register_optimizer_step_pre_hook(self._opt_pre_global))
             self._handles.append(register_optimizer_step_post_hook(self._opt_post_global))
 
+        self._patch_backward()
         _ACTIVE = self
         if self.verbose:
             print(f"[neuralsurgeon] recording run '{self.name}' -> {self.path}")
@@ -181,6 +197,7 @@ class Session:
         self._closed = True
         if self._pending or self._scalars_pending:
             self._end_step()  # partial step (forward without optimizer step)
+        self._unpatch_backward()
         for h in self._handles:
             with contextlib.suppress(Exception):
                 h.remove()
@@ -234,7 +251,7 @@ class Session:
         self._end_step()
 
     # ------------------------------------------------------------ internals
-    def _tid(self, name: str, kind: str, module: str = "", module_type: str = "", shape=()) -> int:
+    def _tid(self, name: str, kind: str, module: str = "", module_type: str = "", shape=(), dtype=None) -> int:
         key = (name, kind)
         tid = self._tensor_ids.get(key)
         if tid is None:
@@ -249,6 +266,7 @@ class Session:
                     "module_type": module_type,
                     "order": self._fwd_order.get(module, 10**6),
                     "shape": list(shape),
+                    "dtype": str(dtype).replace("torch.", "") if dtype is not None else None,
                 }
             )
         return tid
@@ -301,11 +319,11 @@ class Session:
                         dead=S.dead_fraction(out, S.channel_dim_for(module, out)) if dead else None,
                         sat=S.saturated_fraction(out, sat) if sat else None,
                     )
-                    tid = self._tid(name, "act", name, mtype, out.shape)
+                    tid = self._tid(name, "act", name, mtype, out.shape, out.dtype)
                     self._accumulate(tid, v, out.numel())
                     self._hist(tid, out)
                 if want_grad and out.requires_grad and torch.is_grad_enabled():
-                    gtid = self._tid(name, "act_grad", name, mtype, out.shape)
+                    gtid = self._tid(name, "act_grad", name, mtype, out.shape, out.dtype)
 
                     def ghook(g, gtid=gtid):
                         t1 = time.perf_counter()
@@ -351,7 +369,8 @@ class Session:
 
     def _opt_pre_global(self, opt, args, kwargs):
         if self._owns(opt):
-            self._opt_pre(opt, args, kwargs)
+            return self._opt_pre(opt, args, kwargs)
+        return None
 
     def _opt_post_global(self, opt, args, kwargs):
         if self._owns(opt):
@@ -365,6 +384,29 @@ class Session:
         return self._primary_opt() is opt
 
     def _opt_pre(self, opt, args, kwargs):
+        # optimizer.step(closure) (Lightning, LBFGS) runs forward and backward
+        # inside step(), after this hook: read the gradients once the closure ran.
+        # `args` starts with the optimizer itself: step(self, closure=None).
+        closure = kwargs.get("closure") if kwargs else None
+        pos = None
+        if closure is None:
+            for i, a in enumerate(args):
+                if a is not opt and callable(a):
+                    closure, pos = a, i
+                    break
+        if closure is not None:
+            def wrapped():
+                result = closure()
+                self._collect_grads(opt)
+                return result
+
+            if pos is None:
+                return args, {**kwargs, "closure": wrapped}
+            return (*args[:pos], wrapped, *args[pos + 1:]), kwargs
+        self._collect_grads(opt)
+        return None
+
+    def _collect_grads(self, opt):
         t0 = time.perf_counter()
         self._is_primary(opt)
         model = self.model
@@ -399,7 +441,7 @@ class Session:
                 if not want:
                     continue
                 v = S.raw(p.grad)
-                tid = self._tid(name, "grad", module, "param", p.shape)
+                tid = self._tid(name, "grad", module, "param", p.shape, p.grad.dtype)
                 self._accumulate(tid, v, p.numel())
                 self._hist(tid, p.grad)
                 sq = v[1] if sq is None else sq + v[1]
@@ -429,7 +471,7 @@ class Session:
                     v = S.raw(d, upd=d.norm() / p.detach().norm().clamp_min(1e-12))
                     self._accumulate(self._tid(name, "update", module, "param", p.shape), v, p.numel())
                 if do_w:
-                    self._accumulate(self._tid(name, "weight", module, "param", p.shape), S.raw(p), p.numel())
+                    self._accumulate(self._tid(name, "weight", module, "param", p.shape, p.dtype), S.raw(p), p.numel())
                     st = opt.state.get(p, {}) if do_opt else {}
                     vv = st.get("exp_avg_sq")
                     if isinstance(vv, torch.Tensor) and eps is not None and betas is not None:
@@ -469,6 +511,10 @@ class Session:
             self._check_nonfinite(step, [int(i) for i in ids], vals)
         for tid, h in self._hist_pending.items():
             w.add_hist(step, tid, h.cpu().numpy())
+        if self._bwd_loss is not None:
+            if "loss" not in self._scalars_pending:
+                self._scalars_pending["loss"] = self._bwd_loss[0] / self._bwd_loss[1]
+            self._bwd_loss = None
         for k, v in self._scalars_pending.items():
             val = float(v.float().cpu()) if isinstance(v, torch.Tensor) else float(v)
             w.add_scalar(step, k, val)
@@ -484,6 +530,11 @@ class Session:
             self._seen_nonfinite = True
             if self.verbose:
                 print(f"[neuralsurgeon] step {step}: loss is not finite")
+            self._dump_blackbox(step, "loss")
+            if self.halt_on_nonfinite:
+                raise NonFiniteError(f"loss is not finite at step {step}")
+        if self.snapshot_every and step % self.snapshot_every == 0:
+            self.save_snapshot(step)
         if self.max_steps is not None and self.step_idx >= self.max_steps:
             raise _MaxStepsReached()
 
@@ -497,16 +548,116 @@ class Session:
         from .analysis import execution_rank
 
         infos = [self._tensor_info[ids[i]] for i in bad]
+        loss = self._scalars_pending.get("loss")
+        if loss is None and self._bwd_loss is not None:
+            loss = self._bwd_loss[0]
+        if isinstance(loss, torch.Tensor) and not bool(torch.isfinite(loss).all()):
+            infos.append({"name": "loss", "kind": "loss", "order": 0})
         infos.sort(key=lambda t: execution_rank(t["kind"], t["order"]))
         o = infos[0]
+        where = "loss" if o["kind"] == "loss" else f"{o['kind']} of {o['name']}"
         self._writer.add_event(step, "nonfinite", tensor=o["name"], kind=o["kind"], count_tensors=len(infos))
+        self._dump_blackbox(step, where)
         if self.verbose:
-            print(
-                f"[neuralsurgeon] step {step}: NaN/Inf first appears in {o['kind']} of '{o['name']}'"
-                f" ({len(infos)} tensors affected)"
-            )
+            print(f"[neuralsurgeon] step {step}: NaN/Inf first appears in {where} ({len(infos)} tensors affected)")
         if self.halt_on_nonfinite:
             raise NonFiniteError(f"non-finite values at step {step} in {o['kind']} of {o['name']}")
+
+    # Loss capture: most loops compute the loss outside the model, so the
+    # tensor that .backward() is called on is taken as the loss (averaged over
+    # micro-batches) unless the user logs one with ns.log(loss=...).
+    def _patch_backward(self) -> None:
+        orig = torch.Tensor.backward
+        session = self
+
+        def backward(tensor, *args, **kwargs):
+            if session is _ACTIVE and tensor.numel() == 1 and tensor.is_floating_point():
+                v = tensor.detach().float().reshape(())
+                acc = session._bwd_loss
+                session._bwd_loss = (v, 1) if acc is None else (acc[0] + v, acc[1] + 1)
+            return orig(tensor, *args, **kwargs)
+
+        self._orig_backward = orig
+        self._bwd_loss = None
+        torch.Tensor.backward = backward
+
+    def _unpatch_backward(self) -> None:
+        if getattr(self, "_orig_backward", None) is not None:
+            torch.Tensor.backward = self._orig_backward
+            self._orig_backward = None
+
+    def _root_pre_hook(self, module, args, kwargs):
+        if self.blackbox_steps:
+            self._blackbox.append((self.step_idx, args, kwargs))
+        if "act" not in self.capture or not self._recording():
+            return None
+        x = _first_tensor(args) if args else None
+        if x is None and kwargs:
+            x = _first_tensor(kwargs)
+        if x is not None:
+            t0 = time.perf_counter()
+            tid = self._tid("<input>", "act", "<input>", "input", x.shape, x.dtype)
+            self._accumulate(tid, S.raw(x), x.numel())
+            self._hook_time += time.perf_counter() - t0
+        return None
+
+    def _dump_blackbox(self, step: int, where: str) -> None:
+        """Write the inputs of the last few steps (the bad one included)."""
+        if not self.blackbox_steps or not self._blackbox or self._writer is None:
+            return
+        try:
+            def cpu(o):
+                if isinstance(o, torch.Tensor):
+                    return o.detach().cpu()
+                if isinstance(o, (list, tuple)):
+                    return type(o)(cpu(x) for x in o)
+                if isinstance(o, dict):
+                    return {k: cpu(v) for k, v in o.items()}
+                return o
+
+            d = self.path / "blackbox"
+            d.mkdir(exist_ok=True)
+            f = d / f"nonfinite-step-{step:07d}.pt"
+            torch.save({"step": step, "where": where,
+                        "batches": [{"step": s, "args": cpu(a), "kwargs": cpu(k)} for s, a, k in self._blackbox],
+                        "snapshot": str(self._snapshots[-1].name) if self._snapshots else None}, f)
+            self._writer.add_event(step, "blackbox", file=f"blackbox/{f.name}",
+                                   steps=[s for s, _, _ in self._blackbox])
+            if self.verbose:
+                print(f"[neuralsurgeon] black box: inputs of steps {[s for s, _, _ in self._blackbox]} saved to {f}")
+        except Exception as e:  # never break training for the black box
+            if self.verbose:
+                print(f"[neuralsurgeon] could not write black box: {e!r}")
+
+    def save_snapshot(self, step: int | None = None) -> Path:
+        """Save model + optimizer + RNG state, for resuming or replaying from here."""
+        step = self.step_idx if step is None else step
+        d = self.path / "snapshots"
+        d.mkdir(exist_ok=True)
+        f = d / f"step-{step:07d}.pt"
+        state = {
+            "step": step,
+            "model": self.model.state_dict(),
+            "optimizers": [o.state_dict() for o in self.optimizers],
+            "rng": {"torch": torch.get_rng_state(),
+                    "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None},
+        }
+        try:
+            import random
+
+            state["rng"]["python"] = random.getstate()
+            state["rng"]["numpy"] = np.random.get_state()
+        except Exception:
+            pass
+        torch.save(state, f)
+        self._snapshots.append(f)
+        while len(self._snapshots) > self.keep_snapshots:
+            old = self._snapshots.pop(0)
+            with contextlib.suppress(OSError):
+                old.unlink()
+        if self._writer is not None:
+            self._writer.add_event(step, "snapshot", file=f"snapshots/{f.name}")
+        return f
 
     def _finalize_tensor_order(self) -> None:
         for info in self._tensor_info:
