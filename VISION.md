@@ -193,6 +193,13 @@ Design rules:
 | **4 — Scale** | FSDP/DeepSpeed per-rank views, memory forecasting, WebGPU views for 100+ layer models, MCP server | Works on a 7B-parameter multi-node run |
 | **5 — Team** | Shareable run reports, a hosted viewer, a community detector registry, learned "healthy" baselines | |
 
+**Where the gates stand (2026-12-07).** Most of the scope of phases 0–3 is built, but no exit gate has been met as written:
+- **Phase 0:** the zoo passes (21/21 under strict scoring), but overhead has only been measured on small CPU models. "Under 3% on GPT-2-small and ResNet-50" needs a GPU run.
+- **Phase 1:** there are no external users yet. With no license and no PyPI release, that gate can't be tested.
+- **Phase 2:** bisect works on synthetic runs; it has not been timed on a 10k-step run.
+
+**Near-term priorities** are in [docs/ROADMAP.md](docs/ROADMAP.md): detector precision, the `check` workflow, and a measured GPU overhead. Live surgery, `experiment()`, DDP recording and the memory forecast are kept but frozen as experimental. FSDP/DeepSpeed, WebGPU views and the phase 5 Team features are off the near-term roadmap.
+
 **Recommended MVP wedge:** start with the **"bug zoo" benchmark**, a public suite of around 30 deliberately broken training scripts (each with a known root cause), and score NeuralSurgeon on finding them. It serves as the test suite, the marketing demo and a credible differentiation claim all at once.
 
 ---

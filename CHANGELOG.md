@@ -30,6 +30,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - CI builds the wheel and sdist and smoke-tests the installed package.
 
 ### Changed
+- README leads with a one-minute `check` tour and an accurate status; experimental areas (live surgery, `experiment()`, DDP recording, memory forecast, MCP surgery) are labelled in the README, VISION and API reference. VISION states which phase gates are unmet. A test keeps the README detector table in sync with the detectors.
 - Recording steps are cheaper on CPU: dead-unit counting uses `amax` (5–50× faster per activation, no transposed copy for conv maps) and the Adam eps statistic counts instead of building float copies (about 1.6× faster). Results are unchanged. Steps that record nothing skip the parameter loops and the eval-mode/missing-gradient checks.
 - `frac_zero` is computed only for activations and parameter gradients, the kinds that show it. Weights, updates, Adam state and activation gradients skip the `count_nonzero` and read NaN. `standard` steps are about 8–11% faster on CPU ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
 

@@ -19,12 +19,29 @@ with inspect(model, optimizer=opt):
 
 ![NeuralSurgeon UI](docs/screenshot.png)
 
-Status: **Phases 1–3** of [VISION.md](VISION.md): capture, 17 detectors, a black box, snapshots, a local UI, a CI check, Lightning / Hugging Face integrations, time travel (exact replay, bisect to the first bad step, counterfactual re-runs), checkpoint diff, and live surgery on running training. Scale (FSDP, memory forecasting, WebGPU views, MCP server) comes next.
+**Status: pre-release.** Version 0.1.0 is not published on PyPI; install from a clone.
+
+- **Core:** recording, 19 detectors, the CLI and `check`, the local UI, the black box, snapshots, time travel (exact replay, bisect to the first bad step), checkpoint diff, and Lightning / Hugging Face integrations.
+- **Experimental, with no stability promise yet:** live surgery, `experiment()`, DDP recording, the memory forecast, and surgery through MCP.
+
+See [docs/ROADMAP.md](docs/ROADMAP.md) for what comes next.
+
+## Try it in a minute
+
+```bash
+git clone https://github.com/Marioiubas/NeuralSurgeon && cd NeuralSurgeon
+pip install -e .                                            # needs torch, numpy, pyarrow
+neuralsurgeon check examples/buggy_train.py --steps 100     # names the bug, exits 1
+python examples/quickstart.py && neuralsurgeon open runs    # a clean run, then the UI
+```
+
+`check` runs any training script unchanged and fails, like a test, when it finds a problem: put it in CI.
 
 ## Install
 
 ```bash
-pip install -e .          # from a clone; needs torch, numpy, pyarrow
+pip install -e .                    # from a clone
+pip install -e ".[lightning]"       # or [huggingface]: integrations
 ```
 
 The UI is prebuilt in `neuralsurgeon/ui_dist`, so you don't need Node to use it.
@@ -53,6 +70,7 @@ Supported: Python 3.10–3.13, torch 2.1 or newer, NumPy 1.24+, pyarrow 14+. CI 
 | `activation_growth` | Hidden activations growing by orders of magnitude during training |
 | `precision_headroom` | fp16/fp8 tensors approaching the dtype's maximum |
 | `memory_pressure` | GPU memory peak above 90% of the device, with the breakdown of where it goes |
+| `rank_desync` | DDP replicas whose gradients or weights differ: gradients not averaged, or ranks out of sync (experimental) |
 
 After the first NaN, every statistic is meaningless, so all detectors except `nonfinite` only look at the run before it.
 
@@ -172,6 +190,8 @@ On torch 2.1, the first compilation removes optimizer step hooks for every optim
 
 ## Distributed training (DDP)
 
+*Experimental: works and is tested, but the interface may change.*
+
 Call `inspect()` on every rank, as you would call `DDP(...)`. Each rank records its own run, and the ranks agree on one directory:
 
 ```
@@ -188,6 +208,8 @@ runs/my-run/rank-1/
 FSDP, tensor and pipeline parallelism aren't supported yet. Each rank sees its own shards, and the detectors don't know that.
 
 ## Memory: where it goes, and what fits
+
+*Experimental: works and is tested, but the interface may change.*
 
 Every `memory_every` steps (step 1, then every 200 in the `standard` profile; `0` turns it off) a session measures:
 
@@ -259,6 +281,8 @@ print(ns.timetravel.compare(fix, clip))
 
 ### Experiments: which fix, and by how much
 
+*Experimental: works and is tested, but the interface may change.*
+
 `ns.experiment` runs several arms from one snapshot over the same batches, next to an unchanged control, and compares them seed by seed:
 
 ```python
@@ -285,6 +309,8 @@ steps 1..30, 1 seed(s), compared on tail loss (lower is better)
 The result notes its own limits: short horizons favour arms that lower the loss fast, training loss isn't generalization, and a few seeds are a few samples. It answers "what happens from this snapshot on", not "what is the best LR for the whole run".
 
 ## Live surgery
+
+*Experimental: works and is tested, but the interface may change.*
 
 A run being recorded can be changed while it trains, without a restart: from the UI, from another terminal, or from code.
 
@@ -375,9 +401,10 @@ with ns.inspect(
     blackbox_steps=4,  # inputs kept for the black box
     snapshot_every=None,
 ) as session:
-    for batch in loader:
-        loss = criterion(model(x), y)  # the loss is captured from the tensor you call backward() on
-        ns.log(acc=acc)  # log any other scalars (ns.log(loss=...) takes precedence)
+    for x, y in loader:
+        out = model(x)
+        loss = criterion(out, y)  # the loss is captured from the tensor you call backward() on
+        ns.log(acc=(out.argmax(1) == y).float().mean())  # any other scalars (ns.log(loss=...) takes precedence)
         loss.backward()
         opt.step()
         opt.zero_grad()

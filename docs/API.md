@@ -3,6 +3,9 @@
 Generated from the code by `tools/gen_api.py`; edit the docstrings, not this file.
 A test fails when this file is out of date.
 
+Sections marked *experimental* work and are tested, but their interface may change before 1.0.
+Live surgery (`neuralsurgeon.surgery`) and DDP recording (`neuralsurgeon.distributed`) are experimental too.
+
 ## Recording
 
 ### `ns.inspect`
@@ -299,6 +302,8 @@ Fields: `step, last_good_snapshot, snapshots_checked, steps_replayed, first_bad_
 
 BisectResult(step: 'int | None', last_good_snapshot: 'int | None', snapshots_checked: 'int', steps_replayed: 'int', first_bad_snapshot: 'int | None' = None, interval: 'tuple[int, int] | None' = None, reproduced: 'bool' = False, monotone: 'bool | None' = None, notes: 'list[str]' = <factory>)
 
+## Experiments (experimental)
+
 ### `ns.experiment`
 
 ```python
@@ -377,7 +382,7 @@ The `n` parameters with the largest relative change.
 
 Human-readable text report listing the `top` most-changed parameters.
 
-## Memory
+## Memory (experimental)
 
 ### `ns.memory.report`
 

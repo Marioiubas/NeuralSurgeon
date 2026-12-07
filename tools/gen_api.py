@@ -24,9 +24,10 @@ SECTIONS = [
     ("Recording", ["inspect", "Session", "log", "step", "current", "NonFiniteError", "StopTraining"]),
     ("Reading runs", ["open", "Run", "list_runs"]),
     ("Diagnosis", ["analyze", "detector", "Finding"]),
-    ("Time travel", ["Replay", "VerifyResult", "BisectResult", "experiment", "ExperimentResult"]),
+    ("Time travel", ["Replay", "VerifyResult", "BisectResult"]),
+    ("Experiments (experimental)", ["experiment", "ExperimentResult"]),
     ("Checkpoint diff", ["diff", "DiffReport"]),
-    ("Memory", ["memory.report", "memory.format_report", "memory.parse_bytes"]),
+    ("Memory (experimental)", ["memory.report", "memory.format_report", "memory.parse_bytes"]),
 ]
 
 
@@ -70,6 +71,9 @@ def render() -> str:
         "",
         "Generated from the code by `tools/gen_api.py`; edit the docstrings, not this file.",
         "A test fails when this file is out of date.",
+        "",
+        "Sections marked *experimental* work and are tested, but their interface may change before 1.0.",
+        "Live surgery (`neuralsurgeon.surgery`) and DDP recording (`neuralsurgeon.distributed`) are experimental too.",
         "",
     ]
     for heading, names in SECTIONS:
