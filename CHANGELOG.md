@@ -33,6 +33,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - CI builds the wheel and sdist and smoke-tests the installed package.
 
 ### Changed
+- `neuralsurgeon ls` and `open` on a missing or empty directory print its absolute path and where the integrations write runs (`ls` exits 1); `open` on a busy port prints one line suggesting `--port 0` instead of a traceback. The README notes SSH port forwarding.
 - CI: pushes run only on `main` and agent branches (other branches are tested through their PR), Python 3.11 joins the matrix, and ruff and mypy are installed from the `dev` extra so ruff is pinned in one place (pre-commit uses the same install).
 - README leads with a one-minute `check` tour and an accurate status; experimental areas (live surgery, `experiment()`, DDP recording, memory forecast, MCP surgery) are labelled in the README, VISION and API reference. VISION states which phase gates are unmet. A test keeps the README detector table in sync with the detectors.
 - Recording steps are cheaper on CPU: dead-unit counting uses `amax` (5–50× faster per activation, no transposed copy for conv maps) and the Adam eps statistic counts instead of building float copies (about 1.6× faster). Results are unchanged. Steps that record nothing skip the parameter loops and the eval-mode/missing-gradient checks.

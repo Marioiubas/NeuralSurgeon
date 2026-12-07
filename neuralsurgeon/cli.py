@@ -14,10 +14,35 @@ from .analysis import SEVERITY_RANK, analyze, format_findings
 from .store import UntrustedFileError, list_runs
 
 
+def _no_runs_hint(path) -> str:
+    p = Path(path).resolve()
+    state = "does not exist" if not p.exists() else "has no runs"
+    return (
+        f"[neuralsurgeon] {p} {state}. inspect() writes to ./runs by default (runs_dir=, $NEURALSURGEON_RUNS); "
+        "the Hugging Face callback writes to <output_dir>/neuralsurgeon and the Lightning callback to "
+        "<default_root_dir>/neuralsurgeon."
+    )
+
+
 def _cmd_open(a):
+    import errno
+
     from .server import serve
 
-    serve(a.path, host=a.host, port=a.port, open_browser=not a.no_browser, token="" if a.no_token else a.token)
+    if not list_runs(a.path):
+        print(_no_runs_hint(a.path) + " Serving anyway: runs that start later will appear.", file=sys.stderr)
+    try:
+        serve(a.path, host=a.host, port=a.port, open_browser=not a.no_browser, token="" if a.no_token else a.token)
+    except OSError as e:
+        if e.errno != errno.EADDRINUSE:
+            raise
+        print(
+            f"[neuralsurgeon] port {a.port} on {a.host} is already in use (another `neuralsurgeon open`?). "
+            "Pick another with --port, or --port 0 for any free port.",
+            file=sys.stderr,
+        )
+        return 1
+    return 0
 
 
 def _cmd_analyze(a):
@@ -30,7 +55,11 @@ def _cmd_analyze(a):
 
 
 def _cmd_ls(a):
-    for p in list_runs(a.path):
+    runs = list_runs(a.path)
+    if not runs:
+        print(_no_runs_hint(a.path), file=sys.stderr)
+        return 1
+    for p in runs:
         meta = json.loads((p / "meta.json").read_text())
         f = json.loads((p / "findings.json").read_text()) if (p / "findings.json").exists() else []
         n = {s: sum(x["severity"] == s for x in f) for s in ("error", "warning")}

@@ -139,6 +139,14 @@ neuralsurgeon mcp runs                        # MCP server for coding agents (se
 neuralsurgeon ls runs
 ```
 
+The UI listens on 127.0.0.1 only. To use it from a remote training machine, forward the port over SSH and open the printed URL locally:
+
+```bash
+ssh -L 7777:127.0.0.1:7777 user@gpu-box
+```
+
+If port 7777 is taken, `neuralsurgeon open runs --port 0` picks a free one.
+
 `check` needs no changes to the script. It attaches at the first `optimizer.step()` by finding the module that owns the optimizer's parameters.
 
 The UI server only answers requests that carry its token, which `open` prints as part of the URL (as Jupyter does). That keeps other users on a shared machine out. `--token` sets it, `--no-token` turns it off. Files that need more than `weights_only` loading are refused unless you pass `--trust`. See [SECURITY.md](SECURITY.md).

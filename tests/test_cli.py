@@ -115,3 +115,29 @@ def test_surgery_args_keep_module_names_as_strings():
     from neuralsurgeon.surgery import parse_args
 
     assert parse_args(["module=3", "value=0.1", "params=a,b"]) == {"module": "3", "value": 0.1, "params": ["a", "b"]}
+
+
+def test_ls_and_open_explain_an_empty_root(tmp_path, capsys, monkeypatch):
+    missing = tmp_path / "nope"
+    assert main(["ls", str(missing)]) == 1
+    err = capsys.readouterr().err
+    assert str(missing.resolve()) in err and "does not exist" in err and "<output_dir>/neuralsurgeon" in err
+
+    import neuralsurgeon.server as server
+
+    served = {}
+    monkeypatch.setattr(server, "serve", lambda path, **kw: served.update(path=path))
+    assert main(["open", str(tmp_path), "--no-browser"]) == 0
+    assert "has no runs" in capsys.readouterr().err and served["path"] == str(tmp_path)
+
+
+def test_open_reports_a_busy_port(tmp_path, capsys):
+    import socket
+
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        s.listen()
+        port = s.getsockname()[1]
+        assert main(["open", str(tmp_path), "--no-browser", "--port", str(port)]) == 1
+    err = capsys.readouterr().err
+    assert "already in use" in err and "--port 0" in err
