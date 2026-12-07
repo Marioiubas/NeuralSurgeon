@@ -409,15 +409,15 @@ run.hist("blocks.3.mlp", step=500)
 
 ### Overhead
 
-`python benchmarks/overhead.py`: interleaved randomized trials, medians, and paired-ratio 90% intervals. Shared 4-vCPU VM, **CPU only**:
+`python benchmarks/overhead.py`: interleaved randomized trials, medians, and paired-ratio 90% intervals. Shared 4-vCPU VM, **CPU only**, commit `341fc0c` (raw JSON in `benchmarks/results/`):
 
 | profile | MLP, 2.1M params | Transformer, 3.2M params | disk/step |
 |---|---|---|---|
-| `light` | +12% [+2, +25] | +0.4% [−4, +10] | 0.3–0.4 KB |
-| `standard` (default) | +75% [+54, +81] | +37% [+32, +41] | 2.4–3.0 KB |
-| `full` | +588% [+462, +607] | +319% [+304, +348] | 7.4–10.2 KB |
+| `light` | +0.5% [−4, +5] | −1.7% [−11, +8] | 0.3–0.4 KB |
+| `standard` (default) | +79% [+62, +87] | +39% [+32, +42] | 2.3–3.0 KB |
+| `full` | +507% [+456, +563] | +331% [+314, +353] | 7.4–10.3 KB |
 
-- **`light`** is for leaving monitoring on. On these CPU runs it is within noise of zero on the Transformer but not under the 3% target on the small MLP, whose 20 ms step leaves little to hide the work behind.
+- **`light`** is for leaving monitoring on. On these CPU runs it is within a few percent of zero on both models; the intervals are too wide on this VM to show it is under the 3% target.
 - **`standard` and `full`** are debugging modes.
 - **On CPU**, the reductions compete with training for the same cores, so this is a worst case.
 - **GPU** numbers aren't measured yet; run the benchmark with `--device cuda`.

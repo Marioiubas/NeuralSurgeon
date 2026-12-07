@@ -30,6 +30,7 @@ import os
 import platform
 import random
 import statistics
+import subprocess
 import tempfile
 import time
 from pathlib import Path
@@ -122,6 +123,35 @@ def dir_bytes(p: Path) -> int:
     return sum(f.stat().st_size for f in p.rglob("*") if f.is_file())
 
 
+def _provenance() -> dict:
+    """Where and on what code the numbers were taken (captured at start)."""
+    root = Path(__file__).resolve().parents[1]
+
+    def git(*a):
+        try:
+            return subprocess.run(["git", *a], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
+        except (OSError, subprocess.CalledProcessError):
+            return None
+
+    cpu = platform.processor() or None
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith("model name"):
+                cpu = line.split(":", 1)[1].strip()
+                break
+    except OSError:
+        pass
+    status = git("status", "--porcelain", "--untracked-files=no")
+    return {
+        "commit": git("rev-parse", "HEAD"),
+        "dirty": None if status is None else bool(status),
+        "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "cpu_model": cpu,
+        "threads": torch.get_num_threads(),
+        "cuda": torch.version.cuda,
+    }
+
+
 def main():
     p = argparse.ArgumentParser()
     default_dev = (
@@ -138,6 +168,7 @@ def main():
     p.add_argument("--json", default=None)
     p.add_argument("--seed", type=int, default=0)
     a = p.parse_args()
+    prov = _provenance()
 
     names = a.configs.split(",")
     tmp = tempfile.mkdtemp(prefix="ns-bench-")
@@ -183,6 +214,7 @@ def main():
         "trials": a.trials,
         "steps_per_trial": a.steps,
         "neuralsurgeon": ns.__version__,
+        **prov,
     }
     print(
         f"{a.model}: {nparams / 1e6:.2f}M params on {a.device} "
