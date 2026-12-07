@@ -92,3 +92,14 @@ svg .bar { fill: #7cc4ff; }
 .saved { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
 .saved-title { font-weight: 600; margin-bottom: 4px; }
 .saved pre { background: #0b0f14; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; margin: 8px 0 0; overflow-x: auto; font-size: 12px; }
+
+.run-item.child { padding-left: 26px; }
+.run-item.child .run-name::before { content: "↳ "; opacity: 0.5; }
+.replay-banner { margin: 0 0 14px; padding: 10px 14px; border-radius: 8px; background: rgba(255, 203, 107, 0.1); border: 1px solid rgba(255, 203, 107, 0.35); }
+.replay-banner a { color: #ffcb6b; cursor: pointer; text-decoration: underline; }
+table.replays { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.replays th { text-align: left; font-weight: 500; opacity: 0.6; padding: 4px 8px; }
+table.replays td { padding: 6px 8px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+table.replays tbody tr { cursor: pointer; }
+table.replays tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }

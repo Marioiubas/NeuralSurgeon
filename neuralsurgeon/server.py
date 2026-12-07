@@ -95,10 +95,21 @@ class App:
             except Exception:
                 continue
             counts = {s: sum(1 for x in f if x.get("severity") == s) for s in ("error", "warning", "info")}
-            rid = p.relative_to(self.root).as_posix() if p != self.root else "."
+            rid = self._rid(p)
             out.append({"id": rid, "name": meta.get("name", p.name), "steps": meta.get("steps"),
+                        "parent": self._rid(p.parent.parent) if p.parent.name == "replays" else None,
                         "created": meta.get("created"), "status": meta.get("status"), "counts": counts})
-        return out
+        # replays right after their parent, newest parents first
+        kids: dict[str, list[dict]] = {}
+        for r in out:
+            if r["parent"] is not None:
+                kids.setdefault(r["parent"], []).append(r)
+        ordered = []
+        for r in out:
+            if r["parent"] is None or r["parent"] not in {x["id"] for x in out}:
+                ordered.append(r)
+                ordered.extend(sorted(kids.get(r["id"], []), key=lambda x: x["name"]))
+        return ordered
 
     def run(self, q):
         r = self.cache.get(self._run_path(q["id"]))
@@ -115,7 +126,30 @@ class App:
             "events": r.events,
             "snapshots": r.snapshots(),
             "path": str(r.path),
+            "replays": self._replays(r.path),
+            "parent": self._rid(r.path.parent.parent) if r.path.parent.name == "replays" else None,
         }
+
+    def _rid(self, p: Path) -> str:
+        return p.relative_to(self.root).as_posix() if p != self.root else "."
+
+    def _replays(self, path: Path) -> list[dict]:
+        out = []
+        d = path / "replays"
+        if not d.is_dir():
+            return out
+        for p in sorted(d.iterdir()):
+            if not (p / "meta.json").exists():
+                continue
+            try:
+                r = self.cache.get(p)
+            except Exception:
+                continue
+            loss = r.scalars.get("loss")
+            out.append({"id": self._rid(p), "name": r.meta.get("name", p.name),
+                        "replay": r.meta.get("replay"), "status": r.meta.get("status"),
+                        "loss": {"steps": loss[0], "values": loss[1]} if loss else None})
+        return out
 
     def heatmap(self, q):
         r = self.cache.get(self._run_path(q["id"]))

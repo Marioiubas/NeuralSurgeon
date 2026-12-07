@@ -7,6 +7,7 @@ export interface RunSummary {
   created: string | null;
   status: string | null;
   counts: Record<Severity, number>;
+  parent: string | null;
 }
 
 export interface Finding {
@@ -51,6 +52,16 @@ export interface RunData {
   events: Record<string, any>[];
   snapshots: number[];
   path: string;
+  replays: ReplayInfo[];
+  parent: string | null;
+}
+
+export interface ReplayInfo {
+  id: string;
+  name: string;
+  status: string | null;
+  replay: { start: number; stop: number; from_snapshot: number; changes: Record<string, unknown> } | null;
+  loss: Series | null;
 }
 
 export interface Heatmap {

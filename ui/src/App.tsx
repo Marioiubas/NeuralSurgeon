@@ -42,7 +42,7 @@ export function App() {
         <div className="side-title">Runs</div>
         {err && <div className="error">{err}</div>}
         {runs.map((r) => (
-          <div key={r.id} className={`run-item ${r.id === runId ? "sel" : ""}`} onClick={() => setRunId(r.id)}>
+          <div key={r.id} className={`run-item ${r.id === runId ? "sel" : ""} ${r.parent ? "child" : ""}`} onClick={() => setRunId(r.id)}>
             <div className="run-name">{r.name}</div>
             <div className="run-meta">
               {r.steps ?? 0} steps
@@ -54,12 +54,19 @@ export function App() {
         ))}
         {!runs.length && !err && <div className="muted pad">No runs yet. Wrap your training loop in <code>inspect()</code>.</div>}
       </aside>
-      <main className="main">{runId ? <RunView key={runId} id={runId} /> : null}</main>
+      <main className="main">{runId ? <RunView key={runId} id={runId} onOpen={setRunId} /> : null}</main>
     </div>
   );
 }
 
-function RunView({ id }: { id: string }) {
+const REPLAY_COLORS = ["#ffcb6b", "#c3e88d", "#f78c6c", "#89ddff", "#ff5370", "#bb80b3"];
+
+function changesLabel(c: Record<string, unknown> | undefined | null): string {
+  if (!c || !Object.keys(c).length) return "no changes (exact replay)";
+  return Object.entries(c).map(([k, v]) => `${k}=${Array.isArray(v) ? v.join("+") : String(v)}`).join(", ");
+}
+
+function RunView({ id, onOpen }: { id: string; onOpen: (id: string) => void }) {
   const [run, setRun] = useState<RunData | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [kind, setKind] = useState("grad");
@@ -98,6 +105,15 @@ function RunView({ id }: { id: string }) {
   const selTensor = sel ? run.tensors[sel.tensor] : null;
   const loss = run.scalars["loss"];
   const gn = run.scalars["grad_norm"];
+  const lossLog = (() => {
+    const v = [loss, ...run.replays.map((r) => r.loss)].flatMap((x) => x?.values ?? [])
+      .filter((x): x is number => x !== null && Number.isFinite(x));
+    if (!v.length || Math.min(...v) <= 0) return false;
+    return Math.max(...v) / Math.min(...v) > 1e3;
+  })();
+  const replayLines = run.replays.filter((r) => r.loss).map((r, i) => ({
+    ...(r.loss as Series), color: REPLAY_COLORS[i % REPLAY_COLORS.length], label: r.name,
+  }));
 
   const showFinding = (f: Finding) => {
     setActive(f);
@@ -124,6 +140,38 @@ function RunView({ id }: { id: string }) {
         {meta.status === "error" && <div className="status-err">run ended with {meta.error}</div>}
       </header>
 
+      {run.parent !== null && meta.replay && (
+        <div className="replay-banner">
+          Replay of <a onClick={() => onOpen(run.parent as string)}>{meta.parent ?? run.parent}</a>,
+          steps {meta.replay.start}–{meta.replay.stop} from the snapshot at step {meta.replay.from_snapshot},
+          with {changesLabel(meta.replay.changes)}.
+        </div>
+      )}
+
+      {run.replays.length > 0 && (
+        <section className="panel">
+          <h2>Replays</h2>
+          <table className="replays">
+            <thead><tr><th></th><th>replay</th><th>steps</th><th>changes</th><th>final loss</th></tr></thead>
+            <tbody>
+              {run.replays.map((r, i) => {
+                const vals = (r.loss?.values ?? []).filter((v): v is number => v !== null);
+                const last = vals.length ? vals[vals.length - 1] : null;
+                return (
+                  <tr key={r.id} onClick={() => onOpen(r.id)}>
+                    <td><span className="swatch" style={{ background: r.loss ? REPLAY_COLORS[run.replays.filter((x) => x.loss).indexOf(r) % REPLAY_COLORS.length] : "transparent" }} /></td>
+                    <td>{r.name}</td>
+                    <td>{r.replay ? `${r.replay.start}–${r.replay.stop}` : "—"}</td>
+                    <td>{changesLabel(r.replay?.changes)}</td>
+                    <td>{last === null ? "—" : Number.isFinite(last) ? fmt(last) : "NaN"}{r.status === "error" ? " (error)" : ""}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </section>
+      )}
+
       <div className="grid2">
         <section className="panel">
           <h2>Findings</h2>
@@ -131,7 +179,7 @@ function RunView({ id }: { id: string }) {
         </section>
         <section className="panel">
           <h2>Training</h2>
-          {loss && <LineChart title="Loss" lines={[{ ...loss, color: "#7cc4ff", label: "loss" }]} markers={markers} cursor={sel?.step} />}
+          {loss && <LineChart title={(replayLines.length ? "Loss (original and replays)" : "Loss")} log={lossLog} lines={[{ ...loss, color: "#7cc4ff", label: "loss" }, ...replayLines]} markers={markers} cursor={sel?.step} />}
           {gn && <LineChart title="Gradient norm" log lines={[{ ...gn, color: "#c792ea", label: "grad norm" }]} markers={markers} cursor={sel?.step} />}
           {!loss && !gn && <div className="muted">No scalars logged. Use <code>ns.log(loss=loss)</code>.</div>}
         </section>
