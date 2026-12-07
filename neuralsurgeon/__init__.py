@@ -14,7 +14,7 @@ from .recorder import NonFiniteError, Session, StopTraining, current, inspect, l
 from .store import Run, UnsupportedFormatError, list_runs
 from .timetravel import BisectResult, Replay, ReplayMismatchError, VerifyResult
 
-__version__ = "0.1.0"
+__version__ = "0.1.0.dev0"
 
 
 def open(path: str) -> Run:

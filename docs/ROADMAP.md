@@ -231,7 +231,7 @@ Until then, the GPU section of BENCHMARKS.md says "not measured".
 | X8 | Detector × profile coverage table | S | `docs/`, `README.md` | The table, from code reading or a zoo run under light, is published. The decision on the default profile is recorded with it. |
 | ~~X9~~ | ~~Small DDP fixes~~ (done) | S | `store.py`, `distributed.py` | `pending_bytes` is locked, and prefix disagreement emits a `distributed` event plus a warning. |
 | ~~X10~~ | ~~Python UI contract test~~ (done) | S | `tests/test_server_cli.py` | The test asserts that the `/run` and `/runs` key sets match a list mirrored from ui/src/api.ts. |
-| X11 | Release mechanics | M | `neuralsurgeon/__init__.py`, `ui/package.json`, `CHANGELOG.md`, `docs/RELEASING.md`, `.github/workflows/release.yml`, `SECURITY.md`, `.github/ISSUE_TEMPLATE/config.yml` | Version is `0.1.0.dev0`. RELEASING.md has the checklist from §5. release.yml builds, checks that the tag, version and CHANGELOG agree, and creates a GitHub Release. There is no PyPI step. |
+| ~~X11~~ | ~~Release mechanics~~ (done) | M | `neuralsurgeon/__init__.py`, `ui/package.json`, `CHANGELOG.md`, `docs/RELEASING.md`, `.github/workflows/release.yml`, `SECURITY.md`, `.github/ISSUE_TEMPLATE/config.yml` | Version is `0.1.0.dev0`. RELEASING.md has the checklist from §5. release.yml builds, checks that the tag, version and CHANGELOG agree, and creates a GitHub Release. There is no PyPI step. |
 | ~~X12~~ | ~~CI hygiene~~ (done) | S | `.github/workflows/ci.yml`, `.pre-commit-config.yaml`, `pyproject.toml` | No duplicate PR runs. The classifiers match the matrix. Ruff is pinned in one place. |
 
 ### Later

@@ -20,7 +20,7 @@ with inspect(model, optimizer=opt):
 
 ![NeuralSurgeon UI](docs/screenshot.png)
 
-**Status: pre-release.** Version 0.1.0 is not published on PyPI; install from a clone.
+**Status: pre-release.** No version is published yet, on PyPI or as a GitHub Release; install from a clone.
 
 - **Core:** recording, 19 detectors, the CLI and `check`, the local UI, the black box, snapshots, time travel (exact replay, bisect to the first bad step), checkpoint diff, and Lightning / Hugging Face integrations.
 - **Experimental, with no stability promise yet:** live surgery, `experiment()`, DDP recording, the memory forecast, and surgery through MCP.

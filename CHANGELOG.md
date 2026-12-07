@@ -9,6 +9,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - The UI server requires a token (printed URL, cookie, `Authorization: Token …` header). `--token`, `$NEURALSURGEON_TOKEN` and `--no-token` control it. See [SECURITY.md](SECURITY.md).
 
 ### Added
+- Release mechanics: the version is `0.1.0.dev0` until the first tag; `docs/RELEASING.md` holds the 0.1.0 checklist; pushing a `v*` tag runs `.github/workflows/release.yml`, which checks that tag, version and CHANGELOG agree (`tools/release_check.py`), builds and smoke-tests the wheel, and creates a GitHub Release (no PyPI). SECURITY.md lists supported versions; blank issues are off and the issue chooser links to private advisories.
 - A test reads the interfaces in `ui/src/api.ts` and checks that the server's `/runs`, `/run`, heatmap and histogram JSON has exactly the keys the UI declares.
 - `Session.set_cadence()` / `restore_cadence()`, `emit_event()` and `flush()`: a public control API, which surgery and replay now use instead of the session's internals.
 - `bisect()` replays one step first and raises `ReplayMismatchError` when its loss differs from the recording (wrong `batch_at` or `train_step`); `precheck=False` skips it. The replay contract (0-based steps, opt-in snapshots, Trainer-based runs cannot be replayed) is in the README, and `examples/replay.py` runs record, verify, bisect and a fix end to end.

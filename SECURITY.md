@@ -2,6 +2,10 @@
 
 NeuralSurgeon runs inside your training process, reads files it wrote, and serves a local web UI that can change a running training job. This page describes what it trusts and how to keep it that way.
 
+## Supported versions
+
+NeuralSurgeon is pre-release (0.x). Only the latest 0.x release, and `main`, get security fixes.
+
 ## Reporting a vulnerability
 
 Please open a private security advisory on the GitHub repository ("Security" tab → "Report a vulnerability") rather than a public issue. Include the version, how to reproduce, and the impact you see.
