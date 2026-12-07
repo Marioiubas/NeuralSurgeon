@@ -14,6 +14,7 @@ from urllib.parse import parse_qs, urlparse
 
 import numpy as np
 
+from .surgery import live
 from .store import Run, list_runs
 
 UI_DIR = Path(__file__).parent / "ui_dist"
@@ -79,6 +80,7 @@ class App:
     def __init__(self, root: str | Path):
         self.root = Path(root).resolve()
         self.cache = _Cache()
+        self._findings: dict[str, tuple[Run, list[dict]]] = {}
 
     def _run_path(self, rid: str) -> Path:
         p = (self.root / rid).resolve() if rid not in ("", ".") else self.root
@@ -94,6 +96,8 @@ class App:
                 f = json.loads((p / "findings.json").read_text()) if (p / "findings.json").exists() else []
             except Exception:
                 continue
+            if meta.get("status") == "running" and live(p) is None:
+                meta["status"] = "stopped"  # the process died without closing the run
             counts = {s: sum(1 for x in f if x.get("severity") == s) for s in ("error", "warning", "info")}
             rid = self._rid(p)
             out.append({"id": rid, "name": meta.get("name", p.name), "steps": meta.get("steps"),
@@ -113,12 +117,14 @@ class App:
 
     def run(self, q):
         r = self.cache.get(self._run_path(q["id"]))
+        info = live(r.path)
+        findings = r.findings() if info is None else self._live_findings(r)
         kinds = {}
         for t in r.tensors:
             kinds[t.kind] = kinds.get(t.kind, 0) + 1
         return {
             "meta": r.meta,
-            "findings": r.findings(),
+            "findings": findings,
             "tensors": [dict(id=t.id, name=t.name, kind=t.kind, module_type=t.module_type, order=t.order,
                              shape=t.shape, dtype=t.dtype, label=r.label(t.id)) for t in r.tensors],
             "kinds": kinds,
@@ -127,8 +133,24 @@ class App:
             "snapshots": r.snapshots(),
             "path": str(r.path),
             "replays": self._replays(r.path),
+            "live": info,
             "parent": self._rid(r.path.parent.parent) if r.path.parent.name == "replays" else None,
         }
+
+    def _live_findings(self, r: Run) -> list[dict]:
+        """Detectors on a running run, recomputed when new data arrives."""
+        from .analysis import analyze
+
+        key = str(r.path)
+        hit = self._findings.get(key)
+        if hit is not None and hit[0] is r:
+            return hit[1]
+        try:
+            out = analyze(r.path, write=False)
+        except Exception:
+            out = []
+        self._findings[key] = (r, out)
+        return out
 
     def _rid(self, p: Path) -> str:
         return p.relative_to(self.root).as_posix() if p != self.root else "."
@@ -150,6 +172,15 @@ class App:
                         "replay": r.meta.get("replay"), "status": r.meta.get("status"),
                         "loss": {"steps": loss[0], "values": loss[1]} if loss else None})
         return out
+
+    def surgery(self, body: dict) -> dict:
+        from .surgery import live, send
+
+        path = self._run_path(body["id"])
+        if live(path) is None:
+            return {"ok": False, "message": "this run is not running (no heartbeat in the last 15 s)"}
+        res = send(path, body["command"], wait=True, timeout=float(body.get("timeout", 5)))
+        return res or {"ok": None, "message": "queued"}
 
     def heatmap(self, q):
         r = self.cache.get(self._run_path(q["id"]))
@@ -197,6 +228,30 @@ def make_handler(app: App):
             self.end_headers()
             self.wfile.write(body)
 
+        def _json(self, code, obj):
+            self._send(code, json.dumps(_clean(obj)).encode(), "application/json")
+
+        def do_POST(self):
+            # Only same-origin scripts can call this: browsers send a CORS preflight
+            # for the custom header, which this server never approves; the Host
+            # check stops DNS-rebinding pages.
+            u = urlparse(self.path)
+            host = (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]")
+            if u.path != "/api/surgery":
+                return self._json(404, {"error": "not found"})
+            if self.headers.get("X-NeuralSurgeon") != "1" or host not in _LOCAL_HOSTS | {self.server.server_address[0]}:
+                return self._json(403, {"error": "forbidden"})
+            try:
+                n = int(self.headers.get("Content-Length") or 0)
+                body = json.loads(self.rfile.read(min(n, 65536)) or b"{}")
+                return self._json(200, app.surgery(body))
+            except PermissionError as e:
+                return self._json(403, {"error": str(e)})
+            except (KeyError, ValueError, FileNotFoundError) as e:
+                return self._json(400, {"ok": False, "message": str(e)})
+            except Exception as e:
+                return self._json(500, {"ok": False, "message": repr(e)})
+
         def do_GET(self):
             u = urlparse(self.path)
             if u.path in routes:
@@ -223,6 +278,8 @@ def make_handler(app: App):
 
     return Handler
 
+
+_LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 
 _FALLBACK = """<!doctype html><meta charset=utf-8><title>NeuralSurgeon</title>
 <body style="font-family:system-ui;background:#0b0f14;color:#e6edf3;padding:40px">

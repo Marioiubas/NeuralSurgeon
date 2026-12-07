@@ -36,9 +36,17 @@ class NeuralSurgeonCallback(TrainerCallback):
                                  "gradient_accumulation_steps": args.gradient_accumulation_steps,
                                  "max_grad_norm": args.max_grad_norm,
                                  "weight_decay": args.weight_decay})
+        kw.setdefault("stop_raises", False)  # a `stop` command ends train() through control
         # optimizer=None: the Trainer wraps its optimizer (Accelerate); the
         # recorder picks up whichever optimizer owns the model's parameters.
         self.session = Session(model, None, **kw).start()
+
+    def on_step_end(self, args, state, control, **kwargs):
+        s = self.session
+        if s is not None and s.surgeon is not None and s.surgeon.stop_requested and not control.should_training_stop:
+            s.save_snapshot(s.step_idx - 1)
+            control.should_training_stop = True
+        return control
 
     def on_train_end(self, args, state, control, **kwargs):
         if self.session is not None:

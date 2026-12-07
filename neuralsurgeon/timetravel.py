@@ -131,17 +131,44 @@ class Replay:
                   record: bool = True, name: str | None = None, is_bad: BadFn | None = None,
                   stop_when_bad: bool = True, **inspect_kwargs) -> ReplayResult:
         """Replay steps start..stop (inclusive). Steps between the snapshot and
-        `start` are fast-forwarded without recording."""
+        `start` are fast-forwarded without recording. Surgery done during the
+        original run is applied again at the same steps."""
         snap = self.restore(start)
-        for s in range(snap + 1, start):
-            self._step(s)
-        undo = _apply_changes(self.model, self.optimizers, changes)
-        rec = None
+        rec: Session | None = None
+        events = self._surgery_events()
+        surgeon = None
+        if events:
+            from .surgery import Surgeon
+
+            surgeon = Surgeon(self.model, self.optimizers).attach()
+            # interventions made before the snapshot: their effect on weights and
+            # optimizer settings is in the snapshot; hooks need re-installing
+            for st, ev in events:
+                if st <= snap and ev.get("op") != "reinit_apply":
+                    surgeon.replay_event(ev)
+            events = [(st, ev) for st, ev in events if st > snap]
+
+        def step(s: int) -> float | None:
+            if surgeon is not None:
+                surgeon.step = s
+                for st, ev in events:
+                    if st == s:
+                        surgeon.replay_event(ev)
+                        if rec is not None and rec._writer is not None:
+                            rec._writer.add_event(s, "surgery", replayed=True, **{
+                                k: v for k, v in ev.items() if k not in ("step", "type", "time")})
+            return self._step(s)
+
+        undo: list = []
         losses: dict[int, float] = {}
         went_bad = None
         try:
+            for s in range(snap + 1, start):
+                step(s)
+            undo = _apply_changes(self.model, self.optimizers, changes)
             if record:
-                kw = dict(hist_every=1, weight_every=1, update_every=1, verbose=False, exact_nonfinite=True)
+                kw = dict(hist_every=1, weight_every=1, update_every=1, verbose=False, exact_nonfinite=True,
+                          control=False)
                 kw.update(inspect_kwargs)
                 label = name or f"replay-{start}-{stop}" + _slug_changes(changes)
                 rec = Session(self.model, self.optimizers, run=label, runs_dir=self.source.path / "replays",
@@ -153,7 +180,7 @@ class Replay:
             exc = None
             try:
                 for s in range(start, stop + 1):
-                    loss = self._step(s)
+                    loss = step(s)
                     if loss is not None:
                         losses[s] = loss
                     if is_bad is not None and is_bad(self.model, self._opt_arg(), loss):
@@ -169,8 +196,14 @@ class Replay:
         finally:
             for u in undo:
                 u()
+            if surgeon is not None:
+                surgeon.close()
         return ReplayResult(start, stop, losses, Run(rec.path) if rec is not None else None,
                             _describe(changes), went_bad)
+
+    def _surgery_events(self) -> list[tuple[int, dict]]:
+        return [(int(e["step"]), e) for e in self.source.events
+                if e.get("type") == "surgery" and e.get("ok") and not e.get("replayed")]
 
     # alias that reads well: rp.run(100, 120)
     run = run_steps  # type: ignore[assignment]

@@ -30,6 +30,8 @@ class Finding:
     confidence: str = "high"
     kind: str | None = None  # tensor kind for the UI (act, grad, ...)
     stat: str | None = None  # stat for the UI to show
+    # surgery commands that address the finding in a live run: [{"label", "command"}]
+    actions: list[dict] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -351,6 +353,19 @@ def _dead(run: Run):
             continue
         above = np.nonzero(d >= min(0.4, level))[0]
         onset = int(s[above[0]]) if len(above) else int(s[0])
+        recent = d[-max(3, len(d) // 20):]
+        if float(np.median(recent)) < 0.2:
+            # fixed during the run (e.g. by reinit_dead): report it, but as resolved
+            fixed_at = int(s[np.nonzero(d >= 0.4)[0][-1]]) + 1 if (d >= 0.4).any() else int(s[-1])
+            out.append(Finding(
+                "dead_units", "info",
+                f"'{run.label(t.id)}' had {level:.0%} dead units until step {fixed_at} (resolved)",
+                summary=f"Now {float(np.median(recent)):.0%} dead.",
+                step=onset, location=t.name,
+                evidence={"dead_fraction": level, "dead_fraction_now": float(np.median(recent)),
+                          "resolved_at": fixed_at},
+                kind="act", stat="dead_frac"))
+            continue
         out.append(
             Finding(
                 "dead_units",
@@ -368,6 +383,8 @@ def _dead(run: Run):
                        "Use Kaiming initialization; add BatchNorm/LayerNorm before the activation"],
                 kind="act",
                 stat="dead_frac",
+                actions=[{"label": f"Revive dead units of '{t.name}' (ReDo)",
+                          "command": {"op": "reinit_dead", "module": t.name}}],
             )
         )
     return out
@@ -574,6 +591,8 @@ def _update_ratio(run: Run):
         fixes=["Lower the learning rate (or use a per-layer learning rate)", "Use warmup"],
         kind="update",
         stat="update_ratio",
+        actions=[{"label": f"Scale updates of {'these ' + str(n) + ' layers' if n > 1 else repr(t.name)} by 0.1",
+                  "command": {"op": "lr_scale", "value": 0.1, "params": [h[1].name for h in hot]}}],
     )
 
 
@@ -784,6 +803,8 @@ def _precision(run: Run):
                "Use torch.cuda.amp.GradScaler / lower the initial loss scale"],
         kind=t.kind,
         stat="absmax",
+        actions=[{"label": f"Run '{t.name}' in float32", "command": {"op": "fp32", "module": t.name}}]
+        if t.kind == "act" else [],
     )
 
 

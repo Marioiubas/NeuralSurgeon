@@ -36,7 +36,14 @@ class NeuralSurgeonCallback(Callback):
         kw = dict(self.kwargs)
         kw.setdefault("runs_dir", os.path.join(trainer.default_root_dir, "neuralsurgeon"))
         kw.setdefault("run", type(pl_module).__name__)
+        kw.setdefault("stop_raises", False)  # a `stop` command ends fit() through trainer.should_stop
         self.session = Session(pl_module, None, **kw).start()
+
+    def on_train_batch_end(self, trainer, pl_module, outputs, batch, batch_idx):
+        s = self.session
+        if s is not None and s.surgeon is not None and s.surgeon.stop_requested and not trainer.should_stop:
+            s.save_snapshot(s.step_idx - 1)
+            trainer.should_stop = True
 
     def on_fit_end(self, trainer, pl_module):
         self._close()

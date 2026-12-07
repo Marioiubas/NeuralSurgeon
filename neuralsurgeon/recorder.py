@@ -90,6 +90,8 @@ class Session:
         blackbox_steps: int = 4,
         snapshot_every: int | None = None,
         keep_snapshots: int = 3,
+        control: bool = True,
+        stop_raises: bool = True,
     ):
         self.model = model
         if optimizer is None:
@@ -148,6 +150,10 @@ class Session:
         self._bwd_loss = None
         self._orig_backward = None
 
+        self.control = control
+        self.flush_every = flush_every
+        self.stop_raises = stop_raises
+        self.surgeon = None
         self._param_name: dict[int, str] = {id(p): n for n, p in model.named_parameters()}
         self._module_name: dict[int, str] = {id(m): n for n, m in model.named_modules()}
         self._primary_opt: weakref.ref | None = None
@@ -155,8 +161,12 @@ class Session:
     # ------------------------------------------------------------------ setup
     def start(self) -> "Session":
         global _ACTIVE
-        self._writer = RunWriter(self.path)
+        self._writer = RunWriter(self.path, flush_every=self.flush_every, on_flush=self._write_live_meta)
         self._t0 = time.time()
+        from .surgery import Surgeon
+
+        self.surgeon = Surgeon(self.model, session=self,
+                               control_dir=self.path / "control" if self.control else None)
         model = self.model
 
         for name, mod in model.named_modules():
@@ -189,6 +199,8 @@ class Session:
             self._handles.append(register_optimizer_step_post_hook(self._opt_post_global))
 
         self._patch_backward()
+        self._write_live_meta()
+        self.surgeon.boundary(self.step_idx)  # commands sent before training started
         _ACTIVE = self
         if self.verbose:
             print(f"[neuralsurgeon] recording run '{self.name}' -> {self.path}")
@@ -202,6 +214,8 @@ class Session:
         if self._pending or self._scalars_pending:
             self._end_step()  # partial step (forward without optimizer step)
         self._unpatch_backward()
+        if self.surgeon is not None:
+            self.surgeon.close()
         for h in self._handles:
             with contextlib.suppress(Exception):
                 h.remove()
@@ -215,28 +229,7 @@ class Session:
         self._finalize_tensor_order()
         w.write_json("tensors.json", self._tensor_info)
         dur = time.time() - self._t0
-        w.write_json(
-            "meta.json",
-            {
-                "format_version": FORMAT_VERSION,
-                "name": self.name,
-                "created": datetime.fromtimestamp(self._t0).isoformat(timespec="seconds"),
-                "duration_s": dur,
-                "hook_time_s": self._hook_time,
-                "steps": self.step_idx,
-                "model": type(self.model).__name__,
-                "num_params": int(sum(p.numel() for p in self.model.parameters())),
-                "optimizer": type(self.optimizers[0]).__name__ if self.optimizers else None,
-                "torch": torch.__version__,
-                "python": sys.version.split()[0],
-                "config": self.config,
-                "start_step": self.start_step,
-                **self.extra_meta,
-                "status": "error" if exc is not None else "ok",
-                "error": repr(exc) if exc is not None else None,
-                "hist_every": self.hist_every,
-            },
-        )
+        w.write_json("meta.json", self._meta("error" if exc is not None else "ok", exc))
         w.close()
         if self.analyze_on_exit:
             from .analysis import analyze, format_findings
@@ -245,6 +238,37 @@ class Session:
             if self.verbose:
                 print(format_findings(findings, header=f"[neuralsurgeon] run '{self.name}': {self.step_idx} steps"))
                 print(f"[neuralsurgeon] inspect it with:  neuralsurgeon open {self.path.parent}")
+
+    def _meta(self, status: str, exc: BaseException | None = None) -> dict:
+        return {
+            "format_version": FORMAT_VERSION,
+            "name": self.name,
+            "created": datetime.fromtimestamp(self._t0).isoformat(timespec="seconds"),
+            "duration_s": time.time() - self._t0,
+            "hook_time_s": self._hook_time,
+            "steps": self.step_idx,
+            "model": type(self.model).__name__,
+            "num_params": int(sum(p.numel() for p in self.model.parameters())),
+            "optimizer": type(self.optimizers[0]).__name__ if self.optimizers else None,
+            "torch": torch.__version__,
+            "python": sys.version.split()[0],
+            "config": self.config,
+            "start_step": self.start_step,
+            **self.extra_meta,
+            "status": status,
+            "error": repr(exc) if exc is not None else None,
+            "hist_every": self.hist_every,
+            "pid": os.getpid(),
+        }
+
+    def _write_live_meta(self) -> None:
+        """Keep meta.json/tensors.json current so a running run can be opened."""
+        try:
+            self._finalize_tensor_order()
+            self._writer.write_json("tensors.json", self._tensor_info)
+            self._writer.write_json("meta.json", self._meta("running"))
+        except Exception:
+            pass
 
     # ----------------------------------------------------------- public api
     def log(self, **values: float | torch.Tensor) -> None:
@@ -415,6 +439,8 @@ class Session:
     def _collect_grads(self, opt):
         t0 = time.perf_counter()
         self._is_primary(opt)
+        if self.surgeon is not None:
+            self.surgeon.before_step(opt)
         model = self.model
         if not model.training:
             self._flag("eval_mode_during_training", module="<root>")
@@ -461,6 +487,8 @@ class Session:
     def _opt_post(self, opt, args, kwargs):
         t0 = time.perf_counter()
         primary = self._is_primary(opt)
+        if self.surgeon is not None:
+            self.surgeon.after_step(opt)
         do_w = self.step_idx % (self.weight_every * self.stats_every) == 0 and "weight" in self.capture
         do_opt = do_w and "opt" in self.capture
         for g in opt.param_groups:
@@ -541,6 +569,14 @@ class Session:
                 raise NonFiniteError(f"loss is not finite at step {step}")
         if self.snapshot_every and step % self.snapshot_every == 0:
             self.save_snapshot(step)
+        if self.surgeon is not None:
+            self.surgeon.boundary(self.step_idx)
+            if self.surgeon.stop_requested and self.stop_raises:
+                if not (self.snapshot_every and step % self.snapshot_every == 0):
+                    self.save_snapshot(step)
+                if self.verbose:
+                    print(f"[neuralsurgeon] stopped by request after step {step}")
+                raise StopTraining(f"stopped by request after step {step}")
         if self.max_steps is not None and self.step_idx >= self.max_steps:
             raise _MaxStepsReached()
 
@@ -678,6 +714,10 @@ class Session:
 
 class _MaxStepsReached(Exception):
     pass
+
+
+class StopTraining(_MaxStepsReached):
+    """Raised at a step boundary after a ``stop`` command; ``inspect()`` swallows it."""
 
 
 @contextlib.contextmanager

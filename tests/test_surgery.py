@@ -1,0 +1,242 @@
+import json
+import threading
+import time
+
+import pytest
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+import neuralsurgeon as ns
+from neuralsurgeon.cli import main
+from neuralsurgeon.zoo import _data, mlp
+
+X, Y = _data(n=512)
+
+
+def batch(i):
+    j = (i % 8) * 64
+    return X[j:j + 64], Y[j:j + 64]
+
+
+def train_step(model, opt, b):
+    loss = F.cross_entropy(model(b[0]), b[1])
+    opt.zero_grad()
+    loss.backward()
+    opt.step()
+    return loss
+
+
+def make(lr=0.1, momentum=0.0, seed=0, **kw):
+    torch.manual_seed(seed)
+    m = mlp(**kw)
+    return m, torch.optim.SGD(m.parameters(), lr=lr, momentum=momentum)
+
+
+def session(m, opt, runs, **kw):
+    kw.setdefault("verbose", False)
+    kw.setdefault("analyze", False)
+    s = ns.Session(m, opt, run="r", runs_dir=runs, **kw).start()
+    s.surgeon.poll_interval = 0
+    return s
+
+
+def test_freeze_scale_clip_undo(runs):
+    m, opt = make()
+    ref_m, ref_opt = make()
+    s = session(m, opt, runs)
+    try:
+        train_step(m, opt, batch(0))
+        train_step(ref_m, ref_opt, batch(0))
+
+        r = s.surgeon.apply({"op": "freeze", "params": ["0"]})
+        assert r["ok"] and r["params"] == 2
+        w0 = m[0].weight.detach().clone()
+        w2 = m[2].weight.detach().clone()
+        train_step(m, opt, batch(1))
+        assert torch.equal(m[0].weight, w0)
+        assert not torch.equal(m[2].weight, w2)
+
+        # lr_scale 0.5 on plain SGD halves the update exactly
+        s.surgeon.apply({"op": "undo", "id": r["id"]})
+        r2 = s.surgeon.apply({"op": "lr_scale", "value": 0.5, "params": "2."})
+        before = m[2].weight.detach().clone()
+        g_opt = torch.optim.SGD(m.parameters(), lr=0.0)  # just to compute a reference grad
+        xb, yb = batch(2)
+        loss = F.cross_entropy(m(xb), yb)
+        g_opt.zero_grad()
+        loss.backward()
+        expected = before - 0.5 * 0.1 * m[2].weight.grad
+        opt.step()
+        s.step()
+        assert torch.allclose(m[2].weight, expected, atol=1e-6)
+        s.surgeon.apply({"op": "undo", "id": r2["id"]})
+
+        # clip bounds the update norm of the selected params
+        s.surgeon.apply({"op": "clip", "max_norm": 1e-3, "params": ["4"]})
+        before = torch.cat([p.detach().flatten().clone() for p in m[4].parameters()])
+        train_step(m, opt, batch(3))
+        after = torch.cat([p.detach().flatten() for p in m[4].parameters()])
+        assert (after - before).norm() <= 0.1 * 1e-3 * 1.001
+
+        bad = s.surgeon.apply({"op": "freeze", "params": ["nope"]})
+        assert not bad["ok"] and "no parameters match" in bad["message"]
+        assert not s.surgeon.apply({"op": "explode"})["ok"]
+        assert not s.surgeon.apply({"op": "lr", "value": "fast"})["ok"]
+    finally:
+        s.close()
+    ev = [e for e in ns.Run(s.path).events if e["type"] == "surgery"]
+    assert [e["op"] for e in ev][:4] == ["freeze", "undo", "lr_scale", "undo"]
+
+
+def test_lr_and_weight_decay(runs):
+    m, opt = make()
+    s = session(m, opt, runs)
+    try:
+        r = s.surgeon.apply({"op": "lr", "value": 0.01})
+        assert opt.param_groups[0]["lr"] == 0.01 and r["prev"] == [0.1]
+        s.surgeon.apply({"op": "weight_decay", "value": 1e-4})
+        assert opt.param_groups[0]["weight_decay"] == 1e-4
+        s.surgeon.apply({"op": "undo", "id": r["id"]})
+        assert opt.param_groups[0]["lr"] == 0.1
+    finally:
+        s.close()
+
+
+def test_stop_and_inbox(runs):
+    m, opt = make()
+    with ns.inspect(m, opt, run="live", runs_dir=runs, verbose=False, analyze=False) as s:
+        s.surgeon.poll_interval = 0
+        s.surgeon.heartbeat_interval = 0
+        results = {}
+
+        def remote():
+            while ns.surgery.live(s.path) is None:
+                time.sleep(0.01)
+            results["lr"] = ns.surgery.send(s.path, {"op": "lr", "value": 0.05}, timeout=10)
+            results["stop"] = ns.surgery.send(s.path, {"op": "stop"}, timeout=10)
+
+        t = threading.Thread(target=remote)
+        t.start()
+        for i in range(100000):
+            train_step(m, opt, batch(i))
+            time.sleep(0.002)
+    t.join()  # StopTraining leaves the with-block early
+    assert results["lr"]["ok"] and opt.param_groups[0]["lr"] == 0.05
+    assert results["stop"]["ok"]
+    run = ns.Run(s.path)
+    assert run.meta["status"] == "ok" and run.meta["steps"] < 100000
+    assert run.snapshots() and run.snapshots()[-1] == run.meta["steps"] - 1
+    assert not (s.path / "control" / "live.json").exists()
+
+
+def test_reinit_dead_preserves_function():
+    torch.manual_seed(0)
+    m = mlp(depth=3, hidden=64)
+    with torch.no_grad():
+        m[2].bias.fill_(-4.0)
+    opt = torch.optim.Adam(m.parameters(), 1e-3)
+    sg = ns.surgery.Surgeon(m, opt).attach()
+    for i in range(3):
+        train_step(m, opt, batch(i))
+    xb, _ = batch(5)
+    with torch.no_grad():
+        dead_before = (m[:4](xb) <= 0).all(0).sum().item()
+    assert dead_before > 10
+    assert sg.apply({"op": "reinit_dead", "module": "3"})["ok"]
+    m(batch(3)[0])  # the batch it watches
+    with torch.no_grad():
+        out_before = m(xb)
+    sg.boundary(4)
+    rec = [h for h in sg.history if h["op"] == "reinit_apply"][0]
+    assert rec["ok"] and rec["plan"]["producer"] == "2" and rec["plan"]["consumer"] == "4", rec
+    assert rec["count"] >= dead_before - 5
+    with torch.no_grad():
+        assert torch.allclose(m(xb), out_before, atol=1e-5)  # outgoing weights are zero
+        dead_after = (m[:4](xb) <= 0).all(0).sum().item()
+        assert m[4].weight[:, rec["units"]].abs().sum() == 0
+        assert opt.state[m[2].weight]["exp_avg"][rec["units"]].abs().sum() == 0
+    assert dead_after < dead_before / 2
+    sg.close()
+
+
+def test_fp32_under_autocast():
+    m = nn.Sequential(nn.Linear(8, 8), nn.ReLU(), nn.Linear(8, 2))
+    sg = ns.surgery.Surgeon(m)
+    x = torch.randn(4, 8)
+    with torch.autocast("cpu", dtype=torch.bfloat16):
+        assert m[0](x).dtype == torch.bfloat16
+    r = sg.apply({"op": "fp32", "module": "0"})
+    assert r["ok"]
+    with torch.autocast("cpu", dtype=torch.bfloat16):
+        assert m[0](x).dtype == torch.float32
+        assert m[2](x).dtype == torch.bfloat16
+    sg.apply({"op": "undo", "id": r["id"]})
+    with torch.autocast("cpu", dtype=torch.bfloat16):
+        assert m[0](x).dtype == torch.bfloat16
+    assert "forward" not in m[0].__dict__
+
+
+def test_replay_reproduces_surgery(runs):
+    m, opt = make(lr=0.05, momentum=0.9, depth=3, hidden=64)
+    with torch.no_grad():
+        m[2].bias.fill_(-3.0)
+    losses = {}
+    with ns.inspect(m, opt, run="surg", runs_dir=runs, snapshot_every=5, keep_snapshots=10,
+                    verbose=False, analyze=False) as s:
+        sg = s.surgeon
+        for i in range(25):
+            if i == 3:
+                sg.submit({"op": "lr_scale", "value": 0.1, "params": ["0"]})
+            if i == 7:
+                sg.submit({"op": "lr", "value": 0.02})
+                sg.submit({"op": "reinit_dead", "module": "3"})
+            if i == 9:
+                sg.submit({"op": "clip", "max_norm": 0.5})
+            if i == 13:
+                sg.submit({"op": "undo", "id": "s1"})
+            losses[i] = train_step(m, opt, batch(i)).item()
+    ev = [e for e in ns.Run(s.path).events if e["type"] == "surgery"]
+    assert {e["op"] for e in ev} >= {"lr_scale", "lr", "reinit_apply", "clip", "undo"}
+    assert all(e["ok"] for e in ev), ev
+
+    m2, opt2 = make(lr=0.05, momentum=0.9, depth=3, hidden=64)
+    rp = ns.Replay(s.path, m2, opt2, train_step, batch)
+    for start in (1, 6, 11, 16):  # from snapshots before and after each intervention
+        res = rp.run(start, 24, record=False)
+        assert res.losses == {k: losses[k] for k in range(start, 25)}, start
+    rec = rp.run(6, 12)
+    assert any(e.get("replayed") for e in rec.run.events if e["type"] == "surgery")
+
+
+def test_cli_and_server(runs, capsys):
+    from neuralsurgeon.server import App
+
+    m, opt = make()
+    s = session(m, opt, runs)
+    s.surgeon.heartbeat_interval = 0
+    try:
+        train_step(m, opt, batch(0))
+        assert main(["surgery", str(s.path)]) == 0
+        assert "running, step 1" in capsys.readouterr().out
+        app = App(runs)
+        listed = {r["id"]: r for r in app.runs({})}
+        assert listed["r"]["status"] == "running"
+        assert app.run({"id": "r"})["live"]["step"] == 1
+
+        def pump():
+            for i in range(1, 400):
+                train_step(m, opt, batch(i))
+                time.sleep(0.005)
+                if opt.param_groups[0]["lr"] == 0.2:
+                    break
+
+        t = threading.Thread(target=pump)
+        t.start()
+        res = app.surgery({"id": "r", "command": {"op": "lr", "value": 0.2}})
+        t.join()
+        assert res["ok"], res
+    finally:
+        s.close()
+    assert ns.Run(s.path).meta["status"] == "ok"
+    assert main(["surgery", str(s.path), "lr", "value=0.1", "--no-wait"]) == 0

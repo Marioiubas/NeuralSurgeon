@@ -148,6 +148,44 @@ def _cmd_diff(a):
     return 0
 
 
+def _cmd_surgery(a):
+    from .surgery import OPS, SurgeryError, live, parse_args, send
+
+    info = live(a.run)
+    if a.op is None:
+        if info is None:
+            print(f"{a.run}: not running")
+            return 1
+        print(f"{a.run}: running, step {info['step']} (pid {info['pid']}, heartbeat {info['age_s']:.1f}s ago)")
+        if info["active"]:
+            print("active interventions:")
+            for iv in info["active"]:
+                print(f"  {iv['id']:<5} from step {iv['step']:<7} {iv['op']:<13} {iv['message']}")
+        else:
+            print("no active interventions")
+        return 0
+    if a.op not in OPS:
+        print(f"unknown operation {a.op!r}; one of: {', '.join(OPS)}", file=sys.stderr)
+        return 2
+    try:
+        cmd = {"op": a.op, **parse_args(a.args_kv)}
+    except SurgeryError as e:
+        print(str(e), file=sys.stderr)
+        return 2
+    if info is None:
+        print(f"[neuralsurgeon] {a.run} is not running; the command will wait in its inbox", file=sys.stderr)
+    res = send(a.run, cmd, wait=not a.no_wait, timeout=a.timeout)
+    if res is None:
+        print("queued")
+        return 0
+    if a.json:
+        print(json.dumps(res, indent=1, default=str))
+    else:
+        mark = {True: "ok", False: "failed", None: "pending"}[res.get("ok")]
+        print(f"{mark}: {res.get('id', '')} {res.get('message', '')} (step {res.get('step', '?')})")
+    return 0 if res.get("ok") else 1
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="neuralsurgeon", description="Flight recorder and debugger for neural network training")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -191,6 +229,15 @@ def main(argv=None) -> int:
     d.add_argument("--json", action="store_true")
     d.add_argument("--no-spectral", action="store_true", help="skip SVD-based rank metrics")
     d.set_defaults(fn=_cmd_diff)
+
+    sg = sub.add_parser("surgery", help="change a running training run (no op: show its status)")
+    sg.add_argument("run")
+    sg.add_argument("op", nargs="?")
+    sg.add_argument("args_kv", nargs="*", metavar="key=value")
+    sg.add_argument("--no-wait", action="store_true")
+    sg.add_argument("--timeout", type=float, default=30.0)
+    sg.add_argument("--json", action="store_true")
+    sg.set_defaults(fn=_cmd_surgery)
 
     argv = list(sys.argv[1:] if argv is None else argv)
     script_args: list[str] = []

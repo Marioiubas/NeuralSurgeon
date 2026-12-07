@@ -6,9 +6,9 @@
         train(model, dataset)
 """
 
-from . import analysis
+from . import analysis, surgery
 from .analysis import Finding, analyze, detector
-from .recorder import NonFiniteError, Session, current, inspect, log, step
+from .recorder import NonFiniteError, Session, StopTraining, current, inspect, log, step
 from .diff import DiffReport, diff
 from .store import Run, list_runs
 from .timetravel import Replay
@@ -38,4 +38,6 @@ __all__ = [
     "diff",
     "DiffReport",
     "Replay",
+    "StopTraining",
+    "surgery",
 ]

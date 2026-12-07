@@ -25,6 +25,7 @@ export interface Finding {
   confidence: string;
   kind: string | null;
   stat: string | null;
+  actions?: { label: string; command: Record<string, unknown> }[];
 }
 
 export interface TensorInfo {
@@ -54,6 +55,25 @@ export interface RunData {
   path: string;
   replays: ReplayInfo[];
   parent: string | null;
+  live: LiveInfo | null;
+}
+
+export interface SurgeryResult {
+  ok: boolean | null;
+  id?: string;
+  op?: string;
+  step?: number;
+  message?: string;
+  args?: Record<string, unknown>;
+}
+
+export interface LiveInfo {
+  pid: number;
+  step: number;
+  age_s: number;
+  stop_requested: boolean;
+  active: { id: string; op: string; args: Record<string, unknown>; step: number; message: string }[];
+  history: SurgeryResult[];
 }
 
 export interface ReplayInfo {
@@ -92,6 +112,16 @@ export const api = {
     get<Heatmap>("/api/heatmap", { id, kind, stat, cols }),
   series: (id: string, tensor: number, stat: string) => get<Series>("/api/series", { id, tensor, stat }),
   hist: (id: string, tensor: number, step?: number) => get<Hist>("/api/hist", { id, tensor, step }),
+  surgery: async (id: string, command: Record<string, unknown>): Promise<SurgeryResult> => {
+    const r = await fetch("/api/surgery", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-NeuralSurgeon": "1" },
+      body: JSON.stringify({ id, command }),
+    });
+    const body = await r.json();
+    if (!r.ok && body.error) throw new Error(body.error);
+    return body as SurgeryResult;
+  },
 };
 
 export const KIND_LABEL: Record<string, string> = {

@@ -8,28 +8,36 @@ interface Props {
   findings: Finding[];
   active: string | null;
   onShow: (f: Finding) => void;
+  /** set while the run is live: runs a surgery command */
+  onAction?: (command: Record<string, unknown>) => Promise<string>;
 }
 
-export function Findings({ findings, active, onShow }: Props) {
+export function Findings({ findings, active, onShow, live, onAction }: Props & { live?: boolean }) {
   if (!findings.length) {
     return (
       <div className="finding healthy">
-        <div className="finding-title">✔ No problems found</div>
-        <div className="finding-summary">Every detector ran on this run and none of them fired.</div>
+        <div className="finding-title">✔ No problems found{live ? " so far" : ""}</div>
+        <div className="finding-summary">{live
+          ? "The detectors re-run on this live run as new data arrives."
+          : "Every detector ran on this run and none of them fired."}</div>
       </div>
     );
   }
   return (
     <div className="findings">
       {findings.map((f) => (
-        <FindingCard key={f.id} f={f} active={active === f.id} onShow={() => onShow(f)} />
+        <FindingCard key={f.id} f={f} active={active === f.id} onShow={() => onShow(f)} onAction={onAction} />
       ))}
     </div>
   );
 }
 
-function FindingCard({ f, active, onShow }: { f: Finding; active: boolean; onShow: () => void }) {
+function FindingCard({ f, active, onShow, onAction }: {
+  f: Finding; active: boolean; onShow: () => void; onAction?: Props["onAction"];
+}) {
   const [open, setOpen] = useState(f.severity === "error");
+  const [done, setDone] = useState<string | null>(null);
+  const actions = onAction ? (f.actions ?? []) : [];
   const color = SEVERITY_COLOR[f.severity];
   return (
     <div className={`finding ${active ? "active" : ""}`} style={{ borderLeftColor: color }}>
@@ -62,7 +70,14 @@ function FindingCard({ f, active, onShow }: { f: Finding; active: boolean; onSho
           {f.layers.length > 0 && (
             <div className="also">Also affected: {f.layers.slice(0, 8).join(", ")}{f.layers.length > 8 ? " …" : ""}</div>
           )}
-          <button className="btn" onClick={onShow}>Show in heatmap</button>
+          <div className="finding-actions">
+            <button className="btn" onClick={onShow}>Show in heatmap</button>
+            {actions.map((a, i) => (
+              <button key={i} className="btn act" title="Applied to the running training at the next step"
+                      onClick={async () => setDone(await onAction!(a.command))}>⚕ {a.label}</button>
+            ))}
+          </div>
+          {done && <div className="sg-result">{done}</div>}
         </div>
       )}
     </div>

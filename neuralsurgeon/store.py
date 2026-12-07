@@ -42,8 +42,12 @@ def _stats_schema() -> pa.Schema:
 class RunWriter:
     """Buffers rows and writes Parquet parts from a background thread."""
 
-    def __init__(self, path: str | os.PathLike, flush_every: int = 200):
+    def __init__(self, path: str | os.PathLike, flush_every: int = 200, flush_secs: float = 5.0,
+                 on_flush=None):
         self.path = Path(path)
+        self.flush_secs = flush_secs
+        self.on_flush = on_flush
+        self._last_flush = time.time()
         for sub in ("stats", "hist", "scalars"):
             (self.path / sub).mkdir(parents=True, exist_ok=True)
         self.flush_every = flush_every
@@ -86,10 +90,14 @@ class RunWriter:
 
     def end_step(self) -> None:
         self._pending_steps += 1
-        if self._pending_steps >= self.flush_every:
+        if self._pending_steps >= self.flush_every or (
+                self.flush_secs and time.time() - self._last_flush >= self.flush_secs):
             self.flush()
+            if self.on_flush is not None:
+                self.on_flush()
 
     def flush(self) -> None:
+        self._last_flush = time.time()
         with self._lock:
             batch = (
                 self._stats_steps,
@@ -121,6 +129,13 @@ class RunWriter:
             except Exception as e:  # never take the training loop down
                 print(f"[neuralsurgeon] failed to write data: {e!r}")
 
+    @staticmethod
+    def _write(table, path: Path) -> None:
+        # write then rename, so a reader of a live run never sees a partial file
+        tmp = path.with_name(path.name + ".tmp")
+        pq.write_table(table, tmp)
+        tmp.replace(path)
+
     def _write_batch(self, steps, tensors, values, hist, scalars, part) -> None:
         name = f"part-{part:05d}.parquet"
         if steps:
@@ -128,7 +143,7 @@ class RunWriter:
             cols = {"step": np.concatenate(steps), "tensor": np.concatenate(tensors)}
             for i, n in enumerate(STAT_NAMES):
                 cols[n] = v[:, i]
-            pq.write_table(pa.table(cols, schema=_stats_schema()), self.path / "stats" / name)
+            self._write(pa.table(cols, schema=_stats_schema()), self.path / "stats" / name)
         if hist:
             t = pa.table(
                 {
@@ -137,7 +152,7 @@ class RunWriter:
                     "counts": pa.array([h[2].tolist() for h in hist], pa.list_(pa.float32(), HIST_BINS)),
                 }
             )
-            pq.write_table(t, self.path / "hist" / name)
+            self._write(t, self.path / "hist" / name)
         if scalars:
             t = pa.table(
                 {
@@ -146,7 +161,7 @@ class RunWriter:
                     "value": pa.array([s[2] for s in scalars], pa.float64()),
                 }
             )
-            pq.write_table(t, self.path / "scalars" / name)
+            self._write(t, self.path / "scalars" / name)
 
 
 def _json_default(o: Any) -> Any:

@@ -19,7 +19,7 @@ with inspect(model, optimizer=opt):
 
 ![NeuralSurgeon UI](docs/screenshot.png)
 
-Status: **Phases 1–2** of [VISION.md](VISION.md): capture, 17 detectors, a black box, snapshots, a local UI, a CI check, Lightning / Hugging Face integrations, plus time travel (exact replay, bisect to the first bad step, counterfactual re-runs) and checkpoint diff. Live surgery comes next.
+Status: **Phases 1–3** of [VISION.md](VISION.md): capture, 17 detectors, a black box, snapshots, a local UI, a CI check, Lightning / Hugging Face integrations, time travel (exact replay, bisect to the first bad step, counterfactual re-runs), checkpoint diff, and live surgery on running training. Scale (FSDP, memory forecasting, WebGPU views, MCP server) comes next.
 
 ## Install
 
@@ -96,6 +96,8 @@ neuralsurgeon check train.py -- --lr 0.1      # arguments after -- go to the scr
 neuralsurgeon zoo                             # bug zoo benchmark
 neuralsurgeon diff a.pt b.pt                  # what changed between two checkpoints
 neuralsurgeon diff runs/my-run@1000 runs/my-run@2000   # ...or two snapshots of a run
+neuralsurgeon surgery runs/my-run                     # status of a running run
+neuralsurgeon surgery runs/my-run clip max_norm=1.0   # change it while it trains
 neuralsurgeon ls runs
 ```
 
@@ -146,6 +148,44 @@ print(ns.timetravel.compare(fix, clip))
 ```
 
 `changes` takes `lr`, `lr_scale`, `clip_grad_norm`, `freeze` (parameter-name prefixes), `weight_decay`, or `fn(model, optimizers)` returning an undo function. Each replay is recorded at full detail (histograms every step, exact NaN counts) as a child run under `runs/my-run/replays/`, so it shows up in the UI next to the original. Replay without changes reproduces the original losses bit-for-bit on CPU; on GPU this needs deterministic kernels.
+
+## Live surgery
+
+A run being recorded can be changed while it trains, without a restart: from the UI, from another terminal, or from code.
+
+![Reviving dead units from a finding](docs/surgery.png)
+
+The run above has every unit of layer `3` dead, so the loss is stuck at ln(4). While it runs, the finding offers **Revive dead units**. One click re-initializes them (ReDo: fresh incoming weights, zero outgoing weights, so the output doesn't jump) and the loss starts falling.
+
+```bash
+neuralsurgeon surgery runs/my-run lr_scale value=0.1 params=encoder.layer.11   # per-layer LR
+neuralsurgeon surgery runs/my-run freeze params=embeddings
+neuralsurgeon surgery runs/my-run clip max_norm=1.0
+neuralsurgeon surgery runs/my-run reinit_dead module=mlp.act
+neuralsurgeon surgery runs/my-run fp32 module=attn.softmax                      # under autocast
+neuralsurgeon surgery runs/my-run capture steps=50                              # full detail for 50 steps
+neuralsurgeon surgery runs/my-run undo id=s2
+neuralsurgeon surgery runs/my-run stop                                          # snapshot, then exit cleanly
+```
+
+```python
+ns.surgery.send("runs/my-run", {"op": "lr", "value": 1e-4})   # from any process
+session.surgeon.apply({"op": "freeze", "params": ["backbone"]})  # in process, between steps
+```
+
+| op | effect |
+|---|---|
+| `lr`, `weight_decay` | set the value in every param group (`groups=` to pick some) |
+| `lr_scale` | multiply the *update* of the selected parameters. Works with any optimizer and composes with LR schedulers. |
+| `freeze` / `unfreeze` | the selected parameters stop changing / resume |
+| `clip` | clip the gradient norm of the selected parameters before each step |
+| `reinit_dead` | revive the dead units of a ReLU-family module on the next batch |
+| `fp32` | run a module in float32 under autocast |
+| `capture` | record histograms, weights and updates every step for a while |
+| `snapshot`, `stop` | save a snapshot now; save one and leave the `inspect()` block (Lightning and HF callbacks stop the trainer) |
+| `undo` | revert an earlier intervention by id |
+
+How it works: the run reads JSON commands from `<run>/control/inbox/` at step boundaries (a directory poll every 0.25 s; the cost is below measurement noise). Every command is applied between two steps and logged as a `surgery` event on the run's timeline. Replay applies logged interventions again at the same steps, so a run with surgery still replays bit-for-bit, which the tests check. While a run is live, the UI refreshes every 2 s and re-runs the detectors as data arrives, and findings that surgery can address get a button.
 
 ## Checkpoint diff
 
@@ -241,5 +281,6 @@ cd ui && npm run build                  # rebuilds neuralsurgeon/ui_dist (commit
 - While a session is active, `torch.Tensor.backward` is wrapped to capture the loss. It is restored on exit.
 - With several optimizers (for example GANs), steps are counted on the first optimizer that steps.
 - `frac_nonfinite` is 1.0 when a tensor contains any NaN/Inf. Pass `exact_nonfinite=True` for exact fractions (costs one extra pass per tensor).
+- Surgery is applied at step boundaries, so a command waits for the current step to finish. With closure-based optimizers (LBFGS), `clip` and `lr_scale` aren't supported. `lr` is overwritten by an LR scheduler on its next step; use `lr_scale` with schedulers.
 - Replay needs `batch_at(step)` to return the same batch the original run used; data loaders with shuffling must be seeded per epoch.
 - Analysis runs when the run closes and on `neuralsurgeon analyze`, not continuously during training (except the immediate NaN alert).

@@ -188,7 +188,7 @@ Design rules:
 | **0 — Proof (4–6 wks)** | `inspect()` context manager, Tier-0 stats, Parquet store, five detectors (vanishing/exploding gradients, dead units, NaN origin, missing `zero_grad`, eval-mode-during-train), a minimal React UI (findings feed plus a layer × step heatmap) | Under 3% overhead on GPT-2-small and ResNet-50; finds the bug in 5 deliberately broken reference scripts |
 | **1 — Diagnose** | ~25 detectors, origin localization, black-box trigger capture, Lightning/HF integrations, `neuralsurgeon check` CLI for CI | 10 external users report a real bug found |
 | **2 — Time travel and diff** | Snapshots, deterministic replay, bisect, checkpoint diff (weights, CKA, prediction flips) | Bisect finds the first bad step on a 10k-step run in under 10 minutes |
-| **3 — Surgery** | Control channel, live per-layer LR/clip/freeze/precision changes, counterfactual replay | |
+| **3 — Surgery** | Control channel, live per-layer LR/clip/freeze/precision changes, counterfactual replay | Interventions replay bit-for-bit (done) |
 | **4 — Scale** | FSDP/DeepSpeed per-rank views, memory forecasting, WebGPU views for 100+ layer models, MCP server | Works on a 7B-parameter multi-node run |
 | **5 — Team** | Shareable run reports, a hosted viewer, a community detector registry, learned "healthy" baselines | |
 

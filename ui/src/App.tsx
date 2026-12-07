@@ -6,6 +6,7 @@ import { Findings } from "./components/Findings";
 import { Heatmap } from "./components/Heatmap";
 import { Histogram } from "./components/Histogram";
 import { LineChart } from "./components/LineChart";
+import { Surgery } from "./components/Surgery";
 
 const KIND_ORDER = ["act", "act_grad", "grad", "weight", "update", "opt"];
 
@@ -26,10 +27,13 @@ export function App() {
   const [runId, setRunId] = useHashRun();
 
   useEffect(() => {
-    api.runs().then((r) => {
+    const load = (first: boolean) => api.runs().then((r) => {
       setRuns(r);
-      if (!runId && r.length) setRunId(r[0].id);
+      if (first && !runId && r.length) setRunId(r[0].id);
     }).catch((e) => setErr(String(e)));
+    load(true);
+    const t = setInterval(() => load(false), 5000);  // new and live runs show up
+    return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -48,7 +52,8 @@ export function App() {
               {r.steps ?? 0} steps
               {r.counts.error > 0 && <span className="badge" style={{ background: SEVERITY_COLOR.error }}>{r.counts.error}</span>}
               {r.counts.warning > 0 && <span className="badge" style={{ background: SEVERITY_COLOR.warning }}>{r.counts.warning}</span>}
-              {r.counts.error + r.counts.warning === 0 && <span className="ok">✔</span>}
+              {r.status === "running" ? <span className="live-dot">● live</span>
+                : r.counts.error + r.counts.warning === 0 && <span className="ok">✔</span>}
             </div>
           </div>
         ))}
@@ -59,6 +64,7 @@ export function App() {
   );
 }
 
+const SURGERY_COLOR = "#82aaff";
 const REPLAY_COLORS = ["#ffcb6b", "#c3e88d", "#f78c6c", "#89ddff", "#ff5370", "#bb80b3"];
 
 function changesLabel(c: Record<string, unknown> | undefined | null): string {
@@ -76,13 +82,23 @@ function RunView({ id, onOpen }: { id: string; onOpen: (id: string) => void }) {
   const [series, setSeries] = useState<Series | null>(null);
   const [hist, setHist] = useState<Hist | null>(null);
   const [active, setActive] = useState<Finding | null>(null);
+  const [tick, setTick] = useState(0);
+  const isLive = !!run?.live;
 
-  useEffect(() => { api.run(id).then(setRun).catch((e) => setErr(String(e))); }, [id]);
+  useEffect(() => { api.run(id).then(setRun).catch((e) => setErr(String(e))); }, [id, tick]);
+
+  // a running run refreshes itself
+  useEffect(() => {
+    if (!isLive) return;
+    const t = setInterval(() => setTick((x) => x + 1), 2000);
+    return () => clearInterval(t);
+  }, [isLive]);
 
   useEffect(() => {
-    setHm(null);
+    if (tick === 0) setHm(null);
     api.heatmap(id, kind, stat, 900).then(setHm).catch((e) => setErr(String(e)));
-  }, [id, kind, stat]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, kind, stat, Math.floor(tick / 3)]);
 
   useEffect(() => {
     if (!sel) return;
@@ -91,8 +107,12 @@ function RunView({ id, onOpen }: { id: string; onOpen: (id: string) => void }) {
   }, [id, sel, stat]);
 
   const markers = useMemo(
-    () => (run?.findings ?? []).filter((f) => f.step !== null && f.severity !== "info")
-      .map((f) => ({ step: f.step as number, color: SEVERITY_COLOR[f.severity] })),
+    () => [
+      ...(run?.findings ?? []).filter((f) => f.step !== null && f.severity !== "info")
+        .map((f) => ({ step: f.step as number, color: SEVERITY_COLOR[f.severity] })),
+      ...(run?.events ?? []).filter((e) => e.type === "surgery" && e.ok)
+        .map((e) => ({ step: e.step as number, color: SURGERY_COLOR })),
+    ],
     [run],
   );
 
@@ -138,6 +158,7 @@ function RunView({ id, onOpen }: { id: string; onOpen: (id: string) => void }) {
           </div>
         </div>
         {meta.status === "error" && <div className="status-err">run ended with {meta.error}</div>}
+        {run.live && <div className="live-badge big">● live · step {run.live.step}</div>}
       </header>
 
       {run.parent !== null && meta.replay && (
@@ -175,7 +196,13 @@ function RunView({ id, onOpen }: { id: string; onOpen: (id: string) => void }) {
       <div className="grid2">
         <section className="panel">
           <h2>Findings</h2>
-          <Findings findings={run.findings} active={active?.id ?? null} onShow={showFinding} />
+          <Findings live={!!run.live} onAction={run.live ? async (cmd) => {
+            try {
+              const r = await api.surgery(id, cmd);
+              setTick((x) => x + 1);
+              return `${r.ok ? "✔" : r.ok === false ? "✘" : "…"} ${r.id ?? ""} ${r.message ?? ""}`;
+            } catch (e) { return `✘ ${e}`; }
+          } : undefined} findings={run.findings} active={active?.id ?? null} onShow={showFinding} />
         </section>
         <section className="panel">
           <h2>Training</h2>
@@ -184,6 +211,10 @@ function RunView({ id, onOpen }: { id: string; onOpen: (id: string) => void }) {
           {!loss && !gn && <div className="muted">No scalars logged. Use <code>ns.log(loss=loss)</code>.</div>}
         </section>
       </div>
+
+      {(run.live || run.events.some((e) => e.type === "surgery")) && (
+        <Surgery id={id} run={run} onChanged={() => setTick((x) => x + 1)} />
+      )}
 
       <Recorder run={run} />
 

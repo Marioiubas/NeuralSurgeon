@@ -120,3 +120,41 @@ def test_huggingface_trainer(tmp_path):
     steps, loss = r.scalar("loss")
     assert len(loss) == 16
     assert not [f for f in r.findings() if f["severity"] == "error"]
+
+
+def test_lightning_surgery_stop(tmp_path):
+    L = pytest.importorskip("lightning")
+    from neuralsurgeon.integrations.lightning import NeuralSurgeonCallback
+
+    class Lit(L.LightningModule):
+        def __init__(self):
+            super().__init__()
+            self.net = nn.Sequential(nn.Linear(8, 16), nn.ReLU(), nn.Linear(16, 2))
+
+        def training_step(self, batch, _):
+            x, y = batch
+            return F.cross_entropy(self.net(x), y)
+
+        def configure_optimizers(self):
+            return torch.optim.Adam(self.parameters(), 1e-2)
+
+    class Surgeon(L.Callback):
+        def on_train_batch_start(self, trainer, pl_module, batch, batch_idx):
+            if trainer.global_step == 3:
+                cb.session.surgeon.submit({"op": "freeze", "params": ["net.0"]})
+            if trainer.global_step == 5:
+                cb.session.surgeon.submit({"op": "stop"})
+
+    torch.manual_seed(0)
+    x = torch.randn(256, 8)
+    ds = torch.utils.data.TensorDataset(x, (x.sum(1) > 0).long())
+    cb = NeuralSurgeonCallback(verbose=False)
+    trainer = L.Trainer(max_epochs=2, default_root_dir=tmp_path, callbacks=[cb, Surgeon()], logger=False,
+                        enable_checkpointing=False, enable_progress_bar=False, enable_model_summary=False)
+    lit = Lit()
+    trainer.fit(lit, torch.utils.data.DataLoader(ds, batch_size=32))
+    r = ns.open(ns.list_runs(tmp_path / "neuralsurgeon")[0])
+    assert r.num_steps < 16 and r.meta["status"] == "ok"
+    assert r.snapshots()
+    ops = [e["op"] for e in r.events if e["type"] == "surgery"]
+    assert ops == ["freeze", "stop"]

@@ -103,3 +103,23 @@ table.replays td { padding: 6px 8px; border-top: 1px solid rgba(255, 255, 255, 0
 table.replays tbody tr { cursor: pointer; }
 table.replays tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
 .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+
+.live-badge { color: #c3e88d; font-size: 12px; font-weight: 500; margin-left: 10px; letter-spacing: 0; text-transform: none; }
+.live-badge.big { font-size: 13px; padding: 4px 10px; border: 1px solid rgba(195, 232, 141, 0.4); border-radius: 999px; margin: 0; }
+.live-dot { color: #c3e88d; font-size: 11px; margin-left: 6px; }
+.surgery .sg-form { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.surgery select, .surgery input { background: #0b0f14; color: inherit; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 6px; padding: 6px 8px; font: inherit; font-size: 13px; }
+.surgery input { flex: 1; min-width: 140px; }
+.surgery button { background: #82aaff; color: #0b0f14; border: 0; border-radius: 6px; padding: 6px 14px; font-weight: 600; cursor: pointer; }
+.surgery button.danger { background: #ff5370; }
+.surgery button:disabled { opacity: 0.5; cursor: default; }
+.surgery button.link { background: none; color: #82aaff; padding: 0 6px; font-weight: 500; }
+.surgery .small { font-size: 12px; margin: 4px 0 8px; }
+.sg-result { font-size: 13px; padding: 6px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.04); }
+.sg-result.ok { color: #c3e88d; }
+.sg-result.bad { color: #ff5370; }
+.sg-active { font-size: 13px; padding: 5px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+table.replays tr.failed td { color: #ff8a9a; }
+
+.finding-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn.act { border-color: rgba(130, 170, 255, 0.5); color: #82aaff; }
