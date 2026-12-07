@@ -153,21 +153,19 @@ def test_halt_on_nonfinite(runs):
 
     m = Bad()
     opt = torch.optim.SGD(m.parameters(), 0.01)
-    with pytest.raises(ns.NonFiniteError):
-        with ns.inspect(m, opt, runs_dir=runs, verbose=False, halt_on_nonfinite=True):
-            for _ in range(5):
-                opt.zero_grad()
-                m(torch.randn(3, 2)).sum().backward()
-                opt.step()
+    with pytest.raises(ns.NonFiniteError), ns.inspect(m, opt, runs_dir=runs, verbose=False, halt_on_nonfinite=True):
+        for _ in range(5):
+            opt.zero_grad()
+            m(torch.randn(3, 2)).sum().backward()
+            opt.step()
 
 
 def test_exception_still_writes_run(runs):
     m = nn.Linear(4, 1)
     opt = torch.optim.SGD(m.parameters(), 0.01)
-    with pytest.raises(ValueError):
-        with ns.inspect(m, opt, run="boom", runs_dir=runs, verbose=False) as s:
-            _train(m, opt, 3)
-            raise ValueError("user code failed")
+    with pytest.raises(ValueError), ns.inspect(m, opt, run="boom", runs_dir=runs, verbose=False) as s:
+        _train(m, opt, 3)
+        raise ValueError("user code failed")
     meta = json.loads((s.path / "meta.json").read_text())
     assert meta["status"] == "error" and "user code failed" in meta["error"]
     assert ns.open(s.path).num_steps == 3

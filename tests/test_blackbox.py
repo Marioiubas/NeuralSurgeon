@@ -38,8 +38,7 @@ def _step(m, opt):
 
 def test_snapshots_restore_exactly(runs):
     m, opt = _setup()
-    with ns.inspect(m, opt, runs_dir=runs, verbose=False, analyze=False,
-                    snapshot_every=5, keep_snapshots=2) as s:
+    with ns.inspect(m, opt, runs_dir=runs, verbose=False, analyze=False, snapshot_every=5, keep_snapshots=2) as s:
         losses = [_step(m, opt) for _ in range(20)]
     r = ns.open(s.path)
     assert r.snapshots() == [10, 15]  # only the last two are kept

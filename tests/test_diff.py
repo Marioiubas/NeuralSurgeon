@@ -28,11 +28,11 @@ def test_diff_training_and_low_rank(tmp_path):
     opt = torch.optim.Adam(m.parameters(), 1e-3)
     for i in range(150):
         j = (i % 24) * 64
-        loss = F.cross_entropy(m(x[j:j + 64]), y[j:j + 64])
+        loss = F.cross_entropy(m(x[j : j + 64]), y[j : j + 64])
         opt.zero_grad()
         loss.backward()
         opt.step()
-    probe = [(x[1536 + k:1664 + k], y[1536 + k:1664 + k]) for k in range(0, 512, 128)]
+    probe = [(x[1536 + k : 1664 + k], y[1536 + k : 1664 + k]) for k in range(0, 512, 128)]
     rep = ns.diff(a, m, model=mlp(), probe=probe)
     assert rep.behaviour["accuracy_b"] > rep.behaviour["accuracy_a"]
     assert rep.behaviour["fixed"] > rep.behaviour["broke"]
@@ -59,8 +59,9 @@ def test_diff_run_snapshots(runs):
     torch.manual_seed(0)
     m = mlp()
     opt = torch.optim.SGD(m.parameters(), lr=0.1)
-    with ns.inspect(m, opt, run="r", runs_dir=runs, snapshot_every=5, keep_snapshots=10,
-                    verbose=False, analyze=False) as s:
+    with ns.inspect(
+        m, opt, run="r", runs_dir=runs, snapshot_every=5, keep_snapshots=10, verbose=False, analyze=False
+    ) as s:
         for i in range(12):
             loss = F.cross_entropy(m(x[:64]), y[:64])
             opt.zero_grad()

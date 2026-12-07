@@ -43,6 +43,7 @@ def test_loss_captured_from_backward(runs):
     _, loss = ns.open(s.path).scalar("loss")
     assert np.allclose(loss, 2.0)
     from neuralsurgeon import recorder
+
     assert torch.Tensor.backward is not recorder._backward  # unpatched
 
 
@@ -66,8 +67,15 @@ def test_lightning(tmp_path):
     x = torch.randn(256, 8)
     ds = torch.utils.data.TensorDataset(x, (x.sum(1) > 0).long())
     cb = NeuralSurgeonCallback(verbose=False)
-    trainer = L.Trainer(max_epochs=2, default_root_dir=tmp_path, callbacks=[cb], logger=False,
-                        enable_checkpointing=False, enable_progress_bar=False, enable_model_summary=False)
+    trainer = L.Trainer(
+        max_epochs=2,
+        default_root_dir=tmp_path,
+        callbacks=[cb],
+        logger=False,
+        enable_checkpointing=False,
+        enable_progress_bar=False,
+        enable_model_summary=False,
+    )
     trainer.fit(Lit(), torch.utils.data.DataLoader(ds, batch_size=32))
     runs = ns.list_runs(tmp_path / "neuralsurgeon")
     assert len(runs) == 1
@@ -106,12 +114,20 @@ def test_huggingface_trainer(tmp_path):
         def __getitem__(self, i):
             return {"x": self.x[i], "labels": int(self.x[i].sum() > 0)}
 
-    args = transformers.TrainingArguments(output_dir=str(tmp_path), per_device_train_batch_size=16,
-                                          num_train_epochs=2, learning_rate=1e-2, report_to=[],
-                                          save_strategy="no", logging_strategy="no", use_cpu=True,
-                                          disable_tqdm=True)
-    trainer = transformers.Trainer(model=Tiny(), args=args, train_dataset=DS(),
-                                   callbacks=[NeuralSurgeonCallback(verbose=False)])
+    args = transformers.TrainingArguments(
+        output_dir=str(tmp_path),
+        per_device_train_batch_size=16,
+        num_train_epochs=2,
+        learning_rate=1e-2,
+        report_to=[],
+        save_strategy="no",
+        logging_strategy="no",
+        use_cpu=True,
+        disable_tqdm=True,
+    )
+    trainer = transformers.Trainer(
+        model=Tiny(), args=args, train_dataset=DS(), callbacks=[NeuralSurgeonCallback(verbose=False)]
+    )
     trainer.train()
     runs = ns.list_runs(tmp_path / "neuralsurgeon")
     assert len(runs) == 1
@@ -150,8 +166,15 @@ def test_lightning_surgery_stop(tmp_path):
     x = torch.randn(256, 8)
     ds = torch.utils.data.TensorDataset(x, (x.sum(1) > 0).long())
     cb = NeuralSurgeonCallback(verbose=False)
-    trainer = L.Trainer(max_epochs=2, default_root_dir=tmp_path, callbacks=[cb, Surgeon()], logger=False,
-                        enable_checkpointing=False, enable_progress_bar=False, enable_model_summary=False)
+    trainer = L.Trainer(
+        max_epochs=2,
+        default_root_dir=tmp_path,
+        callbacks=[cb, Surgeon()],
+        logger=False,
+        enable_checkpointing=False,
+        enable_progress_bar=False,
+        enable_model_summary=False,
+    )
     lit = Lit()
     trainer.fit(lit, torch.utils.data.DataLoader(ds, batch_size=32))
     r = ns.open(ns.list_runs(tmp_path / "neuralsurgeon")[0])

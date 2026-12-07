@@ -1,8 +1,6 @@
-import json
 import threading
 import time
 
-import pytest
 import torch
 import torch.nn.functional as F
 from torch import nn
@@ -16,7 +14,7 @@ X, Y = _data(n=512)
 
 def batch(i):
     j = (i % 8) * 64
-    return X[j:j + 64], Y[j:j + 64]
+    return X[j : j + 64], Y[j : j + 64]
 
 
 def train_step(model, opt, b):
@@ -148,7 +146,7 @@ def test_reinit_dead_preserves_function():
     with torch.no_grad():
         out_before = m(xb)
     sg.boundary(4)
-    rec = [h for h in sg.history if h["op"] == "reinit_apply"][0]
+    rec = next(h for h in sg.history if h["op"] == "reinit_apply")
     assert rec["ok"] and rec["plan"]["producer"] == "2" and rec["plan"]["consumer"] == "4", rec
     assert rec["count"] >= dead_before - 5
     with torch.no_grad():
@@ -182,8 +180,9 @@ def test_replay_reproduces_surgery(runs):
     with torch.no_grad():
         m[2].bias.fill_(-3.0)
     losses = {}
-    with ns.inspect(m, opt, run="surg", runs_dir=runs, snapshot_every=5, keep_snapshots=10,
-                    verbose=False, analyze=False) as s:
+    with ns.inspect(
+        m, opt, run="surg", runs_dir=runs, snapshot_every=5, keep_snapshots=10, verbose=False, analyze=False
+    ) as s:
         sg = s.surgeon
         for i in range(25):
             if i == 3:

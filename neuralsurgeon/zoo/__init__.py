@@ -10,13 +10,13 @@ All cases run on CPU in a few seconds with synthetic data.
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable
 
 import torch
-from torch import nn
 import torch.nn.functional as F
+from torch import nn
 
 import neuralsurgeon as ns
 
@@ -57,7 +57,7 @@ def _batches(x, y, bs=64):
     i = 0
     while True:
         j = (i % (len(x) // bs)) * bs
-        yield x[j: j + bs], y[j: j + bs]
+        yield x[j : j + bs], y[j : j + bs]
         i += 1
 
 
@@ -109,8 +109,11 @@ def _explode_make():
     return m, lambda m: torch.optim.SGD(m.parameters(), lr=3.0, momentum=0.9)
 
 
-@case("exploding_lr", "exploding_gradients",
-      "SGD with a learning rate of 3.0 and momentum: gradients blow up and the run goes to NaN.")(_explode_make)
+@case(
+    "exploding_lr",
+    "exploding_gradients",
+    "SGD with a learning rate of 3.0 and momentum: gradients blow up and the run goes to NaN.",
+)(_explode_make)
 def _explode(model, opt, steps):
     _standard_loop(model, opt, steps, x_scale=3.0)
 
@@ -121,8 +124,11 @@ def _vanish_make():
     return m, lambda m: torch.optim.SGD(m.parameters(), lr=0.1)
 
 
-@case("vanishing_sigmoid", "vanishing_gradients",
-      "A 12-layer sigmoid MLP: gradients shrink by orders of magnitude toward the input.")(_vanish_make)
+@case(
+    "vanishing_sigmoid",
+    "vanishing_gradients",
+    "A 12-layer sigmoid MLP: gradients shrink by orders of magnitude toward the input.",
+)(_vanish_make)
 def _vanish(model, opt, steps):
     _standard_loop(model, opt, steps)
 
@@ -135,14 +141,18 @@ def _dead_make():
     return m, lambda m: torch.optim.SGD(m.parameters(), lr=0.05)
 
 
-@case("dead_relu", "dead_units",
-      "A ReLU layer initialised with a large negative bias: most units never fire.")(_dead_make)
+@case("dead_relu", "dead_units", "A ReLU layer initialised with a large negative bias: most units never fire.")(
+    _dead_make
+)
 def _dead(model, opt, steps):
     _standard_loop(model, opt, steps)
 
 
-@case("missing_zero_grad", "grads_not_cleared",
-      "The training loop never calls zero_grad(), so gradients pile up across steps.")(_healthy_make)
+@case(
+    "missing_zero_grad",
+    "grads_not_cleared",
+    "The training loop never calls zero_grad(), so gradients pile up across steps.",
+)(_healthy_make)
 def _no_zero(model, opt, steps):
     _standard_loop(model, opt, steps, zero_grad=False)
 
@@ -153,8 +163,11 @@ def _dropout_make():
     return m, lambda m: torch.optim.Adam(m.parameters(), lr=1e-3)
 
 
-@case("eval_mode", "eval_mode_during_training",
-      "model.eval() is called before the loop (e.g. after validation) and never undone.")(_dropout_make)
+@case(
+    "eval_mode",
+    "eval_mode_during_training",
+    "model.eval() is called before the loop (e.g. after validation) and never undone.",
+)(_dropout_make)
 def _eval(model, opt, steps):
     _standard_loop(model, opt, steps, before_loop=lambda m: m.eval())
 
@@ -165,8 +178,11 @@ def _naive_bce(out, y):
     return -(t * torch.log(p) + (1 - t) * torch.log(1 - p)).mean()
 
 
-@case("nan_loss", "nonfinite",
-      "A hand-written binary cross-entropy with log(sigmoid(x)): large logits make log(0) = -inf.")(_healthy_make)
+@case(
+    "nan_loss",
+    "nonfinite",
+    "A hand-written binary cross-entropy with log(sigmoid(x)): large logits make log(0) = -inf.",
+)(_healthy_make)
 def _nan_loss(model, opt, steps):
     _standard_loop(model, opt, steps, loss_fn=_naive_bce, x_scale=50.0)
 
@@ -187,8 +203,11 @@ def _detached_make():
     return m, lambda m: torch.optim.Adam(m.parameters(), lr=1e-3)
 
 
-@case("detached_branch", "params_without_grad",
-      "A branch's output is .detach()ed by mistake, so its parameters never train.")(_detached_make)
+@case(
+    "detached_branch",
+    "params_without_grad",
+    "A branch's output is .detach()ed by mistake, so its parameters never train.",
+)(_detached_make)
 def _detached(model, opt, steps):
     _standard_loop(model, opt, steps)
 
@@ -204,29 +223,38 @@ def _big_data(seed=0, shuffled=False):
 def _cycle_loop(model, opt, steps, *, x, y, loss_sign=1.0, x_fn=lambda b: b, same_batch=False):
     for i in range(steps):
         j = 0 if same_batch else (i * 64) % len(x)
-        xb, yb = x_fn(x[j: j + 64]), y[j: j + 64]
+        xb, yb = x_fn(x[j : j + 64]), y[j : j + 64]
         loss = loss_sign * F.cross_entropy(model(xb).float(), yb)  # loss captured from backward()
         opt.zero_grad()
         loss.backward()
         opt.step()
 
 
-@case("shuffled_labels", "loss_at_chance",
-      "Labels are shuffled independently of the inputs, so there is nothing to learn.")(_healthy_make)
+@case(
+    "shuffled_labels",
+    "loss_at_chance",
+    "Labels are shuffled independently of the inputs, so there is nothing to learn.",
+)(_healthy_make)
 def _shuffled(model, opt, steps):
     x, y = _big_data(shuffled=True)
     _cycle_loop(model, opt, steps, x=x, y=y)
 
 
-@case("repeated_batch", "repeated_batch",
-      "The batch is taken from a fresh iterator every step, so the model sees the same batch forever.")(_healthy_make)
+@case(
+    "repeated_batch",
+    "repeated_batch",
+    "The batch is taken from a fresh iterator every step, so the model sees the same batch forever.",
+)(_healthy_make)
 def _repeat(model, opt, steps):
     x, y = _big_data()
     _cycle_loop(model, opt, steps, x=x, y=y, same_batch=True)
 
 
-@case("flipped_loss_sign", "loss_sign",
-      "The loss is negated, so the optimizer maximizes cross-entropy and activations blow up.")(_healthy_make)
+@case(
+    "flipped_loss_sign",
+    "loss_sign",
+    "The loss is negated, so the optimizer maximizes cross-entropy and activations blow up.",
+)(_healthy_make)
 def _flipped(model, opt, steps):
     x, y = _big_data()
     _cycle_loop(model, opt, steps, x=x, y=y, loss_sign=-1.0)
@@ -238,8 +266,11 @@ def _fp16_make():
     return m, lambda m: torch.optim.SGD(m.parameters(), lr=1e-4)
 
 
-@case("fp16_unscaled_inputs", "precision_headroom",
-      "A float16 model fed unscaled inputs: activations run into the float16 limit of 65504.")(_fp16_make)
+@case(
+    "fp16_unscaled_inputs",
+    "precision_headroom",
+    "A float16 model fed unscaled inputs: activations run into the float16 limit of 65504.",
+)(_fp16_make)
 def _fp16(model, opt, steps):
     x, y = _big_data()
     _cycle_loop(model, opt, steps, x=x, y=y, x_fn=lambda b: (b * 2000).half())
@@ -250,8 +281,11 @@ def _fp16(model, opt, steps):
 # None of them may produce a warning or an error.
 
 
-@case("healthy_grad_accum", None,
-      "Correct gradient accumulation: 4 micro-batches per optimizer step, zero_grad once per step.")(_healthy_make)
+@case(
+    "healthy_grad_accum",
+    None,
+    "Correct gradient accumulation: 4 micro-batches per optimizer step, zero_grad once per step.",
+)(_healthy_make)
 def _accum(model, opt, steps):
     x, y = _data()
     it = _batches(x, y, bs=16)
@@ -271,8 +305,11 @@ def _frozen_make():
     return m, lambda m: torch.optim.AdamW(m.parameters(), lr=1e-3, weight_decay=0.01)
 
 
-@case("healthy_frozen_backbone", None,
-      "Fine-tuning with a frozen first layer; the optimizer still holds the frozen parameters.")(_frozen_make)
+@case(
+    "healthy_frozen_backbone",
+    None,
+    "Fine-tuning with a frozen first layer; the optimizer still holds the frozen parameters.",
+)(_frozen_make)
 def _frozen(model, opt, steps):
     _standard_loop(model, opt, steps)
 
@@ -293,16 +330,19 @@ def _nll_make():
     return m, lambda m: torch.optim.Adam(m.parameters(), lr=1e-3)
 
 
-@case("healthy_negative_loss", None,
-      "Heteroscedastic regression with Gaussian NLL: a correct loss that goes negative as the fit tightens.")(_nll_make)
+@case(
+    "healthy_negative_loss",
+    None,
+    "Heteroscedastic regression with Gaussian NLL: a correct loss that goes negative as the fit tightens.",
+)(_nll_make)
 def _nll(model, opt, steps):
     g = torch.Generator().manual_seed(0)
     x = torch.randn(512, 20, generator=g)
     y = x @ torch.randn(20, generator=g) * 0.3 + 0.01 * torch.randn(512, generator=g)
     for i in range(steps):
         j = (i * 64) % 512
-        mu, logv = model(x[j:j + 64])
-        loss = F.gaussian_nll_loss(mu, y[j:j + 64], logv.exp())
+        mu, logv = model(x[j : j + 64])
+        loss = F.gaussian_nll_loss(mu, y[j : j + 64], logv.exp())
         opt.zero_grad()
         loss.backward()
         opt.step()
@@ -314,26 +354,29 @@ def _sched_make():
     return m, lambda m: torch.optim.SGD(m.parameters(), lr=0.05, momentum=0.9, nesterov=True)
 
 
-@case("healthy_warmup_cosine", None,
-      "SGD with dropout, linear warmup then cosine decay to zero.")(_sched_make)
+@case("healthy_warmup_cosine", None, "SGD with dropout, linear warmup then cosine decay to zero.")(_sched_make)
 def _sched(model, opt, steps):
     warm = max(1, steps // 10)
     sched = torch.optim.lr_scheduler.LambdaLR(
-        opt, lambda s: (s + 1) / warm if s < warm else 0.5 * (1 + math.cos(math.pi * (s - warm) / max(1, steps - warm))))
+        opt, lambda s: (s + 1) / warm if s < warm else 0.5 * (1 + math.cos(math.pi * (s - warm) / max(1, steps - warm)))
+    )
     x, y = _big_data()
     for i in range(steps):
         j = (i * 64) % len(x)
-        loss = F.cross_entropy(model(x[j:j + 64]), y[j:j + 64])
+        loss = F.cross_entropy(model(x[j : j + 64]), y[j : j + 64])
         opt.zero_grad()
         loss.backward()
         opt.step()
         sched.step()
 
 
-@case("intended_overfit_one_batch", None,
-      "Overfitting a single batch on purpose (a standard sanity check), declared with "
-      "inspect(expect=['repeated_batch']): the repeated batch is reported as info, not a warning.",
-      expect=("repeated_batch",))(_healthy_make)
+@case(
+    "intended_overfit_one_batch",
+    None,
+    "Overfitting a single batch on purpose (a standard sanity check), declared with "
+    "inspect(expect=['repeated_batch']): the repeated batch is reported as info, not a warning.",
+    expect=("repeated_batch",),
+)(_healthy_make)
 def _overfit(model, opt, steps):
     x, y = _big_data()
     _cycle_loop(model, opt, steps, x=x, y=y, same_batch=True)
@@ -346,8 +389,18 @@ def run_case(name: str, runs_dir: str | Path = "runs/zoo", steps: int = 200, ver
     c = CASES[name]
     model, make_opt = c.make()
     opt = make_opt(model)
-    with ns.inspect(model, opt, run=f"zoo-{name}", runs_dir=runs_dir, verbose=verbose,
-                    hist_every=20, weight_every=5, update_every=5, analyze=False, **(c.inspect_kw or {})) as s:
+    with ns.inspect(
+        model,
+        opt,
+        run=f"zoo-{name}",
+        runs_dir=runs_dir,
+        verbose=verbose,
+        hist_every=20,
+        weight_every=5,
+        update_every=5,
+        analyze=False,
+        **(c.inspect_kw or {}),
+    ) as s:
         c.fn(model, opt, steps)
     findings = ns.analysis.analyze(s.path)
     return s.path, findings

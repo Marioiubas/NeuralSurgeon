@@ -18,9 +18,10 @@ import json
 import math
 import sys
 import traceback
+from collections.abc import Callable
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 import numpy as np
 
@@ -79,10 +80,18 @@ class Tools:
         try:
             return r.tensor(tensor, kind)
         except (KeyError, IndexError):
-            names = sorted({t.name for t in r.tensors if (kind is None or t.kind == kind)
-                            and str(tensor).lower() in t.name.lower()})[:20]
-            raise KeyError(f"no tensor {tensor!r}" + (f" of kind {kind!r}" if kind else "")
-                           + (f"; similar: {names}" if names else "; call list_tensors")) from None
+            names = sorted(
+                {
+                    t.name
+                    for t in r.tensors
+                    if (kind is None or t.kind == kind) and str(tensor).lower() in t.name.lower()
+                }
+            )[:20]
+            raise KeyError(
+                f"no tensor {tensor!r}"
+                + (f" of kind {kind!r}" if kind else "")
+                + (f"; similar: {names}" if names else "; call list_tensors")
+            ) from None
 
     # ------------------------------------------------------------------ tools
     def list_runs(self) -> list[dict]:
@@ -103,13 +112,38 @@ class Tools:
                 ls.update(min=v[i], min_step=int(s[i]))
             if not fin.all():
                 ls["first_nonfinite_step"] = int(s[np.argmax(~fin)])
-        keep = ("name", "status", "error", "steps", "profile", "model", "num_params", "optimizer", "created",
-                "duration_s", "torch", "replay", "parent", "expect", "dropped_records", "rank", "world_size")
+        keep = (
+            "name",
+            "status",
+            "error",
+            "steps",
+            "profile",
+            "model",
+            "num_params",
+            "optimizer",
+            "created",
+            "duration_s",
+            "torch",
+            "replay",
+            "parent",
+            "expect",
+            "dropped_records",
+            "rank",
+            "world_size",
+        )
         return {
             "run": run,
             "meta": {k: m[k] for k in keep if m.get(k) is not None},
-            "findings": [{"severity": f["severity"], "detector": f["detector"], "title": f["title"],
-                          "step": f.get("step"), "location": f.get("location")} for f in info["findings"]],
+            "findings": [
+                {
+                    "severity": f["severity"],
+                    "detector": f["detector"],
+                    "title": f["title"],
+                    "step": f.get("step"),
+                    "location": f.get("location"),
+                }
+                for f in info["findings"]
+            ],
             "loss": ls,
             "tensors_by_kind": info["kinds"],
             "first_nonfinite_step": r.first_nonfinite_step(),
@@ -117,8 +151,9 @@ class Tools:
             "replays": [{"id": x["id"], "replay": x["replay"]} for x in info["replays"]],
             "surgery_events": sum(e["type"] == "surgery" for e in info["events"]),
             "memory": self._memory_brief(r),
-            "live": None if info["live"] is None else {k: info["live"].get(k) for k in
-                                                       ("step", "paused", "active", "age_s", "pid")},
+            "live": None
+            if info["live"] is None
+            else {k: info["live"].get(k) for k in ("step", "paused", "active", "age_s", "pid")},
             "hint": "get_findings for causes, fixes and suggested actions; rank_tensors to find the layer",
         }
 
@@ -129,8 +164,11 @@ class Tools:
         rep = report(r)
         if not rep.get("measured"):
             return None
-        return {k: fmt_bytes(rep[k]) for k in ("params", "grads", "optimizer", "activations", "peak",
-                                               "device_total", "per_sample") if rep.get(k) is not None}
+        return {
+            k: fmt_bytes(rep[k])
+            for k in ("params", "grads", "optimizer", "activations", "peak", "device_total", "per_sample")
+            if rep.get(k) is not None
+        }
 
     def get_findings(self, run: str, min_severity: str = "info") -> list[dict]:
         if min_severity not in SEVERITIES:
@@ -138,17 +176,25 @@ class Tools:
         lo = SEVERITIES.index(min_severity)
         return [f for f in self.app.run({"id": run})["findings"] if SEVERITIES.index(f["severity"]) >= lo]
 
-    def list_tensors(self, run: str, kind: str | None = None, contains: str | None = None,
-                     limit: int = 100) -> dict:
+    def list_tensors(self, run: str, kind: str | None = None, contains: str | None = None, limit: int = 100) -> dict:
         r = self._run(run)
-        ts = [t for t in r.tensors if (kind is None or t.kind == kind)
-              and (not contains or contains.lower() in t.name.lower())]
-        return {"total": len(ts), "kinds": sorted({t.kind for t in r.tensors}),
-                "tensors": [{"id": t.id, "name": t.name, "kind": t.kind, "module_type": t.module_type,
-                             "shape": t.shape} for t in ts[:limit]]}
+        ts = [
+            t
+            for t in r.tensors
+            if (kind is None or t.kind == kind) and (not contains or contains.lower() in t.name.lower())
+        ]
+        return {
+            "total": len(ts),
+            "kinds": sorted({t.kind for t in r.tensors}),
+            "tensors": [
+                {"id": t.id, "name": t.name, "kind": t.kind, "module_type": t.module_type, "shape": t.shape}
+                for t in ts[:limit]
+            ],
+        }
 
-    def get_series(self, run: str, tensor: str | int, stat: str = "rms", kind: str | None = None,
-                   max_points: int = 200) -> dict:
+    def get_series(
+        self, run: str, tensor: str | int, stat: str = "rms", kind: str | None = None, max_points: int = 200
+    ) -> dict:
         r = self._run(run)
         t = self._tensor(r, tensor, kind)
         s, v = r.series(t.id, stat)
@@ -161,8 +207,9 @@ class Tools:
         s, v = r.scalars[key]
         return {"key": key, **_downsample(s, v, max_points)}
 
-    def rank_tensors(self, run: str, kind: str = "grad", stat: str = "rms", step: int | None = None,
-                     n: int = 10, order: str = "desc") -> dict:
+    def rank_tensors(
+        self, run: str, kind: str = "grad", stat: str = "rms", step: int | None = None, n: int = 10, order: str = "desc"
+    ) -> dict:
         """Tensors of one kind ranked by a statistic at one step (the last recorded at or before it)."""
         r = self._run(run)
         ts, steps, mat = r.matrix(kind, stat)
@@ -173,9 +220,15 @@ class Tools:
         vals = mat[:, col].astype(float)
         key = np.where(np.isnan(vals), -np.inf if order == "desc" else np.inf, vals)
         idx = np.argsort(-key if order == "desc" else key, kind="stable")[:n]
-        return {"kind": kind, "stat": stat, "step": int(steps[col]),
-                "tensors": [{"name": ts[i].name, "module_type": ts[i].module_type, "value": vals[i],
-                             "order": ts[i].order} for i in idx]}
+        return {
+            "kind": kind,
+            "stat": stat,
+            "step": int(steps[col]),
+            "tensors": [
+                {"name": ts[i].name, "module_type": ts[i].module_type, "value": vals[i], "order": ts[i].order}
+                for i in idx
+            ],
+        }
 
     def live_status(self, run: str) -> dict:
         from .surgery import live
@@ -214,11 +267,27 @@ class Tools:
 # ---------------------------------------------------------------- schemas
 
 _RUN = {"type": "string", "description": "Run id relative to the runs directory, as list_runs returns it"}
-_KIND = {"type": "string", "enum": ["act", "act_grad", "grad", "weight", "update", "opt"],
-         "description": "act: activations; act_grad: activation gradients; grad: parameter gradients; "
-                        "weight: parameters; update: optimizer updates; opt: Adam second-moment sqrt"}
-_STAT = {"type": "string", "enum": ["mean", "std", "rms", "absmax", "frac_zero", "frac_nonfinite", "dead_frac",
-                                    "sat_frac", "update_ratio", "eps_frac"]}
+_KIND = {
+    "type": "string",
+    "enum": ["act", "act_grad", "grad", "weight", "update", "opt"],
+    "description": "act: activations; act_grad: activation gradients; grad: parameter gradients; "
+    "weight: parameters; update: optimizer updates; opt: Adam second-moment sqrt",
+}
+_STAT = {
+    "type": "string",
+    "enum": [
+        "mean",
+        "std",
+        "rms",
+        "absmax",
+        "frac_zero",
+        "frac_nonfinite",
+        "dead_frac",
+        "sat_frac",
+        "update_ratio",
+        "eps_frac",
+    ],
+}
 
 TOOLS: dict[str, dict] = {
     "list_runs": {
@@ -227,46 +296,69 @@ TOOLS: dict[str, dict] = {
     },
     "run_overview": {
         "description": "One run at a glance: metadata, findings (titles), loss summary, first NaN step, "
-                       "snapshots, replays and live status. Start here.",
+        "snapshots, replays and live status. Start here.",
         "schema": {"type": "object", "properties": {"run": _RUN}, "required": ["run"]},
     },
     "get_findings": {
         "description": "Diagnoses for a run, each with evidence, likely causes, fixes and (for live runs) "
-                       "surgery actions.",
-        "schema": {"type": "object", "properties": {"run": _RUN, "min_severity": {"type": "string",
-                                                                                   "enum": list(SEVERITIES)}},
-                   "required": ["run"]},
+        "surgery actions.",
+        "schema": {
+            "type": "object",
+            "properties": {"run": _RUN, "min_severity": {"type": "string", "enum": list(SEVERITIES)}},
+            "required": ["run"],
+        },
     },
     "list_tensors": {
         "description": "Recorded tensors (layer activations, gradients, weights, ...) with ids and shapes.",
-        "schema": {"type": "object", "properties": {"run": _RUN, "kind": _KIND,
-                                                    "contains": {"type": "string",
-                                                                 "description": "substring of the name"},
-                                                    "limit": {"type": "integer"}},
-                   "required": ["run"]},
+        "schema": {
+            "type": "object",
+            "properties": {
+                "run": _RUN,
+                "kind": _KIND,
+                "contains": {"type": "string", "description": "substring of the name"},
+                "limit": {"type": "integer"},
+            },
+            "required": ["run"],
+        },
     },
     "get_series": {
         "description": "A statistic of one tensor over training steps (downsampled, keeping the extremes "
-                       "and the first NaN).",
-        "schema": {"type": "object", "properties": {"run": _RUN, "tensor": {"type": ["string", "integer"],
-                                                                            "description": "name or id"},
-                                                    "stat": _STAT, "kind": _KIND,
-                                                    "max_points": {"type": "integer"}},
-                   "required": ["run", "tensor"]},
+        "and the first NaN).",
+        "schema": {
+            "type": "object",
+            "properties": {
+                "run": _RUN,
+                "tensor": {"type": ["string", "integer"], "description": "name or id"},
+                "stat": _STAT,
+                "kind": _KIND,
+                "max_points": {"type": "integer"},
+            },
+            "required": ["run", "tensor"],
+        },
     },
     "get_scalar": {
         "description": "A logged scalar over steps: loss, lr, grad_norm, or anything logged with ns.log().",
-        "schema": {"type": "object", "properties": {"run": _RUN, "key": {"type": "string"},
-                                                    "max_points": {"type": "integer"}},
-                   "required": ["run"]},
+        "schema": {
+            "type": "object",
+            "properties": {"run": _RUN, "key": {"type": "string"}, "max_points": {"type": "integer"}},
+            "required": ["run"],
+        },
     },
     "rank_tensors": {
         "description": "Rank the tensors of one kind by a statistic at a step (default: last), e.g. which "
-                       "layer has the largest gradient right before the loss spiked.",
-        "schema": {"type": "object", "properties": {"run": _RUN, "kind": _KIND, "stat": _STAT,
-                                                    "step": {"type": "integer"}, "n": {"type": "integer"},
-                                                    "order": {"type": "string", "enum": ["desc", "asc"]}},
-                   "required": ["run"]},
+        "layer has the largest gradient right before the loss spiked.",
+        "schema": {
+            "type": "object",
+            "properties": {
+                "run": _RUN,
+                "kind": _KIND,
+                "stat": _STAT,
+                "step": {"type": "integer"},
+                "n": {"type": "integer"},
+                "order": {"type": "string", "enum": ["desc", "asc"]},
+            },
+            "required": ["run"],
+        },
     },
     "live_status": {
         "description": "Whether a run is training right now: current step, paused, active interventions.",
@@ -274,28 +366,37 @@ TOOLS: dict[str, dict] = {
     },
     "diff_checkpoints": {
         "description": "Compare two snapshots ('<run>@<step>'): per-parameter relative change, update rank "
-                       "and per-layer change. Snapshot steps are listed by run_overview.",
-        "schema": {"type": "object", "properties": {"a": {"type": "string"}, "b": {"type": "string"},
-                                                    "top": {"type": "integer"}},
-                   "required": ["a", "b"]},
+        "and per-layer change. Snapshot steps are listed by run_overview.",
+        "schema": {
+            "type": "object",
+            "properties": {"a": {"type": "string"}, "b": {"type": "string"}, "top": {"type": "integer"}},
+            "required": ["a", "b"],
+        },
     },
     "memory_forecast": {
         "description": "Memory breakdown (params, grads, optimizer state, activations saved for backward, CUDA "
-                       "peak) and a linear forecast for other batch sizes, with the largest batch that fits "
-                       "a budget such as '24GB' (default: the CUDA device).",
-        "schema": {"type": "object", "properties": {"run": _RUN, "batch_sizes": {"type": "array",
-                                                                                 "items": {"type": "integer"}},
-                                                    "budget": {"type": "string"}},
-                   "required": ["run"]},
+        "peak) and a linear forecast for other batch sizes, with the largest batch that fits "
+        "a budget such as '24GB' (default: the CUDA device).",
+        "schema": {
+            "type": "object",
+            "properties": {
+                "run": _RUN,
+                "batch_sizes": {"type": "array", "items": {"type": "integer"}},
+                "budget": {"type": "string"},
+            },
+            "required": ["run"],
+        },
     },
     "surgery": {
         "description": "Change a RUNNING training job at the next step boundary: lr, lr_scale, freeze, "
-                       "unfreeze, clip, weight_decay, reinit_dead, fp32, capture, snapshot, pause, resume, "
-                       "stop, undo. args e.g. {\"value\": 0.1, \"params\": [\"encoder\"]}. Logged on the run's "
-                       "timeline and replayed exactly. Only available with --allow-surgery.",
-        "schema": {"type": "object", "properties": {"run": _RUN, "op": {"type": "string"},
-                                                    "args": {"type": "object"}},
-                   "required": ["run", "op"]},
+        "unfreeze, clip, weight_decay, reinit_dead, fp32, capture, snapshot, pause, resume, "
+        'stop, undo. args e.g. {"value": 0.1, "params": ["encoder"]}. Logged on the run\'s '
+        "timeline and replayed exactly. Only available with --allow-surgery.",
+        "schema": {
+            "type": "object",
+            "properties": {"run": _RUN, "op": {"type": "string"}, "args": {"type": "object"}},
+            "required": ["run", "op"],
+        },
         "destructive": True,
     },
 }
@@ -310,9 +411,17 @@ class Server:
         for name, spec in TOOLS.items():
             if name == "surgery" and not self.tools.allow_surgery:
                 continue
-            out.append({"name": name, "description": spec["description"], "inputSchema": spec["schema"],
-                        "annotations": {"readOnlyHint": not spec.get("destructive", False),
-                                        "destructiveHint": bool(spec.get("destructive", False))}})
+            out.append(
+                {
+                    "name": name,
+                    "description": spec["description"],
+                    "inputSchema": spec["schema"],
+                    "annotations": {
+                        "readOnlyHint": not spec.get("destructive", False),
+                        "destructiveHint": bool(spec.get("destructive", False)),
+                    },
+                }
+            )
         return out
 
     def handle(self, msg: dict) -> dict | None:
@@ -322,11 +431,13 @@ class Server:
         try:
             if method == "initialize":
                 want = params.get("protocolVersion")
-                result = {"protocolVersion": want if want in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
-                          "capabilities": {"tools": {}},
-                          "serverInfo": {"name": "neuralsurgeon", "version": __version__},
-                          "instructions": "Debug neural-network training runs recorded by NeuralSurgeon. "
-                                          "Start with list_runs, then run_overview and get_findings."}
+                result = {
+                    "protocolVersion": want if want in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
+                    "capabilities": {"tools": {}},
+                    "serverInfo": {"name": "neuralsurgeon", "version": __version__},
+                    "instructions": "Debug neural-network training runs recorded by NeuralSurgeon. "
+                    "Start with list_runs, then run_overview and get_findings.",
+                }
             elif method == "ping":
                 result = {}
             elif method == "tools/list":
@@ -352,8 +463,7 @@ class Server:
         except Exception as e:
             tb = traceback.format_exc(limit=3)
             return {"content": [{"type": "text", "text": f"{type(e).__name__}: {e}\n{tb}"}], "isError": True}
-        return {"content": [{"type": "text", "text": json.dumps(_clean(out), separators=(",", ":"))}],
-                "isError": False}
+        return {"content": [{"type": "text", "text": json.dumps(_clean(out), separators=(",", ":"))}], "isError": False}
 
     def serve(self, stdin=None, stdout=None) -> None:
         stdin = stdin or sys.stdin

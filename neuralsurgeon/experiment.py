@@ -31,8 +31,9 @@ from __future__ import annotations
 
 import math
 import random
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 
 import numpy as np
 import torch
@@ -126,8 +127,13 @@ class ExperimentResult:
                 d.append(va - vc)
                 better += va < vc
                 worse += va > vc
-        return {"mean": float(np.mean(d)) if d else math.nan, "per_seed": d,
-                "better_in": better, "worse_in": worse, "of": n}
+        return {
+            "mean": float(np.mean(d)) if d else math.nan,
+            "per_seed": d,
+            "better_in": better,
+            "worse_in": worse,
+            "of": n,
+        }
 
     def best(self) -> str:
         """The arm with the lowest mean metric among arms that never diverged."""
@@ -138,19 +144,27 @@ class ExperimentResult:
 
     def table(self) -> str:
         name = {"eval": "eval", "tail": "tail loss", "final": "final loss", "mean": "mean loss"}[self.metric]
-        lines = [f"steps {self.start}..{self.start + self.horizon - 1}, {len(self.seeds)} seed(s), "
-                 f"compared on {name} (lower is better)",
-                 f"  {'arm':<18} {name:>12} {'± spread':>10} {'vs control':>14} {'better in':>10} {'diverged':>9}"]
+        lines = [
+            f"steps {self.start}..{self.start + self.horizon - 1}, {len(self.seeds)} seed(s), "
+            f"compared on {name} (lower is better)",
+            f"  {'arm':<18} {name:>12} {'± spread':>10} {'vs control':>14} {'better in':>10} {'diverged':>9}",
+        ]
         for k, a in self.arms.items():
             if k == CONTROL or CONTROL not in self.arms:
                 vs, wins = "", ""
             else:
                 d = self.delta(k)
-                vs = (f"{d['mean']:+.4g}" if math.isfinite(d["mean"]) else
-                      "ctrl diverged" if self.arms[CONTROL].diverged and not a.diverged else "-")
+                vs = (
+                    f"{d['mean']:+.4g}"
+                    if math.isfinite(d["mean"])
+                    else "ctrl diverged"
+                    if self.arms[CONTROL].diverged and not a.diverged
+                    else "-"
+                )
                 wins = f"{d['better_in']}/{d['of']}"
-            lines.append(f"  {k:<18} {a.value():>12.5g} {a.spread():>10.2g} {vs:>14} {wins:>10} "
-                         f"{a.diverged:>5}/{len(a.runs)}")
+            lines.append(
+                f"  {k:<18} {a.value():>12.5g} {a.spread():>10.2g} {vs:>14} {wins:>10} {a.diverged:>5}/{len(a.runs)}"
+            )
         lines += [f"  note: {n}" for n in self.notes]
         return "\n".join(lines)
 
@@ -158,14 +172,34 @@ class ExperimentResult:
         return self.table()
 
     def to_dict(self) -> dict:
-        return {"start": self.start, "horizon": self.horizon, "seeds": self.seeds, "metric": self.metric,
-                "notes": self.notes,
-                "arms": {k: {"value": a.value(), "spread": a.spread(), "diverged": a.diverged,
-                             "delta": self.delta(k) if CONTROL in self.arms and k != CONTROL else None,
-                             "runs": [{"seed": r.seed, "final": r.final, "tail": r.tail, "mean": r.mean,
-                                       "eval": r.eval, "diverged_at": r.diverged_at, "run": r.run_path}
-                                      for r in a.runs]}
-                         for k, a in self.arms.items()}}
+        return {
+            "start": self.start,
+            "horizon": self.horizon,
+            "seeds": self.seeds,
+            "metric": self.metric,
+            "notes": self.notes,
+            "arms": {
+                k: {
+                    "value": a.value(),
+                    "spread": a.spread(),
+                    "diverged": a.diverged,
+                    "delta": self.delta(k) if CONTROL in self.arms and k != CONTROL else None,
+                    "runs": [
+                        {
+                            "seed": r.seed,
+                            "final": r.final,
+                            "tail": r.tail,
+                            "mean": r.mean,
+                            "eval": r.eval,
+                            "diverged_at": r.diverged_at,
+                            "run": r.run_path,
+                        }
+                        for r in a.runs
+                    ],
+                }
+                for k, a in self.arms.items()
+            },
+        }
 
 
 def _seeding(seed: int | None, changes):
@@ -181,9 +215,11 @@ def _seeding(seed: int | None, changes):
     if changes is None:
         return {"fn": reseed}
     if callable(changes):
+
         def fn(model, opt, _c=changes):
             reseed(model, opt)
             _c(model, opt)
+
         fn.__name__ = getattr(changes, "__name__", "fn")
         return fn
     changes = dict(changes)
@@ -193,15 +229,25 @@ def _seeding(seed: int | None, changes):
         reseed(model, opt)
         if _i is not None:
             _i(model, opt)
+
     fn.__name__ = getattr(inner, "__name__", "seed") if inner else "seed"
     changes["fn"] = fn
     return changes
 
 
-def experiment(replay: Replay, arms: dict[str, dict | Callable], *, start: int, horizon: int,
-               seeds: list[int | None] | None = None, eval_fn: Callable[[torch.nn.Module], float] | None = None,
-               metric: str | None = None, control: bool = True, record: bool = False,
-               is_bad=default_is_bad) -> ExperimentResult:
+def experiment(
+    replay: Replay,
+    arms: dict[str, dict | Callable],
+    *,
+    start: int,
+    horizon: int,
+    seeds: list[int | None] | None = None,
+    eval_fn: Callable[[torch.nn.Module], float] | None = None,
+    metric: str | None = None,
+    control: bool = True,
+    record: bool = False,
+    is_bad=default_is_bad,
+) -> ExperimentResult:
     """Run each arm (and an unchanged control) for `horizon` steps from `start`.
 
     arms:    name -> changes, as ``Replay.run(changes=...)`` takes them
@@ -229,27 +275,40 @@ def experiment(replay: Replay, arms: dict[str, dict | Callable], *, start: int, 
     for seed in seeds:
         for name, changes in plan.items():
             label = f"exp-{start}-{name}" + (f"-s{seed}" if seed is not None else "")
-            r = replay.run_steps(start, stop, changes=_seeding(seed, changes), record=record,
-                                 name=label.replace("/", "_").replace(" ", "_"), is_bad=is_bad,
-                                 stop_when_bad=True)
+            r = replay.run_steps(
+                start,
+                stop,
+                changes=_seeding(seed, changes),
+                record=record,
+                name=label.replace("/", "_").replace(" ", "_"),
+                is_bad=is_bad,
+                stop_when_bad=True,
+            )
             ev = None
             if eval_fn is not None and r.went_bad_at is None:
                 with torch.no_grad():
                     ev = float(eval_fn(replay.model))
-            out[name].runs.append(ArmRun(name, seed, r.losses, r.went_bad_at, ev,
-                                         str(r.run.path) if r.run is not None else None))
+            out[name].runs.append(
+                ArmRun(name, seed, r.losses, r.went_bad_at, ev, str(r.run.path) if r.run is not None else None)
+            )
     replay.restore(start)  # leave the model as the snapshot had it, not as the last arm did
 
     notes = []
     if len(seeds) > 1:
+
         def same(runs):
             ref = runs[0].losses
-            return all(r.losses.keys() == ref.keys() and np.array_equal(
-                np.array([r.losses[k] for k in ref]), np.array(list(ref.values())), equal_nan=True)
-                for r in runs[1:])
+            return all(
+                r.losses.keys() == ref.keys()
+                and np.array_equal(np.array([r.losses[k] for k in ref]), np.array(list(ref.values())), equal_nan=True)
+                for r in runs[1:]
+            )
+
         if all(same(a.runs) for a in out.values()):
-            notes.append("every seed gave the same trajectories: training is deterministic from "
-                         "this snapshot, so the seeds add no information")
+            notes.append(
+                "every seed gave the same trajectories: training is deterministic from "
+                "this snapshot, so the seeds add no information"
+            )
     if len(seeds) == 1:
         notes.append("one seed: no estimate of noise; differences may not hold under other randomness")
     if metric != "eval":

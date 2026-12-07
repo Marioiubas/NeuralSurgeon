@@ -109,8 +109,22 @@ def param_storage_keys(model: torch.nn.Module) -> set:
 
 # ------------------------------------------------------------------ report
 
-_UNITS = {"": 1, "B": 1, "K": 1024, "KB": 1024, "KIB": 1024, "M": 1024**2, "MB": 1024**2, "MIB": 1024**2,
-          "G": 1024**3, "GB": 1024**3, "GIB": 1024**3, "T": 1024**4, "TB": 1024**4, "TIB": 1024**4}
+_UNITS = {
+    "": 1,
+    "B": 1,
+    "K": 1024,
+    "KB": 1024,
+    "KIB": 1024,
+    "M": 1024**2,
+    "MB": 1024**2,
+    "MIB": 1024**2,
+    "G": 1024**3,
+    "GB": 1024**3,
+    "GIB": 1024**3,
+    "T": 1024**4,
+    "TB": 1024**4,
+    "TIB": 1024**4,
+}
 
 
 def parse_bytes(s: str | int | float) -> int:
@@ -143,8 +157,10 @@ def report(run: str | Path | Run, batch_sizes=(), budget: str | int | None = Non
             vals[k] = float(sc[1][-1])
             step = int(sc[0][-1]) if step is None else max(step, int(sc[0][-1]))
     if "params" not in vals:
-        return {"measured": False, "message": "no memory measurement in this run (memory_every=0, or no "
-                                              "optimizer step yet)"}
+        return {
+            "measured": False,
+            "message": "no memory measurement in this run (memory_every=0, or no optimizer step yet)",
+        }
     static = vals.get("params", 0) + vals.get("grads", 0) + vals.get("optimizer", 0)
     batch = vals.get("batch")
     acts = vals.get("activations")
@@ -162,8 +178,10 @@ def report(run: str | Path | Run, batch_sizes=(), budget: str | int | None = Non
         out["max_batch"] = max(int((cap - static) // per_sample), 0)
     sizes = sorted({int(b) for b in batch_sizes} | ({int(batch)} if batch else set()))
     if per_sample is not None:
-        out["forecast"] = [{"batch": b, "bytes": static + per_sample * b,
-                            "fits": None if not cap else static + per_sample * b <= cap} for b in sizes]
+        out["forecast"] = [
+            {"batch": b, "bytes": static + per_sample * b, "fits": None if not cap else static + per_sample * b <= cap}
+            for b in sizes
+        ]
     return out
 
 
@@ -182,6 +200,7 @@ def format_report(rep: dict) -> str:
             fit = "" if f["fits"] is None else ("  fits" if f["fits"] else "  DOES NOT FIT")
             lines.append(f"  batch {f['batch']:>6}: {fmt_bytes(f['bytes']):>12}{fit}")
     if rep.get("max_batch") is not None:
-        lines.append(f"largest batch within {fmt_bytes(rep['budget'])}: ~{rep['max_batch']} "
-                     "(an estimate: keep a margin)")
+        lines.append(
+            f"largest batch within {fmt_bytes(rep['budget'])}: ~{rep['max_batch']} (an estimate: keep a margin)"
+        )
     return "\n".join(lines)

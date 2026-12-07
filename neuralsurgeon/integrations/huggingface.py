@@ -35,11 +35,16 @@ class NeuralSurgeonCallback(TrainerCallback):
         kw = dict(self.kwargs)
         kw.setdefault("runs_dir", os.path.join(args.output_dir, "neuralsurgeon"))
         kw.setdefault("run", args.run_name or None)
-        kw.setdefault("config", {"learning_rate": args.learning_rate,
-                                 "per_device_train_batch_size": args.per_device_train_batch_size,
-                                 "gradient_accumulation_steps": args.gradient_accumulation_steps,
-                                 "max_grad_norm": args.max_grad_norm,
-                                 "weight_decay": args.weight_decay})
+        kw.setdefault(
+            "config",
+            {
+                "learning_rate": args.learning_rate,
+                "per_device_train_batch_size": args.per_device_train_batch_size,
+                "gradient_accumulation_steps": args.gradient_accumulation_steps,
+                "max_grad_norm": args.max_grad_norm,
+                "weight_decay": args.weight_decay,
+            },
+        )
         kw.setdefault("stop_raises", False)  # a `stop` command ends train() through control
         # optimizer=None: the Trainer wraps its optimizer (Accelerate); the
         # recorder picks up whichever optimizer owns the model's parameters.

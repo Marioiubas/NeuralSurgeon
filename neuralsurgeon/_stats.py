@@ -53,8 +53,7 @@ def sat_kind(module: torch.nn.Module) -> str | None:
 # fractions) are computed on the host from these, which keeps the device work
 # to a handful of fused reductions per tensor and makes combining micro-batches
 # exact (sums add up, maxima take the max).
-RAW = ("sum", "sumsq", "min", "max", "nnz", "nnonfinite",
-       "dead_frac", "sat_frac", "update_ratio", "eps_frac")
+RAW = ("sum", "sumsq", "min", "max", "nnz", "nnonfinite", "dead_frac", "sat_frac", "update_ratio", "eps_frac")
 NRAW = len(RAW)
 RAW_EXTRA = {"dead_frac": 6, "sat_frac": 7, "update_ratio": 8, "eps_frac": 9}
 
@@ -74,8 +73,9 @@ def _nan(device) -> torch.Tensor:
 
 
 @torch.no_grad()
-def raw(x: torch.Tensor, dead=None, sat=None, upd=None, eps=None, exact: bool | None = None,
-        zeros: bool = True) -> torch.Tensor:
+def raw(
+    x: torch.Tensor, dead=None, sat=None, upd=None, eps=None, exact: bool | None = None, zeros: bool = True
+) -> torch.Tensor:
     """Device vector of RAW reductions for one tensor (no host sync).
 
     ``exact``: count non-finite elements (one extra pass); None uses EXACT_NONFINITE.
@@ -204,9 +204,7 @@ def hist_edges() -> list[float]:
 
 def channel_dim_for(module: torch.nn.Module, out: torch.Tensor) -> int:
     """Which dim indexes 'units' for dead-unit counting."""
-    if out.ndim >= 3 and isinstance(
-        module, (torch.nn.modules.conv._ConvNd, torch.nn.modules.batchnorm._BatchNorm)
-    ):
+    if out.ndim >= 3 and isinstance(module, (torch.nn.modules.conv._ConvNd, torch.nn.modules.batchnorm._BatchNorm)):
         return 1
     return -1
 

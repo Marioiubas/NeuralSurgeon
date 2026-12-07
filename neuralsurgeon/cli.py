@@ -46,9 +46,9 @@ def _exit_code(findings, fail_on: str) -> int:
 
 def _find_root_module(opt):
     """The largest nn.Module that owns this optimizer's parameters."""
-    from torch import nn
-
     import warnings
+
+    from torch import nn
 
     ids = {id(p) for g in opt.param_groups for p in g["params"]}
     best, best_n = None, -1
@@ -87,10 +87,19 @@ def _cmd_check(a):
         if model is None:
             return
         state["session"] = Session(
-            model, opt, run=a.run or f"check-{Path(a.script).stem}", runs_dir=a.runs_dir,
-            max_steps=a.steps, analyze=False, verbose=not a.quiet, profile=a.profile,
-            **({} if a.profile != "standard" else
-               dict(hist_every=max(1, a.steps // 10), weight_every=5, update_every=5)),
+            model,
+            opt,
+            run=a.run or f"check-{Path(a.script).stem}",
+            runs_dir=a.runs_dir,
+            max_steps=a.steps,
+            analyze=False,
+            verbose=not a.quiet,
+            profile=a.profile,
+            **(
+                {}
+                if a.profile != "standard"
+                else dict(hist_every=max(1, a.steps // 10), weight_every=5, update_every=5)
+            ),
         ).start()
 
     handle = register_optimizer_step_pre_hook(attach)
@@ -129,7 +138,7 @@ def _cmd_zoo(a):
     passed = 0
     for n in names:
         c = CASES[n]
-        path, findings = run_case(n, runs_dir=a.runs_dir, steps=a.steps)
+        _, findings = run_case(n, runs_dir=a.runs_dir, steps=a.steps)
         ok = score(findings, c.expected)
         passed += ok
         top = next((f["title"] for f in findings if f["severity"] in ("warning", "error")), "no findings")
@@ -202,7 +211,9 @@ def _cmd_surgery(a):
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(prog="neuralsurgeon", description="Flight recorder and debugger for neural network training")
+    p = argparse.ArgumentParser(
+        prog="neuralsurgeon", description="Flight recorder and debugger for neural network training"
+    )
     sub = p.add_subparsers(dest="cmd", required=True)
 
     o = sub.add_parser("open", help="open the UI for a run or a directory of runs")
@@ -230,8 +241,12 @@ def main(argv=None) -> int:
     c.add_argument("--run", default=None)
     c.add_argument("--runs-dir", default=os.environ.get("NEURALSURGEON_RUNS", "runs"))
     c.add_argument("--fail-on", choices=["info", "warning", "error", "never"], default="warning")
-    c.add_argument("--profile", choices=["light", "standard", "full"], default="standard",
-                   help="capture profile (standard: every detector, denser weight/update sampling)")
+    c.add_argument(
+        "--profile",
+        choices=["light", "standard", "full"],
+        default="standard",
+        help="capture profile (standard: every detector, denser weight/update sampling)",
+    )
     c.add_argument("--quiet", action="store_true")
     c.set_defaults(fn=_cmd_check)
 
@@ -244,8 +259,11 @@ def main(argv=None) -> int:
 
     mc = sub.add_parser("mcp", help="MCP server (stdio) for coding agents: read runs, findings and stats")
     mc.add_argument("path", nargs="?", default=os.environ.get("NEURALSURGEON_RUNS", "runs"))
-    mc.add_argument("--allow-surgery", action="store_true",
-                    help="let the agent change running training (lr, freeze, clip, pause, stop, ...)")
+    mc.add_argument(
+        "--allow-surgery",
+        action="store_true",
+        help="let the agent change running training (lr, freeze, clip, pause, stop, ...)",
+    )
     mc.set_defaults(fn=_cmd_mcp)
 
     z = sub.add_parser("zoo", help="run the bug zoo benchmark")
@@ -260,8 +278,11 @@ def main(argv=None) -> int:
     d.add_argument("--top", type=int, default=15)
     d.add_argument("--json", action="store_true")
     d.add_argument("--no-spectral", action="store_true", help="skip SVD-based rank metrics")
-    d.add_argument("--trust", action="store_true",
-                   help="allow full unpickling (runs code in the file): only for checkpoints you trust")
+    d.add_argument(
+        "--trust",
+        action="store_true",
+        help="allow full unpickling (runs code in the file): only for checkpoints you trust",
+    )
     d.set_defaults(fn=_cmd_diff)
 
     sg = sub.add_parser("surgery", help="change a running training run (no op: show its status)")
@@ -277,7 +298,7 @@ def main(argv=None) -> int:
     script_args: list[str] = []
     if "--" in argv:  # neuralsurgeon check train.py --steps 50 -- --lr 0.1
         i = argv.index("--")
-        argv, script_args = argv[:i], argv[i + 1:]
+        argv, script_args = argv[:i], argv[i + 1 :]
     a = p.parse_args(argv)
     a.args = script_args
     return a.fn(a) or 0

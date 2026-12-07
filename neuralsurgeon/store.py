@@ -42,8 +42,14 @@ def _stats_schema() -> pa.Schema:
 class RunWriter:
     """Buffers rows and writes Parquet parts from a background thread."""
 
-    def __init__(self, path: str | os.PathLike, flush_every: int = 200, flush_secs: float = 5.0,
-                 on_flush=None, max_pending_bytes: int = 256 * 2**20):
+    def __init__(
+        self,
+        path: str | os.PathLike,
+        flush_every: int = 200,
+        flush_secs: float = 5.0,
+        on_flush=None,
+        max_pending_bytes: int = 256 * 2**20,
+    ):
         self.path = Path(path)
         # Never block training on a slow disk, and never grow without bound:
         # past max_pending_bytes of unwritten data, batches are dropped and counted.
@@ -66,7 +72,7 @@ class RunWriter:
         self._q: queue.Queue = queue.Queue()
         self._thread = threading.Thread(target=self._worker, name="neuralsurgeon-writer", daemon=True)
         self._thread.start()
-        self._events = open(self.path / "events.jsonl", "a", buffering=1)
+        self._events = open(self.path / "events.jsonl", "a", buffering=1)  # noqa: SIM115 (closed in close())
         self._lock = threading.Lock()
 
     # -- writing -----------------------------------------------------------
@@ -96,7 +102,8 @@ class RunWriter:
     def end_step(self) -> None:
         self._pending_steps += 1
         if self._pending_steps >= self.flush_every or (
-                self.flush_secs and time.time() - self._last_flush >= self.flush_secs):
+            self.flush_secs and time.time() - self._last_flush >= self.flush_secs
+        ):
             self.flush()
             if self.on_flush is not None:
                 self.on_flush()
@@ -117,9 +124,13 @@ class RunWriter:
             self._part += 1
             nsteps = self._pending_steps
             self._pending_steps = 0
-        size = (sum(a.nbytes for a in batch[0]) + sum(a.nbytes for a in batch[1])
-                + sum(a.nbytes for a in batch[2]) + sum(h[2].nbytes + 8 for h in batch[3])
-                + 32 * len(batch[4]))
+        size = (
+            sum(a.nbytes for a in batch[0])
+            + sum(a.nbytes for a in batch[1])
+            + sum(a.nbytes for a in batch[2])
+            + sum(h[2].nbytes + 8 for h in batch[3])
+            + 32 * len(batch[4])
+        )
         if self.pending_bytes + size > self.max_pending_bytes and size > 0:
             self.dropped["batches"] += 1
             self.dropped["steps"] += nsteps
@@ -204,7 +215,8 @@ def safe_load(path, trust: bool = False):
             raise UntrustedFileError(
                 f"{path} contains Python objects other than tensors and plain containers. Loading it "
                 "would run code stored in the file. If you created it (or trust its source), pass "
-                f"trust=True (CLI: --trust). Details: {str(e).splitlines()[0]}") from None
+                f"trust=True (CLI: --trust). Details: {str(e).splitlines()[0]}"
+            ) from None
         return torch.load(path, map_location="cpu", weights_only=False)
 
 
@@ -214,9 +226,11 @@ def capture_rng_state() -> dict:
 
     import torch
 
-    rng = {"torch": torch.get_rng_state(),
-           "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
-           "python": random.getstate()}
+    rng = {
+        "torch": torch.get_rng_state(),
+        "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
+        "python": random.getstate(),
+    }
     name, keys, pos, has_gauss, cached = np.random.get_state()
     rng["numpy"] = (name, torch.from_numpy(keys.astype(np.int64)), int(pos), int(has_gauss), float(cached))
     return rng
@@ -402,7 +416,7 @@ class Run:
             cands.append(int(ls[~np.isfinite(lv)].min()))
         return min(cands) if cands else None
 
-    def until(self, step: int) -> "Run":
+    def until(self, step: int) -> Run:
         """A copy holding only steps before `step` (used to ignore the
         aftermath of a NaN when diagnosing other problems)."""
         import copy
@@ -430,8 +444,15 @@ class Run:
         cand = [s for s in steps if step is None or s <= step]
         return self.path / "snapshots" / f"step-{(cand[-1] if cand else steps[0]):07d}.pt"
 
-    def load_snapshot(self, step: int | None = None, model=None, optimizers=None, restore_rng: bool = True,
-                      state: dict | None = None, trust: bool = False) -> dict:
+    def load_snapshot(
+        self,
+        step: int | None = None,
+        model=None,
+        optimizers=None,
+        restore_rng: bool = True,
+        state: dict | None = None,
+        trust: bool = False,
+    ) -> dict:
         """Load the snapshot at `step` (or the latest one at or before it) into
         `model` / `optimizers` / the objects in `state` (schedulers, AMP
         scalers, anything with ``load_state_dict``). Returns the raw snapshot.
@@ -480,5 +501,9 @@ def list_runs(root: str | os.PathLike) -> list[Path]:
         return [root]
     if not root.exists():
         return []
-    runs = [p.parent for pat in ("*/meta.json", "*/*/meta.json", "*/replays/*/meta.json", "*/*/replays/*/meta.json") for p in root.glob(pat)]
+    runs = [
+        p.parent
+        for pat in ("*/meta.json", "*/*/meta.json", "*/replays/*/meta.json", "*/*/replays/*/meta.json")
+        for p in root.glob(pat)
+    ]
     return sorted(runs, key=lambda p: p.stat().st_mtime, reverse=True)

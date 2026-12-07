@@ -1,7 +1,7 @@
 import numpy as np
+import pytest
 import torch
 import torch.nn.functional as F
-import pytest
 
 import neuralsurgeon as ns
 from neuralsurgeon import analysis
@@ -102,7 +102,6 @@ def test_memory_pressure_detector(tmp_path):
     _, r = _train(tmp_path, memory_every=1)
     assert analysis._memory_pressure(r) is None  # CPU run: no peak recorded
     steps = r.scalars["mem/params"][0]
-
 
     r.scalars["mem/peak"] = (steps, np.full(len(steps), 9.5e9))
     r.scalars["mem/device_total"] = (steps, np.full(len(steps), 10e9))

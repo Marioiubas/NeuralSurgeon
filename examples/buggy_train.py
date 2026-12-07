@@ -26,7 +26,7 @@ def evaluate():
 
 for step in range(300):
     i = (step * 32) % len(x)
-    loss = F.cross_entropy(model(x[i:i + 32]), y[i:i + 32])
+    loss = F.cross_entropy(model(x[i : i + 32]), y[i : i + 32])
     opt.zero_grad()
     loss.backward()
     opt.step()

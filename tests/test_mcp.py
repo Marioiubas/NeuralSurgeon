@@ -14,8 +14,13 @@ from neuralsurgeon.zoo import _data, mlp, run_case
 
 class Client:
     def __init__(self, root, *extra):
-        self.p = subprocess.Popen([sys.executable, "-m", "neuralsurgeon.cli", "mcp", str(root), *extra],
-                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+        self.p = subprocess.Popen(
+            [sys.executable, "-m", "neuralsurgeon.cli", "mcp", str(root), *extra],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            text=True,
+            bufsize=1,
+        )
         self.n = 0
 
     def rpc(self, method, params=None, notify=False):
@@ -61,8 +66,10 @@ def root(tmp_path_factory):
 def test_mcp_read_tools(root):
     c = Client(root)
     try:
-        init = c.rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
-                                    "clientInfo": {"name": "t", "version": "0"}})["result"]
+        init = c.rpc(
+            "initialize",
+            {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "0"}},
+        )["result"]
         assert init["protocolVersion"] == "2025-06-18" and init["serverInfo"]["name"] == "neuralsurgeon"
         c.rpc("notifications/initialized", notify=True)
         names = {t["name"] for t in c.rpc("tools/list")["result"]["tools"]}
@@ -88,8 +95,7 @@ def test_mcp_read_tools(root):
         ts, _ = c.call("list_tensors", run="zoo-dead_relu", kind="act")
         assert ts["total"] > 0
         name = ts["tensors"][0]["name"]
-        s, err = c.call("get_series", run="zoo-dead_relu", tensor=name, kind="act", stat="dead_frac",
-                        max_points=10)
+        s, err = c.call("get_series", run="zoo-dead_relu", tensor=name, kind="act", stat="dead_frac", max_points=10)
         assert not err and len(s["steps"]) <= 13  # 10 + extremes
         bad, err = c.call("get_series", run="zoo-dead_relu", tensor="no-such-layer")
         assert err and "list_tensors" in bad

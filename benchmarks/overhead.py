@@ -58,8 +58,7 @@ def make_model(kind: str, device: str):
         x = torch.randn(256, 512)
         y = torch.randint(0, 10, (256,))
     elif kind == "transformer":
-        layer = nn.TransformerEncoderLayer(d_model=256, nhead=4, dim_feedforward=1024, batch_first=True,
-                                           dropout=0.0)
+        layer = nn.TransformerEncoderLayer(d_model=256, nhead=4, dim_feedforward=1024, batch_first=True, dropout=0.0)
         enc = nn.TransformerEncoder(layer, num_layers=4, enable_nested_tensor=False)
         m = nn.Sequential(enc, nn.Flatten(), nn.Linear(256 * 32, 10))
         x = torch.randn(32, 32, 256)
@@ -85,8 +84,7 @@ class Rig:
         self.device = device
         self.session = None
         if cfg is not None:
-            self.session = ns.Session(self.m, self.opt, runs_dir=tmp, verbose=False, analyze=False,
-                                      **cfg).start()
+            self.session = ns.Session(self.m, self.opt, runs_dir=tmp, verbose=False, analyze=False, **cfg).start()
 
     def steps(self, n):
         for _ in range(n):
@@ -126,8 +124,11 @@ def dir_bytes(p: Path) -> int:
 
 def main():
     p = argparse.ArgumentParser()
-    default_dev = "cuda" if torch.cuda.is_available() else (
-        "mps" if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available() else "cpu")
+    default_dev = (
+        "cuda"
+        if torch.cuda.is_available()
+        else ("mps" if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available() else "cpu")
+    )
     p.add_argument("--device", default=default_dev)
     p.add_argument("--model", default="mlp", choices=["mlp", "transformer"])
     p.add_argument("--trials", type=int, default=15)
@@ -170,22 +171,39 @@ def main():
     for r in rigs.values():
         r.close()
 
-    env = {"device": a.device, "model": a.model, "params": nparams, "torch": torch.__version__,
-           "python": platform.python_version(), "machine": platform.machine(), "cpus": os.cpu_count(),
-           "gpu": torch.cuda.get_device_name() if a.device == "cuda" else None,
-           "trials": a.trials, "steps_per_trial": a.steps, "neuralsurgeon": ns.__version__}
-    print(f"{a.model}: {nparams / 1e6:.2f}M params on {a.device} "
-          f"({env['gpu'] or env['machine']}, torch {torch.__version__}); "
-          f"{a.trials} interleaved trials x {a.steps} steps")
+    env = {
+        "device": a.device,
+        "model": a.model,
+        "params": nparams,
+        "torch": torch.__version__,
+        "python": platform.python_version(),
+        "machine": platform.machine(),
+        "cpus": os.cpu_count(),
+        "gpu": torch.cuda.get_device_name() if a.device == "cuda" else None,
+        "trials": a.trials,
+        "steps_per_trial": a.steps,
+        "neuralsurgeon": ns.__version__,
+    }
+    print(
+        f"{a.model}: {nparams / 1e6:.2f}M params on {a.device} "
+        f"({env['gpu'] or env['machine']}, torch {torch.__version__}); "
+        f"{a.trials} interleaved trials x {a.steps} steps"
+    )
     base = times.get("off")
     rows = {}
     print(f"  {'config':<10} {'ms/step':>8}  {'IQR':>15}  {'overhead (90% CI)':>24}  {'disk/step':>10}")
     for n in names:
         q1, med, q3 = quartiles(times[n])
         ov = paired_overhead(times[n], base, rnd) if base and n != "off" else None
-        rows[n] = {"median_ms": med, "q1_ms": q1, "q3_ms": q3,
-                   "overhead_pct": ov[0] if ov else None, "overhead_ci90": ov[1:] if ov else None,
-                   "bytes_per_step": storage.get(n), "trials_ms": times[n]}
+        rows[n] = {
+            "median_ms": med,
+            "q1_ms": q1,
+            "q3_ms": q3,
+            "overhead_pct": ov[0] if ov else None,
+            "overhead_ci90": ov[1:] if ov else None,
+            "bytes_per_step": storage.get(n),
+            "trials_ms": times[n],
+        }
         disk = f"{storage[n] / 1024:.1f} KB" if n in storage else "-"
         ovs = f"{ov[0]:+.1f}% [{ov[1]:+.1f}, {ov[2]:+.1f}]" if ov else "-"
         print(f"  {n:<10} {med:8.2f}  [{q1:6.2f}, {q3:6.2f}]  {ovs:>24}  {disk:>10}")

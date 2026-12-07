@@ -58,24 +58,49 @@ import os
 import threading
 import time
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 import torch
 from torch import nn
 
 from . import _stats as S
 
-OPS = ("lr", "lr_scale", "freeze", "unfreeze", "clip", "weight_decay", "reinit_dead", "fp32",
-       "capture", "snapshot", "stop", "pause", "resume", "undo")
+OPS = (
+    "lr",
+    "lr_scale",
+    "freeze",
+    "unfreeze",
+    "clip",
+    "weight_decay",
+    "reinit_dead",
+    "fp32",
+    "capture",
+    "snapshot",
+    "stop",
+    "pause",
+    "resume",
+    "undo",
+)
 # ops that only make sense in the live run, not when replaying it
 _NOT_REPLAYED = ("snapshot", "stop", "capture", "reinit_dead", "pause", "resume")
 
 _PASSTHROUGH = (nn.Dropout, nn.Dropout1d, nn.Dropout2d, nn.Dropout3d, nn.AlphaDropout, nn.Identity)
-_CHANNEL_KEEPING = _PASSTHROUGH + (nn.MaxPool1d, nn.MaxPool2d, nn.MaxPool3d, nn.AvgPool1d, nn.AvgPool2d,
-                                   nn.AvgPool3d, nn.AdaptiveAvgPool1d, nn.AdaptiveAvgPool2d,
-                                   nn.AdaptiveAvgPool3d, nn.AdaptiveMaxPool2d)
+_CHANNEL_KEEPING = (
+    *_PASSTHROUGH,
+    nn.MaxPool1d,
+    nn.MaxPool2d,
+    nn.MaxPool3d,
+    nn.AvgPool1d,
+    nn.AvgPool2d,
+    nn.AvgPool3d,
+    nn.AdaptiveAvgPool1d,
+    nn.AdaptiveAvgPool2d,
+    nn.AdaptiveAvgPool3d,
+    nn.AdaptiveMaxPool2d,
+)
 
 
 class SurgeryError(ValueError):
@@ -99,14 +124,25 @@ class Intervention:
 class Surgeon:
     """Applies interventions to a model and its optimizers between steps."""
 
-    def __init__(self, model: nn.Module, optimizers=None, *, session=None,
-                 control_dir: str | os.PathLike | None = None, poll_interval: float = 0.25,
-                 heartbeat_interval: float = 1.0, dist=None):
+    def __init__(
+        self,
+        model: nn.Module,
+        optimizers=None,
+        *,
+        session=None,
+        control_dir: str | os.PathLike | None = None,
+        poll_interval: float = 0.25,
+        heartbeat_interval: float = 1.0,
+        dist=None,
+    ):
         self.model = model
         self.dist = dist  # distributed.DistContext: commands go through rank 0 to every rank
         self.session = session
-        self._optimizers = [] if optimizers is None else (
-            [optimizers] if isinstance(optimizers, torch.optim.Optimizer) else list(optimizers))
+        self._optimizers = (
+            []
+            if optimizers is None
+            else ([optimizers] if isinstance(optimizers, torch.optim.Optimizer) else list(optimizers))
+        )
         self.params = dict(model.named_parameters())
         self.modules = dict(model.named_modules())
         self._pname = {id(p): n for n, p in self.params.items()}
@@ -140,7 +176,7 @@ class Surgeon:
             return self.session.optimizers
         return self._optimizers
 
-    def attach(self, optimizers=None) -> "Surgeon":
+    def attach(self, optimizers=None) -> Surgeon:
         """Hook the optimizers directly (when not driven by a Session)."""
         if optimizers is not None:
             self._optimizers = [optimizers] if isinstance(optimizers, torch.optim.Optimizer) else list(optimizers)
@@ -241,8 +277,13 @@ class Surgeon:
 
         base = {"op": cmd.get("op"), "step": self.step, "cid": cmd.get("cid"), "ok": False}
         if self.dist.rank != 0:
-            self._reply({**base, "message": "send commands to rank 0 (the group directory or rank-0): "
-                                           "they are applied on every rank at the same step"})
+            self._reply(
+                {
+                    **base,
+                    "message": "send commands to rank 0 (the group directory or rank-0): "
+                    "they are applied on every rank at the same step",
+                }
+            )
             return
         try:
             joined = self.dist.joined()
@@ -250,9 +291,14 @@ class Surgeon:
             self._lose_store(e)
             joined = 0
         if joined < self.dist.world_size:
-            self._reply({**base, "message": f"only {joined} of {self.dist.world_size} ranks are recording: "
-                                           "a change on some ranks only would desync the replicas. "
-                                           "Call inspect() on every rank."})
+            self._reply(
+                {
+                    **base,
+                    "message": f"only {joined} of {self.dist.world_size} ranks are recording: "
+                    "a change on some ranks only would desync the replicas. "
+                    "Call inspect() on every rank.",
+                }
+            )
             return
         if cmd.get("op") not in OPS:
             self._reply(self.apply(cmd))  # rejected locally with the usual message
@@ -270,8 +316,11 @@ class Surgeon:
         self.dist.store = None
         s = self.session
         if s is not None and getattr(s, "_writer", None) is not None:
-            s._writer.add_event(self.step, "distributed", message=f"lost the process-group store: {e!r}; "
-                                "surgery now applies to this rank only")
+            s._writer.add_event(
+                self.step,
+                "distributed",
+                message=f"lost the process-group store: {e!r}; surgery now applies to this rank only",
+            )
 
     def _run_due(self) -> None:
         if not self._coordinated():
@@ -349,10 +398,15 @@ class Surgeon:
     def heartbeat(self) -> None:
         if self.control_dir is None:
             return
-        data = {"pid": os.getpid(), "step": self.step, "time": time.time(),
-                "active": [iv.to_dict() for iv in self.active.values()],
-                "history": self.history[-50:], "stop_requested": self.stop_requested,
-                "paused": self.paused}
+        data = {
+            "pid": os.getpid(),
+            "step": self.step,
+            "time": time.time(),
+            "active": [iv.to_dict() for iv in self.active.values()],
+            "history": self.history[-50:],
+            "stop_requested": self.stop_requested,
+            "paused": self.paused,
+        }
         f = self.control_dir / "live.json"
         tmp = f.with_name("live.json.tmp")
         tmp.write_text(json.dumps(data, default=str))
@@ -405,8 +459,10 @@ class Surgeon:
             s._writer.add_event(res["step"], "surgery", **ev)
         if s is not None and getattr(s, "verbose", False):
             mark = "✔" if res.get("ok") else "✘"
-            print(f"[neuralsurgeon] step {res['step']}: surgery {mark} {res.get('id', '')} "
-                  f"{res['op']} {res.get('message', '')}")
+            print(
+                f"[neuralsurgeon] step {res['step']}: surgery {mark} {res.get('id', '')} "
+                f"{res['op']} {res.get('message', '')}"
+            )
 
     # ------------------------------------------------------------- selection
     def _select(self, patterns, *, required=True) -> list[tuple[str, nn.Parameter]]:
@@ -419,8 +475,11 @@ class Surgeon:
             pat = pat.strip()
             hit = False
             for n, p in self.params.items():
-                if any(c in pat for c in "*?[") and fnmatch.fnmatchcase(n, pat) \
-                        or n == pat or n.startswith(pat.rstrip(".") + "."):
+                if (
+                    (any(c in pat for c in "*?[") and fnmatch.fnmatchcase(n, pat))
+                    or n == pat
+                    or n.startswith(pat.rstrip(".") + ".")
+                ):
                     out[n] = p
                     hit = True
             if not hit and required:
@@ -478,6 +537,7 @@ class Surgeon:
         def undo():
             for g, v in zip(groups, old):
                 g[key] = v
+
         iv.undo = undo
         iv.message = f"{key} {_fmt(old[0])} -> {_fmt(value)}" + (f" in {len(groups)} groups" if len(groups) > 1 else "")
         return True, {"prev": old}
@@ -501,6 +561,7 @@ class Surgeon:
         def undo():
             self.active.pop(iv.id, None)
             self._recompute_scale()
+
         iv.undo = undo
         self.active[iv.id] = iv
         self._recompute_scale()
@@ -534,6 +595,7 @@ class Surgeon:
 
         def undo():
             self._clips[:] = [c for c in self._clips if c[0] != iv.id]
+
         iv.undo = undo
         iv.message = f"clip grad norm to {_fmt(max_norm)} over {_count(iv.params)}"
         return True, {"params": len(iv.params)}
@@ -563,6 +625,7 @@ class Surgeon:
                     mod.forward = orig
                 else:
                     del mod.forward
+
         iv.undo = undo
         iv.message = f"'{name}' runs in fp32"
         return True, {}
@@ -666,8 +729,12 @@ class Surgeon:
             plan = self._reinit_plan(job["module"], job["order"])
             dead = (~job["alive"]).nonzero().flatten().tolist()
             info = self.reinit_units(plan, dead)
-            res.update(ok=True, id=self._new_id(), **info,
-                       message=f"re-initialized {len(dead)} of {plan['units']} units of '{job['module']}'")
+            res.update(
+                ok=True,
+                id=self._new_id(),
+                **info,
+                message=f"re-initialized {len(dead)} of {plan['units']} units of '{job['module']}'",
+            )
         except SurgeryError as e:
             res.update(ok=False, message=str(e))
         except Exception as e:
@@ -694,12 +761,13 @@ class Surgeon:
         pm = self.modules[producer]
         units = pm.out_features if isinstance(pm, nn.Linear) else pm.out_channels
         consumer = None
-        for n in order[i + 1:]:
+        for n in order[i + 1 :]:
             m = self.modules[n]
-            if isinstance(m, _CHANNEL_KEEPING) or isinstance(m, nn.modules.batchnorm._BatchNorm):
+            if isinstance(m, (_CHANNEL_KEEPING, nn.modules.batchnorm._BatchNorm)):
                 continue
-            if isinstance(m, nn.Linear) and m.in_features == units or \
-                    isinstance(m, nn.modules.conv._ConvNd) and m.in_channels == units and m.groups == 1:
+            if (isinstance(m, nn.Linear) and m.in_features == units) or (
+                isinstance(m, nn.modules.conv._ConvNd) and m.in_channels == units and m.groups == 1
+            ):
                 consumer = n
             break
         return {"module": name, "producer": producer, "norms": norms, "consumer": consumer, "units": units}

@@ -24,11 +24,11 @@ from __future__ import annotations
 import copy
 import json
 import math
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
-import numpy as np
 import torch
 from torch import nn
 
@@ -123,28 +123,43 @@ class DiffReport:
             for p in self.most_changed(top):
                 ur = f"{p.update_eff_rank:.1f}/{p.max_rank}" if p.update_eff_rank is not None else "—"
                 lines.append(f"    {p.name:<36} {p.rel_change:>10.3g} {p.cosine:>8.4f} {p.norm_ratio:>9.3f} {ur:>12}")
-            low = [p for p in self.params if p.update_eff_rank is not None and p.max_rank
-                   and p.max_rank >= 16 and p.update_eff_rank < 0.1 * p.max_rank and p.rel_change > 1e-4]
+            low = [
+                p
+                for p in self.params
+                if p.update_eff_rank is not None
+                and p.max_rank
+                and p.max_rank >= 16
+                and p.update_eff_rank < 0.1 * p.max_rank
+                and p.rel_change > 1e-4
+            ]
             if low:
-                lines.append(f"\n  Low-rank updates (effective rank < 10% of max): {', '.join(p.name for p in low[:8])}"
-                             + (" …" if len(low) > 8 else ""))
+                lines.append(
+                    f"\n  Low-rank updates (effective rank < 10% of max): {', '.join(p.name for p in low[:8])}"
+                    + (" …" if len(low) > 8 else "")
+                )
         if any(l.cka is not None for l in self.layers):
             lines.append("\n  Representation similarity (linear CKA, 1 = same up to rotation/scale):")
             for l in sorted((l for l in self.layers if l.cka is not None), key=lambda l: l.cka)[:top]:
-                bar = "█" * int(round((l.cka or 0) * 20))
+                bar = "█" * round((l.cka or 0) * 20)
                 lines.append(f"    {l.name + ' (' + l.module_type + ')':<36} {l.cka:6.3f} {bar}")
         changed_units = [l for l in self.layers if (l.died or 0) + (l.revived or 0) > 0]
         if changed_units:
             lines.append("\n  Units that died / came back:")
             for l in changed_units[:top]:
-                lines.append(f"    {l.name + ' (' + l.module_type + ')':<36} died {l.died}, revived {l.revived} of {l.units}")
+                lines.append(
+                    f"    {l.name + ' (' + l.module_type + ')':<36} died {l.died}, revived {l.revived} of {l.units}"
+                )
         b = self.behaviour
         if b:
             lines.append("\n  Behaviour on the probe set:")
-            lines.append(f"    examples: {b.get('examples')}, prediction agreement: {b.get('agreement', float('nan')):.1%}")
+            lines.append(
+                f"    examples: {b.get('examples')}, prediction agreement: {b.get('agreement', float('nan')):.1%}"
+            )
             if "accuracy_a" in b:
-                lines.append(f"    accuracy A {b['accuracy_a']:.1%} -> B {b['accuracy_b']:.1%}  "
-                             f"(fixed {b['fixed']}, broke {b['broke']})")
+                lines.append(
+                    f"    accuracy A {b['accuracy_a']:.1%} -> B {b['accuracy_b']:.1%}  "
+                    f"(fixed {b['fixed']}, broke {b['broke']})"
+                )
         return "\n".join(lines)
 
 
@@ -226,8 +241,12 @@ def linear_cka(x: torch.Tensor, y: torch.Tensor) -> float:
 
 def _split_batch(batch):
     """-> (model args, labels or None)"""
-    if isinstance(batch, (list, tuple)) and len(batch) >= 2 and isinstance(batch[1], torch.Tensor) \
-            and not batch[1].is_floating_point():
+    if (
+        isinstance(batch, (list, tuple))
+        and len(batch) >= 2
+        and isinstance(batch[1], torch.Tensor)
+        and not batch[1].is_floating_point()
+    ):
         return (batch[0],), {}, batch[1]
     if isinstance(batch, dict):
         kw = dict(batch)
@@ -259,7 +278,9 @@ def _first_tensor(out):
 
 
 @torch.no_grad()
-def _collect(model: nn.Module, probe: Iterable, max_examples: int, device) -> tuple[dict, dict, torch.Tensor | None, torch.Tensor | None]:
+def _collect(
+    model: nn.Module, probe: Iterable, max_examples: int, device
+) -> tuple[dict, dict, torch.Tensor | None, torch.Tensor | None]:
     acts: dict[str, list[torch.Tensor]] = {}
     alive: dict[str, torch.Tensor] = {}
     types: dict[str, str] = {}
@@ -307,9 +328,17 @@ def _collect(model: nn.Module, probe: Iterable, max_examples: int, device) -> tu
     return {"acts": cat, "types": types}, alive, out, lab
 
 
-def diff(a: Any, b: Any, *, model: nn.Module | None = None, probe: Iterable | None = None,
-         max_examples: int = 1024, spectral: bool = True, device: str | torch.device = "cpu",
-         trust: bool = False) -> DiffReport:
+def diff(
+    a: Any,
+    b: Any,
+    *,
+    model: nn.Module | None = None,
+    probe: Iterable | None = None,
+    max_examples: int = 1024,
+    spectral: bool = True,
+    device: str | torch.device = "cpu",
+    trust: bool = False,
+) -> DiffReport:
     """Compare two checkpoints. See the module docstring.
 
     Files load with ``torch.load(weights_only=True)``; pass ``trust=True`` only
@@ -342,10 +371,14 @@ def diff(a: Any, b: Any, *, model: nn.Module | None = None, probe: Iterable | No
                 beh["agreement"] = float((pa == pb).float().mean())
                 if lab is not None and lab.shape[0] == pa.shape[0]:
                     ra, rb = pa == lab, pb == lab
-                    beh.update(accuracy_a=float(ra.float().mean()), accuracy_b=float(rb.float().mean()),
-                               fixed=int((~ra & rb).sum()), broke=int((ra & ~rb).sum()),
-                               broke_examples=torch.nonzero(ra & ~rb).flatten()[:50].tolist(),
-                               fixed_examples=torch.nonzero(~ra & rb).flatten()[:50].tolist())
+                    beh.update(
+                        accuracy_a=float(ra.float().mean()),
+                        accuracy_b=float(rb.float().mean()),
+                        fixed=int((~ra & rb).sum()),
+                        broke=int((ra & ~rb).sum()),
+                        broke_examples=torch.nonzero(ra & ~rb).flatten()[:50].tolist(),
+                        fixed_examples=torch.nonzero(~ra & rb).flatten()[:50].tolist(),
+                    )
             else:
                 beh["output_rel_change"] = float((out_b - out_a).norm() / out_a.norm().clamp_min(1e-12))
             rep.behaviour = beh

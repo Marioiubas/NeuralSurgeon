@@ -5,6 +5,28 @@ on:
   pull_request:
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout does not support SHA-256 repositories yet, so fetch by hand.
+      - name: Checkout
+        working-directory: .
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
+            fetch -q --depth=1 "https://github.com/${{ github.repository }}" "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff==0.17.6
+      - name: Ruff lint
+        run: ruff check neuralsurgeon tests benchmarks examples
+      - name: Ruff format
+        run: ruff format --check neuralsurgeon tests benchmarks examples
+
   python:
     runs-on: ubuntu-latest
     strategy:

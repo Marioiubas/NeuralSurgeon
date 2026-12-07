@@ -19,8 +19,8 @@ from urllib.parse import parse_qs, parse_qsl, urlencode, urlparse
 
 import numpy as np
 
-from .surgery import live
 from .store import Run, list_runs
+from .surgery import live
 
 UI_DIR = Path(__file__).parent / "ui_dist"
 LOG_STATS = {"mean", "std", "rms", "absmax", "update_ratio"}
@@ -55,7 +55,7 @@ def _bucket(steps: np.ndarray, mat: np.ndarray, cols: int, use_max: bool):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", RuntimeWarning)
             for i in range(cols):
-                seg = mat[:, edges[i]: edges[i + 1]]
+                seg = mat[:, edges[i] : edges[i + 1]]
                 out[:, i] = np.nanmax(seg, axis=1) if use_max else np.nanmean(seg, axis=1)
     return steps[edges[:-1]], out
 
@@ -105,9 +105,17 @@ class App:
                 meta["status"] = "stopped"  # the process died without closing the run
             counts = {s: sum(1 for x in f if x.get("severity") == s) for s in ("error", "warning", "info")}
             rid = self._rid(p)
-            out.append({"id": rid, "name": meta.get("name", p.name), "steps": meta.get("steps"),
-                        "parent": self._rid(p.parent.parent) if p.parent.name == "replays" else None,
-                        "created": meta.get("created"), "status": meta.get("status"), "counts": counts})
+            out.append(
+                {
+                    "id": rid,
+                    "name": meta.get("name", p.name),
+                    "steps": meta.get("steps"),
+                    "parent": self._rid(p.parent.parent) if p.parent.name == "replays" else None,
+                    "created": meta.get("created"),
+                    "status": meta.get("status"),
+                    "counts": counts,
+                }
+            )
         # replays right after their parent, newest parents first
         kids: dict[str, list[dict]] = {}
         for r in out:
@@ -130,8 +138,19 @@ class App:
         return {
             "meta": r.meta,
             "findings": findings,
-            "tensors": [dict(id=t.id, name=t.name, kind=t.kind, module_type=t.module_type, order=t.order,
-                             shape=t.shape, dtype=t.dtype, label=r.label(t.id)) for t in r.tensors],
+            "tensors": [
+                dict(
+                    id=t.id,
+                    name=t.name,
+                    kind=t.kind,
+                    module_type=t.module_type,
+                    order=t.order,
+                    shape=t.shape,
+                    dtype=t.dtype,
+                    label=r.label(t.id),
+                )
+                for t in r.tensors
+            ],
             "kinds": kinds,
             "scalars": {k: {"steps": s, "values": v} for k, (s, v) in r.scalars.items()},
             "events": r.events,
@@ -173,9 +192,15 @@ class App:
             except Exception:
                 continue
             loss = r.scalars.get("loss")
-            out.append({"id": self._rid(p), "name": r.meta.get("name", p.name),
-                        "replay": r.meta.get("replay"), "status": r.meta.get("status"),
-                        "loss": {"steps": loss[0], "values": loss[1]} if loss else None})
+            out.append(
+                {
+                    "id": self._rid(p),
+                    "name": r.meta.get("name", p.name),
+                    "replay": r.meta.get("replay"),
+                    "status": r.meta.get("status"),
+                    "loss": {"steps": loss[0], "values": loss[1]} if loss else None,
+                }
+            )
         return out
 
     def surgery(self, body: dict) -> dict:
@@ -199,8 +224,7 @@ class App:
             mat[~np.isfinite(mat)] = np.nan
         steps, mat = _bucket(steps, mat, cols, stat in MAX_STATS)
         return {
-            "tensors": [{"id": t.id, "name": t.name, "label": r.label(t.id), "module_type": t.module_type}
-                        for t in ts],
+            "tensors": [{"id": t.id, "name": t.name, "label": r.label(t.id), "module_type": t.module_type} for t in ts],
             "steps": steps,
             "values": mat,
             "log": log,
@@ -219,8 +243,13 @@ class App:
 
 def make_handler(app: App, token: str | None = None):
     """``token``: when set, every /api request must carry it (cookie, header or ?token=)."""
-    routes = {"/api/runs": app.runs, "/api/run": app.run, "/api/heatmap": app.heatmap,
-              "/api/series": app.series, "/api/hist": app.hist}
+    routes = {
+        "/api/runs": app.runs,
+        "/api/run": app.run,
+        "/api/heatmap": app.heatmap,
+        "/api/series": app.series,
+        "/api/hist": app.hist,
+    }
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *a):  # quiet
@@ -332,8 +361,9 @@ _FALLBACK = """<!doctype html><meta charset=utf-8><title>NeuralSurgeon</title>
 in <code>ui/</code>. The JSON API is available at <a style="color:#7cc4ff" href="/api/runs">/api/runs</a>.</p>"""
 
 
-def serve(root: str | Path, host: str = "127.0.0.1", port: int = 7777, open_browser: bool = True,
-          token: str | None = None) -> None:
+def serve(
+    root: str | Path, host: str = "127.0.0.1", port: int = 7777, open_browser: bool = True, token: str | None = None
+) -> None:
     """Serve the UI. ``token``: None generates a random one (also read from
     $NEURALSURGEON_TOKEN); "" turns authentication off."""
     app = App(root)

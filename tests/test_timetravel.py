@@ -14,7 +14,7 @@ def _setup(lr):
 
     def batch_at(step):
         j = (step % 8) * 64
-        return x[j:j + 64], y[j:j + 64]
+        return x[j : j + 64], y[j : j + 64]
 
     def train_step(model, opt, batch):
         xb, yb = batch
@@ -33,8 +33,9 @@ def _setup(lr):
 def _record(runs, steps=40):
     model, opt, train_step, batch_at = _setup(3.0)
     losses = {}
-    with ns.inspect(model, opt, run="explode", runs_dir=runs, snapshot_every=3, keep_snapshots=100,
-                    verbose=False, analyze=False) as s:
+    with ns.inspect(
+        model, opt, run="explode", runs_dir=runs, snapshot_every=3, keep_snapshots=100, verbose=False, analyze=False
+    ) as s:
         for i in range(steps):
             losses[i] = train_step(model, opt, batch_at(i)).item()
     return s.path, losses, model, opt, train_step, batch_at
@@ -91,6 +92,7 @@ def test_verify_and_bisect_reporting(runs):
     # a predicate that needs the loss: snapshots can't be judged, replay from the start
     def loss_high(model, opt, loss):
         return None if loss is None else loss > 50
+
     b3 = rp.bisect(loss_high, record=False)
     assert b3.interval[0] == rp.snapshots[0] + 1 and any("needs a loss" in n for n in b3.notes)
     assert b3.reproduced and losses[b3.step] > 50 and all(losses[k] <= 50 for k in range(rp.snapshots[0] + 1, b3.step))
@@ -102,8 +104,13 @@ def test_experiment_arms_from_one_snapshot(runs):
     snap = rp.snapshots[0]
     start = snap + 1
     horizon = ns.Run(path).first_nonfinite_step() - start + 3  # past the recorded explosion
-    res = ns.experiment(rp, {"frozen": {"lr_scale": 0.0}, "huge": {"lr": 1e6}, "lr/10": {"lr_scale": 0.1}},
-                        start=start, horizon=horizon, seeds=[0, 1])
+    res = ns.experiment(
+        rp,
+        {"frozen": {"lr_scale": 0.0}, "huge": {"lr": 1e6}, "lr/10": {"lr_scale": 0.1}},
+        start=start,
+        horizon=horizon,
+        seeds=[0, 1],
+    )
     assert set(res.arms) == {"control", "frozen", "huge", "lr/10"}
     assert res.arms["huge"].diverged == 2  # blows up on every seed
     assert res.arms["control"].diverged == 2  # the recorded run explodes too (lr=3.0)
@@ -119,7 +126,14 @@ def test_experiment_arms_from_one_snapshot(runs):
 
     # eval_fn picks the metric; record=True leaves replay runs for the UI
     x, y = batch_at(0)
-    res2 = ns.experiment(rp, {"lr/10": {"lr_scale": 0.1}}, start=start, horizon=3, control=False,
-                         eval_fn=lambda m: F.cross_entropy(m(x), y).item(), record=True)
+    res2 = ns.experiment(
+        rp,
+        {"lr/10": {"lr_scale": 0.1}},
+        start=start,
+        horizon=3,
+        control=False,
+        eval_fn=lambda m: F.cross_entropy(m(x), y).item(),
+        record=True,
+    )
     assert res2.metric == "eval" and res2.arms["lr/10"].runs[0].eval is not None
     assert res2.arms["lr/10"].runs[0].run_path is not None

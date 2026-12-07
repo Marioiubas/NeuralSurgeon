@@ -1,5 +1,6 @@
 """Fixes from the v0.2 audit: safe loading, full replay state, black box,
 nested sessions, bounded writer."""
+
 import random
 import threading
 
@@ -34,10 +35,11 @@ def test_untrusted_checkpoint_needs_trust(tmp_path):
 
 def test_replay_restores_python_numpy_rng_and_scheduler(runs):
     """A loop that samples batches with random/numpy and steps an LR scheduler."""
+
     def batch_at(step):
         i = random.randrange(8) * 64
         j = int(np.random.randint(0, 2))
-        return X[i:i + 64] * (1 + j), Y[i:i + 64]
+        return X[i : i + 64] * (1 + j), Y[i : i + 64]
 
     def setup():
         torch.manual_seed(0)
@@ -57,14 +59,22 @@ def test_replay_restores_python_numpy_rng_and_scheduler(runs):
     np.random.seed(1)
     m, opt, sched = setup()
     losses = {}
-    with ns.inspect(m, opt, run="rng", runs_dir=runs, snapshot_every=5, keep_snapshots=10,
-                    state={"sched": sched}, verbose=False, analyze=False) as s:
+    with ns.inspect(
+        m,
+        opt,
+        run="rng",
+        runs_dir=runs,
+        snapshot_every=5,
+        keep_snapshots=10,
+        state={"sched": sched},
+        verbose=False,
+        analyze=False,
+    ) as s:
         for i in range(20):
             losses[i] = train_step(m, opt, batch_at(i), sched).item()
 
     m2, opt2, sched2 = setup()
-    rp = ns.Replay(s.path, m2, opt2, lambda mm, oo, b: train_step(mm, oo, b, sched2), batch_at,
-                   state={"sched": sched2})
+    rp = ns.Replay(s.path, m2, opt2, lambda mm, oo, b: train_step(mm, oo, b, sched2), batch_at, state={"sched": sched2})
     res = rp.run(11, 19, record=False)
     assert res.losses == {k: losses[k] for k in range(11, 20)}
     assert sched2.last_epoch == sched.last_epoch
@@ -90,8 +100,10 @@ def test_blackbox_flags_inputs_modified_in_place(runs):
 def test_nested_sessions_out_of_order_and_threads(tmp_path):
     orig = torch.Tensor.backward
     models = [nn.Linear(4, 2) for _ in range(2)]
-    sess = [ns.Session(m, torch.optim.SGD(m.parameters(), 0.1), runs_dir=tmp_path, verbose=False,
-                       analyze=False).start() for m in models]
+    sess = [
+        ns.Session(m, torch.optim.SGD(m.parameters(), 0.1), runs_dir=tmp_path, verbose=False, analyze=False).start()
+        for m in models
+    ]
     sess[0].close()  # outer closes first
     assert torch.Tensor.backward is recorder._backward
     loss = models[1](torch.randn(8, 4)).pow(2).mean()
@@ -132,8 +144,7 @@ def test_nested_sessions_out_of_order_and_threads(tmp_path):
 def test_writer_drops_instead_of_growing(runs):
     m = mlp()
     opt = torch.optim.SGD(m.parameters(), lr=0.01)
-    with ns.inspect(m, opt, run="drop", runs_dir=runs, verbose=False, analyze=False,
-                    flush_every=1) as s:
+    with ns.inspect(m, opt, run="drop", runs_dir=runs, verbose=False, analyze=False, flush_every=1) as s:
         s._writer.max_pending_bytes = 1  # a disk that can never keep up
         for i in range(20):
             loss = F.cross_entropy(m(X[:64]), Y[:64])
@@ -184,8 +195,13 @@ def test_exact_nonfinite_is_per_session(tmp_path):
         with torch.no_grad():
             m.weight[0, 0] = float("nan")  # 1 of 16 weights
         opt = torch.optim.SGD(m.parameters(), 0.0)
-        return m, opt, ns.Session(m, opt, run=name, runs_dir=tmp_path, verbose=False, analyze=False,
-                                  exact_nonfinite=exact, weight_every=1).start()
+        return (
+            m,
+            opt,
+            ns.Session(
+                m, opt, run=name, runs_dir=tmp_path, verbose=False, analyze=False, exact_nonfinite=exact, weight_every=1
+            ).start(),
+        )
 
     a = run("exact", True)
     b = run("presence", False)  # started second: a global switch would override the first

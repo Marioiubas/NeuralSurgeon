@@ -41,8 +41,9 @@ def test_api_rejects_paths_outside_root(zoo_runs):
 
 
 def _cli(*args, cwd):
-    return subprocess.run([sys.executable, "-m", "neuralsurgeon.cli", *args], cwd=cwd,
-                          capture_output=True, text=True, timeout=300)
+    return subprocess.run(
+        [sys.executable, "-m", "neuralsurgeon.cli", *args], cwd=cwd, capture_output=True, text=True, timeout=300
+    )
 
 
 def test_check_fails_on_buggy_script(tmp_path):

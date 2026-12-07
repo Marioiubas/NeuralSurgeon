@@ -11,9 +11,10 @@ import sys
 import threading
 import time
 import weakref
+from collections.abc import Iterable, Iterator
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Iterable, Iterator
+from typing import Any
 
 import numpy as np
 import torch
@@ -25,7 +26,7 @@ from .store import FORMAT_VERSION, RunWriter, capture_rng_state
 # Open sessions. Each thread has its own stack of the sessions it started, so
 # loss capture and ns.log() go to the right session when sessions are nested
 # or run in different threads; one shared patch of Tensor.backward serves all.
-_OPEN: list["Session"] = []
+_OPEN: list[Session] = []
 _LOCAL = threading.local()
 _PATCH_LOCK = threading.Lock()
 _ORIG_BACKWARD = None
@@ -43,7 +44,7 @@ class NonFiniteError(RuntimeError):
     """Raised when halt_on_nonfinite=True and a NaN/Inf appears."""
 
 
-def current() -> "Session | None":
+def current() -> Session | None:
     st = _thread_stack()
     if st:
         return st[-1]
@@ -82,17 +83,35 @@ def _slug(s: str) -> str:
 # Capture profiles. Explicit arguments override them.
 PROFILES = {
     # monitoring for long runs: statistics every 10th step, no activation gradients
-    "light": dict(stats_every=10, capture=("act", "grad", "weight", "update", "opt"),
-                  hist_every=500, weight_every=10, update_every=10, exact_nonfinite=False,
-                  memory_every=1000),
+    "light": dict(
+        stats_every=10,
+        capture=("act", "grad", "weight", "update", "opt"),
+        hist_every=500,
+        weight_every=10,
+        update_every=10,
+        exact_nonfinite=False,
+        memory_every=1000,
+    ),
     # debugging (the default): everything, every step; weights/updates every 10th
-    "standard": dict(stats_every=1, capture=("act", "act_grad", "grad", "weight", "update", "opt"),
-                     hist_every=50, weight_every=10, update_every=10, exact_nonfinite=False,
-                     memory_every=200),
+    "standard": dict(
+        stats_every=1,
+        capture=("act", "act_grad", "grad", "weight", "update", "opt"),
+        hist_every=50,
+        weight_every=10,
+        update_every=10,
+        exact_nonfinite=False,
+        memory_every=200,
+    ),
     # forensics: everything every step, histograms included, exact NaN counts
-    "full": dict(stats_every=1, capture=("act", "act_grad", "grad", "weight", "update", "opt"),
-                 hist_every=1, weight_every=1, update_every=1, exact_nonfinite=True,
-                 memory_every=10),
+    "full": dict(
+        stats_every=1,
+        capture=("act", "act_grad", "grad", "weight", "update", "opt"),
+        hist_every=1,
+        weight_every=1,
+        update_every=1,
+        exact_nonfinite=True,
+        memory_every=10,
+    ),
 }
 
 
@@ -228,14 +247,14 @@ class Session:
         self._primary_opt: weakref.ref | None = None
 
     # ------------------------------------------------------------------ setup
-    def start(self) -> "Session":
+    def start(self) -> Session:
         self._writer = RunWriter(self.path, flush_every=self.flush_every, on_flush=self._write_live_meta)
         self._t0 = time.time()
         from .surgery import Surgeon
 
-        self.surgeon = Surgeon(self.model, session=self,
-                               control_dir=self.path / "control" if self.control else None,
-                               dist=self.dist)
+        self.surgeon = Surgeon(
+            self.model, session=self, control_dir=self.path / "control" if self.control else None, dist=self.dist
+        )
         if self.dist is not None:
             self.dist.join()
         model = self.model
@@ -308,7 +327,6 @@ class Session:
             w.add_event(f["step"], type_, count=f["count"], last_step=f["last_step"], **f["data"])
         self._finalize_tensor_order()
         w.write_json("tensors.json", self._tensor_info)
-        dur = time.time() - self._t0
         w.write_json("meta.json", self._meta("error" if exc is not None else "ok", exc))
         w.close()
         if self.analyze_on_exit:
@@ -340,8 +358,11 @@ class Session:
             "hist_every": self.hist_every,
             "profile": self.profile,
             "expect": self.expect,
-            **({"rank": self.dist.rank, "world_size": self.dist.world_size,
-                "coordinated": self.dist.store is not None} if self.dist is not None else {}),
+            **(
+                {"rank": self.dist.rank, "world_size": self.dist.world_size, "coordinated": self.dist.store is not None}
+                if self.dist is not None
+                else {}
+            ),
             "exact_nonfinite": self.exact_nonfinite,
             "memory_every": self.memory_every,
             "pid": os.getpid(),
@@ -514,6 +535,7 @@ class Session:
                     closure, pos = a, i
                     break
         if closure is not None:
+
             def wrapped():
                 result = closure()
                 self._collect_grads(opt)
@@ -521,7 +543,7 @@ class Session:
 
             if pos is None:
                 return args, {**kwargs, "closure": wrapped}
-            return (*args[:pos], wrapped, *args[pos + 1:]), kwargs
+            return (*args[:pos], wrapped, *args[pos + 1 :]), kwargs
         self._collect_grads(opt)
         return None
 
@@ -538,8 +560,7 @@ class Session:
             bad = [
                 n or "<root>"
                 for n, m in model.named_modules()
-                if not m.training
-                and isinstance(m, (nn.modules.dropout._DropoutNd, nn.modules.batchnorm._BatchNorm))
+                if not m.training and isinstance(m, (nn.modules.dropout._DropoutNd, nn.modules.batchnorm._BatchNorm))
             ]
             if bad:
                 self._flag("eval_mode_during_training", module=bad[0], modules=bad[:20])
@@ -595,7 +616,11 @@ class Session:
                     v = self._raw(d, upd=d.norm() / p.detach().norm().clamp_min(1e-12), zeros=False)
                     self._accumulate(self._tid(name, "update", module, "param", p.shape), v, p.numel())
                 if do_w:
-                    self._accumulate(self._tid(name, "weight", module, "param", p.shape, p.dtype), self._raw(p, zeros=False), p.numel())
+                    self._accumulate(
+                        self._tid(name, "weight", module, "param", p.shape, p.dtype),
+                        self._raw(p, zeros=False),
+                        p.numel(),
+                    )
                     st = opt.state.get(p, {}) if do_opt else {}
                     vv = st.get("exp_avg_sq")
                     if isinstance(vv, torch.Tensor) and eps is not None and betas is not None:
@@ -605,8 +630,11 @@ class Session:
                         denom = (vv / bc2).sqrt()
                         used = vv > 0  # elements that never got a gradient are not "eps-dominated"
                         ef = ((denom < 10 * eps) & used).float().sum() / used.float().sum().clamp_min(1)
-                        self._accumulate(self._tid(name, "opt", module, "param", p.shape),
-                                         self._raw(denom, eps=ef, zeros=False), p.numel())
+                        self._accumulate(
+                            self._tid(name, "opt", module, "param", p.shape),
+                            self._raw(denom, eps=ef, zeros=False),
+                            p.numel(),
+                        )
         if primary:
             lr = opt.param_groups[0].get("lr")
             if lr is not None:
@@ -652,7 +680,12 @@ class Session:
         w.end_step()
         self.step_idx += 1
         self._hook_time += time.perf_counter() - t0
-        if loss is not None and isinstance(loss, torch.Tensor) and not torch.isfinite(loss).all() and not self._seen_nonfinite:
+        if (
+            loss is not None
+            and isinstance(loss, torch.Tensor)
+            and not torch.isfinite(loss).all()
+            and not self._seen_nonfinite
+        ):
             self._seen_nonfinite = True
             if self.verbose:
                 print(f"[neuralsurgeon] step {step}: loss is not finite")
@@ -807,6 +840,7 @@ class Session:
         if not self.blackbox_steps or not self._blackbox or self._writer is None:
             return
         try:
+
             def cpu(o):
                 if isinstance(o, torch.Tensor):
                     return o.detach().cpu()
@@ -821,13 +855,19 @@ class Session:
             d = self.path / "blackbox"
             d.mkdir(exist_ok=True)
             f = d / f"nonfinite-step-{step:07d}.pt"
-            torch.save({"step": step, "where": where,
-                        "batches": [{"step": s, "args": cpu(a), "kwargs": cpu(k),
-                                     "modified_after_capture": _versions((a, k)) != v}
-                                    for s, a, k, v in self._blackbox],
-                        "snapshot": str(self._snapshots[-1].name) if self._snapshots else None}, f)
-            self._writer.add_event(step, "blackbox", file=f"blackbox/{f.name}",
-                                   steps=[s for s, *_ in self._blackbox])
+            torch.save(
+                {
+                    "step": step,
+                    "where": where,
+                    "batches": [
+                        {"step": s, "args": cpu(a), "kwargs": cpu(k), "modified_after_capture": _versions((a, k)) != v}
+                        for s, a, k, v in self._blackbox
+                    ],
+                    "snapshot": str(self._snapshots[-1].name) if self._snapshots else None,
+                },
+                f,
+            )
+            self._writer.add_event(step, "blackbox", file=f"blackbox/{f.name}", steps=[s for s, *_ in self._blackbox])
             if self.verbose:
                 print(f"[neuralsurgeon] black box: inputs of steps {[s for s, *_ in self._blackbox]} saved to {f}")
         except Exception as e:  # never break training for the black box
@@ -907,6 +947,7 @@ def _versions(o) -> tuple:
         elif isinstance(x, dict):
             for y in x.values():
                 walk(y)
+
     walk(o)
     return tuple(out)
 

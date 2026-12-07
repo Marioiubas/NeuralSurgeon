@@ -25,14 +25,17 @@ def _worker(rank, world, init, runs, mode, steps):
         model = m if mode == "unwrapped" else DDP(m)
         opt = torch.optim.SGD(model.parameters(), 0.1)
         x, y = _data()
-        ctx = (ns.inspect(model, opt, run="dp", runs_dir=runs, verbose=False, weight_every=1)
-               if mode != "rank0_only" or rank == 0 else contextlib.nullcontext())
+        ctx = (
+            ns.inspect(model, opt, run="dp", runs_dir=runs, verbose=False, weight_every=1)
+            if mode != "rank0_only" or rank == 0
+            else contextlib.nullcontext()
+        )
         with ctx as s:
             if s is not None:
                 s.surgeon.poll_interval = 0
             for i in range(steps):
                 j = ((i * world + rank) * 32) % 512  # each rank its own shard
-                loss = F.cross_entropy(model(x[j:j + 32]), y[j:j + 32])
+                loss = F.cross_entropy(model(x[j : j + 32]), y[j : j + 32])
                 opt.zero_grad()
                 loss.backward()
                 opt.step()

@@ -130,8 +130,10 @@ def group_of(run_path: Path) -> tuple[Path, list[Path]] | None:
     p = Path(run_path)
     if not p.name.startswith("rank-"):
         return None
-    ranks = sorted((q for q in p.parent.glob("rank-*") if (q / "meta.json").exists()),
-                   key=lambda q: int(q.name.split("-", 1)[1]) if q.name.split("-", 1)[1].isdigit() else 1 << 30)
+    ranks = sorted(
+        (q for q in p.parent.glob("rank-*") if (q / "meta.json").exists()),
+        key=lambda q: int(q.name.split("-", 1)[1]) if q.name.split("-", 1)[1].isdigit() else 1 << 30,
+    )
     return p.parent, ranks
 
 
