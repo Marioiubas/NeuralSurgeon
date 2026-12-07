@@ -94,7 +94,7 @@ class DistContext:
         return out
 
 
-def setup(runs_dir: Path, name: str, slug: str) -> tuple[Path, str, DistContext | None]:
+def setup(runs_dir: Path, name: str, slug: str) -> tuple[Path | None, str, DistContext | None]:
     """Agree on the group directory; return (this rank's run path, name, context)."""
     rank, ws = world()
     if ws <= 1:

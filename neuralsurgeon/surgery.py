@@ -330,13 +330,13 @@ class Surgeon:
         except Exception as e:  # store gone (a peer exited): keep training, stop coordinating
             self._lose_store(e)
             return
-        for e in self.dist.due(self.step):
-            cmd = dict(e["cmd"])
+        for entry in self.dist.due(self.step):
+            cmd = dict(entry["cmd"])
             if self.dist.rank != 0:
                 cmd.pop("cid", None)  # rank 0 answers the sender
-            extra = {"ranks": self.dist.world_size, "seq": e["seq"]}
-            if e.get("late"):
-                extra["late_steps"] = e["late"]  # ranks were not in lockstep (no DDP all-reduce?)
+            extra = {"ranks": self.dist.world_size, "seq": entry["seq"]}
+            if entry.get("late"):
+                extra["late_steps"] = entry["late"]  # ranks were not in lockstep (no DDP all-reduce?)
             self._reply(self.apply(cmd, extra=extra))
 
     def _reply(self, res: dict) -> None:
@@ -373,6 +373,7 @@ class Surgeon:
             self._queue.append(cmd)
 
     def _poll_inbox(self) -> None:
+        assert self.control_dir is not None
         inbox = self.control_dir / "inbox"
         try:
             names = sorted(n for n in os.listdir(inbox) if n.endswith(".json"))
@@ -579,7 +580,8 @@ class Surgeon:
         if not hits:
             raise SurgeryError("none of these parameters are frozen")
         for x in hits:
-            x.undo()
+            if x.undo is not None:
+                x.undo()
             self.active.pop(x.id, None)
         iv.message = "undid " + ", ".join(x.id for x in hits)
         return False, {"undid": [x.id for x in hits]}

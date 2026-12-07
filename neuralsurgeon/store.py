@@ -295,6 +295,8 @@ class Run:
 
     def __init__(self, path: str | os.PathLike):
         self.path = Path(path)
+        # analyze() hands detectors the run truncated at the first NaN; .full is the whole run
+        self.full: Run = self
         if not (self.path / "meta.json").exists():
             raise FileNotFoundError(f"not a NeuralSurgeon run: {self.path}")
         self.meta: dict = json.loads((self.path / "meta.json").read_text())
@@ -339,7 +341,7 @@ class Run:
 
     @property
     def num_steps(self) -> int:
-        return int(self.steps_col.max()) + 1 if len(self.steps_col) else int(self.meta.get("steps", 0))
+        return int(np.max(self.steps_col)) + 1 if len(self.steps_col) else int(self.meta.get("steps", 0))
 
     # A parameter name has several rows (grad, weight, update, opt) and a module
     # name has two (act, act_grad). Without `kind`, the first of these is used.
@@ -410,7 +412,7 @@ class Run:
         cands = []
         bad = self.stat_cols["frac_nonfinite"] > 0
         if bad.any():
-            cands.append(int(self.steps_col[bad].min()))
+            cands.append(int(np.min(self.steps_col[bad])))
         ls, lv = self.scalar("loss")
         if len(lv) and not np.isfinite(lv).all():
             cands.append(int(ls[~np.isfinite(lv)].min()))

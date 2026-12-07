@@ -132,7 +132,7 @@ class App:
         r = self.cache.get(self._run_path(q["id"]))
         info = live(r.path)
         findings = r.findings() if info is None else self._live_findings(r)
-        kinds = {}
+        kinds: dict[str, int] = {}
         for t in r.tensors:
             kinds[t.kind] = kinds.get(t.kind, 0) + 1
         return {
@@ -180,7 +180,7 @@ class App:
         return p.relative_to(self.root).as_posix() if p != self.root else "."
 
     def _replays(self, path: Path) -> list[dict]:
-        out = []
+        out: list[dict] = []
         d = path / "replays"
         if not d.is_dir():
             return out
@@ -267,7 +267,7 @@ def make_handler(app: App, token: str | None = None):
             self._send(code, json.dumps(_clean(obj)).encode(), "application/json")
 
         def _cookie_name(self):
-            return f"neuralsurgeon_{self.server.server_address[1]}"
+            return f"neuralsurgeon_{self.server.server_address[1]}"  # type: ignore[index]
 
         def _authorized(self, q: dict) -> bool:
             if not token:
@@ -304,7 +304,7 @@ def make_handler(app: App, token: str | None = None):
             host = (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]")
             if u.path != "/api/surgery":
                 return self._json(404, {"error": "not found"})
-            if self.headers.get("X-NeuralSurgeon") != "1" or host not in _LOCAL_HOSTS | {self.server.server_address[0]}:
+            if self.headers.get("X-NeuralSurgeon") != "1" or host not in _LOCAL_HOSTS | {self.server.server_address[0]}:  # type: ignore[index]
                 return self._json(403, {"error": "forbidden"})
             if not self._authorized({k: v[0] for k, v in parse_qs(u.query).items()}):
                 return self._json(401, {"error": "token required"})

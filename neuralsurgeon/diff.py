@@ -139,7 +139,7 @@ class DiffReport:
                 )
         if any(l.cka is not None for l in self.layers):
             lines.append("\n  Representation similarity (linear CKA, 1 = same up to rotation/scale):")
-            for l in sorted((l for l in self.layers if l.cka is not None), key=lambda l: l.cka)[:top]:
+            for l in sorted((l for l in self.layers if l.cka is not None), key=lambda l: l.cka or 0.0)[:top]:
                 bar = "█" * round((l.cka or 0) * 20)
                 lines.append(f"    {l.name + ' (' + l.module_type + ')':<36} {l.cka:6.3f} {bar}")
         changed_units = [l for l in self.layers if (l.died or 0) + (l.revived or 0) > 0]

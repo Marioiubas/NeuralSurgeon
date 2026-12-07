@@ -140,8 +140,8 @@ def _nonfinite(run: Run):
     bad_rows = np.nonzero(run.stat_cols["frac_nonfinite"] > 0)[0]
     ls, lv = run.scalar("loss")
     loss_bad = ls[~np.isfinite(lv)]
-    first_t = int(run.steps_col[bad_rows].min()) if len(bad_rows) else None
-    first_l = int(loss_bad.min()) if len(loss_bad) else None
+    first_t = int(np.min(run.steps_col[bad_rows])) if len(bad_rows) else None
+    first_l = int(np.min(loss_bad)) if len(loss_bad) else None
     cands = [s for s in (first_t, first_l) if s is not None]
     if not cands:
         return None
@@ -251,7 +251,7 @@ def _exploding(run: Run):
         start = np.nanmedian(lg[: max(3, len(lg) // 10)])
         over = np.nonzero(lg > start + 1)[0]
         onset = int(steps[over[0]]) if len(over) else int(steps[0])
-        factor = float(10**growth)
+        factor = float(10 ** (growth or 0.0))
         title = f"Gradient norm grew {_fmt(factor)}x over the run"
 
     # localize: per-parameter onset of its own jump
@@ -321,9 +321,9 @@ def _vanishing(run: Run):
         if len(r) == 0:
             return None
         med.append(float(np.median(_tail(r, 0.5))))
-    med = np.array(med)
+    med_a = np.array(med)
     k = max(1, len(ts) // 3)
-    early, late = med[:k], med[-k:]
+    early, late = med_a[:k], med_a[-k:]
     if np.max(late) <= 0:
         return None
     ratio = float(np.max(early) / np.max(late)) if np.max(early) > 0 else 0.0
@@ -331,7 +331,7 @@ def _vanishing(run: Run):
         return None
     # where does the biggest drop between neighbouring layers happen?
     with np.errstate(divide="ignore"):
-        lm = np.log10(np.maximum(med, 1e-30))
+        lm = np.log10(np.maximum(med_a, 1e-30))
     drops = lm[1:] - lm[:-1]  # positive = grows toward the output
     j = int(np.argmax(drops))
     dead = []
@@ -353,7 +353,7 @@ def _vanishing(run: Run):
         "vanishing_gradients",
         "error" if ratio < 1e-5 else "warning",
         title,
-        summary=f"Median gradient RMS falls from {_fmt(med[-1])} at '{ts[-1].name}' to {_fmt(med[0])} at "
+        summary=f"Median gradient RMS falls from {_fmt(med_a[-1])} at '{ts[-1].name}' to {_fmt(med_a[0])} at "
         f"'{ts[0].name}'. The steepest drop is between '{ts[j].name}' and '{ts[j + 1].name}'.",
         step=None,
         location=ts[j].name,
@@ -880,7 +880,12 @@ def _activation_growth(run: Run):
     )
 
 
-_FP_MAX = {"float16": 65504.0, "bfloat16": 3.39e38, "float8_e4m3fn": 448.0, "float8_e5m2": 57344.0}
+_FP_MAX: dict[str | None, float] = {
+    "float16": 65504.0,
+    "bfloat16": 3.39e38,
+    "float8_e4m3fn": 448.0,
+    "float8_e5m2": 57344.0,
+}
 
 
 @detector(name="precision_headroom")
@@ -1049,7 +1054,7 @@ def _memory_pressure(run: Run):
 
     rep = report(full)
     parts = {k: rep.get(k) for k in ("params", "grads", "optimizer", "activations")}
-    biggest = max((k for k in parts if parts[k]), key=lambda k: parts[k], default=None)
+    biggest = max((k for k, v in parts.items() if v), key=lambda k: parts[k] or 0, default=None)
     return Finding(
         "memory_pressure",
         "warning",

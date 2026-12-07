@@ -26,6 +26,7 @@ deterministic (or draws from the restored RNG in the same order as the loop).
 
 from __future__ import annotations
 
+import functools
 import math
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
@@ -222,7 +223,7 @@ class Replay:
                 step(s)
             undo = _apply_changes(self.model, self.optimizers, changes)
             if record:
-                kw = dict(
+                kw: dict[str, Any] = dict(
                     hist_every=1, weight_every=1, update_every=1, verbose=False, exact_nonfinite=True, control=False
                 )
                 kw.update(inspect_kwargs)
@@ -272,7 +273,7 @@ class Replay:
         ]
 
     # alias that reads well: rp.run(100, 120)
-    run = run_steps  # type: ignore[assignment]
+    run = run_steps
 
     def bisect(
         self, is_bad: BadFn = default_is_bad, *, until: int | None = None, record: bool = True, strategy: str = "binary"
@@ -449,9 +450,9 @@ def _describe(changes) -> dict:
     }
 
 
-def _apply_changes(model: nn.Module, optimizers: list, changes) -> list[Callable[[], None]]:
+def _apply_changes(model: nn.Module, optimizers: list, changes) -> list[Callable[[], object]]:
     """Apply changes; return functions that undo them."""
-    undo: list[Callable[[], None]] = []
+    undo: list[Callable[[], object]] = []
     if not changes:
         return undo
     if callable(changes):
@@ -470,7 +471,7 @@ def _apply_changes(model: nn.Module, optimizers: list, changes) -> list[Callable
                 field_ = "weight_decay" if key == "weight_decay" else "lr"
                 old = g.get(field_)
                 g[field_] = changes[key] if key != "lr_scale" else old * changes[key]
-                undo.append(lambda g=g, f=field_, o=old: g.__setitem__(f, o))
+                undo.append(functools.partial(g.__setitem__, field_, old))
 
     if changes.get("clip_grad_norm"):
         max_norm = float(changes["clip_grad_norm"])
@@ -488,7 +489,7 @@ def _apply_changes(model: nn.Module, optimizers: list, changes) -> list[Callable
         for n, p in model.named_parameters():
             if any(n == pre or n.startswith(pre + ".") for pre in prefixes) and p.requires_grad:
                 p.requires_grad_(False)
-                undo.append(lambda p=p: p.requires_grad_(True))
+                undo.append(functools.partial(p.requires_grad_, True))
 
     if changes.get("fn"):
         changes["fn"](model, optimizers[0] if len(optimizers) == 1 else optimizers)

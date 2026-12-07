@@ -105,7 +105,7 @@ def _cmd_check(a):
     handle = register_optimizer_step_pre_hook(attach)
     sys.argv = [a.script, *a.args]
     sys.path.insert(0, str(Path(a.script).resolve().parent))
-    crashed = None
+    crashed: BaseException | None = None
     try:
         runpy.run_path(a.script, run_name="__main__")
     except _MaxStepsReached:

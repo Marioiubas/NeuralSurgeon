@@ -27,6 +27,7 @@ from __future__ import annotations
 import math
 import re
 from pathlib import Path
+from typing import Any
 
 import torch
 
@@ -64,7 +65,7 @@ class SavedTensorMeter:
         self.exclude = exclude  # storage keys of parameters
         self.seen: set = set()
         self.bytes = 0
-        self._ctx = None
+        self._ctx: Any = None
 
     def _pack(self, t):
         if isinstance(t, torch.Tensor):
@@ -95,7 +96,7 @@ def static_bytes(model: torch.nn.Module, optimizers) -> dict:
     params = list(model.parameters())
     p = tensor_bytes(params, seen)
     g = tensor_bytes([x.grad for x in params if x.grad is not None], seen)
-    states = []
+    states: list[torch.Tensor] = []
     for opt in optimizers:
         for st in opt.state.values():
             states.extend(v for v in st.values() if isinstance(v, torch.Tensor))
@@ -164,7 +165,7 @@ def report(run: str | Path | Run, batch_sizes=(), budget: str | int | None = Non
     static = vals.get("params", 0) + vals.get("grads", 0) + vals.get("optimizer", 0)
     batch = vals.get("batch")
     acts = vals.get("activations")
-    out = {"measured": True, "step": step, **{k: vals.get(k) for k in KEYS}, "static": static}
+    out: dict[str, Any] = {"measured": True, "step": step, **{k: vals.get(k) for k in KEYS}, "static": static}
     per_sample = None
     basis = None
     if batch and acts is not None:

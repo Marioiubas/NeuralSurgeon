@@ -54,15 +54,15 @@ def _downsample(steps: np.ndarray, values: np.ndarray, n: int) -> dict:
     steps, values = np.asarray(steps), np.asarray(values, dtype=float)
     if len(steps) <= n:
         return {"steps": steps, "values": values}
-    idx = set(np.linspace(0, len(steps) - 1, n).round().astype(int).tolist())
+    keep = set(np.linspace(0, len(steps) - 1, n).round().astype(int).tolist())
     bad = np.nonzero(~np.isfinite(values))[0]
     if len(bad):
-        idx.add(int(bad[0]))
+        keep.add(int(bad[0]))
     fin = np.isfinite(values)
     if fin.any():
-        idx.add(int(np.nanargmax(np.where(fin, values, np.nan))))
-        idx.add(int(np.nanargmin(np.where(fin, values, np.nan))))
-    idx = sorted(idx)
+        keep.add(int(np.nanargmax(np.where(fin, values, np.nan))))
+        keep.add(int(np.nanargmin(np.where(fin, values, np.nan))))
+    idx = np.array(sorted(keep), dtype=np.int64)
     return {"steps": steps[idx], "values": values[idx], "note": f"downsampled from {len(steps)} points"}
 
 
@@ -431,7 +431,7 @@ class Server:
         try:
             if method == "initialize":
                 want = params.get("protocolVersion")
-                result = {
+                result: dict[str, Any] = {
                     "protocolVersion": want if want in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
                     "capabilities": {"tools": {}},
                     "serverInfo": {"name": "neuralsurgeon", "version": __version__},
@@ -443,7 +443,7 @@ class Server:
             elif method == "tools/list":
                 result = {"tools": self._tool_list()}
             elif method == "tools/call":
-                result = self._call(params.get("name"), params.get("arguments") or {})
+                result = self._call(str(params.get("name")), params.get("arguments") or {})
             else:
                 return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32601, "message": f"unknown method {method}"}}
         except Exception as e:
@@ -475,7 +475,7 @@ class Server:
             try:
                 msg = json.loads(line)
             except ValueError:
-                reply = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "parse error"}}
+                reply: Any = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "parse error"}}
             else:
                 msgs = msg if isinstance(msg, list) else [msg]
                 replies = [r for r in (self.handle(m) for m in msgs if isinstance(m, dict)) if r is not None]

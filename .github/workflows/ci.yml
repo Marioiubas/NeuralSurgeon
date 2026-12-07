@@ -26,6 +26,11 @@ jobs:
         run: ruff check neuralsurgeon tests benchmarks examples
       - name: Ruff format
         run: ruff format --check neuralsurgeon tests benchmarks examples
+      - name: Type check
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e . mypy
+          mypy
 
   python:
     runs-on: ubuntu-latest

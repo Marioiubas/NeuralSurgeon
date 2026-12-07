@@ -140,7 +140,7 @@ class ExperimentResult:
         ok = {k: v.value() for k, v in self.arms.items() if not v.diverged and math.isfinite(v.value())}
         if not ok:
             raise ValueError("every arm diverged")
-        return min(ok, key=ok.get)
+        return min(ok, key=lambda k: ok[k])
 
     def table(self) -> str:
         name = {"eval": "eval", "tail": "tail loss", "final": "final loss", "mean": "mean loss"}[self.metric]
@@ -216,22 +216,22 @@ def _seeding(seed: int | None, changes):
         return {"fn": reseed}
     if callable(changes):
 
-        def fn(model, opt, _c=changes):
+        def wrapped(model, opt, _c=changes):
             reseed(model, opt)
             _c(model, opt)
 
-        fn.__name__ = getattr(changes, "__name__", "fn")
-        return fn
+        wrapped.__name__ = getattr(changes, "__name__", "fn")
+        return wrapped
     changes = dict(changes)
     inner = changes.get("fn")
 
-    def fn(model, opt, _i=inner):
+    def with_seed(model, opt, _i=inner):
         reseed(model, opt)
         if _i is not None:
             _i(model, opt)
 
-    fn.__name__ = getattr(inner, "__name__", "seed") if inner else "seed"
-    changes["fn"] = fn
+    with_seed.__name__ = getattr(inner, "__name__", "seed") if inner else "seed"
+    changes["fn"] = with_seed
     return changes
 
 

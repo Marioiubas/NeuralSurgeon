@@ -22,7 +22,7 @@ neuralsurgeon = "neuralsurgeon.cli:main"
 include = ["neuralsurgeon*"]
 
 [tool.setuptools.package-data]
-neuralsurgeon = ["ui_dist/**/*"]
+neuralsurgeon = ["ui_dist/**/*", "py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -46,3 +46,11 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["B007", "RUF059"]
 "benchmarks/*" = ["E702"]
+
+[tool.mypy]
+python_version = "3.10"
+packages = ["neuralsurgeon"]
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true
