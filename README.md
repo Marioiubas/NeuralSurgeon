@@ -12,7 +12,8 @@ with inspect(model, optimizer=opt):
 ```
 [neuralsurgeon] step 21: eval mode during training {'module': '<root>'}
 [neuralsurgeon] run 'my-run': 300 steps
-  ✖ [error] Optimizer steps run while the model is in eval mode  (step 21, <root>)
+  ✖ [error] Optimizer steps run while the model is in eval mode  (step 21, <root>)  [eval_mode_during_training]
+      At step 21 (279 steps in total), '<root>' was in eval mode during optimizer.step().
       try: Call model.train() at the start of each training epoch/iteration
 [neuralsurgeon] inspect it with:  neuralsurgeon open runs
 ```

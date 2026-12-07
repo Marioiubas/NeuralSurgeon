@@ -9,6 +9,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - The UI server requires a token (printed URL, cookie, `Authorization: Token …` header). `--token`, `$NEURALSURGEON_TOKEN` and `--no-token` control it. See [SECURITY.md](SECURITY.md).
 
 ### Added
+- Terminal findings are actionable: each shows its detector id and a one-sentence summary; findings with a suggested intervention print the ready-to-paste `neuralsurgeon surgery …` command; warnings end with an `expect=[...]` hint for intended ones.
 - Crash-safe artifacts: snapshots, the black box, the scheduler/scaler sidecar and `findings.json` are written to a temporary file and renamed, so a killed run never leaves a truncated one. A torn last line in `events.jsonl` is skipped with a warning; `load_snapshot(state=...)` falls back to the newest snapshot whose sidecar was written.
 - Run format checks: a run from a newer NeuralSurgeon raises `UnsupportedFormatError`; a statistic missing from an older run reads as NaN. The format is documented in `docs/FORMAT.md`.
 - Strict zoo scoring (`neuralsurgeon.zoo.diagnose`): the expected detector must rank first, other warnings must be declared side effects of the bug (`also=`), and a crashed detector fails the case. `neuralsurgeon zoo` reports bugs caught and healthy controls clean separately. New controls `healthy_regression` (MSE settling at ln 2) and `healthy_tiny_decoder` (causal transformer, AdamW, warmup).
@@ -38,6 +39,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - `frac_zero` is computed only for activations and parameter gradients, the kinds that show it. Weights, updates, Adam state and activation gradients skip the `count_nonzero` and read NaN. `standard` steps are about 8–11% faster on CPU ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
 
 ### Fixed
+- `neuralsurgeon surgery RUN op module=3` keeps the module name a string, so numbered `nn.Sequential` children can be targeted from the CLI.
 - Distributed: a rank that cannot find rank 0's session (rank 0 not recording, or the ranks opened different numbers of sessions) now warns and logs a `distributed` event instead of silently recording alone. The writer's pending-bytes counter is updated under a lock.
 - `loss_at_chance` no longer fires on regression or binary losses that happen to settle near ln(outputs).
 - `activation_growth` treated the logits as a hidden layer when another head ran after them; layers shaped like the model output are now skipped as logits too.

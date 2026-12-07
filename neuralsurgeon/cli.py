@@ -25,7 +25,7 @@ def _cmd_analyze(a):
     if a.json:
         print(json.dumps(findings, indent=1))
     else:
-        print(format_findings(findings, header=f"{a.run}:"))
+        print(format_findings(findings, header=f"{a.run}:", run=a.run))
     return _exit_code(findings, a.fail_on)
 
 
@@ -123,7 +123,9 @@ def _cmd_check(a):
         return 2
     s.close(crashed)
     findings = analyze(s.path)
-    print(format_findings(findings, header=f"[neuralsurgeon check] {a.script}: {s.step_idx} steps recorded"))
+    print(
+        format_findings(findings, header=f"[neuralsurgeon check] {a.script}: {s.step_idx} steps recorded", run=s.path)
+    )
     if crashed is not None:
         print(f"[neuralsurgeon check] the script raised {crashed!r}", file=sys.stderr)
     del torch

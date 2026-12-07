@@ -88,3 +88,30 @@ def test_version_and_one_line_errors(tmp_path, capsys, monkeypatch):
     monkeypatch.setenv("NEURALSURGEON_DEBUG", "1")
     with pytest.raises(FileNotFoundError):
         main(["analyze", str(tmp_path / "missing")])
+
+
+def test_findings_text_is_actionable():
+    from neuralsurgeon.analysis import format_findings, surgery_command
+
+    f = {
+        "detector": "update_ratio",
+        "severity": "warning",
+        "title": "Updates are too large",
+        "summary": "Update/weight ratio is 0.3. That is far above 1e-3.",
+        "step": 12,
+        "location": "fc.weight",
+        "fixes": ["Lower the learning rate"],
+        "actions": [{"label": "x", "command": {"op": "lr_scale", "value": 0.1, "params": ["fc.weight", "b"]}}],
+    }
+    text = format_findings([f], run="runs/my run")
+    assert "[update_ratio]" in text and "Update/weight ratio is 0.3." in text and "far above" not in text
+    assert "live: neuralsurgeon surgery 'runs/my run' lr_scale value=0.1 params=fc.weight,b" in text
+    assert "expect=['update_ratio']" in text
+    assert "live:" not in format_findings([f])  # no run path, no command
+    assert surgery_command("r", {"op": "fp32", "module": "a b"}) == "neuralsurgeon surgery r fp32 'module=a b'"
+
+
+def test_surgery_args_keep_module_names_as_strings():
+    from neuralsurgeon.surgery import parse_args
+
+    assert parse_args(["module=3", "value=0.1", "params=a,b"]) == {"module": "3", "value": 0.1, "params": ["a", "b"]}

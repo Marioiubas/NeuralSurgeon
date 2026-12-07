@@ -1164,13 +1164,40 @@ def _jd(o):
 _ICON = {"error": "✖", "warning": "⚠", "info": "ℹ"}
 
 
-def format_findings(findings: list[dict], header: str | None = None) -> str:
+def surgery_command(run: str | Path, command: dict) -> str:
+    """The ``neuralsurgeon surgery`` command line for a finding's action."""
+    import shlex
+
+    parts = ["neuralsurgeon", "surgery", str(run), str(command["op"])]
+    for k, v in command.items():
+        if k == "op":
+            continue
+        if isinstance(v, (list, tuple)) and k in ("params", "groups"):
+            v = ",".join(map(str, v))
+        elif not isinstance(v, str):
+            v = json.dumps(v)
+        parts.append(f"{k}={v}")
+    return " ".join(shlex.quote(p) for p in parts)
+
+
+def _first_sentence(text: str, limit: int = 160) -> str:
+    text = " ".join(text.split())
+    end = text.find(". ")
+    if end != -1:
+        text = text[: end + 1]
+    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+
+
+def format_findings(findings: list[dict], header: str | None = None, run: str | Path | None = None) -> str:
+    """Findings as terminal text: what, where, the detector id, one fix, and,
+    given the run's path, the surgery command for each suggested action."""
     lines = []
     if header:
         lines.append(header)
     if not findings:
         lines.append("  ✔ no problems found")
         return "\n".join(lines)
+    flagged = []
     for f in findings:
         where = []
         if f.get("step") is not None:
@@ -1180,7 +1207,20 @@ def format_findings(findings: list[dict], header: str | None = None) -> str:
         lines.append(
             f"  {_ICON.get(f['severity'], '-')} [{f['severity']}] {f['title']}"
             + (f"  ({', '.join(where)})" if where else "")
+            + f"  [{f['detector']}]"
         )
+        if f.get("summary"):
+            lines.append(f"      {_first_sentence(f['summary'])}")
         if f.get("fixes"):
             lines.append(f"      try: {f['fixes'][0]}")
+        if run is not None:
+            for act in f.get("actions") or []:
+                lines.append(f"      live: {surgery_command(run, act['command'])}")
+        if f["severity"] == "warning" and f["detector"] not in flagged:
+            flagged.append(f["detector"])
+    if flagged:
+        lines.append(
+            "  If a warning is intended (a test, a known quirk), pass "
+            f"expect={flagged!r} to inspect() to mark it expected."
+        )
     return "\n".join(lines)

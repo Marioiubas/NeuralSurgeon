@@ -443,7 +443,11 @@ class Session:
 
             findings = analyze(self.path)
             if self.verbose:
-                print(format_findings(findings, header=f"[neuralsurgeon] run '{self.name}': {self.step_idx} steps"))
+                print(
+                    format_findings(
+                        findings, header=f"[neuralsurgeon] run '{self.name}': {self.step_idx} steps", run=self.path
+                    )
+                )
                 print(f"[neuralsurgeon] inspect it with:  neuralsurgeon open {self.path.parent}")
 
     def _meta(self, status: str, exc: BaseException | None = None) -> dict:

@@ -942,6 +942,9 @@ def parse_args(items: list[str]) -> dict:
         if k in ("params", "groups"):
             out[k] = [x for x in v.split(",") if x]
             continue
+        if k == "module":  # module names like "3" (nn.Sequential) stay strings
+            out[k] = v
+            continue
         try:
             out[k] = json.loads(v)
         except ValueError:
