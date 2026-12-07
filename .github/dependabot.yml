@@ -4,6 +4,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
   - package-ecosystem: pip
     directory: /
     schedule:
@@ -13,4 +16,12 @@ updates:
     directory: /ui
     schedule:
       interval: monthly
-    open-pull-requests-limit: 5
+    # One PR for minor and patch updates. Major versions of the UI toolchain
+    # (React, Vite, TypeScript) need a hand migration, so they are not proposed.
+    groups:
+      ui:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
