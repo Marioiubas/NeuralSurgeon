@@ -72,6 +72,7 @@ export interface LiveInfo {
   step: number;
   age_s: number;
   stop_requested: boolean;
+  paused?: boolean;
   active: { id: string; op: string; args: Record<string, unknown>; step: number; message: string }[];
   history: SurgeryResult[];
 }
@@ -101,6 +102,8 @@ async function get<T>(path: string, params: Record<string, string | number | und
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) if (v !== undefined) q.set(k, String(v));
   const r = await fetch(`${path}?${q}`);
+  if (r.status === 401)
+    throw new Error("Not signed in: open the URL that `neuralsurgeon open` printed (it ends in ?token=...).");
   if (!r.ok) throw new Error(`${path}: ${r.status} ${await r.text()}`);
   return r.json();
 }

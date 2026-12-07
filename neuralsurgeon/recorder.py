@@ -7,6 +7,7 @@ import contextlib
 import os
 import re
 import sys
+import threading
 import time
 import weakref
 from datetime import datetime
@@ -18,9 +19,22 @@ import torch
 from torch import nn
 
 from . import _stats as S
-from .store import FORMAT_VERSION, RunWriter
+from .store import FORMAT_VERSION, RunWriter, capture_rng_state
 
-_ACTIVE: "Session | None" = None
+# Open sessions. Each thread has its own stack of the sessions it started, so
+# loss capture and ns.log() go to the right session when sessions are nested
+# or run in different threads; one shared patch of Tensor.backward serves all.
+_OPEN: list["Session"] = []
+_LOCAL = threading.local()
+_PATCH_LOCK = threading.Lock()
+_ORIG_BACKWARD = None
+
+
+def _thread_stack() -> list:
+    st = getattr(_LOCAL, "stack", None)
+    if st is None:
+        st = _LOCAL.stack = []
+    return st
 
 
 class NonFiniteError(RuntimeError):
@@ -28,7 +42,10 @@ class NonFiniteError(RuntimeError):
 
 
 def current() -> "Session | None":
-    return _ACTIVE
+    st = _thread_stack()
+    if st:
+        return st[-1]
+    return _OPEN[-1] if _OPEN else None
 
 
 def _first_tensor(out: Any) -> torch.Tensor | None:
@@ -60,6 +77,20 @@ def _slug(s: str) -> str:
     return re.sub(r"[^A-Za-z0-9_.-]+", "-", s).strip("-") or "run"
 
 
+# Capture profiles. Explicit arguments override them.
+PROFILES = {
+    # monitoring for long runs: statistics every 10th step, no activation gradients
+    "light": dict(stats_every=10, capture=("act", "grad", "weight", "update", "opt"),
+                  hist_every=500, weight_every=10, update_every=10, exact_nonfinite=False),
+    # debugging (the default): everything, every step; weights/updates every 10th
+    "standard": dict(stats_every=1, capture=("act", "act_grad", "grad", "weight", "update", "opt"),
+                     hist_every=50, weight_every=10, update_every=10, exact_nonfinite=False),
+    # forensics: everything every step, histograms included, exact NaN counts
+    "full": dict(stats_every=1, capture=("act", "act_grad", "grad", "weight", "update", "opt"),
+                 hist_every=1, weight_every=1, update_every=1, exact_nonfinite=True),
+}
+
+
 class Session:
     """Instruments one model (and its optimizer) and records a run.
 
@@ -73,17 +104,18 @@ class Session:
         *,
         run: str | None = None,
         runs_dir: str | os.PathLike | None = None,
-        stats_every: int = 1,
-        capture: Iterable[str] = ("act", "act_grad", "grad", "weight", "update", "opt"),
-        hist_every: int = 50,
-        weight_every: int = 10,
-        update_every: int = 10,
+        profile: str = "standard",
+        stats_every: int | None = None,
+        capture: Iterable[str] | None = None,
+        hist_every: int | None = None,
+        weight_every: int | None = None,
+        update_every: int | None = None,
         flush_every: int = 200,
         max_steps: int | None = None,
         start_step: int = 0,
         meta: dict | None = None,
         halt_on_nonfinite: bool = False,
-        exact_nonfinite: bool = False,
+        exact_nonfinite: bool | None = None,
         analyze: bool = True,
         verbose: bool = True,
         config: dict | None = None,
@@ -92,7 +124,19 @@ class Session:
         keep_snapshots: int = 3,
         control: bool = True,
         stop_raises: bool = True,
+        state: dict | None = None,
+        expect: Iterable[str] = (),
     ):
+        if profile not in PROFILES:
+            raise ValueError(f"profile must be one of {', '.join(PROFILES)}")
+        prof = PROFILES[profile]
+        self.profile = profile
+        stats_every = prof["stats_every"] if stats_every is None else stats_every
+        capture = prof["capture"] if capture is None else capture
+        hist_every = prof["hist_every"] if hist_every is None else hist_every
+        weight_every = prof["weight_every"] if weight_every is None else weight_every
+        update_every = prof["update_every"] if update_every is None else update_every
+        exact_nonfinite = prof["exact_nonfinite"] if exact_nonfinite is None else exact_nonfinite
         self.model = model
         if optimizer is None:
             self.optimizers: list[torch.optim.Optimizer] = []
@@ -132,6 +176,9 @@ class Session:
         self.step_idx = start_step
         self.start_step = start_step
         self.extra_meta = dict(meta or {})
+        # detectors whose findings are intended here (e.g. repeated_batch when
+        # overfitting one batch on purpose): reported as info, not warnings
+        self.expect = sorted(set([expect] if isinstance(expect, str) else expect))
         self._writer: RunWriter | None = None
         self._handles: list[Any] = []
         self._tensor_ids: dict[tuple[str, str], int] = {}
@@ -148,9 +195,13 @@ class Session:
         self._t0 = 0.0
         self._closed = False
         self._bwd_loss = None
-        self._orig_backward = None
 
         self.control = control
+        # other stateful objects saved in snapshots: {"scheduler": sched, "scaler": scaler, ...}
+        self.extra_state = dict(state or {})
+        for k, obj in self.extra_state.items():
+            if not (hasattr(obj, "state_dict") and hasattr(obj, "load_state_dict")):
+                raise TypeError(f"state[{k!r}] needs state_dict() and load_state_dict()")
         self.flush_every = flush_every
         self.stop_raises = stop_raises
         self.surgeon = None
@@ -160,7 +211,6 @@ class Session:
 
     # ------------------------------------------------------------------ setup
     def start(self) -> "Session":
-        global _ACTIVE
         self._writer = RunWriter(self.path, flush_every=self.flush_every, on_flush=self._write_live_meta)
         self._t0 = time.time()
         from .surgery import Surgeon
@@ -201,27 +251,31 @@ class Session:
         self._patch_backward()
         self._write_live_meta()
         self.surgeon.boundary(self.step_idx)  # commands sent before training started
-        _ACTIVE = self
+        _OPEN.append(self)
+        _thread_stack().append(self)
         if self.verbose:
             print(f"[neuralsurgeon] recording run '{self.name}' -> {self.path}")
         return self
 
     def close(self, exc: BaseException | None = None) -> None:
-        global _ACTIVE
         if self._closed:
             return
         self._closed = True
         if self._pending or self._scalars_pending:
             self._end_step()  # partial step (forward without optimizer step)
         self._unpatch_backward()
+        self._flush_extra_state()
         if self.surgeon is not None:
             self.surgeon.close()
         for h in self._handles:
             with contextlib.suppress(Exception):
                 h.remove()
         self._handles.clear()
-        if _ACTIVE is self:
-            _ACTIVE = None
+        if self in _OPEN:
+            _OPEN.remove(self)
+        for st in (_thread_stack(), getattr(self, "_start_stack", [])):
+            if self in st:
+                st.remove(self)
         w = self._writer
         assert w is not None
         for type_, f in self._flags.items():
@@ -258,7 +312,10 @@ class Session:
             "status": status,
             "error": repr(exc) if exc is not None else None,
             "hist_every": self.hist_every,
+            "profile": self.profile,
+            "expect": self.expect,
             "pid": os.getpid(),
+            "dropped_records": dict(self._writer.dropped) if self._writer is not None else None,
         }
 
     def _write_live_meta(self) -> None:
@@ -381,7 +438,7 @@ class Session:
         def hook(grad):
             if self._first_backward:
                 self._first_backward = False
-                if self.step_idx > 0 and p.grad is not None:
+                if self.step_idx > 0 and p.grad is not None and self.step_idx % self.stats_every == 0:
                     t0 = time.perf_counter()
                     if bool(p.grad.detach().abs().max() > 0):
                         self._flag("grads_not_cleared", param=self._param_name.get(id(p), "?"))
@@ -439,6 +496,7 @@ class Session:
     def _collect_grads(self, opt):
         t0 = time.perf_counter()
         self._is_primary(opt)
+        self._flush_extra_state()
         if self.surgeon is not None:
             self.surgeon.before_step(opt)
         model = self.model
@@ -458,7 +516,7 @@ class Session:
         sq = None
         on = self.step_idx % self.stats_every == 0
         want = on and "grad" in self.capture
-        track_update = on and "update" in self.capture and self.step_idx % self.update_every == 0
+        track_update = "update" in self.capture and self.step_idx % (self.update_every * self.stats_every) == 0
         for g in opt.param_groups:
             for p in g["params"]:
                 name = self._param_name.get(id(p))
@@ -609,28 +667,34 @@ class Session:
     # tensor that .backward() is called on is taken as the loss (averaged over
     # micro-batches) unless the user logs one with ns.log(loss=...).
     def _patch_backward(self) -> None:
-        orig = torch.Tensor.backward
-        session = self
-
-        def backward(tensor, *args, **kwargs):
-            if session is _ACTIVE and tensor.numel() == 1 and tensor.is_floating_point():
-                v = tensor.detach().float().reshape(())
-                acc = session._bwd_loss
-                session._bwd_loss = (v, 1) if acc is None else (acc[0] + v, acc[1] + 1)
-            return orig(tensor, *args, **kwargs)
-
-        self._orig_backward = orig
+        global _ORIG_BACKWARD
         self._bwd_loss = None
-        torch.Tensor.backward = backward
+        self._start_stack = _thread_stack()
+        with _PATCH_LOCK:
+            if _ORIG_BACKWARD is None:
+                _ORIG_BACKWARD = torch.Tensor.backward
+                torch.Tensor.backward = _backward
 
     def _unpatch_backward(self) -> None:
-        if getattr(self, "_orig_backward", None) is not None:
-            torch.Tensor.backward = self._orig_backward
-            self._orig_backward = None
+        global _ORIG_BACKWARD
+        with _PATCH_LOCK:
+            others = [s for s in _OPEN if s is not self]
+            if not others and _ORIG_BACKWARD is not None:
+                if torch.Tensor.backward is _backward:
+                    torch.Tensor.backward = _ORIG_BACKWARD
+                _ORIG_BACKWARD = None
+
+    def _record_backward(self, tensor: torch.Tensor) -> None:
+        v = tensor.detach().float().reshape(())
+        acc = self._bwd_loss
+        self._bwd_loss = (v, 1) if acc is None else (acc[0] + v, acc[1] + 1)
 
     def _root_pre_hook(self, module, args, kwargs):
         if self.blackbox_steps:
-            self._blackbox.append((self.step_idx, args, kwargs))
+            # References, not copies (a copy per step would cost memory traffic on every
+            # step). Version counters tell, at dump time, whether a tensor was modified
+            # in place after the forward pass (reused input buffers).
+            self._blackbox.append((self.step_idx, args, kwargs, _versions((args, kwargs))))
         if "act" not in self.capture or not self._recording():
             return None
         x = _first_tensor(args) if args else None
@@ -652,21 +716,25 @@ class Session:
                 if isinstance(o, torch.Tensor):
                     return o.detach().cpu()
                 if isinstance(o, (list, tuple)):
-                    return type(o)(cpu(x) for x in o)
+                    return [cpu(x) for x in o] if not isinstance(o, tuple) else tuple(cpu(x) for x in o)
                 if isinstance(o, dict):
-                    return {k: cpu(v) for k, v in o.items()}
-                return o
+                    return {str(k): cpu(v) for k, v in o.items()}
+                if o is None or isinstance(o, (bool, int, float, str)):
+                    return o
+                return f"<{type(o).__name__}: not saved> {repr(o)[:200]}"  # keep the file safely loadable
 
             d = self.path / "blackbox"
             d.mkdir(exist_ok=True)
             f = d / f"nonfinite-step-{step:07d}.pt"
             torch.save({"step": step, "where": where,
-                        "batches": [{"step": s, "args": cpu(a), "kwargs": cpu(k)} for s, a, k in self._blackbox],
+                        "batches": [{"step": s, "args": cpu(a), "kwargs": cpu(k),
+                                     "modified_after_capture": _versions((a, k)) != v}
+                                    for s, a, k, v in self._blackbox],
                         "snapshot": str(self._snapshots[-1].name) if self._snapshots else None}, f)
             self._writer.add_event(step, "blackbox", file=f"blackbox/{f.name}",
-                                   steps=[s for s, _, _ in self._blackbox])
+                                   steps=[s for s, *_ in self._blackbox])
             if self.verbose:
-                print(f"[neuralsurgeon] black box: inputs of steps {[s for s, _, _ in self._blackbox]} saved to {f}")
+                print(f"[neuralsurgeon] black box: inputs of steps {[s for s, *_ in self._blackbox]} saved to {f}")
         except Exception as e:  # never break training for the black box
             if self.verbose:
                 print(f"[neuralsurgeon] could not write black box: {e!r}")
@@ -681,25 +749,33 @@ class Session:
             "step": step,
             "model": self.model.state_dict(),
             "optimizers": [o.state_dict() for o in self.optimizers],
-            "rng": {"torch": torch.get_rng_state(),
-                    "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None},
+            "rng": capture_rng_state(),
         }
-        try:
-            import random
-
-            state["rng"]["python"] = random.getstate()
-            state["rng"]["numpy"] = np.random.get_state()
-        except Exception:
-            pass
         torch.save(state, f)
+        # Schedulers and AMP scalers are usually stepped right *after*
+        # optimizer.step(), which is where this runs. Their state is written
+        # just before the next optimizer step (or at close) instead.
+        self._flush_extra_state()
+        if self.extra_state:
+            self._pending_extra = (step, d / f"state-{step:07d}.pt")
         self._snapshots.append(f)
         while len(self._snapshots) > self.keep_snapshots:
             old = self._snapshots.pop(0)
             with contextlib.suppress(OSError):
                 old.unlink()
+                old.with_name(old.name.replace("step-", "state-")).unlink()
         if self._writer is not None:
             self._writer.add_event(step, "snapshot", file=f"snapshots/{f.name}")
         return f
+
+    def _flush_extra_state(self) -> None:
+        pending = getattr(self, "_pending_extra", None)
+        if pending is None:
+            return
+        self._pending_extra = None
+        step, f = pending
+        if f.with_name(f.name.replace("state-", "step-")).exists():
+            torch.save({"step": step, "state": {k: o.state_dict() for k, o in self.extra_state.items()}}, f)
 
     def _finalize_tensor_order(self) -> None:
         for info in self._tensor_info:
@@ -710,6 +786,34 @@ class Session:
                 # parameter of a non-leaf module: place it at its first child's position
                 cands = [o for n, o in self._fwd_order.items() if n.startswith(mod + ".")] if mod else []
                 info["order"] = min(cands) if cands else 10**6
+
+
+def _backward(tensor, *args, **kwargs):
+    """Tensor.backward while sessions are open: note scalar losses."""
+    if tensor.numel() == 1 and tensor.is_floating_point():
+        s = current()
+        if s is not None and not s._closed:
+            s._record_backward(tensor)
+    return _ORIG_BACKWARD(tensor, *args, **kwargs)
+
+
+def _versions(o) -> tuple:
+    out = []
+
+    def walk(x):
+        if isinstance(x, torch.Tensor):
+            try:
+                out.append(x._version)
+            except RuntimeError:  # inference tensors have no version counter
+                out.append(-1)
+        elif isinstance(x, (list, tuple)):
+            for y in x:
+                walk(y)
+        elif isinstance(x, dict):
+            for y in x.values():
+                walk(y)
+    walk(o)
+    return tuple(out)
 
 
 class _MaxStepsReached(Exception):
@@ -754,11 +858,13 @@ def inspect(
 
 def log(**values: float | torch.Tensor) -> None:
     """Log scalars into the active session (no-op when none is active)."""
-    if _ACTIVE is not None:
-        _ACTIVE.log(**values)
+    s = current()
+    if s is not None:
+        s.log(**values)
 
 
 def step() -> None:
     """End a step of the active session manually."""
-    if _ACTIVE is not None:
-        _ACTIVE.step()
+    s = current()
+    if s is not None:
+        s.step()

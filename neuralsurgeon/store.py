@@ -43,8 +43,13 @@ class RunWriter:
     """Buffers rows and writes Parquet parts from a background thread."""
 
     def __init__(self, path: str | os.PathLike, flush_every: int = 200, flush_secs: float = 5.0,
-                 on_flush=None):
+                 on_flush=None, max_pending_bytes: int = 256 * 2**20):
         self.path = Path(path)
+        # Never block training on a slow disk, and never grow without bound:
+        # past max_pending_bytes of unwritten data, batches are dropped and counted.
+        self.max_pending_bytes = max_pending_bytes
+        self.pending_bytes = 0
+        self.dropped = {"batches": 0, "steps": 0, "bytes": 0}
         self.flush_secs = flush_secs
         self.on_flush = on_flush
         self._last_flush = time.time()
@@ -110,8 +115,20 @@ class RunWriter:
             self._stats_steps, self._stats_tensors, self._stats_values = [], [], []
             self._hist, self._scalars = [], []
             self._part += 1
+            nsteps = self._pending_steps
             self._pending_steps = 0
-        self._q.put(batch)
+        size = (sum(a.nbytes for a in batch[0]) + sum(a.nbytes for a in batch[1])
+                + sum(a.nbytes for a in batch[2]) + sum(h[2].nbytes + 8 for h in batch[3])
+                + 32 * len(batch[4]))
+        if self.pending_bytes + size > self.max_pending_bytes and size > 0:
+            self.dropped["batches"] += 1
+            self.dropped["steps"] += nsteps
+            self.dropped["bytes"] += size
+            last = int(batch[0][-1][0]) if batch[0] else -1
+            self.add_event(last, "dropped_records", **self.dropped)
+            return
+        self.pending_bytes += size
+        self._q.put((batch, size))
 
     def close(self) -> None:
         self.flush()
@@ -124,10 +141,13 @@ class RunWriter:
             item = self._q.get()
             if item is None:
                 return
+            batch, size = item
             try:
-                self._write_batch(*item)
+                self._write_batch(*batch)
             except Exception as e:  # never take the training loop down
                 print(f"[neuralsurgeon] failed to write data: {e!r}")
+            finally:
+                self.pending_bytes -= size
 
     @staticmethod
     def _write(table, path: Path) -> None:
@@ -162,6 +182,61 @@ class RunWriter:
                 }
             )
             self._write(t, self.path / "scalars" / name)
+
+
+class UntrustedFileError(RuntimeError):
+    pass
+
+
+def safe_load(path, trust: bool = False):
+    """torch.load restricted to tensors and plain containers.
+
+    A full unpickle can run arbitrary code from a malicious file, so it needs
+    ``trust=True``: only for files you (or software you trust) wrote."""
+    import pickle
+
+    import torch
+
+    try:
+        return torch.load(path, map_location="cpu", weights_only=True)
+    except pickle.UnpicklingError as e:
+        if not trust:
+            raise UntrustedFileError(
+                f"{path} contains Python objects other than tensors and plain containers. Loading it "
+                "would run code stored in the file. If you created it (or trust its source), pass "
+                f"trust=True (CLI: --trust). Details: {str(e).splitlines()[0]}") from None
+        return torch.load(path, map_location="cpu", weights_only=False)
+
+
+def capture_rng_state() -> dict:
+    """RNG state of torch, CUDA, Python and NumPy, as tensors and plain values."""
+    import random
+
+    import torch
+
+    rng = {"torch": torch.get_rng_state(),
+           "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
+           "python": random.getstate()}
+    name, keys, pos, has_gauss, cached = np.random.get_state()
+    rng["numpy"] = (name, torch.from_numpy(keys.astype(np.int64)), int(pos), int(has_gauss), float(cached))
+    return rng
+
+
+def restore_rng_state(rng: dict) -> None:
+    import random
+
+    import torch
+
+    torch.set_rng_state(rng["torch"])
+    if rng.get("cuda") is not None and torch.cuda.is_available():
+        torch.cuda.set_rng_state_all(rng["cuda"])
+    if rng.get("python") is not None:
+        v, internal, gauss = rng["python"]
+        random.setstate((v, tuple(internal), gauss))
+    if rng.get("numpy") is not None:
+        name, keys, pos, has_gauss, cached = rng["numpy"]
+        keys = keys.numpy() if hasattr(keys, "numpy") else np.asarray(keys)
+        np.random.set_state((name, keys.astype(np.uint32), int(pos), int(has_gauss), float(cached)))
 
 
 def _json_default(o: Any) -> Any:
@@ -355,35 +430,44 @@ class Run:
         cand = [s for s in steps if step is None or s <= step]
         return self.path / "snapshots" / f"step-{(cand[-1] if cand else steps[0]):07d}.pt"
 
-    def load_snapshot(self, step: int | None = None, model=None, optimizers=None, restore_rng: bool = True) -> dict:
+    def load_snapshot(self, step: int | None = None, model=None, optimizers=None, restore_rng: bool = True,
+                      state: dict | None = None, trust: bool = False) -> dict:
         """Load the snapshot at `step` (or the latest one at or before it) into
-        `model` / `optimizers`. Returns the raw snapshot dict."""
-        import torch
+        `model` / `optimizers` / the objects in `state` (schedulers, AMP
+        scalers, anything with ``load_state_dict``). Returns the raw snapshot.
 
+        Snapshots load with ``torch.load(weights_only=True)``; ``trust=True``
+        allows full unpickling, for snapshots written by older versions."""
         steps = self.snapshots()
         if not steps:
             raise FileNotFoundError(f"no snapshots in {self.path} (pass snapshot_every= to inspect())")
         cand = [s for s in steps if step is None or s <= step]
         s = cand[-1] if cand else steps[0]
-        snap = torch.load(self.path / "snapshots" / f"step-{s:07d}.pt", weights_only=False)
+        snap = safe_load(self.path / "snapshots" / f"step-{s:07d}.pt", trust=trust)
         if model is not None:
             model.load_state_dict(snap["model"])
         if optimizers is not None:
             opts = optimizers if isinstance(optimizers, (list, tuple)) else [optimizers]
             for o, st in zip(opts, snap["optimizers"]):
                 o.load_state_dict(st)
+        if state:
+            saved = snap.get("state") or {}
+            sf = self.path / "snapshots" / f"state-{s:07d}.pt"
+            if sf.exists():
+                saved = {**saved, **safe_load(sf, trust=trust)["state"]}
+            missing = [k for k in state if k not in saved]
+            if missing:
+                raise KeyError(f"snapshot step {s} has no state for {missing} (saved: {sorted(saved)})")
+            for k, obj in state.items():
+                obj.load_state_dict(saved[k])
         if restore_rng:
-            torch.set_rng_state(snap["rng"]["torch"])
-            if snap["rng"].get("cuda") is not None and torch.cuda.is_available():
-                torch.cuda.set_rng_state_all(snap["rng"]["cuda"])
+            restore_rng_state(snap["rng"])
         return snap
 
-    def blackbox(self) -> dict | None:
+    def blackbox(self, trust: bool = False) -> dict | None:
         """The inputs saved when the run first went non-finite, if any."""
-        import torch
-
         files = sorted((self.path / "blackbox").glob("*.pt")) if (self.path / "blackbox").exists() else []
-        return torch.load(files[0], weights_only=False) if files else None
+        return safe_load(files[0], trust=trust) if files else None
 
     def findings(self) -> list[dict]:
         f = self.path / "findings.json"

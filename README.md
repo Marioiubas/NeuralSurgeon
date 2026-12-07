@@ -67,7 +67,7 @@ def residual_growth(run):
 
 ## The bug zoo
 
-`neuralsurgeon zoo` runs small training scripts with deliberately planted bugs and checks that each one is diagnosed. The healthy script must produce no warnings. The test suite runs the zoo too.
+`neuralsurgeon zoo` runs small training scripts with deliberately planted bugs and checks that each one is diagnosed. It also runs **healthy controls**: correct loops that use patterns a careless detector would flag (gradient accumulation, frozen parameters, a loss that legitimately goes negative, warmup and cosine decay with dropout). These must produce no warnings. The test suite runs the zoo too.
 
 ```
 PASS  healthy              expected=nothing
@@ -82,14 +82,21 @@ PASS  shuffled_labels      expected=loss_at_chance
 PASS  repeated_batch       expected=repeated_batch
 PASS  flipped_loss_sign    expected=loss_sign
 PASS  fp16_unscaled_inputs expected=precision_headroom
+PASS  healthy_grad_accum   expected=nothing
+PASS  healthy_frozen_backbone expected=nothing
+PASS  healthy_negative_loss expected=nothing
+PASS  healthy_warmup_cosine expected=nothing
+PASS  intended_overfit_one_batch expected=nothing
 
-12/12 bugs diagnosed correctly
+17/17 cases diagnosed correctly (bugs caught, healthy controls left alone)
 ```
+
+When a pattern is intended, declare it: `inspect(..., expect=["repeated_batch"])` (for example, when overfitting one batch on purpose) reports that detector's findings as info, marked "(expected)", instead of warnings. The zoo is small and synthetic: passing it shows the detectors work on clear cases, not that they have no false positives on real models.
 
 ## Command line
 
 ```bash
-neuralsurgeon open runs                       # UI at http://127.0.0.1:7777
+neuralsurgeon open runs                       # prints http://127.0.0.1:7777/?token=... (open that URL)
 neuralsurgeon analyze runs/my-run             # print findings (--json, --fail-on error)
 neuralsurgeon check train.py --steps 200      # CI: run any script N steps, exit 1 on findings
 neuralsurgeon check train.py -- --lr 0.1      # arguments after -- go to the script
@@ -103,6 +110,8 @@ neuralsurgeon ls runs
 
 `check` needs no changes to the script. It attaches at the first `optimizer.step()` by finding the module that owns the optimizer's parameters.
 
+The UI server only answers requests that carry its token, which `open` prints as part of the URL (as Jupyter does). That keeps other users on a shared machine out. `--token` sets it, `--no-token` turns it off. Files that need more than `weights_only` loading are refused unless you pass `--trust`. See [SECURITY.md](SECURITY.md).
+
 ## Integrations
 
 ```python
@@ -115,7 +124,7 @@ from neuralsurgeon.integrations.huggingface import NeuralSurgeonCallback
 trainer = Trainer(model=model, args=args, train_dataset=ds, callbacks=[NeuralSurgeonCallback()])
 ```
 
-Runs go to `<default_root_dir or output_dir>/neuralsurgeon`. Both callbacks pass their keyword arguments to `inspect()`. Only rank 0 records.
+Runs go to `<default_root_dir or output_dir>/neuralsurgeon`. Both callbacks pass their keyword arguments to `inspect()` (for example `NeuralSurgeonCallback(profile="light")`). Only rank 0 records.
 
 ## Black box and snapshots
 
@@ -127,6 +136,11 @@ bb = run.blackbox()                    # {"step", "where", "batches": [{"step", 
 run.snapshots()                        # [1000, 2000, 3000]
 run.load_snapshot(2500, model=model, optimizers=opt)   # loads step 2000 + RNG state
 ```
+
+- **Schedulers and scalers:** pass `inspect(..., state={"sched": scheduler, "scaler": scaler})` so snapshots include LR schedulers, AMP grad scalers and anything else with `state_dict()`. Pass the same dict to `load_snapshot(state=...)` or `Replay(state=...)`.
+- **RNG:** snapshots restore torch (CPU and CUDA), Python `random` and NumPy.
+- **Safe loading:** snapshots and black boxes load with `weights_only=True`. The black box stores non-tensor inputs as their `repr`, so it loads safely too. A file that needs full unpickling raises `UntrustedFileError` unless you pass `trust=True`.
+- **Black box references:** the black box keeps references to the inputs, not copies. An input changed in place after the forward pass is flagged `modified_after_capture` in the dump.
 
 ## Time travel: replay, bisect, what-if
 
@@ -147,7 +161,38 @@ clip = rp.run(bad.last_good_snapshot + 1, bad.step + 50, changes={"clip_grad_nor
 print(ns.timetravel.compare(fix, clip))
 ```
 
+- **Bisect** reports more than a step: `reproduced` (the replay hit the recorded failure), `monotone` (no snapshot after the first bad one looked healthy again), the `interval` it narrowed down, and notes. If the failure doesn't reproduce, it says so; it doesn't guess.
+- **Verify** checks a replay against the recording: `rp.verify(100, 200)` returns `exact`, `within_tolerance` (with `rtol`/`atol`), `diverged` (with the first mismatching step), or `no_reference`.
+
 `changes` takes `lr`, `lr_scale`, `clip_grad_norm`, `freeze` (parameter-name prefixes), `weight_decay`, or `fn(model, optimizers)` returning an undo function. Each replay is recorded at full detail (histograms every step, exact NaN counts) as a child run under `runs/my-run/replays/`, so it shows up in the UI next to the original. Replay without changes reproduces the original losses bit-for-bit on CPU; on GPU this needs deterministic kernels.
+
+### Experiments: which fix, and by how much
+
+`ns.experiment` runs several arms from one snapshot over the same batches, next to an unchanged control, and compares them seed by seed:
+
+```python
+res = ns.experiment(rp, {"lr/10": {"lr_scale": 0.1}, "clip 1": {"clip_grad_norm": 1.0}},
+                    start=1, horizon=30)
+print(res)
+```
+
+```
+steps 1..30, 1 seed(s), compared on tail loss (lower is better)
+  arm                   tail loss   ± spread     vs control  better in  diverged
+  control                     nan          0                               1/1
+  lr/10                   0.85007          0  ctrl diverged        1/1     0/1
+  clip 1                   346.35          0  ctrl diverged        1/1     0/1
+  note: one seed: no estimate of noise; differences may not hold under other randomness
+  note: compared on training loss of the replayed batches; pass eval_fn for held-out data
+  note: short horizon (30 steps) favours arms that lower the loss quickly
+  note: control diverged in 1/1 seed(s) (at step 15)
+```
+
+- `seeds=[0, 1, 2]` reseeds the RNGs at `start`, the same way for every arm. Arms of one seed share their randomness, and the spread across seeds shows how much of a difference is noise. If training has no randomness, the result says the seeds added nothing.
+- `eval_fn=lambda m: val_loss(m)` compares on held-out data instead of training loss.
+- `record=True` keeps every arm as a replay run for the UI.
+
+The result notes its own limits: short horizons favour arms that lower the loss fast, training loss isn't generalization, and a few seeds are a few samples. It answers "what happens from this snapshot on", not "what is the best LR for the whole run".
 
 ## Live surgery
 
@@ -165,6 +210,7 @@ neuralsurgeon surgery runs/my-run reinit_dead module=mlp.act
 neuralsurgeon surgery runs/my-run fp32 module=attn.softmax                      # under autocast
 neuralsurgeon surgery runs/my-run capture steps=50                              # full detail for 50 steps
 neuralsurgeon surgery runs/my-run undo id=s2
+neuralsurgeon surgery runs/my-run pause                                         # hold at the step boundary; then resume
 neuralsurgeon surgery runs/my-run stop                                          # snapshot, then exit cleanly
 ```
 
@@ -183,9 +229,10 @@ session.surgeon.apply({"op": "freeze", "params": ["backbone"]})  # in process, b
 | `fp32` | run a module in float32 under autocast |
 | `capture` | record histograms, weights and updates every step for a while |
 | `snapshot`, `stop` | save a snapshot now; save one and leave the `inspect()` block (Lightning and HF callbacks stop the trainer) |
+| `pause`, `resume` | hold training at the step boundary (commands still apply, the heartbeat goes on); continue |
 | `undo` | revert an earlier intervention by id |
 
-How it works: the run reads JSON commands from `<run>/control/inbox/` at step boundaries (a directory poll every 0.25 s; the cost is below measurement noise). Every command is applied between two steps and logged as a `surgery` event on the run's timeline. Replay applies logged interventions again at the same steps, so a run with surgery still replays bit-for-bit, which the tests check. While a run is live, the UI refreshes every 2 s and re-runs the detectors as data arrives, and findings that surgery can address get a button.
+How it works: the run reads JSON commands from `<run>/control/inbox/` at step boundaries (a directory poll every 0.25 s; the cost is below measurement noise). Every command is applied between two steps and logged as a `surgery` event on the run's timeline, with the wall-clock times it was sent (`requested_at`) and applied (`applied_at`). Replay applies logged interventions again at the same steps, so a run with surgery still replays bit-for-bit, which the tests check. While a run is live, the UI refreshes every 2 s and re-runs the detectors as data arrives, and findings that surgery can address get a button.
 
 ## Checkpoint diff
 
@@ -222,6 +269,7 @@ Inputs can be modules, state dicts, `.pt` files (raw state dicts or dicts with a
 import neuralsurgeon as ns
 
 with ns.inspect(model, opt, run="gpt-small", runs_dir="runs",
+                profile="standard", # light | standard | full: defaults for the arguments below
                 stats_every=1,      # record tensor stats every N steps
                 hist_every=50,      # log-scale histograms every N steps
                 weight_every=10,    # weights + Adam state every N steps
@@ -242,6 +290,15 @@ tensors, steps, matrix = run.matrix("grad", "rms")   # layer x step
 run.scalar("loss"); run.hist("blocks.3.mlp", step=500)
 ```
 
+- **Profiles** set defaults; any argument you pass explicitly wins.
+
+  | profile | tensor stats | activation grads | histograms | weights / updates / Adam | non-finite counts |
+  |---|---|---|---|---|---|
+  | `light` | every 10 steps | no | every 500 steps | every 100 steps | presence only |
+  | `standard` (default) | every step | yes | every 50 steps | every 10 steps | presence only |
+  | `full` | every step | yes | every step | every step | exact counts |
+
+  Loss, learning rate and logged scalars are recorded every step in all profiles. Use `light` to leave monitoring on for long runs; use `standard` or `full` when debugging.
 - Steps are detected from `optimizer.step()`. Without an `optimizer` argument, any optimizer that owns the model's parameters is picked up.
 - For inference, call `ns.step()` yourself.
 - Gradient accumulation is handled: the micro-batches of one step are combined exactly.
@@ -256,16 +313,20 @@ run.scalar("loss"); run.hist("blocks.3.mlp", step=500)
 
 ### Overhead
 
-`python benchmarks/overhead.py` (2.1M-parameter MLP, batch 256, **CPU**):
+`python benchmarks/overhead.py`: interleaved randomized trials, medians, and paired-ratio 90% intervals. Shared 4-vCPU VM, **CPU only**:
 
-| config | ms/step | overhead |
-|---|---|---|
-| off | 20.3 | — |
-| default (every step, all tensors) | 38.3 | +88% |
-| `capture` without activation grads | 29.6 | +46% |
-| `stats_every=10` | 21.4 | +5% |
+| profile | MLP, 2.1M params | Transformer, 3.2M params | disk/step |
+|---|---|---|---|
+| `light` | +10% [−2, +17] | +3.7% [+1.3, +6.9] | 0.3–0.6 KB |
+| `standard` (default) | +103% [+96, +120] | +42% [+27, +48] | 2.4–3.2 KB |
+| `full` | +594% [+483, +667] | not measured | 7.5 KB |
 
-On CPU the reductions compete with training for the same cores, so this is the worst case. GPU numbers aren't measured yet; run the benchmark with `--device cuda`. For long runs, use `stats_every`.
+- **`light`** is for leaving monitoring on. On these CPU runs it is close to, but not under, the 3% target.
+- **`standard` and `full`** are debugging modes.
+- **On CPU**, the reductions compete with training for the same cores, so this is a worst case.
+- **GPU** numbers aren't measured yet; run the benchmark with `--device cuda`.
+
+Method, full results and caveats: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ## Development
 
@@ -278,6 +339,8 @@ cd ui && npm run build                  # rebuilds neuralsurgeon/ui_dist (commit
 ## Known limitations
 
 - PyTorch only. Hooks on `torch.compile`d modules and FSDP/DeepSpeed aren't tested yet.
+- Nested and concurrent sessions work: each thread records into its innermost open session. `exact_nonfinite` is a process-wide switch, though, so the last session started sets it for all.
+- The loss is copied to the host every step, in every profile.
 - While a session is active, `torch.Tensor.backward` is wrapped to capture the loss. It is restored on exit.
 - With several optimizers (for example GANs), steps are counted on the first optimizer that steps.
 - `frac_nonfinite` is 1.0 when a tensor contains any NaN/Inf. Pass `exact_nonfinite=True` for exact fractions (costs one extra pass per tensor).

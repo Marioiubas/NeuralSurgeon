@@ -240,3 +240,42 @@ def test_cli_and_server(runs, capsys):
         s.close()
     assert ns.Run(s.path).meta["status"] == "ok"
     assert main(["surgery", str(s.path), "lr", "value=0.1", "--no-wait"]) == 0
+
+
+def test_pause_resume_holds_training_and_times_commands(runs):
+    m, opt = make()
+    s = session(m, opt, runs)
+    s.surgeon.heartbeat_interval = 0
+    steps_done = []
+
+    def loop():
+        for i in range(6):
+            train_step(m, opt, batch(i))
+            steps_done.append(i)
+
+    try:
+        train_step(m, opt, batch(0))
+        t0 = time.time()
+        res = ns.surgery.send(s.path, {"op": "pause"}, wait=False)
+        assert res is None
+        t = threading.Thread(target=loop)
+        t.start()
+        deadline = time.time() + 10
+        while not (ns.surgery.live(s.path) or {}).get("paused") and time.time() < deadline:
+            time.sleep(0.02)
+        live = ns.surgery.live(s.path)
+        assert live["paused"]
+        held = len(steps_done)
+        time.sleep(0.3)
+        assert len(steps_done) == held  # nothing runs while paused
+        assert ns.surgery.send(s.path, {"op": "lr", "value": 0.05}, timeout=10)["ok"]  # applies while paused
+        r = ns.surgery.send(s.path, {"op": "resume"}, timeout=10)
+        assert r["ok"] and r["requested_at"] >= t0 and r["applied_at"] >= r["requested_at"]
+        t.join(10)
+        assert len(steps_done) == 6 and opt.param_groups[0]["lr"] == 0.05
+        assert not s.surgeon.apply({"op": "resume"})["ok"]  # not paused
+    finally:
+        s.close()
+    ev = [e for e in ns.open(s.path).events if e["type"] == "surgery"]
+    assert [e["op"] for e in ev] == ["pause", "lr", "resume", "resume"]
+    assert all("applied_at" in e for e in ev)

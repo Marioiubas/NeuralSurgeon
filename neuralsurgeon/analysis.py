@@ -504,7 +504,10 @@ def _loss(run: Run):
     mad = np.array([np.nan] + [np.median(np.abs(loss[max(0, i - 50): i] - med[i])) for i in range(1, len(loss))])
     with np.errstate(divide="ignore", invalid="ignore"):
         z = (loss - med) / (1.4826 * mad + 1e-12)
-    spikes = np.nonzero((z > 10) & (loss > 2 * med) & (np.arange(len(loss)) >= 10))[0]
+    # a spike rises above the median by more than the median's own magnitude
+    # (loss > 2x median for positive losses; sign-safe for objectives that go negative)
+    spikes = np.nonzero((z > 10) & (loss - med > np.maximum(np.abs(med), 1e-8))
+                        & (np.arange(len(loss)) >= 10))[0]
     if len(spikes):
         i = spikes[0]
         out.append(Finding(
@@ -837,6 +840,12 @@ def analyze(path: str | Path, write: bool = True) -> list[dict]:
         if isinstance(res, Finding):
             res = [res]
         findings.extend(res)
+    expected = set(full.meta.get("expect") or ())
+    for f in findings:
+        if f.detector in expected and f.severity in ("warning", "error"):
+            f.evidence = {**(f.evidence or {}), "declared_expected": True, "severity_was": f.severity}
+            f.severity = "info"
+            f.title = "(expected) " + f.title
     findings.sort(key=lambda f: (-SEVERITY_RANK.get(f.severity, 0), _PRIORITY.get(f.detector, 2),
                                  f.step if f.step is not None else 10**12))
     out = [f.to_dict() for f in findings]

@@ -9,6 +9,7 @@ All cases run on CPU in a few seconds with synthetic data.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
@@ -27,15 +28,16 @@ class Case:
     expected: str | None  # detector that must fire; None = healthy, nothing may fire
     fn: Callable[[nn.Module, torch.optim.Optimizer | None, int], None]
     make: Callable[[], tuple[nn.Module, Callable[[nn.Module], torch.optim.Optimizer]]]
+    inspect_kw: dict | None = None  # extra inspect() arguments, e.g. expect=
 
 
 CASES: dict[str, Case] = {}
 
 
-def case(name: str, expected: str | None, description: str):
+def case(name: str, expected: str | None, description: str, **inspect_kw):
     def wrap(make):
         def deco(train):
-            CASES[name] = Case(name, description, expected, train, make)
+            CASES[name] = Case(name, description, expected, train, make, inspect_kw or None)
             return train
 
         return deco
@@ -243,6 +245,100 @@ def _fp16(model, opt, steps):
     _cycle_loop(model, opt, steps, x=x, y=y, x_fn=lambda b: (b * 2000).half())
 
 
+# ------------------------------------------------- healthy controls
+# Correct training loops that use patterns a careless detector would flag.
+# None of them may produce a warning or an error.
+
+
+@case("healthy_grad_accum", None,
+      "Correct gradient accumulation: 4 micro-batches per optimizer step, zero_grad once per step.")(_healthy_make)
+def _accum(model, opt, steps):
+    x, y = _data()
+    it = _batches(x, y, bs=16)
+    for _ in range(steps):
+        opt.zero_grad()
+        for _ in range(4):
+            xb, yb = next(it)
+            (F.cross_entropy(model(xb), yb) / 4).backward()
+        opt.step()
+
+
+def _frozen_make():
+    torch.manual_seed(0)
+    m = mlp()
+    for p in m[0].parameters():  # a frozen "pretrained" first layer
+        p.requires_grad_(False)
+    return m, lambda m: torch.optim.AdamW(m.parameters(), lr=1e-3, weight_decay=0.01)
+
+
+@case("healthy_frozen_backbone", None,
+      "Fine-tuning with a frozen first layer; the optimizer still holds the frozen parameters.")(_frozen_make)
+def _frozen(model, opt, steps):
+    _standard_loop(model, opt, steps)
+
+
+class _GaussianHead(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.body = mlp(d_out=2)
+
+    def forward(self, x):
+        out = self.body(x)
+        return out[:, 0], out[:, 1]  # mean, log-variance
+
+
+def _nll_make():
+    torch.manual_seed(0)
+    m = _GaussianHead()
+    return m, lambda m: torch.optim.Adam(m.parameters(), lr=1e-3)
+
+
+@case("healthy_negative_loss", None,
+      "Heteroscedastic regression with Gaussian NLL: a correct loss that goes negative as the fit tightens.")(_nll_make)
+def _nll(model, opt, steps):
+    g = torch.Generator().manual_seed(0)
+    x = torch.randn(512, 20, generator=g)
+    y = x @ torch.randn(20, generator=g) * 0.3 + 0.01 * torch.randn(512, generator=g)
+    for i in range(steps):
+        j = (i * 64) % 512
+        mu, logv = model(x[j:j + 64])
+        loss = F.gaussian_nll_loss(mu, y[j:j + 64], logv.exp())
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+
+
+def _sched_make():
+    torch.manual_seed(0)
+    m = mlp(dropout=0.1)
+    return m, lambda m: torch.optim.SGD(m.parameters(), lr=0.05, momentum=0.9, nesterov=True)
+
+
+@case("healthy_warmup_cosine", None,
+      "SGD with dropout, linear warmup then cosine decay to zero.")(_sched_make)
+def _sched(model, opt, steps):
+    warm = max(1, steps // 10)
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda s: (s + 1) / warm if s < warm else 0.5 * (1 + math.cos(math.pi * (s - warm) / max(1, steps - warm))))
+    x, y = _big_data()
+    for i in range(steps):
+        j = (i * 64) % len(x)
+        loss = F.cross_entropy(model(x[j:j + 64]), y[j:j + 64])
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+        sched.step()
+
+
+@case("intended_overfit_one_batch", None,
+      "Overfitting a single batch on purpose (a standard sanity check), declared with "
+      "inspect(expect=['repeated_batch']): the repeated batch is reported as info, not a warning.",
+      expect=("repeated_batch",))(_healthy_make)
+def _overfit(model, opt, steps):
+    x, y = _big_data()
+    _cycle_loop(model, opt, steps, x=x, y=y, same_batch=True)
+
+
 # ---------------------------------------------------------------- runner
 
 
@@ -251,7 +347,7 @@ def run_case(name: str, runs_dir: str | Path = "runs/zoo", steps: int = 200, ver
     model, make_opt = c.make()
     opt = make_opt(model)
     with ns.inspect(model, opt, run=f"zoo-{name}", runs_dir=runs_dir, verbose=verbose,
-                    hist_every=20, weight_every=5, update_every=5, analyze=False) as s:
+                    hist_every=20, weight_every=5, update_every=5, analyze=False, **(c.inspect_kw or {})) as s:
         c.fn(model, opt, steps)
     findings = ns.analysis.analyze(s.path)
     return s.path, findings

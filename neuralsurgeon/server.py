@@ -2,15 +2,20 @@
 
 from __future__ import annotations
 
+import contextlib
+import hmac
 import json
 import math
 import mimetypes
+import os
+import secrets
 import threading
 import webbrowser
 from http import HTTPStatus
+from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, parse_qsl, urlencode, urlparse
 
 import numpy as np
 
@@ -212,7 +217,8 @@ class App:
         return r.hist(int(q["tensor"]), step)
 
 
-def make_handler(app: App):
+def make_handler(app: App, token: str | None = None):
+    """``token``: when set, every /api request must carry it (cookie, header or ?token=)."""
     routes = {"/api/runs": app.runs, "/api/run": app.run, "/api/heatmap": app.heatmap,
               "/api/series": app.series, "/api/hist": app.hist}
 
@@ -231,6 +237,36 @@ def make_handler(app: App):
         def _json(self, code, obj):
             self._send(code, json.dumps(_clean(obj)).encode(), "application/json")
 
+        def _cookie_name(self):
+            return f"neuralsurgeon_{self.server.server_address[1]}"
+
+        def _authorized(self, q: dict) -> bool:
+            if not token:
+                return True
+            given = []
+            auth = self.headers.get("Authorization") or ""
+            if auth.startswith("Token "):
+                given.append(auth[6:].strip())
+            if q.get("token"):
+                given.append(q["token"])
+            jar = SimpleCookie()
+            with contextlib.suppress(Exception):
+                jar.load(self.headers.get("Cookie") or "")
+            c = jar.get(self._cookie_name())
+            if c is not None:
+                given.append(c.value)
+            return any(hmac.compare_digest(g.encode(), token.encode()) for g in given)
+
+        def _login_redirect(self, u):
+            # ?token=... on a page URL: store it in a cookie and drop it from the address bar
+            rest = [(k, v) for k, v in parse_qsl(u.query) if k != "token"]
+            loc = u.path + ("?" + urlencode(rest) if rest else "")
+            self.send_response(302)
+            self.send_header("Location", loc)
+            self.send_header("Set-Cookie", f"{self._cookie_name()}={token}; Path=/; HttpOnly; SameSite=Strict")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
         def do_POST(self):
             # Only same-origin scripts can call this: browsers send a CORS preflight
             # for the custom header, which this server never approves; the Host
@@ -241,6 +277,8 @@ def make_handler(app: App):
                 return self._json(404, {"error": "not found"})
             if self.headers.get("X-NeuralSurgeon") != "1" or host not in _LOCAL_HOSTS | {self.server.server_address[0]}:
                 return self._json(403, {"error": "forbidden"})
+            if not self._authorized({k: v[0] for k, v in parse_qs(u.query).items()}):
+                return self._json(401, {"error": "token required"})
             try:
                 n = int(self.headers.get("Content-Length") or 0)
                 body = json.loads(self.rfile.read(min(n, 65536)) or b"{}")
@@ -256,6 +294,9 @@ def make_handler(app: App):
             u = urlparse(self.path)
             if u.path in routes:
                 q = {k: v[0] for k, v in parse_qs(u.query).items()}
+                if not self._authorized(q):
+                    return self._json(401, {"error": "token required: open the URL that `neuralsurgeon open` printed"})
+                q.pop("token", None)
                 try:
                     data = _clean(routes[u.path](q))
                     self._send(200, json.dumps(data).encode(), "application/json")
@@ -266,6 +307,10 @@ def make_handler(app: App):
                 except Exception as e:
                     self._send(500, json.dumps({"error": repr(e)}).encode(), "application/json")
                 return
+            if token and not u.path.startswith("/api/") and "token" in parse_qs(u.query):
+                q = {k: v[0] for k, v in parse_qs(u.query).items()}
+                if self._authorized({"token": q["token"]}):
+                    return self._login_redirect(u)
             rel = u.path.lstrip("/") or "index.html"
             f = (UI_DIR / rel).resolve()
             if UI_DIR.resolve() not in f.parents or not f.is_file():
@@ -287,11 +332,18 @@ _FALLBACK = """<!doctype html><meta charset=utf-8><title>NeuralSurgeon</title>
 in <code>ui/</code>. The JSON API is available at <a style="color:#7cc4ff" href="/api/runs">/api/runs</a>.</p>"""
 
 
-def serve(root: str | Path, host: str = "127.0.0.1", port: int = 7777, open_browser: bool = True) -> None:
+def serve(root: str | Path, host: str = "127.0.0.1", port: int = 7777, open_browser: bool = True,
+          token: str | None = None) -> None:
+    """Serve the UI. ``token``: None generates a random one (also read from
+    $NEURALSURGEON_TOKEN); "" turns authentication off."""
     app = App(root)
-    httpd = ThreadingHTTPServer((host, port), make_handler(app))
-    url = f"http://{host}:{httpd.server_address[1]}"
+    if token is None:
+        token = os.environ.get("NEURALSURGEON_TOKEN") or secrets.token_urlsafe(24)
+    httpd = ThreadingHTTPServer((host, port), make_handler(app, token or None))
+    url = f"http://{host}:{httpd.server_address[1]}" + (f"/?token={token}" if token else "")
     print(f"[neuralsurgeon] serving {app.root} at {url}  (Ctrl+C to stop)")
+    if not token:
+        print("[neuralsurgeon] authentication is off: anyone who can reach this port can read runs and send surgery")
     if open_browser:
         threading.Timer(0.5, lambda: webbrowser.open(url)).start()
     try:

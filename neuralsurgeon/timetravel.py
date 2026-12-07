@@ -67,16 +67,41 @@ class ReplayResult:
 
 @dataclass
 class BisectResult:
-    step: int | None  # first bad step, None if the replayed range stayed good
+    step: int | None  # first bad step, None if not reproduced in the searched interval
     last_good_snapshot: int | None
     snapshots_checked: int
     steps_replayed: int
+    first_bad_snapshot: int | None = None
+    interval: tuple[int, int] | None = None  # steps replayed one by one
+    reproduced: bool = False
+    monotone: bool | None = None  # False: a later snapshot was healthy again (transient failure)
+    notes: list[str] = field(default_factory=list)
 
     def __repr__(self) -> str:
         if self.step is None:
-            return f"BisectResult(no bad step found; {self.steps_replayed} steps replayed)"
+            return (f"BisectResult(not reproduced in steps {self.interval}; {self.steps_replayed} steps "
+                    f"replayed{'; ' + ' '.join(self.notes) if self.notes else ''})")
         return (f"BisectResult(first bad step {self.step}; replayed {self.steps_replayed} steps from "
-                f"snapshot {self.last_good_snapshot}, checked {self.snapshots_checked} snapshots)")
+                f"snapshot {self.last_good_snapshot}, checked {self.snapshots_checked} snapshots"
+                + ("; NOT monotone: the failure is transient" if self.monotone is False else "") + ")")
+
+
+@dataclass
+class VerifyResult:
+    """How a replay compares with the recorded run."""
+    status: str  # exact | within_tolerance | diverged | no_reference
+    start: int
+    stop: int
+    compared: int
+    first_mismatch: int | None = None
+    max_abs_diff: float = 0.0
+    recorded: dict[int, float] = field(default_factory=dict)
+    replayed: dict[int, float] = field(default_factory=dict)
+
+    def __repr__(self) -> str:
+        extra = f", first mismatch at step {self.first_mismatch}" if self.first_mismatch is not None else ""
+        return (f"VerifyResult({self.status}: {self.compared} losses compared over steps "
+                f"{self.start}..{self.stop}, max |diff| {self.max_abs_diff:.3g}{extra})")
 
 
 def _loss_value(out) -> float | None:
@@ -100,12 +125,17 @@ class Replay:
         optimizers: torch.optim.Optimizer | Iterable[torch.optim.Optimizer],
         train_step: TrainStep,
         batch_at: Callable[[int], Any],
+        *,
+        state: dict | None = None,
+        trust: bool = False,
     ):
         self.source = run if isinstance(run, Run) else Run(run)
         self.model = model
         self.optimizers = [optimizers] if isinstance(optimizers, torch.optim.Optimizer) else list(optimizers)
         self.train_step = train_step
         self.batch_at = batch_at
+        self.state = dict(state or {})  # schedulers, scalers... restored with each snapshot
+        self.trust = trust
         self.snapshots = self.source.snapshots()
         if not self.snapshots:
             raise FileNotFoundError(
@@ -121,7 +151,8 @@ class Replay:
         if not cands:
             raise ValueError(f"no snapshot before step {before} (snapshots: {self.snapshots})")
         snap = cands[-1]
-        self.source.load_snapshot(snap, model=self.model, optimizers=self.optimizers)
+        self.source.load_snapshot(snap, model=self.model, optimizers=self.optimizers, state=self.state,
+                                 trust=self.trust)
         return snap
 
     def _step(self, step: int) -> float | None:
@@ -209,35 +240,118 @@ class Replay:
     run = run_steps  # type: ignore[assignment]
 
     def bisect(self, is_bad: BadFn = default_is_bad, *, until: int | None = None,
-               record: bool = True) -> BisectResult:
+               record: bool = True, strategy: str = "binary") -> BisectResult:
         """Find the first step after which `is_bad(model, optimizer, loss)` holds.
 
-        Snapshots are checked by binary search (assumes that once bad, the run
-        stays bad), then the steps after the last good snapshot are replayed
-        one at a time. The replay of the bad step is recorded in full detail.
+        Snapshots are checked with ``loss=None`` (by binary search, or one by
+        one with ``strategy="linear"``); then the steps after the last good
+        snapshot are replayed one at a time, and the replay of the bad step is
+        recorded in full detail.
+
+        Binary search assumes that once the state is bad it stays bad (true for
+        NaN/Inf weights). The result says whether that held for the last
+        snapshot (``monotone``) and whether the failure reproduced at all
+        (``reproduced``): nondeterministic kernels or a ``batch_at`` that does
+        not return the original batches can make it vanish on replay. A
+        predicate that returns None for ``loss=None`` (it needs a loss to
+        decide) makes bisect replay from the earliest snapshot instead.
         """
+        snaps = self.snapshots
         checked = 0
-        lo, hi = 0, len(self.snapshots) - 1
-        first_bad = None
-        # binary search for the first bad snapshot
-        while lo <= hi:
-            mid = (lo + hi) // 2
-            self.source.load_snapshot(self.snapshots[mid], model=self.model, optimizers=self.optimizers)
+        notes: list[str] = []
+
+        def check(i):
+            nonlocal checked
+            self.source.load_snapshot(snaps[i], model=self.model, optimizers=self.optimizers,
+                                      state=self.state, trust=self.trust)
             checked += 1
-            if is_bad(self.model, self._opt_arg(), None):
-                first_bad = mid
-                hi = mid - 1
-            else:
-                lo = mid + 1
-        if first_bad == 0:
-            raise ValueError(f"the earliest snapshot ({self.snapshots[0]}) is already bad")
-        good_idx = (first_bad - 1) if first_bad is not None else len(self.snapshots) - 1
-        good = self.snapshots[good_idx]
-        end = self.snapshots[first_bad] if first_bad is not None else (until if until is not None
-                                                                     else self.source.num_steps - 1)
-        res = self.run_steps(good + 1, end, record=record, is_bad=is_bad,
-                             name=f"bisect-{good + 1}-{end}")
-        return BisectResult(res.went_bad_at, good, checked, len(res.losses) or (end - good))
+            return is_bad(self.model, self._opt_arg(), None)
+
+        first_bad = None
+        unknown = False
+        if strategy == "linear":
+            for i in range(len(snaps)):
+                v = check(i)
+                if v is None:
+                    unknown = True
+                    break
+                if v:
+                    first_bad = i
+                    break
+        elif strategy == "binary":
+            lo, hi = 0, len(snaps) - 1
+            while lo <= hi:
+                mid = (lo + hi) // 2
+                v = check(mid)
+                if v is None:
+                    unknown = True
+                    break
+                if v:
+                    first_bad, hi = mid, mid - 1
+                else:
+                    lo = mid + 1
+        else:
+            raise ValueError("strategy must be 'binary' or 'linear'")
+
+        end_default = until if until is not None else self.source.num_steps - 1
+        if unknown:
+            notes.append("the predicate needs a loss, so snapshots could not be checked; replayed from the "
+                         "earliest snapshot")
+            good_idx, first_bad = 0, None
+        elif first_bad == 0:
+            return BisectResult(None, None, checked, 0, first_bad_snapshot=snaps[0], interval=None,
+                                notes=[f"the earliest snapshot ({snaps[0]}) is already bad: record with a "
+                                       "smaller snapshot_every, or earlier"])
+        else:
+            good_idx = (first_bad - 1) if first_bad is not None else len(snaps) - 1
+
+        monotone = None
+        if first_bad is not None and first_bad < len(snaps) - 1:
+            monotone = bool(check(len(snaps) - 1))
+            if not monotone:
+                notes.append(f"snapshot {snaps[-1]} is healthy again: the failure is transient, and binary "
+                             "search may have found a later bad stretch than the first; try strategy='linear'")
+        good = snaps[good_idx]
+        end = snaps[first_bad] if first_bad is not None else end_default
+        if end <= good:
+            return BisectResult(None, good, checked, 0, interval=(good + 1, end), notes=notes + [
+                "nothing to replay after the last good snapshot"])
+        res = self.run_steps(good + 1, end, record=record, is_bad=is_bad, name=f"bisect-{good + 1}-{end}")
+        reproduced = res.went_bad_at is not None
+        if not reproduced:
+            notes.append("the failure did not reproduce on replay: check that batch_at returns the original "
+                         "batches and that kernels are deterministic (verify() compares replay with the record)")
+        return BisectResult(res.went_bad_at, good, checked, len(res.losses) or (end - good),
+                            first_bad_snapshot=snaps[first_bad] if first_bad is not None else None,
+                            interval=(good + 1, end), reproduced=reproduced, monotone=monotone, notes=notes)
+
+    def verify(self, start: int, stop: int, *, rtol: float = 0.0, atol: float = 0.0) -> VerifyResult:
+        """Replay steps start..stop without changes and compare the losses with
+        the recorded ones: ``exact`` (bit-identical), ``within_tolerance``
+        (|a-b| <= atol + rtol*|b| everywhere) or ``diverged``."""
+        rec_steps, rec_vals = self.source.scalar("loss")
+        recorded = {int(k): float(v) for k, v in zip(rec_steps, rec_vals) if start <= k <= stop}
+        if not recorded:
+            return VerifyResult("no_reference", start, stop, 0)
+        res = self.run_steps(start, stop, record=False)
+        first, worst, exact, ok = None, 0.0, True, True
+        n = 0
+        for k in sorted(recorded):
+            if k not in res.losses:
+                continue
+            a, b = res.losses[k], recorded[k]
+            n += 1
+            if math.isnan(a) and math.isnan(b) or a == b:
+                continue
+            exact = False
+            d = abs(a - b) if math.isfinite(a) and math.isfinite(b) else math.inf
+            worst = max(worst, d)
+            if not d <= atol + rtol * abs(b):
+                ok = False
+                if first is None:
+                    first = k
+        status = "exact" if exact else ("within_tolerance" if ok else "diverged")
+        return VerifyResult(status, start, stop, n, first, worst, recorded, res.losses)
 
 
 # --------------------------------------------------------------------------

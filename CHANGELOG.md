@@ -1,0 +1,35 @@
+# Changelog
+
+Unreleased work is listed under the next version. Dates are when work landed on `main`.
+
+## Unreleased
+
+### Security
+- Checkpoints, snapshots and black boxes load with `torch.load(weights_only=True)`. Files that need more raise `UntrustedFileError`; opt in with `trust=True` / `--trust`.
+- The UI server requires a token (printed URL, cookie, `Authorization: Token …` header). `--token`, `$NEURALSURGEON_TOKEN` and `--no-token` control it. See [SECURITY.md](SECURITY.md).
+
+### Added
+- Capture profiles: `profile="light" | "standard" | "full"`. `light` is meant to stay on for long runs; explicit arguments override the profile. `neuralsurgeon check --profile`.
+- `ns.experiment()`: compare intervention arms against a control from one snapshot, paired by seed, with optional `eval_fn`, and notes on the result's limits.
+- Surgery: `pause` and `resume` ops (also a button in the UI); interventions log `requested_at` and `applied_at` wall-clock times.
+- Replay: `state={...}` saves and restores LR schedulers and AMP scalers with every snapshot; Python `random` and NumPy RNG are restored too.
+- `Replay.verify()` classifies a replay as exact, within tolerance, diverged, or without a reference. `BisectResult` reports `reproduced`, `monotone`, `interval` and notes; `strategy="linear"` is available.
+- `inspect(expect=[...])`: findings of the named detectors are reported as info, marked "(expected)".
+- Bug zoo: five healthy controls (gradient accumulation, a frozen backbone, a negative-valued loss, warmup and cosine decay, intentional single-batch overfitting).
+- Benchmark: interleaved randomized trials, medians, IQRs, paired-ratio bootstrap intervals, an MLP and a transformer, snapshot cost and disk use per step. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+- CI builds the wheel and sdist and smoke-tests the installed package.
+
+### Fixed
+- Nested and multi-threaded sessions: the `backward` patch is shared and reference-counted, so closing sessions out of order no longer leaves it patched or loses the loss.
+- The writer queue is bounded (256 MiB). Overflow drops batches, and the drops are counted in `meta.json` and logged as a `dropped_records` event.
+- The black box records tensor versions and marks inputs modified in place after capture.
+- Loss-spike detection is sign-safe; it no longer misfires on objectives that are negative.
+- `update_every` counts recording steps, as `weight_every` already did. With `stats_every > 1`, updates were cloned on every recording step.
+- The "gradients not cleared" check runs on recording steps only.
+
+## 0.1.0 (development, not published)
+
+- Phase 0: recorder, diagnosis engine, CLI, local UI, bug zoo.
+- Phase 1: black box, snapshots, 6 new detectors, Lightning and Hugging Face integrations.
+- Phase 2: time travel (replay, bisect, counterfactuals) and checkpoint diff.
+- Phase 3: live surgery on running training.

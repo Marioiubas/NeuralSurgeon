@@ -11,7 +11,8 @@ from .analysis import Finding, analyze, detector
 from .recorder import NonFiniteError, Session, StopTraining, current, inspect, log, step
 from .diff import DiffReport, diff
 from .store import Run, list_runs
-from .timetravel import Replay
+from .timetravel import BisectResult, Replay, VerifyResult
+from .experiment import ExperimentResult, experiment
 
 __version__ = "0.1.0"
 
@@ -38,6 +39,8 @@ __all__ = [
     "diff",
     "DiffReport",
     "Replay",
+    "experiment",
+    "ExperimentResult",
     "StopTraining",
     "surgery",
 ]

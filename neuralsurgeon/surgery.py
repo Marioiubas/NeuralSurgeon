@@ -37,6 +37,8 @@ Operations (``params`` and ``module`` take names from ``model.named_parameters()
 ``capture``        record everything every step for the next ``steps`` steps
 ``snapshot``       save a snapshot now
 ``stop``           save a snapshot and end the ``inspect()`` block cleanly
+``pause``          hold training at the step boundary (commands still apply)
+``resume``         continue after ``pause``
 ``undo``           revert an earlier intervention (``id``)
 =================  ==============================================================
 
@@ -66,9 +68,9 @@ from torch import nn
 from . import _stats as S
 
 OPS = ("lr", "lr_scale", "freeze", "unfreeze", "clip", "weight_decay", "reinit_dead", "fp32",
-       "capture", "snapshot", "stop", "undo")
+       "capture", "snapshot", "stop", "pause", "resume", "undo")
 # ops that only make sense in the live run, not when replaying it
-_NOT_REPLAYED = ("snapshot", "stop", "capture", "reinit_dead")
+_NOT_REPLAYED = ("snapshot", "stop", "capture", "reinit_dead", "pause", "resume")
 
 _PASSTHROUGH = (nn.Dropout, nn.Dropout1d, nn.Dropout2d, nn.Dropout3d, nn.AlphaDropout, nn.Identity)
 _CHANNEL_KEEPING = _PASSTHROUGH + (nn.MaxPool1d, nn.MaxPool2d, nn.MaxPool3d, nn.AvgPool1d, nn.AvgPool2d,
@@ -119,6 +121,7 @@ class Surgeon:
         self._boost: tuple[int, dict] | None = None
         self._handles: list = []
         self.stop_requested = False
+        self.paused = False
         self.step = 0  # the step the next intervention takes effect at
         self.control_dir = Path(control_dir) if control_dir is not None else None
         self.poll_interval = poll_interval
@@ -215,11 +218,35 @@ class Surgeon:
             if now - self._last_beat >= self.heartbeat_interval:
                 self._last_beat = now
                 self.heartbeat()
+        if self.paused:
+            self._wait_paused()
+
+    def _wait_paused(self) -> None:
+        """Hold the training thread at this boundary until ``resume`` or ``stop``.
+        Commands keep being applied and the heartbeat keeps going meanwhile."""
+        if self.session is not None and getattr(self.session, "_writer", None) is not None:
+            self.session._writer.flush()
+        while self.paused and not self.stop_requested:
+            time.sleep(min(self.poll_interval, 0.25) or 0.05)
+            while True:
+                with self._lock:
+                    cmd = self._queue.popleft() if self._queue else None
+                if cmd is None:
+                    break
+                self.apply(cmd)
+            if self.control_dir is not None:
+                self._poll_inbox()
+                now = time.time()
+                if now - self._last_beat >= self.heartbeat_interval:
+                    self._last_beat = now
+                    self.heartbeat()
 
     def submit(self, cmd: dict) -> None:
         """Queue a command from any thread; it is applied at the next step boundary."""
+        cmd = dict(cmd)
+        cmd.setdefault("requested_at", time.time())
         with self._lock:
-            self._queue.append(dict(cmd))
+            self._queue.append(cmd)
 
     def _poll_inbox(self) -> None:
         inbox = self.control_dir / "inbox"
@@ -249,7 +276,8 @@ class Surgeon:
             return
         data = {"pid": os.getpid(), "step": self.step, "time": time.time(),
                 "active": [iv.to_dict() for iv in self.active.values()],
-                "history": self.history[-50:], "stop_requested": self.stop_requested}
+                "history": self.history[-50:], "stop_requested": self.stop_requested,
+                "paused": self.paused}
         f = self.control_dir / "live.json"
         tmp = f.with_name("live.json.tmp")
         tmp.write_text(json.dumps(data, default=str))
@@ -263,7 +291,13 @@ class Surgeon:
         cid = cmd.pop("cid", None)
         rid = cmd.pop("id", None) if op != "undo" else None
         prev = cmd.pop("prev", None)
+        requested = cmd.pop("requested_at", None)
+        cmd.pop("applied_at", None)
         res: dict[str, Any] = {"op": op, "step": self.step, "args": cmd, "cid": cid}
+        if not replay:
+            # wall-clock times: when the command was sent and when it took effect
+            res["requested_at"] = requested
+            res["applied_at"] = time.time()
         try:
             if op not in OPS:
                 raise SurgeryError(f"unknown operation {op!r}; one of {', '.join(OPS)}")
@@ -493,6 +527,18 @@ class Surgeon:
         iv.message = "stopping after this step"
         return False, {}
 
+    def _op_pause(self, iv, prev=None, replay=False):
+        self.paused = True
+        iv.message = f"paused before step {self.step}; send resume (or stop) to continue"
+        return False, {}
+
+    def _op_resume(self, iv, prev=None, replay=False):
+        if not self.paused:
+            raise SurgeryError("not paused")
+        self.paused = False
+        iv.message = f"resumed at step {self.step}"
+        return False, {}
+
     def _op_undo(self, iv, prev=None, replay=False):
         target = iv.args.get("id")
         x = self.active.pop(target, None)
@@ -664,7 +710,7 @@ def send(run: str | os.PathLike, cmd: dict, *, wait: bool = True, timeout: float
         raise FileNotFoundError(f"{run} has no control channel (is it a run recorded with inspect()?)")
     name = f"{time.time_ns():020d}-{uuid.uuid4().hex[:8]}.json"
     tmp = inbox / (name + ".tmp")
-    tmp.write_text(json.dumps({**cmd, "cid": name}))
+    tmp.write_text(json.dumps({**cmd, "cid": name, "requested_at": time.time()}))
     tmp.replace(inbox / name)
     if not wait:
         return None

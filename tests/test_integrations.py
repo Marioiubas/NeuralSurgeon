@@ -42,7 +42,8 @@ def test_loss_captured_from_backward(runs):
             opt.step()
     _, loss = ns.open(s.path).scalar("loss")
     assert np.allclose(loss, 2.0)
-    assert torch.Tensor.backward.__name__ == "backward" and s._orig_backward is None  # unpatched
+    from neuralsurgeon import recorder
+    assert torch.Tensor.backward is not recorder._backward  # unpatched
 
 
 def test_lightning(tmp_path):

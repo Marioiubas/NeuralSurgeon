@@ -42,7 +42,7 @@ MAX_SVD_DIM = 2048
 # --------------------------------------------------------------------------
 
 
-def load_state(x: Any) -> dict[str, torch.Tensor]:
+def load_state(x: Any, trust: bool = False) -> dict[str, torch.Tensor]:
     if isinstance(x, nn.Module):
         return {k: v.detach().cpu() for k, v in x.state_dict().items()}
     if isinstance(x, (str, Path)):
@@ -52,7 +52,9 @@ def load_state(x: Any) -> dict[str, torch.Tensor]:
 
             path, step = s.rsplit("@", 1)
             x = Run(path).snapshot_path(int(step))
-        x = torch.load(x, map_location="cpu", weights_only=False)
+        from .store import safe_load
+
+        x = safe_load(x, trust=trust)
     if isinstance(x, dict):
         for key in ("model", "state_dict", "model_state_dict"):
             if key in x and isinstance(x[key], dict):
@@ -306,9 +308,13 @@ def _collect(model: nn.Module, probe: Iterable, max_examples: int, device) -> tu
 
 
 def diff(a: Any, b: Any, *, model: nn.Module | None = None, probe: Iterable | None = None,
-         max_examples: int = 1024, spectral: bool = True, device: str | torch.device = "cpu") -> DiffReport:
-    """Compare two checkpoints. See the module docstring."""
-    sa, sb = load_state(a), load_state(b)
+         max_examples: int = 1024, spectral: bool = True, device: str | torch.device = "cpu",
+         trust: bool = False) -> DiffReport:
+    """Compare two checkpoints. See the module docstring.
+
+    Files load with ``torch.load(weights_only=True)``; pass ``trust=True`` only
+    for checkpoints from a trusted source that need full unpickling."""
+    sa, sb = load_state(a, trust), load_state(b, trust)
     rep = DiffReport(_name(a), _name(b))
     rep.params, rep.missing_in_b, rep.missing_in_a = diff_weights(sa, sb, spectral=spectral)
 

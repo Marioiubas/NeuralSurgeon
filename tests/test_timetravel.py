@@ -67,3 +67,59 @@ def test_bisect_and_counterfactual(runs):
 
     names = [str(p) for p in list_runs(runs)]
     assert any("replays" in n and "lr-0.1" in n for n in names)
+
+
+def test_verify_and_bisect_reporting(runs):
+    path, losses, model, opt, train_step, batch_at = _record(runs)
+    rp = ns.Replay(path, model, opt, train_step, batch_at)
+
+    v = rp.verify(1, 10)
+    assert v.status == "exact" and v.compared == 10 and v.first_mismatch is None
+
+    bad = rp.bisect()
+    assert bad.reproduced and bad.monotone and bad.interval[0] == bad.last_good_snapshot + 1
+    assert bad.first_bad_snapshot is not None and bad.step <= bad.first_bad_snapshot
+
+    # replaying with the wrong data: verify says so, and bisect reports "not reproduced"
+    x0, y0 = batch_at(0)
+    wrong = ns.Replay(path, model, opt, train_step, lambda s: (x0 * 0, y0))
+    v2 = wrong.verify(1, 10)
+    assert v2.status == "diverged" and v2.first_mismatch == 1
+    b2 = wrong.bisect(record=False)
+    assert not b2.reproduced and b2.step is None and any("did not reproduce" in n for n in b2.notes)
+
+    # a predicate that needs the loss: snapshots can't be judged, replay from the start
+    def loss_high(model, opt, loss):
+        return None if loss is None else loss > 50
+    b3 = rp.bisect(loss_high, record=False)
+    assert b3.interval[0] == rp.snapshots[0] + 1 and any("needs a loss" in n for n in b3.notes)
+    assert b3.reproduced and losses[b3.step] > 50 and all(losses[k] <= 50 for k in range(rp.snapshots[0] + 1, b3.step))
+
+
+def test_experiment_arms_from_one_snapshot(runs):
+    path, losses, model, opt, train_step, batch_at = _record(runs)
+    rp = ns.Replay(path, model, opt, train_step, batch_at)
+    snap = rp.snapshots[0]
+    start = snap + 1
+    horizon = ns.Run(path).first_nonfinite_step() - start + 3  # past the recorded explosion
+    res = ns.experiment(rp, {"frozen": {"lr_scale": 0.0}, "huge": {"lr": 1e6}, "lr/10": {"lr_scale": 0.1}},
+                        start=start, horizon=horizon, seeds=[0, 1])
+    assert set(res.arms) == {"control", "frozen", "huge", "lr/10"}
+    assert res.arms["huge"].diverged == 2  # blows up on every seed
+    assert res.arms["control"].diverged == 2  # the recorded run explodes too (lr=3.0)
+    assert res.arms["lr/10"].diverged == 0
+    assert res.best() in ("lr/10", "frozen")
+    d = res.delta("lr/10")
+    assert d == {"mean": d["mean"], "per_seed": [], "better_in": 2, "worse_in": 0, "of": 2}  # survived; control did not
+    assert any("deterministic" in n for n in res.notes)  # nothing random in this loop
+    assert "control" in res.table() and res.to_dict()["arms"]["lr/10"]["diverged"] == 0
+    # the model is back at the snapshot, and the control matches the original run
+    r0 = rp.run(start, start, record=False)
+    assert r0.losses[start] == losses[start]
+
+    # eval_fn picks the metric; record=True leaves replay runs for the UI
+    x, y = batch_at(0)
+    res2 = ns.experiment(rp, {"lr/10": {"lr_scale": 0.1}}, start=start, horizon=3, control=False,
+                         eval_fn=lambda m: F.cross_entropy(m(x), y).item(), record=True)
+    assert res2.metric == "eval" and res2.arms["lr/10"].runs[0].eval is not None
+    assert res2.arms["lr/10"].runs[0].run_path is not None

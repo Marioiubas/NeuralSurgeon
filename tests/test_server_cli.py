@@ -72,3 +72,40 @@ def test_check_passes_on_healthy_script(tmp_path):
 def test_analyze_cli(zoo_runs):
     p = _cli("analyze", str(zoo_runs / "zoo" / "zoo-dead_relu"), "--fail-on", "error", cwd=zoo_runs)
     assert p.returncode == 1 and "dead" in p.stdout
+
+
+def test_server_token(zoo_runs):
+    import http.client
+    import threading
+    from http.server import ThreadingHTTPServer
+
+    from neuralsurgeon.server import App, make_handler
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(App(zoo_runs), token="s3cret"))
+    port = httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+    def req(method, path, headers=None):
+        c = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+        c.request(method, path, body=b"{}" if method == "POST" else None, headers=headers or {})
+        r = c.getresponse()
+        return r.status, dict(r.getheaders()), r.read()
+
+    try:
+        assert req("GET", "/api/runs")[0] == 401
+        assert req("GET", "/api/runs?token=wrong")[0] == 401
+        assert req("GET", "/api/runs?token=s3cret")[0] == 200
+        assert req("GET", "/api/runs", {"Authorization": "Token s3cret"})[0] == 200
+        assert req("GET", "/")[0] == 200  # the page itself holds no data
+        code, h, _ = req("GET", "/?token=s3cret&x=1")
+        assert code == 302 and h["Location"] == "/?x=1"
+        cookie = h["Set-Cookie"].split(";")[0]
+        assert "HttpOnly" in h["Set-Cookie"] and "SameSite=Strict" in h["Set-Cookie"]
+        assert req("GET", "/api/runs", {"Cookie": cookie})[0] == 200
+        hdr = {"X-NeuralSurgeon": "1", "Content-Type": "application/json"}
+        assert req("POST", "/api/surgery", hdr)[0] == 401
+        assert req("POST", "/api/surgery", {**hdr, "Cookie": cookie})[0] == 400  # authorized; empty body
+        assert req("POST", "/api/surgery", {"Cookie": cookie})[0] == 403  # no custom header
+    finally:
+        httpd.shutdown()
+        httpd.server_close()

@@ -158,7 +158,7 @@ function RunView({ id, onOpen }: { id: string; onOpen: (id: string) => void }) {
           </div>
         </div>
         {meta.status === "error" && <div className="status-err">run ended with {meta.error}</div>}
-        {run.live && <div className="live-badge big">● live · step {run.live.step}</div>}
+        {run.live && <div className={`live-badge big ${run.live.paused ? "paused" : ""}`}>{run.live.paused ? "❚❚ paused" : "● live"} · step {run.live.step}</div>}
       </header>
 
       {run.parent !== null && meta.replay && (

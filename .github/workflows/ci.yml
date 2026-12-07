@@ -55,3 +55,37 @@ jobs:
         run: npm run build
       - name: Built bundle is committed and up to date
         run: git diff --exit-code -- neuralsurgeon/ui_dist || (echo "Run 'npm run build' in ui/ and commit neuralsurgeon/ui_dist" && exit 1)
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout does not support SHA-256 repositories yet, so fetch by hand.
+      - name: Checkout
+        working-directory: .
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
+            fetch -q --depth=1 "https://github.com/${{ github.repository }}" "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build wheel and sdist
+        run: |
+          pip install build
+          python -m build
+          ls -l dist
+      - name: Install the wheel in a clean venv and smoke-test it
+        run: |
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
+          /tmp/venv/bin/pip install dist/*.whl
+          cd /tmp
+          /tmp/venv/bin/python -c "import neuralsurgeon, pathlib; d = pathlib.Path(neuralsurgeon.__file__).parent / 'ui_dist'; assert (d / 'index.html').is_file() and list((d / 'assets').glob('*.js')), 'UI bundle missing from wheel'; print(neuralsurgeon.__version__)"
+          /tmp/venv/bin/neuralsurgeon --help > /dev/null
+          /tmp/venv/bin/neuralsurgeon zoo healthy dead_relu --steps 60 --runs-dir /tmp/zoo
+          /tmp/venv/bin/neuralsurgeon ls /tmp/zoo
+      - name: The sdist contains the UI bundle
+        run: tar tzf dist/*.tar.gz | grep -q 'neuralsurgeon/ui_dist/index.html'

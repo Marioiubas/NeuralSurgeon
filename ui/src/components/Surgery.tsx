@@ -71,7 +71,15 @@ export function Surgery({ id, run, onChanged }: { id: string; run: RunData; onCh
 
   return (
     <section className="panel surgery">
-      <h2>Surgery {live && <span className="live-badge">● live · step {live.step}</span>}</h2>
+      <h2>
+        Surgery {live && <span className={`live-badge ${live.paused ? "paused" : ""}`}>{live.paused ? "❚❚ paused" : "● live"} · step {live.step}</span>}
+        {live && (
+          <button className="sg-pause" disabled={busy} onClick={() => send({ op: live.paused ? "resume" : "pause" })}
+                  title={live.paused ? "Continue training" : "Hold training at the next step boundary; commands still apply"}>
+            {live.paused ? "▶ Resume" : "❚❚ Pause"}
+          </button>
+        )}
+      </h2>
       {live ? (
         <div className="grid2">
           <div>

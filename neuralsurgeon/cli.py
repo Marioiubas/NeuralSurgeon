@@ -17,7 +17,7 @@ from .store import list_runs
 def _cmd_open(a):
     from .server import serve
 
-    serve(a.path, host=a.host, port=a.port, open_browser=not a.no_browser)
+    serve(a.path, host=a.host, port=a.port, open_browser=not a.no_browser, token="" if a.no_token else a.token)
 
 
 def _cmd_analyze(a):
@@ -88,8 +88,9 @@ def _cmd_check(a):
             return
         state["session"] = Session(
             model, opt, run=a.run or f"check-{Path(a.script).stem}", runs_dir=a.runs_dir,
-            max_steps=a.steps, analyze=False, verbose=not a.quiet, hist_every=max(1, a.steps // 10),
-            weight_every=5, update_every=5,
+            max_steps=a.steps, analyze=False, verbose=not a.quiet, profile=a.profile,
+            **({} if a.profile != "standard" else
+               dict(hist_every=max(1, a.steps // 10), weight_every=5, update_every=5)),
         ).start()
 
     handle = register_optimizer_step_pre_hook(attach)
@@ -133,14 +134,14 @@ def _cmd_zoo(a):
         passed += ok
         top = next((f["title"] for f in findings if f["severity"] in ("warning", "error")), "no findings")
         print(f"{'PASS' if ok else 'FAIL'}  {n:<20} expected={c.expected or 'nothing'}  top: {top}")
-    print(f"\n{passed}/{len(names)} bugs diagnosed correctly")
+    print(f"\n{passed}/{len(names)} cases diagnosed correctly (bugs caught, healthy controls left alone)")
     return 0 if passed == len(names) else 1
 
 
 def _cmd_diff(a):
     from .diff import diff
 
-    rep = diff(a.a, a.b, spectral=not a.no_spectral)
+    rep = diff(a.a, a.b, spectral=not a.no_spectral, trust=a.trust)
     if a.json:
         print(json.dumps(rep.to_dict(), indent=1))
     else:
@@ -195,6 +196,8 @@ def main(argv=None) -> int:
     o.add_argument("--host", default="127.0.0.1")
     o.add_argument("--port", type=int, default=7777)
     o.add_argument("--no-browser", action="store_true")
+    o.add_argument("--token", default=None, help="access token (default: random, or $NEURALSURGEON_TOKEN)")
+    o.add_argument("--no-token", action="store_true", help="turn authentication off (trusted single-user machines)")
     o.set_defaults(fn=_cmd_open)
 
     an = sub.add_parser("analyze", help="run the detectors on a recorded run")
@@ -213,6 +216,8 @@ def main(argv=None) -> int:
     c.add_argument("--run", default=None)
     c.add_argument("--runs-dir", default=os.environ.get("NEURALSURGEON_RUNS", "runs"))
     c.add_argument("--fail-on", choices=["info", "warning", "error", "never"], default="warning")
+    c.add_argument("--profile", choices=["light", "standard", "full"], default="standard",
+                   help="capture profile (standard: every detector, denser weight/update sampling)")
     c.add_argument("--quiet", action="store_true")
     c.set_defaults(fn=_cmd_check)
 
@@ -228,6 +233,8 @@ def main(argv=None) -> int:
     d.add_argument("--top", type=int, default=15)
     d.add_argument("--json", action="store_true")
     d.add_argument("--no-spectral", action="store_true", help="skip SVD-based rank metrics")
+    d.add_argument("--trust", action="store_true",
+                   help="allow full unpickling (runs code in the file): only for checkpoints you trust")
     d.set_defaults(fn=_cmd_diff)
 
     sg = sub.add_parser("surgery", help="change a running training run (no op: show its status)")
