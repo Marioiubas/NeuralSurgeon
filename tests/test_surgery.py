@@ -278,3 +278,36 @@ def test_pause_resume_holds_training_and_times_commands(runs):
     ev = [e for e in ns.open(s.path).events if e["type"] == "surgery"]
     assert [e["op"] for e in ev] == ["pause", "lr", "resume", "resume"]
     assert all("applied_at" in e for e in ev)
+
+
+def test_unfreeze_capture_snapshot(runs):
+    m, opt = make()
+    s = session(m, opt, runs, profile="light")
+    try:
+        sg = s.surgeon
+        train_step(m, opt, batch(0))
+
+        # freeze zeroes the layer's updates; unfreeze lets it move again
+        assert sg.apply({"op": "freeze", "params": ["0"]})["ok"]
+        w = m[0].weight.detach().clone()
+        train_step(m, opt, batch(1))
+        assert torch.equal(m[0].weight, w)
+        r = sg.apply({"op": "unfreeze", "params": ["0"]})
+        assert r["ok"] and len(r["undid"]) == 1
+        train_step(m, opt, batch(2))
+        assert not torch.equal(m[0].weight, w)
+        assert not sg.apply({"op": "unfreeze", "params": ["0"]})["ok"]  # nothing frozen any more
+
+        # capture: full-resolution recording for N steps, then back to the profile
+        assert s.stats_every == 10
+        r = sg.apply({"op": "capture", "steps": 2})
+        assert r["ok"] and s.stats_every == 1 and s.weight_every == 1
+        for i in range(3, 7):
+            train_step(m, opt, batch(i))
+        assert s.stats_every == 10 and s.weight_every == 10
+        assert not any(x.op == "capture" for x in sg.active.values())
+
+        r = sg.apply({"op": "snapshot"})
+        assert r["ok"] and (s.path / r["file"]).exists()
+    finally:
+        s.close()

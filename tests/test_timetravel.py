@@ -1,5 +1,6 @@
 import math
 
+import pytest
 import torch
 import torch.nn.functional as F
 
@@ -137,3 +138,53 @@ def test_experiment_arms_from_one_snapshot(runs):
     )
     assert res2.metric == "eval" and res2.arms["lr/10"].runs[0].eval is not None
     assert res2.arms["lr/10"].runs[0].run_path is not None
+
+
+def _healthy(runs, steps=12):
+    model, opt, train_step, batch_at = _setup(0.05)
+    with ns.inspect(model, opt, run="ok", runs_dir=runs, snapshot_every=3, verbose=False, analyze=False) as s:
+        for i in range(steps):
+            train_step(model, opt, batch_at(i))
+    return ns.Replay(s.path, model, opt, train_step, batch_at), model, opt
+
+
+def test_what_if_changes_apply_and_undo(runs):
+    rp, model, opt = _healthy(runs)
+    snap = rp.snapshots[0]
+
+    # freeze: the named layer doesn't move during the replay; requires_grad comes back
+    rp.restore(snap + 1)
+    w0 = model[0].weight.detach().clone()
+    rp.run(snap + 1, snap + 4, changes={"freeze": "0"}, record=False)
+    assert torch.equal(model[0].weight, w0)
+    assert all(p.requires_grad for p in model.parameters())
+
+    # clip_grad_norm: with the gradient clipped to ~0, one SGD step moves the weights
+    # by the momentum term alone (p -= lr * 0.9 * buf); the hook is removed afterwards
+    rp.restore(snap + 1)
+    expect = [p.detach() - 0.05 * 0.9 * opt.state[p]["momentum_buffer"] for p in model.parameters()]
+    rp.run(snap + 1, snap + 1, changes={"clip_grad_norm": 1e-9}, record=False)
+    for p, e in zip(model.parameters(), expect):
+        torch.testing.assert_close(p.detach(), e, rtol=0, atol=1e-7)
+    assert not opt._optimizer_step_pre_hooks
+
+    # weight_decay and lr_scale are restored
+    rp.run(snap + 1, snap + 2, changes={"weight_decay": 0.5, "lr_scale": 0.1}, record=False)
+    assert opt.param_groups[0]["weight_decay"] == 0 and opt.param_groups[0]["lr"] == 0.05
+
+    with pytest.raises(ValueError, match="unknown changes"):
+        rp.run(snap + 1, snap + 2, changes={"momentum": 0.5}, record=False)
+
+
+def test_server_lists_replays(runs):
+    from neuralsurgeon.server import App
+
+    rp, _, _ = _healthy(runs)
+    rp.run(rp.snapshots[0] + 1, rp.snapshots[0] + 3, changes={"lr": 0.01})
+    app = App(runs)
+    data = app.run({"id": "ok"})
+    assert len(data["replays"]) == 1
+    rep = data["replays"][0]
+    assert rep["replay"]["changes"] and len(rep["loss"]["steps"]) == 3  # start..stop inclusive
+    child = app.run({"id": rep["id"]})
+    assert child["parent"] == "ok"

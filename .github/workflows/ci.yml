@@ -55,8 +55,11 @@ jobs:
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -e ".[dev,lightning,huggingface]"
-      - name: Tests
-        run: pytest -q
+      - name: Tests (with coverage, subprocesses included)
+        run: |
+          coverage run -m pytest -q
+          coverage combine -q
+          coverage report
       - name: Bug zoo
         run: neuralsurgeon zoo
 
