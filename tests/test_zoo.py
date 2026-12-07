@@ -9,6 +9,8 @@ from neuralsurgeon.zoo import CASES, run_case, score
 @pytest.mark.parametrize("name", list(CASES))
 def test_zoo_case(name, runs):
     case = CASES[name]
+    if case.skip_reason():
+        pytest.skip(case.skip_reason())
     _, findings = run_case(name, runs_dir=runs, steps=150)
     serious = [(f["detector"], f["title"]) for f in findings if f["severity"] != "info"]
     assert score(findings, case.expected), f"{name}: expected {case.expected}, got {serious}"

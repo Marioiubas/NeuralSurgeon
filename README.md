@@ -29,6 +29,8 @@ pip install -e .          # from a clone; needs torch, numpy, pyarrow
 
 The UI is prebuilt in `neuralsurgeon/ui_dist`, so you don't need Node to use it.
 
+Supported: Python 3.10–3.13, torch 2.1 or newer, NumPy 1.24+, pyarrow 14+. CI tests the oldest of these (torch 2.1, NumPy 1.24, pyarrow 14) and current releases, on CPU.
+
 ## What it detects
 
 | Detector | Catches |
@@ -150,6 +152,14 @@ trainer = Trainer(model=model, args=args, train_dataset=ds, callbacks=[NeuralSur
 ```
 
 Runs go to `<default_root_dir or output_dir>/neuralsurgeon`. Both callbacks pass their keyword arguments to `inspect()` (for example `NeuralSurgeonCallback(profile="light")`). Under DDP every rank records (see below).
+
+## torch.compile
+
+Pass the compiled model; names, snapshots and surgery use the module inside it, so a compiled run uses the same parameter names as an eager one (`0.weight`, not `_orig_mod.0.weight`).
+
+By default a compiled model records parameter-level statistics only: gradients, weights, updates, optimizer state, the loss and memory. These come from optimizer hooks, which run outside the compiled graph, so the graph stays whole (CI checks for zero graph breaks). Per-layer activations need a hook inside every layer, which splits the graph at each one; ask for them with `capture=("act", "grad", ...)` when you need them.
+
+On torch 2.1, the first compilation removes optimizer step hooks for every optimizer class (newer torch keeps them). NeuralSurgeon puts them back, the same way `Optimizer.__init__` installs them, so its own hooks, LR schedulers and yours keep working.
 
 ## Distributed training (DDP)
 
@@ -407,7 +417,8 @@ cd ui && npm run build                  # rebuilds neuralsurgeon/ui_dist (commit
 
 ## Known limitations
 
-- PyTorch only. Hooks on `torch.compile`d modules and FSDP/DeepSpeed aren't tested yet. DDP is supported (tested with two CPU processes on gloo, not on multi-GPU or multi-node).
+- PyTorch only. FSDP and DeepSpeed aren't supported yet. DDP is supported (tested with two CPU processes on gloo, not on multi-GPU or multi-node).
+- Activation memory is measured on torch versions that can report whether you have saved-tensor hooks of your own (not torch 2.1); elsewhere the memory report has params, grads and optimizer state only.
 - Nested and concurrent sessions work: each thread records into its innermost open session, with its own settings.
 - The loss is copied to the host every step, in every profile.
 - While a session is active, `torch.Tensor.backward` is wrapped to capture the loss. It is restored on exit.

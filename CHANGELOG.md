@@ -9,6 +9,9 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - The UI server requires a token (printed URL, cookie, `Authorization: Token …` header). `--token`, `$NEURALSURGEON_TOKEN` and `--no-token` control it. See [SECURITY.md](SECURITY.md).
 
 ### Added
+- `torch.compile` support: compiled models record under their eager parameter names and, by default, with parameter-level statistics only, which keeps the compiled graph free of breaks. Activations on request with `capture=`.
+- Tested on the oldest supported versions (torch 2.1, NumPy 1.24, pyarrow 14) and on Python 3.13 in CI.
+- Code quality: ruff lint and format, mypy (`check_untyped_defs`), `py.typed`, coverage with an 85% floor, all in CI.
 - Memory accounting: params, grads, optimizer state, activations saved for backward (and the CUDA peak) every `memory_every` steps. `neuralsurgeon memory RUN --batch N --budget 24GB` forecasts other batch sizes and the largest that fits; a `memory_pressure` detector warns when the CUDA peak passes 90% of the device; MCP gets `memory_forecast`.
 - Distributed data parallel: one run per rank under a shared directory, a `rank_desync` detector (gradients not averaged, replicas drifting apart), and surgery applied on every rank at the same step. Integrations record every rank by default (`all_ranks=False` for rank 0 only).
 - `neuralsurgeon mcp`: an MCP server for coding agents (runs, findings, per-layer series, rankings, snapshot diffs, live status; surgery with `--allow-surgery`).
@@ -26,6 +29,12 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - `frac_zero` is computed only for activations and parameter gradients, the kinds that show it. Weights, updates, Adam state and activation gradients skip the `count_nonzero` and read NaN. `standard` steps are about 8–11% faster on CPU ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
 
 ### Fixed
+- torch 2.1:
+  - After the first `torch.compile`, optimizer step hooks stopped firing for every optimizer, so runs recorded nothing. Hook dispatch is restored.
+  - Recording float16 tensors on CPU crashed (`aminmax`).
+  - Surgery didn't reach the other ranks under DDP (`Store.check` is missing).
+  - Activation memory measurement could switch off the user's own saved-tensor hooks for a step. It is now skipped where torch can't report them.
+- The bug zoo skips cases the installed torch can't run (float16 matmul on CPU in torch 2.1) instead of failing.
 - `exact_nonfinite` is per session; a second session no longer changes the first one's setting.
 - Nested and multi-threaded sessions: the `backward` patch is shared and reference-counted, so closing sessions out of order no longer leaves it patched or loses the loss.
 - The writer queue is bounded (256 MiB). Overflow drops batches, and the drops are counted in `meta.json` and logged as a `dropped_records` event.

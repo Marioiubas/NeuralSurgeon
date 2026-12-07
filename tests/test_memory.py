@@ -7,6 +7,13 @@ import neuralsurgeon as ns
 from neuralsurgeon import analysis
 from neuralsurgeon import memory as M
 
+# Activations are measured only where torch can say whether the user has saved-tensor
+# hooks of their own (otherwise measuring could switch them off for a step).
+measures_activations = pytest.mark.skipif(
+    not hasattr(torch._C._autograd, "_top_saved_tensors_default_hooks"),
+    reason=f"torch {torch.__version__} can't detect user saved-tensor hooks; activations aren't measured",
+)
+
 
 def _mlp():
     torch.manual_seed(0)
@@ -27,6 +34,7 @@ def _train(tmp_path, opt_cls=torch.optim.Adam, steps=3, micro=1, batch=32, **kw)
     return m, ns.open(s.path)
 
 
+@measures_activations
 def test_exact_bytes_for_a_small_mlp(tmp_path):
     m, r = _train(tmp_path, memory_every=1)
     n = sum(p.numel() for p in m.parameters())
@@ -41,6 +49,7 @@ def test_exact_bytes_for_a_small_mlp(tmp_path):
     assert rep["per_sample"] == (8 + 16) * 4
 
 
+@measures_activations
 def test_grad_accumulation_keeps_the_largest_micro_batch(tmp_path):
     _, r = _train(tmp_path, opt_cls=torch.optim.SGD, micro=2, batch=16, memory_every=1)
     rep = M.report(r)
@@ -75,6 +84,7 @@ def test_user_saved_tensor_hooks_are_left_alone(tmp_path):
     assert rep["measured"] and rep["activations"] is None and rep["params"] > 0
 
 
+@measures_activations
 def test_forecast_and_budget(tmp_path):
     _, r = _train(tmp_path, memory_every=1)
     rep = M.report(r, batch_sizes=[64, 100_000], budget="1MiB")
@@ -111,6 +121,7 @@ def test_memory_pressure_detector(tmp_path):
     assert analysis._memory_pressure(r) is None
 
 
+@measures_activations
 def test_cli_memory(tmp_path, capsys):
     from neuralsurgeon.cli import main
 

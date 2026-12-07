@@ -79,6 +79,55 @@ def _loss_of(out: Any) -> torch.Tensor | None:
     return None
 
 
+def _unwrap_compiled(model: nn.Module) -> tuple[nn.Module, bool]:
+    """The module behind ``torch.compile(model)``, and whether compilation is involved.
+
+    Names, snapshots and surgery use the inner module, so a compiled run uses the
+    same parameter names as an eager one (``0.weight``, not ``_orig_mod.0.weight``)."""
+    inner = model
+    while isinstance(getattr(inner, "_orig_mod", None), nn.Module):
+        inner = inner._orig_mod  # type: ignore[assignment]
+    compiled = inner is not model or any(getattr(m, "_compiled_call_impl", None) is not None for m in inner.modules())
+    return inner, compiled
+
+
+def _hook_dispatch_code() -> Any:
+    make = getattr(torch.optim.Optimizer, "profile_hook_step", None)
+    return make(lambda *a, **k: None).__code__ if make is not None else None
+
+
+_HOOK_DISPATCH = _hook_dispatch_code()
+
+
+def _optimizer_classes() -> list[type[torch.optim.Optimizer]]:
+    out: list[type[torch.optim.Optimizer]] = []
+    todo: list[type[torch.optim.Optimizer]] = [torch.optim.Optimizer]
+    while todo:
+        cls = todo.pop()
+        out.append(cls)
+        todo.extend(cls.__subclasses__())
+    return out
+
+
+def _restore_step_hooks() -> None:
+    """Put back optimizer step-hook dispatch where torch.compile removed it.
+
+    torch 2.1's Dynamo, the first time it compiles anything, unwraps every
+    optimizer class's ``step``, which silently disables all step hooks: the
+    recorder's, LR schedulers' bookkeeping aside, and the user's own. This wraps
+    them again exactly as ``Optimizer.__init__`` does (newer torch keeps them)."""
+    if _HOOK_DISPATCH is None:
+        return
+    for cls in _optimizer_classes():
+        step = cls.__dict__.get("step")
+        if step is None or not getattr(step, "hooked", False):
+            continue  # not yet wrapped by torch: its first instance will do it
+        if getattr(step, "__code__", None) is not _HOOK_DISPATCH:
+            wrapped = torch.optim.Optimizer.profile_hook_step(step)
+            wrapped.hooked = True  # type: ignore[attr-defined]
+            cls.step = wrapped  # type: ignore[method-assign]
+
+
 def _slug(s: str) -> str:
     return re.sub(r"[^A-Za-z0-9_.-]+", "-", s).strip("-") or "run"
 
@@ -167,7 +216,9 @@ class Session:
         self.memory_every: int = int(pick(memory_every, "memory_every"))
         self._mem_meter: Any = None
         self._mem_pending: dict = {}
-        self.model = model
+        # hooks on the wrapper run eagerly; everything else uses the inner module
+        self._outer = model
+        self.model, self.compiled = _unwrap_compiled(model)
         if optimizer is None:
             self.optimizers: list[torch.optim.Optimizer] = []
         elif isinstance(optimizer, torch.optim.Optimizer):
@@ -193,6 +244,10 @@ class Session:
         self.name = name
         self.stats_every: int = max(1, int(pick(stats_every, "stats_every")))
         self.capture: set[str] = set(pick(capture, "capture"))
+        if self.compiled and capture is None:
+            # per-layer hooks inside a compiled graph break it into one graph per
+            # layer; parameter-level statistics come from optimizer hooks, outside it
+            self.capture -= {"act", "act_grad"}
         self.hist_every: int = max(1, int(pick(hist_every, "hist_every")))
         self.weight_every: int = max(1, int(pick(weight_every, "weight_every")))
         self.update_every: int = max(1, int(pick(update_every, "update_every")))
@@ -244,8 +299,8 @@ class Session:
         self.flush_every = flush_every
         self.stop_raises = stop_raises
         self.surgeon: Surgeon | None = None
-        self._param_name: dict[int, str] = {id(p): n for n, p in model.named_parameters()}
-        self._module_name: dict[int, str] = {id(m): n for n, m in model.named_modules()}
+        self._param_name: dict[int, str] = {id(p): n for n, p in self.model.named_parameters()}
+        self._module_name: dict[int, str] = {id(m): n for n, m in self.model.named_modules()}
         self._primary_opt: weakref.ref | None = None
 
     # ------------------------------------------------------------------ setup
@@ -261,13 +316,15 @@ class Session:
             self.dist.join()
         model = self.model
 
-        for name, mod in model.named_modules():
-            if len(list(mod.children())) == 0 and mod is not model:
-                self._handles.append(mod.register_forward_hook(self._make_fwd_hook(name, mod)))
+        if self.capture & {"act", "act_grad"}:
+            for name, mod in model.named_modules():
+                if len(list(mod.children())) == 0 and mod is not model:
+                    self._handles.append(mod.register_forward_hook(self._make_fwd_hook(name, mod)))
         self._root_act_hook = self._make_fwd_hook("<output>", model)
         self._fwd_order["<input>"] = -1
-        self._handles.append(model.register_forward_pre_hook(self._root_pre_hook, with_kwargs=True))
-        self._handles.append(model.register_forward_hook(self._root_fwd_hook))
+        outer = self._outer
+        self._handles.append(outer.register_forward_pre_hook(self._root_pre_hook, with_kwargs=True))
+        self._handles.append(outer.register_forward_hook(self._root_fwd_hook))
 
         # Probe parameters for the "gradients not cleared" check. Tensor hooks
         # on a leaf run before the incoming gradient is accumulated into .grad.
@@ -291,6 +348,7 @@ class Session:
             self._handles.append(register_optimizer_step_post_hook(self._opt_post_global))
 
         self._patch_backward()
+        _restore_step_hooks()
         self._write_live_meta()
         surgeon.boundary(self.step_idx)  # commands sent before training started
         with _PATCH_LOCK:
@@ -359,6 +417,7 @@ class Session:
             "error": repr(exc) if exc is not None else None,
             "hist_every": self.hist_every,
             "profile": self.profile,
+            "compiled": self.compiled,
             "expect": self.expect,
             **(
                 {"rank": self.dist.rank, "world_size": self.dist.world_size, "coordinated": self.dist.store is not None}
@@ -778,7 +837,9 @@ class Session:
         if not torch.is_grad_enabled() or not self._measuring_memory():
             return
         top = getattr(torch._C._autograd, "_top_saved_tensors_default_hooks", None)
-        if top is not None and top(False) is not None:
+        # Older torch can't tell whether the user has hooks of their own: don't risk
+        # switching them off (CPU offload, say) to measure.
+        if top is None or top(False) is not None:
             # the user has saved-tensor hooks of their own (CPU offload, ...): only the
             # innermost apply, so measuring would switch theirs off for this step
             self._mem_pending["activations_unknown"] = 1
@@ -822,6 +883,8 @@ class Session:
             self._scalars_pending[f"mem/{k}"] = float(v)
 
     def _root_pre_hook(self, module, args, kwargs):
+        if "torch._dynamo" in sys.modules:  # a compile may have just happened
+            _restore_step_hooks()
         if self.memory_every:
             self._mem_start(args, kwargs)
         if self.blackbox_steps:

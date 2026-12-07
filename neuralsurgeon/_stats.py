@@ -94,7 +94,10 @@ def raw(
         sumsq = torch.dot(xf, xf)
     else:
         sumsq = torch.linalg.vector_norm(x, 2, dtype=torch.float32).square()
-    mn, mx = torch.aminmax(x)
+    try:
+        mn, mx = torch.aminmax(x)
+    except RuntimeError:  # no half-precision aminmax on CPU in older torch
+        mn, mx = torch.aminmax(x.float())
     parts = [
         x.sum(dtype=torch.float32),
         sumsq,

@@ -29,15 +29,19 @@ class Case:
     fn: Callable[[nn.Module, torch.optim.Optimizer | None, int], None]
     make: Callable[[], tuple[nn.Module, Callable[[nn.Module], torch.optim.Optimizer]]]
     inspect_kw: dict | None = None  # extra inspect() arguments, e.g. expect=
+    unsupported: Callable[[], str | None] | None = None  # why it can't run here, if it can't
+
+    def skip_reason(self) -> str | None:
+        return self.unsupported() if self.unsupported is not None else None
 
 
 CASES: dict[str, Case] = {}
 
 
-def case(name: str, expected: str | None, description: str, **inspect_kw):
+def case(name: str, expected: str | None, description: str, unsupported=None, **inspect_kw):
     def wrap(make):
         def deco(train):
-            CASES[name] = Case(name, description, expected, train, make, inspect_kw or None)
+            CASES[name] = Case(name, description, expected, train, make, inspect_kw or None, unsupported)
             return train
 
         return deco
@@ -260,6 +264,14 @@ def _flipped(model, opt, steps):
     _cycle_loop(model, opt, steps, x=x, y=y, loss_sign=-1.0)
 
 
+def _no_cpu_half_matmul() -> str | None:
+    try:
+        torch.ones(2, 2, dtype=torch.half) @ torch.ones(2, 2, dtype=torch.half)
+    except RuntimeError:
+        return f"torch {torch.__version__} has no float16 matmul on CPU"
+    return None
+
+
 def _fp16_make():
     torch.manual_seed(0)
     m = mlp().half()
@@ -270,6 +282,7 @@ def _fp16_make():
     "fp16_unscaled_inputs",
     "precision_headroom",
     "A float16 model fed unscaled inputs: activations run into the float16 limit of 65504.",
+    unsupported=_no_cpu_half_matmul,
 )(_fp16_make)
 def _fp16(model, opt, steps):
     x, y = _big_data()

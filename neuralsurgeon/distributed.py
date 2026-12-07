@@ -71,16 +71,17 @@ class DistContext:
         key = f"{self.prefix}/cmd/{self._pub_seq}"
         self._pub_seq += 1
         self.store.set(key, json.dumps({"cmd": cmd, "apply_at": apply_at}))
+        # the count goes up only after the command is stored, so readers never see
+        # a count whose last key is missing (Store.check isn't on every torch version)
+        self.store.add(f"{self.prefix}/ncmds", 1)
 
     def fetch(self) -> None:
         """Read every command published since the last call (non-blocking)."""
         if self.store is None:
             return
-        while True:
-            key = f"{self.prefix}/cmd/{self._next_seq}"
-            if not self.store.check([key]):
-                return
-            entry = json.loads(self.store.get(key))
+        published = int(self.store.add(f"{self.prefix}/ncmds", 0))
+        while self._next_seq < published:
+            entry = json.loads(self.store.get(f"{self.prefix}/cmd/{self._next_seq}"))
             entry["seq"] = self._next_seq
             self.pending.append(entry)
             self._next_seq += 1

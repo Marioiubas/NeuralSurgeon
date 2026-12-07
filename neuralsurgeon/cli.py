@@ -136,15 +136,25 @@ def _cmd_zoo(a):
 
     names = a.cases or list(CASES)
     passed = 0
+    skipped = []
     for n in names:
         c = CASES[n]
+        why = c.skip_reason()
+        if why:
+            skipped.append(n)
+            print(f"SKIP  {n:<20} {why}")
+            continue
         _, findings = run_case(n, runs_dir=a.runs_dir, steps=a.steps)
         ok = score(findings, c.expected)
         passed += ok
         top = next((f["title"] for f in findings if f["severity"] in ("warning", "error")), "no findings")
         print(f"{'PASS' if ok else 'FAIL'}  {n:<20} expected={c.expected or 'nothing'}  top: {top}")
-    print(f"\n{passed}/{len(names)} cases diagnosed correctly (bugs caught, healthy controls left alone)")
-    return 0 if passed == len(names) else 1
+    ran = len(names) - len(skipped)
+    print(
+        f"\n{passed}/{ran} cases diagnosed correctly (bugs caught, healthy controls left alone)"
+        + (f"; {len(skipped)} skipped" if skipped else "")
+    )
+    return 0 if passed == ran else 1
 
 
 def _cmd_diff(a):
