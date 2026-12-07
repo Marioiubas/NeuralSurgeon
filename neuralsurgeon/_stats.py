@@ -176,9 +176,16 @@ def dead_fraction(x: torch.Tensor, channel_dim: int) -> torch.Tensor:
     if x.ndim < 2:
         return torch.tensor(float("nan"), device=x.device)
     c = channel_dim % x.ndim
-    xt = x.movedim(c, -1).reshape(-1, x.shape[c])
-    alive = (xt > 0).any(dim=0)
-    return 1.0 - alive.float().mean()
+    dims = [d for d in range(x.ndim) if d != c]
+    # A unit is alive if its largest value is positive. amax is much faster than
+    # (x > 0).any() on CPU, and needs no transposed copy for channels-first maps.
+    # (A NaN anywhere in a unit makes it count as dead; non-finite values are
+    # reported separately.)
+    try:
+        top = x.amax(dim=dims)
+    except RuntimeError:  # no half-precision amax on CPU in older torch
+        top = x.float().amax(dim=dims)
+    return 1.0 - (top > 0).float().mean()
 
 
 @torch.no_grad()

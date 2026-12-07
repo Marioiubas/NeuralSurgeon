@@ -110,23 +110,28 @@ def _optimizer_classes() -> list[type[torch.optim.Optimizer]]:
     return out
 
 
-def _restore_step_hooks() -> None:
+def _restore_step_hooks(optimizers: Iterable[torch.optim.Optimizer] = ()) -> None:
     """Put back optimizer step-hook dispatch where torch.compile removed it.
 
     torch 2.1's Dynamo, the first time it compiles anything, unwraps every
     optimizer class's ``step``, which silently disables all step hooks: the
     recorder's, LR schedulers' bookkeeping aside, and the user's own. This wraps
-    them again exactly as ``Optimizer.__init__`` does (newer torch keeps them)."""
+    them again exactly as ``Optimizer.__init__`` does (newer torch keeps them).
+
+    With ``optimizers``, only their classes are checked (cheap enough for every
+    step); otherwise every optimizer class is."""
     if _HOOK_DISPATCH is None:
         return
-    for cls in _optimizer_classes():
+    opts = list(optimizers)
+    classes: Iterable[Any] = {c for o in opts for c in type(o).__mro__} if opts else _optimizer_classes()
+    for cls in classes:
         step = cls.__dict__.get("step")
         if step is None or not getattr(step, "hooked", False):
             continue  # not yet wrapped by torch: its first instance will do it
         if getattr(step, "__code__", None) is not _HOOK_DISPATCH:
             wrapped = torch.optim.Optimizer.profile_hook_step(step)
             wrapped.hooked = True  # type: ignore[attr-defined]
-            cls.step = wrapped  # type: ignore[method-assign]
+            cls.step = wrapped
 
 
 def _slug(s: str) -> str:
@@ -623,6 +628,13 @@ class Session:
         self._flush_extra_state()
         if self.surgeon is not None:
             self.surgeon.before_step(opt)
+        if self.step_idx % self.stats_every:
+            # Nothing is recorded this step. Mode and missing-gradient problems
+            # persist across steps, so checking on recording steps is enough.
+            self._hook_time += time.perf_counter() - t0
+            return
+        want = "grad" in self.capture
+        track_update = "update" in self.capture and self.step_idx % (self.update_every * self.stats_every) == 0
         model = self.model
         if not model.training:
             self._flag("eval_mode_during_training", module="<root>")
@@ -637,9 +649,6 @@ class Session:
 
         missing = []
         sq = None
-        on = self.step_idx % self.stats_every == 0
-        want = on and "grad" in self.capture
-        track_update = "update" in self.capture and self.step_idx % (self.update_every * self.stats_every) == 0
         for g in opt.param_groups:
             for p in g["params"]:
                 name = self._param_name.get(id(p))
@@ -672,7 +681,7 @@ class Session:
             self.surgeon.after_step(opt)
         do_w = self.step_idx % (self.weight_every * self.stats_every) == 0 and "weight" in self.capture
         do_opt = do_w and "opt" in self.capture
-        for g in opt.param_groups:
+        for g in opt.param_groups if (do_w or self._prev_params) else ():
             eps = g.get("eps")
             betas = g.get("betas")
             for p in g["params"]:
@@ -697,9 +706,10 @@ class Session:
                         step = st.get("step", 1)
                         step = float(step.item() if isinstance(step, torch.Tensor) else step)
                         bc2 = 1.0 - betas[1] ** max(step, 1.0)
-                        denom = (vv / bc2).sqrt()
+                        denom = (vv / bc2).sqrt_()
                         used = vv > 0  # elements that never got a gradient are not "eps-dominated"
-                        ef = ((denom < 10 * eps) & used).float().sum() / used.float().sum().clamp_min(1)
+                        small = torch.count_nonzero((denom < 10 * eps).logical_and_(used))
+                        ef = small / torch.count_nonzero(used).clamp_min(1)
                         self._accumulate(
                             self._tid(name, "opt", module, "param", p.shape),
                             self._raw(denom, eps=ef, zeros=False),
@@ -890,7 +900,7 @@ class Session:
 
     def _root_pre_hook(self, module, args, kwargs):
         if "torch._dynamo" in sys.modules:  # a compile may have just happened
-            _restore_step_hooks()
+            _restore_step_hooks(self.optimizers)
         if self.memory_every:
             self._mem_start(args, kwargs)
         if self.blackbox_steps:
