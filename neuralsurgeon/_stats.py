@@ -212,11 +212,41 @@ def hist_edges() -> list[float]:
     return [HIST_LO + i * step for i in range(HIST_BINS + 1)]
 
 
-def channel_dim_for(module: torch.nn.Module, out: torch.Tensor) -> int:
-    """Which dim indexes 'units' for dead-unit counting."""
-    if out.ndim >= 3 and isinstance(module, (torch.nn.modules.conv._ConvNd, torch.nn.modules.batchnorm._BatchNorm)):
+_CHANNELS_FIRST = (
+    torch.nn.modules.conv._ConvNd,
+    torch.nn.modules.batchnorm._BatchNorm,
+    torch.nn.modules.instancenorm._InstanceNorm,
+    torch.nn.GroupNorm,
+)
+_CHANNELS_LAST = (torch.nn.Linear, torch.nn.Embedding, torch.nn.LayerNorm, torch.nn.MultiheadAttention)
+
+
+def layout_of(module: torch.nn.Module | None) -> str | None:
+    """'first' or 'last' if `module` fixes where the unit (channel) dim of its
+    output is, None for layout-preserving modules (activations, dropout, ...)."""
+    if isinstance(module, _CHANNELS_FIRST):
+        return "first"
+    if isinstance(module, _CHANNELS_LAST):
+        return "last"
+    return None
+
+
+def channel_dim_for(module: torch.nn.Module, out: torch.Tensor, layout: str | None = None) -> int:
+    """Which dim of `out` indexes units (channels) for dead-unit counting.
+
+    An activation keeps the layout of its input, so callers pass `layout`, the
+    `layout_of` the last layout-fixing module that ran before `module`: after a
+    Conv or BatchNorm the units are dim 1 (N, C, ...), after a Linear they are
+    the last dim (N, ..., features). With no such module seen, 4-D and larger
+    tensors are taken to be image-like (N, C, H, W, ...)."""
+    if out.ndim < 3:
+        return -1
+    lay = layout_of(module) or layout
+    if lay == "first":
         return 1
-    return -1
+    if lay == "last":
+        return -1
+    return 1 if out.ndim >= 4 else -1
 
 
 def safe_log10(v: float) -> float:

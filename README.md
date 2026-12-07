@@ -71,7 +71,7 @@ def residual_growth(run):
 
 ## The bug zoo
 
-`neuralsurgeon zoo` runs small training scripts with deliberately planted bugs and checks that each one is diagnosed. It also runs **healthy controls**: correct loops that use patterns a careless detector would flag (gradient accumulation, frozen parameters, a loss that legitimately goes negative, warmup and cosine decay with dropout). These must produce no warnings. The test suite runs the zoo too.
+`neuralsurgeon zoo` runs small training scripts with deliberately planted bugs and checks that each one is diagnosed. It also runs **healthy controls**: correct loops that use patterns a careless detector would flag (gradient accumulation, frozen parameters, a loss that legitimately goes negative, warmup and cosine decay with dropout). These must produce no warnings. The test suite runs the zoo too. A bug case passes when its expected detector fires; other warnings in that run are not yet counted against it, so the score measures detection and, through the controls, false alarms on healthy code, but not stray findings in buggy runs.
 
 ```
 PASS  healthy              expected=nothing
@@ -91,8 +91,10 @@ PASS  healthy_frozen_backbone expected=nothing
 PASS  healthy_negative_loss expected=nothing
 PASS  healthy_warmup_cosine expected=nothing
 PASS  intended_overfit_one_batch expected=nothing
+PASS  healthy_cnn          expected=nothing
+PASS  dead_conv_channels   expected=dead_units
 
-17/17 cases diagnosed correctly (bugs caught, healthy controls left alone)
+19/19 cases diagnosed correctly (bugs caught, healthy controls left alone)
 ```
 
 When a pattern is intended, declare it: `inspect(..., expect=["repeated_batch"])` (for example, when overfitting one batch on purpose) reports that detector's findings as info, marked "(expected)", instead of warnings. The zoo is small and synthetic: passing it shows the detectors work on clear cases, not that they have no false positives on real models.

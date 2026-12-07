@@ -308,6 +308,9 @@ class Session:
         self._param_name: dict[int, str] = {id(p): n for n, p in self.model.named_parameters()}
         self._module_name: dict[int, str] = {id(m): n for n, m in self.model.named_modules()}
         self._primary_opt: weakref.ref | None = None
+        # layout ('first'/'last') of the last Conv/Linear/... seen in this forward pass,
+        # to find the channel dim of activations (see _stats.channel_dim_for)
+        self._layout: str | None = None
 
     # ------------------------------------------------------------------ setup
     def start(self) -> Session:
@@ -515,10 +518,15 @@ class Session:
         want_act = "act" in self.capture
         want_grad = "act_grad" in self.capture
 
+        layout = S.layout_of(mod)
+
         def hook(module, inputs, output):
             if not (want_act or want_grad) or not self._recording():
                 return
             t0 = time.perf_counter()
+            prev_layout = self._layout
+            if layout is not None:
+                self._layout = layout
             out = _first_tensor(output)
             if out is not None and out.is_floating_point():
                 if name not in self._fwd_order:
@@ -529,7 +537,7 @@ class Session:
                 if want_act:
                     v = self._raw(
                         out,
-                        dead=S.dead_fraction(out, S.channel_dim_for(module, out)) if dead else None,
+                        dead=S.dead_fraction(out, S.channel_dim_for(module, out, prev_layout)) if dead else None,
                         sat=S.saturated_fraction(out, sat) if sat else None,
                     )
                     tid = self._tid(name, "act", name, mtype, out.shape, out.dtype)

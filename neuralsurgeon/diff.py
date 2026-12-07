@@ -289,6 +289,7 @@ def _collect(
     alive: dict[str, torch.Tensor] = {}
     types: dict[str, str] = {}
     handles = []
+    layout: dict[str, str | None] = {"last": None}  # see _stats.channel_dim_for
     for name, mod in model.named_modules():
         if len(list(mod.children())) or mod is model:
             continue
@@ -299,8 +300,9 @@ def _collect(
             if t is None or not t.is_floating_point():
                 return
             acts.setdefault(name, []).append(t.detach().float().reshape(t.shape[0], -1).cpu())
+            prev, layout["last"] = layout["last"], S.layout_of(m) or layout["last"]
             if S.dead_kind(m) and t.ndim >= 2:
-                c = S.channel_dim_for(m, t) % t.ndim
+                c = S.channel_dim_for(m, t, prev) % t.ndim
                 a = (t.movedim(c, -1).reshape(-1, t.shape[c]) > 0).any(0).cpu()
                 alive[name] = a if name not in alive else (alive[name] | a)
 

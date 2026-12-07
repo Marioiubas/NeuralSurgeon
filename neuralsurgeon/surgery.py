@@ -699,17 +699,27 @@ class Surgeon:
         mod = self._module(name)
         if not S.dead_kind(mod):
             raise SurgeryError(f"'{name}' is a {type(mod).__name__}; reinit_dead needs a ReLU-family activation module")
-        job: dict[str, Any] = {"iv": iv, "module": name, "order": [], "alive": None, "seen": False, "handles": []}
+        job: dict[str, Any] = {
+            "iv": iv,
+            "module": name,
+            "order": [],
+            "alive": None,
+            "seen": False,
+            "handles": [],
+            "layout": None,  # of the last layout-fixing module that ran before `name`
+        }
 
         def order_hook(m, i, o, n=None):
             if n not in job["order"]:
                 job["order"].append(n)
+            if m is not mod:
+                job["layout"] = S.layout_of(m) or job["layout"]
 
         def act_hook(m, i, o):
             t = o if isinstance(o, torch.Tensor) else None
             if t is None or t.ndim < 2:
                 return
-            c = S.channel_dim_for(m, t) % t.ndim
+            c = S.channel_dim_for(m, t, job["layout"]) % t.ndim
             alive = (t.detach().movedim(c, -1).reshape(-1, t.shape[c]) > 0).any(0)
             job["alive"] = alive if job["alive"] is None else job["alive"] | alive
             job["seen"] = True
@@ -729,6 +739,12 @@ class Surgeon:
         res = {"op": "reinit_apply", "step": self.step, "args": {"module": job["module"]}}
         try:
             plan = self._reinit_plan(job["module"], job["order"])
+            if job["alive"] is None or len(job["alive"]) != plan["units"]:
+                n = None if job["alive"] is None else len(job["alive"])
+                raise SurgeryError(
+                    f"'{job['module']}' output has {n} units along its channel dim but "
+                    f"'{plan['producer']}' produces {plan['units']}; not re-initializing"
+                )
             dead = (~job["alive"]).nonzero().flatten().tolist()
             info = self.reinit_units(plan, dead)
             res.update(

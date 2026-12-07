@@ -311,3 +311,49 @@ def test_unfreeze_capture_snapshot(runs):
         assert r["ok"] and (s.path / r["file"]).exists()
     finally:
         s.close()
+
+
+def _dead_cnn():
+    from neuralsurgeon.zoo import _images, cnn
+
+    torch.manual_seed(0)
+    m = cnn()
+    with torch.no_grad():
+        m[3].bias[:12].fill_(-20.0)  # channels 0-11 of the second conv never fire
+    return m, _images()
+
+
+def test_reinit_dead_conv_targets_channels():
+    m, (x, y) = _dead_cnn()
+    opt = torch.optim.Adam(m.parameters(), 1e-3)
+    sg = ns.surgery.Surgeon(m, opt).attach()
+    for i in range(3):
+        train_step(m, opt, (x[i * 64 : (i + 1) * 64], y[i * 64 : (i + 1) * 64]))
+    assert sg.apply({"op": "reinit_dead", "module": "4"})["ok"]
+    m(x[:64])  # the batch it watches
+    sg.boundary(4)
+    rec = next(h for h in sg.history if h["op"] == "reinit_apply")
+    assert rec["ok"], rec
+    assert rec["plan"]["producer"] == "3" and rec["plan"]["units"] == 16
+    assert rec["units"] == list(range(12))  # exactly the dead channels, not width columns
+    with torch.no_grad():
+        assert (m[3].bias[:12] > -20).all()  # re-initialized
+        assert (m[:5](x[:64]) > 0).flatten(2).any(-1).any(0)[:12].sum() > 0
+    sg.close()
+
+
+def test_reinit_dead_refuses_unit_mismatch(monkeypatch):
+    m, (x, y) = _dead_cnn()
+    opt = torch.optim.Adam(m.parameters(), 1e-3)
+    sg = ns.surgery.Surgeon(m, opt).attach()
+    # pretend the channel dim was misidentified (width instead of channels)
+    monkeypatch.setattr(ns.surgery.S, "channel_dim_for", lambda module, out, layout=None: -1)
+    before = {k: v.detach().clone() for k, v in m.named_parameters()}
+    assert sg.apply({"op": "reinit_dead", "module": "4"})["ok"]
+    m(x[:64])
+    sg.boundary(1)
+    rec = next(h for h in sg.history if h["op"] == "reinit_apply")
+    assert not rec["ok"] and "not re-initializing" in rec["message"], rec
+    for k, v in m.named_parameters():  # (BN running stats move with any forward pass)
+        assert torch.equal(v, before[k]), k
+    sg.close()

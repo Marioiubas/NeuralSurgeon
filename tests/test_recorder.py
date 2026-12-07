@@ -188,3 +188,34 @@ def test_custom_detector(runs):
         assert "saw 4 steps" in titles
     finally:
         ns.analysis._REGISTRY.pop("always_on")
+
+
+def test_channel_dim_follows_producing_layer():
+    from neuralsurgeon import _stats as St
+
+    relu = nn.ReLU()
+    x4, x3, x2 = torch.zeros(2, 5, 6, 7), torch.zeros(2, 5, 6), torch.zeros(2, 5)
+    assert St.channel_dim_for(relu, x4, St.layout_of(nn.Conv2d(3, 5, 1))) == 1
+    assert St.channel_dim_for(relu, x3, St.layout_of(nn.Conv1d(3, 5, 1))) == 1  # (N, C, L)
+    assert St.channel_dim_for(relu, x3, St.layout_of(nn.Linear(4, 6))) == -1  # (B, T, D)
+    assert St.channel_dim_for(relu, x4, None) == 1  # unknown producer: image-like
+    assert St.channel_dim_for(relu, x3, None) == -1
+    assert St.channel_dim_for(relu, x2, "first") == -1  # (N, C): features are last anyway
+    assert St.channel_dim_for(nn.BatchNorm2d(5), x4, "last") == 1  # the module's own layout wins
+    assert St.layout_of(nn.Dropout()) is None  # layout-preserving
+
+
+def test_dead_units_after_conv_dropout_relu(tmp_path):
+    # Conv1d -> Dropout -> ReLU: the dropout must not hide the conv's layout
+    torch.manual_seed(0)
+    m = nn.Sequential(nn.Conv1d(2, 8, 3, padding=1), nn.Dropout(0.0), nn.ReLU(), nn.Flatten(), nn.Linear(8 * 16, 2))
+    with torch.no_grad():
+        m[0].bias[:6].fill_(-50.0)
+    opt = torch.optim.SGD(m.parameters(), lr=0.0)
+    with ns.inspect(m, opt, runs_dir=tmp_path, verbose=False, analyze=False) as s:
+        for _ in range(2):
+            opt.zero_grad()
+            m(torch.randn(4, 2, 16)).sum().backward()
+            opt.step()
+    _, d = ns.Run(s.path).series("2", "dead_frac", kind="act")
+    assert abs(float(d[-1]) - 6 / 8) < 1e-6

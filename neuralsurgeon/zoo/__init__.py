@@ -398,6 +398,69 @@ def _overfit(model, opt, steps):
 # ---------------------------------------------------------------- runner
 
 
+def _images(n=512, classes=4, seed=0):
+    """Tiny 3x8x8 images whose class sets which colour channel carries a blob."""
+    g = torch.Generator().manual_seed(seed)
+    y = torch.randint(0, classes, (n,), generator=g)
+    x = 0.5 * torch.randn(n, 3, 8, 8, generator=g)
+    for c in range(classes):
+        x[y == c, c % 3, 2 + c : 5 + c, 2:6] += 2.0
+    return x, y
+
+
+def cnn(channels=16, bn=True):
+    layers: list[nn.Module] = [nn.Conv2d(3, channels, 3, padding=1)]
+    if bn:
+        layers.append(nn.BatchNorm2d(channels))
+    layers += [
+        nn.ReLU(),
+        nn.Conv2d(channels, channels, 3, padding=1),
+        nn.ReLU(),
+        nn.AdaptiveAvgPool2d(1),
+        nn.Flatten(),
+        nn.Linear(channels, 4),
+    ]
+    return nn.Sequential(*layers)
+
+
+def _image_loop(model, opt, steps):
+    x, y = _images()
+    it = _batches(x, y)
+    model.train()
+    for _ in range(steps):
+        xb, yb = next(it)
+        opt.zero_grad()
+        F.cross_entropy(model(xb), yb).backward()
+        opt.step()
+
+
+def _cnn_make():
+    torch.manual_seed(0)
+    return cnn(), lambda m: torch.optim.Adam(m.parameters(), lr=1e-3)
+
+
+@case("healthy_cnn", None, "A correct small CNN with BatchNorm and Adam. Nothing should be flagged.")(_cnn_make)
+def _healthy_cnn(model, opt, steps):
+    _image_loop(model, opt, steps)
+
+
+def _dead_conv_make():
+    torch.manual_seed(0)
+    m = cnn()
+    with torch.no_grad():
+        m[3].bias[:12].fill_(-20.0)  # 12 of the 16 channels of the second conv never fire
+    return m, lambda m: torch.optim.SGD(m.parameters(), lr=0.05)
+
+
+@case(
+    "dead_conv_channels",
+    "dead_units",
+    "Most channels of a conv layer start with a large negative bias and never fire.",
+)(_dead_conv_make)
+def _dead_conv(model, opt, steps):
+    _image_loop(model, opt, steps)
+
+
 def run_case(name: str, runs_dir: str | Path = "runs/zoo", steps: int = 200, verbose: bool = False):
     c = CASES[name]
     model, make_opt = c.make()
