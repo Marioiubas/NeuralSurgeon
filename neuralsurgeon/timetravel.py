@@ -222,8 +222,8 @@ class Replay:
                 for st, ev in events:
                     if st == s:
                         surgeon.replay_event(ev)
-                        if rec is not None and rec._writer is not None:
-                            rec._writer.add_event(
+                        if rec is not None:
+                            rec.emit_event(
                                 s,
                                 "surgery",
                                 replayed=True,

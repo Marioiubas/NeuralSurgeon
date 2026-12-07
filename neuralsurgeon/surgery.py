@@ -315,8 +315,8 @@ class Surgeon:
     def _lose_store(self, e: Exception) -> None:
         self.dist.store = None
         s = self.session
-        if s is not None and getattr(s, "_writer", None) is not None:
-            s._writer.add_event(
+        if s is not None:
+            s.emit_event(
                 self.step,
                 "distributed",
                 message=f"lost the process-group store: {e!r}; surgery now applies to this rank only",
@@ -351,8 +351,8 @@ class Surgeon:
     def _wait_paused(self) -> None:
         """Hold the training thread at this boundary until ``resume`` or ``stop``.
         Commands keep being applied and the heartbeat keeps going meanwhile."""
-        if self.session is not None and getattr(self.session, "_writer", None) is not None:
-            self.session._writer.flush()
+        if self.session is not None:
+            self.session.flush()
         while self.paused and not self.stop_requested:
             time.sleep(min(self.poll_interval, 0.25) or 0.05)
             self._drain_queue()
@@ -455,9 +455,9 @@ class Surgeon:
     def _record(self, res: dict) -> None:
         self.history.append({k: v for k, v in res.items() if k != "cid"})
         s = self.session
-        if s is not None and getattr(s, "_writer", None) is not None:
+        if s is not None:
             ev = {k: v for k, v in res.items() if k not in ("step", "cid")}
-            s._writer.add_event(res["step"], "surgery", **ev)
+            s.emit_event(res["step"], "surgery", **ev)
         if s is not None and getattr(s, "verbose", False):
             mark = "✔" if res.get("ok") else "✘"
             print(
@@ -640,9 +640,7 @@ class Surgeon:
             raise SurgeryError("capture needs a recording session")
         n = int(self._num(iv.args, "steps", default=20, lo=1))
         if self._boost is None:
-            saved = {k: getattr(s, k) for k in ("stats_every", "hist_every", "weight_every", "update_every")}
-            for k in saved:
-                setattr(s, k, 1)
+            saved = s.set_cadence(**dict.fromkeys(s.CADENCE, 1))
             self._boost = (self.step + n, saved)
         else:
             self._boost = (max(self._boost[0], self.step + n), self._boost[1])
@@ -653,8 +651,8 @@ class Surgeon:
     def _end_boost(self):
         if self._boost is None:
             return
-        for k, v in self._boost[1].items():
-            setattr(self.session, k, v)
+        if self.session is not None:
+            self.session.restore_cadence(self._boost[1])
         self._boost = None
         for k in [k for k, x in self.active.items() if x.op == "capture"]:
             self.active.pop(k)

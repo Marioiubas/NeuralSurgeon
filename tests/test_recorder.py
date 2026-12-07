@@ -219,3 +219,27 @@ def test_dead_units_after_conv_dropout_relu(tmp_path):
             opt.step()
     _, d = ns.Run(s.path).series("2", "dead_frac", kind="act")
     assert abs(float(d[-1]) - 6 / 8) < 1e-6
+
+
+def test_session_control_api(runs):
+    model = nn.Sequential(nn.Linear(4, 8), nn.ReLU(), nn.Linear(8, 1))
+    opt = torch.optim.SGD(model.parameters(), lr=0.1)
+    with ns.inspect(model, opt, run="ctl", runs_dir=runs, verbose=False, analyze=False, stats_every=5) as s:
+        hist = s.hist_every
+        prev = s.set_cadence(stats_every=1, hist_every=2)
+        assert prev == {"stats_every": 5, "hist_every": hist}
+        assert (s.stats_every, s.hist_every) == (1, 2)
+        with pytest.raises(ValueError):
+            s.set_cadence(bogus_every=1)
+        with pytest.raises(ValueError):
+            s.set_cadence(stats_every=0)
+        s.restore_cadence(prev)
+        assert s.stats_every == 5
+        model(torch.randn(3, 4)).sum().backward()
+        opt.step()
+        s.emit_event(None, "note", text="hello")
+        s.flush()
+    s.emit_event(0, "late")  # after close: ignored, no error
+    s.flush()
+    ev = [e for e in ns.Run(s.path).events if e["type"] in ("note", "late")]
+    assert ev == [{**ev[0], "type": "note", "text": "hello", "step": 1}]

@@ -55,6 +55,25 @@ Log scalar values (loss, accuracy, ...) for the current step.
 
 End a step manually (inference, or loops without an optimizer).
 
+#### `.set_cadence(**every: 'int') -> 'dict[str, int]'`
+
+Change how often each kind of data is recorded (``stats_every``,
+``hist_every``, ``weight_every``, ``update_every``) from the next step
+on. Returns the previous values, for `restore_cadence`.
+
+#### `.restore_cadence(saved: 'dict[str, int]') -> 'None'`
+
+Put back the values `set_cadence` returned.
+
+#### `.emit_event(step: 'int | None', type_: 'str', **data: 'Any') -> 'None'`
+
+Add an event to the run's timeline (``events.jsonl``); a no-op
+before `start` or after `close`. ``step`` defaults to the current step.
+
+#### `.flush() -> 'None'`
+
+Hand everything recorded so far to the writer thread.
+
 #### `.save_snapshot(step: 'int | None' = None) -> 'Path'`
 
 Save model + optimizer + RNG state, for resuming or replaying from here.

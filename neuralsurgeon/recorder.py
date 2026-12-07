@@ -506,6 +506,37 @@ class Session:
         """End a step manually (inference, or loops without an optimizer)."""
         self._end_step()
 
+    CADENCE = ("stats_every", "hist_every", "weight_every", "update_every")
+
+    def set_cadence(self, **every: int) -> dict[str, int]:
+        """Change how often each kind of data is recorded (``stats_every``,
+        ``hist_every``, ``weight_every``, ``update_every``) from the next step
+        on. Returns the previous values, for `restore_cadence`."""
+        unknown = set(every) - set(self.CADENCE)
+        if unknown:
+            raise ValueError(f"unknown cadence {sorted(unknown)}; one of {self.CADENCE}")
+        prev = {k: getattr(self, k) for k in every}
+        for k, v in every.items():
+            if int(v) < 1:
+                raise ValueError(f"{k} must be >= 1, got {v!r}")
+            setattr(self, k, int(v))
+        return prev
+
+    def restore_cadence(self, saved: dict[str, int]) -> None:
+        """Put back the values `set_cadence` returned."""
+        self.set_cadence(**saved)
+
+    def emit_event(self, step: int | None, type_: str, **data: Any) -> None:
+        """Add an event to the run's timeline (``events.jsonl``); a no-op
+        before `start` or after `close`. ``step`` defaults to the current step."""
+        if self._writer is not None and not self._writer.closed:
+            self._writer.add_event(self.step_idx if step is None else step, type_, **data)
+
+    def flush(self) -> None:
+        """Hand everything recorded so far to the writer thread."""
+        if self._writer is not None and not self._writer.closed:
+            self._writer.flush()
+
     # ------------------------------------------------------------ internals
     def _tid(self, name: str, kind: str, module: str = "", module_type: str = "", shape=(), dtype=None) -> int:
         key = (name, kind)

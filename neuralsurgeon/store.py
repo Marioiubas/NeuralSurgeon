@@ -145,6 +145,10 @@ class RunWriter:
             self.pending_bytes += size
         self._q.put((batch, size))
 
+    @property
+    def closed(self) -> bool:
+        return self._events.closed
+
     def close(self) -> None:
         self.flush()
         self._q.put(None)
