@@ -28,6 +28,7 @@ _OPEN: list["Session"] = []
 _LOCAL = threading.local()
 _PATCH_LOCK = threading.Lock()
 _ORIG_BACKWARD = None
+_PATCH_USERS = 0  # open sessions holding the backward patch
 
 
 def _thread_stack() -> list:
@@ -251,7 +252,8 @@ class Session:
         self._patch_backward()
         self._write_live_meta()
         self.surgeon.boundary(self.step_idx)  # commands sent before training started
-        _OPEN.append(self)
+        with _PATCH_LOCK:
+            _OPEN.append(self)
         _thread_stack().append(self)
         if self.verbose:
             print(f"[neuralsurgeon] recording run '{self.name}' -> {self.path}")
@@ -271,8 +273,9 @@ class Session:
             with contextlib.suppress(Exception):
                 h.remove()
         self._handles.clear()
-        if self in _OPEN:
-            _OPEN.remove(self)
+        with _PATCH_LOCK:
+            if self in _OPEN:
+                _OPEN.remove(self)
         for st in (_thread_stack(), getattr(self, "_start_stack", [])):
             if self in st:
                 st.remove(self)
@@ -667,19 +670,22 @@ class Session:
     # tensor that .backward() is called on is taken as the loss (averaged over
     # micro-batches) unless the user logs one with ns.log(loss=...).
     def _patch_backward(self) -> None:
-        global _ORIG_BACKWARD
+        global _ORIG_BACKWARD, _PATCH_USERS
         self._bwd_loss = None
         self._start_stack = _thread_stack()
         with _PATCH_LOCK:
-            if _ORIG_BACKWARD is None:
+            if _PATCH_USERS == 0:
                 _ORIG_BACKWARD = torch.Tensor.backward
                 torch.Tensor.backward = _backward
+            _PATCH_USERS += 1
 
     def _unpatch_backward(self) -> None:
-        global _ORIG_BACKWARD
+        global _ORIG_BACKWARD, _PATCH_USERS
+        # count, not a look at _OPEN: two threads closing at once would each
+        # see the other still open and neither would restore backward
         with _PATCH_LOCK:
-            others = [s for s in _OPEN if s is not self]
-            if not others and _ORIG_BACKWARD is not None:
+            _PATCH_USERS -= 1
+            if _PATCH_USERS == 0 and _ORIG_BACKWARD is not None:
                 if torch.Tensor.backward is _backward:
                     torch.Tensor.backward = _ORIG_BACKWARD
                 _ORIG_BACKWARD = None

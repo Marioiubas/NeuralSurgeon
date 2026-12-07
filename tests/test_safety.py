@@ -114,8 +114,10 @@ def test_nested_sessions_out_of_order_and_threads(tmp_path):
                 opt.zero_grad()
                 loss.backward()
                 opt.step()
+            barrier.wait()  # both sessions close at the same moment
         out[k] = s.path
 
+    barrier = threading.Barrier(2)
     ts = [threading.Thread(target=worker, args=(k, float(k + 1))) for k in range(2)]
     for t in ts:
         t.start()
