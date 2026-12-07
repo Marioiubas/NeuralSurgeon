@@ -32,6 +32,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - `frac_zero` is computed only for activations and parameter gradients, the kinds that show it. Weights, updates, Adam state and activation gradients skip the `count_nonzero` and read NaN. `standard` steps are about 8–11% faster on CPU ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
 
 ### Fixed
+- Surgery validates before mutating: `reinit_units` (used by `reinit_dead` and by replay) checks that the plan's producer, norms and consumer exist in the live model with matching sizes, and that unit indices are unique and in range; replayed `lr` / `weight_decay` refuse when the recorded param-group count differs. A plan from another model now fails cleanly instead of partly rewriting weights.
 - Dead units in conv networks were counted along the wrong axis. Activations (ReLU, GELU, ...) never matched the Conv/BatchNorm check, so an (N, C, H, W) output was treated as W units: dead conv channels went unreported, and `reinit_dead` could rewrite the wrong channels of a live model. The channel dim now follows the layer that produced the activation (dropout and other layout-preserving modules are skipped), in recording, surgery and checkpoint diff. `reinit_dead` now refuses to apply when the counted units don't match the producing layer.
 - torch 2.1:
   - After the first `torch.compile`, optimizer step hooks stopped firing for every optimizer, so runs recorded nothing. Hook dispatch is restored.

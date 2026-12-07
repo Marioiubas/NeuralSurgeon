@@ -532,6 +532,8 @@ class Surgeon:
         value = self._num(iv.args, "value", lo=0)
         groups = self._groups(iv.args)
         old = prev if prev is not None else [g.get(key) for g in groups]
+        if len(old) != len(groups):
+            raise SurgeryError(f"recorded {key} for {len(old)} param groups, the optimizer has {len(groups)}")
         for g in groups:
             g[key] = value
 
@@ -792,7 +794,11 @@ class Surgeon:
 
     @torch.no_grad()
     def reinit_units(self, plan: dict, units: list[int]) -> dict:
-        """Re-initialize `units` of plan['producer'] (incoming fresh, outgoing zero)."""
+        """Re-initialize `units` of plan['producer'] (incoming fresh, outgoing zero).
+
+        The plan is checked against the live model before anything is changed, so a
+        plan recorded on a different model raises SurgeryError and mutates nothing."""
+        self._check_reinit(plan, units)
         if units:
             idx = torch.tensor(units, dtype=torch.long)
             pm = self.modules[plan["producer"]]
@@ -820,6 +826,37 @@ class Surgeon:
                 cw[:, idx.to(cw.device)] = 0
                 self._reset_state(cw, idx, 1)
         return {"plan": plan, "units": units, "count": len(units)}
+
+    def _check_reinit(self, plan: dict, units: list[int]) -> None:
+        def get(name, kinds, what):
+            m = self.modules.get(name)
+            if not isinstance(m, kinds):
+                found = "nothing" if m is None else type(m).__name__
+                raise SurgeryError(f"reinit plan: {what} {name!r} is {found} in this model")
+            return m
+
+        try:
+            n = int(plan["units"])
+            producer, norms, consumer = plan["producer"], list(plan.get("norms") or []), plan.get("consumer")
+        except (KeyError, TypeError, ValueError) as e:
+            raise SurgeryError(f"malformed reinit plan: {e}") from None
+        pm = get(producer, (nn.Linear, nn.modules.conv._ConvNd), "producer")
+        out = pm.out_features if isinstance(pm, nn.Linear) else pm.out_channels
+        if out != n:
+            raise SurgeryError(f"reinit plan: producer {producer!r} has {out} units, plan says {n}")
+        for name in norms:
+            bn = get(name, nn.modules.batchnorm._BatchNorm, "norm")
+            if bn.num_features != n:
+                raise SurgeryError(f"reinit plan: norm {name!r} has {bn.num_features} features, expected {n}")
+        if consumer:
+            cm = get(consumer, (nn.Linear, nn.modules.conv._ConvNd), "consumer")
+            ok = cm.in_features == n if isinstance(cm, nn.Linear) else (cm.in_channels == n and cm.groups == 1)
+            if not ok:
+                raise SurgeryError(f"reinit plan: consumer {consumer!r} does not take {n} input units")
+        if any(not isinstance(u, int) or isinstance(u, bool) or not 0 <= u < n for u in units):
+            raise SurgeryError(f"reinit units must be integers in [0, {n})")
+        if len(set(units)) != len(units):
+            raise SurgeryError("reinit units contain duplicates")
 
     def _reset_state(self, p: torch.Tensor, idx: torch.Tensor, dim: int) -> None:
         for opt in self.optimizers:

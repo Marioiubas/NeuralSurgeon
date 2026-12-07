@@ -357,3 +357,38 @@ def test_reinit_dead_refuses_unit_mismatch(monkeypatch):
     for k, v in m.named_parameters():  # (BN running stats move with any forward pass)
         assert torch.equal(v, before[k]), k
     sg.close()
+
+
+def test_reinit_units_validates_plan_before_mutating():
+    import pytest
+
+    m, _ = _dead_cnn()
+    sg = ns.surgery.Surgeon(m)
+    good = {"module": "4", "producer": "3", "norms": [], "consumer": "7", "units": 16}
+    before = {k: v.detach().clone() for k, v in m.state_dict().items()}
+    bad_cases = [
+        ({**good, "units": 8}, [0]),  # plan from another model
+        ({**good, "producer": "nope"}, [0]),
+        ({**good, "producer": "4"}, [0]),  # not a Linear/Conv
+        ({**good, "consumer": "0"}, [0]),  # first conv takes 3 channels, not 16
+        ({**good, "norms": ["4"]}, [0]),  # a ReLU is not a norm
+        (good, [16]),  # out of range
+        (good, [-1]),
+        (good, [1, 1]),
+        (good, [True]),
+        ({"producer": "3"}, [0]),  # malformed
+    ]
+    for plan, units in bad_cases:
+        with pytest.raises(ns.surgery.SurgeryError):
+            sg.reinit_units(plan, units)
+    for k, v in m.state_dict().items():
+        assert torch.equal(v, before[k]), k
+    assert sg.reinit_units(good, [0, 5])["count"] == 2
+
+
+def test_replayed_lr_needs_matching_param_groups():
+    m, opt = make()
+    sg = ns.surgery.Surgeon(m, opt)
+    r = sg.apply({"op": "lr", "value": 0.5, "prev": [0.1, 0.1]}, replay=True)
+    assert not r["ok"] and "param groups" in r["message"], r
+    assert opt.param_groups[0]["lr"] != 0.5
