@@ -10,7 +10,7 @@ Layout of a run directory::
     events.jsonl      discrete events (mode problems, uncleared grads, ...)
     findings.json     output of the diagnosis engine
 
-The format is documented so other tools and frameworks can read or write it.
+The format is documented in docs/FORMAT.md so other tools can read or write it.
 """
 
 from __future__ import annotations
@@ -20,6 +20,7 @@ import os
 import queue
 import threading
 import time
+import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -195,8 +196,34 @@ class RunWriter:
             self._write(t, self.path / "scalars" / name)
 
 
+def atomic_write(path: Path, write) -> None:
+    """Call ``write(tmp_path)``, then rename the result to ``path``.
+
+    A crash leaves either the old file or none, never a truncated one: readers
+    (and a later load) only ever see complete files."""
+    path = Path(path)
+    tmp = path.with_name(path.name + ".tmp")
+    try:
+        write(tmp)
+        tmp.replace(path)
+    finally:
+        if tmp.exists():
+            tmp.unlink()
+
+
+def atomic_save(obj: Any, path: Path) -> None:
+    """``torch.save`` through `atomic_write`."""
+    import torch
+
+    atomic_write(path, lambda tmp: torch.save(obj, tmp))
+
+
 class UntrustedFileError(RuntimeError):
     pass
+
+
+class UnsupportedFormatError(ValueError):
+    """The run was written in an on-disk format this version can't read."""
 
 
 def safe_load(path, trust: bool = False):
@@ -300,6 +327,12 @@ class Run:
         if not (self.path / "meta.json").exists():
             raise FileNotFoundError(f"not a NeuralSurgeon run: {self.path}")
         self.meta: dict = json.loads((self.path / "meta.json").read_text())
+        version = self.meta.get("format_version", 1)  # runs from before the field existed are v1
+        if not isinstance(version, int) or isinstance(version, bool) or not 1 <= version <= FORMAT_VERSION:
+            raise UnsupportedFormatError(
+                f"{self.path} uses run format {version!r}; this NeuralSurgeon reads formats 1 to "
+                f"{FORMAT_VERSION}. Upgrade NeuralSurgeon to open it."
+            )
         tinfo = json.loads((self.path / "tensors.json").read_text()) if (self.path / "tensors.json").exists() else []
         self.tensors: list[TensorInfo] = [TensorInfo(**t) for t in tinfo]
         self._by_key = {(t.name, t.kind): t for t in self.tensors}
@@ -312,7 +345,10 @@ class Run:
         else:
             self.steps_col = st.column("step").to_numpy()
             self.tensor_col = st.column("tensor").to_numpy()
-            self.stat_cols = {n: st.column(n).to_numpy(zero_copy_only=False) for n in STAT_NAMES}
+            # A stat added after this run was written reads as NaN, so older runs keep opening.
+            have = set(st.column_names)
+            nan = np.full(st.num_rows, np.nan, np.float32)
+            self.stat_cols = {n: st.column(n).to_numpy(zero_copy_only=False) if n in have else nan for n in STAT_NAMES}
 
         sc = _read_parts(self.path / "scalars")
         self.scalars: dict[str, tuple[np.ndarray, np.ndarray]] = {}
@@ -328,9 +364,17 @@ class Run:
         self.events: list[dict] = []
         ev = self.path / "events.jsonl"
         if ev.exists():
-            for line in ev.read_text().splitlines():
-                if line.strip():
+            lines = ev.read_text().splitlines()
+            for i, line in enumerate(lines):
+                if not line.strip():
+                    continue
+                try:
                     self.events.append(json.loads(line))
+                except json.JSONDecodeError:
+                    # a crash mid-write leaves a torn last line; anything else is corruption
+                    if i != len(lines) - 1:
+                        raise
+                    warnings.warn(f"{ev}: ignoring an incomplete last line", stacklevel=2)
 
         self._hist_table = None
 
@@ -484,8 +528,19 @@ class Run:
         steps = self.snapshots()
         if not steps:
             raise FileNotFoundError(f"no snapshots in {self.path} (pass snapshot_every= to inspect())")
-        cand = [s for s in steps if step is None or s <= step]
-        s = cand[-1] if cand else steps[0]
+        cand = [s for s in steps if step is None or s <= step] or steps[:1]
+        s = cand[-1]
+        if state:
+            # Scheduler/scaler state goes to a sidecar written one step after the
+            # snapshot; if the run died in between, use the newest complete one.
+            done = [c for c in cand if (self.path / "snapshots" / f"state-{c:07d}.pt").exists()]
+            if done and done[-1] != s:
+                warnings.warn(
+                    f"snapshot {s} has no saved scheduler/scaler state (the run stopped before it was "
+                    f"written); using snapshot {done[-1]}",
+                    stacklevel=2,
+                )
+                s = done[-1]
         snap = safe_load(self.path / "snapshots" / f"step-{s:07d}.pt", trust=trust)
         if model is not None:
             model.load_state_dict(snap["model"])

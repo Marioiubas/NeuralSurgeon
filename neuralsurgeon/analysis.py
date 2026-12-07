@@ -11,7 +11,7 @@ from typing import Any
 
 import numpy as np
 
-from .store import Run
+from .store import Run, atomic_write
 
 SEVERITY_RANK = {"info": 0, "warning": 1, "error": 2}
 
@@ -1147,7 +1147,8 @@ def analyze(path: str | Path, write: bool = True) -> list[dict]:
     )
     out = [f.to_dict() for f in findings]
     if write:
-        (Path(path) / "findings.json").write_text(json.dumps(out, indent=1, default=_jd))
+        text = json.dumps(out, indent=1, default=_jd)
+        atomic_write(Path(path) / "findings.json", lambda tmp: tmp.write_text(text))
     return out
 
 

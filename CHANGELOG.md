@@ -9,6 +9,8 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - The UI server requires a token (printed URL, cookie, `Authorization: Token …` header). `--token`, `$NEURALSURGEON_TOKEN` and `--no-token` control it. See [SECURITY.md](SECURITY.md).
 
 ### Added
+- Crash-safe artifacts: snapshots, the black box, the scheduler/scaler sidecar and `findings.json` are written to a temporary file and renamed, so a killed run never leaves a truncated one. A torn last line in `events.jsonl` is skipped with a warning; `load_snapshot(state=...)` falls back to the newest snapshot whose sidecar was written.
+- Run format checks: a run from a newer NeuralSurgeon raises `UnsupportedFormatError`; a statistic missing from an older run reads as NaN. The format is documented in `docs/FORMAT.md`.
 - Strict zoo scoring (`neuralsurgeon.zoo.diagnose`): the expected detector must rank first, other warnings must be declared side effects of the bug (`also=`), and a crashed detector fails the case. `neuralsurgeon zoo` reports bugs caught and healthy controls clean separately. New controls `healthy_regression` (MSE settling at ln 2) and `healthy_tiny_decoder` (causal transformer, AdamW, warmup).
 - Runs record `loss_kind` (classification, binary, regression) read from the loss's autograd graph.
 - Zoo cases `healthy_cnn` (CNN with BatchNorm, must stay clean) and `dead_conv_channels`.

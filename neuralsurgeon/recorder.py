@@ -21,7 +21,7 @@ import torch
 from torch import nn
 
 from . import _stats as S
-from .store import FORMAT_VERSION, RunWriter, capture_rng_state
+from .store import FORMAT_VERSION, RunWriter, atomic_save, capture_rng_state
 
 if TYPE_CHECKING:
     from .surgery import Surgeon
@@ -986,7 +986,7 @@ class Session:
             d = self.path / "blackbox"
             d.mkdir(exist_ok=True)
             f = d / f"nonfinite-step-{step:07d}.pt"
-            torch.save(
+            atomic_save(
                 {
                     "step": step,
                     "where": where,
@@ -1017,7 +1017,7 @@ class Session:
             "optimizers": [o.state_dict() for o in self.optimizers],
             "rng": capture_rng_state(),
         }
-        torch.save(state, f)
+        atomic_save(state, f)
         # Schedulers and AMP scalers are usually stepped right *after*
         # optimizer.step(), which is where this runs. Their state is written
         # just before the next optimizer step (or at close) instead.
@@ -1041,7 +1041,7 @@ class Session:
         self._pending_extra = None
         step, f = pending
         if f.with_name(f.name.replace("state-", "step-")).exists():
-            torch.save({"step": step, "state": {k: o.state_dict() for k, o in self.extra_state.items()}}, f)
+            atomic_save({"step": step, "state": {k: o.state_dict() for k, o in self.extra_state.items()}}, f)
 
     def _finalize_tensor_order(self) -> None:
         for info in self._tensor_info:

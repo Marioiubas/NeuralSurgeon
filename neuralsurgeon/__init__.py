@@ -11,7 +11,7 @@ from .analysis import Finding, analyze, detector
 from .diff import DiffReport, diff
 from .experiment import ExperimentResult, experiment
 from .recorder import NonFiniteError, Session, StopTraining, current, inspect, log, step
-from .store import Run, list_runs
+from .store import Run, UnsupportedFormatError, list_runs
 from .timetravel import BisectResult, Replay, VerifyResult
 
 __version__ = "0.1.0"
@@ -34,6 +34,7 @@ __all__ = [
     "Run",
     "Session",
     "NonFiniteError",
+    "UnsupportedFormatError",
     "list_runs",
     "analysis",
     "diff",
