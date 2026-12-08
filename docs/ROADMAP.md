@@ -238,7 +238,7 @@ Until then, the GPU section of BENCHMARKS.md says "not measured".
 
 ### Personalization track
 
-Items T1–T10 are specified in [PERSONALIZATION.md §3](PERSONALIZATION.md#3-p0-track). T1 and T4 are done. Next: T2 (LoRA) → T5 (adapter registry), then T7/T6, T10 and T9. T8 waits for IntelligenceOS to exist. Owner decisions are in PERSONALIZATION.md §5.
+Items T1–T10 are specified in [PERSONALIZATION.md §3](PERSONALIZATION.md#3-p0-track). T1, T4 and T2 are done. Next: T5 (adapter registry and lineage), then T7/T6, T10 and T9. T8 waits for IntelligenceOS to exist. Owner decisions are in PERSONALIZATION.md §5.
 
 ### Later
 

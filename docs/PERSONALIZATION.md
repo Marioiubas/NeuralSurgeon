@@ -1,6 +1,6 @@
 # Personalization engine: plan
 
-Status: plan, written 2026-12-08. T1 (model import) and T4 (dataset versioning) have landed; everything else is planned.
+Status: plan, written 2026-12-08. T1 (model import), T4 (dataset versioning) and T2 (LoRA) have landed; everything else is planned.
 
 **Objective (from the owner):** make training, understanding and personalizing AI models accessible to businesses without dedicated ML research teams.
 
@@ -54,7 +54,7 @@ This reverses one non-goal in [ROADMAP.md §1](ROADMAP.md) ("no new integration 
 | # | Item | Effort | Done when |
 |---|---|---|---|
 | ~~T1~~ (done) | `ns.tune.load_base(model_id_or_path)` | S | Loads a causal-LM or sequence-classification model and its tokenizer from the HF hub or a local directory. It records the resolved revision hash, dtype and parameter count as a `BaseModel` record. A tiny random-init model fixture runs in CI with no download. |
-| T2 | `ns.tune.lora(base, dataset, config)` | M | Wraps peft LoRA, with a plain PyTorch loop (no HF Trainer, so the debugger sees every step and replay works). It runs inside `ns.inspect()`, records train and eval loss, and returns a `TuneResult` with the adapter, findings and run path. There are zoo-style cases: a healthy LoRA control, LR far too high, labels unshifted, padding unmasked, and overfitting on a tiny dataset. |
+| ~~T2~~ (done) | `ns.tune.lora(base, dataset, config)` | M | Wraps peft LoRA, with a plain PyTorch loop (no HF Trainer, so the debugger sees every step and replay works). It runs inside `ns.inspect()`, records train and eval loss, and returns a `TuneResult` with the adapter, findings and run path. There are zoo-style cases: a healthy LoRA control, LR far too high, labels unshifted, padding unmasked, and overfitting on a tiny dataset. |
 | T3 | QLoRA | S code, GPU to validate | `config.quantize="4bit"` uses bitsandbytes. It is CUDA only and raises a clear error elsewhere. It is marked unvalidated until a committed GPU run exists. |
 | ~~T4~~ (done) | Dataset versioning | M | `ns.tune.dataset(path_or_hf_id, split=…)` produces a `DatasetVersion` holding a content hash (rows hashed in order, streamed), row count, schema, tokenizer hash and a preview. The same data gives the same ID, and one changed row gives a new ID. Local JSONL, CSV and HF `datasets` are supported. |
 | T5 | Adapter registry and lineage | M | A local store (`~/.neuralsurgeon/registry/` or `--root`) of `Adapter` records: base ID, dataset version ID, config, run path, findings summary, parent adapter and safetensors file hash. `ns.tune.adapters.list/load/export`. Export to a peft directory, or a merged full model in safetensors. `neuralsurgeon lineage <adapter>` prints the graph. |
@@ -63,6 +63,8 @@ This reverses one non-goal in [ROADMAP.md §1](ROADMAP.md) ("no new integration 
 | T8 | Training API | M, blocked | A job API (submit, status, cancel, result, findings, adapters) as both a Python API and HTTP endpoints on the existing server, behind an explicit `--allow-train` flag and a token, because it runs code. Shape to be agreed with IntelligenceOS (§5). |
 | T9 | CodeProof evaluation hook | S to M, scope to confirm | See §4.1. |
 | T10 | ComputeMesh backend | M | `ns.tune.submit(..., backend="computemesh")` writes a job bundle (`config.yaml`, data, a `requirements.txt` pin), calls `cmesh submit … --collect 'out/**'`, parses the job ID, then on `wait` runs `cmesh fetch` and imports the run and adapter into the local registry. A fake `cmesh` script in tests covers the protocol. |
+
+T2 as built: unshifted labels and unmasked padding cannot come out of `lora`'s own formatter (it masks prompts and padding itself, and `unshifted_labels` is skipped because HF models shift internally), so they stay covered by the general zoo. A far-too-high learning rate is a test (`tests/test_tune_lora.py`): with clipping and Adam it does not blow up but knocks the model back to `loss_at_chance`. Overfitting is the new `overfitting` detector, with a zoo case and a control. Prompts longer than `max_length` are caught before training.
 
 **Order:** T1 → T4 → T2 → T5 (a usable local loop), then T7 and T6, then T10, then T8 and T9 once the interface questions are answered. T3 can land in parallel but stays unvalidated until GPU results arrive.
 

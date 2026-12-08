@@ -1,0 +1,482 @@
+"""LoRA fine-tuning with the debugger attached to every run.
+
+A plain PyTorch loop (no HF Trainer): NeuralSurgeon sees every forward,
+backward and optimizer step, so its detectors and the run UI work as for any
+other training run, and the result says what went wrong in plain words.
+"""
+
+from __future__ import annotations
+
+import datetime as _dt
+import json
+import math
+import random
+import time
+from collections.abc import Iterable
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any
+
+import torch
+
+from ..store import atomic_write
+from .base import BaseModel, load_base
+from .data import DatasetVersion, dataset
+
+IGNORE = -100
+
+
+@dataclass
+class LoraConfig:
+    """Settings for `lora`. The defaults are a reasonable start for small
+    instruction or classification datasets.
+
+    Data fields: a row is used as ``prompt`` + ``completion`` (the loss is on
+    the completion only, unless ``train_on_prompt``), a chat ``messages`` list
+    (the loss is on the last assistant turn), or plain ``text`` (loss on every
+    token). For ``seq-cls`` bases, rows need ``text`` and ``label``."""
+
+    r: int = 8
+    alpha: int = 16
+    dropout: float = 0.05
+    target_modules: list[str] | str | None = None  # None: peft's default for the architecture, else "all-linear"
+    lr: float = 2e-4
+    epochs: float = 1.0
+    max_steps: int | None = None
+    batch_size: int = 8
+    grad_accum: int = 1
+    max_length: int = 512
+    weight_decay: float = 0.0
+    warmup_steps: int = 0
+    scheduler: str = "linear"  # linear, cosine or constant (after warmup)
+    max_grad_norm: float | None = 1.0
+    eval_fraction: float = 0.1
+    eval_every: int = 25
+    seed: int = 0
+    text_field: str = "text"
+    prompt_field: str = "prompt"
+    completion_field: str = "completion"
+    messages_field: str = "messages"
+    label_field: str = "label"
+    train_on_prompt: bool = False
+    profile: str = "light"
+
+    def validate(self) -> None:
+        if self.r < 1 or self.alpha <= 0:
+            raise ValueError("r must be >= 1 and alpha > 0")
+        if self.batch_size < 1 or self.grad_accum < 1 or self.max_length < 2:
+            raise ValueError("batch_size and grad_accum must be >= 1 and max_length >= 2")
+        if not 0 <= self.eval_fraction < 1:
+            raise ValueError("eval_fraction must be in [0, 1)")
+        if self.scheduler not in ("linear", "cosine", "constant"):
+            raise ValueError("scheduler must be linear, cosine or constant")
+        if self.max_steps is None and self.epochs <= 0:
+            raise ValueError("epochs must be > 0 (or set max_steps)")
+
+
+@dataclass
+class TuneResult:
+    """What a `lora` run produced.
+
+    ``ok`` is False when the debugger reported an error-level finding; the
+    adapter is still saved, so it can be inspected, but should not be used
+    before the finding is understood."""
+
+    adapter_dir: Path
+    run_path: Path
+    base_id: str
+    dataset_id: str
+    config: dict
+    steps: int
+    train_loss: float | None
+    eval_loss: float | None
+    best_eval_loss: float | None
+    best_eval_step: int | None
+    findings: list[dict] = field(default_factory=list)
+    truncated_rows: int = 0
+    rows_without_target: int = 0
+    label_map: dict | None = None
+    seconds: float = 0.0
+    model: Any = field(default=None, repr=False)
+
+    @property
+    def ok(self) -> bool:
+        return not any(f.get("severity") == "error" for f in self.findings)
+
+    def to_dict(self) -> dict:
+        d = asdict(self)
+        d.pop("model")
+        d["ok"] = self.ok
+        d["adapter_dir"], d["run_path"] = str(self.adapter_dir), str(self.run_path)
+        return d
+
+
+def _need_peft():
+    try:
+        import peft
+    except ImportError:
+        raise ImportError('LoRA needs peft: pip install "neuralsurgeon[finetune]"') from None
+    return peft
+
+
+def default_device() -> torch.device:
+    if torch.cuda.is_available():
+        return torch.device("cuda")
+    mps = getattr(torch.backends, "mps", None)
+    if mps is not None and mps.is_available():
+        return torch.device("mps")
+    return torch.device("cpu")
+
+
+# ---------------------------------------------------------------- encoding
+
+
+def _ids(tok: Any, text: str, special: bool) -> list[int]:
+    return list(tok(text, add_special_tokens=special)["input_ids"])
+
+
+def _encode_lm(row: dict, tok: Any, cfg: LoraConfig) -> tuple[list[int], list[int], bool]:
+    """input_ids and labels for one causal-LM row; True if the target was cut by max_length."""
+    eos = [tok.eos_token_id] if tok.eos_token_id is not None else []
+    msgs = row.get(cfg.messages_field)
+    if isinstance(msgs, list) and msgs and getattr(tok, "chat_template", None):
+        last = msgs[-1]
+        if not (isinstance(last, dict) and last.get("role") == "assistant"):
+            raise ValueError(f"the last message must be the assistant's reply, got {last!r}")
+        enc = tok.apply_chat_template(msgs[:-1], add_generation_prompt=True, tokenize=True)
+        prompt_ids = list(enc["input_ids"] if hasattr(enc, "keys") else enc)  # a dict in transformers >= 5
+        target_ids = _ids(tok, str(last.get("content", "")), False) + eos
+    elif cfg.prompt_field in row and cfg.completion_field in row:
+        prompt_ids = _ids(tok, str(row[cfg.prompt_field]), True)
+        target_ids = _ids(tok, str(row[cfg.completion_field]), False) + eos
+    elif cfg.text_field in row:
+        prompt_ids, target_ids = [], _ids(tok, str(row[cfg.text_field]), True) + eos
+    else:
+        raise ValueError(
+            f"row has none of the fields {cfg.prompt_field!r}+{cfg.completion_field!r}, "
+            f"{cfg.messages_field!r} or {cfg.text_field!r}: {sorted(row)}"
+        )
+    ids = (prompt_ids + target_ids)[: cfg.max_length]
+    if cfg.train_on_prompt or not prompt_ids:
+        labels = list(ids)
+    else:
+        labels = ([IGNORE] * len(prompt_ids) + target_ids)[: cfg.max_length]
+    cut = len(prompt_ids) + len(target_ids) > cfg.max_length
+    return ids, labels, cut
+
+
+def _encode_cls(row: dict, tok: Any, cfg: LoraConfig, label_map: dict) -> tuple[list[int], int, bool]:
+    if cfg.text_field not in row or cfg.label_field not in row:
+        raise ValueError(f"classification rows need {cfg.text_field!r} and {cfg.label_field!r}: {sorted(row)}")
+    ids = _ids(tok, str(row[cfg.text_field]), True)
+    return ids[: cfg.max_length], label_map[str(row[cfg.label_field])], len(ids) > cfg.max_length
+
+
+def _label_map(rows: list[dict], cfg: LoraConfig) -> dict[str, int]:
+    vals = {row.get(cfg.label_field) for row in rows}
+    ints = [v for v in vals if isinstance(v, int) and not isinstance(v, bool)]
+    if len(ints) == len(vals):
+        return {str(v): v for v in sorted(ints)}
+    return {str(v): i for i, v in enumerate(sorted(vals, key=str))}
+
+
+def _collate(batch: list[tuple[list[int], Any]], pad_id: int, cls: bool, device: torch.device) -> dict:
+    n = max(len(ids) for ids, _ in batch)
+    input_ids = torch.full((len(batch), n), pad_id, dtype=torch.long)
+    mask = torch.zeros((len(batch), n), dtype=torch.long)
+    labels = (
+        torch.tensor([y for _, y in batch], dtype=torch.long)
+        if cls
+        else torch.full((len(batch), n), IGNORE, dtype=torch.long)
+    )
+    for i, (ids, y) in enumerate(batch):
+        input_ids[i, : len(ids)] = torch.tensor(ids, dtype=torch.long)
+        mask[i, : len(ids)] = 1
+        if not cls:
+            labels[i, : len(y)] = torch.tensor(y, dtype=torch.long)
+    return {"input_ids": input_ids.to(device), "attention_mask": mask.to(device), "labels": labels.to(device)}
+
+
+def _schedule(cfg: LoraConfig, total: int):
+    def f(step: int) -> float:
+        if cfg.warmup_steps and step < cfg.warmup_steps:
+            return (step + 1) / cfg.warmup_steps
+        if cfg.scheduler == "constant":
+            return 1.0
+        frac = (step - cfg.warmup_steps) / max(1, total - cfg.warmup_steps)
+        frac = min(max(frac, 0.0), 1.0)
+        return 1.0 - frac if cfg.scheduler == "linear" else 0.5 * (1 + math.cos(math.pi * frac))
+
+    return f
+
+
+@torch.no_grad()
+def _evaluate(model: Any, batches: list[dict]) -> float | None:
+    if not batches:
+        return None
+    was = model.training
+    model.eval()
+    tot, n = 0.0, 0
+    for b in batches:
+        loss = model(**b).loss
+        w = int((b["labels"] != IGNORE).sum()) if b["labels"].dim() > 1 else len(b["labels"])
+        if w and torch.isfinite(loss):
+            tot += float(loss) * w
+            n += w
+    model.train(was)
+    return tot / n if n else float("nan")
+
+
+# ---------------------------------------------------------------- lora
+
+
+def lora(
+    base: BaseModel | str | Path,
+    data: DatasetVersion | str | Path | Iterable[dict],
+    config: LoraConfig | None = None,
+    *,
+    eval_data: DatasetVersion | str | Path | Iterable[dict] | None = None,
+    runs_dir: str | Path = "runs",
+    run: str | None = None,
+    device: Any = None,
+    expect: Iterable[str] = (),
+    verbose: bool = True,
+    **overrides: Any,
+) -> TuneResult:
+    """Fine-tune ``base`` on ``data`` with LoRA, recorded and diagnosed by NeuralSurgeon.
+
+    ``base`` is a `BaseModel` (from `load_base`) or anything `load_base`
+    accepts; ``data`` is a `DatasetVersion` or anything `dataset` accepts.
+    Settings come from ``config`` (a `LoraConfig`) and keyword overrides
+    such as ``lr=1e-4, epochs=3``. Without ``eval_data``, a seeded
+    ``eval_fraction`` of the rows is held out for validation.
+
+    The run is recorded under ``runs_dir`` (open it with ``neuralsurgeon
+    open``) and the adapter is saved to ``<run>/adapter`` with a
+    ``neuralsurgeon.json`` describing the base, data, settings and findings.
+    Detectors in ``expect`` are treated as intended."""
+    from .. import recorder
+    from ..analysis import analyze
+
+    peft = _need_peft()
+    cfg = LoraConfig(**{**asdict(config or LoraConfig()), **overrides})
+    cfg.validate()
+    t_start = time.perf_counter()
+
+    if not isinstance(base, BaseModel):
+        base = load_base(base)
+    if not isinstance(data, DatasetVersion):
+        data = dataset(data, tokenizer=base.tokenizer)
+    ev = None
+    if eval_data is not None:
+        ev = eval_data if isinstance(eval_data, DatasetVersion) else dataset(eval_data, tokenizer=base.tokenizer)
+
+    tok, cls = base.tokenizer, base.info.task == "seq-cls"
+    if tok.pad_token_id is None:
+        raise ValueError("the tokenizer has no padding token; load the base with ns.tune.load_base()")
+    dev = torch.device(device) if device is not None else default_device()
+
+    rows = list(data.iter_rows())
+    rng = random.Random(cfg.seed)
+    if ev is not None:
+        train_rows, eval_rows = rows, list(ev.iter_rows())
+    else:
+        order = list(range(len(rows)))
+        rng.shuffle(order)
+        n_eval = round(len(rows) * cfg.eval_fraction) if len(rows) >= 10 else 0
+        held = set(order[:n_eval])
+        train_rows = [r for i, r in enumerate(rows) if i not in held]
+        eval_rows = [r for i, r in enumerate(rows) if i in held]
+
+    label_map = _label_map(rows + eval_rows, cfg) if cls else None
+    if cls and label_map is not None and len(label_map) > base.model.config.num_labels:
+        raise ValueError(
+            f"the data has {len(label_map)} labels but the model was loaded with "
+            f"num_labels={base.model.config.num_labels}; load it with num_labels={len(label_map)}"
+        )
+
+    def encode(rs: list[dict]) -> tuple[list[tuple[list[int], Any]], int]:
+        out: list[tuple[list[int], Any]] = []
+        cut = 0
+        for r in rs:
+            y: Any
+            if cls:
+                ids, y, c = _encode_cls(r, tok, cfg, label_map or {})
+            else:
+                ids, y, c = _encode_lm(r, tok, cfg)
+            out.append((ids, y))
+            cut += c
+        return out, cut
+
+    train_enc, truncated = encode(train_rows)
+    no_target = 0 if cls else sum(1 for _, y in train_enc if all(t == IGNORE for t in y))
+    if no_target == len(train_enc):
+        raise ValueError(
+            f"every training row loses its whole target at max_length={cfg.max_length}: the prompts are longer "
+            "than max_length, so nothing would be learned. Raise max_length or shorten the prompts."
+        )
+    eval_enc, _ = encode(eval_rows)
+    eval_batches = [
+        _collate(eval_enc[i : i + cfg.batch_size], tok.pad_token_id, cls, dev)
+        for i in range(0, len(eval_enc), cfg.batch_size)
+    ]
+
+    torch.manual_seed(cfg.seed)
+    task_type = peft.TaskType.SEQ_CLS if cls else peft.TaskType.CAUSAL_LM
+    lcfg = peft.LoraConfig(
+        r=cfg.r,
+        lora_alpha=cfg.alpha,
+        lora_dropout=cfg.dropout,
+        target_modules=cfg.target_modules,
+        task_type=task_type,
+    )
+    try:
+        model = peft.get_peft_model(base.model, lcfg)
+    except ValueError as e:
+        if cfg.target_modules is not None:
+            raise
+        lcfg.target_modules = "all-linear"  # no default for this architecture
+        model = peft.get_peft_model(base.model, lcfg)
+        if verbose:
+            print(f"[neuralsurgeon] no LoRA default for this architecture ({e}); adapting all linear layers")
+    model.to(dev)
+    model.train()
+    trainable = [p for p in model.parameters() if p.requires_grad]
+    opt = torch.optim.AdamW(trainable, lr=cfg.lr, weight_decay=cfg.weight_decay)
+
+    per_epoch = max(1, math.ceil(len(train_enc) / (cfg.batch_size * cfg.grad_accum)))
+    total = cfg.max_steps or max(1, math.ceil(cfg.epochs * per_epoch))
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, _schedule(cfg, total))
+
+    name = run or f"lora-{data.id[3:11]}-{_dt.datetime.now().strftime('%Y%m%d-%H%M%S')}"
+    meta = {
+        "labels_shifted_by_model": not cls,
+        "tune": {
+            "base_id": base.id,
+            "base_source": base.info.source,
+            "dataset_id": data.id,
+            "eval_dataset_id": ev.id if ev is not None else None,
+            "train_rows": len(train_enc),
+            "eval_rows": len(eval_enc),
+            "truncated_rows": truncated,
+            "rows_without_target": no_target,
+            "trainable_params": sum(p.numel() for p in trainable),
+            "total_params": sum(p.numel() for p in model.parameters()),
+        },
+    }
+    evals: list[tuple[int, float]] = []
+    train_losses: list[float] = []
+    order = list(range(len(train_enc)))
+    pos = len(order)  # forces a shuffle on the first draw
+
+    def draw() -> list[tuple[list[int], Any]]:
+        nonlocal pos
+        out: list[tuple[list[int], Any]] = []
+        while len(out) < cfg.batch_size:
+            if pos >= len(order):
+                rng.shuffle(order)
+                pos = 0
+            take = order[pos : pos + cfg.batch_size - len(out)]
+            out += [train_enc[i] for i in take]
+            pos += len(take)
+            if len(order) < cfg.batch_size and pos >= len(order):
+                break  # tiny dataset: a short batch rather than duplicates
+        return out
+
+    with recorder.inspect(
+        model,
+        optimizer=opt,
+        run=name,
+        runs_dir=runs_dir,
+        profile=cfg.profile,
+        config=asdict(cfg),
+        meta=meta,
+        state={"scheduler": sched},
+        expect=expect,
+        verbose=verbose,
+    ) as session:
+        for step in range(total):
+            if eval_batches and step % cfg.eval_every == 0:
+                v = _evaluate(model, eval_batches)
+                if v is not None:
+                    evals.append((step, v))
+                    session.log(**{"eval/loss": v})
+            acc = 0.0
+            for _ in range(cfg.grad_accum):
+                batch = _collate(draw(), tok.pad_token_id, cls, dev)
+                loss = model(**batch).loss
+                loss.backward()
+                acc += float(loss.detach())
+            if cfg.grad_accum > 1:
+                for p in trainable:
+                    if p.grad is not None:
+                        p.grad.div_(cfg.grad_accum)
+            if cfg.max_grad_norm:
+                torch.nn.utils.clip_grad_norm_(trainable, cfg.max_grad_norm)
+            session.log(lr=sched.get_last_lr()[0])
+            opt.step()
+            sched.step()
+            opt.zero_grad(set_to_none=True)
+            train_losses.append(acc / cfg.grad_accum)
+        if eval_batches:
+            v = _evaluate(model, eval_batches)
+            if v is not None:
+                evals.append((total, v))
+                session.log(**{"eval/loss": v})
+        run_path = Path(session.path)
+
+    findings = [f for f in analyze(run_path, write=False) if f.get("detector") not in set(expect)]
+    adapter_dir = run_path / "adapter"
+    model.save_pretrained(adapter_dir)
+    finite = [(s, v) for s, v in evals if math.isfinite(v)]
+    best = min(finite, key=lambda e: e[1]) if finite else None
+    tail = train_losses[-max(1, len(train_losses) // 10) :]
+    res = TuneResult(
+        adapter_dir=adapter_dir,
+        run_path=run_path,
+        base_id=base.id,
+        dataset_id=data.id,
+        config=asdict(cfg),
+        steps=total,
+        train_loss=sum(tail) / len(tail) if tail else None,
+        eval_loss=evals[-1][1] if evals else None,
+        best_eval_loss=best[1] if best else None,
+        best_eval_step=best[0] if best else None,
+        findings=findings,
+        truncated_rows=truncated,
+        rows_without_target=no_target,
+        label_map=label_map,
+        seconds=time.perf_counter() - t_start,
+        model=model,
+    )
+    record = {**res.to_dict(), "meta": meta["tune"], "eval_curve": evals, "kind": "lora-adapter"}
+
+    def write(tmp: Path) -> None:
+        tmp.write_text(json.dumps(record, indent=1, default=str) + "\n", encoding="utf-8")
+
+    atomic_write(adapter_dir / "neuralsurgeon.json", write)
+    if verbose:
+        print(format_result(res))
+    return res
+
+
+def format_result(res: TuneResult) -> str:
+    """A short plain-language summary of a `lora` run."""
+
+    def f(x: float | None) -> str:
+        return "n/a" if x is None else f"{x:.4g}"
+
+    lines = [
+        f"[neuralsurgeon] LoRA run {'OK' if res.ok else 'FAILED CHECKS'}: {res.steps} steps in {res.seconds:.0f}s",
+        f"  train loss {f(res.train_loss)}  eval loss {f(res.eval_loss)}"
+        + (f"  (best {f(res.best_eval_loss)} at step {res.best_eval_step})" if res.best_eval_step is not None else ""),
+        f"  adapter: {res.adapter_dir}",
+        f"  run:     {res.run_path}  (neuralsurgeon open {res.run_path})",
+    ]
+    if res.truncated_rows:
+        lines.append(f"  note: {res.truncated_rows} training rows were cut at max_length")
+    if res.rows_without_target:
+        lines.append(f"  note: {res.rows_without_target} of them lost their whole target and taught nothing")
+    for x in res.findings:
+        lines.append(f"  [{x['severity']}] {x['detector']}: {x['title']}")
+    return "\n".join(lines)

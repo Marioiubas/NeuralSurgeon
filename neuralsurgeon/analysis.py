@@ -323,8 +323,8 @@ def _vanishing(run: Run):
     for t in ts:
         _, r = run.series(t.id, "rms")
         r = r[np.isfinite(r)]
-        if len(r) == 0:
-            return None
+        if len(r) < 3:
+            return None  # one or two samples (often step 0, where LoRA's A matrices get no gradient) prove nothing
         med.append(float(np.median(_tail(r, 0.5))))
     med_a = np.array(med)
     k = max(1, len(ts) // 3)
@@ -1075,6 +1075,8 @@ def _padding_in_loss(run: Run):
 @detector(name="unshifted_labels")
 def _unshifted_labels(run: Run):
     """Labels equal the inputs at the same positions and the loss collapses: the model copies its input."""
+    if run.meta.get("labels_shifted_by_model"):
+        return None  # Hugging Face causal LMs take labels == input_ids and shift inside the model
     seq, same, ign = _labels(run, "sequence"), _labels(run, "same_as_input"), _labels(run, "ignored")
     if len(same) < 3 or len(seq) < 3 or np.median(seq) < 0.5 or float(np.median(same)) < 0.98:
         return None
@@ -1143,6 +1145,74 @@ def _first_mismatch(run: Run, ref: Run, kind: str, rtol: float = 1e-5):
                 if first is None or cand[0] < first[0]:
                     first = cand
     return first
+
+
+EVAL_LOSS_KEYS = ("eval/loss", "val/loss", "validation/loss", "eval_loss", "val_loss")
+
+
+@detector(name="overfitting")
+def _overfitting(run: Run):
+    """Validation loss climbs away from its minimum while training loss keeps falling."""
+    key, es, ev = None, np.zeros(0), np.zeros(0)
+    for k in EVAL_LOSS_KEYS:
+        es, ev = run.scalar(k)
+        if len(ev):
+            key = k
+            break
+    ok = np.isfinite(ev)
+    es, ev = es[ok], ev[ok]
+    if key is None or len(ev) < 4:
+        return None
+    best = int(np.argmin(ev))
+    if best > len(ev) - 3:
+        return None  # need at least two evaluations after the minimum
+    lo, last = float(ev[best]), float(ev[-1])
+    rise = last - lo
+    if not (np.all(ev[-2:] > lo) and rise > max(0.1 * abs(lo), 0.02)):
+        return None
+    ts, tl = run.scalar("loss")
+    fin = np.isfinite(tl)
+    ts, tl = ts[fin], tl[fin]
+    at_best = tl[(ts <= es[best]) & (ts > es[best] - max(5, len(tl) // 20))]
+    tail = tl[-max(3, len(tl) // 10) :]
+    if len(at_best) == 0 or len(tail) == 0:
+        return None
+    train_then, train_now = float(np.median(at_best)), float(np.median(tail))
+    if train_now >= train_then - 0.02 * max(abs(train_then), 1e-8):
+        return None  # training loss is not improving either: not overfitting
+    severity = "warning"
+    return Finding(
+        "overfitting",
+        severity,
+        f"Validation loss rose {rise / max(abs(lo), 1e-12):.0%} from its minimum at step {int(es[best])} "
+        "while training loss kept falling",
+        summary=f"Validation loss: {_fmt(lo)} at step {int(es[best])}, {_fmt(last)} at the end. Training loss: "
+        f"{_fmt(train_then)} then, {_fmt(train_now)} now. The model is memorizing the training data instead of "
+        "learning what generalizes; the weights from around step "
+        f"{int(es[best])} are likely the best ones.",
+        step=int(es[best]),
+        evidence={
+            "eval_key": key,
+            "best_eval_step": int(es[best]),
+            "best_eval_loss": lo,
+            "last_eval_loss": last,
+            "train_loss_at_best": train_then,
+            "train_loss_now": train_now,
+        },
+        causes=[
+            "Too many epochs or steps for the amount of data",
+            "Learning rate too high for fine-tuning",
+            "Too little, or too repetitive, training data",
+            "Too much capacity (LoRA rank, trainable layers) for the task",
+        ],
+        fixes=[
+            f"Stop at about step {int(es[best])} (early stopping) and keep that checkpoint",
+            "Train for fewer epochs or lower the learning rate",
+            "Add more varied examples, or deduplicate the data",
+            "Raise dropout or weight decay, or lower the LoRA rank",
+        ],
+        stat=key,
+    )
 
 
 @detector(name="rank_desync")

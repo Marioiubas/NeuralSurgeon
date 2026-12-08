@@ -143,7 +143,7 @@ def test_file_hash_cache(tmp_path):
 # ---------------------------------------------------------------- base models
 
 
-def _tiny_model(path, seed=0):
+def _tiny_model(path, seed=0, n_embd=16, n_layer=1, n_head=2):
     tokenizers = pytest.importorskip("tokenizers")
     transformers = pytest.importorskip("transformers")
     vocab = {w: i for i, w in enumerate(["<unk>", "<eos>"] + [f"w{i}" for i in range(30)])}
@@ -152,7 +152,13 @@ def _tiny_model(path, seed=0):
     tok = transformers.PreTrainedTokenizerFast(tokenizer_object=tk, unk_token="<unk>", eos_token="<eos>")
     torch.manual_seed(seed)
     cfg = transformers.GPT2Config(
-        vocab_size=len(vocab), n_positions=32, n_embd=16, n_layer=1, n_head=2, eos_token_id=1, bos_token_id=1
+        vocab_size=len(vocab),
+        n_positions=32,
+        n_embd=n_embd,
+        n_layer=n_layer,
+        n_head=n_head,
+        eos_token_id=1,
+        bos_token_id=1,
     )
     transformers.GPT2LMHeadModel(cfg).save_pretrained(path)
     tok.save_pretrained(path)

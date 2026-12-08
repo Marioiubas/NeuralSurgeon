@@ -29,7 +29,7 @@ SECTIONS = [
     ("Checkpoint diff", ["diff", "DiffReport"]),
     ("Memory (experimental)", ["memory.report", "memory.format_report", "memory.parse_bytes"]),
     (
-        "Fine-tuning: base models and datasets",
+        "Fine-tuning: base models, datasets, LoRA",
         [
             "tune.load_base",
             "tune.BaseModel",

@@ -63,6 +63,9 @@ def _first_tensor(out: Any) -> torch.Tensor | None:
             if isinstance(o, torch.Tensor):
                 return o
     if isinstance(out, dict):
+        # Hugging Face ModelOutput: the logits are the model's output; "loss" comes first
+        if isinstance(out.get("logits"), torch.Tensor):
+            return out["logits"]
         for o in out.values():
             if isinstance(o, torch.Tensor):
                 return o
@@ -656,8 +659,9 @@ class Session:
         if not self._recording():
             return
         loss = _loss_of(output)
-        if loss is None and len(self._fwd_order) > 0:
-            # the model's own output (logits, ...), recorded like a layer
+        # the model's own output (logits, ...), recorded like a layer; a Hugging Face
+        # ModelOutput carries both the loss and the logits
+        if len(self._fwd_order) > 0 and (loss is None or _first_tensor(output) is not loss):
             self._root_act_hook(module, inputs, output)
         if loss is not None and "loss" not in self._scalars_pending:
             self._scalars_pending["loss"] = loss.detach()

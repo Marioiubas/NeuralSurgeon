@@ -409,6 +409,56 @@ def _overfit(model, opt, steps):
     _cycle_loop(model, opt, steps, x=x, y=y, same_batch=True)
 
 
+def _eval_loop(model, opt, steps, *, n_train, label_noise, eval_every=10):
+    """Train on n_train examples (a share of their labels replaced at random) and
+    log the loss on 1024 clean held-out examples every eval_every steps."""
+    g = torch.Generator().manual_seed(7 + _SEED)
+    x = torch.randn(n_train + 1024, 20, generator=g)
+    w = torch.randn(20, 4, generator=g)
+    y = (x @ w).argmax(1)
+    xt, yt, xv, yv = x[:n_train], y[:n_train].clone(), x[n_train:], y[n_train:]
+    noisy = torch.rand(n_train, generator=g) < label_noise
+    yt[noisy] = torch.randint(0, 4, (int(noisy.sum()),), generator=g)
+    bs = 32
+    for i in range(steps):
+        if i % eval_every == 0:
+            model.eval()
+            with torch.no_grad():
+                ns.log(**{"eval/loss": F.cross_entropy(model(xv), yv)})
+            model.train()
+        j = (i * bs) % n_train
+        loss = F.cross_entropy(model(xt[j : j + bs]), yt[j : j + bs])
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+
+
+def _wide_make():
+    torch.manual_seed(_SEED)
+    m = mlp(hidden=256, depth=2)
+    return m, lambda m: torch.optim.Adam(m.parameters(), lr=3e-3)
+
+
+@case(
+    "healthy_with_validation",
+    None,
+    "A correct MLP trained for one pass over 8,192 examples, with a held-out validation loss logged every "
+    "10 steps; validation loss follows training loss down. Nothing should be flagged.",
+)(_wide_make)
+def _healthy_val(model, opt, steps):
+    _eval_loop(model, opt, steps, n_train=8192, label_noise=0.0)
+
+
+@case(
+    "overfitting_small_dataset",
+    "overfitting",
+    "A wide MLP memorizes 96 examples, a third of them with wrong labels: training loss keeps falling "
+    "while the held-out validation loss turns and climbs.",
+)(_wide_make)
+def _overfitting(model, opt, steps):
+    _eval_loop(model, opt, steps, n_train=96, label_noise=0.35)
+
+
 # ---------------------------------------------------------------- runner
 
 

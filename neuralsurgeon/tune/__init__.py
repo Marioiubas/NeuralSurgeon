@@ -1,10 +1,11 @@
-"""Fine-tuning: import a base model, version datasets, and (soon) train adapters.
+"""Fine-tuning: import a base model, version datasets, train LoRA adapters.
 
     import neuralsurgeon as ns
 
     base = ns.tune.load_base("Qwen/Qwen2.5-0.5B")       # or a local directory
     data = ns.tune.dataset("support_tickets.jsonl")     # -> ds_<16 hex>
-    print(base.id, data.id, data.rows, data.schema)
+    res = ns.tune.lora(base, data, lr=2e-4, epochs=2)  # recorded and diagnosed
+    print(res.ok, res.findings, res.adapter_dir)
 
 Every base model and dataset version gets a content-derived ID and a record
 in the local registry (``$NEURALSURGEON_HOME``, default ``~/.neuralsurgeon``).
@@ -15,6 +16,7 @@ docs/PERSONALIZATION.md for the plan.
 
 from .base import TASKS, BaseModel, BaseModelInfo, load_base, tokenizer_hash
 from .data import DatasetChangedError, DatasetVersion, dataset, load_dataset_version
+from .lora import LoraConfig, TuneResult, default_device, format_result, lora
 from .registry import Registry, default_home
 
 __all__ = [
@@ -26,7 +28,12 @@ __all__ = [
     "Registry",
     "dataset",
     "default_home",
+    "LoraConfig",
+    "TuneResult",
+    "default_device",
+    "format_result",
     "load_base",
+    "lora",
     "load_dataset_version",
     "tokenizer_hash",
 ]

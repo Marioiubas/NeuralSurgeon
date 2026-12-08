@@ -22,7 +22,7 @@ with inspect(model, optimizer=opt):
 
 **Status: pre-release.** Licensed under [Apache-2.0](https://github.com/Marioiubas/NeuralSurgeon/blob/main/LICENSE). No version is on PyPI yet; release candidates go to TestPyPI first. Until 0.1.0 is out, install from a clone.
 
-- **Core:** recording, 23 detectors, the CLI and `check`, the local UI, the black box, snapshots, time travel (exact replay, bisect to the first bad step), checkpoint diff, and Lightning / Hugging Face integrations.
+- **Core:** recording, 24 detectors, the CLI and `check`, the local UI, the black box, snapshots, time travel (exact replay, bisect to the first bad step), checkpoint diff, and Lightning / Hugging Face integrations.
 - **Experimental, with no stability promise yet:** live surgery, `experiment()`, DDP recording, the memory forecast, and surgery through MCP.
 
 See [docs/ROADMAP.md](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/ROADMAP.md) for what comes next.
@@ -71,6 +71,7 @@ Supported: Python 3.10–3.13, torch 2.1 or newer, NumPy 1.24+, pyarrow 14+. CI 
 | `activation_growth` | Hidden activations growing by orders of magnitude during training (experimental: no zoo case yet, see below) |
 | `precision_headroom` | fp16/fp8 tensors approaching the dtype's maximum |
 | `amp_scale` | A GradScaler whose loss scale stays below 1 (gradients overflow float16 even unscaled) or that keeps skipping steps |
+| `overfitting` | Validation loss (logged as `eval/loss` or `val/loss`) climbs away from its minimum while training loss keeps falling |
 | `ignored_labels` | Nearly every target label is `ignore_index` (-100): a masking bug leaves almost nothing to learn from |
 | `padding_in_loss` | One token (usually padding) dominates the targets and nothing is ignored: the model is trained to predict padding |
 | `unshifted_labels` | Labels equal the inputs at the same positions and the loss collapses to ~0: the model copies its input instead of predicting the next token |
@@ -114,6 +115,8 @@ PASS  healthy_frozen_backbone    expected=nothing                    clean
 PASS  healthy_negative_loss      expected=nothing                    clean
 PASS  healthy_warmup_cosine      expected=nothing                    clean
 PASS  intended_overfit_one_batch expected=nothing                    clean
+PASS  healthy_with_validation    expected=nothing                    clean
+PASS  overfitting_small_dataset  expected=overfitting                caught
 PASS  healthy_cnn                expected=nothing                    clean
 PASS  dead_conv_channels         expected=dead_units                 caught
 PASS  healthy_regression         expected=nothing                    clean
@@ -129,9 +132,9 @@ PASS  labels_all_masked          expected=ignored_labels             caught
 PASS  healthy_amp                expected=nothing                    clean
 PASS  amp_huge_loss_weight       expected=amp_scale                  caught
 
-bugs caught as the top finding, no unexplained warnings: 19/19
-healthy controls with no warnings: 12/12
-31/31 passed under strict scoring
+bugs caught as the top finding, no unexplained warnings: 20/20
+healthy controls with no warnings: 13/13
+33/33 passed under strict scoring
 ```
 
 When a pattern is intended, declare it: `inspect(..., expect=["repeated_batch"])` (for example, when overfitting one batch on purpose) reports that detector's findings as info, marked "(expected)", instead of warnings. The zoo is small and synthetic: passing it shows the detectors work on clear cases, not that they have no false positives on real models.
@@ -413,9 +416,9 @@ print(rep.summary())
 
 Inputs can be modules, state dicts, `.pt` files (raw state dicts or dicts with a `model`/`state_dict` key) or `run@step` snapshot specs. SVD metrics are skipped for matrices larger than 2048 on a side.
 
-## Fine-tuning (preview): base models and dataset versions
+## Fine-tuning (preview): LoRA, base models and dataset versions
 
-The first pieces of the fine-tuning track ([plan](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/PERSONALIZATION.md)). LoRA training and the adapter registry come next.
+The first pieces of the fine-tuning track ([plan](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/PERSONALIZATION.md)). The adapter registry and lineage come next.
 
 ```python
 import neuralsurgeon as ns
@@ -426,6 +429,9 @@ data.verify()                                     # False once the file changes
 
 base = ns.tune.load_base("Qwen/Qwen2.5-0.5B")     # hub name (pinned to the resolved commit) or a local directory
 print(base.id, base.info.n_params, base.info.revision)
+
+res = ns.tune.lora(base, data, lr=2e-4, epochs=2)  # recorded and diagnosed like any other run
+print(res.ok, res.eval_loss, res.adapter_dir)      # findings such as overfitting are in res.findings
 ```
 
 ```bash
@@ -436,8 +442,9 @@ neuralsurgeon tune list datasets
 
 - **Same data, same ID.** A dataset version's ID is a hash of its rows in order, wherever they came from. One edited, added, removed or reordered row gives a new ID. Values are hashed as JSON, so a CSV's `"1"` and a JSONL's `1` differ. `iter_rows()` re-hashes while reading and raises `DatasetChangedError` at the end if the source changed.
 - **Pinned base models.** A hub model's ID comes from its name and resolved commit; a local model's from the bytes of its top-level model files (cached by size and mtime). Dtype and task do not change it. A missing padding token is set to the end-of-sequence token, and the record says so.
+- **LoRA with the debugger attached.** `ns.tune.lora` runs a plain PyTorch loop over a peft LoRA adapter, recorded with the `light` profile. It holds out a share of the rows and logs `eval/loss`, so `overfitting` can tell you to stop earlier. Rows can be `prompt`/`completion` (the loss is on the completion only), chat `messages` (on the last assistant reply) or `text`; classification bases use `text` + `label`. The adapter lands in `<run>/adapter` with a `neuralsurgeon.json` naming the base, the dataset version, the settings and the findings. `res.ok` is False when an error-level finding was reported.
 - **Records** go to a local registry, `$NEURALSURGEON_HOME/registry` (default `~/.neuralsurgeon`). Pass `register=False` or `--no-register` to skip it.
-- Dataset versioning needs only the core install; hub datasets and model import need `pip install "neuralsurgeon[finetune]"`.
+- Dataset versioning needs only the core install; hub datasets, model import and LoRA need `pip install "neuralsurgeon[finetune]"`.
 
 ## Python API
 

@@ -463,7 +463,7 @@ ns.memory.format_report(rep: 'dict') -> 'str'
 ns.memory.parse_bytes(s: 'str | int | float') -> 'int'
 ```
 
-## Fine-tuning: base models and datasets
+## Fine-tuning: base models, datasets, LoRA
 
 ### `ns.tune.load_base`
 
