@@ -28,6 +28,19 @@ SECTIONS = [
     ("Experiments (experimental)", ["experiment", "ExperimentResult"]),
     ("Checkpoint diff", ["diff", "DiffReport"]),
     ("Memory (experimental)", ["memory.report", "memory.format_report", "memory.parse_bytes"]),
+    (
+        "Fine-tuning: base models and datasets",
+        [
+            "tune.load_base",
+            "tune.BaseModel",
+            "tune.BaseModelInfo",
+            "tune.tokenizer_hash",
+            "tune.dataset",
+            "tune.DatasetVersion",
+            "tune.load_dataset_version",
+            "tune.Registry",
+        ],
+    ),
 ]
 
 

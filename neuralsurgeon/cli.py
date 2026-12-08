@@ -54,6 +54,44 @@ def _cmd_analyze(a):
     return _exit_code(findings, a.fail_on)
 
 
+def _fmt_dataset(r: dict) -> str:
+    schema = ", ".join(f"{k}: {'|'.join(t)}" for k, t in r["schema"].items())
+    lines = [f"{r['id']}  {r['rows']} rows  ({r['format']}) {r['source']}", f"  schema: {schema}"]
+    if r.get("split") or r.get("revision"):
+        lines.append(f"  split: {r.get('split')}  revision: {r.get('revision')}")
+    return "\n".join(lines)
+
+
+def _fmt_base(r: dict) -> str:
+    pin = r.get("revision") or (r.get("content_hash") or "")[:16] or "unpinned"
+    return (
+        f"{r['id']}  {r['architecture']}  {r['n_params']:,} params  {r['dtype']}\n"
+        f"  {r['origin']}: {r['source']} @ {pin}"
+    )
+
+
+def _cmd_tune(a):
+    from . import tune
+
+    if a.tune_cmd == "dataset":
+        rec = tune.dataset(a.source, split=a.split, revision=a.revision, register=not a.no_register).to_dict()
+        print(json.dumps(rec, indent=1, default=str) if a.json else _fmt_dataset(rec))
+    elif a.tune_cmd == "base":
+        b = tune.load_base(a.source, task=a.task, revision=a.revision, register=not a.no_register)
+        rec = b.info.to_dict()
+        print(json.dumps(rec, indent=1, default=str) if a.json else _fmt_base(rec))
+    else:
+        recs = tune.Registry().list(a.kind)
+        if a.json:
+            print(json.dumps(recs, indent=1, default=str))
+        elif not recs:
+            print(f"no {a.kind} recorded in {tune.Registry().root / 'registry'}")
+        else:
+            fmt = _fmt_dataset if a.kind == "datasets" else _fmt_base
+            print("\n".join(fmt(r) for r in recs))
+    return 0
+
+
 def _cmd_ls(a):
     runs = list_runs(a.path)
     if not runs:
@@ -286,6 +324,24 @@ def main(argv=None) -> int:
     ls = sub.add_parser("ls", help="list runs")
     ls.add_argument("path", nargs="?", default=os.environ.get("NEURALSURGEON_RUNS", "runs"))
     ls.set_defaults(fn=_cmd_ls)
+
+    tu = sub.add_parser("tune", help="fine-tuning: version datasets, import base models, list records")
+    tsub = tu.add_subparsers(dest="tune_cmd", required=True)
+    td = tsub.add_parser("dataset", help="version a dataset file or hub dataset and record it")
+    td.add_argument("source", help=".jsonl/.json/.csv/.tsv file, or a Hugging Face dataset name")
+    td.add_argument("--split", default=None)
+    td.add_argument("--revision", default=None)
+    tb = tsub.add_parser("base", help="import a base model (hub name or local directory) and record it")
+    tb.add_argument("source")
+    tb.add_argument("--task", choices=["causal-lm", "seq-cls"], default="causal-lm")
+    tb.add_argument("--revision", default=None)
+    for t in (td, tb):
+        t.add_argument("--no-register", action="store_true", help="do not save the record")
+    tl = tsub.add_parser("list", help="list recorded datasets or base models")
+    tl.add_argument("kind", choices=["datasets", "bases"])
+    for t in (td, tb, tl):
+        t.add_argument("--json", action="store_true")
+    tu.set_defaults(fn=_cmd_tune)
 
     c = sub.add_parser("check", help="run a training script for N steps and fail on findings (for CI)")
     c.add_argument("script")

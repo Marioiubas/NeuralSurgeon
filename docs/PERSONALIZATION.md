@@ -1,6 +1,6 @@
 # Personalization engine: plan
 
-Status: plan, written 2026-12-08. Nothing in this document has shipped unless it is marked as existing.
+Status: plan, written 2026-12-08. T1 (model import) and T4 (dataset versioning) have landed; everything else is planned.
 
 **Objective (from the owner):** make training, understanding and personalizing AI models accessible to businesses without dedicated ML research teams.
 
@@ -53,10 +53,10 @@ This reverses one non-goal in [ROADMAP.md §1](ROADMAP.md) ("no new integration 
 
 | # | Item | Effort | Done when |
 |---|---|---|---|
-| T1 | `ns.tune.load_base(model_id_or_path)` | S | Loads a causal-LM or sequence-classification model and its tokenizer from the HF hub or a local directory. It records the resolved revision hash, dtype and parameter count as a `BaseModel` record. A tiny random-init model fixture runs in CI with no download. |
+| ~~T1~~ (done) | `ns.tune.load_base(model_id_or_path)` | S | Loads a causal-LM or sequence-classification model and its tokenizer from the HF hub or a local directory. It records the resolved revision hash, dtype and parameter count as a `BaseModel` record. A tiny random-init model fixture runs in CI with no download. |
 | T2 | `ns.tune.lora(base, dataset, config)` | M | Wraps peft LoRA, with a plain PyTorch loop (no HF Trainer, so the debugger sees every step and replay works). It runs inside `ns.inspect()`, records train and eval loss, and returns a `TuneResult` with the adapter, findings and run path. There are zoo-style cases: a healthy LoRA control, LR far too high, labels unshifted, padding unmasked, and overfitting on a tiny dataset. |
 | T3 | QLoRA | S code, GPU to validate | `config.quantize="4bit"` uses bitsandbytes. It is CUDA only and raises a clear error elsewhere. It is marked unvalidated until a committed GPU run exists. |
-| T4 | Dataset versioning | M | `ns.tune.dataset(path_or_hf_id, split=…)` produces a `DatasetVersion` holding a content hash (rows hashed in order, streamed), row count, schema, tokenizer hash and a preview. The same data gives the same ID, and one changed row gives a new ID. Local JSONL, CSV and HF `datasets` are supported. |
+| ~~T4~~ (done) | Dataset versioning | M | `ns.tune.dataset(path_or_hf_id, split=…)` produces a `DatasetVersion` holding a content hash (rows hashed in order, streamed), row count, schema, tokenizer hash and a preview. The same data gives the same ID, and one changed row gives a new ID. Local JSONL, CSV and HF `datasets` are supported. |
 | T5 | Adapter registry and lineage | M | A local store (`~/.neuralsurgeon/registry/` or `--root`) of `Adapter` records: base ID, dataset version ID, config, run path, findings summary, parent adapter and safetensors file hash. `ns.tune.adapters.list/load/export`. Export to a peft directory, or a merged full model in safetensors. `neuralsurgeon lineage <adapter>` prints the graph. |
 | T6 | GPU validation | S code + hardware | A `gpu_suite.py` mode that also runs a short T2 job. CUDA results come from the GTX 1080 (note that Pascal has no bf16 and only 8 GB, so the test model is small). Apple Silicon needs an owner-provided Mac run on MPS. |
 | T7 | Overhead and memory under `tune` | S | The overhead of the `light` profile on a LoRA job is measured on CPU and on the L3 GPU and committed. Frozen base weights skip update tracking, since only adapter params change. |
@@ -95,10 +95,10 @@ Gaps that shape T10:
 
 ---
 
-## 5. Questions for the owner
+## 5. Owner decisions (2026-12-08)
 
-1. **IntelligenceOS:** the repository is empty (no commits). What should the training API look like from its side: HTTP/JSON, a Python import, MCP tools, or a queue? Who calls it: an agent or a UI? T8 waits on this.
-2. **CodeProof scope:** is the intent (a), evaluating code-generation candidates through `codeproof verify`, or (b), CodeProof growing a general model-evaluation input?
-3. **Target models for the first release:** which base models do the first business users need (for example small Llama, Qwen or Mistral-class models at 0.5–8B parameters)? This sets the GPU memory floor and whether QLoRA is P0 in practice.
-4. **Apple Silicon:** is there a Mac with an M-series chip available for T6?
-5. **Release timing:** should v0.1.0rc1 (debugger only) ship before the `tune` track lands, as the release checklist currently assumes? This plan recommends yes, with `tune` in 0.2.
+1. **IntelligenceOS:** wait until it is built. T8 is deferred; the job API will be shaped to it then.
+2. **CodeProof:** hybrid. Start with (a), code-generation candidates through `codeproof verify`, which works today. Then define (b), a general eval-results input, together with CodeProof.
+3. **Target models:** variable. No size is assumed. Every `tune` job gets a pre-flight memory forecast against the machine it will run on, and QLoRA stays an option rather than a requirement.
+4. **Hardware for validation:** the owner's Mac (Apple Silicon), and a PC with 32 GB DDR4 and a GTX 1080 (8 GB, Pascal: no bf16). Runs on the owner's machines must not exhaust RAM: GPU suites cap model size from available memory, check free RAM before starting, and stop early rather than swap.
+5. **Release order:** v0.1.0rc1 ships as the debugger alone; `tune` goes into 0.2.

@@ -413,6 +413,32 @@ print(rep.summary())
 
 Inputs can be modules, state dicts, `.pt` files (raw state dicts or dicts with a `model`/`state_dict` key) or `run@step` snapshot specs. SVD metrics are skipped for matrices larger than 2048 on a side.
 
+## Fine-tuning (preview): base models and dataset versions
+
+The first pieces of the fine-tuning track ([plan](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/PERSONALIZATION.md)). LoRA training and the adapter registry come next.
+
+```python
+import neuralsurgeon as ns
+
+data = ns.tune.dataset("support_tickets.jsonl")   # also .json, .csv, .tsv, a list of dicts, a HF dataset
+print(data.id, data.rows, data.schema)            # ds_<16 hex digits>, row count, field types
+data.verify()                                     # False once the file changes
+
+base = ns.tune.load_base("Qwen/Qwen2.5-0.5B")     # hub name (pinned to the resolved commit) or a local directory
+print(base.id, base.info.n_params, base.info.revision)
+```
+
+```bash
+neuralsurgeon tune dataset support_tickets.jsonl
+neuralsurgeon tune base ./my-model --task seq-cls
+neuralsurgeon tune list datasets
+```
+
+- **Same data, same ID.** A dataset version's ID is a hash of its rows in order, wherever they came from. One edited, added, removed or reordered row gives a new ID. Values are hashed as JSON, so a CSV's `"1"` and a JSONL's `1` differ. `iter_rows()` re-hashes while reading and raises `DatasetChangedError` at the end if the source changed.
+- **Pinned base models.** A hub model's ID comes from its name and resolved commit; a local model's from the bytes of its top-level model files (cached by size and mtime). Dtype and task do not change it. A missing padding token is set to the end-of-sequence token, and the record says so.
+- **Records** go to a local registry, `$NEURALSURGEON_HOME/registry` (default `~/.neuralsurgeon`). Pass `register=False` or `--no-register` to skip it.
+- Dataset versioning needs only the core install; hub datasets and model import need `pip install "neuralsurgeon[finetune]"`.
+
 ## Python API
 
 The full reference, generated from the docstrings, is in [docs/API.md](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/API.md).

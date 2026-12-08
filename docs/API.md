@@ -462,3 +462,128 @@ ns.memory.format_report(rep: 'dict') -> 'str'
 ```python
 ns.memory.parse_bytes(s: 'str | int | float') -> 'int'
 ```
+
+## Fine-tuning: base models and datasets
+
+### `ns.tune.load_base`
+
+```python
+ns.tune.load_base(source: 'str | Path', *, task: 'str' = 'causal-lm', revision: 'str | None' = None, dtype: 'Any' = 'auto', device: 'Any' = None, num_labels: 'int | None' = None, trust_remote_code: 'bool' = False, register: 'bool' = True, registry: 'Registry | None' = None) -> 'BaseModel'
+```
+
+Import a model and its tokenizer from the Hugging Face hub or a local directory.
+
+``task`` is ``"causal-lm"`` (text generation) or ``"seq-cls"`` (text
+classification; pass ``num_labels``). ``revision`` pins a hub branch, tag
+or commit. ``dtype`` is ``"auto"`` (the checkpoint's own), a torch dtype,
+or a name such as ``"bf16"``. ``device`` moves the model after loading.
+
+If the tokenizer has no padding token, the end-of-sequence token is used
+and ``info.pad_token_added`` is True. With ``register`` (default) the
+record is saved to the local registry. ``trust_remote_code`` runs Python
+code shipped with the model; leave it off unless you trust the source.
+
+### `class ns.tune.BaseModel`
+
+Fields: `model, tokenizer, info`
+
+A loaded base model, its tokenizer and its record.
+
+### `class ns.tune.BaseModelInfo`
+
+Fields: `id, source, origin, task, revision, content_hash, pinned, architecture, model_type, n_params, dtype, vocab_size, tokenizer_hash, pad_token_added, created_at`
+
+What was imported, from where, at which exact revision.
+
+``id`` is ``"bm_"`` plus 16 hex digits. For a hub model it is derived from
+the name and the resolved commit; for a local directory, from the bytes of
+its model files. ``revision`` is None when the hub commit could not be
+resolved, in which case the ID is not reproducible and ``pinned`` is False.
+
+### `ns.tune.tokenizer_hash`
+
+```python
+ns.tune.tokenizer_hash(tokenizer: 'Any') -> 'str'
+```
+
+A stable fingerprint of a tokenizer: vocabulary, merges, normalizer,
+special tokens and chat template. Two tokenizers with the same hash
+produce the same token IDs.
+
+### `ns.tune.dataset`
+
+```python
+ns.tune.dataset(source: 'str | Path | Iterable[dict] | Any', *, split: 'str | None' = None, revision: 'str | None' = None, tokenizer: 'Any' = None, register: 'bool' = True, registry: 'Registry | None' = None) -> 'DatasetVersion'
+```
+
+Version a dataset: hash every row and record schema, row count and a preview.
+
+``source`` is a ``.jsonl``/``.ndjson``, ``.json`` (a list of objects),
+``.csv`` or ``.tsv`` file; a list of dicts; a Hugging Face
+``datasets.Dataset``; or a Hugging Face hub dataset name (needs the
+``finetune`` extra; ``split`` defaults to ``"train"``).
+
+``tokenizer`` (optional) records which tokenizer the data is meant for,
+as ``tokenizer_hash``; it does not change the version ID. With
+``register`` (default), the version is saved to the local registry
+(``registry`` or ``$NEURALSURGEON_HOME``).
+
+### `class ns.tune.DatasetVersion`
+
+Fields: `id, content_hash, rows, schema, preview, source, format, split, revision, tokenizer_hash, created_at, _rows, _hf`
+
+One immutable version of a dataset.
+
+``id`` is ``"ds_"`` plus the first 16 hex digits of ``content_hash``.
+Use ``iter_rows()`` to read the data back; it raises
+``DatasetChangedError`` if the source no longer matches this version.
+
+#### `.iter_rows(verify: 'bool' = True) -> 'Iterator[dict]'`
+
+Yield the rows. With ``verify`` (default), hash them on the way and
+raise ``DatasetChangedError`` at the end if they differ from this version.
+
+#### `.verify() -> 'bool'`
+
+True if the source still holds exactly this version's rows.
+
+### `ns.tune.load_dataset_version`
+
+```python
+ns.tune.load_dataset_version(id: 'str', registry: 'Registry | None' = None) -> 'DatasetVersion'
+```
+
+Look up a recorded dataset version by ID.
+
+### `class ns.tune.Registry`
+
+```python
+ns.tune.Registry(root: 'str | Path | None' = None)
+```
+
+Content-addressed records of base models and dataset versions.
+
+``Registry()`` uses the default home; pass ``root`` (the home directory)
+to keep a project-local registry.
+
+#### `.put(kind: 'str', record: 'dict') -> 'dict'`
+
+Store ``record`` under ``record['id']`` unless it is already there.
+
+Returns the stored record (the earlier one when it already existed).
+
+#### `.get(kind: 'str', id: 'str') -> 'dict | None'`
+
+The record with this ID, or None.
+
+#### `.list(kind: 'str') -> 'list[dict]'`
+
+Every record of one kind, oldest first.
+
+#### `.file_hash(path: 'str | Path') -> 'str'`
+
+SHA-256 of a file's bytes, cached by (path, size, mtime).
+
+Model weights can be gigabytes; the cache makes re-loading the same
+local model cheap. A changed file has a new size or mtime and is
+hashed again.

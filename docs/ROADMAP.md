@@ -238,7 +238,7 @@ Until then, the GPU section of BENCHMARKS.md says "not measured".
 
 ### Personalization track
 
-Items T1–T10 are specified in [PERSONALIZATION.md §3](PERSONALIZATION.md#3-p0-track). Order: T1 → T4 → T2 → T5, then T7/T6, T10, and T8/T9 once the owner answers PERSONALIZATION.md §5.
+Items T1–T10 are specified in [PERSONALIZATION.md §3](PERSONALIZATION.md#3-p0-track). T1 and T4 are done. Next: T2 (LoRA) → T5 (adapter registry), then T7/T6, T10 and T9. T8 waits for IntelligenceOS to exist. Owner decisions are in PERSONALIZATION.md §5.
 
 ### Later
 
@@ -261,4 +261,4 @@ Items T1–T10 are specified in [PERSONALIZATION.md §3](PERSONALIZATION.md#3-p0
 6. **Branch protection:** optional. Requiring PRs plus green CI for main would change the current direct-push arrangement, so it is offered as a suggestion only.
 7. **Experimental areas:** whether surgery, experiment, DDP, memory forecast and MCP surgery stay in the package as experimental or move behind an extra or a separate module. 
 8. **Tagline:** final wording of the one-sentence pitch, which goes into both README and VISION.
-9. **Personalization track:** the five questions in [PERSONALIZATION.md §5](PERSONALIZATION.md#5-questions-for-the-owner) (IntelligenceOS interface, CodeProof scope, target base models, a Mac for MPS validation, whether rc1 ships before `tune`).
+9. ~~**Personalization track**~~ decided 2026-12-08; see [PERSONALIZATION.md §5](PERSONALIZATION.md#5-owner-decisions-2026-12-08).

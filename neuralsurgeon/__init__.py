@@ -6,7 +6,7 @@ with inspect(model, optimizer=opt):
     train(model, dataset)
 """
 
-from . import analysis, surgery
+from . import analysis, surgery, tune
 from .analysis import Finding, analyze, detector
 from .diff import DiffReport, diff
 from .experiment import ExperimentResult, experiment
@@ -48,4 +48,5 @@ __all__ = [
     "ExperimentResult",
     "StopTraining",
     "surgery",
+    "tune",
 ]
