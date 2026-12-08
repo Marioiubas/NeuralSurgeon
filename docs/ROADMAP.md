@@ -21,6 +21,8 @@ Produced by a multi-agent review on 2026-12-07: six independent analysts (archit
 - No redesign of the sampling model ("flat sentinel") and no `_foreach`/Triton reductions.
 - License and publishing are decided (2026-12-08): Apache-2.0; release candidates to TestPyPI, then PyPI, by trusted publishing.
 
+**Direction change (2026-12-08):** the owner set a wider objective: make training, understanding and personalizing models accessible to businesses without ML research teams. NeuralSurgeon grows a fine-tuning track (`neuralsurgeon.tune`: HF import, LoRA/QLoRA, dataset versioning, adapter registry and lineage, IntelligenceOS/CodeProof/ComputeMesh integration). The debugger stays the differentiator, and every tune job is instrumented. That lifts the "no new integration surfaces" non-goal for the tune track only. The plan, its items T1–T10 and the open questions are in [PERSONALIZATION.md](PERSONALIZATION.md).
+
 ---
 
 ## 2. Scope decisions
@@ -234,6 +236,10 @@ Until then, the GPU section of BENCHMARKS.md says "not measured".
 | ~~X11~~ | ~~Release mechanics~~ (done) | M | `neuralsurgeon/__init__.py`, `ui/package.json`, `CHANGELOG.md`, `docs/RELEASING.md`, `.github/workflows/release.yml`, `SECURITY.md`, `.github/ISSUE_TEMPLATE/config.yml` | Version is `0.1.0.dev0`. RELEASING.md has the checklist from §5. release.yml builds, checks that the tag, version and CHANGELOG agree, and creates a GitHub Release. There is no PyPI step. |
 | ~~X12~~ | ~~CI hygiene~~ (done) | S | `.github/workflows/ci.yml`, `.pre-commit-config.yaml`, `pyproject.toml` | No duplicate PR runs. The classifiers match the matrix. Ruff is pinned in one place. |
 
+### Personalization track
+
+Items T1–T10 are specified in [PERSONALIZATION.md §3](PERSONALIZATION.md#3-p0-track). Order: T1 → T4 → T2 → T5, then T7/T6, T10, and T8/T9 once the owner answers PERSONALIZATION.md §5.
+
 ### Later
 
 | # | Item | Effort | Files | Done when |
@@ -255,3 +261,4 @@ Until then, the GPU section of BENCHMARKS.md says "not measured".
 6. **Branch protection:** optional. Requiring PRs plus green CI for main would change the current direct-push arrangement, so it is offered as a suggestion only.
 7. **Experimental areas:** whether surgery, experiment, DDP, memory forecast and MCP surgery stay in the package as experimental or move behind an extra or a separate module. 
 8. **Tagline:** final wording of the one-sentence pitch, which goes into both README and VISION.
+9. **Personalization track:** the five questions in [PERSONALIZATION.md §5](PERSONALIZATION.md#5-questions-for-the-owner) (IntelligenceOS interface, CodeProof scope, target base models, a Mac for MPS validation, whether rc1 ships before `tune`).
