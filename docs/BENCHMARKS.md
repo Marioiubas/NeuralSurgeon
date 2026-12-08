@@ -73,7 +73,7 @@ The intervals of successive runs overlap, so no change between them is claimed. 
 
 ### GPU
 
-Not measured: no GPU was available. Run `python benchmarks/overhead.py --device cuda --json out.json` and commit the output under `benchmarks/results/`.
+Not measured yet. [GPU_BENCHMARK.md](GPU_BENCHMARK.md) has step-by-step instructions for anyone with an NVIDIA GPU; `python benchmarks/gpu_suite.py` checks the setup and writes one JSON file per model to `benchmarks/results/`.
 
 ## Reading the numbers
 
