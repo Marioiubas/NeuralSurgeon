@@ -29,3 +29,8 @@ def test_release_check():
     assert any("does not match" in e for e in errors)
     if "dev" in ver:
         assert any("development version" in e for e in rc.check(f"v{ver}")[0])
+    assert rc.channel("0.1.0rc1") == "testpypi" and rc.channel("0.1.0b2") == "testpypi"
+    assert rc.channel("0.1.0") == "pypi" and rc.channel("1.2.3") == "pypi"
+    assert "test.pypi.org" in rc.install_line("0.1.0rc1")
+    assert rc.install_line("0.1.0") == "pip install neuralsurgeon==0.1.0"
+    assert not any("LICENSE" in e for e in errors)

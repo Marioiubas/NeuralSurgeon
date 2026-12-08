@@ -29,3 +29,12 @@ def test_detector_table_matches_registry():
 def test_status_line_detector_count():
     n = len(_finding_names())
     assert f"{n} detectors" in README.read_text(), f"README should say '{n} detectors'"
+
+
+def test_readme_links_are_absolute():
+    # README.md is also the PyPI project page, where relative links and images break.
+    import re
+
+    text = (Path(__file__).resolve().parents[1] / "README.md").read_text()
+    rel = [u for u in re.findall(r"\]\(([^)\s]+)\)", text) if not re.match(r"[a-z]+:|#", u)]
+    assert not rel, f"use absolute GitHub URLs in README.md (it is the PyPI page too): {rel}"

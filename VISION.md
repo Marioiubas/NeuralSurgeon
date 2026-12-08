@@ -195,7 +195,7 @@ Design rules:
 
 **Where the gates stand (2026-12-07).** Most of the scope of phases 0–3 is built, but no exit gate has been met as written:
 - **Phase 0:** the zoo passes (24/24 under strict scoring, and on 3 seeds), but overhead has only been measured on small CPU models. "Under 3% on GPT-2-small and ResNet-50" needs a GPU run.
-- **Phase 1:** there are no external users yet. With no license and no PyPI release, that gate can't be tested.
+- **Phase 1:** there are no external users yet. The project is now Apache-2.0 and set up to publish to PyPI; the gate can be tested once 0.1.0 is out.
 - **Phase 2:** bisect works on synthetic runs; it has not been timed on a 10k-step run.
 
 **Near-term priorities** are in [docs/ROADMAP.md](docs/ROADMAP.md): detector precision, the `check` workflow, and a measured GPU overhead. Live surgery, `experiment()`, DDP recording and the memory forecast are kept but frozen as experimental. FSDP/DeepSpeed, WebGPU views and the phase 5 Team features are off the near-term roadmap.

@@ -19,7 +19,7 @@ Produced by a multi-agent review on 2026-12-07: six independent analysts (archit
 - No attention-probability capture or attention detectors. Fused SDPA and flash attention do not expose the probabilities.
 - No GPU performance claims of any kind until a measured GPU run exists.
 - No redesign of the sampling model ("flat sentinel") and no `_foreach`/Triton reductions.
-- No PyPI publishing and no license. Both are the owner's call.
+- License and publishing are decided (2026-12-08): Apache-2.0; release candidates to TestPyPI, then PyPI, by trusted publishing.
 
 ---
 
@@ -196,10 +196,10 @@ Until then, the GPU section of BENCHMARKS.md says "not measured".
   - SECURITY.md says "Supported versions: latest 0.x only";
   - `.github/ISSUE_TEMPLATE/config.yml` disables blank issues and links to the private advisory;
   - install instructions are `pip install git+https://…@v0.1.0` or the GitHub Release wheel;
-  - no LICENSE, and the release notes say so;
+  - LICENSE (Apache-2.0) is present; release_check.py refuses to release without it;
   - the golden-run fixture is added at tag time.
 - Add `.github/workflows/release.yml`, triggered on `v*` tags. It builds, asserts that the tag equals `v` + `__version__` and that the CHANGELOG heading is dated, and attaches the wheel and sdist to a GitHub Release.
-- **No PyPI job of any kind**, not even a disabled one. Creating the first tag is the owner's decision.
+- **Publishing (decided 2026-12-08):** pre-release tags upload to TestPyPI, final tags to PyPI, both by trusted publishing (OIDC, no stored token).
 
 ---
 
@@ -248,10 +248,10 @@ Until then, the GPU section of BENCHMARKS.md says "not measured".
 ## 7. Open decisions for the owner
 
 1. **Tagging 0.1.0:** when the first tag is cut, once the RELEASING.md checklist passes.
-2. **PyPI:** whether and when to authorize publishing. Until then, install is git+https or the GitHub Release wheel only, and no PyPI job exists.
-3. **License:** remains the owner's choice. The release notes will state that none is granted.
+2. ~~**PyPI**~~ decided: TestPyPI for release candidates, then PyPI.
+3. ~~**License**~~ decided: Apache-2.0.
 4. **GPU access:** whether to run `benchmarks/overhead.py --device cuda` on real hardware, or to register a self-hosted GPU runner. Until then no GPU numbers are published and the VISION Phase 0 gate stays open.
 5. **Default profile:** after the coverage table (X8), whether `inspect()` defaults to `light` (cheaper, but may lose act_grad-based detectors) or stays on `standard`.
 6. **Branch protection:** optional. Requiring PRs plus green CI for main would change the current direct-push arrangement, so it is offered as a suggestion only.
-7. **Experimental areas:** whether surgery, experiment, DDP, memory forecast and MCP surgery stay in the package as experimental or move behind an extra or a separate module. Also whether the VISION Phase 1 gate ("10 external users") still makes sense while there is no license or PyPI release.
+7. **Experimental areas:** whether surgery, experiment, DDP, memory forecast and MCP surgery stay in the package as experimental or move behind an extra or a separate module. 
 8. **Tagline:** final wording of the one-sentence pitch, which goes into both README and VISION.

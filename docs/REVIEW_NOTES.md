@@ -39,8 +39,8 @@ Found during the audit, not in the review: Python's `random` and NumPy RNG state
 
 ## Left to the owner
 
-- **License.** The repository has none, so it is not open source yet. Apache-2.0 is a reasonable default for a developer tool (explicit patent grant); MIT if simplicity matters more. Choosing is the owner's call.
-- **Publishing to PyPI.** Packaging is tested in CI; nothing is published without the owner's go-ahead.
+- **License.** Decided: Apache-2.0.
+- **Publishing to PyPI.** Decided: release candidates to TestPyPI, then 0.1.0 to PyPI, through trusted publishing (docs/RELEASING.md).
 
 ## Known gaps after this round
 

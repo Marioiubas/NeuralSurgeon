@@ -1,20 +1,24 @@
 name: Release
 
-# Push a tag vX.Y.Z (see docs/RELEASING.md). This builds the wheel and sdist,
-# checks that the tag, neuralsurgeon.__version__ and CHANGELOG.md agree, and
-# creates a GitHub Release with the files attached. It does not publish to PyPI.
+# Push a tag vX.Y.Z (see docs/RELEASING.md). This checks that the tag,
+# neuralsurgeon.__version__, CHANGELOG.md and LICENSE agree, builds the wheel
+# and sdist, smoke-tests the wheel, uploads it, and creates a GitHub Release.
+# Pre-releases (a, b or rc in the version) go to TestPyPI, final releases to
+# PyPI. Uploads use trusted publishing (OIDC): no API token is stored anywhere.
 
 on:
   push:
     tags: ["v*"]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      channel: ${{ steps.check.outputs.channel }}
     steps:
       # actions/checkout does not support SHA-256 repositories yet, so fetch by hand.
       - name: Checkout
@@ -29,14 +33,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Tag, version and changelog agree
+      - name: Tag, version, changelog and license agree
+        id: check
         env:
           TAG: ${{ github.ref_name }}
-        run: python tools/release_check.py "$TAG" --notes notes.md
+        run: |
+          python tools/release_check.py "$TAG" --notes notes.md
+          python -c "import sys; sys.path.insert(0, 'tools'); import release_check as r; print('channel=' + r.channel(r.version()))" >> "$GITHUB_OUTPUT"
       - name: Build wheel and sdist
         run: |
-          pip install build
+          pip install build twine
           python -m build
+          twine check --strict dist/*
           ls -l dist
       - name: Smoke-test the wheel
         run: |
@@ -44,12 +52,55 @@ jobs:
           /tmp/venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
           /tmp/venv/bin/pip install dist/*.whl
           cd /tmp && /tmp/venv/bin/neuralsurgeon zoo --runs-dir /tmp/zoo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: |
+            dist/
+            notes.md
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The environment must match the trusted publisher configured on (Test)PyPI.
+    environment:
+      name: ${{ needs.build.outputs.channel }}
+      url: ${{ needs.build.outputs.channel == 'pypi' && 'https://pypi.org/p/neuralsurgeon' || 'https://test.pypi.org/p/neuralsurgeon' }}
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+      - name: Upload to TestPyPI
+        if: needs.build.outputs.channel == 'testpypi'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          skip-existing: true
+      - name: Upload to PyPI
+        if: needs.build.outputs.channel == 'pypi'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true
+
+  github-release:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
       - name: Create the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
           pre=""
-          case "$TAG" in *a*|*b*|*rc*|*dev*) pre="--prerelease" ;; esac
+          case "$TAG" in *a[0-9]*|*b[0-9]*|*rc[0-9]*) pre="--prerelease" ;; esac
           gh release create "$TAG" dist/* --repo "${{ github.repository }}" --title "NeuralSurgeon $TAG" \
             --notes-file notes.md $pre

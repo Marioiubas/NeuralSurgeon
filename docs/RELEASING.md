@@ -1,34 +1,77 @@
 # Releasing
 
-Releases are GitHub Releases with a wheel and sdist attached. Nothing is published to PyPI; that needs a decision from the owner, and a license.
+A release is a version tag. `.github/workflows/release.yml` then builds the
+wheel and sdist, uploads them, and creates a GitHub Release with the same
+files attached:
 
-Between releases, `__version__` (neuralsurgeon/__init__.py, the only place the Python version is set) is the next version with `.dev0`, and ui/package.json carries the same version in npm form (`0.1.0-dev.0`).
+| Tag | Example | Uploaded to | GitHub Release |
+|---|---|---|---|
+| pre-release (`a`, `b` or `rc` + number) | `v0.1.0rc1` | TestPyPI | marked pre-release |
+| final | `v0.1.0` | PyPI | normal |
 
-## Checklist for 0.1.0
+Uploads use [trusted publishing](https://docs.pypi.org/trusted-publishers/):
+PyPI accepts a short-lived token that GitHub issues to this workflow, so no
+API token is stored anywhere. The GitHub Release is created only after the
+upload succeeds.
+
+Between releases, `__version__` (neuralsurgeon/__init__.py, the only place
+the Python version is set) is the next version with `.dev0`, and
+ui/package.json carries the same version in npm form (`0.1.0-dev.0`).
+
+## One-time setup (owner, on the PyPI websites)
+
+Both sites need an account with two-factor authentication. On each, open
+"Your account → Publishing → Add a new pending publisher → GitHub" and enter:
+
+| Field | test.pypi.org | pypi.org |
+|---|---|---|
+| PyPI project name | `neuralsurgeon` | `neuralsurgeon` |
+| Owner | `Marioiubas` | `Marioiubas` |
+| Repository name | `NeuralSurgeon` | `NeuralSurgeon` |
+| Workflow name | `release.yml` | `release.yml` |
+| Environment name | `testpypi` | `pypi` |
+
+A pending publisher reserves the name for this repository until the first
+upload creates the project. GitHub creates the `testpypi` and `pypi`
+environments the first time the workflow runs. Optional: in the repository's
+Settings → Environments → `pypi`, add yourself as a required reviewer, so a
+final release waits for your click before it uploads.
+
+## Checklist before tagging
 
 1. `main` is green in CI (lint, types, tests on 3.10–3.13, the oldest-versions job, UI bundle, package smoke test).
 2. `neuralsurgeon zoo` passes every case under strict scoring, on `main` and from the installed wheel (`release.yml` runs it).
-3. CHANGELOG.md: fold "Unreleased" and "0.1.0 (development, not published)" into one section headed `## 0.1.0 (YYYY-MM-DD)`, dated the day of the tag.
+3. CHANGELOG.md: rename "Unreleased" (and fold in "0.1.0 (development, not published)") to `## <version> (YYYY-MM-DD)`, dated the day of the tag.
 4. docs/API.md is fresh (`python tools/gen_api.py --check`), and docs/BENCHMARKS.md matches the newest files in benchmarks/results/.
 5. Every number in the README and docs traces to a committed result JSON; GPU overhead is stated as "not measured" unless a GPU result is committed.
 6. SECURITY.md lists the supported versions (latest 0.x only).
-7. `.github/ISSUE_TEMPLATE/config.yml` disables blank issues and links to private advisories.
-8. The README install instructions say `pip install git+https://github.com/marioiubas/neuralsurgeon@v0.1.0`, or the wheel from the GitHub Release.
-9. There is no LICENSE file until the owner picks one; the release notes say so (`tools/release_check.py` adds the line).
-10. Add the golden-run fixture (a small recorded run under tests/fixtures/, which every later version must open and analyze) in the release commit.
+7. README links are absolute URLs (the README is the PyPI page; `tests/test_readme.py` checks it).
+8. For a final release: the README install instructions say `pip install neuralsurgeon`.
+9. The golden-run fixture (a small recorded run under tests/fixtures/, which every later version must open and analyze) is added in the first release commit.
 
-## Cutting the release
+`tools/release_check.py` enforces the tag, version, dated CHANGELOG section and LICENSE.
+
+## Cutting a release
 
 ```bash
-# on an up-to-date main, after the checklist
-sed -i 's/__version__ = ".*"/__version__ = "0.1.0"/' neuralsurgeon/__init__.py
-# set ui/package.json and ui/package-lock.json to "0.1.0"
-python tools/release_check.py v0.1.0
-git commit -am "Release 0.1.0"
-git tag v0.1.0
-git push origin main v0.1.0
+# on an up-to-date main, after the checklist; VER is e.g. 0.1.0rc1 or 0.1.0
+sed -i "s/__version__ = \".*\"/__version__ = \"$VER\"/" neuralsurgeon/__init__.py
+# set ui/package.json and ui/package-lock.json to the npm form (0.1.0-rc.1 / 0.1.0)
+python tools/release_check.py "v$VER"
+git commit -am "Release $VER"
+git tag "v$VER"
+git push origin main "v$VER"
 ```
 
-The tag starts `.github/workflows/release.yml`. It checks that the tag, `__version__` and the CHANGELOG section agree, builds the wheel and sdist, runs the zoo from the installed wheel, and creates the GitHub Release with the CHANGELOG section as notes. A tag with `a`, `b`, `rc` or `dev` in it makes a pre-release.
+After a release candidate, check the TestPyPI install in a fresh environment:
+
+```bash
+pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ "neuralsurgeon==$VER"
+neuralsurgeon zoo
+```
 
 Afterwards, set `__version__` to the next `.dev0` version and add an empty "Unreleased" section to CHANGELOG.md.
+
+If the upload fails (for example, the pending publisher was not set up yet),
+fix the cause and re-run the failed jobs of the workflow run; uploads skip
+files that are already there.

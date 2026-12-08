@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,8 @@ name = "neuralsurgeon"
 dynamic = ["version"]
 description = "Flight recorder, diagnostician and debugger for neural network training"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = ["torch>=2.1", "numpy>=1.24", "pyarrow>=14"]
 keywords = ["pytorch", "deep-learning", "debugging", "training", "observability", "mcp"]

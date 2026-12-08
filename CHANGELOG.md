@@ -4,6 +4,11 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 
 ## Unreleased
 
+### Licensing and publishing
+- NeuralSurgeon is licensed under Apache-2.0 (`LICENSE`, declared in the package metadata).
+- `release.yml` publishes with PyPI trusted publishing: a pre-release tag (`a`, `b`, `rc`) uploads to TestPyPI, a final tag to PyPI, and the GitHub Release is created only after the upload succeeds. `tools/release_check.py` also requires `LICENSE`. README links are absolute, so they work on the PyPI page (a test enforces it).
+- `benchmarks/gpu_suite.py` and `docs/GPU_BENCHMARK.md`: a GPU benchmark anyone with an NVIDIA card can run and send back.
+
 ### Security
 - Checkpoints, snapshots and black boxes load with `torch.load(weights_only=True)`. Files that need more raise `UntrustedFileError`; opt in with `trust=True` / `--trust`.
 - The UI server requires a token (printed URL, cookie, `Authorization: Token …` header). `--token`, `$NEURALSURGEON_TOKEN` and `--no-token` control it. See [SECURITY.md](SECURITY.md).

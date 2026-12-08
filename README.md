@@ -18,14 +18,14 @@ with inspect(model, optimizer=opt):
 [neuralsurgeon] inspect it with:  neuralsurgeon open runs
 ```
 
-![NeuralSurgeon UI](docs/screenshot.png)
+![NeuralSurgeon UI](https://raw.githubusercontent.com/Marioiubas/NeuralSurgeon/main/docs/screenshot.png)
 
-**Status: pre-release.** No version is published yet, on PyPI or as a GitHub Release; install from a clone.
+**Status: pre-release.** Licensed under [Apache-2.0](https://github.com/Marioiubas/NeuralSurgeon/blob/main/LICENSE). No version is on PyPI yet; release candidates go to TestPyPI first. Until 0.1.0 is out, install from a clone.
 
 - **Core:** recording, 19 detectors, the CLI and `check`, the local UI, the black box, snapshots, time travel (exact replay, bisect to the first bad step), checkpoint diff, and Lightning / Hugging Face integrations.
 - **Experimental, with no stability promise yet:** live surgery, `experiment()`, DDP recording, the memory forecast, and surgery through MCP.
 
-See [docs/ROADMAP.md](docs/ROADMAP.md) for what comes next.
+See [docs/ROADMAP.md](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/ROADMAP.md) for what comes next.
 
 ## Try it in a minute
 
@@ -152,7 +152,7 @@ If port 7777 is taken, `neuralsurgeon open runs --port 0` picks a free one.
 
 `check` needs no changes to the script. It attaches at the first `optimizer.step()` by finding the module that owns the optimizer's parameters.
 
-The UI server only answers requests that carry its token, which `open` prints as part of the URL (as Jupyter does). That keeps other users on a shared machine out. `--token` sets it, `--no-token` turns it off. Files that need more than `weights_only` loading are refused unless you pass `--trust`. See [SECURITY.md](SECURITY.md).
+The UI server only answers requests that carry its token, which `open` prints as part of the URL (as Jupyter does). That keeps other users on a shared machine out. `--token` sets it, `--no-token` turns it off. Files that need more than `weights_only` loading are refused unless you pass `--trust`. See [SECURITY.md](https://github.com/Marioiubas/NeuralSurgeon/blob/main/SECURITY.md).
 
 ## For coding agents (MCP)
 
@@ -266,7 +266,7 @@ run.load_snapshot(2500, model=model, optimizers=opt)  # loads step 2000 + RNG st
 
 ## Time travel: replay, bisect, what-if
 
-With snapshots, NeuralSurgeon can rewind training. You give it one training step and a way to get the batch for step *k*. [`examples/replay.py`](examples/replay.py) runs all of this end to end.
+With snapshots, NeuralSurgeon can rewind training. You give it one training step and a way to get the batch for step *k*. [`examples/replay.py`](https://github.com/Marioiubas/NeuralSurgeon/blob/main/examples/replay.py) runs all of this end to end.
 
 The contract:
 
@@ -337,7 +337,7 @@ The result notes its own limits: short horizons favour arms that lower the loss 
 
 A run being recorded can be changed while it trains, without a restart: from the UI, from another terminal, or from code.
 
-![Reviving dead units from a finding](docs/surgery.png)
+![Reviving dead units from a finding](https://raw.githubusercontent.com/Marioiubas/NeuralSurgeon/main/docs/surgery.png)
 
 The run above has every unit of layer `3` dead, so the loss is stuck at ln(4). While it runs, the finding offers **Revive dead units**. One click re-initializes them (ReDo: fresh incoming weights, zero outgoing weights, so the output doesn't jump) and the loss starts falling.
 
@@ -404,7 +404,7 @@ Inputs can be modules, state dicts, `.pt` files (raw state dicts or dicts with a
 
 ## Python API
 
-The full reference, generated from the docstrings, is in [docs/API.md](docs/API.md).
+The full reference, generated from the docstrings, is in [docs/API.md](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/API.md).
 
 ```python
 import neuralsurgeon as ns
@@ -448,7 +448,7 @@ run.hist("blocks.3.mlp", step=500)
   | `standard` (default) | every step | yes | every 50 steps | every 10 steps | presence only |
   | `full` | every step | yes | every step | every step | exact counts |
 
-  Loss, learning rate and logged scalars are recorded every step in all profiles. Use `light` to leave monitoring on for long runs; use `standard` or `full` when debugging. [docs/PROFILES.md](docs/PROFILES.md) shows which detectors work under each profile, measured on the zoo (under `light`, a run that explodes within a few dozen steps is reported as a NaN, without the gradient explosion behind it).
+  Loss, learning rate and logged scalars are recorded every step in all profiles. Use `light` to leave monitoring on for long runs; use `standard` or `full` when debugging. [docs/PROFILES.md](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/PROFILES.md) shows which detectors work under each profile, measured on the zoo (under `light`, a run that explodes within a few dozen steps is reported as a NaN, without the gradient explosion behind it).
 - Steps are detected from `optimizer.step()`. Without an `optimizer` argument, any optimizer that owns the model's parameters is picked up.
 - For inference, call `ns.step()` yourself.
 - Gradient accumulation is handled: the micro-batches of one step are combined exactly.
@@ -477,7 +477,7 @@ run.hist("blocks.3.mlp", step=500)
 - **On CPU**, the reductions compete with training for the same cores, so this is a worst case.
 - **GPU** numbers aren't measured yet; run the benchmark with `--device cuda`.
 
-Method, full results and caveats: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+Method, full results and caveats: [docs/BENCHMARKS.md](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/BENCHMARKS.md).
 
 ## Development
 
@@ -485,7 +485,7 @@ Method, full results and caveats: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 pip install -e ".[dev]" && pytest -q
 ```
 
-Lint, type checks, coverage, the UI build and what a change needs: [CONTRIBUTING.md](CONTRIBUTING.md).
+Lint, type checks, coverage, the UI build and what a change needs: [CONTRIBUTING.md](https://github.com/Marioiubas/NeuralSurgeon/blob/main/CONTRIBUTING.md).
 
 ## Known limitations
 
