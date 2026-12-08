@@ -17,7 +17,13 @@ Method (see docs/BENCHMARKS.md):
   the overhead as the median of paired ratios (each round's time against the
   uninstrumented time of the same round), with a 90% bootstrap interval.
   On a shared or noisy machine the interval is wide: read it, not the point.
-- Snapshot cost and storage growth are measured separately.
+- Snapshot cost and storage growth are measured separately, as are: the
+  `light` profile's recording steps against its off steps (each step timed
+  with a sync), the CUDA peak memory per step, and the parameter copies the
+  session holds during an update-recording step (one copy of every
+  parameter, from optimizer.step()'s start to its end).
+- `off+item` is the uninstrumented loop plus `loss.item()` every step, which
+  the recorder also does: the difference to `off` is the cost of that sync.
 
 Only numbers this script printed on real hardware should be quoted.
 """
@@ -43,6 +49,9 @@ import neuralsurgeon as ns
 
 CONFIGS = {
     "off": None,
+    # no recorder, but the loss copied to the host every step as the recorder does:
+    # separates the cost of that sync from the cost of recording
+    "off+item": "item",
     "light": {"profile": "light"},
     "standard": {"profile": "standard"},
     "full": {"profile": "full"},
@@ -84,7 +93,8 @@ class Rig:
         self.opt = torch.optim.AdamW(self.m.parameters(), 1e-4)
         self.device = device
         self.session = None
-        if cfg is not None:
+        self.item = cfg == "item"
+        if isinstance(cfg, dict):
             self.session = ns.Session(self.m, self.opt, runs_dir=tmp, verbose=False, analyze=False, **cfg).start()
 
     def steps(self, n):
@@ -93,6 +103,47 @@ class Rig:
             self.opt.zero_grad()
             loss.backward()
             self.opt.step()
+            if self.item:
+                loss.item()
+
+    def step_times(self, n):
+        """Per-step times with a sync after each step: (step index, ms)."""
+        out = []
+        for _ in range(n):
+            idx = self.session.step_idx if self.session is not None else len(out)
+            sync(self.device)
+            t = time.perf_counter()
+            self.steps(1)
+            sync(self.device)
+            out.append((idx, (time.perf_counter() - t) * 1000))
+        return out
+
+    def peak_bytes(self, n):
+        """Peak CUDA memory over n steps (None off CUDA), and the largest set of
+        parameter copies the session held for update statistics."""
+        clone = 0
+        if self.session is not None:
+            # the copies are made in the session's step pre-hook and freed in its
+            # post-hook; a pre-hook registered after the session's sees them all
+            held = self.session._prev_params
+
+            def measure(opt, args, kwargs):
+                nonlocal clone
+                clone = max(clone, sum(t.numel() * t.element_size() for t in held.values()))
+
+            h = self.opt.register_step_pre_hook(measure)
+            try:
+                self.steps(n)
+            finally:
+                h.remove()
+        if self.device != "cuda":
+            return None, clone
+        sync(self.device)
+        torch.cuda.reset_peak_memory_stats()
+        base = torch.cuda.memory_allocated()
+        self.steps(n)
+        sync(self.device)
+        return torch.cuda.max_memory_allocated() - base, clone
 
     def trial(self, warmup, n):
         self.steps(warmup)
@@ -199,6 +250,33 @@ def main():
             s.save_snapshot()
             ts.append((time.perf_counter() - t) * 1000)
         snap_ms = statistics.median(ts)
+    # light profile: recording steps vs off steps, each step timed with a sync
+    split = None
+    if "light" in rigs and "off" in rigs:
+        every = rigs["light"].session.stats_every
+        lt = rigs["light"].step_times(4 * every * 3)
+        ot = [ms for _, ms in rigs["off"].step_times(4 * every * 3)]
+        rec = [ms for i, ms in lt if i % every == 0]
+        offs = [ms for i, ms in lt if i % every != 0]
+        split = {
+            "baseline_ms": statistics.median(ot),
+            "recording_step_ms": statistics.median(rec),
+            "off_step_ms": statistics.median(offs),
+            "recording_steps": len(rec),
+            "off_steps": len(offs),
+        }
+
+    # memory: CUDA peak per step (CUDA only) and the parameter copies held for
+    # update statistics (any device); enough steps to cover one update step
+    memory = {}
+    for n, r in rigs.items():
+        k = 1
+        if r.session is not None:
+            k = r.session.stats_every * r.session.update_every + 1
+        peak, clone = r.peak_bytes(k)
+        memory[n] = {"cuda_peak_bytes": peak, "update_clone_bytes": clone}
+    param_bytes = sum(q.numel() * q.element_size() for q in rigs[names[0]].m.parameters())
+
     for r in rigs.values():
         r.close()
 
@@ -241,8 +319,33 @@ def main():
         print(f"  {n:<10} {med:8.2f}  [{q1:6.2f}, {q3:6.2f}]  {ovs:>24}  {disk:>10}")
     if snap_ms is not None:
         print(f"  snapshot (model+optimizer+RNG): {snap_ms:.1f} ms each")
+    if split is not None:
+        print(
+            f"  light, per step with a sync: baseline {split['baseline_ms']:.2f} ms, "
+            f"recording step {split['recording_step_ms']:.2f} ms ({split['recording_steps']}), "
+            f"off step {split['off_step_ms']:.2f} ms ({split['off_steps']})"
+        )
+    print(f"  parameters: {param_bytes / 2**20:.1f} MiB")
+    for n, m in memory.items():
+        peak = m["cuda_peak_bytes"]
+        print(
+            f"  {n:<10} update copies held: {m['update_clone_bytes'] / 2**20:6.1f} MiB"
+            + (f"   CUDA peak per step: {peak / 2**20:.1f} MiB" if peak is not None else "")
+        )
     if a.json:
-        Path(a.json).write_text(json.dumps({"env": env, "results": rows, "snapshot_ms": snap_ms}, indent=1))
+        Path(a.json).write_text(
+            json.dumps(
+                {
+                    "env": env,
+                    "results": rows,
+                    "snapshot_ms": snap_ms,
+                    "light_split": split,
+                    "param_bytes": param_bytes,
+                    "memory": memory,
+                },
+                indent=1,
+            )
+        )
 
 
 if __name__ == "__main__":
