@@ -1,6 +1,6 @@
 # Personalization engine: plan
 
-Status: plan, written 2026-12-08. T1 (model import), T4 (dataset versioning) and T2 (LoRA) have landed; everything else is planned.
+Status: plan, written 2026-12-08. T1 (model import), T4 (dataset versioning), T2 (LoRA) and T5 (adapter registry and lineage) have landed; everything else is planned.
 
 **Objective (from the owner):** make training, understanding and personalizing AI models accessible to businesses without dedicated ML research teams.
 
@@ -57,7 +57,7 @@ This reverses one non-goal in [ROADMAP.md §1](ROADMAP.md) ("no new integration 
 | ~~T2~~ (done) | `ns.tune.lora(base, dataset, config)` | M | Wraps peft LoRA, with a plain PyTorch loop (no HF Trainer, so the debugger sees every step and replay works). It runs inside `ns.inspect()`, records train and eval loss, and returns a `TuneResult` with the adapter, findings and run path. There are zoo-style cases: a healthy LoRA control, LR far too high, labels unshifted, padding unmasked, and overfitting on a tiny dataset. |
 | T3 | QLoRA | S code, GPU to validate | `config.quantize="4bit"` uses bitsandbytes. It is CUDA only and raises a clear error elsewhere. It is marked unvalidated until a committed GPU run exists. |
 | ~~T4~~ (done) | Dataset versioning | M | `ns.tune.dataset(path_or_hf_id, split=…)` produces a `DatasetVersion` holding a content hash (rows hashed in order, streamed), row count, schema, tokenizer hash and a preview. The same data gives the same ID, and one changed row gives a new ID. Local JSONL, CSV and HF `datasets` are supported. |
-| T5 | Adapter registry and lineage | M | A local store (`~/.neuralsurgeon/registry/` or `--root`) of `Adapter` records: base ID, dataset version ID, config, run path, findings summary, parent adapter and safetensors file hash. `ns.tune.adapters.list/load/export`. Export to a peft directory, or a merged full model in safetensors. `neuralsurgeon lineage <adapter>` prints the graph. |
+| ~~T5~~ (done) | Adapter registry and lineage | M | A local store (`~/.neuralsurgeon/registry/` or `--root`) of `Adapter` records: base ID, dataset version ID, config, run path, findings summary, parent adapter and safetensors file hash. `ns.tune.adapters.list/load/export`. Export to a peft directory, or a merged full model in safetensors. `neuralsurgeon lineage <adapter>` prints the graph. As built: the CLI is `neuralsurgeon tune lineage`, adapter files are copied into the registry, and `lora(resume_from=…)` records parents. |
 | T6 | GPU validation | S code + hardware | A `gpu_suite.py` mode that also runs a short T2 job. CUDA results come from the GTX 1080 (note that Pascal has no bf16 and only 8 GB, so the test model is small). Apple Silicon needs an owner-provided Mac run on MPS. |
 | T7 | Overhead and memory under `tune` | S | The overhead of the `light` profile on a LoRA job is measured on CPU and on the L3 GPU and committed. Frozen base weights skip update tracking, since only adapter params change. |
 | T8 | Training API | M, blocked | A job API (submit, status, cancel, result, findings, adapters) as both a Python API and HTTP endpoints on the existing server, behind an explicit `--allow-train` flag and a token, because it runs code. Shape to be agreed with IntelligenceOS (§5). |

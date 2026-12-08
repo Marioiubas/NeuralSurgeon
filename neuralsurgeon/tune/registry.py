@@ -17,7 +17,7 @@ from typing import Any
 
 from ..store import atomic_write
 
-KINDS = ("datasets", "bases")
+KINDS = ("datasets", "bases", "adapters")
 
 _CHUNK = 1 << 20
 

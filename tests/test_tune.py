@@ -123,7 +123,7 @@ def test_bad_inputs(tmp_path):
     with pytest.raises(ValueError, match="unsupported"):
         ns.tune.dataset(tmp_path / "x.parquet")
     with pytest.raises(ValueError, match="unknown record kind"):
-        Registry().get("adapters", "x")
+        Registry().get("widgets", "x")
     with pytest.raises(ValueError, match="invalid record id"):
         Registry().get("datasets", "../etc")
 

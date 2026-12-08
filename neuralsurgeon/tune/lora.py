@@ -97,6 +97,10 @@ class TuneResult:
     rows_without_target: int = 0
     label_map: dict | None = None
     seconds: float = 0.0
+    adapter_id: str | None = None
+    name: str | None = None
+    version: int | None = None
+    parent_adapter: str | None = None
     model: Any = field(default=None, repr=False)
 
     @property
@@ -241,6 +245,10 @@ def lora(
     device: Any = None,
     expect: Iterable[str] = (),
     verbose: bool = True,
+    name: str | None = None,
+    resume_from: str | None = None,
+    register: bool = True,
+    registry: Any = None,
     **overrides: Any,
 ) -> TuneResult:
     """Fine-tune ``base`` on ``data`` with LoRA, recorded and diagnosed by NeuralSurgeon.
@@ -254,7 +262,14 @@ def lora(
     The run is recorded under ``runs_dir`` (open it with ``neuralsurgeon
     open``) and the adapter is saved to ``<run>/adapter`` with a
     ``neuralsurgeon.json`` describing the base, data, settings and findings.
-    Detectors in ``expect`` are treated as intended."""
+    Detectors in ``expect`` are treated as intended.
+
+    With ``register`` (default) the adapter is added to the registry, as the
+    next version of ``name`` if given (see `neuralsurgeon.tune.adapters`).
+    ``resume_from`` (an adapter ID, name or name@version) continues training
+    a registered adapter instead of starting a new one; the new adapter
+    records it as its parent. Training changes ``base.model`` in place: load
+    the base again for another run."""
     from .. import recorder
     from ..analysis import analyze
 
@@ -265,6 +280,18 @@ def lora(
 
     if not isinstance(base, BaseModel):
         base = load_base(base)
+    if any("lora_" in n for n, _ in base.model.named_modules()):
+        raise ValueError(
+            "this base model already has LoRA layers from an earlier run (training changes base.model in place); "
+            "load the base again with ns.tune.load_base(), or continue that adapter with resume_from="
+        )
+    parent_rec = None
+    if resume_from is not None:
+        from .adapters import get as _get_adapter
+
+        parent_rec = _get_adapter(resume_from, registry)
+        if parent_rec["base_id"] != base.id:
+            raise ValueError(f"adapter {parent_rec['id']} was trained on base {parent_rec['base_id']}, not {base.id}")
     if not isinstance(data, DatasetVersion):
         data = dataset(data, tokenizer=base.tokenizer)
     ev = None
@@ -330,8 +357,19 @@ def lora(
         target_modules=cfg.target_modules,
         task_type=task_type,
     )
+    if parent_rec is not None:
+        model = peft.PeftModel.from_pretrained(base.model, parent_rec["files"], is_trainable=True)
+        pc = model.peft_config["default"]
+        cfg.r, cfg.alpha, cfg.dropout = pc.r, pc.lora_alpha, pc.lora_dropout
+        tm = pc.target_modules
+        cfg.target_modules = sorted(tm) if isinstance(tm, (set, list, tuple)) else tm
+        if verbose:
+            print(f"[neuralsurgeon] continuing adapter {parent_rec['id']}")
+    else:
+        model = None
     try:
-        model = peft.get_peft_model(base.model, lcfg)
+        if model is None:
+            model = peft.get_peft_model(base.model, lcfg)
     except ValueError as e:
         if cfg.target_modules is not None:
             raise
@@ -348,12 +386,15 @@ def lora(
     total = cfg.max_steps or max(1, math.ceil(cfg.epochs * per_epoch))
     sched = torch.optim.lr_scheduler.LambdaLR(opt, _schedule(cfg, total))
 
-    name = run or f"lora-{data.id[3:11]}-{_dt.datetime.now().strftime('%Y%m%d-%H%M%S')}"
+    run_name = run or f"lora-{data.id[3:11]}-{_dt.datetime.now().strftime('%Y%m%d-%H%M%S')}"
     meta = {
         "labels_shifted_by_model": not cls,
         "tune": {
+            "parent_adapter": parent_rec["id"] if parent_rec else None,
             "base_id": base.id,
             "base_source": base.info.source,
+            "base_revision": base.info.revision,
+            "task": base.info.task,
             "dataset_id": data.id,
             "eval_dataset_id": ev.id if ev is not None else None,
             "train_rows": len(train_enc),
@@ -386,7 +427,7 @@ def lora(
     with recorder.inspect(
         model,
         optimizer=opt,
-        run=name,
+        run=run_name,
         runs_dir=runs_dir,
         profile=cfg.profile,
         config=asdict(cfg),
@@ -448,6 +489,7 @@ def lora(
         label_map=label_map,
         seconds=time.perf_counter() - t_start,
         model=model,
+        parent_adapter=parent_rec["id"] if parent_rec else None,
     )
     record = {**res.to_dict(), "meta": meta["tune"], "eval_curve": evals, "kind": "lora-adapter"}
 
@@ -455,6 +497,11 @@ def lora(
         tmp.write_text(json.dumps(record, indent=1, default=str) + "\n", encoding="utf-8")
 
     atomic_write(adapter_dir / "neuralsurgeon.json", write)
+    if register:
+        from .adapters import register as _register
+
+        rec = _register(res, name=name, registry=registry)
+        res.adapter_id, res.name, res.version = rec["id"], rec.get("name"), rec.get("version")
     if verbose:
         print(format_result(res))
     return res
@@ -470,7 +517,12 @@ def format_result(res: TuneResult) -> str:
         f"[neuralsurgeon] LoRA run {'OK' if res.ok else 'FAILED CHECKS'}: {res.steps} steps in {res.seconds:.0f}s",
         f"  train loss {f(res.train_loss)}  eval loss {f(res.eval_loss)}"
         + (f"  (best {f(res.best_eval_loss)} at step {res.best_eval_step})" if res.best_eval_step is not None else ""),
-        f"  adapter: {res.adapter_dir}",
+        f"  adapter: {res.adapter_dir}"
+        + (
+            f"  ({res.adapter_id}" + (f", {res.name} v{res.version}" if res.name else "") + ")"
+            if res.adapter_id
+            else ""
+        ),
         f"  run:     {res.run_path}  (neuralsurgeon open {res.run_path})",
     ]
     if res.truncated_rows:

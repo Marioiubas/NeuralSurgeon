@@ -80,6 +80,26 @@ def _cmd_tune(a):
         b = tune.load_base(a.source, task=a.task, revision=a.revision, register=not a.no_register)
         rec = b.info.to_dict()
         print(json.dumps(rec, indent=1, default=str) if a.json else _fmt_base(rec))
+    elif a.tune_cmd == "adapters":
+        recs = tune.adapters.list_adapters(a.name)
+        if a.json:
+            print(json.dumps(recs, indent=1, default=str))
+        elif not recs:
+            print(f"no adapters recorded in {tune.Registry().root / 'registry'}")
+        else:
+            from .tune.adapters import _label
+
+            print("\n".join(_label(r) for r in recs))
+    elif a.tune_cmd == "export":
+        try:
+            out = tune.adapters.export(a.ref, a.out, merged=a.merged, force=a.force)
+        except tune.AdapterBlockedError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
+        print(f"exported {a.ref} to {out} ({'merged model' if a.merged else 'peft adapter'})")
+    elif a.tune_cmd == "lineage":
+        lin = tune.lineage(a.ref)
+        print(json.dumps(lin, indent=1, default=str) if a.json else tune.format_lineage(lin))
     else:
         recs = tune.Registry().list(a.kind)
         if a.json:
@@ -87,7 +107,9 @@ def _cmd_tune(a):
         elif not recs:
             print(f"no {a.kind} recorded in {tune.Registry().root / 'registry'}")
         else:
-            fmt = _fmt_dataset if a.kind == "datasets" else _fmt_base
+            from .tune.adapters import _label
+
+            fmt = {"datasets": _fmt_dataset, "bases": _fmt_base}.get(a.kind, _label)
             print("\n".join(fmt(r) for r in recs))
     return 0
 
@@ -337,9 +359,20 @@ def main(argv=None) -> int:
     tb.add_argument("--revision", default=None)
     for t in (td, tb):
         t.add_argument("--no-register", action="store_true", help="do not save the record")
-    tl = tsub.add_parser("list", help="list recorded datasets or base models")
-    tl.add_argument("kind", choices=["datasets", "bases"])
-    for t in (td, tb, tl):
+    tl = tsub.add_parser("list", help="list recorded datasets, base models or adapters")
+    tl.add_argument("kind", choices=["datasets", "bases", "adapters"])
+    ta = tsub.add_parser("adapters", help="list registered adapters (all, or every version of one name)")
+    ta.add_argument("--name", default=None)
+    te = tsub.add_parser(
+        "export", help="export an adapter (ID, name or name@version) as a peft adapter or merged model"
+    )
+    te.add_argument("ref")
+    te.add_argument("out")
+    te.add_argument("--merged", action="store_true", help="merge into the base and save a full model (safetensors)")
+    te.add_argument("--force", action="store_true", help="export even if the training run had errors")
+    tg = tsub.add_parser("lineage", help="show where an adapter came from: base, data, run, parents, children")
+    tg.add_argument("ref")
+    for t in (td, tb, tl, ta, tg):
         t.add_argument("--json", action="store_true")
     tu.set_defaults(fn=_cmd_tune)
 

@@ -416,9 +416,9 @@ print(rep.summary())
 
 Inputs can be modules, state dicts, `.pt` files (raw state dicts or dicts with a `model`/`state_dict` key) or `run@step` snapshot specs. SVD metrics are skipped for matrices larger than 2048 on a side.
 
-## Fine-tuning (preview): LoRA, base models and dataset versions
+## Fine-tuning (preview): LoRA, adapters, base models and dataset versions
 
-The first pieces of the fine-tuning track ([plan](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/PERSONALIZATION.md)). The adapter registry and lineage come next.
+The first pieces of the fine-tuning track ([plan](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/PERSONALIZATION.md)). Tested on tiny models on CPU only so far; GPU validation is next.
 
 ```python
 import neuralsurgeon as ns
@@ -430,19 +430,39 @@ data.verify()                                     # False once the file changes
 base = ns.tune.load_base("Qwen/Qwen2.5-0.5B")     # hub name (pinned to the resolved commit) or a local directory
 print(base.id, base.info.n_params, base.info.revision)
 
-res = ns.tune.lora(base, data, lr=2e-4, epochs=2)  # recorded and diagnosed like any other run
-print(res.ok, res.eval_loss, res.adapter_dir)      # findings such as overfitting are in res.findings
+res = ns.tune.lora(base, data, lr=2e-4, epochs=2, name="support-bot")  # recorded and diagnosed
+print(res.ok, res.eval_loss, res.adapter_id, res.version)            # findings are in res.findings
+
+model, base, rec = ns.tune.adapters.load("support-bot")       # latest version; or "support-bot@1", or an ad_ ID
+ns.tune.adapters.export("support-bot", "export/", merged=True)  # a plain HF model in safetensors
+more = ns.tune.lora(ns.tune.load_base("Qwen/Qwen2.5-0.5B"), new_data, resume_from="support-bot", name="support-bot")
+print(ns.tune.format_lineage(ns.tune.lineage(more.adapter_id)))
 ```
 
 ```bash
 neuralsurgeon tune dataset support_tickets.jsonl
 neuralsurgeon tune base ./my-model --task seq-cls
 neuralsurgeon tune list datasets
+neuralsurgeon tune adapters --name support-bot
+neuralsurgeon tune lineage support-bot
+neuralsurgeon tune export support-bot@2 export/ --merged
+```
+
+`tune lineage` prints where an adapter came from:
+
+```
+ad_<16 hex>  support-bot v2  ok  eval loss …
+├─ base    bm_<16 hex>  Qwen/Qwen2.5-0.5B @ <commit>  (Qwen2ForCausalLM, … params)
+├─ data    ds_<16 hex>  … rows  new_tickets.jsonl
+├─ run     runs/lora-…
+└─ parent  ad_<16 hex>  support-bot v1  ok  eval loss …
 ```
 
 - **Same data, same ID.** A dataset version's ID is a hash of its rows in order, wherever they came from. One edited, added, removed or reordered row gives a new ID. Values are hashed as JSON, so a CSV's `"1"` and a JSONL's `1` differ. `iter_rows()` re-hashes while reading and raises `DatasetChangedError` at the end if the source changed.
 - **Pinned base models.** A hub model's ID comes from its name and resolved commit; a local model's from the bytes of its top-level model files (cached by size and mtime). Dtype and task do not change it. A missing padding token is set to the end-of-sequence token, and the record says so.
 - **LoRA with the debugger attached.** `ns.tune.lora` runs a plain PyTorch loop over a peft LoRA adapter, recorded with the `light` profile. It holds out a share of the rows and logs `eval/loss`, so `overfitting` can tell you to stop earlier. Rows can be `prompt`/`completion` (the loss is on the completion only), chat `messages` (on the last assistant reply) or `text`; classification bases use `text` + `label`. The adapter lands in `<run>/adapter` with a `neuralsurgeon.json` naming the base, the dataset version, the settings and the findings. `res.ok` is False when an error-level finding was reported.
+- **Adapter registry.** Every adapter `lora` trains is registered (pass `register=False` to skip): its ID hashes its weights and its base, its files are copied into the registry so deleting the run does not lose it, and `name=` numbers versions (`support-bot` v1, v2, …). `adapters.load` refuses a base whose ID differs from the one the adapter was trained on. `load` and `export` refuse adapters whose run had an error-level finding unless `force=True`. `resume_from=` continues training a registered adapter and records it as the new adapter's parent.
+- **Lineage.** `ns.tune.lineage(ref)` links an adapter to its base, training and eval dataset versions, run, parent chain and children; exports carry it in `neuralsurgeon.json`.
 - **Records** go to a local registry, `$NEURALSURGEON_HOME/registry` (default `~/.neuralsurgeon`). Pass `register=False` or `--no-register` to skip it.
 - Dataset versioning needs only the core install; hub datasets, model import and LoRA need `pip install "neuralsurgeon[finetune]"`.
 

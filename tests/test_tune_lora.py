@@ -123,7 +123,8 @@ def test_text_and_chat_rows(base, tmp_path):
     res = ns.tune.lora(base, chats + texts, runs_dir=tmp_path / "runs", max_steps=3, verbose=False)
     assert res.steps == 3
     with pytest.raises(ValueError, match="none of the fields"):
-        ns.tune.lora(base, [{"q": "x"}] * 4, runs_dir=tmp_path / "runs", max_steps=1, verbose=False)
+        fresh = ns.tune.load_base(base.info.source, register=False)
+        ns.tune.lora(fresh, [{"q": "x"}] * 4, runs_dir=tmp_path / "runs", max_steps=1, verbose=False)
 
 
 def test_sequence_classification(tmp_path):
