@@ -468,7 +468,7 @@ ns.memory.parse_bytes(s: 'str | int | float') -> 'int'
 ### `ns.tune.load_base`
 
 ```python
-ns.tune.load_base(source: 'str | Path', *, task: 'str' = 'causal-lm', revision: 'str | None' = None, dtype: 'Any' = 'auto', device: 'Any' = None, num_labels: 'int | None' = None, trust_remote_code: 'bool' = False, register: 'bool' = True, registry: 'Registry | None' = None) -> 'BaseModel'
+ns.tune.load_base(source: 'str | Path', *, task: 'str' = 'causal-lm', revision: 'str | None' = None, dtype: 'Any' = 'auto', device: 'Any' = None, num_labels: 'int | None' = None, trust_remote_code: 'bool' = False, register: 'bool' = True, registry: 'Registry | None' = None, memory_check: 'str' = 'error', memory_fraction: 'float' = 0.8) -> 'BaseModel'
 ```
 
 Import a model and its tokenizer from the Hugging Face hub or a local directory.
@@ -483,9 +483,15 @@ and ``info.pad_token_added`` is True. With ``register`` (default) the
 record is saved to the local registry. ``trust_remote_code`` runs Python
 code shipped with the model; leave it off unless you trust the source.
 
+Before loading, the weights' size is read from the safetensors headers and
+compared with available RAM (and free GPU memory on CUDA): with
+``memory_check="error"`` (default) a model that would not fit in
+``memory_fraction`` of it raises `InsufficientMemoryError` instead of
+swapping or crashing the machine; ``"warn"`` warns, ``"off"`` skips it.
+
 ### `class ns.tune.BaseModel`
 
-Fields: `model, tokenizer, info`
+Fields: `model, tokenizer, info, load_check`
 
 A loaded base model, its tokenizer and its record.
 
@@ -587,3 +593,206 @@ SHA-256 of a file's bytes, cached by (path, size, mtime).
 Model weights can be gigabytes; the cache makes re-loading the same
 local model cheap. A changed file has a new size or mtime and is
 hashed again.
+
+## Fine-tuning: LoRA, adapters and lineage
+
+### `ns.tune.lora`
+
+```python
+ns.tune.lora(base: 'BaseModel | str | Path', data: 'DatasetVersion | str | Path | Iterable[dict]', config: 'LoraConfig | None' = None, *, eval_data: 'DatasetVersion | str | Path | Iterable[dict] | None' = None, runs_dir: 'str | Path' = 'runs', run: 'str | None' = None, device: 'Any' = None, expect: 'Iterable[str]' = (), verbose: 'bool' = True, name: 'str | None' = None, resume_from: 'str | None' = None, register: 'bool' = True, registry: 'Any' = None, memory_check: 'str' = 'error', memory_fraction: 'float' = 0.8, memory_floor: 'int | str | None' = None, **overrides: 'Any') -> 'TuneResult'
+```
+
+Fine-tune ``base`` on ``data`` with LoRA, recorded and diagnosed by NeuralSurgeon.
+
+``base`` is a `BaseModel` (from `load_base`) or anything `load_base`
+accepts; ``data`` is a `DatasetVersion` or anything `dataset` accepts.
+Settings come from ``config`` (a `LoraConfig`) and keyword overrides
+such as ``lr=1e-4, epochs=3``. Without ``eval_data``, a seeded
+``eval_fraction`` of the rows is held out for validation.
+
+The run is recorded under ``runs_dir`` (open it with ``neuralsurgeon
+open``) and the adapter is saved to ``<run>/adapter`` with a
+``neuralsurgeon.json`` describing the base, data, settings and findings.
+Detectors in ``expect`` are treated as intended.
+
+With ``register`` (default) the adapter is added to the registry, as the
+next version of ``name`` if given (see `neuralsurgeon.tune.adapters`).
+``resume_from`` (an adapter ID, name or name@version) continues training
+a registered adapter instead of starting a new one; the new adapter
+records it as its parent. Training changes ``base.model`` in place: load
+the base again for another run.
+
+Memory: before the first step, the memory a step needs (adapter, Adam
+state, activations for the longest batch, logits) is estimated and
+compared with what the device has free; with ``memory_check="error"``
+(default) a job that would not fit in ``memory_fraction`` of it raises
+`InsufficientMemoryError` with a breakdown, ``"warn"`` warns, ``"off"``
+skips it. While training on CPU or Apple Silicon, a watchdog stops the run
+cleanly when available RAM falls below ``memory_floor`` (default: 1 GiB or
+5% of RAM, whichever is larger); out-of-memory errors on a GPU also stop it
+cleanly. A stopped run keeps its adapter, with ``stopped_reason`` set and
+``ok`` False.
+
+### `class ns.tune.LoraConfig`
+
+Fields: `r, alpha, dropout, target_modules, lr, epochs, max_steps, batch_size, grad_accum, max_length, weight_decay, warmup_steps, scheduler, max_grad_norm, eval_fraction, eval_every, seed, text_field, prompt_field, completion_field, messages_field, label_field, train_on_prompt, profile`
+
+Settings for `lora`. The defaults are a reasonable start for small
+instruction or classification datasets.
+
+Data fields: a row is used as ``prompt`` + ``completion`` (the loss is on
+the completion only, unless ``train_on_prompt``), a chat ``messages`` list
+(the loss is on the last assistant turn), or plain ``text`` (loss on every
+token). For ``seq-cls`` bases, rows need ``text`` and ``label``.
+
+### `class ns.tune.TuneResult`
+
+Fields: `adapter_dir, run_path, base_id, dataset_id, config, steps, train_loss, eval_loss, best_eval_loss, best_eval_step, findings, truncated_rows, rows_without_target, label_map, seconds, adapter_id, name, version, parent_adapter, stopped_reason, memory, model`
+
+What a `lora` run produced.
+
+``ok`` is False when the debugger reported an error-level finding, or
+training stopped early (``stopped_reason``); the adapter is still saved,
+so it can be inspected, but should not be used before that is understood.
+
+### `ns.tune.format_result`
+
+```python
+ns.tune.format_result(res: 'TuneResult') -> 'str'
+```
+
+A short plain-language summary of a `lora` run.
+
+### `ns.tune.adapters.register`
+
+```python
+ns.tune.adapters.register(source: 'Any', *, name: 'str | None' = None, parent: 'str | None' = None, registry: 'Registry | None' = None) -> 'dict'
+```
+
+Add an adapter to the registry and return its record.
+
+``source`` is a `TuneResult` from `lora`, or an adapter directory written
+by `lora` (it holds ``neuralsurgeon.json``). Registering the same adapter
+again returns the existing record (and does not create a new version).
+``name`` adds it as the next version of that name; ``parent`` overrides
+the adapter it was trained from.
+
+### `ns.tune.adapters.get`
+
+```python
+ns.tune.adapters.get(ref: 'str', registry: 'Registry | None' = None) -> 'dict'
+```
+
+Look up an adapter by ID (``ad_…``), ``name`` (its latest version) or ``name@version``.
+
+### `ns.tune.adapters.list_adapters`
+
+```python
+ns.tune.adapters.list_adapters(name: 'str | None' = None, registry: 'Registry | None' = None) -> 'list[dict]'
+```
+
+Every registered adapter (or every version of one name), oldest first.
+
+### `ns.tune.adapters.load`
+
+```python
+ns.tune.adapters.load(ref: 'str', base: 'BaseModel | str | Path | None' = None, *, trainable: 'bool' = False, device: 'Any' = None, force: 'bool' = False, allow_mismatch: 'bool' = False, registry: 'Registry | None' = None) -> 'tuple[Any, BaseModel, dict]'
+```
+
+Load a registered adapter onto its base model.
+
+Returns ``(model, base, record)``, where ``model`` is a peft model ready
+for inference (or further training with ``trainable=True``). Without
+``base``, the base is loaded from where the adapter's record says it came
+from, and its ID must match the one the adapter was trained on.
+
+### `ns.tune.adapters.export`
+
+```python
+ns.tune.adapters.export(ref: 'str', out: 'str | Path', *, merged: 'bool' = False, base: 'BaseModel | str | Path | None' = None, force: 'bool' = False, registry: 'Registry | None' = None) -> 'Path'
+```
+
+Write an adapter somewhere it can be shipped.
+
+By default this is a peft adapter directory (load it with
+``PeftModel.from_pretrained``). With ``merged=True``, the adapter is merged
+into its base and the result is saved as a full model in safetensors,
+with its tokenizer, loadable with ``AutoModel*.from_pretrained`` and no
+peft. Either way a ``neuralsurgeon.json`` with the adapter's lineage is
+included. Adapters whose run had errors need ``force=True``.
+
+### `ns.tune.lineage`
+
+```python
+ns.tune.lineage(ref: 'str', registry: 'Registry | None' = None) -> 'dict'
+```
+
+Where an adapter came from: its base, datasets, run, the chain of
+adapters it was trained from, and the adapters trained from it.
+
+Records missing from the registry (for example a base loaded with
+``register=False``) appear as ``{"id": ..., "missing": True}``.
+
+### `ns.tune.format_lineage`
+
+```python
+ns.tune.format_lineage(lin: 'dict') -> 'str'
+```
+
+The lineage as an indented tree, for the terminal.
+
+## Fine-tuning: memory check
+
+### `ns.tune.estimate_training`
+
+```python
+ns.tune.estimate_training(model: 'Any', *, batch_size: 'int', seq_len: 'int', device: 'Any', num_logits: 'int | None' = None, lora_dropout: 'float' = 0.0, memory_fraction: 'float' = 0.8) -> 'MemoryEstimate'
+```
+
+Estimate the extra memory one training step of a peft LoRA ``model`` needs.
+
+### `class ns.tune.MemoryEstimate`
+
+Fields: `device, adapter, grads, optimizer, activations, attention, logits, slack, total, available, budget, tokens, notes`
+
+A breakdown of the extra memory a step needs, in bytes, against what is free.
+
+### `class ns.tune.InsufficientMemoryError`
+
+A pre-flight check found that the job would not fit in memory.
+
+### `ns.tune.system_memory`
+
+```python
+ns.tune.system_memory() -> 'tuple[int | None, int | None]'
+```
+
+(available, total) RAM in bytes, respecting a container's memory limit; (None, None) if unknown.
+
+### `ns.tune.memcheck.device_memory`
+
+```python
+ns.tune.memcheck.device_memory(device: 'Any') -> 'tuple[int | None, int | None]'
+```
+
+(available, total) bytes on ``device``. Apple Silicon shares system RAM with the GPU.
+
+### `ns.tune.memcheck.check_load`
+
+```python
+ns.tune.memcheck.check_load(source: 'str | Path', *, revision: 'str | None', dtype: 'Any', device: 'Any', memory_fraction: 'float' = 0.8, mode: 'str' = 'error') -> 'dict'
+```
+
+Check, before loading, that a model's weights fit in RAM (and GPU memory on CUDA).
+
+### `class ns.tune.memcheck.Watchdog`
+
+```python
+ns.tune.memcheck.Watchdog(device: 'Any', floor: 'int | str | None' = None, enabled: 'bool' = True)
+```
+
+Stops training before system RAM runs out (CPU and Apple Silicon).
+
+``check()`` returns a reason string when available RAM has fallen below
+the floor (``floor`` bytes, default the larger of 1 GiB and 5% of RAM),
+and records the lowest available RAM and the process's peak RSS seen.

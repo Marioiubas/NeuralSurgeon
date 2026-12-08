@@ -108,6 +108,7 @@ class BaseModel:
     model: Any
     tokenizer: Any
     info: BaseModelInfo
+    load_check: dict = field(default_factory=dict, repr=False)  # the memory pre-flight result
 
     @property
     def id(self) -> str:
@@ -170,6 +171,8 @@ def load_base(
     trust_remote_code: bool = False,
     register: bool = True,
     registry: Registry | None = None,
+    memory_check: str = "error",
+    memory_fraction: float = 0.8,
 ) -> BaseModel:
     """Import a model and its tokenizer from the Hugging Face hub or a local directory.
 
@@ -181,7 +184,13 @@ def load_base(
     If the tokenizer has no padding token, the end-of-sequence token is used
     and ``info.pad_token_added`` is True. With ``register`` (default) the
     record is saved to the local registry. ``trust_remote_code`` runs Python
-    code shipped with the model; leave it off unless you trust the source."""
+    code shipped with the model; leave it off unless you trust the source.
+
+    Before loading, the weights' size is read from the safetensors headers and
+    compared with available RAM (and free GPU memory on CUDA): with
+    ``memory_check="error"`` (default) a model that would not fit in
+    ``memory_fraction`` of it raises `InsufficientMemoryError` instead of
+    swapping or crashing the machine; ``"warn"`` warns, ``"off"`` skips it."""
     transformers = _need_transformers()
     reg = registry or Registry()
     cls = _model_class(transformers, task)
@@ -199,6 +208,18 @@ def load_base(
     if task == "seq-cls" and num_labels is not None:
         kwargs["num_labels"] = num_labels
 
+    if memory_check not in ("error", "warn", "off"):
+        raise ValueError('memory_check must be "error", "warn" or "off"')
+    from .memcheck import check_load, resolve_fraction
+
+    load_check = check_load(
+        name,
+        revision=revision if origin == "hub" else None,
+        dtype=kwargs[_dtype_kwarg(transformers)],
+        device=device,
+        memory_fraction=resolve_fraction(memory_fraction),
+        mode=memory_check,
+    )
     tokenizer = transformers.AutoTokenizer.from_pretrained(name, **common)
     model = cls.from_pretrained(name, **kwargs)
 
@@ -243,4 +264,4 @@ def load_base(
     if register:
         stored = reg.put("bases", info.to_dict())
         info.created_at = stored.get("created_at", info.created_at)
-    return BaseModel(model=model, tokenizer=tokenizer, info=info)
+    return BaseModel(model=model, tokenizer=tokenizer, info=info, load_check=load_check)

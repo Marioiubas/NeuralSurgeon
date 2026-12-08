@@ -1,6 +1,6 @@
 # Personalization engine: plan
 
-Status: plan, written 2026-12-08. T1 (model import), T4 (dataset versioning), T2 (LoRA) and T5 (adapter registry and lineage) have landed; everything else is planned.
+Status: plan, written 2026-12-08. T1 (model import), T4 (dataset versioning), T2 (LoRA), T5 (adapter registry and lineage) and the pre-flight memory check have landed; everything else is planned.
 
 **Objective (from the owner):** make training, understanding and personalizing AI models accessible to businesses without dedicated ML research teams.
 
@@ -101,6 +101,6 @@ Gaps that shape T10:
 
 1. **IntelligenceOS:** wait until it is built. T8 is deferred; the job API will be shaped to it then.
 2. **CodeProof:** hybrid. Start with (a), code-generation candidates through `codeproof verify`, which works today. Then define (b), a general eval-results input, together with CodeProof.
-3. **Target models:** variable. No size is assumed. Every `tune` job gets a pre-flight memory forecast against the machine it will run on, and QLoRA stays an option rather than a requirement.
+3. **Target models:** variable. No size is assumed. Every `tune` job gets a pre-flight memory forecast against the machine it will run on, and QLoRA stays an option rather than a requirement. As built: `ns.tune.memcheck` checks weights before loading and each LoRA job before its first step, and a RAM watchdog stops CPU/Apple Silicon training before the machine swaps. The estimate is calibrated on CPU only; T6 must check it on the GTX 1080 and the Mac.
 4. **Hardware for validation:** the owner's Mac (Apple Silicon), and a PC with 32 GB DDR4 and a GTX 1080 (8 GB, Pascal: no bf16). Runs on the owner's machines must not exhaust RAM: GPU suites cap model size from available memory, check free RAM before starting, and stop early rather than swap.
 5. **Release order:** v0.1.0rc1 ships as the debugger alone; `tune` goes into 0.2.

@@ -41,6 +41,34 @@ SECTIONS = [
             "tune.Registry",
         ],
     ),
+    (
+        "Fine-tuning: LoRA, adapters and lineage",
+        [
+            "tune.lora",
+            "tune.LoraConfig",
+            "tune.TuneResult",
+            "tune.format_result",
+            "tune.adapters.register",
+            "tune.adapters.get",
+            "tune.adapters.list_adapters",
+            "tune.adapters.load",
+            "tune.adapters.export",
+            "tune.lineage",
+            "tune.format_lineage",
+        ],
+    ),
+    (
+        "Fine-tuning: memory check",
+        [
+            "tune.estimate_training",
+            "tune.MemoryEstimate",
+            "tune.InsufficientMemoryError",
+            "tune.system_memory",
+            "tune.memcheck.device_memory",
+            "tune.memcheck.check_load",
+            "tune.memcheck.Watchdog",
+        ],
+    ),
 ]
 
 

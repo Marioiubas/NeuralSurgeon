@@ -78,9 +78,9 @@ class LoraConfig:
 class TuneResult:
     """What a `lora` run produced.
 
-    ``ok`` is False when the debugger reported an error-level finding; the
-    adapter is still saved, so it can be inspected, but should not be used
-    before the finding is understood."""
+    ``ok`` is False when the debugger reported an error-level finding, or
+    training stopped early (``stopped_reason``); the adapter is still saved,
+    so it can be inspected, but should not be used before that is understood."""
 
     adapter_dir: Path
     run_path: Path
@@ -101,11 +101,13 @@ class TuneResult:
     name: str | None = None
     version: int | None = None
     parent_adapter: str | None = None
+    stopped_reason: str | None = None  # set when training stopped early (low memory, out of memory)
+    memory: dict = field(default_factory=dict)
     model: Any = field(default=None, repr=False)
 
     @property
     def ok(self) -> bool:
-        return not any(f.get("severity") == "error" for f in self.findings)
+        return self.stopped_reason is None and not any(f.get("severity") == "error" for f in self.findings)
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -121,6 +123,20 @@ def _need_peft():
     except ImportError:
         raise ImportError('LoRA needs peft: pip install "neuralsurgeon[finetune]"') from None
     return peft
+
+
+def _is_oom(e: BaseException) -> bool:
+    return isinstance(e, torch.cuda.OutOfMemoryError) or "out of memory" in str(e).lower()
+
+
+def _free(dev: torch.device) -> None:
+    import gc
+
+    gc.collect()
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+    elif dev.type == "mps" and hasattr(torch, "mps"):
+        torch.mps.empty_cache()
 
 
 def default_device() -> torch.device:
@@ -249,6 +265,9 @@ def lora(
     resume_from: str | None = None,
     register: bool = True,
     registry: Any = None,
+    memory_check: str = "error",
+    memory_fraction: float = 0.8,
+    memory_floor: int | str | None = None,
     **overrides: Any,
 ) -> TuneResult:
     """Fine-tune ``base`` on ``data`` with LoRA, recorded and diagnosed by NeuralSurgeon.
@@ -269,11 +288,27 @@ def lora(
     ``resume_from`` (an adapter ID, name or name@version) continues training
     a registered adapter instead of starting a new one; the new adapter
     records it as its parent. Training changes ``base.model`` in place: load
-    the base again for another run."""
+    the base again for another run.
+
+    Memory: before the first step, the memory a step needs (adapter, Adam
+    state, activations for the longest batch, logits) is estimated and
+    compared with what the device has free; with ``memory_check="error"``
+    (default) a job that would not fit in ``memory_fraction`` of it raises
+    `InsufficientMemoryError` with a breakdown, ``"warn"`` warns, ``"off"``
+    skips it. While training on CPU or Apple Silicon, a watchdog stops the run
+    cleanly when available RAM falls below ``memory_floor`` (default: 1 GiB or
+    5% of RAM, whichever is larger); out-of-memory errors on a GPU also stop it
+    cleanly. A stopped run keeps its adapter, with ``stopped_reason`` set and
+    ``ok`` False."""
     from .. import recorder
     from ..analysis import analyze
 
     peft = _need_peft()
+    from . import memcheck
+
+    if memory_check not in ("error", "warn", "off"):
+        raise ValueError('memory_check must be "error", "warn" or "off"')
+    fraction = memcheck.resolve_fraction(memory_fraction)
     cfg = LoraConfig(**{**asdict(config or LoraConfig()), **overrides})
     cfg.validate()
     t_start = time.perf_counter()
@@ -380,6 +415,24 @@ def lora(
     model.to(dev)
     model.train()
     trainable = [p for p in model.parameters() if p.requires_grad]
+    longest = max((len(ids) for ids, _ in train_enc), default=1)
+    estimate = memcheck.estimate_training(
+        model,
+        batch_size=cfg.batch_size,
+        seq_len=longest,
+        device=dev,
+        num_logits=len(label_map) if cls and label_map else None,
+        lora_dropout=cfg.dropout,
+        memory_fraction=fraction,
+    )
+    memcheck.check_training(estimate, memory_check)
+    if verbose and memory_check != "off":
+        print(f"[neuralsurgeon] memory check passed:\n{estimate.format()}")
+    watchdog = memcheck.Watchdog(dev, floor=memory_floor, enabled=memory_check != "off")
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(dev)
+    stopped_reason: str | None = None
+    steps_done = 0
     opt = torch.optim.AdamW(trainable, lr=cfg.lr, weight_decay=cfg.weight_decay)
 
     per_epoch = max(1, math.ceil(len(train_enc) / (cfg.batch_size * cfg.grad_accum)))
@@ -437,17 +490,32 @@ def lora(
         verbose=verbose,
     ) as session:
         for step in range(total):
-            if eval_batches and step % cfg.eval_every == 0:
-                v = _evaluate(model, eval_batches)
-                if v is not None:
-                    evals.append((step, v))
-                    session.log(**{"eval/loss": v})
-            acc = 0.0
-            for _ in range(cfg.grad_accum):
-                batch = _collate(draw(), tok.pad_token_id, cls, dev)
-                loss = model(**batch).loss
-                loss.backward()
-                acc += float(loss.detach())
+            stopped_reason = watchdog.check()
+            if stopped_reason:
+                break
+            try:
+                if eval_batches and step % cfg.eval_every == 0:
+                    v = _evaluate(model, eval_batches)
+                    if v is not None:
+                        evals.append((step, v))
+                        session.log(**{"eval/loss": v})
+                acc = 0.0
+                for _ in range(cfg.grad_accum):
+                    batch = _collate(draw(), tok.pad_token_id, cls, dev)
+                    loss = model(**batch).loss
+                    loss.backward()
+                    acc += float(loss.detach())
+                    del loss, batch
+            except (torch.cuda.OutOfMemoryError, RuntimeError) as e:
+                if not _is_oom(e):
+                    raise
+                opt.zero_grad(set_to_none=True)
+                _free(dev)
+                stopped_reason = (
+                    f"out of memory on {dev} at step {step} ({str(e).splitlines()[0][:160]}); "
+                    "lower batch_size or max_length"
+                )
+                break
             if cfg.grad_accum > 1:
                 for p in trainable:
                     if p.grad is not None:
@@ -459,7 +527,12 @@ def lora(
             sched.step()
             opt.zero_grad(set_to_none=True)
             train_losses.append(acc / cfg.grad_accum)
-        if eval_batches:
+            steps_done += 1
+        if stopped_reason:
+            session.emit_event(None, "stopped", reason=stopped_reason, completed_steps=steps_done)
+            if verbose:
+                print(f"[neuralsurgeon] {stopped_reason}")
+        elif eval_batches:
             v = _evaluate(model, eval_batches)
             if v is not None:
                 evals.append((total, v))
@@ -478,7 +551,7 @@ def lora(
         base_id=base.id,
         dataset_id=data.id,
         config=asdict(cfg),
-        steps=total,
+        steps=steps_done,
         train_loss=sum(tail) / len(tail) if tail else None,
         eval_loss=evals[-1][1] if evals else None,
         best_eval_loss=best[1] if best else None,
@@ -490,6 +563,12 @@ def lora(
         seconds=time.perf_counter() - t_start,
         model=model,
         parent_adapter=parent_rec["id"] if parent_rec else None,
+        stopped_reason=stopped_reason,
+        memory={
+            "estimate": estimate.to_dict(),
+            **watchdog.summary(),
+            "cuda_peak_allocated": torch.cuda.max_memory_allocated(dev) if dev.type == "cuda" else None,
+        },
     )
     record = {**res.to_dict(), "meta": meta["tune"], "eval_curve": evals, "kind": "lora-adapter"}
 
@@ -525,6 +604,8 @@ def format_result(res: TuneResult) -> str:
         ),
         f"  run:     {res.run_path}  (neuralsurgeon open {res.run_path})",
     ]
+    if res.stopped_reason:
+        lines.insert(1, f"  STOPPED EARLY: {res.stopped_reason}")
     if res.truncated_rows:
         lines.append(f"  note: {res.truncated_rows} training rows were cut at max_length")
     if res.rows_without_target:

@@ -16,11 +16,12 @@ Dataset versioning needs only the core install. Importing a model needs the
 docs/PERSONALIZATION.md for the plan.
 """
 
-from . import adapters
+from . import adapters, memcheck
 from .adapters import AdapterBlockedError, AdapterNotFoundError, BaseMismatchError, format_lineage, lineage
 from .base import TASKS, BaseModel, BaseModelInfo, load_base, tokenizer_hash
 from .data import DatasetChangedError, DatasetVersion, dataset, load_dataset_version
 from .lora import LoraConfig, TuneResult, default_device, format_result, lora
+from .memcheck import InsufficientMemoryError, MemoryEstimate, estimate_training, system_memory
 from .registry import Registry, default_home
 
 __all__ = [
@@ -28,6 +29,11 @@ __all__ = [
     "AdapterNotFoundError",
     "BaseMismatchError",
     "adapters",
+    "memcheck",
+    "InsufficientMemoryError",
+    "MemoryEstimate",
+    "estimate_training",
+    "system_memory",
     "format_lineage",
     "lineage",
     "TASKS",
