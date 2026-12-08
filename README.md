@@ -452,6 +452,7 @@ run.hist("blocks.3.mlp", step=500)
 - Steps are detected from `optimizer.step()`. Without an `optimizer` argument, any optimizer that owns the model's parameters is picked up.
 - For inference, call `ns.step()` yourself.
 - Gradient accumulation is handled: the micro-batches of one step are combined exactly.
+- **Memory for update statistics:** on a step that records updates (every 10th step in `standard`), the session copies every parameter before `optimizer.step()` and frees the copy right after, so that step's peak memory grows by the size of the parameters (the same device and dtype; `benchmarks/overhead.py` reports it). If that does not fit, leave `"update"` out of `capture=`; the `update_ratio` detector then has nothing to read, and everything else is unaffected.
 
 ## How it works
 
@@ -463,15 +464,15 @@ run.hist("blocks.3.mlp", step=500)
 
 ### Overhead
 
-`python benchmarks/overhead.py`: interleaved randomized trials, medians, and paired-ratio 90% intervals. Shared 4-vCPU VM, **CPU only**, commit `341fc0c` (raw JSON in `benchmarks/results/`):
+`python benchmarks/overhead.py`: interleaved randomized trials, medians, and paired-ratio 90% intervals. Shared 4-vCPU VM, **CPU only**, commit `c5003a8` (raw JSON in `benchmarks/results/`):
 
 | profile | MLP, 2.1M params | Transformer, 3.2M params | disk/step |
 |---|---|---|---|
-| `light` | +0.5% [−4, +5] | −1.7% [−11, +8] | 0.3–0.4 KB |
-| `standard` (default) | +79% [+62, +87] | +39% [+32, +42] | 2.3–3.0 KB |
-| `full` | +507% [+456, +563] | +331% [+314, +353] | 7.4–10.3 KB |
+| `light` | +6% [0, +16] | +6% [+3, +14] | 0.3–0.4 KB |
+| `standard` (default) | +74% [+61, +104] | +40% [+34, +50] | 2.4–3.0 KB |
+| `full` | +483% [+470, +563] | +331% [+324, +353] | 7.4–10.2 KB |
 
-- **`light`** is for leaving monitoring on. On these CPU runs it is within a few percent of zero on both models; the intervals are too wide on this VM to show it is under the 3% target.
+- **`light`** is for leaving monitoring on. On these CPU runs it costs a few percent, all of it on the recording step (every 10th: +38% on the MLP, +23% on the transformer); the steps in between cost nothing measurable. It is not shown to meet the 3% target: an earlier run (`341fc0c`) measured +0.5% and −1.7%, and runs on this shared VM vary by several percent.
 - **`standard` and `full`** are debugging modes.
 - **On CPU**, the reductions compete with training for the same cores, so this is a worst case.
 - **GPU** numbers aren't measured yet; run the benchmark with `--device cuda`.

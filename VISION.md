@@ -189,12 +189,12 @@ Design rules:
 | **1 — Diagnose** | ~25 detectors, origin localization, black-box trigger capture, Lightning/HF integrations, `neuralsurgeon check` CLI for CI | 10 external users report a real bug found |
 | **2 — Time travel and diff** | Snapshots, deterministic replay, bisect, checkpoint diff (weights, CKA, prediction flips) | Bisect finds the first bad step on a 10k-step run in under 10 minutes |
 | **3 — Surgery** | Control channel, live per-layer LR/clip/freeze/precision changes, counterfactual replay | Interventions replay bit-for-bit (done) |
-| **3.5 — Hardening** | Safe loading, bounded writer, nested sessions, complete replay state, `verify()`, capture profiles, server token, pause/resume, `experiment()`, healthy zoo controls (from an external review; see [docs/REVIEW_NOTES.md](docs/REVIEW_NOTES.md)) | A `light` profile under 3% on GPU (CPU: indistinguishable from noise so far; GPU not yet measured) |
+| **3.5 — Hardening** | Safe loading, bounded writer, nested sessions, complete replay state, `verify()`, capture profiles, server token, pause/resume, `experiment()`, healthy zoo controls (from an external review; see [docs/REVIEW_NOTES.md](docs/REVIEW_NOTES.md)) | A `light` profile under 3% on GPU (CPU: 0–6% across runs, all on recording steps; GPU not yet measured) |
 | **4 — Scale** | FSDP/DeepSpeed per-rank views, memory forecasting, WebGPU views for 100+ layer models, MCP server | Works on a 7B-parameter multi-node run |
 | **5 — Team** | Shareable run reports, a hosted viewer, a community detector registry, learned "healthy" baselines | |
 
 **Where the gates stand (2026-12-07).** Most of the scope of phases 0–3 is built, but no exit gate has been met as written:
-- **Phase 0:** the zoo passes (21/21 under strict scoring), but overhead has only been measured on small CPU models. "Under 3% on GPT-2-small and ResNet-50" needs a GPU run.
+- **Phase 0:** the zoo passes (24/24 under strict scoring, and on 3 seeds), but overhead has only been measured on small CPU models. "Under 3% on GPT-2-small and ResNet-50" needs a GPU run.
 - **Phase 1:** there are no external users yet. With no license and no PyPI release, that gate can't be tested.
 - **Phase 2:** bisect works on synthetic runs; it has not been timed on a 10k-step run.
 

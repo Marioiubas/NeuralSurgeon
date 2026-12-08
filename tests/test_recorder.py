@@ -243,3 +243,20 @@ def test_session_control_api(runs):
     s.flush()
     ev = [e for e in ns.Run(s.path).events if e["type"] in ("note", "late")]
     assert ev == [{**ev[0], "type": "note", "text": "hello", "step": 1}]
+
+
+@pytest.mark.parametrize("with_update", [True, False])
+def test_update_copies_only_when_captured(runs, with_update):
+    model = nn.Sequential(nn.Linear(4, 8), nn.ReLU(), nn.Linear(8, 1))
+    opt = torch.optim.SGD(model.parameters(), lr=0.1)
+    capture = ("act", "grad", "weight", "update") if with_update else ("act", "grad", "weight")
+    held = []
+    with ns.inspect(model, opt, runs_dir=runs, verbose=False, analyze=False, capture=capture, update_every=1) as s:
+        h = opt.register_step_pre_hook(lambda o, a, k: held.append(len(s._prev_params)))
+        for _ in range(3):
+            opt.zero_grad()
+            model(torch.randn(5, 4)).sum().backward()
+            opt.step()
+        h.remove()
+    assert held == ([4] * 3 if with_update else [0] * 3)
+    assert not s._prev_params  # freed after each step

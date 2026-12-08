@@ -21,29 +21,44 @@ Only numbers this script printed on real hardware belong in this file.
 
 ### CPU: 4 vCPU shared cloud VM (Intel Xeon @ 2.30GHz), torch 2.15.0 (CPU build), Python 3.13
 
-Commit `341fc0c`, 15 interleaved trials × 50 steps per model. Raw output with provenance: [`benchmarks/results/2026-12-07-cpu-mlp.json`](../benchmarks/results/2026-12-07-cpu-mlp.json) and [`…-transformer.json`](../benchmarks/results/2026-12-07-cpu-transformer.json). Read-only analysis agents were running on the same VM during part of these runs, so treat them as somewhat noisier than usual.
+Commit `c5003a8` (clean tree), 15 interleaved trials × 50 steps per model, nothing else running on the VM. Raw output with provenance: [`benchmarks/results/2026-12-08-cpu-mlp.json`](../benchmarks/results/2026-12-08-cpu-mlp.json) and [`…-transformer.json`](../benchmarks/results/2026-12-08-cpu-transformer.json).
 
 **MLP:** 2.1M parameters (8 × [Linear 512, GELU, LayerNorm]), batch 256, AdamW.
 
 | profile | ms/step (median) | IQR | overhead (90% CI) | disk/step |
 |---|---|---|---|---|
-| off | 17.8 | 17.1–19.6 | — | — |
-| `light` | 17.3 | 16.7–18.5 | +0.5% [−4.1, +5.1] | 0.3 KB |
-| `standard` | 31.5 | 28.0–33.1 | +78.5% [+61.9, +87.3] | 2.3 KB |
-| `full` | 107.8 | 106.1–118.0 | +507% [+456, +563] | 7.4 KB |
+| off | 19.9 | 18.2–22.3 | — | — |
+| off + `loss.item()` | 21.1 | 17.4–22.9 | −3.3% [−6.4, −0.3] | — |
+| `light` | 21.7 | 20.2–25.0 | +6.2% [+0.4, +16.2] | 0.3 KB |
+| `standard` | 37.1 | 32.0–39.8 | +74.4% [+60.6, +103.7] | 2.4 KB |
+| `full` | 122.8 | 116.4–131.1 | +483% [+470, +563] | 7.4 KB |
 
-Snapshot (model + optimizer + RNG): 31 ms.
+Snapshot (model + optimizer + RNG): 30 ms.
 
 **Transformer:** 3.2M parameters (4 encoder layers, d=256, 4 heads, sequence 32), batch 32, AdamW.
 
 | profile | ms/step (median) | IQR | overhead (90% CI) | disk/step |
 |---|---|---|---|---|
-| off | 89.7 | 83.3–92.3 | — | — |
-| `light` | 89.3 | 82.1–93.7 | −1.7% [−11.0, +8.2] | 0.4 KB |
-| `standard` | 120.5 | 112.9–129.2 | +39.4% [+32.2, +41.7] | 3.0 KB |
-| `full` | 390.5 | 349.0–408.3 | +331% [+314, +353] | 10.3 KB |
+| off | 79.7 | 78.7–85.5 | — | — |
+| off + `loss.item()` | 83.8 | 77.8–88.3 | +2.4% [−0.4, +6.3] | — |
+| `light` | 88.1 | 82.3–95.2 | +6.1% [+3.1, +13.9] | 0.4 KB |
+| `standard` | 111.8 | 109.2–121.3 | +40.0% [+33.9, +50.0] | 3.0 KB |
+| `full` | 352.6 | 342.0–360.6 | +331% [+324, +353] | 10.2 KB |
 
-Snapshot: 41 ms.
+Snapshot: 55 ms.
+
+**Where `light`'s cost goes.** Each step timed on its own, with a sync before and after (120 steps; 12 of them record):
+
+| | baseline step | `light` off step | `light` recording step |
+|---|---|---|---|
+| MLP | 20.5 ms | 19.2 ms | 28.2 ms (+38%) |
+| Transformer | 83.0 ms | 84.9 ms | 102.2 ms (+23%) |
+
+Off steps cost the same as an uninstrumented step; the overhead is the recording step, every 10th, which averages out to a few percent.
+
+**The loss sync.** The recorder copies the loss to the host every step. Doing only that (`off + loss.item()`) is within noise of `off` on both models on CPU. On a GPU it is a synchronization per step; most training loops already make one to log the loss.
+
+**Memory for update statistics.** On a step that records updates, the session holds one copy of every parameter from the start of `optimizer.step()` to its end: 8.1 MiB for the MLP and 12.4 MiB for the transformer, exactly the parameter size, in every profile (only how often it happens differs: every 100th step under `light`, 10th under `standard`, every step under `full`). On a GPU this raises that step's peak by the size of the parameters; leave `"update"` out of `capture=` to avoid it. The CUDA peak per step is reported by `overhead.py` on a GPU and has not been measured.
 
 **Earlier runs, same VM:**
 
@@ -51,11 +66,10 @@ Snapshot: 41 ms.
 |---|---|---|---|---|
 | before zero-count skipping | +10% [−2, +17] | +103% [+96, +120] | +3.7% [+1.3, +6.9] | +42% [+27, +48] |
 | after zero-count skipping (f5756cd) | +12% [+2, +25] | +75% [+54, +81] | +0.4% [−4.4, +10.1] | +37% [+32, +41] |
-| `341fc0c` (above) | +0.5% [−4.1, +5.1] | +78.5% [+62, +87] | −1.7% [−11.0, +8.2] | +39% [+32, +42] |
+| `341fc0c` (other agents running on the VM) | +0.5% [−4.1, +5.1] | +78.5% [+62, +87] | −1.7% [−11.0, +8.2] | +39% [+32, +42] |
+| `c5003a8` (above) | +6.2% [+0.4, +16.2] | +74.4% [+61, +104] | +6.1% [+3.1, +13.9] | +40% [+34, +50] |
 
-The `light` intervals of successive runs overlap, so no improvement between them is claimed. What the data supports: `light` is within a few percent of zero on both CPU models, but the intervals are too wide on this VM to show it is under 3%.
-
-The conv dead-unit fix (`074c251`) came after these runs. It adds one attribute read per hooked module on recording steps and was not re-measured.
+The intervals of successive runs overlap, so no change between them is claimed. What the data supports: `light` costs a few percent on both CPU models (0–16% at the extremes of the intervals), all of it on recording steps; `standard` costs about 75% on the MLP and 40% on the transformer.
 
 ### GPU
 
@@ -93,5 +107,5 @@ Measured per call on CPU, results unchanged:
 ## Known costs, not yet optimized
 
 - Each tensor's statistics are still about 8 small kernels: sum, sum of squares, min/max, the nonzero count where shown, stacking. A fused or `_foreach` batched version may cut recording-step cost on GPUs; not attempted until GPU numbers exist.
-- The loss is copied to the host every step (a GPU synchronization). Training loops usually call `loss.item()` anyway; the benchmark does not yet include that baseline.
-- Update tracking clones every parameter before the step on update steps (every 100th in `light`): up to one extra copy of the parameters in memory at that moment.
+- The loss is copied to the host every step (a GPU synchronization); measured on CPU above, not on GPU.
+- Update tracking holds one copy of the parameters during an update-recording step (measured above). Keeping the copy on the CPU instead would trade that memory for a device-to-host copy of every parameter; not attempted without GPU numbers to weigh it.
