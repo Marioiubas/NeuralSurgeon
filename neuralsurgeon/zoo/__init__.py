@@ -541,6 +541,50 @@ def _decoder(model, opt, steps):
         sched.step()
 
 
+def _sat_make():
+    torch.manual_seed(_SEED)
+    m = mlp(act=nn.Tanh)
+    with torch.no_grad():
+        for layer in m:
+            if isinstance(layer, nn.Linear):
+                layer.weight.mul_(12)  # e.g. init std 1.0 instead of ~1/sqrt(fan_in)
+    return m, lambda m: torch.optim.Adam(m.parameters(), lr=1e-3)
+
+
+@case(
+    "saturated_tanh",
+    "saturation",
+    "A tanh MLP initialised 12x too large: most tanh outputs sit at +-1, where the derivative is ~0.",
+)(_sat_make)
+def _sat(model, opt, steps):
+    _standard_loop(model, opt, steps)
+
+
+def _eps_make():
+    torch.manual_seed(_SEED)
+    m = mlp()
+    return m, lambda m: torch.optim.Adam(m.parameters(), lr=1e-3, eps=1e-2)
+
+
+@case(
+    "adam_eps_too_large",
+    "adam_eps",
+    "Adam with eps=1e-2 (instead of 1e-8): eps swamps sqrt(v), so every step is scaled down and learning crawls.",
+)(_eps_make)
+def _eps(model, opt, steps):
+    _standard_loop(model, opt, steps)
+
+
+@case(
+    "unnormalized_inputs",
+    "input_scale",
+    "Raw, pixel-like inputs (mean ~128, std ~50) fed without standardization.",
+)(_healthy_make)
+def _unnormalized(model, opt, steps):
+    x, y = _data()
+    _standard_loop(model, opt, steps, data=(x * 50 + 128, y))
+
+
 def run_case(
     name: str,
     runs_dir: str | Path = "runs/zoo",
@@ -583,7 +627,8 @@ def diagnose(findings: list[dict], expected: str | None, also: tuple[str, ...] =
     - a detector that crashed fails the case;
     - healthy (``expected`` None): no warning or error at all;
     - bug: ``expected`` must be the top-ranked warning/error, and every other
-      warning/error must come from ``also``, the case's declared side effects.
+      warning/error must come from ``also``, the case's declared side effects;
+      an info-level ``expected`` passes only when nothing is a warning/error.
     """
     crashed = sorted({f["detector"] for f in findings if (f.get("evidence") or {}).get("detector_error")})
     if crashed:
@@ -592,6 +637,10 @@ def diagnose(findings: list[dict], expected: str | None, also: tuple[str, ...] =
     if expected is None:
         return (True, "clean") if not serious else (False, f"false alarm: {serious[0]['detector']}")
     if not any(f["detector"] == expected for f in serious):
+        # A detector that only ever reports at info level (input_scale) is caught
+        # when it is present and nothing else is serious.
+        if any(f["detector"] == expected for f in findings) and not serious:
+            return True, "caught (info)"
         return False, "missed"
     if serious[0]["detector"] != expected:
         return False, f"ranked below {serious[0]['detector']}"

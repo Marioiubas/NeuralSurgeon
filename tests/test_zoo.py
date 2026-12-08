@@ -66,6 +66,9 @@ def test_strict_scoring_rules():
     assert diagnose([f("dead_units"), f("loss_at_chance")], "dead_units")[1] == "unexpected: loss_at_chance"
     assert diagnose([f("loss_at_chance"), f("dead_units")], "dead_units")[1].startswith("ranked below")
     assert diagnose([f("x", "info")], "dead_units")[1] == "missed"
+    # an info-only detector is caught when present and nothing is serious
+    assert diagnose([f("input_scale", "info")], "input_scale") == (True, "caught (info)")
+    assert diagnose([f("input_scale", "info"), f("dead_units")], "input_scale")[1] == "missed"
     crashed = [f("dead_units"), f("broken", "info", detector_error="boom")]
     assert diagnose(crashed, "dead_units") == (False, "detector crashed: broken")
 

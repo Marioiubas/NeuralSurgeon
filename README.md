@@ -62,13 +62,13 @@ Supported: Python 3.10–3.13, torch 2.1 or newer, NumPy 1.24+, pyarrow 14+. CI 
 | `eval_mode_during_training` | `optimizer.step()` while the model (or a Dropout/BatchNorm) is in eval mode |
 | `params_without_grad` | Parameters in the optimizer that never receive a gradient (`.detach()`, unused modules) |
 | `loss_dynamics` | Loss spikes, divergence, no progress |
-| `update_ratio` | Per-step update/weight norm far above ~1e-3 |
+| `update_ratio` | Per-step update/weight norm far above ~1e-3 (experimental: no zoo case yet, see below) |
 | `adam_eps` | Adam's eps dominating the denominator, which silently slows a layer down |
 | `loss_sign` | Loss negative and falling without bound: the objective has the wrong sign |
 | `loss_at_chance` | Loss stuck at ln(#classes): labels misaligned with inputs, or nothing learned |
 | `repeated_batch` | The same batch fed every step (for example `next(iter(loader))` inside the loop) |
 | `input_scale` | Inputs that aren't normalized |
-| `activation_growth` | Hidden activations growing by orders of magnitude during training |
+| `activation_growth` | Hidden activations growing by orders of magnitude during training (experimental: no zoo case yet, see below) |
 | `precision_headroom` | fp16/fp8 tensors approaching the dtype's maximum |
 | `memory_pressure` | GPU memory peak above 90% of the device, with the breakdown of where it goes |
 | `rank_desync` | DDP replicas whose gradients or weights differ: gradients not averaged, or ranks out of sync (experimental) |
