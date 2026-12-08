@@ -114,10 +114,13 @@ PASS  healthy_cnn                expected=nothing                    clean
 PASS  dead_conv_channels         expected=dead_units                 caught
 PASS  healthy_regression         expected=nothing                    clean
 PASS  healthy_tiny_decoder       expected=nothing                    clean
+PASS  saturated_tanh             expected=saturation                 caught
+PASS  adam_eps_too_large         expected=adam_eps                   caught
+PASS  unnormalized_inputs        expected=input_scale                caught (info)
 
-bugs caught as the top finding, no unexplained warnings: 12/12
+bugs caught as the top finding, no unexplained warnings: 15/15
 healthy controls with no warnings: 9/9
-21/21 passed under strict scoring
+24/24 passed under strict scoring
 ```
 
 When a pattern is intended, declare it: `inspect(..., expect=["repeated_batch"])` (for example, when overfitting one batch on purpose) reports that detector's findings as info, marked "(expected)", instead of warnings. The zoo is small and synthetic: passing it shows the detectors work on clear cases, not that they have no false positives on real models.
@@ -445,7 +448,7 @@ run.hist("blocks.3.mlp", step=500)
   | `standard` (default) | every step | yes | every 50 steps | every 10 steps | presence only |
   | `full` | every step | yes | every step | every step | exact counts |
 
-  Loss, learning rate and logged scalars are recorded every step in all profiles. Use `light` to leave monitoring on for long runs; use `standard` or `full` when debugging.
+  Loss, learning rate and logged scalars are recorded every step in all profiles. Use `light` to leave monitoring on for long runs; use `standard` or `full` when debugging. [docs/PROFILES.md](docs/PROFILES.md) shows which detectors work under each profile, measured on the zoo (under `light`, a run that explodes within a few dozen steps is reported as a NaN, without the gradient explosion behind it).
 - Steps are detected from `optimizer.step()`. Without an `optimizer` argument, any optimizer that owns the model's parameters is picked up.
 - For inference, call `ns.step()` yourself.
 - Gradient accumulation is handled: the micro-batches of one step are combined exactly.

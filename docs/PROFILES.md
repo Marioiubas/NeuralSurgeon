@@ -1,0 +1,46 @@
+# Capture profiles and what each detector can see
+
+`inspect(..., profile=...)` sets how much is recorded. Explicit arguments (`stats_every=`, `capture=`, ...) override the profile.
+
+| | `light` | `standard` (default) | `full` |
+|---|---|---|---|
+| Statistics (activations, gradients, grad norm) | every 10th step | every step | every step |
+| Activation gradients | no | yes | yes |
+| Weights, updates, optimizer state | every 100th step | every 10th step | every step |
+| Histograms | every 500th step | every 50th step | every step |
+| Loss and logged scalars | every step | every step | every step |
+| Exact NaN counts | no | no | yes |
+
+Overhead per profile is measured in [BENCHMARKS.md](BENCHMARKS.md).
+
+## Detector coverage
+
+Measured with the bug zoo (`neuralsurgeon zoo --profile P`, 200 steps per case) on CPU at commits 65e2520 and e612ee2. "Pass" means the case passed under strict scoring: the expected detector ranked first, and nothing unexplained fired. Every healthy control (9 of them) stayed clean under all three profiles.
+
+| Detector | Reads | `light` | `standard` | `full` | Zoo case |
+|---|---|---|---|---|---|
+| `nonfinite` | all statistics, loss | detects; origin shown as "the loss" when the NaN appears between recording steps | pass | pass | `nan_loss` |
+| `exploding_gradients` | grad norm, gradient statistics | **miss** when the run blows up within ~30 steps (2 grad-norm samples before the NaN; `nonfinite` still fires) | pass | pass | `exploding_lr` |
+| `vanishing_gradients` | gradient statistics | pass | pass | pass | `vanishing_sigmoid` |
+| `dead_units` | activation statistics | pass | pass | pass | `dead_relu`, `dead_conv_channels` |
+| `saturation` | activation statistics | pass | pass | pass | `saturated_tanh` |
+| `grads_not_cleared` | events on recording steps | pass | pass | pass | `missing_zero_grad` |
+| `eval_mode_during_training` | events | pass | pass | pass | `eval_mode` |
+| `params_without_grad` | events | pass | pass | pass | `detached_branch` |
+| `loss_sign` | loss | pass | pass | pass | `flipped_loss_sign` |
+| `loss_at_chance` | loss (50+ steps) | pass | pass | pass | `shuffled_labels` |
+| `repeated_batch` | input statistics (10+ samples: 100+ steps under `light`) | pass | pass | pass | `repeated_batch` |
+| `input_scale` | input statistics | pass | pass | pass | `unnormalized_inputs` |
+| `adam_eps` | optimizer state (2+ samples: 200+ steps under `light`) | pass | pass | pass | `adam_eps_too_large` |
+| `precision_headroom` | activation and gradient maxima (no activation gradients under `light`) | pass | pass | pass | `fp16_unscaled_inputs` |
+| `loss_dynamics` | loss | not measured: fires only as a side effect in the zoo | | | none |
+| `update_ratio` (experimental) | updates (3+ samples: 300+ steps under `light`) | not measured | | | none |
+| `activation_growth` (experimental) | activation statistics (20+ samples: 200+ steps under `light`) | not measured | | | none |
+| `memory_pressure` | CUDA memory | not measured (no GPU) | | | none |
+| `rank_desync` (experimental) | gradient and weight statistics across ranks | tested in `tests/test_distributed.py`, not per profile | | | none |
+
+Under `light`, every detector also needs more training steps before it has enough samples. The step counts in the "Reads" column are the minimums.
+
+## Default profile
+
+`standard` stays the default. It is meant for debugging, and it is the only profile that passes the whole zoo at its normal overhead. `light` is for monitoring long runs. Its known blind spot is a run that blows up within a few dozen steps: `light` still reports the NaN, but not the gradient explosion that caused it or the layer where it started. If that happens, rerun those steps under `standard`, or replay them from a snapshot with `full` detail.
