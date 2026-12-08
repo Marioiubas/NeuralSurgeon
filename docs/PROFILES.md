@@ -15,7 +15,7 @@ Overhead per profile is measured in [BENCHMARKS.md](BENCHMARKS.md).
 
 ## Detector coverage
 
-Measured with the bug zoo (`neuralsurgeon zoo --profile P`, 200 steps per case) on CPU at commits 65e2520 and e612ee2. "Pass" means the case passed under strict scoring: the expected detector ranked first, and nothing unexplained fired. Every healthy control (9 of them) stayed clean under all three profiles.
+Measured with the bug zoo (`neuralsurgeon zoo --profile P`, 200 steps per case) on CPU at commits 65e2520 and e612ee2; the label and mixed-precision detectors (last four rows) were measured the same way on 2026-12-08, when they were added. "Pass" means the case passed under strict scoring: the expected detector ranked first, and nothing unexplained fired. Every healthy control (12 of them) stayed clean under all three profiles.
 
 | Detector | Reads | `light` | `standard` | `full` | Zoo case |
 |---|---|---|---|---|---|
@@ -33,6 +33,10 @@ Measured with the bug zoo (`neuralsurgeon zoo --profile P`, 200 steps per case) 
 | `input_scale` | input statistics | pass | pass | pass | `unnormalized_inputs` |
 | `adam_eps` | optimizer state (2+ samples: 200+ steps under `light`) | pass | pass | pass | `adam_eps_too_large` |
 | `precision_headroom` | activation and gradient maxima (no activation gradients under `light`) | pass | pass | pass | `fp16_unscaled_inputs` |
+| `amp_scale` | GradScaler scale (recording steps and skipped steps) and skipped-step flags (every step) | pass | pass | pass | `amp_huge_loss_weight` (control `healthy_amp`) |
+| `ignored_labels` | label statistics (recording steps) | pass | pass | pass | `labels_all_masked` (control `healthy_padding_masked`, 75% ignored) |
+| `padding_in_loss` | label statistics | pass | pass | pass | `padding_not_masked` (control `healthy_padding_masked`) |
+| `unshifted_labels` | label statistics, loss | pass | pass | pass | `labels_not_shifted` (control `healthy_hf_lm`) |
 | `loss_dynamics` | loss | not measured: fires only as a side effect in the zoo | | | none |
 | `update_ratio` (experimental) | updates (3+ samples: 300+ steps under `light`) | not measured | | | none |
 | `activation_growth` (experimental) | activation statistics (20+ samples: 200+ steps under `light`) | not measured | | | none |

@@ -585,6 +585,171 @@ def _unnormalized(model, opt, steps):
     _standard_loop(model, opt, steps, data=(x * 50 + 128, y))
 
 
+# -- language-model data bugs (Hugging Face calling convention: forward(input_ids, labels) -> loss)
+
+
+class _LM(nn.Module):
+    """The tiny decoder behind a ``forward(input_ids, labels=None)`` that returns the loss."""
+
+    def __init__(self, T=8, shift=True):
+        super().__init__()
+        self.lm = _TinyDecoder(T=T)
+        self.shift = shift
+
+    def forward(self, input_ids, labels=None):
+        logits = self.lm(input_ids)
+        if labels is None:
+            return logits
+        if self.shift:  # position t predicts token t+1
+            logits, labels = logits[:, :-1], labels[:, 1:]
+        return F.cross_entropy(logits.reshape(-1, logits.shape[-1]), labels.reshape(-1), ignore_index=-100)
+
+
+def _lm_make(T=8, shift=True):
+    def make():
+        torch.manual_seed(_SEED)
+        return _LM(T=T, shift=shift), lambda m: torch.optim.AdamW(m.parameters(), lr=3e-3, weight_decay=0.01)
+
+    return make
+
+
+def _counting(n=512, length=8, lo=0):
+    """Sequences that count up by their own stride, over tokens lo..31."""
+    g = torch.Generator().manual_seed(0 + _SEED)
+    start = torch.randint(0, 32 - lo, (n, 1), generator=g)
+    stride = torch.randint(1, 4, (n, 1), generator=g)
+    return lo + (start + stride * torch.arange(length)) % (32 - lo)
+
+
+def _lm_loop(model, opt, steps, ids, labels):
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 20))
+    model.train()
+    for i in range(steps):
+        b = slice((i % 8) * 64, (i % 8 + 1) * 64)
+        opt.zero_grad()
+        model(input_ids=ids[b], labels=labels[b]).backward()
+        opt.step()
+        sched.step()
+
+
+def _padded(real=8, total=32):
+    """Real tokens 1..31 followed by padding (token 0), and a mask of the padding."""
+    ids = torch.zeros(512, total, dtype=torch.long)
+    ids[:, :real] = _counting(length=real, lo=1)
+    return ids, ids == 0
+
+
+@case(
+    "healthy_hf_lm",
+    None,
+    "A causal LM called Hugging Face style, model(input_ids=x, labels=x), that shifts labels internally.",
+)(_lm_make())
+def _hf_lm(model, opt, steps):
+    ids = _counting()
+    _lm_loop(model, opt, steps, ids, ids)
+
+
+@case(
+    "labels_not_shifted",
+    "unshifted_labels",
+    "A custom LM compares the logits at position t with the token at t (not t+1): it learns to copy its input.",
+)(_lm_make(shift=False))
+def _not_shifted(model, opt, steps):
+    ids = _counting()
+    _lm_loop(model, opt, steps, ids, ids)
+
+
+@case(
+    "padding_not_masked",
+    "padding_in_loss",
+    "Sequences padded from 8 to 32 tokens, with labels = input_ids: the loss trains the model to predict padding.",
+)(_lm_make(T=32))
+def _pad_unmasked(model, opt, steps):
+    ids, _pad = _padded()
+    _lm_loop(model, opt, steps, ids, ids)
+
+
+@case(
+    "healthy_padding_masked",
+    None,
+    "The same padded batches, with labels at padding set to -100.",
+)(_lm_make(T=32))
+def _pad_masked(model, opt, steps):
+    ids, pad = _padded()
+    _lm_loop(model, opt, steps, ids, ids.masked_fill(pad, -100))
+
+
+@case(
+    "labels_all_masked",
+    "ignored_labels",
+    "Prompt masking that also masks the response: only the last of 32 positions has a label.",
+)(_lm_make(T=32))
+def _all_masked(model, opt, steps):
+    ids = _counting(length=32)
+    labels = ids.clone()
+    labels[:, :-1] = -100
+    _lm_loop(model, opt, steps, ids, labels)
+
+
+# -- mixed precision with a GradScaler (float16 autocast on the CPU)
+
+
+def _no_cpu_amp() -> str | None:
+    try:
+        torch.amp.GradScaler("cpu")
+        with torch.autocast("cpu", dtype=torch.float16):
+            (torch.ones(2, 2) @ torch.ones(2, 2)).sum()
+    except Exception as e:  # older torch: no CPU GradScaler or no float16 autocast on the CPU
+        return f"float16 autocast with a CPU GradScaler is not available: {type(e).__name__}"
+    return None
+
+
+def _amp_loop(model, opt, steps, *, reduction="mean", weight=1.0):
+    scaler = torch.amp.GradScaler("cpu")
+    s = ns.current()
+    if s is not None:
+        s.add_state(scaler=scaler)
+    x, y = _data()
+    model.train()
+    for i in range(steps):
+        b = slice((i % 8) * 64, (i % 8 + 1) * 64)
+        opt.zero_grad()
+        with torch.autocast("cpu", dtype=torch.float16):
+            loss = F.cross_entropy(model(x[b]).float(), y[b], reduction=reduction)
+        scaler.scale(loss * weight).backward()
+        scaler.step(opt)
+        scaler.update()
+
+
+def _amp_make(lr):
+    def make():
+        torch.manual_seed(_SEED)
+        return mlp(), lambda m: torch.optim.SGD(m.parameters(), lr=lr)
+
+    return make
+
+
+@case(
+    "healthy_amp",
+    None,
+    "float16 autocast with a GradScaler and a summed loss: the scaler skips a few steps while it calibrates.",
+    unsupported=_no_cpu_amp,
+)(_amp_make(1e-3))
+def _amp_ok(model, opt, steps):
+    _amp_loop(model, opt, steps, reduction="sum")
+
+
+@case(
+    "amp_huge_loss_weight",
+    "amp_scale",
+    "A loss weighted by 1e6 (learning rate scaled down to match) under float16 autocast: gradients exceed the "
+    "float16 range unscaled, so the GradScaler keeps the scale below 1.",
+    unsupported=_no_cpu_amp,
+)(_amp_make(1e-7))
+def _amp_bad(model, opt, steps):
+    _amp_loop(model, opt, steps, weight=1e6)
+
+
 def run_case(
     name: str,
     runs_dir: str | Path = "runs/zoo",

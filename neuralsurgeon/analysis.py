@@ -138,7 +138,7 @@ def _is_matrix(t) -> bool:
 @detector(name="nonfinite")
 def _nonfinite(run: Run):
     run = getattr(run, "full", run)
-    bad_rows = np.nonzero(run.stat_cols["frac_nonfinite"] > 0)[0]
+    bad_rows = np.nonzero(run.nonfinite_rows())[0]
     ls, lv = run.scalar("loss")
     loss_bad = ls[~np.isfinite(lv)]
     first_t = int(np.min(run.steps_col[bad_rows])) if len(bad_rows) else None
@@ -900,12 +900,19 @@ _FP_MAX: dict[str | None, float] = {
 }
 
 
+def _uses_grad_scaler(run: Run) -> bool:
+    return bool(run.meta.get("grad_scaler")) or "amp/scale" in run.scalars
+
+
 @detector(name="precision_headroom")
 def _precision(run: Run):
     hot = []
+    # Under a GradScaler, gradients are recorded scaled; pushing them toward the
+    # float16 limit is the scaler's job (amp_scale reports when that goes wrong).
+    kinds = ("act",) if _uses_grad_scaler(run) else ("act", "act_grad", "grad")
     for t in run.tensors:
         lim = _FP_MAX.get(t.dtype or "")
-        if lim is None or t.kind not in ("act", "act_grad", "grad"):
+        if lim is None or t.kind not in kinds:
             continue
         _s, a = run.series(t.id, "absmax")
         a = a[np.isfinite(a)]
@@ -938,6 +945,168 @@ def _precision(run: Run):
         actions=[{"label": f"Run '{t.name}' in float32", "command": {"op": "fp32", "module": t.name}}]
         if t.kind == "act"
         else [],
+    )
+
+
+@detector(name="amp_scale")
+def _amp_scale(run: Run):
+    """GradScaler's loss scale held below 1, or many recent steps skipped."""
+    s, v = run.scalar("amp/scale")
+    ks, kv = run.scalar("amp/skipped")
+    if len(v) < 4 or len(kv) < 8:
+        return None
+    late = v[len(v) // 2 :]
+    med = float(np.median(late))
+    tail = kv[len(kv) // 2 :]
+    n_skip, n_tail = int((tail > 0).sum()), len(tail)
+    ev = {
+        "median_scale_second_half": med,
+        "min_scale": float(v.min()),
+        "skipped_total": int((kv > 0).sum()),
+        "skipped_second_half": n_skip,
+        "steps_second_half": n_tail,
+    }
+    causes = [
+        "The loss is multiplied by a large factor (a loss weight, reduction='sum' over many elements)",
+        "Unnormalized inputs or very large activations make gradients large",
+    ]
+    fixes = [
+        "Use mean reduction, or scale loss weights down",
+        "Normalize inputs; check for exploding activations",
+        "Train in bfloat16, which has float32's range and needs no loss scaling",
+    ]
+    if med < 1.0:
+        first = int(s[np.argmax(v < 1.0)])
+        return Finding(
+            "amp_scale",
+            "warning",
+            f"GradScaler's loss scale stays below 1 (median {_fmt(med)} over the second half)",
+            summary="Gradients exceed the float16 range even without scaling, so the scaler shrinks them; "
+            "gradient components below about 6e-8 / scale then underflow to zero.",
+            step=first,
+            evidence=ev,
+            causes=causes,
+            fixes=fixes,
+            stat="amp/scale",
+        )
+    if n_skip >= 3 and n_skip / n_tail >= 0.2:
+        first = int(ks[len(kv) // 2 :][np.argmax(tail > 0)])
+        return Finding(
+            "amp_scale",
+            "warning",
+            f"GradScaler skipped {n_skip} of the last {n_tail} optimizer steps",
+            summary="A skipped step finds inf/NaN in the scaled gradients and does not update the model. "
+            "After the first few steps this should be rare (about one per growth_interval).",
+            step=first,
+            evidence=ev,
+            causes=[*causes, "growth_interval too short or growth_factor too large"],
+            fixes=fixes,
+            stat="amp/skipped",
+        )
+    return None
+
+
+def _labels(run: Run, key: str) -> np.ndarray:
+    return run.scalar(f"labels/{key}")[1]
+
+
+@detector(name="ignored_labels")
+def _ignored_labels(run: Run):
+    """Nearly every target is ignore_index, so almost nothing contributes to the loss."""
+    s, ign = run.scalar("labels/ignored")
+    if len(ign) < 3:
+        return None
+    med = float(np.median(ign))
+    if med < 0.95:
+        return None
+    return Finding(
+        "ignored_labels",
+        "error" if med >= 1.0 else "warning",
+        f"{med:.0%} of the target labels are ignore_index (-100)",
+        summary="Only the remaining positions produce a loss and gradients; the model learns from almost none "
+        "of the data.",
+        step=int(s[0]),
+        evidence={"median_ignored_share": med, "min_ignored_share": float(ign.min())},
+        causes=[
+            "Prompt/response masking that also masks the response (an off-by-one or length bug)",
+            "Truncation that cuts every sequence before its first labeled token",
+            "A collator that sets every label to -100",
+        ],
+        fixes=[
+            "Print one batch's labels next to its input_ids and check where -100 starts and stops",
+            "Check max_length against prompt lengths",
+        ],
+        stat="labels/ignored",
+    )
+
+
+@detector(name="padding_in_loss")
+def _padding_in_loss(run: Run):
+    """One token makes up a large share of sequence targets and nothing is ignored: padding is trained on."""
+    seq = _labels(run, "sequence")
+    ign, share, val = _labels(run, "ignored"), _labels(run, "top_share"), _labels(run, "top_value")
+    if len(seq) < 3 or np.median(seq) < 0.5 or len(share) != len(val):
+        return None
+    if float(np.max(ign)) > 0.001:
+        return None  # something is masked: padding is probably handled
+    med = float(np.median(share))
+    vals, counts = np.unique(val, return_counts=True)
+    top = vals[np.argmax(counts)]
+    if med < 0.25 or int(np.max(counts)) < 0.8 * len(val):
+        return None
+    s = run.scalar("labels/top_share")[0]
+    return Finding(
+        "padding_in_loss",
+        "warning",
+        f"Label {int(top)} is {med:.0%} of the targets and no label is ignored",
+        summary="That is usually the padding token: the loss trains the model to predict padding, which is easy "
+        "and drowns out the real tokens.",
+        step=int(s[0]),
+        evidence={"token": int(top), "median_share": med, "ignored_share": float(np.max(ign))},
+        causes=["Labels copied from input_ids without replacing padding with -100"],
+        fixes=[
+            "Set labels[attention_mask == 0] = -100 (or use DataCollatorForLanguageModeling)",
+            "Pass ignore_index / the pad id to the loss",
+        ],
+        stat="labels/top_share",
+    )
+
+
+@detector(name="unshifted_labels")
+def _unshifted_labels(run: Run):
+    """Labels equal the inputs at the same positions and the loss collapses: the model copies its input."""
+    seq, same, ign = _labels(run, "sequence"), _labels(run, "same_as_input"), _labels(run, "ignored")
+    if len(same) < 3 or len(seq) < 3 or np.median(seq) < 0.5 or float(np.median(same)) < 0.98:
+        return None
+    if len(ign) and float(np.median(ign)) >= 0.5:
+        return None  # few labeled positions can be easy to predict; ignored_labels covers heavy masking
+    s, loss = run.scalar("loss")
+    loss = loss[np.isfinite(loss)]
+    if len(loss) < 20:
+        return None
+    head = float(np.median(loss[:5]))
+    tail = float(np.median(loss[-max(5, len(loss) // 5) :]))
+    if not (head > 1.0 and tail < 0.05):
+        return None
+    return Finding(
+        "unshifted_labels",
+        "warning",
+        f"Labels equal the inputs and the loss fell from {_fmt(head)} to {_fmt(tail)}",
+        summary="Next-token prediction compares the output at position t with the token at t+1. Here labels match "
+        "input_ids position by position and the loss went to about zero: the model is probably learning to copy "
+        "its input.",
+        step=int(s[0]),
+        evidence={"same_as_input": float(np.median(same)), "loss_start": head, "loss_end": tail},
+        causes=[
+            "A custom model computes the loss on logits and labels without shifting them",
+            "Labels shifted twice, or not at all, in a custom collator",
+        ],
+        fixes=[
+            "Compare logits[:, :-1] with labels[:, 1:]",
+            "Hugging Face *ForCausalLM models shift internally: pass labels = input_ids unshifted",
+        ],
+        confidence="medium",
+        stat="loss",
     )
 
 

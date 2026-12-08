@@ -22,7 +22,7 @@ with inspect(model, optimizer=opt):
 
 **Status: pre-release.** Licensed under [Apache-2.0](https://github.com/Marioiubas/NeuralSurgeon/blob/main/LICENSE). No version is on PyPI yet; release candidates go to TestPyPI first. Until 0.1.0 is out, install from a clone.
 
-- **Core:** recording, 19 detectors, the CLI and `check`, the local UI, the black box, snapshots, time travel (exact replay, bisect to the first bad step), checkpoint diff, and Lightning / Hugging Face integrations.
+- **Core:** recording, 23 detectors, the CLI and `check`, the local UI, the black box, snapshots, time travel (exact replay, bisect to the first bad step), checkpoint diff, and Lightning / Hugging Face integrations.
 - **Experimental, with no stability promise yet:** live surgery, `experiment()`, DDP recording, the memory forecast, and surgery through MCP.
 
 See [docs/ROADMAP.md](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/ROADMAP.md) for what comes next.
@@ -70,6 +70,10 @@ Supported: Python 3.10–3.13, torch 2.1 or newer, NumPy 1.24+, pyarrow 14+. CI 
 | `input_scale` | Inputs that aren't normalized |
 | `activation_growth` | Hidden activations growing by orders of magnitude during training (experimental: no zoo case yet, see below) |
 | `precision_headroom` | fp16/fp8 tensors approaching the dtype's maximum |
+| `amp_scale` | A GradScaler whose loss scale stays below 1 (gradients overflow float16 even unscaled) or that keeps skipping steps |
+| `ignored_labels` | Nearly every target label is `ignore_index` (-100): a masking bug leaves almost nothing to learn from |
+| `padding_in_loss` | One token (usually padding) dominates the targets and nothing is ignored: the model is trained to predict padding |
+| `unshifted_labels` | Labels equal the inputs at the same positions and the loss collapses to ~0: the model copies its input instead of predicting the next token |
 | `memory_pressure` | GPU memory peak above 90% of the device, with the breakdown of where it goes |
 | `rank_desync` | DDP replicas whose gradients or weights differ: gradients not averaged, or ranks out of sync (experimental) |
 
@@ -117,10 +121,17 @@ PASS  healthy_tiny_decoder       expected=nothing                    clean
 PASS  saturated_tanh             expected=saturation                 caught
 PASS  adam_eps_too_large         expected=adam_eps                   caught
 PASS  unnormalized_inputs        expected=input_scale                caught (info)
+PASS  healthy_hf_lm              expected=nothing                    clean
+PASS  labels_not_shifted         expected=unshifted_labels           caught
+PASS  padding_not_masked         expected=padding_in_loss            caught
+PASS  healthy_padding_masked     expected=nothing                    clean
+PASS  labels_all_masked          expected=ignored_labels             caught
+PASS  healthy_amp                expected=nothing                    clean
+PASS  amp_huge_loss_weight       expected=amp_scale                  caught
 
-bugs caught as the top finding, no unexplained warnings: 15/15
-healthy controls with no warnings: 9/9
-24/24 passed under strict scoring
+bugs caught as the top finding, no unexplained warnings: 19/19
+healthy controls with no warnings: 12/12
+31/31 passed under strict scoring
 ```
 
 When a pattern is intended, declare it: `inspect(..., expect=["repeated_batch"])` (for example, when overfitting one batch on purpose) reports that detector's findings as info, marked "(expected)", instead of warnings. The zoo is small and synthetic: passing it shows the detectors work on clear cases, not that they have no false positives on real models.
@@ -452,6 +463,8 @@ run.hist("blocks.3.mlp", step=500)
 - Steps are detected from `optimizer.step()`. Without an `optimizer` argument, any optimizer that owns the model's parameters is picked up.
 - For inference, call `ns.step()` yourself.
 - Gradient accumulation is handled: the micro-batches of one step are combined exactly.
+- **Labels:** when the model's forward gets `labels=` (the Hugging Face convention, with `input_ids=`), the session records, on recording steps, the share of labels equal to -100, the most common label and its share, and how often labels equal the inputs. Loops that pass targets to the loss instead can call `ns.log_labels(y)` (or `ns.log_labels(labels, input_ids=ids, ignore_index=pad)`). These feed `ignored_labels`, `padding_in_loss` and `unshifted_labels`; no host synchronization is added.
+- **Mixed precision:** pass the GradScaler, `inspect(..., state={"scaler": scaler})`, or `session.add_state(scaler=scaler)` when it is created later. The session then records the loss itself rather than `loss x scale`, records the scale and each skipped step as its own step, does not report the inf/NaN gradients a skipped step is expected to have, and does not flag scaled gradients near the float16 limit (that is the scaler's job; `amp_scale` reports when it fails). Without it, a skipped step merges into the next one and the recorded loss is the scaled one.
 - **Memory for update statistics:** on a step that records updates (every 10th step in `standard`), the session copies every parameter before `optimizer.step()` and frees the copy right after, so that step's peak memory grows by the size of the parameters (the same device and dtype; `benchmarks/overhead.py` reports it). If that does not fit, leave `"update"` out of `capture=`; the `update_ratio` detector then has nothing to read, and everything else is unaffected.
 
 ## How it works

@@ -335,6 +335,10 @@ class Session:
         for k, obj in self.extra_state.items():
             if not (hasattr(obj, "state_dict") and hasattr(obj, "load_state_dict")):
                 raise TypeError(f"state[{k!r}] needs state_dict() and load_state_dict()")
+        # AMP loss scalers passed in state=: their update() ends steps the scaler skipped
+        self._scalers = [o for o in self.extra_state.values() if _is_grad_scaler(o)]
+        self._amp_stepped = False  # an optimizer step ran since the last scaler.update()
+        self._amp_skipping = False  # ending a step the scaler skipped (inf/NaN gradients expected)
         self.flush_every = flush_every
         self.stop_raises = stop_raises
         self.surgeon: Surgeon | None = None
@@ -369,6 +373,8 @@ class Session:
         self._fwd_order["<input>"] = -1
         outer = self._outer
         self._handles.append(outer.register_forward_pre_hook(self._root_pre_hook, with_kwargs=True))
+        for sc in self._scalers:
+            self._handles.append(_wrap_scaler_update(sc, self))
         self._handles.append(outer.register_forward_hook(self._root_fwd_hook))
 
         # Probe parameters for the "gradients not cleared" check. Tensor hooks
@@ -480,6 +486,7 @@ class Session:
             ),
             "exact_nonfinite": self.exact_nonfinite,
             "memory_every": self.memory_every,
+            "grad_scaler": bool(self._scalers),
             "pid": os.getpid(),
             "dropped_records": dict(self._writer.dropped) if self._writer is not None else None,
         }
@@ -497,6 +504,20 @@ class Session:
             pass
 
     # ----------------------------------------------------------- public api
+    def add_state(self, **state: Any) -> None:
+        """Register more stateful objects (``state_dict()`` / ``load_state_dict()``),
+        as ``state=`` does: saved with snapshots, and an AMP ``GradScaler`` is
+        tracked (loss scale, skipped steps, the unscaled loss). For objects
+        created after the session started."""
+        for k, obj in state.items():
+            if not (hasattr(obj, "state_dict") and hasattr(obj, "load_state_dict")):
+                raise TypeError(f"state[{k!r}] needs state_dict() and load_state_dict()")
+            self.extra_state[k] = obj
+            if _is_grad_scaler(obj) and obj not in self._scalers:
+                self._scalers.append(obj)
+                if self._writer is not None and not self._closed:
+                    self._handles.append(_wrap_scaler_update(obj, self))
+
     def log(self, **values: float | torch.Tensor) -> None:
         """Log scalar values (loss, accuracy, ...) for the current step."""
         for k, v in values.items():
@@ -804,7 +825,64 @@ class Session:
             self._mem_finish()
         self._hook_time += time.perf_counter() - t0
         if primary:
+            self._amp_stepped = True
             self._end_step()
+
+    def _after_scaler_update(self, scaler) -> None:
+        """Called after GradScaler.update(): record the scale, and end a skipped step.
+
+        GradScaler.step() does not call optimizer.step() when it finds inf/NaN
+        gradients, so without this a skipped step would merge into the next one.
+        """
+        if self._closed or self._writer is None:
+            return
+        skipped = not self._amp_stepped
+        self._amp_stepped = False
+        if skipped:
+            if not (self._pending or self._bwd_loss is not None or self._scalars_pending):
+                return  # update() without any backward since the last step: nothing to end
+            self._scalars_pending["amp/skipped"] = 1.0
+            self._amp_skipping = True
+            try:
+                self._end_step()
+            finally:
+                self._amp_skipping = False
+        else:
+            self._writer.add_scalar(self.step_idx - 1, "amp/skipped", 0.0)
+        step = self.step_idx - 1
+        if skipped or step % self.stats_every == 0:
+            with contextlib.suppress(Exception):
+                self._writer.add_scalar(step, "amp/scale", float(scaler.get_scale()))
+
+    def log_labels(self, labels: torch.Tensor, input_ids: torch.Tensor | None = None, ignore_index: int = -100) -> None:
+        """Record statistics of this step's target labels (on recording steps).
+
+        Called automatically when the model's forward gets ``labels=`` (the
+        Hugging Face convention, with ``input_ids=`` when present); call it
+        yourself in loops that pass targets to the loss instead. Recorded:
+        the share of labels equal to ``ignore_index``, the share and value of
+        the most common other label, and how often labels equal ``input_ids``
+        at the same position. No host synchronization.
+        """
+        if not self._recording() or not isinstance(labels, torch.Tensor):
+            return
+        if labels.is_floating_point() or labels.is_complex() or labels.numel() == 0:
+            return
+        with torch.no_grad():
+            lab = labels.detach().reshape(-1)
+            ign = lab == ignore_index
+            valid = (~ign).sum().clamp_min(1)
+            p = self._scalars_pending
+            p["labels/ignored"] = ign.float().mean()
+            p["labels/sequence"] = float(labels.dim() >= 2 and labels.shape[-1] > 1)  # token labels, not one per sample
+            # mode over the non-ignored labels: ignored ones become unique values, never the mode
+            uniq = -(2**31) + torch.arange(lab.numel(), device=lab.device, dtype=lab.dtype)
+            top = torch.mode(torch.where(ign, uniq, lab)).values
+            p["labels/top_share"] = ((lab == top) & ~ign).sum() / valid
+            p["labels/top_value"] = top
+            if isinstance(input_ids, torch.Tensor) and input_ids.shape == labels.shape:
+                same = (lab == input_ids.detach().reshape(-1)) & ~ign
+                p["labels/same_as_input"] = same.sum() / valid
 
     def _end_step(self) -> None:
         t0 = time.perf_counter()
@@ -830,8 +908,7 @@ class Session:
             if "loss" not in self._scalars_pending:
                 self._scalars_pending["loss"] = self._bwd_loss[0] / self._bwd_loss[1]
             self._bwd_loss = None
-        for k, v in self._scalars_pending.items():
-            val = float(v.float().cpu()) if isinstance(v, torch.Tensor) else float(v)
+        for k, val in _scalars_to_host(self._scalars_pending).items():
             w.add_scalar(step, k, val)
         loss = self._scalars_pending.get("loss")
         self._pending.clear()
@@ -867,7 +944,7 @@ class Session:
             raise _MaxStepsReached()
 
     def _check_nonfinite(self, step: int, ids: list[int], vals: np.ndarray) -> None:
-        if self._seen_nonfinite:
+        if self._seen_nonfinite or self._amp_skipping:  # the scaler found inf/NaN gradients: expected
             return
         bad = np.nonzero(vals[:, S.IDX["frac_nonfinite"]] > 0)[0]
         if len(bad) == 0:
@@ -920,6 +997,12 @@ class Session:
         if self._loss_kind is None and tensor.grad_fn is not None and self.step_idx < 5:
             self._loss_kind = _loss_kind(tensor)
         v = tensor.detach().float().reshape(())
+        for sc in self._scalers:
+            # under a GradScaler, backward() gets scaler.scale(loss): record the loss itself
+            scale = getattr(sc, "_scale", None)
+            if isinstance(scale, torch.Tensor) and sc.is_enabled():
+                v = v / scale.to(v.device).reshape(())
+            break
         acc = self._bwd_loss
         self._bwd_loss = (v, 1) if acc is None else (acc[0] + v, acc[1] + 1)
 
@@ -991,6 +1074,8 @@ class Session:
             # step). Version counters tell, at dump time, whether a tensor was modified
             # in place after the forward pass (reused input buffers).
             self._blackbox.append((self.step_idx, args, kwargs, _versions((args, kwargs))))
+        if kwargs and isinstance(kwargs.get("labels"), torch.Tensor):
+            self.log_labels(kwargs["labels"], kwargs.get("input_ids"))
         if "act" not in self.capture or not self._recording():
             return None
         x = _first_tensor(args) if args else None
@@ -1158,6 +1243,58 @@ def inspect(
         raise
     finally:
         s.close(exc)
+
+
+def _scalars_to_host(pending: dict[str, Any]) -> dict[str, float]:
+    """Scalar values as floats, with one device->host copy per device instead of one per value."""
+    out: dict[str, float] = {}
+    by_dev: dict[Any, list[tuple[str, torch.Tensor]]] = {}
+    for k, v in pending.items():
+        if isinstance(v, torch.Tensor) and v.numel() == 1:
+            by_dev.setdefault(v.device, []).append((k, v))
+        else:
+            out[k] = float(v.float().cpu()) if isinstance(v, torch.Tensor) else float(v)
+    for items in by_dev.values():
+        host = torch.stack([v.detach().reshape(()).double() for _, v in items]).cpu().tolist()
+        out.update({k: float(x) for (k, _), x in zip(items, host)})
+    return {k: out[k] for k in pending}  # keep the caller's order
+
+
+def _is_grad_scaler(obj: Any) -> bool:
+    return type(obj).__name__ == "GradScaler" and callable(getattr(obj, "update", None)) and hasattr(obj, "get_scale")
+
+
+class _ScalerHandle:
+    """Removes the update() wrapper again (a hook-handle lookalike for Session._handles)."""
+
+    def __init__(self, scaler: Any, wrapper: Any):
+        self.scaler, self.wrapper = scaler, wrapper
+
+    def remove(self) -> None:
+        if self.scaler.__dict__.get("update") is self.wrapper:
+            del self.scaler.update
+
+
+def _wrap_scaler_update(scaler: Any, session: Session) -> _ScalerHandle:
+    orig = scaler.update
+    ref = weakref.ref(session)
+
+    def update(*args: Any, **kwargs: Any) -> Any:
+        out = orig(*args, **kwargs)
+        s = ref()
+        if s is not None:
+            s._after_scaler_update(scaler)
+        return out
+
+    scaler.update = update
+    return _ScalerHandle(scaler, update)
+
+
+def log_labels(labels: torch.Tensor, input_ids: torch.Tensor | None = None, ignore_index: int = -100) -> None:
+    """Record target-label statistics in the active session (see `Session.log_labels`)."""
+    s = current()
+    if s is not None:
+        s.log_labels(labels, input_ids, ignore_index)
 
 
 def log(**values: float | torch.Tensor) -> None:

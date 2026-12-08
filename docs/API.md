@@ -47,6 +47,13 @@ Remove hooks, flush data, write meta.json and run the analysis.
 
 Idempotent. `exc` records why training stopped, if it crashed.
 
+#### `.add_state(**state: 'Any') -> 'None'`
+
+Register more stateful objects (``state_dict()`` / ``load_state_dict()``),
+as ``state=`` does: saved with snapshots, and an AMP ``GradScaler`` is
+tracked (loss scale, skipped steps, the unscaled loss). For objects
+created after the session started.
+
 #### `.log(**values: 'float | torch.Tensor') -> 'None'`
 
 Log scalar values (loss, accuracy, ...) for the current step.
@@ -73,6 +80,17 @@ before `start` or after `close`. ``step`` defaults to the current step.
 #### `.flush() -> 'None'`
 
 Hand everything recorded so far to the writer thread.
+
+#### `.log_labels(labels: 'torch.Tensor', input_ids: 'torch.Tensor | None' = None, ignore_index: 'int' = -100) -> 'None'`
+
+Record statistics of this step's target labels (on recording steps).
+
+Called automatically when the model's forward gets ``labels=`` (the
+Hugging Face convention, with ``input_ids=`` when present); call it
+yourself in loops that pass targets to the loss instead. Recorded:
+the share of labels equal to ``ignore_index``, the share and value of
+the most common other label, and how often labels equal ``input_ids``
+at the same position. No host synchronization.
 
 #### `.save_snapshot(step: 'int | None' = None) -> 'Path'`
 
@@ -163,9 +181,20 @@ Log-magnitude histograms of a tensor: `{"edges", "steps", "counts"}`.
 
 With `step`, only the last histogram recorded at or before that step is returned.
 
+#### `.amp_skipped_steps() -> 'np.ndarray'`
+
+Steps a GradScaler skipped because it found inf/NaN gradients.
+
+#### `.nonfinite_rows() -> 'np.ndarray'`
+
+Boolean mask of stat rows with NaN/Inf values that point to a problem.
+
+Gradients on steps a GradScaler skipped are left out: finding inf/NaN in
+scaled gradients and skipping the step is how loss scaling works.
+
 #### `.first_nonfinite_step() -> 'int | None'`
 
-First step with a NaN/Inf in any tensor or in the loss.
+First step with a NaN/Inf in any tensor or in the loss (see `nonfinite_rows`).
 
 #### `.until(step: 'int') -> 'Run'`
 

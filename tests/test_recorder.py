@@ -262,3 +262,93 @@ def test_update_copies_only_when_captured(runs, with_update):
         h.remove()
     assert held == ([4] * 3 if with_update else [0] * 3)
     assert not s._prev_params  # freed after each step
+
+
+def test_scalars_to_host_batches_and_keeps_order():
+    from neuralsurgeon.recorder import _scalars_to_host
+
+    out = _scalars_to_host({"b": torch.tensor(2.5), "a": 1, "c": torch.tensor([3], dtype=torch.int64)})
+    assert list(out) == ["b", "a", "c"] and out == {"b": 2.5, "a": 1.0, "c": 3.0}
+
+
+class _LabelModel(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.emb = nn.Embedding(10, 4)
+        self.head = nn.Linear(4, 10)
+
+    def forward(self, input_ids, labels=None):
+        logits = self.head(self.emb(input_ids))
+        return nn.functional.cross_entropy(logits.reshape(-1, 10), labels.reshape(-1), ignore_index=-100)
+
+
+def test_labels_recorded_from_forward_kwargs(runs):
+    m = _LabelModel()
+    opt = torch.optim.SGD(m.parameters(), 0.1)
+    ids = torch.tensor([[1, 2, 3, 0, 0, 0, 0, 0]] * 4)
+    labels = ids.masked_fill(ids == 0, -100)
+    labels[0, 0] = 7  # one label differs from its input
+    with ns.inspect(m, opt, runs_dir=runs, verbose=False, analyze=False, stats_every=2) as s:
+        for _ in range(4):
+            opt.zero_grad()
+            m(input_ids=ids, labels=labels).backward()
+            opt.step()
+    r = ns.open(s.path)
+    steps, ign = r.scalar("labels/ignored")
+    assert list(steps) == [0, 2]  # recording steps only
+    assert ign[0] == pytest.approx(20 / 32)
+    assert r.scalar("labels/top_share")[1][0] == pytest.approx(4 / 12)  # ignored labels never count as the mode
+    assert r.scalar("labels/same_as_input")[1][0] == pytest.approx(11 / 12)
+    assert r.scalar("labels/sequence")[1][0] == 1.0
+
+
+def test_log_labels_by_hand(runs):
+    m = nn.Linear(4, 3)
+    opt = torch.optim.SGD(m.parameters(), 0.1)
+    with ns.inspect(m, opt, runs_dir=runs, verbose=False, analyze=False) as s:
+        y = torch.tensor([2, 2, 2, 1])
+        opt.zero_grad()
+        nn.functional.cross_entropy(m(torch.randn(4, 4)), y).backward()
+        ns.log_labels(y)
+        opt.step()
+    r = ns.open(s.path)
+    assert r.scalar("labels/top_value")[1][0] == 2 and r.scalar("labels/top_share")[1][0] == 0.75
+    assert r.scalar("labels/sequence")[1][0] == 0.0  # one label per sample, not token labels
+
+
+def _cpu_grad_scaler():
+    try:
+        return torch.amp.GradScaler("cpu", init_scale=2.0**16, growth_interval=1000)
+    except Exception:
+        pytest.skip("no CPU GradScaler in this torch")
+
+
+@pytest.mark.parametrize("late", [False, True])
+def test_grad_scaler_skipped_steps_and_unscaled_loss(runs, late):
+    scaler = _cpu_grad_scaler()
+    m = nn.Linear(4, 1)
+    opt = torch.optim.SGD(m.parameters(), 0.01)
+    x = torch.randn(8, 4)
+    kw = {} if late else {"state": {"scaler": scaler}}
+    with ns.inspect(m, opt, runs_dir=runs, verbose=False, analyze=False, **kw) as s:
+        if late:
+            s.add_state(scaler=scaler)
+        seen = []
+        for i in range(6):
+            opt.zero_grad()
+            loss = m(x).pow(2).mean()
+            seen.append(float(loss))
+            if i == 1:
+                loss = loss * float("inf")  # the scaler skips this step
+            scaler.scale(loss).backward()
+            scaler.step(opt)
+            scaler.update()
+    assert "update" not in scaler.__dict__  # the wrapper is gone after close
+    r = ns.open(s.path)
+    assert r.num_steps == 6 and r.meta["grad_scaler"] is True
+    assert list(r.scalar("amp/skipped")[1]) == [0, 1, 0, 0, 0, 0]
+    assert r.scalar("amp/scale")[1][1] == 2.0**15  # halved after the skipped step
+    loss = r.scalar("loss")[1]
+    ok = [0, 2, 3, 4, 5]
+    assert np.allclose(loss[ok], np.array(seen)[ok], rtol=1e-5)  # the loss itself, not loss x scale
+    assert r.first_nonfinite_step() == 1  # an inf loss is a real problem and is still reported

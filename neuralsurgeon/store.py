@@ -492,10 +492,28 @@ class Run:
         counts = t.column("counts").take(pa.array(m)).to_pylist()
         return {"edges": hist_edges(), "steps": steps[m].tolist(), "counts": counts}
 
-    def first_nonfinite_step(self) -> int | None:
-        """First step with a NaN/Inf in any tensor or in the loss."""
-        cands = []
+    def amp_skipped_steps(self) -> np.ndarray:
+        """Steps a GradScaler skipped because it found inf/NaN gradients."""
+        s, v = self.scalar("amp/skipped")
+        return s[v > 0]
+
+    def nonfinite_rows(self) -> np.ndarray:
+        """Boolean mask of stat rows with NaN/Inf values that point to a problem.
+
+        Gradients on steps a GradScaler skipped are left out: finding inf/NaN in
+        scaled gradients and skipping the step is how loss scaling works.
+        """
         bad = self.stat_cols["frac_nonfinite"] > 0
+        skipped = self.amp_skipped_steps()
+        if len(skipped) and bad.any():
+            grad_ids = [t.id for t in self.tensors if t.kind in ("grad", "act_grad")]
+            bad &= ~(np.isin(self.steps_col, skipped) & np.isin(self.tensor_col, grad_ids))
+        return bad
+
+    def first_nonfinite_step(self) -> int | None:
+        """First step with a NaN/Inf in any tensor or in the loss (see `nonfinite_rows`)."""
+        cands = []
+        bad = self.nonfinite_rows()
         if bad.any():
             cands.append(int(np.min(self.steps_col[bad])))
         ls, lv = self.scalar("loss")

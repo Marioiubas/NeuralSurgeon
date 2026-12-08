@@ -10,7 +10,7 @@ from . import analysis, surgery
 from .analysis import Finding, analyze, detector
 from .diff import DiffReport, diff
 from .experiment import ExperimentResult, experiment
-from .recorder import NonFiniteError, Session, StopTraining, current, inspect, log, step
+from .recorder import NonFiniteError, Session, StopTraining, current, inspect, log, log_labels, step
 from .store import Run, UnsupportedFormatError, list_runs
 from .timetravel import BisectResult, Replay, ReplayMismatchError, VerifyResult
 
@@ -25,6 +25,7 @@ def open(path: str) -> Run:
 __all__ = [
     "inspect",
     "log",
+    "log_labels",
     "step",
     "current",
     "open",
