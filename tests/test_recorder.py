@@ -161,6 +161,7 @@ def test_halt_on_nonfinite(runs):
 
 
 def test_exception_still_writes_run(runs):
+    orig = torch.Tensor.backward
     m = nn.Linear(4, 1)
     opt = torch.optim.SGD(m.parameters(), 0.01)
     with pytest.raises(ValueError), ns.inspect(m, opt, run="boom", runs_dir=runs, verbose=False) as s:
@@ -169,6 +170,7 @@ def test_exception_still_writes_run(runs):
     meta = json.loads((s.path / "meta.json").read_text())
     assert meta["status"] == "error" and "user code failed" in meta["error"]
     assert ns.open(s.path).num_steps == 3
+    assert torch.Tensor.backward is orig  # the patch is undone even when user code raises
 
 
 def test_custom_detector(runs):
