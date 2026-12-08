@@ -326,7 +326,11 @@ def _read_parts(folder: Path) -> pa.Table | None:
 
 
 class Run:
-    """Read-only view of a run directory. Loads everything into numpy."""
+    """Read-only view of a run directory. Loads everything into numpy.
+
+    Stat rows are kept sorted by (tensor, step), with an offset per tensor, so
+    `series()` is a slice and does not scan the whole table.
+    """
 
     def __init__(self, path: str | os.PathLike):
         self.path = Path(path)
@@ -357,6 +361,11 @@ class Run:
             have = set(st.column_names)
             nan = np.full(st.num_rows, np.nan, np.float32)
             self.stat_cols = {n: st.column(n).to_numpy(zero_copy_only=False) if n in have else nan for n in STAT_NAMES}
+            order = np.lexsort((self.steps_col, self.tensor_col))  # stable: same-step rows keep write order
+            if np.any(order != np.arange(len(order))):
+                self.steps_col, self.tensor_col = self.steps_col[order], self.tensor_col[order]
+                self.stat_cols = {n: v[order] for n, v in self.stat_cols.items()}
+        self._index()
 
         sc = _read_parts(self.path / "scalars")
         self.scalars: dict[str, tuple[np.ndarray, np.ndarray]] = {}
@@ -385,6 +394,16 @@ class Run:
                     warnings.warn(f"{ev}: ignoring an incomplete last line", stacklevel=2)
 
         self._hist_table = None
+
+    def _index(self) -> None:
+        """Offsets of each tensor's rows in the (tensor, step)-sorted columns."""
+        n = max(len(self.tensors), int(np.max(self.tensor_col)) + 1 if len(self.tensor_col) else 0)
+        self._offsets = np.searchsorted(self.tensor_col, np.arange(n + 1))
+
+    def _rows(self, tid: int) -> slice:
+        if tid + 1 >= len(self._offsets):
+            return slice(0, 0)
+        return slice(int(self._offsets[tid]), int(self._offsets[tid + 1]))
 
     # -- basic accessors -----------------------------------------------------
     @property
@@ -427,12 +446,8 @@ class Run:
 
         `stat` is a name from `STAT_NAMES`, e.g. "rms" or "absmax".
         """
-        tid = self.tensor(tensor, kind).id
-        m = self.tensor_col == tid
-        steps = self.steps_col[m]
-        vals = self.stat_cols[stat][m]
-        order = np.argsort(steps, kind="stable")
-        return steps[order], vals[order]
+        rows = self._rows(self.tensor(tensor, kind).id)
+        return self.steps_col[rows].copy(), self.stat_cols[stat][rows].copy()
 
     def matrix(self, kind: str, stat: str) -> tuple[list[TensorInfo], np.ndarray, np.ndarray]:
         """(tensors, steps, values[tensor, step]) with NaN where not recorded."""
@@ -498,6 +513,7 @@ class Run:
         r.steps_col, r.tensor_col = self.steps_col[m], self.tensor_col[m]
         r.stat_cols = {k: v[m] for k, v in self.stat_cols.items()}
         r.scalars = {k: (s[s < step], v[s < step]) for k, (s, v) in self.scalars.items()}
+        r._index()  # masking keeps the (tensor, step) order
         return r
 
     def label(self, tensor: str | int) -> str:

@@ -1106,12 +1106,15 @@ _PRIORITY = {
 }
 
 
-def analyze(path: str | Path, write: bool = True) -> list[dict]:
+def analyze(path: str | Path | Run, write: bool = True) -> list[dict]:
     """Run every detector over a recorded run and return its findings, most severe first.
 
-    With `write`, the findings are also saved to the run's findings.json.
+    `path` is a run directory or an already opened `Run` (which is not
+    modified). With `write`, the findings are also saved to the run's
+    findings.json.
     """
-    full = Run(path)
+    full = path if isinstance(path, Run) else Run(path)
+    path = full.path
     bad = full.first_nonfinite_step()
     # Other detectors only look at the run before the first NaN/Inf: after it,
     # every statistic is garbage and would produce misleading findings.

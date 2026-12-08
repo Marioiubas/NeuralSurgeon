@@ -9,7 +9,7 @@ import torch
 from torch import nn
 
 import neuralsurgeon as ns
-from neuralsurgeon.store import FORMAT_VERSION, RunWriter, UnsupportedFormatError, atomic_write
+from neuralsurgeon.store import FORMAT_VERSION, Run, RunWriter, UnsupportedFormatError, atomic_write
 
 
 def _record(runs, steps=8, sched=False, **kw):
@@ -106,3 +106,87 @@ def test_writer_pending_bytes_returns_to_zero(tmp_path):
         w.end_step()
     w.close()
     assert w.pending_bytes == 0
+
+
+def _big_run(path, n_t=2000, n_s=300, parts=3):
+    """A synthetic run with n_t tensors x n_s steps, its parts written out of step order."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    from neuralsurgeon.store import FORMAT_VERSION, STAT_NAMES, _stats_schema
+
+    (path / "stats").mkdir(parents=True)
+    (path / "meta.json").write_text(json.dumps({"name": "big", "format_version": FORMAT_VERSION, "steps": n_s}))
+    kinds = ["grad", "weight", "act"]
+    (path / "tensors.json").write_text(
+        json.dumps(
+            [
+                dict(id=i, name=f"l{i // 3}", kind=kinds[i % 3], module=f"l{i // 3}", module_type="Lin", order=i // 3)
+                for i in range(n_t)
+            ]
+        )
+    )
+    rng = np.random.default_rng(0)
+    for p, steps in enumerate(np.array_split(np.arange(n_s), parts)):
+        st = np.repeat(steps, n_t).astype(np.int32)
+        te = np.tile(np.arange(n_t), len(steps)).astype(np.int32)
+        cols = {"step": st, "tensor": te, **{n: rng.random(len(st)).astype(np.float32) + 0.5 for n in STAT_NAMES}}
+        cols["frac_nonfinite"] = np.zeros(len(st), np.float32)
+        # later steps in lower-numbered files: the reader must not rely on file order
+        pq.write_table(pa.table(cols, schema=_stats_schema()), path / "stats" / f"part-{parts - 1 - p:05d}.parquet")
+    return path
+
+
+def test_large_run_series_is_indexed(tmp_path):
+    import time
+
+    run = Run(_big_run(tmp_path / "big"))
+    assert len(run.steps_col) == 2000 * 300
+    # same answer as a full scan, for a few tensors
+    for tid in (0, 1, 999, 1999):
+        m = run.tensor_col == tid
+        s, v = run.series(tid, "rms")
+        order = np.argsort(run.steps_col[m], kind="stable")
+        assert np.array_equal(s, run.steps_col[m][order]) and np.array_equal(v, run.stat_cols["rms"][m][order])
+        assert np.array_equal(s, np.arange(300))
+    s, v = run.series(5, "rms")
+    v[:] = -1  # callers get copies
+    assert run.series(5, "rms")[1].min() > 0
+    # every tensor's series: a slice each, not a scan of 600k rows each (a scan took ~0.6 s here)
+    t = time.perf_counter()
+    for tid in range(len(run.tensors)):
+        run.series(tid, "rms")
+    assert time.perf_counter() - t < 0.25
+    cut = run.until(100)
+    assert np.array_equal(cut.series(7, "rms")[0], np.arange(100))
+    assert np.array_equal(run.series(7, "rms")[0], np.arange(300))  # the original is untouched
+
+
+def test_analyze_takes_an_open_run(tmp_path):
+    from neuralsurgeon.analysis import analyze
+
+    path = _big_run(tmp_path / "big", n_t=30, n_s=60, parts=2)
+    run = Run(path)
+    before = run.steps_col.copy()
+    assert analyze(run, write=False) == analyze(path, write=False)
+    assert np.array_equal(run.steps_col, before)
+    analyze(run)  # write=True writes next to the run
+    assert (path / "findings.json").exists()
+
+
+def test_live_findings_reuse_cached_run_and_debounce(tmp_path, monkeypatch):
+    from neuralsurgeon import analysis, server
+
+    path = _big_run(tmp_path / "live", n_t=30, n_s=60, parts=2)
+    calls = []
+    monkeypatch.setattr(analysis, "analyze", lambda r, write=True: calls.append(r) or [])
+    app = server.App(tmp_path)
+    r1, r2 = Run(path), Run(path)
+    app._live_findings(r1)
+    assert calls == [r1]  # the open Run, not a path to re-read
+    app._live_findings(r1)
+    app._live_findings(r2)  # new data within the debounce window: cached findings
+    assert calls == [r1]
+    monkeypatch.setattr(server.App, "LIVE_FINDINGS_EVERY", 0.0)
+    app._live_findings(r2)
+    assert calls == [r1, r2]

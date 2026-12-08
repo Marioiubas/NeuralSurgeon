@@ -128,6 +128,9 @@ ns.Run(path: 'str | os.PathLike')
 
 Read-only view of a run directory. Loads everything into numpy.
 
+Stat rows are kept sorted by (tensor, step), with an offset per tensor, so
+`series()` is a slice and does not scan the whole table.
+
 #### `.tensor(name_or_id: 'str | int', kind: 'str | None' = None) -> 'TensorInfo'`
 
 Look up a tensor by id or name.
@@ -221,12 +224,14 @@ Includes ranks of distributed runs and replays.
 ### `ns.analyze`
 
 ```python
-ns.analyze(path: 'str | Path', write: 'bool' = True) -> 'list[dict]'
+ns.analyze(path: 'str | Path | Run', write: 'bool' = True) -> 'list[dict]'
 ```
 
 Run every detector over a recorded run and return its findings, most severe first.
 
-With `write`, the findings are also saved to the run's findings.json.
+`path` is a run directory or an already opened `Run` (which is not
+modified). With `write`, the findings are also saved to the run's
+findings.json.
 
 ### `ns.detector`
 

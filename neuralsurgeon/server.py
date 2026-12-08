@@ -10,6 +10,7 @@ import mimetypes
 import os
 import secrets
 import threading
+import time
 import webbrowser
 from http import HTTPStatus
 from http.cookies import SimpleCookie
@@ -85,7 +86,7 @@ class App:
     def __init__(self, root: str | Path):
         self.root = Path(root).resolve()
         self.cache = _Cache()
-        self._findings: dict[str, tuple[Run, list[dict]]] = {}
+        self._findings: dict[str, tuple[Run, list[dict], float]] = {}
 
     def _run_path(self, rid: str) -> Path:
         p = (self.root / rid).resolve() if rid not in ("", ".") else self.root
@@ -161,19 +162,23 @@ class App:
             "parent": self._rid(r.path.parent.parent) if r.path.parent.name == "replays" else None,
         }
 
+    # A live run's data changes every few seconds and the UI polls; recompute
+    # findings at most this often, on the Run the cache already holds.
+    LIVE_FINDINGS_EVERY = 5.0
+
     def _live_findings(self, r: Run) -> list[dict]:
-        """Detectors on a running run, recomputed when new data arrives."""
+        """Detectors on a running run, recomputed when new data arrives (debounced)."""
         from .analysis import analyze
 
         key = str(r.path)
         hit = self._findings.get(key)
-        if hit is not None and hit[0] is r:
+        if hit is not None and (hit[0] is r or time.monotonic() - hit[2] < self.LIVE_FINDINGS_EVERY):
             return hit[1]
         try:
-            out = analyze(r.path, write=False)
+            out = analyze(r, write=False)
         except Exception:
             out = []
-        self._findings[key] = (r, out)
+        self._findings[key] = (r, out, time.monotonic())
         return out
 
     def _rid(self, p: Path) -> str:
