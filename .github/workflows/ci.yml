@@ -67,7 +67,7 @@ jobs:
       - name: Install
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -e ".[dev,lightning,huggingface]"
+          pip install -e ".[dev,lightning,huggingface,finetune]"
       - name: Tests (with coverage, subprocesses included)
         run: |
           coverage run -m pytest -q
