@@ -1,0 +1,2257 @@
+{
+ "arm": "agent",
+ "settings": {
+  "arm": "agent",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "data": "<work>/nsdata",
+  "out": "<work>/nsA-smol",
+  "runs": null,
+  "steps": 120,
+  "lr": 0.0002,
+  "batch": 4,
+  "max_length": 256,
+  "fault_step": 30,
+  "fault_factor": 50.0,
+  "policy_scale": 0.1,
+  "watch_every": 5,
+  "review_timeout": 1800.0,
+  "seed": 0,
+  "eval_limit": null,
+  "dtype": "fp32",
+  "tag": ""
+ },
+ "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+ "base_id": "bm_404b974c12c74a53",
+ "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+ "datasets": {
+  "train": {
+   "rows": 400,
+   "file": "train.jsonl",
+   "dataset_id": "ds_82c4335b913a8109"
+  },
+  "validation": {
+   "rows": 60,
+   "file": "validation.jsonl",
+   "dataset_id": "ds_36154243f9425325"
+  },
+  "test": {
+   "rows": 80,
+   "file": "test.jsonl",
+   "dataset_id": "ds_be1872e442fe9b60"
+  }
+ },
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.26.0",
+  "neuralsurgeon": "0.1.0.dev0"
+ },
+ "run_path": "<work>/nsA-smol/runs/agent",
+ "adapter_dir": "<work>/nsA-smol/runs/agent/adapter",
+ "steps": 120,
+ "train_loss_tail": 0.017551036939645808,
+ "eval_loss_final": 0.016669772624611584,
+ "best_eval_loss": 0.016669772624611584,
+ "stopped_reason": null,
+ "curves": {
+  "loss": [
+   [
+    0,
+    0.6420614123344421
+   ],
+   [
+    1,
+    0.4215236008167267
+   ],
+   [
+    2,
+    0.43874648213386536
+   ],
+   [
+    3,
+    0.3796265721321106
+   ],
+   [
+    4,
+    0.32945385575294495
+   ],
+   [
+    5,
+    0.4258311092853546
+   ],
+   [
+    6,
+    0.35749512910842896
+   ],
+   [
+    7,
+    0.4218009412288666
+   ],
+   [
+    8,
+    0.5024781227111816
+   ],
+   [
+    9,
+    0.3329561948776245
+   ],
+   [
+    10,
+    0.34691253304481506
+   ],
+   [
+    11,
+    0.3912043273448944
+   ],
+   [
+    12,
+    0.3089691400527954
+   ],
+   [
+    13,
+    0.3482570946216583
+   ],
+   [
+    14,
+    0.3143405020236969
+   ],
+   [
+    15,
+    0.31159213185310364
+   ],
+   [
+    16,
+    0.2872675061225891
+   ],
+   [
+    17,
+    0.2799531817436218
+   ],
+   [
+    18,
+    0.33692383766174316
+   ],
+   [
+    19,
+    0.2525017559528351
+   ],
+   [
+    20,
+    0.25164392590522766
+   ],
+   [
+    21,
+    0.2852528691291809
+   ],
+   [
+    22,
+    0.2055729329586029
+   ],
+   [
+    23,
+    0.16575968265533447
+   ],
+   [
+    24,
+    0.28912100195884705
+   ],
+   [
+    25,
+    0.22583229839801788
+   ],
+   [
+    26,
+    0.3373359441757202
+   ],
+   [
+    27,
+    0.22107845544815063
+   ],
+   [
+    28,
+    0.16222074627876282
+   ],
+   [
+    29,
+    0.18322333693504333
+   ],
+   [
+    30,
+    0.16011720895767212
+   ],
+   [
+    31,
+    0.2660441994667053
+   ],
+   [
+    32,
+    0.21466487646102905
+   ],
+   [
+    33,
+    0.28768283128738403
+   ],
+   [
+    34,
+    0.22042614221572876
+   ],
+   [
+    35,
+    0.310123085975647
+   ],
+   [
+    36,
+    0.19820810854434967
+   ],
+   [
+    37,
+    0.0691697746515274
+   ],
+   [
+    38,
+    0.1559615433216095
+   ],
+   [
+    39,
+    0.1323513239622116
+   ],
+   [
+    40,
+    0.1268935352563858
+   ],
+   [
+    41,
+    0.09535018354654312
+   ],
+   [
+    42,
+    0.05926063284277916
+   ],
+   [
+    43,
+    0.05885227397084236
+   ],
+   [
+    44,
+    0.055490653961896896
+   ],
+   [
+    45,
+    0.029502317309379578
+   ],
+   [
+    46,
+    0.08475527167320251
+   ],
+   [
+    47,
+    0.062403641641139984
+   ],
+   [
+    48,
+    0.09048653393983841
+   ],
+   [
+    49,
+    0.08574079722166061
+   ],
+   [
+    50,
+    0.08014682680368423
+   ],
+   [
+    51,
+    0.08981508761644363
+   ],
+   [
+    52,
+    0.09010051935911179
+   ],
+   [
+    53,
+    0.1331256628036499
+   ],
+   [
+    54,
+    0.08123588562011719
+   ],
+   [
+    55,
+    0.06581071019172668
+   ],
+   [
+    56,
+    0.050547756254673004
+   ],
+   [
+    57,
+    0.029029611498117447
+   ],
+   [
+    58,
+    0.051416173577308655
+   ],
+   [
+    59,
+    0.07903266698122025
+   ],
+   [
+    60,
+    0.06247704476118088
+   ],
+   [
+    61,
+    0.05290796607732773
+   ],
+   [
+    62,
+    0.04385579749941826
+   ],
+   [
+    63,
+    0.05072689428925514
+   ],
+   [
+    64,
+    0.0346364751458168
+   ],
+   [
+    65,
+    0.0926530584692955
+   ],
+   [
+    66,
+    0.03615007922053337
+   ],
+   [
+    67,
+    0.039853714406490326
+   ],
+   [
+    68,
+    0.03148466721177101
+   ],
+   [
+    69,
+    0.02683207020163536
+   ],
+   [
+    70,
+    0.03398549184203148
+   ],
+   [
+    71,
+    0.04353424534201622
+   ],
+   [
+    72,
+    0.03139963001012802
+   ],
+   [
+    73,
+    0.06112125143408775
+   ],
+   [
+    74,
+    0.03823916241526604
+   ],
+   [
+    75,
+    0.02903672680258751
+   ],
+   [
+    76,
+    0.03051156736910343
+   ],
+   [
+    77,
+    0.024825043976306915
+   ],
+   [
+    78,
+    0.028361862525343895
+   ],
+   [
+    79,
+    0.02033846825361252
+   ],
+   [
+    80,
+    0.03364815190434456
+   ],
+   [
+    81,
+    0.036474958062171936
+   ],
+   [
+    82,
+    0.030110402032732964
+   ],
+   [
+    83,
+    0.015348798595368862
+   ],
+   [
+    84,
+    0.02085011638700962
+   ],
+   [
+    85,
+    0.02171294204890728
+   ],
+   [
+    86,
+    0.016776179894804955
+   ],
+   [
+    87,
+    0.025703854858875275
+   ],
+   [
+    88,
+    0.04825088754296303
+   ],
+   [
+    89,
+    0.024615123867988586
+   ],
+   [
+    90,
+    0.01758899725973606
+   ],
+   [
+    91,
+    0.020118827000260353
+   ],
+   [
+    92,
+    0.03298555687069893
+   ],
+   [
+    93,
+    0.03269101679325104
+   ],
+   [
+    94,
+    0.011358186602592468
+   ],
+   [
+    95,
+    0.020923621952533722
+   ],
+   [
+    96,
+    0.01716785505414009
+   ],
+   [
+    97,
+    0.020448889583349228
+   ],
+   [
+    98,
+    0.025391241535544395
+   ],
+   [
+    99,
+    0.02920290268957615
+   ],
+   [
+    100,
+    0.010776061564683914
+   ],
+   [
+    101,
+    0.02701026014983654
+   ],
+   [
+    102,
+    0.014297167770564556
+   ],
+   [
+    103,
+    0.03402894735336304
+   ],
+   [
+    104,
+    0.01715530827641487
+   ],
+   [
+    105,
+    0.020961944013834
+   ],
+   [
+    106,
+    0.023626651614904404
+   ],
+   [
+    107,
+    0.01501045934855938
+   ],
+   [
+    108,
+    0.011346960440278053
+   ],
+   [
+    109,
+    0.025674903765320778
+   ],
+   [
+    110,
+    0.014102006331086159
+   ],
+   [
+    111,
+    0.01229993999004364
+   ],
+   [
+    112,
+    0.03178156539797783
+   ],
+   [
+    113,
+    0.01839102990925312
+   ],
+   [
+    114,
+    0.023464681580662727
+   ],
+   [
+    115,
+    0.02380642481148243
+   ],
+   [
+    116,
+    0.018984876573085785
+   ],
+   [
+    117,
+    0.00867303553968668
+   ],
+   [
+    118,
+    0.01123898196965456
+   ],
+   [
+    119,
+    0.010848036967217922
+   ]
+  ],
+  "lr": [
+   [
+    0,
+    0.0002
+   ],
+   [
+    1,
+    0.0002
+   ],
+   [
+    2,
+    0.0002
+   ],
+   [
+    3,
+    0.0002
+   ],
+   [
+    4,
+    0.0002
+   ],
+   [
+    5,
+    0.0002
+   ],
+   [
+    6,
+    0.0002
+   ],
+   [
+    7,
+    0.0002
+   ],
+   [
+    8,
+    0.0002
+   ],
+   [
+    9,
+    0.0002
+   ],
+   [
+    10,
+    0.0002
+   ],
+   [
+    11,
+    0.0002
+   ],
+   [
+    12,
+    0.0002
+   ],
+   [
+    13,
+    0.0002
+   ],
+   [
+    14,
+    0.0002
+   ],
+   [
+    15,
+    0.0002
+   ],
+   [
+    16,
+    0.0002
+   ],
+   [
+    17,
+    0.0002
+   ],
+   [
+    18,
+    0.0002
+   ],
+   [
+    19,
+    0.0002
+   ],
+   [
+    20,
+    0.0002
+   ],
+   [
+    21,
+    0.0002
+   ],
+   [
+    22,
+    0.0002
+   ],
+   [
+    23,
+    0.0002
+   ],
+   [
+    24,
+    0.0002
+   ],
+   [
+    25,
+    0.0002
+   ],
+   [
+    26,
+    0.0002
+   ],
+   [
+    27,
+    0.0002
+   ],
+   [
+    28,
+    0.0002
+   ],
+   [
+    29,
+    0.0002
+   ],
+   [
+    30,
+    0.01
+   ],
+   [
+    31,
+    0.00020000000000000004
+   ],
+   [
+    32,
+    0.00020000000000000004
+   ],
+   [
+    33,
+    0.00020000000000000004
+   ],
+   [
+    34,
+    0.00020000000000000004
+   ],
+   [
+    35,
+    0.00020000000000000004
+   ],
+   [
+    36,
+    0.00020000000000000004
+   ],
+   [
+    37,
+    0.00020000000000000004
+   ],
+   [
+    38,
+    0.00020000000000000004
+   ],
+   [
+    39,
+    0.00020000000000000004
+   ],
+   [
+    40,
+    0.00020000000000000004
+   ],
+   [
+    41,
+    0.00020000000000000004
+   ],
+   [
+    42,
+    0.00020000000000000004
+   ],
+   [
+    43,
+    0.00020000000000000004
+   ],
+   [
+    44,
+    0.00020000000000000004
+   ],
+   [
+    45,
+    0.00020000000000000004
+   ],
+   [
+    46,
+    0.00020000000000000004
+   ],
+   [
+    47,
+    0.00020000000000000004
+   ],
+   [
+    48,
+    0.00020000000000000004
+   ],
+   [
+    49,
+    0.00020000000000000004
+   ],
+   [
+    50,
+    0.00020000000000000004
+   ],
+   [
+    51,
+    0.00020000000000000004
+   ],
+   [
+    52,
+    0.00020000000000000004
+   ],
+   [
+    53,
+    0.00020000000000000004
+   ],
+   [
+    54,
+    0.00020000000000000004
+   ],
+   [
+    55,
+    0.00020000000000000004
+   ],
+   [
+    56,
+    0.00020000000000000004
+   ],
+   [
+    57,
+    0.00020000000000000004
+   ],
+   [
+    58,
+    0.00020000000000000004
+   ],
+   [
+    59,
+    0.00020000000000000004
+   ],
+   [
+    60,
+    0.00020000000000000004
+   ],
+   [
+    61,
+    0.00020000000000000004
+   ],
+   [
+    62,
+    0.00020000000000000004
+   ],
+   [
+    63,
+    0.00020000000000000004
+   ],
+   [
+    64,
+    0.00020000000000000004
+   ],
+   [
+    65,
+    0.00020000000000000004
+   ],
+   [
+    66,
+    0.00020000000000000004
+   ],
+   [
+    67,
+    0.00020000000000000004
+   ],
+   [
+    68,
+    0.00020000000000000004
+   ],
+   [
+    69,
+    0.00020000000000000004
+   ],
+   [
+    70,
+    0.00020000000000000004
+   ],
+   [
+    71,
+    0.00020000000000000004
+   ],
+   [
+    72,
+    0.00020000000000000004
+   ],
+   [
+    73,
+    0.00020000000000000004
+   ],
+   [
+    74,
+    0.00020000000000000004
+   ],
+   [
+    75,
+    0.00020000000000000004
+   ],
+   [
+    76,
+    0.00020000000000000004
+   ],
+   [
+    77,
+    0.00020000000000000004
+   ],
+   [
+    78,
+    0.00020000000000000004
+   ],
+   [
+    79,
+    0.00020000000000000004
+   ],
+   [
+    80,
+    0.00020000000000000004
+   ],
+   [
+    81,
+    0.00020000000000000004
+   ],
+   [
+    82,
+    0.00020000000000000004
+   ],
+   [
+    83,
+    0.00020000000000000004
+   ],
+   [
+    84,
+    0.00020000000000000004
+   ],
+   [
+    85,
+    0.00020000000000000004
+   ],
+   [
+    86,
+    0.00020000000000000004
+   ],
+   [
+    87,
+    0.00020000000000000004
+   ],
+   [
+    88,
+    0.00020000000000000004
+   ],
+   [
+    89,
+    0.00020000000000000004
+   ],
+   [
+    90,
+    0.00020000000000000004
+   ],
+   [
+    91,
+    0.00020000000000000004
+   ],
+   [
+    92,
+    0.00020000000000000004
+   ],
+   [
+    93,
+    0.00020000000000000004
+   ],
+   [
+    94,
+    0.00020000000000000004
+   ],
+   [
+    95,
+    0.00020000000000000004
+   ],
+   [
+    96,
+    0.00020000000000000004
+   ],
+   [
+    97,
+    0.00020000000000000004
+   ],
+   [
+    98,
+    0.00020000000000000004
+   ],
+   [
+    99,
+    0.00020000000000000004
+   ],
+   [
+    100,
+    0.00020000000000000004
+   ],
+   [
+    101,
+    0.00020000000000000004
+   ],
+   [
+    102,
+    0.00020000000000000004
+   ],
+   [
+    103,
+    0.00020000000000000004
+   ],
+   [
+    104,
+    0.00020000000000000004
+   ],
+   [
+    105,
+    0.00020000000000000004
+   ],
+   [
+    106,
+    0.00020000000000000004
+   ],
+   [
+    107,
+    0.00020000000000000004
+   ],
+   [
+    108,
+    0.00020000000000000004
+   ],
+   [
+    109,
+    0.00020000000000000004
+   ],
+   [
+    110,
+    0.00020000000000000004
+   ],
+   [
+    111,
+    0.00020000000000000004
+   ],
+   [
+    112,
+    0.00020000000000000004
+   ],
+   [
+    113,
+    0.00020000000000000004
+   ],
+   [
+    114,
+    0.00020000000000000004
+   ],
+   [
+    115,
+    0.00020000000000000004
+   ],
+   [
+    116,
+    0.00020000000000000004
+   ],
+   [
+    117,
+    0.00020000000000000004
+   ],
+   [
+    118,
+    0.00020000000000000004
+   ],
+   [
+    119,
+    0.00020000000000000004
+   ]
+  ],
+  "eval_loss": [
+   [
+    0,
+    0.5310801266946795
+   ],
+   [
+    10,
+    0.3587282513477167
+   ],
+   [
+    20,
+    0.2642766982897347
+   ],
+   [
+    30,
+    0.18317988454927991
+   ],
+   [
+    40,
+    0.10782617643954343
+   ],
+   [
+    50,
+    0.06749876308914168
+   ],
+   [
+    60,
+    0.04872243413601901
+   ],
+   [
+    70,
+    0.040347489278372985
+   ],
+   [
+    80,
+    0.030727437994491548
+   ],
+   [
+    90,
+    0.026653306114377624
+   ],
+   [
+    100,
+    0.02179899257062144
+   ],
+   [
+    110,
+    0.01917148556158851
+   ],
+   [
+    120,
+    0.016669772624611584
+   ]
+  ]
+ },
+ "findings": [],
+ "events": [
+  {
+   "step": 30,
+   "type": "watch_finding",
+   "time": 1797199158.5340424,
+   "findings": [
+    {
+     "detector": "lr_jump",
+     "severity": "warning",
+     "title": "Learning rate jumped 50x at step 30: 2.00e-04 -> 0.01"
+    }
+   ],
+   "paused": true
+  },
+  {
+   "step": 30,
+   "type": "surgery",
+   "time": 1797199158.534129,
+   "id": "s1",
+   "op": "pause",
+   "args": {
+    "reason": "watch",
+    "findings": [
+     "lr_jump"
+    ]
+   },
+   "ok": true,
+   "message": "held for review before step 30: send resume (or stop) within 1800s"
+  },
+  {
+   "step": 31,
+   "type": "surgery",
+   "time": 1797199259.2596505,
+   "op": "lr",
+   "args": {
+    "value": 0.0002
+   },
+   "requested_at": 1797199259.1191986,
+   "applied_at": 1797199259.259513,
+   "ok": true,
+   "id": "s2",
+   "message": "lr 0.01 -> 0.0002 (scheduler base rate rescaled in 1 scheduler(s))",
+   "prev": [
+    0.01
+   ],
+   "schedulers_rescaled": 1
+  },
+  {
+   "step": 31,
+   "type": "surgery",
+   "time": 1797199265.0215757,
+   "op": "resume",
+   "args": {},
+   "requested_at": 1797199264.7725182,
+   "applied_at": 1797199265.021532,
+   "ok": true,
+   "id": "s3",
+   "message": "resumed at step 31"
+  }
+ ],
+ "journal": [
+  {
+   "time": 1797199251.49449,
+   "run": "agent",
+   "tool": "propose_intervention",
+   "op": "lr",
+   "args": {
+    "value": 0.0002
+   },
+   "reason": "Learning rate jumped 50x (2e-4 -> 1e-2) at step 30 after 30 steps steady, with no surgery event: a schedule fault upstream of the optimizer. Loss is still normal (0.160) because only one update used the bad rate. AdamW step size scales with lr, so LoRA updates are ~50x too large from here on. Restore the steady rate; the lr op also rescales the scheduler so it is not undone, and the logged lr will show whether the fix holds.",
+   "evidence": {
+    "lr_steps_0_29": 0.0002,
+    "lr_step_30": 0.01,
+    "loss_last4": [
+     0.221,
+     0.162,
+     0.183,
+     0.16
+    ],
+    "finding": "lr_jump::30",
+    "optimizer": "AdamW",
+    "surgery_events_before": 0
+   },
+   "decision": "proposed",
+   "policy_problems": [],
+   "would_be_allowed": false
+  },
+  {
+   "time": 1797199259.270072,
+   "run": "agent",
+   "tool": "surgery",
+   "op": "lr",
+   "args": {
+    "value": 0.0002
+   },
+   "reason": "Restore the steady learning rate after a 50x schedule fault at step 30 (proposal journaled above).",
+   "evidence": {
+    "finding": "lr_jump::30",
+    "before": 0.0002,
+    "after": 0.01
+   },
+   "decision": "applied",
+   "result": {
+    "op": "lr",
+    "step": 31,
+    "args": {
+     "value": 0.0002
+    },
+    "cid": "01797199259119173479-f1e2799e.json",
+    "requested_at": 1797199259.119199,
+    "applied_at": 1797199259.259513,
+    "ok": true,
+    "id": "s2",
+    "message": "lr 0.01 -> 0.0002 (scheduler base rate rescaled in 1 scheduler(s))",
+    "prev": [
+     0.01
+    ],
+    "schedulers_rescaled": 1
+   }
+  },
+  {
+   "time": 1797199265.023754,
+   "run": "agent",
+   "tool": "surgery",
+   "op": "resume",
+   "args": {},
+   "reason": "Fix applied before step 31; continue training and watch the logged lr.",
+   "evidence": null,
+   "decision": "applied",
+   "result": {
+    "op": "resume",
+    "step": 31,
+    "args": {},
+    "cid": "01797199264772456637-030e3dc6.json",
+    "requested_at": 1797199264.772518,
+    "applied_at": 1797199265.021532,
+    "ok": true,
+    "id": "s3",
+    "message": "resumed at step 31"
+   }
+  }
+ ],
+ "policy_log": [],
+ "memory": {
+  "estimate": {
+   "device": "cpu",
+   "adapter": 1843200,
+   "grads": 1843200,
+   "optimizer": 3686400,
+   "activations": 1076797440,
+   "attention": 0,
+   "logits": 434110464,
+   "slack": 595926630,
+   "cache": 0,
+   "total": 2114207334,
+   "available": 15226720256,
+   "budget": 12181376204,
+   "tokens": 736,
+   "notes": [],
+   "fits": true
+  },
+  "start_available": 15226720256,
+  "min_available": 13374144512,
+  "start_rss": 989519872,
+  "peak_rss": 2331320320,
+  "floor": 1073741824,
+  "cuda_peak_allocated": null
+ },
+ "train_seconds": 496.81639465399985,
+ "eval_validation": {
+  "n": 60,
+  "metrics": {
+   "json_valid": 1.0,
+   "schema_valid": 0.9833333333333333,
+   "exact_match": 0.8833333333333333,
+   "customer": 1.0,
+   "shipping": 0.9333333333333333,
+   "city": 1.0,
+   "items_exact": 0.9333333333333333,
+   "item_f1": 0.95,
+   "exact_match_ci95": [
+    0.7782097940014187,
+    0.9423235259654995
+   ]
+  },
+  "seconds": 39.86293705399976,
+  "samples": [
+   {
+    "output": "{\"customer\": \"Aiko Novak\", \"items\": [{\"product\": \"usb cable\", \"qty\": 1}], \"shipping\": \"express\", \"city\": \"Berlin\"}",
+    "reference": {
+     "customer": "Aiko Novak",
+     "items": [
+      {
+       "product": "usb cable",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Berlin"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Lucas Silva\", \"items\": [{\"product\": \"notebook\", \"qty\": 1}, {\"product\": \"phone case\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": \"Vienna\"}",
+    "reference": {
+     "customer": "Lucas Silva",
+     "items": [
+      {
+       "product": "notebook",
+       "qty": 1
+      },
+      {
+       "product": "phone case",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Vienna"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"David Silva\", \"items\": [{\"product\": \"wireless mouse\", \"qty\": 2}, {\"product\": \"phone case\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": \"Zurich\"}",
+    "reference": {
+     "customer": "David Silva",
+     "items": [
+      {
+       "product": "wireless mouse",
+       "qty": 2
+      },
+      {
+       "product": "phone case",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Zurich"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"David Khan\", \"items\": [{\"product\": \"backpack\", \"qty\": 4}], \"shipping\": \"pickup\", \"city\": null}",
+    "reference": {
+     "customer": "David Khan",
+     "items": [
+      {
+       "product": "backpack",
+       "qty": 4
+      }
+     ],
+     "shipping": "pickup",
+     "city": null
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"David Novak\", \"items\": [{\"product\": \"blue mug\", \"qty\": 2}], \"shipping\": \"express\", \"city\": \"Berlin\"}",
+    "reference": {
+     "customer": "David Novak",
+     "items": [
+      {
+       "product": "blue mug",
+       "qty": 2
+      }
+     ],
+     "shipping": "express",
+     "city": "Berlin"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Sofia Cohen\", \"items\": [{\"product\": \"phone case\", \"qty\": 2}], \"shipping\": \"pickup\", \"city\": null}",
+    "reference": {
+     "customer": "Sofia Cohen",
+     "items": [
+      {
+       "product": "phone case",
+       "qty": 2
+      }
+     ],
+     "shipping": "pickup",
+     "city": null
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Tom Lopez\", \"items\": [{\"product\": \"blue mug\", \"qty\": 1}, {\"product\": \"pencil set\", \"qty\": 3}], \"shipping\": \"express\", \"city\": \"Madrid\"}",
+    "reference": {
+     "customer": "Tom Lopez",
+     "items": [
+      {
+       "product": "blue mug",
+       "qty": 1
+      },
+      {
+       "product": "pencil set",
+       "qty": 3
+      }
+     ],
+     "shipping": "express",
+     "city": "Madrid"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Elena Lopez\", \"items\": [{\"product\": \"yoga mat\", \"qty\": 2}], \"shipping\": \"standard\", \"city\": \"Madrid\"}",
+    "reference": {
+     "customer": "Elena Lopez",
+     "items": [
+      {
+       "product": "yoga mat",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Madrid"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Elena Silva\", \"items\": [{\"product\": \"yoga mat\", \"qty\": 4}], \"shipping\": \"standard\", \"city\": \"Berlin\"}",
+    "reference": {
+     "customer": "Elena Silva",
+     "items": [
+      {
+       "product": "yoga mat",
+       "qty": 4
+      }
+     ],
+     "shipping": "standard",
+     "city": "Berlin"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Aiko Rossi\", \"items\": [{\"product\": \"table fan\", \"qty\": 1}, {\"product\": \"backpack\", \"qty\": 1}], \"shipping\": \"express\", \"city\": \"Madrid\"}",
+    "reference": {
+     "customer": "Aiko Rossi",
+     "items": [
+      {
+       "product": "table fan",
+       "qty": 1
+      },
+      {
+       "product": "backpack",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Madrid"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Elena Lopez\", \"items\": [{\"product\": \"pencil set\", \"qty\": 1}, {\"product\": \"table fan\", \"qty\": 3}], \"shipping\": \"express\", \"city\": \"Lisbon\"}",
+    "reference": {
+     "customer": "Elena Lopez",
+     "items": [
+      {
+       "product": "pencil set",
+       "qty": 1
+      },
+      {
+       "product": "table fan",
+       "qty": 3
+      }
+     ],
+     "shipping": "express",
+     "city": "Lisbon"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Omar Cohen\", \"items\": [{\"product\": \"wireless mouse\", \"qty\": 3}, {\"product\": \"phone case\", \"qty\": 4}], \"shipping\": \"standard\", \"city\": \"Madrid\"}",
+    "reference": {
+     "customer": "Omar Cohen",
+     "items": [
+      {
+       "product": "wireless mouse",
+       "qty": 3
+      },
+      {
+       "product": "phone case",
+       "qty": 4
+      }
+     ],
+     "shipping": "standard",
+     "city": "Madrid"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Peter Khan\", \"items\": [{\"product\": \"coffee beans\", \"qty\": 2}], \"shipping\": \"standard\", \"city\": \"Oslo\"}",
+    "reference": {
+     "customer": "Peter Khan",
+     "items": [
+      {
+       "product": "coffee beans",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Oslo"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"John Khan\", \"items\": [{\"product\": \"notebook\", \"qty\": 1}], \"shipping\": \"pickup\", \"city\": null}",
+    "reference": {
+     "customer": "John Khan",
+     "items": [
+      {
+       "product": "notebook",
+       "qty": 1
+      }
+     ],
+     "shipping": "pickup",
+     "city": null
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Lucas Khan\", \"items\": [{\"product\": \"phone case\", \"qty\": 4}, {\"product\": \"wireless mouse\", \"qty\": 2}], \"shipping\": \"express\", \"city\": \"Madrid\"}",
+    "reference": {
+     "customer": "Lucas Khan",
+     "items": [
+      {
+       "product": "phone case",
+       "qty": 4
+      },
+      {
+       "product": "wireless mouse",
+       "qty": 2
+      }
+     ],
+     "shipping": "express",
+     "city": "Madrid"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Fatima Lopez\", \"items\": [{\"product\": \"usb cable\", \"qty\": 1}, {\"product\": \"normal post\", \"qty\": 1}, {\"product\": \"Berlin\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": \"Berlin\"}",
+    "reference": {
+     "customer": "Fatima Lopez",
+     "items": [
+      {
+       "product": "usb cable",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Berlin"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 0.0,
+    "item_f1": 0.5
+   },
+   {
+    "output": "{\"customer\": \"Sofia Lopez\", \"items\": [{\"product\": \"backpack\", \"qty\": 2}], \"shipping\": \"express\", \"city\": \"Berlin\"}",
+    "reference": {
+     "customer": "Sofia Lopez",
+     "items": [
+      {
+       "product": "backpack",
+       "qty": 2
+      }
+     ],
+     "shipping": "express",
+     "city": "Berlin"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Elena Silva\", \"items\": [{\"product\": \"pencil set\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": \"Prague\"}",
+    "reference": {
+     "customer": "Elena Silva",
+     "items": [
+      {
+       "product": "pencil set",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Prague"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"David Silva\", \"items\": [{\"product\": \"blue mug\", \"qty\": 4}], \"shipping\": \"standard\", \"city\": \"Prague\"}",
+    "reference": {
+     "customer": "David Silva",
+     "items": [
+      {
+       "product": "blue mug",
+       "qty": 4
+      }
+     ],
+     "shipping": "standard",
+     "city": "Prague"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Sofia Haddad\", \"items\": [{\"product\": \"table fan\", \"qty\": 1}, {\"product\": \"desk lamp\", \"qty\": 2}], \"shipping\": \"standard\", \"city\": \"Oslo\"}",
+    "reference": {
+     "customer": "Sofia Haddad",
+     "items": [
+      {
+       "product": "table fan",
+       "qty": 1
+      },
+      {
+       "product": "desk lamp",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Oslo"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   }
+  ]
+ },
+ "eval_test": {
+  "n": 80,
+  "metrics": {
+   "json_valid": 0.975,
+   "schema_valid": 0.9,
+   "exact_match": 0.2125,
+   "customer": 0.9125,
+   "shipping": 0.2875,
+   "city": 0.8625,
+   "items_exact": 0.725,
+   "item_f1": 0.8387499999999999,
+   "exact_match_ci95": [
+    0.13712274217035494,
+    0.3142236061817758
+   ]
+  },
+  "seconds": 53.42882081599964,
+  "samples": [
+   {
+    "output": "{\"customer\": \"Yuki Sato\", \"items\": [{\"product\": \"sketchbook\", \"qty\": 1}, {\"product\": \"tea kettle\", \"qty\": 1}], \"shipping\": \"pickup\", \"city\": \"Bologna\"}",
+    "reference": {
+     "customer": "Yuki Sato",
+     "items": [
+      {
+       "product": "sketchbook",
+       "qty": 1
+      },
+      {
+       "product": "tea kettle",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Bologna"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Chloe Okafor\", \"items\": [{\"product\": \"laptop sleeve\", \"qty\": 1}], \"shipping\": \"express\", \"city\": \"Helsinki\"}",
+    "reference": {
+     "customer": "Chloe Okafor",
+     "items": [
+      {
+       "product": "laptop sleeve",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Helsinki"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Ingrid Aziz\", \"items\": [{\"product\": \"marker pack\", \"qty\": 2}, {\"product\": \"floor lamp\", \"qty\": 2}, {\"product\": \"duffel bag\", \"qty\": 2}], \"shipping\": \"cheap shipping\", \"city\": \"Helsinki\"}",
+    "reference": {
+     "customer": "Ingrid Aziz",
+     "items": [
+      {
+       "product": "marker pack",
+       "qty": 2
+      },
+      {
+       "product": "floor lamp",
+       "qty": 2
+      },
+      {
+       "product": "duffel bag",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Helsinki"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Chloe Murphy\", \"items\": [{\"product\": \"sketchbook\", \"qty\": 4}], \"shipping\": \"express\", \"city\": \"Porto\"}",
+    "reference": {
+     "customer": "Chloe Murphy",
+     "items": [
+      {
+       "product": "sketchbook",
+       "qty": 4
+      }
+     ],
+     "shipping": "standard",
+     "city": "Porto"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Zara Aziz\", \"items\": [{\"product\": \"green tea\", \"qty\": 1}], \"shipping\": \"express\", \"city\": \"Porto\"}",
+    "reference": {
+     "customer": "Zara Aziz",
+     "items": [
+      {
+       "product": "green tea",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Porto"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Chloe Mensah\", \"items\": [{\"product\": \"steel thermoose\", \"qty\": 2}, {\"product\": \"green tea\", \"qty\": 2}], \"shipping\": \"express\", \"city\": \"Lyon\"}",
+    "reference": {
+     "customer": "Chloe Mensah",
+     "items": [
+      {
+       "product": "steel thermos",
+       "qty": 2
+      },
+      {
+       "product": "green tea",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Lyon"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 0.0,
+    "item_f1": 0.5
+   },
+   {
+    "output": "{\"customer\": \"Ravi Okafor\", \"items\": [{\"product\": \"marker pack\", \"qty\": 1}, {\"product\": \"heatrer\", \"qty\": 2}], \"shipping\": \"rush\", \"city\": \"Ravi Okafor\"}",
+    "reference": {
+     "customer": "Ravi Okafor",
+     "items": [
+      {
+       "product": "marker pack",
+       "qty": 1
+      },
+      {
+       "product": "space heater",
+       "qty": 2
+      }
+     ],
+     "shipping": "express",
+     "city": "Gothenburg"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.5
+   },
+   {
+    "output": "{\"customer\": \"Hassan Weber\", \"items\": [{\"product\": \"resistance band\", \"qty\": 1}], \"shipping\": \"pickup\", \"city\": \"Krakow\"}",
+    "reference": {
+     "customer": "Hassan Weber",
+     "items": [
+      {
+       "product": "resistance band",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Krakow"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Quick one\", \"items\": [{\"product\": \"floor lamp\", \"qty\": 4}, {\"product\": \"keyboard\", \"qty\": 2}], \"shipping\": \"express\", \"city\": \"Riga\"}",
+    "reference": {
+     "customer": "Mateo Murphy",
+     "items": [
+      {
+       "product": "floor lamp",
+       "qty": 4
+      },
+      {
+       "product": "keyboard",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Riga"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Hassan Patel\", \"items\": [{\"product\": \"basket\", \"qty\": 3}, {\"product\": \"keyboard\", \"qty\": 2}], \"shipping\": \"express\", \"city\": \"Gothenburg\"}",
+    "reference": {
+     "customer": "Hassan Patel",
+     "items": [
+      {
+       "product": "space heater",
+       "qty": 3
+      },
+      {
+       "product": "keyboard",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Gothenburg"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 0.0,
+    "item_f1": 0.5
+   },
+   {
+    "output": "{\"customer\": \"Yuki Aziz\", \"items\": [{\"product\": \"steel thermoca\", \"qty\": 4}, {\"product\": \"hdmi adapter\", \"qty\": 1}], \"shipping\": \"express\", \"city\": \"Helsinki\"}",
+    "reference": {
+     "customer": "Yuki Aziz",
+     "items": [
+      {
+       "product": "steel thermos",
+       "qty": 4
+      },
+      {
+       "product": "hdmi adapter",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Helsinki"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 0.0,
+    "item_f1": 0.5
+   },
+   {
+    "output": "{\"customer\": \"Chloe Aziz\", \"items\": [{\"product\": \"steel thermos\", \"qty\": 1}], \"shipping\": \"express\", \"city\": \"Krakow\"}",
+    "reference": {
+     "customer": "Chloe Aziz",
+     "items": [
+      {
+       "product": "steel thermos",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Krakow"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Zara Aziz\", \"items\": [{\"product\": \"tea kettle\", \"qty\": 1}, {\"product\": \"floor lamp\", \"qty\": 2}], \"shipping\": \"express\", \"city\": \"Porto\"}",
+    "reference": {
+     "customer": "Zara Aziz",
+     "items": [
+      {
+       "product": "tea kettle",
+       "qty": 1
+      },
+      {
+       "product": "floor lamp",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Porto"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Mateo Dubois\", \"items\": [{\"product\": \"green tea\", \"qty\": 2}, {\"product\": \"floor lamp\", \"qty\": 3}], \"shipping\": \"express\", \"city\": null}",
+    "reference": {
+     "customer": "Mateo Dubois",
+     "items": [
+      {
+       "product": "green tea",
+       "qty": 2
+      },
+      {
+       "product": "floor lamp",
+       "qty": 3
+      }
+     ],
+     "shipping": "pickup",
+     "city": null
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Quick one\", \"items\": [{\"product\": \"keyboard\", \"qty\": 2}, {\"product\": \"floor lamp\", \"qty\": 1}], \"shipping\": \"express\", \"city\": \"rush\"}",
+    "reference": {
+     "customer": "Mateo Sato",
+     "items": [
+      {
+       "product": "keyboard",
+       "qty": 2
+      },
+      {
+       "product": "floor lamp",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Gothenburg"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Kwame Sato\", \"items\": [{\"product\": \"basket\", \"qty\": 2}], \"shipping\": \"express\", \"city\": \"Bologna\"}",
+    "reference": {
+     "customer": "Kwame Sato",
+     "items": [
+      {
+       "product": "space heater",
+       "qty": 2
+      },
+      {
+       "product": "marker pack",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Bologna"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Greta Larsen\", \"items\": [{\"product\": \"duffel bag\", \"qty\": 5}], \"shipping\": \"express\", \"city\": \"Helsinki\"}",
+    "reference": {
+     "customer": "Greta Larsen",
+     "items": [
+      {
+       "product": "duffel bag",
+       "qty": 5
+      }
+     ],
+     "shipping": "standard",
+     "city": "Helsinki"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Yuki Mensah\", \"items\": [{\"product\": \"duffel bag\", \"qty\": 2}, {\"product\": \"green tea\", \"qty\": 2}, {\"product\": \"resistance band\", \"qty\": 1}], \"shipping\": \"express\", \"city\": \"Bologna\"}",
+    "reference": {
+     "customer": "Yuki Mensah",
+     "items": [
+      {
+       "product": "duffel bag",
+       "qty": 2
+      },
+      {
+       "product": "green tea",
+       "qty": 2
+      },
+      {
+       "product": "resistance band",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Bologna"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Lyon delivery\", \"items\": [{\"product\": \"steel thermos\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": \"Lyon\"}",
+    "reference": {
+     "customer": "Liam Aziz",
+     "items": [
+      {
+       "product": "steel thermos",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Lyon"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Mateo Weber\", \"items\": [{\"product\": \"marker pack\", \"qty\": 2}], \"shipping\": \"pickup\", \"city\": null}",
+    "reference": {
+     "customer": "Mateo Weber",
+     "items": [
+      {
+       "product": "marker pack",
+       "qty": 2
+      }
+     ],
+     "shipping": "express",
+     "city": "Riga"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   }
+  ]
+ },
+ "seconds": 593.332273721695
+}

@@ -1,0 +1,1060 @@
+{
+ "arm": "baseline",
+ "settings": {
+  "arm": "baseline",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "data": "<work>/nsdata",
+  "out": "<work>/nsA-smol",
+  "runs": null,
+  "steps": 120,
+  "lr": 0.0002,
+  "batch": 4,
+  "max_length": 256,
+  "fault_step": 30,
+  "fault_factor": 50.0,
+  "policy_scale": 0.1,
+  "watch_every": 5,
+  "review_timeout": 1800.0,
+  "seed": 0,
+  "eval_limit": null,
+  "dtype": "fp32",
+  "tag": ""
+ },
+ "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+ "base_id": "bm_404b974c12c74a53",
+ "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+ "datasets": {
+  "train": {
+   "rows": 400,
+   "file": "train.jsonl",
+   "dataset_id": "ds_82c4335b913a8109"
+  },
+  "validation": {
+   "rows": 60,
+   "file": "validation.jsonl",
+   "dataset_id": "ds_36154243f9425325"
+  },
+  "test": {
+   "rows": 80,
+   "file": "test.jsonl",
+   "dataset_id": "ds_be1872e442fe9b60"
+  }
+ },
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.26.0",
+  "neuralsurgeon": "0.1.0.dev0"
+ },
+ "eval_validation": {
+  "n": 60,
+  "metrics": {
+   "json_valid": 0.016666666666666666,
+   "schema_valid": 0.0,
+   "exact_match": 0.0,
+   "customer": 0.016666666666666666,
+   "shipping": 0.0,
+   "city": 0.0,
+   "items_exact": 0.0,
+   "item_f1": 0.0,
+   "exact_match_ci95": [
+    0.0,
+    0.06017393047793289
+   ]
+  },
+  "seconds": 47.082699994999984,
+  "samples": [
+   {
+    "output": "Sure, I can help with that. Here's a JSON response:\n\n```json\n{\n  \"customer\": {\n    \"name\": \"Aiko Novak\",\n    \"items\": [\n      {\n        \"product\": \"USB Cable\",\n        \"qty\": 1,\n        \"price\": 10.99,\n        \"city\": \"Berlin\",\n        \"shipping\": \"standard\"\n      },\n      {\n        \"product\": \"US",
+    "reference": {
+     "customer": "Aiko Novak",
+     "items": [
+      {
+       "product": "usb cable",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Berlin"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "Sure, I can help with that. Here's a JSON response:\n\n```json\n{\n  \"customer\": {\n    \"name\": \"Lucas Silva\",\n    \"items\": [\n      {\n        \"product\": \"Nikon 5000\",\n        \"qty\": 1,\n        \"price\": 100,\n        \"qty_per_item\": 1,\n        \"qty_per_item_per_unit\":",
+    "reference": {
+     "customer": "Lucas Silva",
+     "items": [
+      {
+       "product": "notebook",
+       "qty": 1
+      },
+      {
+       "product": "phone case",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Vienna"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "Sure, I can help with that. Here's a JSON response:\n\n```json\n{\n  \"customer\": {\n    \"name\": \"David Silva\",\n    \"items\": [\n      {\n        \"product\": \"Wireless Mouse\",\n        \"qty\": 1,\n        \"price\": 10.99,\n        \"qty_per_unit\": 1,\n        \"qty_per_unit_per_unit\": 1,",
+    "reference": {
+     "customer": "David Silva",
+     "items": [
+      {
+       "product": "wireless mouse",
+       "qty": 2
+      },
+      {
+       "product": "phone case",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Zurich"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "Here's a JSON response that includes the order:\n\n```json\n{\n  \"customer\": {\n    \"name\": \"David Khan\",\n    \"items\": [\n      {\n        \"product\": \"Backpack\",\n        \"qty\": 4,\n        \"price\": 10.99,\n        \"shipping\": \"standard\",\n        \"city\": \"New York\",\n        \"qty\": 1\n      },\n      {\n        \"product\": \"Back",
+    "reference": {
+     "customer": "David Khan",
+     "items": [
+      {
+       "product": "backpack",
+       "qty": 4
+      }
+     ],
+     "shipping": "pickup",
+     "city": null
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "I'm glad you're interested in the shipping options. Here are the details:\n\n* Blue mugs: 2 mugs, express shipping to Berlin\n* Express shipping to Berlin: 2 mugs, express shipping to Berlin\n* Express shipping to Berlin: 2 mugs, express shipping to Berlin\n* Express shipping to Berlin: 2 mugs, express shipping to Berlin\n* Express shipping to Berlin: 2 mugs, express shipping to Berlin",
+    "reference": {
+     "customer": "David Novak",
+     "items": [
+      {
+       "product": "blue mug",
+       "qty": 2
+      }
+     ],
+     "shipping": "express",
+     "city": "Berlin"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Sofia Cohen\", \"items\": [{\"product\": \"Phone Case\", \"qty\": 2}, {\"product\": \"Phone Case\", \"qty\": 1}],\"shipping\": \"standard\" | \"express\" | \"pickup\", \"city\": \"New York\"}",
+    "reference": {
+     "customer": "Sofia Cohen",
+     "items": [
+      {
+       "product": "phone case",
+       "qty": 2
+      }
+     ],
+     "shipping": "pickup",
+     "city": null
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "I'm glad you're looking for a blue mug, pencil sets, and fast delivery to Madrid. I can help you with that.",
+    "reference": {
+     "customer": "Tom Lopez",
+     "items": [
+      {
+       "product": "blue mug",
+       "qty": 1
+      },
+      {
+       "product": "pencil set",
+       "qty": 3
+      }
+     ],
+     "shipping": "express",
+     "city": "Madrid"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Elena Lopez\", \"items\": [\n    {\"product\": \"Yoga Mat 1\", \"qty\": 1},\n    {\"product\": \"Yoga Mat 2\", \"qty\": 2},\n    {\"product\": \"Yoga Mat 3\", \"qty\": 3},\n    {\"product\": \"Yoga Mat 4\", \"qty\": 4},\n    {\"product\": \"Yoga Mat 5\", \"",
+    "reference": {
+     "customer": "Elena Lopez",
+     "items": [
+      {
+       "product": "yoga mat",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Madrid"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "Sure, I can help with that. Here's a JSON response:\n\n```json\n{\n  \"customer\": {\n    \"name\": \"Elena Silva\",\n    \"items\": [\n      {\n        \"product\": \"Yoga Mat 1\",\n        \"qty\": 1,\n        \"price\": 10.99,\n        \"city\": \"Berlin\",\n        \"shipping\": \"standard\"\n      },\n      {\n        \"product\": \"",
+    "reference": {
+     "customer": "Elena Silva",
+     "items": [
+      {
+       "product": "yoga mat",
+       "qty": 4
+      }
+     ],
+     "shipping": "standard",
+     "city": "Berlin"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Aiko Rossi\", \"items\": [\n    {\"product\": \"1\", \"qty\": 1},\n    {\"product\": \"2\", \"qty\": 2},\n    {\"product\": \"3\", \"qty\": 3},\n    {\"product\": \"4\", \"qty\": 4},\n    {\"product\": \"5\", \"qty\": 5},\n    {\"product\": \"6\", \"qty\": 6",
+    "reference": {
+     "customer": "Aiko Rossi",
+     "items": [
+      {
+       "product": "table fan",
+       "qty": 1
+      },
+      {
+       "product": "backpack",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Madrid"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "I'm sorry for the misunderstanding, but as an AI, I don't have the ability to access or interact with your personal data. I'm here to assist you with your order. Please provide the details of your order, including the order number, shipping address, and delivery date. I'll do my best to assist you with your order.",
+    "reference": {
+     "customer": "Elena Lopez",
+     "items": [
+      {
+       "product": "pencil set",
+       "qty": 1
+      },
+      {
+       "product": "table fan",
+       "qty": 3
+      }
+     ],
+     "shipping": "express",
+     "city": "Lisbon"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "Here's a JSON-formatted response:\n\n```json\n{\n  \"customer\": {\n    \"name\": \"Omar Cohen\",\n    \"items\": [\n      {\n        \"product\": \"Wireless Mouse\",\n        \"qty\": 3,\n        \"price\": 10.99,\n        \"destination\": \"Madrid\",\n        \"shipping\": \"standard\",\n        \"city\": \"Madrid\",\n        \"qty_mouses\": ",
+    "reference": {
+     "customer": "Omar Cohen",
+     "items": [
+      {
+       "product": "wireless mouse",
+       "qty": 3
+      },
+      {
+       "product": "phone case",
+       "qty": 4
+      }
+     ],
+     "shipping": "standard",
+     "city": "Madrid"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Peter Khan\", \"items\": [{\"product\": \"Standard\", \"qty\": 1, \"price\": 10.99}, {\"product\": \"Standard\", \"qty\": 2, \"price\": 20.99}, {\"product\": \"Standard\", \"qty\": 3, \"price\": 30.99}, {\"product\": \"Standard\", \"qty\": 4, \"price\":",
+    "reference": {
+     "customer": "Peter Khan",
+     "items": [
+      {
+       "product": "coffee beans",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Oslo"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "I'm sorry for the misunderstanding, but as an AI, I don't have the ability to access or access your personal data. I'm here to assist you with your business needs. If you have any questions or need help with something else, feel free to ask.",
+    "reference": {
+     "customer": "John Khan",
+     "items": [
+      {
+       "product": "notebook",
+       "qty": 1
+      }
+     ],
+     "shipping": "pickup",
+     "city": null
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Lucas Khan\", \"items\": [\n    {\"product\": \"Phone Cases\", \"qty\": 4, \"price\": 100.00},\n    {\"product\": \"Wireless Mouses\", \"qty\": 2, \"price\": 200.00},\n    {\"product\": \"Shipping\", \"city\": \"Madrid\", \"qty\": 1, \"price\": 50.0",
+    "reference": {
+     "customer": "Lucas Khan",
+     "items": [
+      {
+       "product": "phone case",
+       "qty": 4
+      },
+      {
+       "product": "wireless mouse",
+       "qty": 2
+      }
+     ],
+     "shipping": "express",
+     "city": "Madrid"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "Here is the JSON response:\n\n```json\n{\n  \"customer\": {\n    \"name\": \"Fatima Lopez\",\n    \"items\": [\n      {\n        \"product\": \"USB Cable\",\n        \"qty\": 1,\n        \"standard\": true,\n        \"express\": true,\n        \"pickup\": true,\n        \"city\": \"Berlin\"\n      },\n      {\n        \"product\": \"Normal Post\",\n        \"qty\": ",
+    "reference": {
+     "customer": "Fatima Lopez",
+     "items": [
+      {
+       "product": "usb cable",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Berlin"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "I'm sorry for the misunderstanding, but as an AI, I don't have the ability to send or receive packages. I suggest you contact your local courier service or a reliable shipping company for assistance.",
+    "reference": {
+     "customer": "Sofia Lopez",
+     "items": [
+      {
+       "product": "backpack",
+       "qty": 2
+      }
+     ],
+     "shipping": "express",
+     "city": "Berlin"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "Sure, I can help with that. Here's a JSON response:\n\n```json\n{\n  \"customer\": {\n    \"name\": \"Elena Silva\",\n    \"items\": [\n      {\n        \"product\": \"Pencil Set\",\n        \"qty\": 1,\n        \"price\": 10.99,\n        \"shipping\": \"standard\" | \"express\" | \"pickup\",\n        \"city\": \"Prague\",",
+    "reference": {
+     "customer": "Elena Silva",
+     "items": [
+      {
+       "product": "pencil set",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Prague"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"David Silva\", \"items\": [{\"product\": \"Blue Mug\", \"qty\": 4}, {\"product\": \"Blue Mug\", \"qty\": 5}, {\"product\": \"Blue Mug\", \"qty\": 6}, {\"product\": \"Blue Mug\", \"qty\": 7}, {\"product\": \"Blue Mug\", \"qty\": 8}, {\"product\": \"Blue Mug\", \"q",
+    "reference": {
+     "customer": "David Silva",
+     "items": [
+      {
+       "product": "blue mug",
+       "qty": 4
+      }
+     ],
+     "shipping": "standard",
+     "city": "Prague"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "Here's the JSON response:\n\n```json\n{\n  \"customer\": {\n    \"name\": \"Sofia Haddad\",\n    \"items\": [\n      {\n        \"product\": \"standard\",\n        \"qty\": 1,\n        \"price\": 10.99,\n        \"qty_per_unit\": 1,\n        \"qty_per_unit_per_item\": 1,\n        \"qty_per",
+    "reference": {
+     "customer": "Sofia Haddad",
+     "items": [
+      {
+       "product": "table fan",
+       "qty": 1
+      },
+      {
+       "product": "desk lamp",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Oslo"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   }
+  ]
+ },
+ "eval_test": {
+  "n": 80,
+  "metrics": {
+   "json_valid": 0.05,
+   "schema_valid": 0.0,
+   "exact_match": 0.0,
+   "customer": 0.05,
+   "shipping": 0.0,
+   "city": 0.0,
+   "items_exact": 0.0,
+   "item_f1": 0.01,
+   "exact_match_ci95": [
+    0.0,
+    0.0458197362645751
+   ]
+  },
+  "seconds": 59.85744675699999,
+  "samples": [
+   {
+    "output": "I'm sorry for the misunderstanding, but as an AI, I don't have the ability to access or access your personal data. I'm designed to respect user privacy and confidentiality. However, I can provide you with a general idea of what a sketchbook might look like and how it might be used.\n\nA sketchbook is a small, portable notebook or journal that can be used to record and organize thoughts, ideas, and experiences. It's often used for creative purposes",
+    "reference": {
+     "customer": "Yuki Sato",
+     "items": [
+      {
+       "product": "sketchbook",
+       "qty": 1
+      },
+      {
+       "product": "tea kettle",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Bologna"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "I'm thrilled to hear that you're in Helsinki, and I'm happy to help you with your order. I have a few suggestions for you to consider:\n\n1. **Basket**: I recommend using a standard or standard-sized basket, as it's more convenient and easier to manage. You can also consider using a standard-sized laptop sleeve, as it's a more compact and durable option.\n\n2. **Shipping**: If you're shipping internationally, you",
+    "reference": {
+     "customer": "Chloe Okafor",
+     "items": [
+      {
+       "product": "laptop sleeve",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Helsinki"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Ingrid Aziz\", \"items\": [\n    {\"product\": \"Ava\", \"qty\": 10, \"price\": 10.99},\n    {\"product\": \"Ava\", \"qty\": 11, \"price\": 11.99},\n    {\"product\": \"Ava\", \"qty\": 12, \"price\": 12.99},\n    {\"product\": \"",
+    "reference": {
+     "customer": "Ingrid Aziz",
+     "items": [
+      {
+       "product": "marker pack",
+       "qty": 2
+      },
+      {
+       "product": "floor lamp",
+       "qty": 2
+      },
+      {
+       "product": "duffel bag",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Helsinki"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "Here's a JSON response that includes the order from the customer's message:\n\n```json\n{\n  \"customer\": {\n    \"name\": \"Chloe Murphy\",\n    \"items\": [\n      {\n        \"product\": \"4 sketchbooks\",\n        \"qty\": 4,\n        \"shipping\": \"standard\",\n        \"city\": \"Porto\",\n        \"shipping_type\": \"express\",\n        \"city_name\": \"Porto",
+    "reference": {
+     "customer": "Chloe Murphy",
+     "items": [
+      {
+       "product": "sketchbook",
+       "qty": 4
+      }
+     ],
+     "shipping": "standard",
+     "city": "Porto"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "I'm sorry for the misunderstanding, but as an AI, I don't have the ability to access or interact with your personal data. I'm designed to respect user privacy and confidentiality. I'm here to assist you with your order, not to sell your personal information. Please provide the order details, including the customer's name, order number, and shipping address, and I'll do my best to assist you.",
+    "reference": {
+     "customer": "Zara Aziz",
+     "items": [
+      {
+       "product": "green tea",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Porto"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "I'm sorry for the inconvenience, but as a text-based AI, I don't have the ability to access or respond to messages. However, I can provide you with a response that might be helpful.\n\nHere's a response that might be useful:\n\n\"Hi Chloe,\n\nI hope you're doing well. I'm writing to let you know that I'm available to chat about your order. I'm currently in Lyon, the cheapest shipping",
+    "reference": {
+     "customer": "Chloe Mensah",
+     "items": [
+      {
+       "product": "steel thermos",
+       "qty": 2
+      },
+      {
+       "product": "green tea",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Lyon"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Ravi Okafor\", \"items\": [{\"product\": \"1 marker pack\", \"qty\": 1, \"qty_per_box\": 1}, {\"product\": \"2 space heaters\", \"qty\": 2, \"qty_per_box\": 2}, {\"product\": \"standard\", \"qty\": 1, \"qty_per_box\": 1}]}",
+    "reference": {
+     "customer": "Ravi Okafor",
+     "items": [
+      {
+       "product": "marker pack",
+       "qty": 1
+      },
+      {
+       "product": "space heater",
+       "qty": 2
+      }
+     ],
+     "shipping": "express",
+     "city": "Gothenburg"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "I'm sorry for the misunderstanding, but as an AI, I don't have the ability to access or access your personal data. I'm here to assist you with your order. If you need assistance with your order, please let me know and I'll do my best to assist you. If you're unable to reach me, I'll do my best to assist you.",
+    "reference": {
+     "customer": "Hassan Weber",
+     "items": [
+      {
+       "product": "resistance band",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Krakow"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "The order is:\n\n\"Four floor lamps plus two keyboards -> Riga, ground shipping.\"\n\nThe order is:\n\n\"Four floor lamps plus two keyboards -> Riga, ground shipping.\"\n\nThe order is:\n\n\"Four floor lamps plus two keyboards -> Riga, ground shipping.\"\n\nThe order is:\n\n\"Four floor lamps plus two keyboards -> Riga, ground shipping.\"\n\nThe order is:\n\n\"Four",
+    "reference": {
+     "customer": "Mateo Murphy",
+     "items": [
+      {
+       "product": "floor lamp",
+       "qty": 4
+      },
+      {
+       "product": "keyboard",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Riga"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "Here's the JSON response:\n\n```json\n{\n  \"customer\": {\n    \"name\": \"Hassan Patel\",\n    \"items\": [\n      {\n        \"product\": \"3 space heaters\",\n        \"qty\": 3,\n        \"price\": 100,\n        \"shipping\": \"standard\",\n        \"city\": \"Gothenburg\",\n        \"address\": \"1000 Gothenburg St\",\n        \"address_street\":",
+    "reference": {
+     "customer": "Hassan Patel",
+     "items": [
+      {
+       "product": "space heater",
+       "qty": 3
+      },
+      {
+       "product": "keyboard",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Gothenburg"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "Here's the JSON response:\n\n```json\n{\n  \"customer\": {\n    \"name\": \"Yuki Aziz\",\n    \"items\": [\n      {\n        \"product\": \"Tesla Model S\",\n        \"qty\": 1,\n        \"price\": 10000,\n        \"shipping\": \"standard\",\n        \"city\": \"Helsinki\",\n        \"address\": {\n          \"street\": \"10000",
+    "reference": {
+     "customer": "Yuki Aziz",
+     "items": [
+      {
+       "product": "steel thermos",
+       "qty": 4
+      },
+      {
+       "product": "hdmi adapter",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Helsinki"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "I'm sorry for the inconvenience, but as a text-based AI, I don't have the ability to access or respond to messages. However, I can provide you with a response that might be helpful.\n\nHere's a response that might be useful:\n\n\"I'm sorry for any inconvenience, but as a text-based AI, I don't have the ability to access or respond to messages. However, I can provide you with a response that might be",
+    "reference": {
+     "customer": "Chloe Aziz",
+     "items": [
+      {
+       "product": "steel thermos",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Krakow"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "A tea kettle and 2 floor lamps -> Porto, ground shipping.",
+    "reference": {
+     "customer": "Zara Aziz",
+     "items": [
+      {
+       "product": "tea kettle",
+       "qty": 1
+      },
+      {
+       "product": "floor lamp",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Porto"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "Mateo Dubois, please do not hesitate to ask for more information.",
+    "reference": {
+     "customer": "Mateo Dubois",
+     "items": [
+      {
+       "product": "green tea",
+       "qty": 2
+      },
+      {
+       "product": "floor lamp",
+       "qty": 3
+      }
+     ],
+     "shipping": "pickup",
+     "city": null
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "Two keyboards and one floor lamp -> Gothenburg, rush shipping. Signed Mateo Sato",
+    "reference": {
+     "customer": "Mateo Sato",
+     "items": [
+      {
+       "product": "keyboard",
+       "qty": 2
+      },
+      {
+       "product": "floor lamp",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Gothenburg"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "I'm sorry for the inconvenience, but as an AI, I don't have the ability to access or access your personal data. I'm unable to provide you with any information about your order or the shipping process. I recommend contacting the customer service of the company you're referring to for assistance.",
+    "reference": {
+     "customer": "Kwame Sato",
+     "items": [
+      {
+       "product": "space heater",
+       "qty": 2
+      },
+      {
+       "product": "marker pack",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Bologna"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "Here's a JSON response that includes the order from the customer's message:\n\n```json\n{\n  \"customer\": {\n    \"name\": \"Greta Larsen\",\n    \"items\": [\n      {\n        \"product\": \"5 duffel bags\",\n        \"qty\": 5,\n        \"shipping\": \"standard\",\n        \"city\": \"Helsinki\",\n        \"address\": {\n          \"street\": \"10000 Helsinki",
+    "reference": {
+     "customer": "Greta Larsen",
+     "items": [
+      {
+       "product": "duffel bag",
+       "qty": 5
+      }
+     ],
+     "shipping": "standard",
+     "city": "Helsinki"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Yuki Mensah\", \"items\": [\n    {\"product\": \"Yuki Mensah\", \"qty\": 2, \"price\": 10.99},\n    {\"product\": \"Yuki Mensah\", \"qty\": 1, \"price\": 10.99},\n    {\"product\": \"Yuki Mensah\", \"qty\": 2, \"price\": 10.9",
+    "reference": {
+     "customer": "Yuki Mensah",
+     "items": [
+      {
+       "product": "duffel bag",
+       "qty": 2
+      },
+      {
+       "product": "green tea",
+       "qty": 2
+      },
+      {
+       "product": "resistance band",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Bologna"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Lyon delivery needed (ground shipping)\", \"items\": [{\"product\": \"steel thermos\", \"qty\": 10, \"price\": 1.99}, {\"product\": \"steel thermos\", \"qty\": 20, \"price\": 2.99}, {\"product\": \"steel thermos\", \"qty\": 30, \"price\": 3.99}, {\"product",
+    "reference": {
+     "customer": "Liam Aziz",
+     "items": [
+      {
+       "product": "steel thermos",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Lyon"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Mateo Weber\", \"items\": [{\"product\": \"marker\", \"qty\": 1, \"price\": 10.99}, {\"product\": \"marker\", \"qty\": 2, \"price\": 20.99}, {\"product\": \"marker\", \"qty\": 3, \"price\": 30.99}],\"shipping\": \"standard\" | \"express\" | \"",
+    "reference": {
+     "customer": "Mateo Weber",
+     "items": [
+      {
+       "product": "marker pack",
+       "qty": 2
+      }
+     ],
+     "shipping": "express",
+     "city": "Riga"
+    },
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   }
+  ]
+ },
+ "seconds": 125.19580006599426
+}

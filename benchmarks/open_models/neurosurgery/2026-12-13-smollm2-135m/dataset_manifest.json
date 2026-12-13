@@ -1,0 +1,27 @@
+{
+ "seed": 0,
+ "task": "order-extraction-json",
+ "synthetic": true,
+ "disjoint": {
+  "overlap_templates": 0,
+  "overlap_messages": 0,
+  "test_templates": 7
+ },
+ "splits": {
+  "train": {
+   "rows": 400,
+   "file": "train.jsonl",
+   "dataset_id": "ds_82c4335b913a8109"
+  },
+  "validation": {
+   "rows": 60,
+   "file": "validation.jsonl",
+   "dataset_id": "ds_36154243f9425325"
+  },
+  "test": {
+   "rows": 80,
+   "file": "test.jsonl",
+   "dataset_id": "ds_be1872e442fe9b60"
+  }
+ }
+}
