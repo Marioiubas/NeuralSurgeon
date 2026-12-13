@@ -90,7 +90,9 @@ Hugging Face convention, with ``input_ids=`` when present); call it
 yourself in loops that pass targets to the loss instead. Recorded:
 the share of labels equal to ``ignore_index``, the share and value of
 the most common other label, and how often labels equal ``input_ids``
-at the same position. No host synchronization.
+at the same position. No host synchronization, except on Apple
+Silicon (MPS), where the most common label is found on the CPU
+because MPS has no ``mode`` kernel.
 
 #### `.save_snapshot(step: 'int | None' = None) -> 'Path'`
 

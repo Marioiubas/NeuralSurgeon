@@ -866,7 +866,9 @@ class Session:
         yourself in loops that pass targets to the loss instead. Recorded:
         the share of labels equal to ``ignore_index``, the share and value of
         the most common other label, and how often labels equal ``input_ids``
-        at the same position. No host synchronization.
+        at the same position. No host synchronization, except on Apple
+        Silicon (MPS), where the most common label is found on the CPU
+        because MPS has no ``mode`` kernel.
         """
         if not self._recording() or not isinstance(labels, torch.Tensor):
             return
@@ -881,7 +883,11 @@ class Session:
             p["labels/sequence"] = float(labels.dim() >= 2 and labels.shape[-1] > 1)  # token labels, not one per sample
             # mode over the non-ignored labels: ignored ones become unique values, never the mode
             uniq = -(2**31) + torch.arange(lab.numel(), device=lab.device, dtype=lab.dtype)
-            top = torch.mode(torch.where(ign, uniq, lab)).values
+            masked = torch.where(ign, uniq, lab)
+            if masked.device.type == "mps":  # no aten::mode kernel on MPS
+                top = torch.mode(masked.cpu()).values.to(lab.device)
+            else:
+                top = torch.mode(masked).values
             p["labels/top_share"] = ((lab == top) & ~ign).sum() / valid
             p["labels/top_value"] = top
             if isinstance(input_ids, torch.Tensor) and input_ids.shape == labels.shape:
@@ -1252,14 +1258,30 @@ def inspect(
 def _scalars_to_host(pending: dict[str, Any]) -> dict[str, float]:
     """Scalar values as floats, with one device->host copy per device instead of one per value."""
     out: dict[str, float] = {}
+    # grouped by device and kind: integers stay int64 (exact), floats go as
+    # float64, or float32 on MPS, which has no float64
     by_dev: dict[Any, list[tuple[str, torch.Tensor]]] = {}
     for k, v in pending.items():
         if isinstance(v, torch.Tensor) and v.numel() == 1:
-            by_dev.setdefault(v.device, []).append((k, v))
+            kind = v.is_floating_point() or v.is_complex()
+            by_dev.setdefault((v.device, kind), []).append((k, v))
         else:
             out[k] = float(v.float().cpu()) if isinstance(v, torch.Tensor) else float(v)
-    for items in by_dev.values():
-        host = torch.stack([v.detach().reshape(()).double() for _, v in items]).cpu().tolist()
+    for (dev, is_float), items in by_dev.items():
+        if is_float:
+            dt = torch.float32 if dev.type == "mps" else torch.float64
+        else:
+            dt = torch.int64
+        host = (
+            torch.stack(
+                [
+                    v.detach().reshape(()).real.to(dt) if v.is_complex() else v.detach().reshape(()).to(dt)
+                    for _, v in items
+                ]
+            )
+            .cpu()
+            .tolist()
+        )
         out.update({k: float(x) for (k, _), x in zip(items, host)})
     return {k: out[k] for k in pending}  # keep the caller's order
 
