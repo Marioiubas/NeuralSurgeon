@@ -22,7 +22,7 @@ with inspect(model, optimizer=opt):
 
 **Status: pre-release.** Licensed under [Apache-2.0](https://github.com/Marioiubas/NeuralSurgeon/blob/main/LICENSE). No version is on PyPI yet; release candidates go to TestPyPI first. Until 0.1.0 is out, install from a clone.
 
-- **Core:** recording, 24 detectors, the CLI and `check`, the local UI, the black box, snapshots, time travel (exact replay, bisect to the first bad step), checkpoint diff, and Lightning / Hugging Face integrations.
+- **Core:** recording, 25 detectors, the CLI and `check`, the local UI, the black box, snapshots, time travel (exact replay, bisect to the first bad step), checkpoint diff, and Lightning / Hugging Face integrations.
 - **Experimental, with no stability promise yet:** live surgery, `experiment()`, DDP recording, the memory forecast, and surgery through MCP.
 
 See [docs/ROADMAP.md](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/ROADMAP.md) for what comes next.
@@ -62,6 +62,7 @@ Supported: Python 3.10–3.13, torch 2.1 or newer, NumPy 1.24+, pyarrow 14+. CI 
 | `eval_mode_during_training` | `optimizer.step()` while the model (or a Dropout/BatchNorm) is in eval mode |
 | `params_without_grad` | Parameters in the optimizer that never receive a gradient (`.detach()`, unused modules) |
 | `loss_dynamics` | Loss spikes, divergence, no progress |
+| `lr_jump` | A learning rate that held steady, then rose 5x or more in one step with no surgery to explain it (a broken schedule, a unit error) |
 | `update_ratio` | Per-step update/weight norm far above ~1e-3 (experimental: no zoo case yet, see below) |
 | `adam_eps` | Adam's eps dominating the denominator, which silently slows a layer down |
 | `loss_sign` | Loss negative and falling without bound: the objective has the wrong sign |

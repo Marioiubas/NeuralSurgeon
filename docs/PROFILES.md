@@ -33,6 +33,7 @@ Measured with the bug zoo (`neuralsurgeon zoo --profile P`, 200 steps per case) 
 | `input_scale` | input statistics | pass | pass | pass | `unnormalized_inputs` |
 | `adam_eps` | optimizer state (2+ samples: 200+ steps under `light`) | pass | pass | pass | `adam_eps_too_large` |
 | `precision_headroom` | activation and gradient maxima (no activation gradients under `light`) | pass | pass | pass | `fp16_unscaled_inputs` |
+| `lr_jump` | learning rate (every step) | pass | pass | pass | `lr_schedule_jump` |
 | `amp_scale` | GradScaler scale (recording steps and skipped steps) and skipped-step flags (every step) | pass | pass | pass | `amp_huge_loss_weight` (control `healthy_amp`) |
 | `overfitting` | `eval/loss` (or `val/loss`) and the training loss, at whatever steps they are logged | pass | pass | pass | `overfitting_small_dataset` (control `healthy_with_validation`) |
 | `ignored_labels` | label statistics (recording steps) | pass | pass | pass | `labels_all_masked` (control `healthy_padding_masked`, 75% ignored) |

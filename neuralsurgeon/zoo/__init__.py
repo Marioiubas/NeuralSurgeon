@@ -114,6 +114,26 @@ def _healthy(model, opt, steps):
     _standard_loop(model, opt, steps)
 
 
+@case(
+    "lr_schedule_jump",
+    "lr_jump",
+    "Adam at 1e-3, then a schedule bug multiplies the learning rate by 50 a third of the way in.",
+    # the consequences of Adam at 0.05: the blow-up, ReLUs killed by huge steps, growing activations
+    also=("loss_dynamics", "update_ratio", "exploding_gradients", "dead_units", "activation_growth"),
+)(_healthy_make)
+def _lr_jump_case(model, opt, steps):
+    x, y = _data()
+    for i in range(steps):
+        if i == steps // 3:
+            for g in opt.param_groups:
+                g["lr"] *= 50
+        j = (i % 8) * 64
+        loss = F.cross_entropy(model(x[j : j + 64]), y[j : j + 64])
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+
+
 def _explode_make():
     torch.manual_seed(_SEED)
     m = mlp(depth=4, hidden=128)

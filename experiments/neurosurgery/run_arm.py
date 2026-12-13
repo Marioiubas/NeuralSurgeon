@@ -34,7 +34,7 @@ from neuralsurgeon.mcp import SurgeryPolicy, Tools
 from neuralsurgeon.store import Run
 
 HERE = Path(__file__).resolve().parent
-TRIGGERS = {"loss_dynamics", "exploding_gradients", "nonfinite"}
+TRIGGERS = {"loss_dynamics", "exploding_gradients", "nonfinite", "lr_jump"}
 
 
 def policy_responder(runs: Path, run: str, policy: SurgeryPolicy, scale: float, stop: threading.Event, log: list):

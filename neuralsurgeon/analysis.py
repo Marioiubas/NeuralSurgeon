@@ -648,6 +648,64 @@ def _loss(run: Run):
     return out
 
 
+@detector(name="lr_jump")
+def _lr_jump(run: Run):
+    """The learning rate held steady, then rose at least 5x in one step without a
+    surgery operation that explains it: a broken schedule, a unit error, a stray
+    assignment. Warmup and cosine restarts are not steady beforehand, and
+    decreases are not reported."""
+    steps, lr = run.scalar("lr")
+    if len(lr) < 8:
+        return None
+    explained = {
+        int(e["step"])
+        for e in run.events
+        if e.get("type") == "surgery" and e.get("op") in ("lr", "undo") and e.get("step") is not None
+    }
+    for i in range(5, len(lr)):
+        prev = lr[i - 5 : i]
+        if not (np.all(np.isfinite(prev)) and np.all(prev > 0) and np.isfinite(lr[i])):
+            continue
+        before = float(np.median(prev))
+        if prev.max() > 1.01 * prev.min() or lr[i] < 5 * before:
+            continue
+        st = int(steps[i])
+        if any(abs(st - x) <= 1 for x in explained):
+            continue
+        after = lr[i : i + 5]
+        persists = bool(np.median(after) >= 3 * before)
+        ratio = float(lr[i] / before)
+        return [
+            Finding(
+                "lr_jump",
+                "warning",
+                f"Learning rate jumped {ratio:.0f}x at step {st}: {_fmt(before)} -> {_fmt(lr[i])}"
+                + ("" if persists else " (briefly)"),
+                summary=f"It had been steady at {_fmt(before)} for the previous 5 recorded steps"
+                + (" and stayed high afterwards." if persists else " and came back down within 5 steps."),
+                step=st,
+                evidence={"before": before, "after": float(lr[i]), "ratio": ratio, "persists": persists},
+                causes=[
+                    "A scheduler or schedule function that returns the wrong scale from this step on",
+                    "The learning rate set in the wrong units, or assigned twice",
+                    "A warm restart or phase change that was not intended",
+                ],
+                fixes=[
+                    "Check the scheduler and anything that writes optimizer.param_groups[...]['lr'] at this step",
+                    "In a live run, scale updates back down with lr_scale (works with schedulers)",
+                ],
+                stat="lr",
+                actions=[
+                    {
+                        "label": f"scale updates by {1 / ratio:.2g}",
+                        "command": {"op": "lr_scale", "value": round(1 / ratio, 6)},
+                    }
+                ],
+            )
+        ]
+    return None
+
+
 @detector(name="update_ratio")
 def _update_ratio(run: Run):
     hot = []
@@ -1338,6 +1396,7 @@ _PRIORITY = {
     "params_without_grad": 0,
     "loss_sign": 0,
     "repeated_batch": 0,
+    "lr_jump": 0,
     "loss_at_chance": 1,
     "precision_headroom": 1,
     "nonfinite": 1,

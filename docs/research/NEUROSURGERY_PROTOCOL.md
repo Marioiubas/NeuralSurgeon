@@ -118,3 +118,27 @@ the run becomes non-finite before anyone can act, that is reported as such.
 - The ReLU-specific `reinit_dead` operation is not used on these models (SiLU
   MLPs): it is not appropriate for them.
 - Nothing is promoted: adapters are left in their run directories, unregistered.
+
+## Amendment 1 (written after round 1, before round 2)
+
+Round 1 ran as specified above on SmolLM2-135M. The fault was real (the loss
+jumped from 0.16 to 0.69 at step 32, and held-out test exact match fell from
+21% in the healthy arm to 1% in the faulty arm), but none of the three trigger
+detectors fired in any arm: the spike's robust z-score was 4.2 against
+noisy batch-of-4 losses, below `loss_dynamics`' threshold of 10. So neither
+the predetermined rule nor an agent was ever woken, and the policy arm's
+results equal the faulty control's. Round 1 is reported as run.
+
+Change for round 2: a new detector, `lr_jump` (the learning rate was steady for 5
+recorded steps, then rose at least 5x in one step without an `lr` surgery
+operation to explain it), is added to the triggers. It was written after
+seeing round 1, so it is not a blind test of detection. Before round 2, it was
+validated on the zoo, not on these runs: a planted case (`lr_schedule_jump`)
+passes on 3 seeds under every capture profile, and none of the 39 healthy
+control runs (13 cases × 3 seeds) triggers it under any profile. The
+`loss_dynamics` threshold is unchanged.
+
+Round 2 reruns the policy and agent arms with the extended triggers. Model,
+data, seed, fault and the success rule are unchanged; the healthy and faulty
+arms from round 1 are reused as the controls (they had no watch-triggered
+behaviour, so the new trigger cannot change them).
