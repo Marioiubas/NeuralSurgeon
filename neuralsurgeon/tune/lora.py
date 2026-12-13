@@ -269,6 +269,7 @@ def lora(
     memory_fraction: float = 0.8,
     memory_floor: int | str | None = None,
     watch: dict | None = None,
+    step_hook: Any = None,
     **overrides: Any,
 ) -> TuneResult:
     """Fine-tune ``base`` on ``data`` with LoRA, recorded and diagnosed by NeuralSurgeon.
@@ -304,7 +305,12 @@ def lora(
 
     ``watch`` (see `neuralsurgeon.inspect`) runs the detectors while training
     and can hold training for review when one reports a problem, so an agent
-    connected over MCP can diagnose it and operate before training goes on."""
+    connected over MCP can diagnose it and operate before training goes on.
+
+    ``step_hook(step, optimizer)``, if given, is called before every optimizer
+    step, after gradient clipping and after the scheduler has set the learning
+    rate. It is meant for controlled experiments, e.g. planting a learning-rate
+    fault; the learning rate it leaves is the one logged and used."""
     from .. import recorder
     from ..analysis import analyze
 
@@ -528,7 +534,9 @@ def lora(
                         p.grad.div_(cfg.grad_accum)
             if cfg.max_grad_norm:
                 torch.nn.utils.clip_grad_norm_(trainable, cfg.max_grad_norm)
-            session.log(lr=sched.get_last_lr()[0])
+            if step_hook is not None:
+                step_hook(step, opt)
+            session.log(lr=opt.param_groups[0]["lr"])
             opt.step()
             sched.step()
             opt.zero_grad(set_to_none=True)

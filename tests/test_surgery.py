@@ -1,6 +1,7 @@
 import threading
 import time
 
+import pytest
 import torch
 import torch.nn.functional as F
 from torch import nn
@@ -392,3 +393,29 @@ def test_replayed_lr_needs_matching_param_groups():
     r = sg.apply({"op": "lr", "value": 0.5, "prev": [0.1, 0.1]}, replay=True)
     assert not r["ok"] and "param groups" in r["message"], r
     assert opt.param_groups[0]["lr"] != 0.5
+
+
+def test_lr_op_survives_scheduler(tmp_path):
+    """A registered LR scheduler must not undo an ``lr`` operation on its next
+    step (it used to recompute lr from base_lrs and put the old rate back)."""
+    torch.manual_seed(0)
+    m = nn.Linear(4, 1)
+    opt = torch.optim.SGD(m.parameters(), lr=0.1)
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: 0.5 ** (s // 2))
+    lrs = []
+    with ns.inspect(m, optimizer=opt, run="r", runs_dir=tmp_path, state={"scheduler": sched}, verbose=False) as s:
+        for step in range(6):
+            if step == 2:
+                r = s.surgeon.apply({"op": "lr", "value": 0.01})
+                assert "scheduler" in r["message"]
+                lr_at_op = opt.param_groups[0]["lr"]
+            m(torch.randn(2, 4)).sum().backward()
+            opt.step()
+            sched.step()
+            opt.zero_grad()
+            lrs.append(opt.param_groups[0]["lr"])
+        assert lr_at_op == 0.01
+        # the schedule halves every 2 steps from the new value instead of returning to 0.1-based rates
+        assert lrs[2:] == pytest.approx([0.01, 0.005, 0.005, 0.0025])
+        u = s.surgeon.apply({"op": "undo", "id": r["id"]})
+        assert u.get("ok", True) and sched.base_lrs == [0.1]

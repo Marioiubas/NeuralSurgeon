@@ -149,3 +149,27 @@ def test_config_validation(base, tmp_path):
         ns.tune.lora(base, _rows(10), runs_dir=tmp_path / "runs", learning_rate=1e-3, verbose=False)
     cfg = ns.tune.LoraConfig(lr=1e-3, r=4)
     assert cfg.r == 4 and ns.tune.default_device().type in ("cpu", "cuda", "mps")
+
+
+def test_step_hook_sets_the_logged_learning_rate(base, tmp_path):
+    seen = []
+
+    def hook(step, opt):
+        seen.append(step)
+        if step >= 3:
+            for g in opt.param_groups:
+                g["lr"] *= 10
+
+    res = ns.tune.lora(
+        base,
+        _rows(60),
+        runs_dir=tmp_path / "runs",
+        lr=1e-3,
+        max_steps=6,
+        scheduler="constant",
+        step_hook=hook,
+        verbose=False,
+    )
+    assert seen == list(range(6))
+    lrs = ns.open(res.run_path).scalar("lr")[1]
+    assert lrs.tolist() == pytest.approx([1e-3] * 3 + [1e-2] * 3)

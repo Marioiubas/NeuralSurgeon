@@ -23,7 +23,9 @@ Operations (``params`` and ``module`` take names from ``model.named_parameters()
 / ``named_modules()``; a name selects everything under it, ``*`` wildcards work):
 
 =================  ==============================================================
-``lr``             set the learning rate of every param group (``value``; ``groups``)
+``lr``             set the learning rate of every param group (``value``; ``groups``).
+                   An LR scheduler registered with ``state=`` has its base rates
+                   rescaled by the same ratio, so it doesn't undo the change.
 ``lr_scale``       multiply the *update* of the selected parameters by ``value``.
                    Works with any optimizer and composes with LR schedulers.
 ``freeze``         ``lr_scale`` 0 for the selected parameters
@@ -579,16 +581,39 @@ class Surgeon:
         old = prev if prev is not None else [g.get(key) for g in groups]
         if len(old) != len(groups):
             raise SurgeryError(f"recorded {key} for {len(old)} param groups, the optimizer has {len(groups)}")
+        # An LR scheduler recomputes lr from its base_lrs on its next step and would
+        # silently put the old rate back: rescale its base rates by the same ratio,
+        # so the schedule keeps its shape from the new value.
+        rescaled: list[tuple[Any, int, float]] = []
+        if key == "lr":
+            for sch in self._schedulers():
+                sgroups = sch.optimizer.param_groups
+                for g, o in zip(groups, old):
+                    i = next((j for j, sg in enumerate(sgroups) if sg is g), None)
+                    if i is None or i >= len(sch.base_lrs):
+                        continue
+                    b = sch.base_lrs[i]
+                    rescaled.append((sch, i, b))
+                    sch.base_lrs[i] = b * (value / o) if o else value
         for g in groups:
             g[key] = value
 
         def undo():
             for g, v in zip(groups, old):
                 g[key] = v
+            for sch, i, b in rescaled:
+                sch.base_lrs[i] = b
 
         iv.undo = undo
         iv.message = f"{key} {_fmt(old[0])} -> {_fmt(value)}" + (f" in {len(groups)} groups" if len(groups) > 1 else "")
-        return True, {"prev": old}
+        if rescaled:
+            iv.message += f" (scheduler base rate rescaled in {len({id(r[0]) for r in rescaled})} scheduler(s))"
+        return True, {"prev": old, "schedulers_rescaled": len(rescaled)}
+
+    def _schedulers(self) -> list:
+        """LR schedulers registered with the session (``state=`` / ``add_state``)."""
+        objs = getattr(self.session, "extra_state", None) or {}
+        return [o for o in objs.values() if hasattr(o, "base_lrs") and hasattr(o, "optimizer")]
 
     def _op_lr(self, iv, prev=None, replay=False):
         return self._set_group_key(iv, "lr", prev, replay)

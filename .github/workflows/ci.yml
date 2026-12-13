@@ -38,9 +38,9 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -e ".[dev]"
       - name: Ruff lint
-        run: ruff check neuralsurgeon tests benchmarks examples tools
+        run: ruff check neuralsurgeon tests benchmarks examples tools experiments
       - name: Ruff format
-        run: ruff format --check neuralsurgeon tests benchmarks examples tools
+        run: ruff format --check neuralsurgeon tests benchmarks examples tools experiments
       - name: Type check
         run: mypy
 

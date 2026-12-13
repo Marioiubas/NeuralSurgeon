@@ -1,0 +1,13 @@
+{
+ "ops": {
+  "lr_scale": {"value": [0.01, 1.0]},
+  "lr": {"value": [1e-6, 1e-3]},
+  "clip": {"max_norm": [0.05, 5.0]},
+  "snapshot": {},
+  "pause": {},
+  "resume": {}
+ },
+ "params": ["*lora_*"],
+ "max_interventions": 3,
+ "require_reason": true
+}

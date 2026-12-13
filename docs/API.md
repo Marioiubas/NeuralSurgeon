@@ -601,7 +601,7 @@ hashed again.
 ### `ns.tune.lora`
 
 ```python
-ns.tune.lora(base: 'BaseModel | str | Path', data: 'DatasetVersion | str | Path | Iterable[dict]', config: 'LoraConfig | None' = None, *, eval_data: 'DatasetVersion | str | Path | Iterable[dict] | None' = None, runs_dir: 'str | Path' = 'runs', run: 'str | None' = None, device: 'Any' = None, expect: 'Iterable[str]' = (), verbose: 'bool' = True, name: 'str | None' = None, resume_from: 'str | None' = None, register: 'bool' = True, registry: 'Any' = None, memory_check: 'str' = 'error', memory_fraction: 'float' = 0.8, memory_floor: 'int | str | None' = None, watch: 'dict | None' = None, **overrides: 'Any') -> 'TuneResult'
+ns.tune.lora(base: 'BaseModel | str | Path', data: 'DatasetVersion | str | Path | Iterable[dict]', config: 'LoraConfig | None' = None, *, eval_data: 'DatasetVersion | str | Path | Iterable[dict] | None' = None, runs_dir: 'str | Path' = 'runs', run: 'str | None' = None, device: 'Any' = None, expect: 'Iterable[str]' = (), verbose: 'bool' = True, name: 'str | None' = None, resume_from: 'str | None' = None, register: 'bool' = True, registry: 'Any' = None, memory_check: 'str' = 'error', memory_fraction: 'float' = 0.8, memory_floor: 'int | str | None' = None, watch: 'dict | None' = None, step_hook: 'Any' = None, **overrides: 'Any') -> 'TuneResult'
 ```
 
 Fine-tune ``base`` on ``data`` with LoRA, recorded and diagnosed by NeuralSurgeon.
@@ -638,6 +638,11 @@ cleanly. A stopped run keeps its adapter, with ``stopped_reason`` set and
 ``watch`` (see `neuralsurgeon.inspect`) runs the detectors while training
 and can hold training for review when one reports a problem, so an agent
 connected over MCP can diagnose it and operate before training goes on.
+
+``step_hook(step, optimizer)``, if given, is called before every optimizer
+step, after gradient clipping and after the scheduler has set the learning
+rate. It is meant for controlled experiments, e.g. planting a learning-rate
+fault; the learning rate it leaves is the one logged and used.
 
 ### `class ns.tune.LoraConfig`
 
