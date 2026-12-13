@@ -134,7 +134,8 @@ def test_policy_check():
 
 
 def test_policy_enforced_and_journaled_over_mcp(tmp_path):
-    s, t, done, err, opt = _faulty_session(tmp_path, steps=400, blow_up_at=10**9, run="live")
+    # trains until the test stops it, so a slow MCP subprocess (CI with coverage) still finds a live run
+    s, t, done, err, opt = _faulty_session(tmp_path, steps=10**7, blow_up_at=10**9, run="live")
     pol = tmp_path / "policy.json"
     pol.write_text(json.dumps({"ops": {"lr": {"value": [1e-4, 0.02]}, "resume": {}}, "max_interventions": 1}))
     t.start()
