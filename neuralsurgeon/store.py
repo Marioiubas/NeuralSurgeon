@@ -145,6 +145,17 @@ class RunWriter:
             self.pending_bytes += size
         self._q.put((batch, size))
 
+    def drain(self, timeout: float = 30.0) -> bool:
+        """Wait until the writer thread has written every queued batch."""
+        end = time.time() + timeout
+        while time.time() < end:
+            with self._lock:
+                busy = self.pending_bytes > 0
+            if not busy and self._q.empty():
+                return True
+            time.sleep(0.01)
+        return False
+
     @property
     def closed(self) -> bool:
         return self._events.closed
@@ -350,6 +361,7 @@ class Run:
         self._by_key = {(t.name, t.kind): t for t in self.tensors}
 
         st = _read_parts(self.path / "stats")
+        self.undescribed_rows = 0
         if st is None:
             self.steps_col = np.zeros(0, np.int32)
             self.tensor_col = np.zeros(0, np.int32)
@@ -361,6 +373,13 @@ class Run:
             have = set(st.column_names)
             nan = np.full(st.num_rows, np.nan, np.float32)
             self.stat_cols = {n: st.column(n).to_numpy(zero_copy_only=False) if n in have else nan for n in STAT_NAMES}
+            # A live run's statistics can reach disk before tensors.json lists a new
+            # tensor; leave those rows out until it does, so readers never index past it.
+            known = self.tensor_col < len(self.tensors)
+            self.undescribed_rows = int((~known).sum())
+            if self.undescribed_rows:
+                self.steps_col, self.tensor_col = self.steps_col[known], self.tensor_col[known]
+                self.stat_cols = {n: v[known] for n, v in self.stat_cols.items()}
             order = np.lexsort((self.steps_col, self.tensor_col))  # stable: same-step rows keep write order
             if np.any(order != np.arange(len(order))):
                 self.steps_col, self.tensor_col = self.steps_col[order], self.tensor_col[order]

@@ -187,8 +187,19 @@ claude mcp add neuralsurgeon -- neuralsurgeon mcp /abs/path/to/runs --allow-surg
 | `diff_checkpoints` | what changed between two snapshots |
 | `memory_forecast` | memory breakdown and the bytes needed at other batch sizes |
 | `live_status`, `surgery` | a running job's state; change it at the next step (only with `--allow-surgery`) |
+| `propose_intervention` | record a proposed change with its reason and evidence, and say whether the policy would allow it (works read-only) |
+| `get_journal`, `get_policy` | every proposal, applied change and refusal for a run; the limits in force |
 
 It uses only the standard library and speaks JSON-RPC over stdio. Run ids are resolved inside the runs directory, so the agent can't read other paths. Surgery is off unless you pass the flag, and its tool is marked destructive so clients can ask before using it.
+
+**Supervised surgery.** `--policy policy.json` limits what the agent may do: which operations, the allowed range of each argument, which parameters (globs), and how many changes per run. Anything outside it is refused. Every proposal, change and refusal goes to `<run>/agent_journal.jsonl` with the agent's reason and evidence.
+
+```json
+{"ops": {"lr_scale": {"factor": [0.05, 1.0]}, "clip": {"max_norm": [0.1, 10.0]}, "resume": {}},
+ "params": ["*lora_*"], "max_interventions": 3, "require_reason": true}
+```
+
+**Watch mode.** `ns.inspect(..., watch={"every": 10})` (or `ns.tune.lora(..., watch=...)`) runs the detectors on the live run every 10 steps. When a new error appears, training holds at the step boundary until the agent resumes it (or `timeout` seconds pass), so the agent's reaction time doesn't let the run go further. `live_status` shows the findings it is holding for. Options: `severity` (`"error"`), `pause` (`True`), `timeout` (600), `on_timeout` (`"continue"` or `"stop"`), `detectors`.
 
 ## Integrations
 

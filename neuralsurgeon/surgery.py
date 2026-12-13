@@ -85,7 +85,7 @@ OPS = (
     "undo",
 )
 # ops that only make sense in the live run, not when replaying it
-_NOT_REPLAYED = ("snapshot", "stop", "capture", "reinit_dead", "pause", "resume")
+_NOT_REPLAYED = ("snapshot", "stop", "capture", "reinit_dead", "pause", "resume", "review_timeout")
 
 _PASSTHROUGH = (nn.Dropout, nn.Dropout1d, nn.Dropout2d, nn.Dropout3d, nn.AlphaDropout, nn.Identity)
 _CHANNEL_KEEPING = (
@@ -159,6 +159,9 @@ class Surgeon:
         self._handles: list = []
         self.stop_requested = False
         self.paused = False
+        self.review: dict | None = None  # why training is held for review (watch mode)
+        self._pause_deadline: float | None = None
+        self._on_timeout = "continue"
         self.step = 0  # the step the next intervention takes effect at
         self.control_dir = Path(control_dir) if control_dir is not None else None
         self.poll_interval = poll_interval
@@ -348,12 +351,53 @@ class Surgeon:
         tmp.write_text(json.dumps(res, default=str))
         tmp.replace(out)
 
+    def pause_for_review(self, step: int, findings: list[dict], *, timeout: float, on_timeout: str) -> None:
+        """Hold training at this boundary because the watch found something.
+        ``resume`` (or ``stop``) ends it; after ``timeout`` seconds training
+        continues (``on_timeout="continue"``) or stops."""
+        self.paused = True
+        self.review = {
+            "step": step,
+            "findings": findings,
+            "since": time.time(),
+            "timeout": timeout,
+            "on_timeout": on_timeout,
+        }
+        self._pause_deadline = time.time() + timeout
+        self._on_timeout = on_timeout
+        self._record(
+            {
+                "id": self._new_id(),
+                "op": "pause",
+                "args": {"reason": "watch", "findings": [f.get("detector") for f in findings]},
+                "step": step,
+                "ok": True,
+                "message": f"held for review before step {step}: send resume (or stop) within {timeout:.0f}s",
+            }
+        )
+        self.heartbeat()
+
     def _wait_paused(self) -> None:
         """Hold the training thread at this boundary until ``resume`` or ``stop``.
         Commands keep being applied and the heartbeat keeps going meanwhile."""
         if self.session is not None:
             self.session.flush()
         while self.paused and not self.stop_requested:
+            if self._pause_deadline is not None and time.time() > self._pause_deadline:
+                self.paused = False
+                if self._on_timeout == "stop":
+                    self.stop_requested = True
+                self._record(
+                    {
+                        "id": self._new_id(),
+                        "op": "review_timeout",
+                        "args": {"action": self._on_timeout},
+                        "step": self.step,
+                        "ok": True,
+                        "message": f"no decision within the review timeout; {self._on_timeout}",
+                    }
+                )
+                break
             time.sleep(min(self.poll_interval, 0.25) or 0.05)
             self._drain_queue()
             if self.control_dir is not None:
@@ -407,6 +451,7 @@ class Surgeon:
             "history": self.history[-50:],
             "stop_requested": self.stop_requested,
             "paused": self.paused,
+            "review": self.review if self.paused else None,
         }
         f = self.control_dir / "live.json"
         tmp = f.with_name("live.json.tmp")
@@ -678,6 +723,8 @@ class Surgeon:
         if not self.paused:
             raise SurgeryError("not paused")
         self.paused = False
+        self.review = None
+        self._pause_deadline = None
         iv.message = f"resumed at step {self.step}"
         return False, {}
 

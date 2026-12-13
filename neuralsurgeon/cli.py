@@ -278,7 +278,10 @@ def _cmd_memory(a):
 def _cmd_mcp(a):
     from .mcp import main as mcp_main
 
-    return mcp_main(a.path, allow_surgery=a.allow_surgery)
+    if a.policy and not a.allow_surgery:
+        print("--policy limits surgery; it needs --allow-surgery", file=sys.stderr)
+        return 2
+    return mcp_main(a.path, allow_surgery=a.allow_surgery, policy=a.policy)
 
 
 def _cmd_surgery(a):
@@ -405,6 +408,7 @@ def main(argv=None) -> int:
         action="store_true",
         help="let the agent change running training (lr, freeze, clip, pause, stop, ...)",
     )
+    mc.add_argument("--policy", default=None, help="JSON file limiting the operations, values and parameters allowed")
     mc.set_defaults(fn=_cmd_mcp)
 
     z = sub.add_parser("zoo", help="run the bug zoo benchmark")

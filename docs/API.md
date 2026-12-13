@@ -30,7 +30,7 @@ For loops with no optimizer, call ``session.step()`` yourself.
 ### `class ns.Session`
 
 ```python
-ns.Session(model: 'nn.Module', optimizer: 'torch.optim.Optimizer | Iterable[torch.optim.Optimizer] | None' = None, *, run: 'str | None' = None, runs_dir: 'str | os.PathLike | None' = None, profile: 'str' = 'standard', stats_every: 'int | None' = None, capture: 'Iterable[str] | None' = None, hist_every: 'int | None' = None, weight_every: 'int | None' = None, update_every: 'int | None' = None, flush_every: 'int' = 200, max_steps: 'int | None' = None, start_step: 'int' = 0, meta: 'dict | None' = None, halt_on_nonfinite: 'bool' = False, exact_nonfinite: 'bool | None' = None, analyze: 'bool' = True, verbose: 'bool' = True, config: 'dict | None' = None, blackbox_steps: 'int' = 4, snapshot_every: 'int | None' = None, keep_snapshots: 'int' = 3, control: 'bool' = True, stop_raises: 'bool' = True, state: 'dict | None' = None, expect: 'Iterable[str]' = (), memory_every: 'int | None' = None)
+ns.Session(model: 'nn.Module', optimizer: 'torch.optim.Optimizer | Iterable[torch.optim.Optimizer] | None' = None, *, run: 'str | None' = None, runs_dir: 'str | os.PathLike | None' = None, profile: 'str' = 'standard', stats_every: 'int | None' = None, capture: 'Iterable[str] | None' = None, hist_every: 'int | None' = None, weight_every: 'int | None' = None, update_every: 'int | None' = None, flush_every: 'int' = 200, max_steps: 'int | None' = None, start_step: 'int' = 0, meta: 'dict | None' = None, halt_on_nonfinite: 'bool' = False, exact_nonfinite: 'bool | None' = None, analyze: 'bool' = True, verbose: 'bool' = True, config: 'dict | None' = None, blackbox_steps: 'int' = 4, snapshot_every: 'int | None' = None, keep_snapshots: 'int' = 3, control: 'bool' = True, stop_raises: 'bool' = True, state: 'dict | None' = None, expect: 'Iterable[str]' = (), memory_every: 'int | None' = None, watch: 'dict | None' = None)
 ```
 
 Instruments one model (and its optimizer) and records a run.
@@ -601,7 +601,7 @@ hashed again.
 ### `ns.tune.lora`
 
 ```python
-ns.tune.lora(base: 'BaseModel | str | Path', data: 'DatasetVersion | str | Path | Iterable[dict]', config: 'LoraConfig | None' = None, *, eval_data: 'DatasetVersion | str | Path | Iterable[dict] | None' = None, runs_dir: 'str | Path' = 'runs', run: 'str | None' = None, device: 'Any' = None, expect: 'Iterable[str]' = (), verbose: 'bool' = True, name: 'str | None' = None, resume_from: 'str | None' = None, register: 'bool' = True, registry: 'Any' = None, memory_check: 'str' = 'error', memory_fraction: 'float' = 0.8, memory_floor: 'int | str | None' = None, **overrides: 'Any') -> 'TuneResult'
+ns.tune.lora(base: 'BaseModel | str | Path', data: 'DatasetVersion | str | Path | Iterable[dict]', config: 'LoraConfig | None' = None, *, eval_data: 'DatasetVersion | str | Path | Iterable[dict] | None' = None, runs_dir: 'str | Path' = 'runs', run: 'str | None' = None, device: 'Any' = None, expect: 'Iterable[str]' = (), verbose: 'bool' = True, name: 'str | None' = None, resume_from: 'str | None' = None, register: 'bool' = True, registry: 'Any' = None, memory_check: 'str' = 'error', memory_fraction: 'float' = 0.8, memory_floor: 'int | str | None' = None, watch: 'dict | None' = None, **overrides: 'Any') -> 'TuneResult'
 ```
 
 Fine-tune ``base`` on ``data`` with LoRA, recorded and diagnosed by NeuralSurgeon.
@@ -634,6 +634,10 @@ cleanly when available RAM falls below ``memory_floor`` (default: 1 GiB or
 5% of RAM, whichever is larger); out-of-memory errors on a GPU also stop it
 cleanly. A stopped run keeps its adapter, with ``stopped_reason`` set and
 ``ok`` False.
+
+``watch`` (see `neuralsurgeon.inspect`) runs the detectors while training
+and can hold training for review when one reports a problem, so an agent
+connected over MCP can diagnose it and operate before training goes on.
 
 ### `class ns.tune.LoraConfig`
 

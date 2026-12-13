@@ -1,8 +1,18 @@
 """Model Context Protocol server: lets a coding agent read recorded runs, their
 findings and statistics, and (opt-in) operate on live training.
 
-    neuralsurgeon mcp runs                    # read-only
+    neuralsurgeon mcp runs                    # read-only (the agent may still propose)
     neuralsurgeon mcp runs --allow-surgery    # also lets the agent change running training
+    neuralsurgeon mcp runs --allow-surgery --policy policy.json   # ...within limits
+
+A policy limits what the agent may do (see `SurgeryPolicy`)::
+
+    {"ops": {"lr_scale": {"value": [0.01, 1.0]}, "clip": {"max_norm": [0.1, 10]},
+             "pause": {}, "resume": {}},
+     "params": ["*lora_*"], "max_interventions": 5, "require_reason": true}
+
+Every proposal and surgery call, with the agent's reason and evidence, the
+policy's verdict and the result, is appended to ``<run>/agent_journal.jsonl``.
 
 Register it with an MCP client, e.g. Claude Code:
 
@@ -14,9 +24,11 @@ Every path an agent passes is resolved inside the runs directory.
 
 from __future__ import annotations
 
+import fnmatch
 import json
 import math
 import sys
+import time
 import traceback
 from collections.abc import Callable
 from dataclasses import asdict
@@ -66,10 +78,139 @@ def _downsample(steps: np.ndarray, values: np.ndarray, n: int) -> dict:
     return {"steps": steps[idx], "values": values[idx], "note": f"downsampled from {len(steps)} points"}
 
 
+_PARAM_OPS = ("lr_scale", "freeze", "unfreeze", "clip")
+
+
+class SurgeryPolicy:
+    """Limits on what an agent may change through the MCP server.
+
+    ``ops`` maps each allowed operation to bounds for its numeric arguments
+    (``{"value": [lo, hi]}``); an operation not listed is refused. ``params``
+    lists globs that every ``params`` pattern the agent sends must match
+    (``"*lora_*"``); an operation that would select all parameters (no
+    ``params``) is then refused. ``max_interventions`` caps applied
+    operations per run (pause and resume do not count). ``require_reason``
+    (default true) refuses calls without a reason.
+    """
+
+    def __init__(self, spec: dict):
+        allowed = {"ops", "params", "max_interventions", "require_reason"}
+        extra = set(spec) - allowed
+        if extra:
+            raise ValueError(f"unknown policy keys {sorted(extra)}; allowed: {sorted(allowed)}")
+        self.ops: dict[str, dict] = {str(k): dict(v or {}) for k, v in (spec.get("ops") or {}).items()}
+        self.params: list[str] | None = list(spec["params"]) if spec.get("params") else None
+        self.max_interventions = spec.get("max_interventions")
+        self.require_reason = bool(spec.get("require_reason", True))
+        for op, bounds in self.ops.items():
+            for k, b in bounds.items():
+                if not (isinstance(b, (list, tuple)) and len(b) == 2 and float(b[0]) <= float(b[1])):
+                    raise ValueError(f"policy ops.{op}.{k} must be [low, high]")
+
+    @classmethod
+    def load(cls, path: str | Path) -> SurgeryPolicy:
+        return cls(json.loads(Path(path).read_text()))
+
+    def to_dict(self) -> dict:
+        return {
+            "ops": self.ops,
+            "params": self.params,
+            "max_interventions": self.max_interventions,
+            "require_reason": self.require_reason,
+        }
+
+    def check(self, op: str, args: dict, reason: str | None, applied_so_far: int) -> list[str]:
+        """Reasons the call is refused; empty when it is allowed."""
+        problems = []
+        if self.require_reason and not (reason and reason.strip()):
+            problems.append("a reason is required")
+        if op not in self.ops:
+            problems.append(f"operation {op!r} is not allowed (allowed: {sorted(self.ops)})")
+            return problems
+        for k, (lo, hi) in self.ops[op].items():
+            if k not in args:
+                problems.append(f"{op} needs {k} (allowed range [{lo}, {hi}])")
+                continue
+            try:
+                v = float(args[k])
+            except (TypeError, ValueError):
+                problems.append(f"{k} must be a number")
+                continue
+            if not (float(lo) <= v <= float(hi)) or not math.isfinite(v):
+                problems.append(f"{k}={v} is outside the allowed range [{lo}, {hi}]")
+        if self.params is not None and op in _PARAM_OPS:
+            pats = args.get("params")
+            pats = [pats] if isinstance(pats, str) else list(pats or [])
+            if not pats:
+                problems.append(f"{op} must name params matching {self.params}")
+            for p in pats:
+                if not any(fnmatch.fnmatchcase(str(p), g) for g in self.params):
+                    problems.append(f"params {p!r} is outside the allowed {self.params}")
+        if (
+            self.max_interventions is not None
+            and op not in ("pause", "resume")
+            and applied_so_far >= int(self.max_interventions)
+        ):
+            problems.append(f"the limit of {self.max_interventions} interventions for this run is reached")
+        return problems
+
+
 class Tools:
-    def __init__(self, root: str | Path, allow_surgery: bool = False):
+    def __init__(self, root: str | Path, allow_surgery: bool = False, policy: SurgeryPolicy | None = None):
         self.app = App(root)
         self.allow_surgery = allow_surgery
+        self.policy = policy
+
+    # ------------------------------------------------------------- journal
+    def _journal_path(self, run: str) -> Path:
+        return self.app._run_path(run) / "agent_journal.jsonl"
+
+    def _journal(self, run: str, entry: dict) -> dict:
+        entry = {"time": time.time(), "run": run, **entry}
+        with self._journal_path(run).open("a", encoding="utf-8") as f:
+            f.write(json.dumps(_clean(entry), default=str) + "\n")
+        return entry
+
+    def _read_journal(self, run: str) -> list[dict]:
+        p = self._journal_path(run)
+        if not p.exists():
+            return []
+        return [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+    def _applied(self, run: str) -> int:
+        return sum(
+            1
+            for e in self._read_journal(run)
+            if e.get("decision") == "applied" and e.get("op") not in ("pause", "resume")
+        )
+
+    def get_journal(self, run: str) -> list[dict]:
+        return self._read_journal(run)
+
+    def get_policy(self) -> dict:
+        return {
+            "surgery_enabled": self.allow_surgery,
+            "policy": self.policy.to_dict() if self.policy else None,
+        }
+
+    def propose_intervention(
+        self, run: str, op: str, args: dict | None = None, reason: str = "", evidence: dict | None = None
+    ) -> dict:
+        args = dict(args or {})
+        verdict = self.policy.check(op, args, reason, self._applied(run)) if self.policy else []
+        return self._journal(
+            run,
+            {
+                "tool": "propose_intervention",
+                "op": op,
+                "args": args,
+                "reason": reason,
+                "evidence": evidence,
+                "decision": "proposed",
+                "policy_problems": verdict,
+                "would_be_allowed": self.allow_surgery and not verdict,
+            },
+        )
 
     def _run(self, run: str):
         return self.app.cache.get(self.app._run_path(run))
@@ -258,10 +399,22 @@ class Tools:
 
         return report(self._run(run), batch_sizes=batch_sizes or (), budget=budget)
 
-    def surgery(self, run: str, op: str, args: dict | None = None) -> dict:
+    def surgery(
+        self, run: str, op: str, args: dict | None = None, reason: str = "", evidence: dict | None = None
+    ) -> dict:
         if not self.allow_surgery:
             raise PermissionError("surgery is disabled: start the server with --allow-surgery")
-        return self.app.surgery({"id": run, "command": {"op": op, **(args or {})}, "timeout": 10})
+        args = dict(args or {})
+        entry = {"tool": "surgery", "op": op, "args": args, "reason": reason, "evidence": evidence}
+        if self.policy is not None:
+            problems = self.policy.check(op, args, reason, self._applied(run))
+            if problems:
+                self._journal(run, {**entry, "decision": "rejected_by_policy", "policy_problems": problems})
+                raise PermissionError("refused by the surgery policy: " + "; ".join(problems))
+        res = self.app.surgery({"id": run, "command": {"op": op, **args}, "timeout": 10})
+        ok = bool(res.get("ok")) if isinstance(res, dict) else False
+        self._journal(run, {**entry, "decision": "applied" if ok else "failed", "result": res})
+        return res
 
 
 # ---------------------------------------------------------------- schemas
@@ -394,10 +547,42 @@ TOOLS: dict[str, dict] = {
         "timeline and replayed exactly. Only available with --allow-surgery.",
         "schema": {
             "type": "object",
-            "properties": {"run": _RUN, "op": {"type": "string"}, "args": {"type": "object"}},
+            "properties": {
+                "run": _RUN,
+                "op": {"type": "string"},
+                "args": {"type": "object"},
+                "reason": {"type": "string", "description": "why: the diagnosis this acts on (journaled)"},
+                "evidence": {"type": "object", "description": "the metrics or findings it rests on (journaled)"},
+            },
             "required": ["run", "op"],
         },
         "destructive": True,
+    },
+    "propose_intervention": {
+        "description": "Record a proposed intervention with its reason and evidence, without applying it. "
+        "Returns whether the server's surgery policy would allow it. Available in read-only mode, so a "
+        "person can review proposals.",
+        "schema": {
+            "type": "object",
+            "properties": {
+                "run": _RUN,
+                "op": {"type": "string"},
+                "args": {"type": "object"},
+                "reason": {"type": "string"},
+                "evidence": {"type": "object"},
+            },
+            "required": ["run", "op", "reason"],
+        },
+    },
+    "get_journal": {
+        "description": "Every proposal and surgery call made through this server for a run: reason, evidence, "
+        "policy verdict and result.",
+        "schema": {"type": "object", "properties": {"run": _RUN}, "required": ["run"]},
+    },
+    "get_policy": {
+        "description": "Whether surgery is enabled and the limits on it (allowed operations, value ranges, "
+        "parameter globs, intervention cap).",
+        "schema": {"type": "object", "properties": {}},
     },
 }
 
@@ -436,7 +621,9 @@ class Server:
                     "capabilities": {"tools": {}},
                     "serverInfo": {"name": "neuralsurgeon", "version": __version__},
                     "instructions": "Debug neural-network training runs recorded by NeuralSurgeon. "
-                    "Start with list_runs, then run_overview and get_findings.",
+                    "Start with list_runs, then run_overview and get_findings. A run held for review "
+                    "(live_status.paused with a review) waits for surgery (when enabled) and then resume. "
+                    "Give a reason and evidence with every surgery or proposal; get_policy shows the limits.",
                 }
             elif method == "ping":
                 result = {}
@@ -485,11 +672,12 @@ class Server:
                 stdout.flush()
 
 
-def main(root: str, allow_surgery: bool = False) -> int:
+def main(root: str, allow_surgery: bool = False, policy: str | None = None) -> int:
+    pol = SurgeryPolicy.load(policy) if policy else None
     out = sys.stdout
     sys.stdout = sys.stderr  # anything printed by library code must not corrupt the protocol stream
     try:
-        Server(Tools(root, allow_surgery)).serve(sys.stdin, out)
+        Server(Tools(root, allow_surgery, pol)).serve(sys.stdin, out)
     finally:
         sys.stdout = out
     return 0

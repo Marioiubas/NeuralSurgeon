@@ -243,6 +243,7 @@ class Session:
         state: dict | None = None,
         expect: Iterable[str] = (),
         memory_every: int | None = None,
+        watch: dict | None = None,
     ):
         if profile not in PROFILES:
             raise ValueError(f"profile must be one of {', '.join(PROFILES)}")
@@ -296,6 +297,8 @@ class Session:
         self.exact_nonfinite = bool(pick(exact_nonfinite, "exact_nonfinite"))
         self._raw = functools.partial(S.raw, exact=self.exact_nonfinite)
         self.analyze_on_exit = analyze
+        self.watch = _watch_config(watch)
+        self._watch_seen: set[tuple[str, str]] = set()
         self.verbose = verbose
         self.config = dict(config or {})
         self.blackbox_steps = blackbox_steps
@@ -560,6 +563,44 @@ class Session:
         """Hand everything recorded so far to the writer thread."""
         if self._writer is not None and not self._writer.closed:
             self._writer.flush()
+
+    def _watch_check(self, step: int) -> None:
+        """Run the detectors on what is recorded so far; on a new finding at or
+        above ``watch["severity"]``, log it and (``pause``) hold training at
+        this boundary until a ``resume``, ``stop`` or the timeout."""
+        from .analysis import analyze
+
+        t0 = time.perf_counter()
+        watch = self.watch
+        assert self._writer is not None and watch is not None
+        self._writer.flush()
+        self._write_live_meta()  # tensors.json must list every tensor the flushed stats name
+        self._writer.drain(timeout=30.0)
+        try:
+            found = analyze(self.path, write=False)
+        except Exception as e:  # watching must never take training down
+            self._writer.add_event(step, "watch_error", error=repr(e))
+            return
+        rank = {"info": 0, "warning": 1, "error": 2}
+        need = rank[watch["severity"]]
+        new = []
+        for f in found:
+            key = (f.get("detector", ""), f.get("title", ""))
+            if rank.get(f.get("severity", "info"), 0) >= need and key not in self._watch_seen:
+                if watch["detectors"] and f.get("detector") not in watch["detectors"]:
+                    continue
+                self._watch_seen.add(key)
+                new.append(f)
+        self._hook_time += time.perf_counter() - t0
+        if not new:
+            return
+        brief = [{"detector": f.get("detector"), "severity": f.get("severity"), "title": f.get("title")} for f in new]
+        self._writer.add_event(step, "watch_finding", findings=brief, paused=bool(watch["pause"]))
+        if self.verbose:
+            for b in brief:
+                print(f"[neuralsurgeon] watch, step {step}: {b['severity']}: {b['title']}")
+        if watch["pause"] and self.surgeon is not None and not self.surgeon.paused:
+            self.surgeon.pause_for_review(step, brief, timeout=watch["timeout"], on_timeout=watch["on_timeout"])
 
     # ------------------------------------------------------------ internals
     def _tid(self, name: str, kind: str, module: str = "", module_type: str = "", shape=(), dtype=None) -> int:
@@ -942,6 +983,8 @@ class Session:
                 raise NonFiniteError(f"loss is not finite at step {step}")
         if self.snapshot_every and step % self.snapshot_every == 0:
             self.save_snapshot(step)
+        if self.watch is not None and step > 0 and step % self.watch["every"] == 0:
+            self._watch_check(step)
         if self.surgeon is not None:
             self.surgeon.boundary(self.step_idx)
             if self.surgeon.stop_requested and self.stop_raises:
@@ -1213,6 +1256,35 @@ def _versions(o) -> tuple:
 
     walk(o)
     return tuple(out)
+
+
+def _watch_config(watch: dict | None) -> dict | None:
+    """Validate ``inspect(watch=...)``: run the detectors every ``every`` steps
+    while training and, with ``pause``, wait at the step boundary for an agent
+    or a person to look when a new finding at ``severity`` or above appears."""
+    if watch is None:
+        return None
+    allowed = {"every", "severity", "pause", "timeout", "on_timeout", "detectors"}
+    extra = set(watch) - allowed
+    if extra:
+        raise ValueError(f"unknown watch options: {sorted(extra)}; allowed: {sorted(allowed)}")
+    cfg = {
+        "every": int(watch.get("every", 10)),
+        "severity": watch.get("severity", "error"),
+        "pause": bool(watch.get("pause", True)),
+        "timeout": float(watch.get("timeout", 600.0)),
+        "on_timeout": watch.get("on_timeout", "continue"),
+        "detectors": set(watch.get("detectors") or ()),
+    }
+    if cfg["every"] < 1:
+        raise ValueError("watch every must be >= 1")
+    if cfg["severity"] not in ("info", "warning", "error"):
+        raise ValueError('watch severity must be "info", "warning" or "error"')
+    if cfg["on_timeout"] not in ("continue", "stop"):
+        raise ValueError('watch on_timeout must be "continue" or "stop"')
+    if cfg["timeout"] <= 0:
+        raise ValueError("watch timeout must be > 0 seconds")
+    return cfg
 
 
 class _MaxStepsReached(Exception):

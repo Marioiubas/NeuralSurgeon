@@ -268,6 +268,7 @@ def lora(
     memory_check: str = "error",
     memory_fraction: float = 0.8,
     memory_floor: int | str | None = None,
+    watch: dict | None = None,
     **overrides: Any,
 ) -> TuneResult:
     """Fine-tune ``base`` on ``data`` with LoRA, recorded and diagnosed by NeuralSurgeon.
@@ -299,7 +300,11 @@ def lora(
     cleanly when available RAM falls below ``memory_floor`` (default: 1 GiB or
     5% of RAM, whichever is larger); out-of-memory errors on a GPU also stop it
     cleanly. A stopped run keeps its adapter, with ``stopped_reason`` set and
-    ``ok`` False."""
+    ``ok`` False.
+
+    ``watch`` (see `neuralsurgeon.inspect`) runs the detectors while training
+    and can hold training for review when one reports a problem, so an agent
+    connected over MCP can diagnose it and operate before training goes on."""
     from .. import recorder
     from ..analysis import analyze
 
@@ -487,6 +492,7 @@ def lora(
         meta=meta,
         state={"scheduler": sched},
         expect=expect,
+        watch=watch,
         verbose=verbose,
     ) as session:
         for step in range(total):
