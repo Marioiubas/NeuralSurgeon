@@ -755,7 +755,7 @@ Estimate the extra memory one training step of a peft LoRA ``model`` needs.
 
 ### `class ns.tune.MemoryEstimate`
 
-Fields: `device, adapter, grads, optimizer, activations, attention, logits, slack, total, available, budget, tokens, notes`
+Fields: `device, adapter, grads, optimizer, activations, attention, logits, slack, cache, total, available, budget, tokens, notes`
 
 A breakdown of the extra memory a step needs, in bytes, against what is free.
 

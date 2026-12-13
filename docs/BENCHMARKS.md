@@ -71,7 +71,33 @@ Off steps cost the same as an uninstrumented step; the overhead is the recording
 
 The intervals of successive runs overlap, so no change between them is claimed. What the data supports: `light` costs a few percent on both CPU models (0–16% at the extremes of the intervals), all of it on recording steps; `standard` costs about 75% on the MLP and 40% on the transformer.
 
-### GPU
+### Apple Silicon: M4, 16 GB unified memory (MPS), macOS 26.5, torch 2.15.0, Python 3.12
+
+Measured 2026-12-13 on the owner's MacBook Air at commit `d282a05`, with other applications open (memory was partly compressed). Raw summaries: [`benchmarks/results/2026-12-13-mps-overhead.json`](../benchmarks/results/2026-12-13-mps-overhead.json).
+
+| model | step (off) | `light` | `standard` | `full` | `off+item` |
+|---|---|---|---|---|---|
+| MLP, 2.1M params, 15×50 steps | 3.66 ms | +12.8% [+7.7, +21.3] | +236% [+211, +341] | +1740% | +23.2% [+20.9, +49.9] |
+| transformer, 3.2M params, 11×20 steps | 16.0 ms | +4.5% [+3.8, +5.4] | +56.9% [+56.4, +57.0] | +1220% | +6.1% [+5.6, +7.6] |
+
+On MPS each statistic is a separate kernel launch with a high fixed cost, so `standard` and `full`, which record every tensor often, cost far more than on CPU when steps are this short. `light`, the profile fine-tuning uses, costs less than the `loss.item()` sync alone on the MLP; its recording steps cost 16.3 ms against 8.8 ms for an off step (MLP) and 22.3 against 17.0 ms (transformer).
+
+**LoRA fine-tuning on MPS.** `ns.tune.lora` (profile `light`) against a plain PyTorch loop over the same peft model, batch shapes and optimizer, median step time after 3 warm-up steps, one run each ([`benchmarks/lora_mps.py`](../benchmarks/lora_mps.py), [`results`](../benchmarks/results/2026-12-13-mps-lora.json)):
+
+| model | dtype | batch × tokens | plain | recorded | difference |
+|---|---|---|---|---|---|
+| distilgpt2 | float32 | 4 × 88 | 86.8 ms | 89.0 ms | +2.5% |
+| GPT-2 | float32 | 4 × 88 | 133.4 ms | 134.5 ms | +0.8% |
+| GPT-2 | float32 | 4 × 168 | 256.2 ms | 256.0 ms | −0.1% |
+| GPT-2 | float32 | 8 × 128 | 366.8 ms | 364.7 ms | −0.6% |
+| GPT-2 | bfloat16 | 4 × 88 | 120.1 ms | 121.6 ms | +1.3% |
+| Qwen2.5-0.5B | bfloat16 | 2 × 168 | 422.0 ms | 421.5 ms | −0.1% |
+
+With one run per configuration, differences within about ±2% are noise; what the data supports is that recording a LoRA run with `light` costs at most a few percent on these models, under the 3% target in five of six runs. No detector reported a warning or error on these runs.
+
+**Memory estimate on MPS.** The same runs compared `memcheck.estimate_training` with measured memory (sampled after each forward and each module's backward). Before the change in this release, the estimate was 1.19–1.84× the peak of live tensors, but 0.57–0.88× of weights plus estimate against the Metal driver's peak, which includes its allocator cache and is what takes RAM. An allocator-cache term (the larger of 1.25 GiB and half of weights plus estimate) is now added on MPS; with it, weights plus estimate is 1.09–1.95× the driver's peak on all six runs. The pre-flight check refused GPT-2 at batch 8 × 163 tokens on this machine at the time (3.0 GiB needed, 2.1 GiB budget out of 2.6 GiB free), as intended.
+
+### NVIDIA GPU
 
 Not measured yet. [GPU_BENCHMARK.md](GPU_BENCHMARK.md) has step-by-step instructions for anyone with an NVIDIA GPU; `python benchmarks/gpu_suite.py` checks the setup and writes one JSON file per model to `benchmarks/results/`.
 

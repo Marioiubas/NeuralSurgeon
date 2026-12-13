@@ -18,9 +18,17 @@ token for the float32 logits, and, when attention probabilities are kept
 score. That fit is within 1% of the measurements it came from. Temporaries
 and allocator caching add 35% of the activation and logit terms: on 8 CPU
 training runs (GPT-2 and Llama shapes, float32 and bfloat16, up to 2.4 GiB)
-the total was 0.98x to 1.10x the measured peak RSS. Other architectures and
-GPUs are not measured yet, so the check also keeps a margin
-(``memory_fraction``, default 0.8 of what is available).
+the total was 0.98x to 1.10x the measured peak RSS.
+
+On Apple Silicon (MPS, measured on an M4 with 16 GB, torch 2.15) the same
+terms were 1.19x to 1.45x the peak of live tensors, but the Metal driver's
+total, which is what takes RAM, ran 0.5 to 1.3 GiB above live tensors
+because of its allocator cache. An ``allocator cache`` term of the larger of
+1.25 GiB and half of (weights + the rest of the estimate) covers that: over
+six LoRA runs (distilgpt2, GPT-2 float32/bfloat16, Qwen2.5-0.5B bfloat16)
+weights plus estimate was 1.09x to 1.95x the driver's peak. CUDA is not
+measured yet. The check also keeps a margin (``memory_fraction``, default 0.8
+of what is available).
 
 During training, `Watchdog` reads available system memory every step on
 CPU and Apple Silicon (unified memory) and stops the run cleanly when it
@@ -188,6 +196,7 @@ class MemoryEstimate:
     attention: int = 0  # attention probabilities, when the model keeps them
     logits: int = 0  # float32 logits, their log-softmax and their gradient
     slack: int = 0  # temporaries and allocator overhead
+    cache: int = 0  # Metal allocator cache on Apple Silicon (MPS)
     total: int = 0
     available: int | None = None
     budget: int | None = None  # available x memory_fraction
@@ -210,6 +219,7 @@ class MemoryEstimate:
             ("attention scores", self.attention),
             ("logits", self.logits),
             ("temporaries", self.slack),
+            ("allocator cache (MPS)", self.cache),
         ]
         rows = "\n".join(f"    {k:<24} {fmt_bytes(v):>10}" for k, v in parts if v)
         avail = fmt_bytes(self.available) if self.available is not None else "unknown"
@@ -255,10 +265,12 @@ def estimate_training(
     vocab = int(num_logits or _cfg(cfg, "vocab_size", default=0) or 0)
     params = [p for p in model.parameters() if p.requires_grad]
     dsize = 4
+    frozen = 0
     for p in model.parameters():
         if not p.requires_grad:
-            dsize = p.element_size()
-            break
+            if not frozen:
+                dsize = p.element_size()
+            frozen += p.numel() * p.element_size()
     tokens = batch_size * seq_len
     est = MemoryEstimate(device=str(torch.device(device)), tokens=tokens)
     trainable = sum(p.numel() * p.element_size() for p in params)
@@ -278,6 +290,9 @@ def estimate_training(
     # measured peak RSS on CPU was up to 1.28x the sum above (allocator caching, temporaries)
     est.slack = int(0.35 * (est.activations + est.attention + est.logits)) + 64 * 1024 * 1024
     est.total = sum((est.adapter, est.grads, est.optimizer, est.activations, est.attention, est.logits, est.slack))
+    if est.device.startswith("mps"):
+        est.cache = max(int(1.25 * (1 << 30)), (frozen + est.total) // 2)
+        est.total += est.cache
     if not h or not layers:
         est.notes.append("model shape not recognized: activations are not estimated")
     avail, _ = device_memory(device)

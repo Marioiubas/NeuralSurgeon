@@ -58,3 +58,17 @@ def test_lora_on_mps(tmp_path, monkeypatch):
     assert res.memory["estimate"]["available"]
     model, _, _ = ns.tune.adapters.load(res.adapter_id, force=True)
     assert model is not None
+
+
+def test_mps_estimate_includes_allocator_cache(monkeypatch):
+    from neuralsurgeon.tune import memcheck
+
+    monkeypatch.setattr(memcheck, "device_memory", lambda d: (8 << 30, 16 << 30))
+    model = nn.Sequential(nn.Linear(64, 64), nn.Linear(64, 8))
+    model[0].weight.requires_grad_(False)
+    cpu = memcheck.estimate_training(model, batch_size=2, seq_len=8, device="cpu")
+    mps_est = memcheck.estimate_training(model, batch_size=2, seq_len=8, device="mps")
+    assert cpu.cache == 0
+    assert mps_est.cache == int(1.25 * (1 << 30))
+    assert mps_est.total == cpu.total + mps_est.cache
+    assert "allocator cache (MPS)" in mps_est.format()
