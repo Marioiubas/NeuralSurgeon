@@ -208,6 +208,9 @@ class Tools:
                 "evidence": evidence,
                 "decision": "proposed",
                 "policy_problems": verdict,
+                # the policy's verdict, and whether this server could apply it (read-only servers can't)
+                "policy_allows": not verdict,
+                "surgery_enabled": self.allow_surgery,
                 "would_be_allowed": self.allow_surgery and not verdict,
             },
         )
@@ -271,6 +274,8 @@ class Tools:
             "dropped_records",
             "rank",
             "world_size",
+            "config",  # the training settings passed to inspect(config=...): lr, schedule, batch size, ...
+            "tune",  # fine-tuning runs: base model, revision, dataset IDs
         )
         return {
             "run": run,

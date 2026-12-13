@@ -278,9 +278,7 @@ def _cmd_memory(a):
 def _cmd_mcp(a):
     from .mcp import main as mcp_main
 
-    if a.policy and not a.allow_surgery:
-        print("--policy limits surgery; it needs --allow-surgery", file=sys.stderr)
-        return 2
+    # without --allow-surgery a policy still applies: proposals are checked against it
     return mcp_main(a.path, allow_surgery=a.allow_surgery, policy=a.policy)
 
 

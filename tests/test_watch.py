@@ -200,3 +200,25 @@ def test_live_reader_ignores_stats_of_undescribed_tensors(tmp_path):
     found = ns.analysis.analyze(run, write=False)
     assert not any("failed" in f["title"] for f in found)
     assert any(f["detector"] == "nonfinite" and f["severity"] == "error" for f in found)
+
+
+def test_read_only_server_checks_proposals_against_policy(tmp_path):
+    (tmp_path / "r").mkdir()
+    pol = SurgeryPolicy({"ops": {"lr": {"value": [1e-6, 1e-3]}}})
+    tools = Tools(tmp_path, policy=pol)
+    ok = tools.propose_intervention("r", "lr", {"value": 2e-4}, "restore the steady rate")
+    assert ok["policy_allows"] and not ok["surgery_enabled"] and not ok["would_be_allowed"]
+    bad = tools.propose_intervention("r", "lr", {"value": 0.5}, "too high")
+    assert not bad["policy_allows"] and bad["policy_problems"]
+
+
+def test_cli_accepts_policy_without_surgery(tmp_path, monkeypatch, capsys):
+    import io
+    import sys
+
+    from neuralsurgeon.cli import main
+
+    (tmp_path / "pol.json").write_text('{"ops": {"lr": {"value": [0, 1]}}}')
+    monkeypatch.setattr(sys, "stdin", io.StringIO('{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n'))
+    main(["mcp", str(tmp_path), "--policy", str(tmp_path / "pol.json")])
+    assert "propose_intervention" in capsys.readouterr().out

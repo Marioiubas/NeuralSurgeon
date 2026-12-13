@@ -54,7 +54,9 @@ def root(tmp_path_factory):
     m = mlp()
     opt = torch.optim.Adam(m.parameters(), 1e-2)
     x, y = _data()
-    with ns.inspect(m, opt, run="snap", runs_dir=d, snapshot_every=10, keep_snapshots=10, verbose=False):
+    with ns.inspect(
+        m, opt, run="snap", runs_dir=d, snapshot_every=10, keep_snapshots=10, config={"lr": 1e-2}, verbose=False
+    ):
         for i in range(25):
             loss = F.cross_entropy(m(x[:64]), y[:64])
             opt.zero_grad()
@@ -83,6 +85,8 @@ def test_mcp_read_tools(root):
         assert not err and any(f["detector"] == "dead_units" for f in ov["findings"])
         assert ov["loss"]["steps"] == 60
         assert ov["memory"]["params"].endswith("B")  # measured at step 1 by default
+        snap, err = c.call("run_overview", run="snap")
+        assert not err and snap["meta"]["config"] == {"lr": 1e-2}  # the agent can see the training settings
 
         mem, err = c.call("memory_forecast", run="zoo-dead_relu", batch_sizes=[1024], budget="1GB")
         assert not err and mem["measured"]
