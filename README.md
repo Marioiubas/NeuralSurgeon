@@ -418,7 +418,7 @@ Inputs can be modules, state dicts, `.pt` files (raw state dicts or dicts with a
 
 ## Fine-tuning (preview): LoRA, adapters, base models and dataset versions
 
-The first pieces of the fine-tuning track ([plan](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/PERSONALIZATION.md)). Tested on CPU and on an Apple M4 (MPS) with GPT-2, distilgpt2 and Qwen2.5-0.5B, where recording a LoRA run with the `light` profile cost within ±2.5% of a plain loop ([numbers](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/BENCHMARKS.md)). NVIDIA GPUs are not tested yet.
+The first pieces of the fine-tuning track ([plan](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/PERSONALIZATION.md)). Tested on CPU and on an Apple M4 (MPS) with GPT-2, distilgpt2 and Qwen2.5-0.5B, where recording a LoRA run with the `light` profile usually cost about 1% over a plain loop (−0.6% to +5.5% over eleven runs) ([numbers](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/BENCHMARKS.md)). NVIDIA GPUs are not tested yet.
 
 ```python
 import neuralsurgeon as ns

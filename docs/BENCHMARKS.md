@@ -93,7 +93,7 @@ On MPS each statistic is a separate kernel launch with a high fixed cost, so `st
 | GPT-2 | bfloat16 | 4 × 88 | 120.1 ms | 121.6 ms | +1.3% |
 | Qwen2.5-0.5B | bfloat16 | 2 × 168 | 422.0 ms | 421.5 ms | −0.1% |
 
-With one run per configuration, differences within about ±2% are noise; what the data supports is that recording a LoRA run with `light` costs at most a few percent on these models, under the 3% target in five of six runs. No detector reported a warning or error on these runs.
+Run-to-run noise is a few percent: Qwen2.5-0.5B repeated four more times at commit `052c6f5` gave +5.5% (a 20-step run), +1.2%, +0.6% and +1.0%. What the data supports is that recording a LoRA run with `light` costs a few percent at most on these models, usually about 1%; ten of eleven runs were under the 3% target. No detector reported a warning or error on these runs.
 
 **Memory estimate on MPS.** The same runs compared `memcheck.estimate_training` with measured memory (sampled after each forward and each module's backward). Before the change in this release, the estimate was 1.19–1.84× the peak of live tensors, but 0.57–0.88× of weights plus estimate against the Metal driver's peak, which includes its allocator cache and is what takes RAM. An allocator-cache term (the larger of 1.25 GiB and half of weights plus estimate) is now added on MPS; with it, weights plus estimate is 1.09–1.95× the driver's peak on all six runs. The pre-flight check refused GPT-2 at batch 8 × 163 tokens on this machine at the time (3.0 GiB needed, 2.1 GiB budget out of 2.6 GiB free), as intended.
 
