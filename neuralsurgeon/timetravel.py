@@ -237,7 +237,7 @@ class Replay:
         try:
             for s in range(snap + 1, start):
                 step(s)
-            undo = _apply_changes(self.model, self.optimizers, changes)
+            undo = _apply_changes(self.model, self.optimizers, changes, self.state)
             if record:
                 kw: dict[str, Any] = dict(
                     hist_every=1, weight_every=1, update_every=1, verbose=False, exact_nonfinite=True, control=False
@@ -488,8 +488,12 @@ def _describe(changes) -> dict:
     }
 
 
-def _apply_changes(model: nn.Module, optimizers: list, changes) -> list[Callable[[], object]]:
-    """Apply changes; return functions that undo them."""
+def _apply_changes(
+    model: nn.Module, optimizers: list, changes, state: dict | None = None
+) -> list[Callable[[], object]]:
+    """Apply changes; return functions that undo them. LR schedulers in ``state``
+    get their base rates rescaled with ``lr`` / ``lr_scale``, so the change
+    survives their next step instead of being overwritten by it."""
     undo: list[Callable[[], object]] = []
     if not changes:
         return undo
@@ -501,6 +505,7 @@ def _apply_changes(model: nn.Module, optimizers: list, changes) -> list[Callable
     if unknown:
         raise ValueError(f"unknown changes {sorted(unknown)}; supported: {sorted(known)}")
 
+    scheds = [o for o in (state or {}).values() if hasattr(o, "base_lrs") and hasattr(o, "optimizer")]
     for key in ("lr", "lr_scale", "weight_decay"):
         if key not in changes:
             continue
@@ -508,8 +513,18 @@ def _apply_changes(model: nn.Module, optimizers: list, changes) -> list[Callable
             for g in opt.param_groups:
                 field_ = "weight_decay" if key == "weight_decay" else "lr"
                 old = g.get(field_)
-                g[field_] = changes[key] if key != "lr_scale" else old * changes[key]
+                new = changes[key] if key != "lr_scale" else old * changes[key]
+                g[field_] = new
                 undo.append(functools.partial(g.__setitem__, field_, old))
+                if field_ != "lr":
+                    continue
+                for sch in scheds:
+                    i = next((j for j, sg in enumerate(sch.optimizer.param_groups) if sg is g), None)
+                    if i is None or i >= len(sch.base_lrs):
+                        continue
+                    b = sch.base_lrs[i]
+                    sch.base_lrs[i] = b * (new / old) if old else new
+                    undo.append(functools.partial(sch.base_lrs.__setitem__, i, b))
 
     if changes.get("clip_grad_norm"):
         max_norm = float(changes["clip_grad_norm"])

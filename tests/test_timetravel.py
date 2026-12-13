@@ -201,3 +201,48 @@ def test_replay_example_runs(tmp_path):
     out = subprocess.run([sys.executable, str(ex)], cwd=tmp_path, capture_output=True, text=True, timeout=300)
     assert out.returncode == 0, out.stderr
     assert "VerifyResult(exact" in out.stdout and "first bad step" in out.stdout and "all finite: True" in out.stdout
+
+
+def test_lr_change_survives_a_scheduler_in_replay(runs):
+    """A replayed lr change must hold for the whole replay when train_step steps
+    a scheduler (it used to be overwritten on the next scheduler step)."""
+    x, y = _data()
+    torch.manual_seed(0)
+    model = mlp()
+    opt = torch.optim.SGD(model.parameters(), lr=0.1)
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: 1.0)
+    seen = []
+
+    def batch_at(step):
+        j = (step % 8) * 64
+        return x[j : j + 64], y[j : j + 64]
+
+    def train_step(m, o, b):
+        loss = F.cross_entropy(m(b[0]), b[1])
+        o.zero_grad()
+        loss.backward()
+        seen.append(o.param_groups[0]["lr"])
+        o.step()
+        sched.step()
+        return loss
+
+    with ns.inspect(
+        model,
+        opt,
+        run="sched",
+        runs_dir=runs,
+        snapshot_every=3,
+        state={"scheduler": sched},
+        verbose=False,
+        analyze=False,
+    ) as s:
+        for i in range(10):
+            train_step(model, opt, batch_at(i))
+    rp = ns.Replay(s.path, model, opt, train_step, batch_at, state={"scheduler": sched})
+    seen.clear()
+    rp.run(4, 8, changes={"lr": 0.01}, record=False)
+    assert seen[-5:] == pytest.approx([0.01] * 5)
+    assert sched.base_lrs == [0.1] and opt.param_groups[0]["lr"] == pytest.approx(0.1)  # undone afterwards
+    seen.clear()
+    rp.run(4, 8, changes={"lr_scale": 0.5}, record=False)
+    assert seen[-5:] == pytest.approx([0.05] * 5)

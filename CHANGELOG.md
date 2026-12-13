@@ -68,6 +68,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - `frac_zero` is computed only for activations and parameter gradients, the kinds that show it. Weights, updates, Adam state and activation gradients skip the `count_nonzero` and read NaN. `standard` steps are about 8–11% faster on CPU ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
 
 ### Fixed
+- The `lr` surgery operation and Replay's `lr` / `lr_scale` changes were undone on the next step by a registered LR scheduler (which recomputes the rate from its base rates), while reporting success. Both now rescale the scheduler's base rates by the same ratio, and undo restores them.
 - Detectors no longer fail on a run that is still being written: statistics can reach disk before `tensors.json` names their tensor, and the `nonfinite` detector raised `IndexError`, which turned a real error into an info-level "detector failed" finding. `Run` now skips rows for tensors it cannot describe yet (`Run.undescribed_rows`).
 - The recorder failed every recorded step on Apple Silicon (MPS): label statistics used `torch.mode`, which has no MPS kernel, and scalars were moved to the host as float64, which MPS does not support. Both found on an M4 Mac.
 - Hugging Face model outputs (a `ModelOutput` with both `loss` and `logits`) now record the logits as `<output>`, so `loss_at_chance` and other output-based checks work on Hugging Face models.
