@@ -177,15 +177,16 @@ def main() -> None:
         "record_seconds": record_s,
         "experiment_seconds": time.time() - t1,
     }
-    it = iter(scores)  # eval_fn runs only for arms that did not diverge
+    it = iter(scores)  # eval_fn runs only for arms that neither diverged nor raised
     for name in names:
         r0 = res.arms[name].runs[0]
-        sc = next(it) if r0.diverged_at is None else None
+        sc = next(it) if r0.diverged_at is None and r0.error is None else None
         out["arms"][name] = {
             "changes": arms.get(name),
             "eval": sc,
             "tail_train_loss": sum(list(r0.losses.values())[-5:]) / max(1, len(list(r0.losses.values())[-5:])),
             "diverged_at": r0.diverged_at,
+            "error": r0.error,
         }
         if name != "control":
             out["arms"][name]["delta_vs_control"] = res.delta(name)
