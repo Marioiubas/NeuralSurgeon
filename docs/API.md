@@ -394,7 +394,8 @@ Paired comparison of `arm` with the control, seed by seed.
 
 ``mean``: mean difference of the metric where both are finite (negative:
 the arm is lower). ``better_in``: seeds where the arm is lower, or where
-the control diverged and the arm did not; ``worse_in`` the reverse.
+the control diverged and the arm did not; ``worse_in`` the reverse. Seeds where
+either run raised are left out of the comparison and counted in ``failed``.
 
 #### `.best() -> 'str'`
 

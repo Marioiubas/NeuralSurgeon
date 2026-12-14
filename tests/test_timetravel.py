@@ -120,7 +120,14 @@ def test_experiment_arms_from_one_snapshot(runs):
     assert res.arms["lr/10"].diverged == 0
     assert res.best() in ("lr/10", "frozen")
     d = res.delta("lr/10")
-    assert d == {"mean": d["mean"], "per_seed": [], "better_in": 2, "worse_in": 0, "of": 2}  # survived; control did not
+    assert d == {
+        "mean": d["mean"],
+        "per_seed": [],
+        "better_in": 2,
+        "worse_in": 0,
+        "of": 2,
+        "failed": 0,
+    }  # survived; control did not
     assert any("deterministic" in n for n in res.notes)  # nothing random in this loop
     assert "control" in res.table() and res.to_dict()["arms"]["lr/10"]["diverged"] == 0
     # the model is back at the snapshot, and the control matches the original run
@@ -140,6 +147,26 @@ def test_experiment_arms_from_one_snapshot(runs):
     )
     assert res2.metric == "eval" and res2.arms["lr/10"].runs[0].eval is not None
     assert res2.arms["lr/10"].runs[0].run_path is not None
+
+
+def test_experiment_keeps_other_arms_when_one_raises(runs):
+    path, losses, model, opt, train_step, batch_at = _record(runs)
+    rp = ns.Replay(path, model, opt, train_step, batch_at)
+    start = rp.snapshots[0] + 1
+    names = [n for n, _ in model.named_modules() if n and not any(True for _ in model.get_submodule(n).children())]
+    # freezing every layer leaves nothing to train: the train step's backward() raises
+    res = ns.experiment(rp, {"freeze_all": {"freeze": names}, "lr/10": {"lr_scale": 0.1}}, start=start, horizon=3)
+    bad = res.arms["freeze_all"]
+    assert bad.failed == 1 and bad.runs[0].error.startswith("RuntimeError")
+    assert res.arms["lr/10"].failed == 0 and res.arms["lr/10"].runs[0].losses  # the next arm still ran
+    assert res.delta("freeze_all")["failed"] == 1 and res.delta("freeze_all")["of"] == 0  # not compared
+    assert res.best() != "freeze_all"
+    assert any("freeze_all failed" in n for n in res.notes)
+    assert res.to_dict()["arms"]["freeze_all"]["runs"][0]["error"]
+    assert "failed" in res.table()
+    assert all(p.requires_grad for p in model.parameters())  # the freeze was undone
+    r0 = rp.run(start, start, record=False)  # and the model is back at the snapshot
+    assert r0.losses[start] == losses[start]
 
 
 def _healthy(runs, steps=12):

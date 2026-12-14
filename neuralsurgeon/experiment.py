@@ -51,6 +51,7 @@ class ArmRun:
     diverged_at: int | None
     eval: float | None = None
     run_path: str | None = None
+    error: str | None = None  # the arm raised (e.g. its change left nothing to train); no metric
 
     @property
     def final(self) -> float:
@@ -84,6 +85,10 @@ class ArmSummary:
     def diverged(self) -> int:
         return sum(r.diverged_at is not None for r in self.runs)
 
+    @property
+    def failed(self) -> int:
+        return sum(r.error is not None for r in self.runs)
+
     def value(self, attr: str | None = None) -> float:
         v = [x for x in self._vals(attr or self.metric) if math.isfinite(x)]
         return float(np.mean(v)) if v else math.nan
@@ -107,15 +112,19 @@ class ExperimentResult:
 
         ``mean``: mean difference of the metric where both are finite (negative:
         the arm is lower). ``better_in``: seeds where the arm is lower, or where
-        the control diverged and the arm did not; ``worse_in`` the reverse."""
+        the control diverged and the arm did not; ``worse_in`` the reverse. Seeds where
+        either run raised are left out of the comparison and counted in ``failed``."""
         a, c = self.arms[arm], self.arms.get(CONTROL)
         if c is None:
             raise KeyError("no control arm")
         ctrl = {r.seed: r for r in c.runs}
-        d, better, worse, n = [], 0, 0, 0
+        d, better, worse, n, failed = [], 0, 0, 0, 0
         for r in a.runs:
             cr = ctrl.get(r.seed)
             if cr is None:
+                continue
+            if r.error is not None or cr.error is not None:
+                failed += 1
                 continue
             n += 1
             va, vc = getattr(r, self.metric), getattr(cr, self.metric)
@@ -133,13 +142,16 @@ class ExperimentResult:
             "better_in": better,
             "worse_in": worse,
             "of": n,
+            "failed": failed,
         }
 
     def best(self) -> str:
         """The arm with the lowest mean metric among arms that never diverged."""
-        ok = {k: v.value() for k, v in self.arms.items() if not v.diverged and math.isfinite(v.value())}
+        ok = {
+            k: v.value() for k, v in self.arms.items() if not v.diverged and not v.failed and math.isfinite(v.value())
+        }
         if not ok:
-            raise ValueError("every arm diverged")
+            raise ValueError("every arm diverged or failed")
         return min(ok, key=lambda k: ok[k])
 
     def table(self) -> str:
@@ -158,6 +170,8 @@ class ExperimentResult:
                 vs = (
                     f"{d['mean']:+.4g}"
                     if math.isfinite(d["mean"])
+                    else "failed"
+                    if a.failed
                     else "ctrl diverged"
                     if self.arms[CONTROL].diverged and not a.diverged
                     else "-"
@@ -194,6 +208,7 @@ class ExperimentResult:
                             "mean": r.mean,
                             "eval": r.eval,
                             "diverged_at": r.diverged_at,
+                            "error": r.error,
                             "run": r.run_path,
                         }
                         for r in a.runs
@@ -277,15 +292,20 @@ def experiment(
     for seed in seeds:
         for name, changes in plan.items():
             label = f"exp-{start}-{name}" + (f"-s{seed}" if seed is not None else "")
-            r = replay.run_steps(
-                start,
-                stop,
-                changes=_seeding(seed, changes),
-                record=record,
-                name=label.replace("/", "_").replace(" ", "_"),
-                is_bad=is_bad,
-                stop_when_bad=True,
-            )
+            try:
+                r = replay.run_steps(
+                    start,
+                    stop,
+                    changes=_seeding(seed, changes),
+                    record=record,
+                    name=label.replace("/", "_").replace(" ", "_"),
+                    is_bad=is_bad,
+                    stop_when_bad=True,
+                )
+            except Exception as e:  # one arm's failure must not discard the other arms' results
+                replay.model.zero_grad(set_to_none=True)
+                out[name].runs.append(ArmRun(name, seed, {}, None, error=f"{type(e).__name__}: {e}"))
+                continue
             ev = None
             if eval_fn is not None and r.went_bad_at is None:
                 with torch.no_grad():
@@ -318,6 +338,9 @@ def experiment(
     if horizon < 100:
         notes.append(f"short horizon ({horizon} steps) favours arms that lower the loss quickly")
     for k, a in out.items():
+        if a.failed:
+            err = next(r.error for r in a.runs if r.error is not None)
+            notes.append(f"{k} failed in {a.failed}/{len(a.runs)} seed(s): {err}")
         if a.diverged:
             steps = sorted({r.diverged_at for r in a.runs if r.diverged_at is not None})
             notes.append(f"{k} diverged in {a.diverged}/{len(a.runs)} seed(s) (at step {steps[0]})")
