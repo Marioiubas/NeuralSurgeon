@@ -1,0 +1,1060 @@
+{
+ "arm": "baseline",
+ "settings": {
+  "arm": "baseline",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "data": "<work>/data",
+  "out": "<work>",
+  "runs": null,
+  "steps": 120,
+  "lr": 0.0002,
+  "batch": 4,
+  "max_length": 256,
+  "fault_step": 30,
+  "fault_factor": 50.0,
+  "policy_scale": 0.1,
+  "watch_every": 5,
+  "review_timeout": 1800.0,
+  "seed": 0,
+  "eval_limit": null,
+  "dtype": "fp32",
+  "tag": ""
+ },
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "base_id": "bm_5a0c03670d83a101",
+ "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+ "datasets": {
+  "train": {
+   "rows": 400,
+   "file": "train.jsonl",
+   "dataset_id": "ds_82c4335b913a8109"
+  },
+  "validation": {
+   "rows": 60,
+   "file": "validation.jsonl",
+   "dataset_id": "ds_36154243f9425325"
+  },
+  "test": {
+   "rows": 80,
+   "file": "test.jsonl",
+   "dataset_id": "ds_be1872e442fe9b60"
+  }
+ },
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.26.0",
+  "neuralsurgeon": "0.1.0.dev0"
+ },
+ "eval_validation": {
+  "n": 60,
+  "metrics": {
+   "json_valid": 1.0,
+   "schema_valid": 0.6833333333333333,
+   "exact_match": 0.05,
+   "customer": 1.0,
+   "shipping": 0.5666666666666667,
+   "city": 0.3,
+   "items_exact": 0.43333333333333335,
+   "item_f1": 0.6866666666666668,
+   "exact_match_ci95": [
+    0.01714919117914121,
+    0.13700734625099836
+   ]
+  },
+  "seconds": 425.2038000719999,
+  "samples": [
+   {
+    "output": "{\"customer\": \"Aiko Novak\", \"items\": [{\"product\": \"usb cable\", \"qty\": 1}, {\"product\": \"delivery service\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Aiko Novak",
+     "items": [
+      {
+       "product": "usb cable",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Berlin"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.6666666666666666
+   },
+   {
+    "output": "{\"customer\": \"Lucas Silva\", \"items\": [{\"product\": \"notebook\", \"qty\": 1}, {\"product\": \"phone case\", \"qty\": 1}], \"shipping\": \"standard\"}",
+    "reference": {
+     "customer": "Lucas Silva",
+     "items": [
+      {
+       "product": "notebook",
+       "qty": 1
+      },
+      {
+       "product": "phone case",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Vienna"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"David Silva\", \"items\": [{\"product\": \"wireless mouse\", \"qty\": 2}, {\"product\": \"phone case\", \"qty\": 1}], \"shipping\": \"normal post\", \"city\": null}",
+    "reference": {
+     "customer": "David Silva",
+     "items": [
+      {
+       "product": "wireless mouse",
+       "qty": 2
+      },
+      {
+       "product": "phone case",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Zurich"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"David Khan\", \"items\": [{\"product\": \"backpack\", \"qty\": 4}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "David Khan",
+     "items": [
+      {
+       "product": "backpack",
+       "qty": 4
+      }
+     ],
+     "shipping": "pickup",
+     "city": null
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"David Novak\", \"items\": [{\"product\": \"blue mug\", \"qty\": 2}, {\"product\": \"mug\", \"qty\": 1}], \"shipping\": \"express\", \"city\": null}",
+    "reference": {
+     "customer": "David Novak",
+     "items": [
+      {
+       "product": "blue mug",
+       "qty": 2
+      }
+     ],
+     "shipping": "express",
+     "city": "Berlin"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.6666666666666666
+   },
+   {
+    "output": "{\"customer\": \"Sofia Cohen\", \"items\": [{\"product\": \"phone case\", \"qty\": 2}], \"shipping\": \"pickup\", \"city\": null}",
+    "reference": {
+     "customer": "Sofia Cohen",
+     "items": [
+      {
+       "product": "phone case",
+       "qty": 2
+      }
+     ],
+     "shipping": "pickup",
+     "city": null
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Tom Lopez\", \"items\": [{\"product\": \"blue mug\", \"qty\": 1}, {\"product\": \"pencil set\", \"qty\": 3}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Tom Lopez",
+     "items": [
+      {
+       "product": "blue mug",
+       "qty": 1
+      },
+      {
+       "product": "pencil set",
+       "qty": 3
+      }
+     ],
+     "shipping": "express",
+     "city": "Madrid"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Elena Lopez\", \"items\": [{\"product\": \"yoga mat\", \"qty\": 2}, {\"product\": \"yoga mat\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": \"Madrid\"}",
+    "reference": {
+     "customer": "Elena Lopez",
+     "items": [
+      {
+       "product": "yoga mat",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Madrid"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 0.0,
+    "item_f1": 0.6666666666666666
+   },
+   {
+    "output": "{\"customer\": \"Elena Silva\", \"items\": [{\"product\": \"yoga mats\", \"qty\": 4}, {\"product\": \"yoga mats\", \"qty\": 1}, {\"product\": \"yoga mats\", \"qty\": 2}, {\"product\": \"yoga mats\", \"qty\": 3}], \"shipping\": \"standard\"}",
+    "reference": {
+     "customer": "Elena Silva",
+     "items": [
+      {
+       "product": "yoga mat",
+       "qty": 4
+      }
+     ],
+     "shipping": "standard",
+     "city": "Berlin"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Aiko Rossi\", \"items\": [{\"product\": \"table fan\", \"qty\": 1}, {\"product\": \"backpack\", \"qty\": 1}], \"shipping\": \"express\", \"city\": \"Madrid\"}",
+    "reference": {
+     "customer": "Aiko Rossi",
+     "items": [
+      {
+       "product": "table fan",
+       "qty": 1
+      },
+      {
+       "product": "backpack",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Madrid"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Elena Lopez\", \"items\": [{\"product\": \"pencil set\", \"qty\": 1}, {\"product\": \"table fan\", \"qty\": 3}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Elena Lopez",
+     "items": [
+      {
+       "product": "pencil set",
+       "qty": 1
+      },
+      {
+       "product": "table fan",
+       "qty": 3
+      }
+     ],
+     "shipping": "express",
+     "city": "Lisbon"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Omar Cohen\", \"items\": [{\"product\": \"wireless mouse\", \"qty\": 3}, {\"product\": \"phone case\", \"qty\": 4}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Omar Cohen",
+     "items": [
+      {
+       "product": "wireless mouse",
+       "qty": 3
+      },
+      {
+       "product": "phone case",
+       "qty": 4
+      }
+     ],
+     "shipping": "standard",
+     "city": "Madrid"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Peter Khan\", \"items\": [{\"product\": \"coffee bean\", \"qty\": 2}, {\"product\": \"coffee bean\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Peter Khan",
+     "items": [
+      {
+       "product": "coffee beans",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Oslo"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"John Khan\", \"items\": [], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "John Khan",
+     "items": [
+      {
+       "product": "notebook",
+       "qty": 1
+      }
+     ],
+     "shipping": "pickup",
+     "city": null
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Lucas Khan\", \"items\": [{\"product\": \"phone case\", \"qty\": 4}, {\"product\": \"wireless mouse\", \"qty\": 2}], \"shipping\": \"next-day delivery\", \"city\": \"Madrid\"}",
+    "reference": {
+     "customer": "Lucas Khan",
+     "items": [
+      {
+       "product": "phone case",
+       "qty": 4
+      },
+      {
+       "product": "wireless mouse",
+       "qty": 2
+      }
+     ],
+     "shipping": "express",
+     "city": "Madrid"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Fatima Lopez\", \"items\": [{\"product\": \"usb cable\", \"qty\": 1}, {\"product\": \"normal post\", \"qty\": 0}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Fatima Lopez",
+     "items": [
+      {
+       "product": "usb cable",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Berlin"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.6666666666666666
+   },
+   {
+    "output": "{\"customer\": \"Sofia Lopez\", \"items\": [{\"product\": \"backpack\", \"qty\": 2}, {\"product\": \"backpack\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Sofia Lopez",
+     "items": [
+      {
+       "product": "backpack",
+       "qty": 2
+      }
+     ],
+     "shipping": "express",
+     "city": "Berlin"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.6666666666666666
+   },
+   {
+    "output": "{\"customer\": \"Elena Silva\", \"items\": [{\"product\": \"pencil set\", \"qty\": 1}, {\"product\": \"pencil set\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Elena Silva",
+     "items": [
+      {
+       "product": "pencil set",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Prague"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.6666666666666666
+   },
+   {
+    "output": "{\"customer\": \"David Silva\", \"items\": [{\"product\": \"blue mug\", \"qty\": 4}, {\"product\": \"blue mug\", \"qty\": 1}, {\"product\": \"blue mug\", \"qty\": 2}, {\"product\": \"blue mug\", \"qty\": 3}, {\"product\": \"blue mug\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "David Silva",
+     "items": [
+      {
+       "product": "blue mug",
+       "qty": 4
+      }
+     ],
+     "shipping": "standard",
+     "city": "Prague"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.33333333333333337
+   },
+   {
+    "output": "{\"customer\": \"Sofia Haddad\", \"items\": [{\"product\": \"table fan\", \"qty\": 1}, {\"product\": \"desk lamp\", \"qty\": 2}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Sofia Haddad",
+     "items": [
+      {
+       "product": "table fan",
+       "qty": 1
+      },
+      {
+       "product": "desk lamp",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Oslo"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   }
+  ]
+ },
+ "eval_test": {
+  "n": 80,
+  "metrics": {
+   "json_valid": 0.9875,
+   "schema_valid": 0.8625,
+   "exact_match": 0.0,
+   "customer": 0.975,
+   "shipping": 0.55,
+   "city": 0.2375,
+   "items_exact": 0.3125,
+   "item_f1": 0.6183333333333334,
+   "exact_match_ci95": [
+    0.0,
+    0.0458197362645751
+   ]
+  },
+  "seconds": 1485.4037592920004,
+  "samples": [
+   {
+    "output": "{\"customer\": \"Yuki Sato\", \"items\": [{\"product\": \"sketchbook\", \"qty\": 1}, {\"product\": \"tea_kettle\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Yuki Sato",
+     "items": [
+      {
+       "product": "sketchbook",
+       "qty": 1
+      },
+      {
+       "product": "tea kettle",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Bologna"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.5
+   },
+   {
+    "output": "{\"customer\": \"Chloe Okafor\", \"items\": [{\"product\": \"laptop sleeve\", \"qty\": 1}, {\"product\": \"laptop\", \"qty\": 0}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Chloe Okafor",
+     "items": [
+      {
+       "product": "laptop sleeve",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Helsinki"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.6666666666666666
+   },
+   {
+    "output": "{\"customer\": \"Ingrid Aziz\", \"items\": [{\"product\": \"marker pack\", \"qty\": 2}, {\"product\": \"floor lamp\", \"qty\": 2}, {\"product\": \"duffle bag\", \"qty\": 2}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Ingrid Aziz",
+     "items": [
+      {
+       "product": "marker pack",
+       "qty": 2
+      },
+      {
+       "product": "floor lamp",
+       "qty": 2
+      },
+      {
+       "product": "duffel bag",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Helsinki"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.6666666666666666
+   },
+   {
+    "output": "{\"customer\": \"Chloe Murphy\", \"items\": [{\"product\": \"Sketchbook\", \"qty\": 4}, {\"product\": \"Signature\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Chloe Murphy",
+     "items": [
+      {
+       "product": "sketchbook",
+       "qty": 4
+      }
+     ],
+     "shipping": "standard",
+     "city": "Porto"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.6666666666666666
+   },
+   {
+    "output": "{\"customer\": \"Zara Aziz\", \"items\": [{\"product\": \"green tea\", \"qty\": 1}, {\"product\": \"ground tea\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Zara Aziz",
+     "items": [
+      {
+       "product": "green tea",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Porto"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.6666666666666666
+   },
+   {
+    "output": "{\"customer\": \"Chloe Mensah\", \"items\": [{\"product\": \"steel thermos\", \"qty\": 2}, {\"product\": \"green tea\", \"qty\": 2}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Chloe Mensah",
+     "items": [
+      {
+       "product": "steel thermos",
+       "qty": 2
+      },
+      {
+       "product": "green tea",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Lyon"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Ravi Okafor\", \"items\": [{\"product\": \"marker pack\", \"qty\": 1}, {\"product\": \"space heater\", \"qty\": 2}], \"shipping\": \"express\", \"city\": null}",
+    "reference": {
+     "customer": "Ravi Okafor",
+     "items": [
+      {
+       "product": "marker pack",
+       "qty": 1
+      },
+      {
+       "product": "space heater",
+       "qty": 2
+      }
+     ],
+     "shipping": "express",
+     "city": "Gothenburg"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Hassan Weber\", \"items\": [{\"product\": \"resistance band\", \"qty\": 1}, {\"product\": \"priority courier\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Hassan Weber",
+     "items": [
+      {
+       "product": "resistance band",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Krakow"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.6666666666666666
+   },
+   {
+    "output": "{\"customer\": \"Mateo Murphy\", \"items\": [{\"product\": \"floor lamp\", \"qty\": 4}, {\"product\": \"keyboard\", \"qty\": 2}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Mateo Murphy",
+     "items": [
+      {
+       "product": "floor lamp",
+       "qty": 4
+      },
+      {
+       "product": "keyboard",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Riga"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Hassan Patel\", \"items\": [{\"product\": \"space heaters\", \"qty\": 3}, {\"product\": \"keyboards\", \"qty\": 2}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Hassan Patel",
+     "items": [
+      {
+       "product": "space heater",
+       "qty": 3
+      },
+      {
+       "product": "keyboard",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Gothenburg"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Yuki Aziz\", \"items\": [{\"product\": \"steel thermos\", \"qty\": 4}, {\"product\": \"hdmi adapter\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Yuki Aziz",
+     "items": [
+      {
+       "product": "steel thermos",
+       "qty": 4
+      },
+      {
+       "product": "hdmi adapter",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Helsinki"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Chloe Aziz\", \"items\": [{\"product\": \"a steel thermos\", \"qty\": 1}, {\"product\": \"Krakow\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Chloe Aziz",
+     "items": [
+      {
+       "product": "steel thermos",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Krakow"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Zara Aziz\", \"items\": [{\"product\": \"tea_kettle\", \"qty\": 1}, {\"product\": \"floor_lamps\", \"qty\": 2}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Zara Aziz",
+     "items": [
+      {
+       "product": "tea kettle",
+       "qty": 1
+      },
+      {
+       "product": "floor lamp",
+       "qty": 2
+      }
+     ],
+     "shipping": "standard",
+     "city": "Porto"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Mateo Dubois\", \"items\": [{\"product\": \"green tea\", \"qty\": 2}, {\"product\": \"floor lamp\", \"qty\": 3}], \"shipping\": \"click and collect\", \"city\": null}",
+    "reference": {
+     "customer": "Mateo Dubois",
+     "items": [
+      {
+       "product": "green tea",
+       "qty": 2
+      },
+      {
+       "product": "floor lamp",
+       "qty": 3
+      }
+     ],
+     "shipping": "pickup",
+     "city": null
+    },
+    "json_valid": 1.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Mateo Sato\", \"items\": [{\"product\": \"keyboard\", \"qty\": 2}, {\"product\": \"floor lamp\", \"qty\": 1}], \"shipping\": \"express\", \"city\": null}",
+    "reference": {
+     "customer": "Mateo Sato",
+     "items": [
+      {
+       "product": "keyboard",
+       "qty": 2
+      },
+      {
+       "product": "floor lamp",
+       "qty": 1
+      }
+     ],
+     "shipping": "express",
+     "city": "Gothenburg"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Kwame Sato\", \"items\": [{\"product\": \"space heater\", \"qty\": 2}, {\"product\": \"marker pack\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Kwame Sato",
+     "items": [
+      {
+       "product": "space heater",
+       "qty": 2
+      },
+      {
+       "product": "marker pack",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Bologna"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0
+   },
+   {
+    "output": "{\"customer\": \"Greta Larsen\", \"items\": [{\"product\": \"duffle bag\", \"qty\": 5}, {\"product\": \"sign\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Greta Larsen",
+     "items": [
+      {
+       "product": "duffel bag",
+       "qty": 5
+      }
+     ],
+     "shipping": "standard",
+     "city": "Helsinki"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   },
+   {
+    "output": "{\"customer\": \"Yuki Mensah\", \"items\": [{\"product\": \"duffle bag\", \"qty\": 2}, {\"product\": \"green tea\", \"qty\": 2}, {\"product\": \"resistance band\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Yuki Mensah",
+     "items": [
+      {
+       "product": "duffel bag",
+       "qty": 2
+      },
+      {
+       "product": "green tea",
+       "qty": 2
+      },
+      {
+       "product": "resistance band",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Bologna"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.6666666666666666
+   },
+   {
+    "output": "{\"customer\": \"Liam Aziz\", \"items\": [{\"product\": \"steel thermos\", \"qty\": 1}, {\"product\": \"delivery\", \"qty\": 1}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Liam Aziz",
+     "items": [
+      {
+       "product": "steel thermos",
+       "qty": 1
+      }
+     ],
+     "shipping": "standard",
+     "city": "Lyon"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.6666666666666666
+   },
+   {
+    "output": "{\"customer\": \"Mateo Weber\", \"items\": [{\"product\": \"marker pack 1\", \"qty\": 2}, {\"product\": \"marker pack 2\", \"qty\": 2}], \"shipping\": \"standard\", \"city\": null}",
+    "reference": {
+     "customer": "Mateo Weber",
+     "items": [
+      {
+       "product": "marker pack",
+       "qty": 2
+      }
+     ],
+     "shipping": "express",
+     "city": "Riga"
+    },
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.0,
+    "customer": 1.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0
+   }
+  ]
+ },
+ "seconds": 1914.0724983215332
+}

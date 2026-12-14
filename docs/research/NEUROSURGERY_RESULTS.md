@@ -98,6 +98,86 @@ restored the configured rate while the rule's fixed factor left it 5x too high
   where faults are sometimes absent, would also measure false interventions.
 - On CPU, so no MPS or CUDA claim is made.
 
+## Experiment A: live learning-rate surgery, Qwen2.5-0.5B-Instruct
+
+Same design, dataset, fault, detectors, policy and success rule as the SmolLM2
+run above (round-2 configuration, `lr_jump` included from the start); revision
+`7ae55760`, 540,672 trainable LoRA parameters, Linux, 4 CPU cores, fp32, seed 0.
+
+| arm | final val loss | test exact match % (95% CI) | test JSON valid % | test items exact % | val exact match % | first finding | intervention |
+|---|---|---|---|---|---|---|---|
+| baseline (untrained) | – | 0.0 (0.0–4.6) | 98.8 | 31.2 | 5.0 | – | – |
+| healthy | 0.00046 | 43.8 (33.4–54.7) | 100.0 | 86.2 | 100.0 | step 103 (false alarm, see defect 10) | – |
+| faulty (unchanged control) | 2.74 | **0.0** (0.0–4.6) | 0.0 | 0.0 | 0.0 | step 30 | – |
+| policy | 0.00018 | 76.2 (65.9–84.2) | 100.0 | 97.5 | 100.0 | step 30 | step 31: `lr_scale` 0.1 |
+| **agent (Claude over MCP)** | 0.00044 | **52.5** (41.7–63.1) | 100.0 | 82.5 | 100.0 | step 30 | step 31: `lr` 0.01 → 2e-4 |
+
+![loss curves](../../benchmarks/open_models/neurosurgery/2026-12-13-qwen2.5-0.5b/curves.svg)
+
+### What happened
+
+**The fault destroyed the larger model outright.** Unlike SmolLM2, where the
+damage only showed on the shifted test split, the Qwen faulty control diverged:
+training loss went from 0.004 at step 30 to 0.24, 0.52, 2.0 (step 35), 5.3
+(step 60) and ended at 2.5; validation and test JSON validity both fell to 0%.
+The faulty arm logged findings (it runs watch mode without pausing), but nothing acted on them.
+
+**Agent arm.** Watch mode held training at step 30 on `lr_jump` (2e-4 → 0.01,
+50x). Claude worked only through the MCP server, one real server process per
+call:
+
+1. Read-only, with the policy loaded but surgery disabled: `live_status`,
+   `get_findings`, `run_overview` (config: lr 2e-4, constant schedule, no warmup;
+   AdamW), `get_scalar lr` (exactly 2e-4 for steps 0–29, 0.01 at step 30, no
+   surgery event to explain it) and `get_scalar loss` (still 0.002–0.009).
+2. Diagnosis, journaled with `propose_intervention` (policy: allowed): the
+   observed rate contradicts the configured constant schedule, so this is a
+   schedule fault; the adapter already fits the data, and 50x larger AdamW steps
+   would throw it out of that minimum. Fix: restore the configured rate.
+3. Surgery-enabled server: `surgery lr 2e-4` at step 31 ("scheduler base rate
+   rescaled in 1 scheduler(s)"), then `resume`.
+4. A second hold at step 35: `loss_dynamics` reported the step-31 loss spike
+   (0.24 against a median of 0.015). Claude read the loss and rate again: the
+   rate had stayed at 2e-4 and the loss was falling (0.242, 0.108, 0.058, 0.016,
+   0.0087 at step 35, back in the pre-fault range), so the spike was the
+   after-effect of the single update taken at 0.01. Claude resumed without a
+   second change, journaling why.
+
+The logged rate stayed at 2e-4 to the end. The journal holds four entries
+(proposal, change, two resumes), each with its reason and evidence.
+
+**Policy arm.** The rule fired at the same hold (update scale 0.1 on the 96 LoRA
+tensors, leaving an effective rate of 1e-3, 5x the configured one); at the
+step-35 hold it resumed with no further change. It reached the lowest validation
+loss and the highest held-out score of all arms, 76.2%, above the healthy run
+with non-overlapping intervals.
+
+### Verdict against the protocol's success rule
+
+The agent arm's test exact match (52.5%, 95% CI 41.7–63.1) is above the faulty
+control's (0.0%, CI 0.0–4.6) with no overlap: **success**. It is at the healthy
+arm's level (43.8%, intervals overlap). The predetermined rule also recovered,
+and scored higher (76.2%).
+
+How to read the policy result: the rule did not restore the configured
+training; it left training running at 5x the configured rate, and on this model and seed
+that rate generalized better to the shifted test split than the configured
+2e-4 did. On SmolLM2 the same 5x rate scored *below* healthy. So the
+policy-versus-agent comparison in Experiment A is mostly a comparison of two
+learning rates after step 30, not of diagnosis quality, and with one seed per
+model the direction is not established. The agent's choice reproduces the
+configured run (what a user who set 2e-4 asked for); whether a higher rate is
+better for this task is a hyperparameter question that a sweep should answer, not an
+intervention.
+
+### Caveats
+
+- One seed, 80 test rows; the intervals are wide.
+- The healthy arm's wall time (2,458 s) is inflated by another experiment
+  sharing the CPU; the other arms took 741–899 s. Wall time is not a result here.
+- The agent knew a fault had been planted (not where or what).
+- On CPU, so no MPS or CUDA claim is made.
+
 ## Defects found during this campaign
 
 Prioritized; all fixed and tested unless marked.
@@ -112,3 +192,6 @@ Prioritized; all fixed and tested unless marked.
 | 6 | `lr_jump` reports `persists: true` from a single step after the jump when it fires at the jump | the evidence over-states what is known at that point | open (minor) |
 | 7 | Under the `light` profile, the `healthy_negative_loss` control raises a false `exploding_gradients` warning on 2 of 3 seeds | a false alarm on a healthy run under the monitoring profile | open; pre-existing, unrelated to this work |
 | 8 | On Apple Silicon with heavy memory pressure, the memory check refuses even a 135M-parameter LoRA job (estimate 2.5 GiB including the 1.25 GiB Metal cache term, against a 2.3 GiB budget) | correct refusal, but the MPS cache term is conservative for small models | open: calibrate the MPS cache term for small models |
+| 9 | Replay's counterfactual `lr` / `lr_scale` changes were overwritten by a registered scheduler on the next replayed step (the defect 2 fault, in Replay) | a counterfactual "what if the rate had been restored" branch silently replayed the original rate | fixed (`_apply_changes` rescales scheduler base rates) |
+| 10 | `loss_dynamics` judges spikes relative to the recent median only; once loss is near zero, a rise from 7e-4 to 0.005 counts as a spike | a false warning on the healthy Qwen arm at step 103 (logged; in a pausing arm it would have woken the reviewer) | open: add an absolute floor to the spike test |
+| 11 | MCP `get_scalar` names its argument `key`; an agent's first guesses (`name`, `scalar`) were rejected | two wasted calls; the error message lists the right signature | open (minor) |

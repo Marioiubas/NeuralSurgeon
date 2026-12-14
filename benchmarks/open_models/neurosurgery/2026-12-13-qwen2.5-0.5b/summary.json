@@ -1,0 +1,312 @@
+{
+ "title": "Experiment A",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+ "datasets": {
+  "train": {
+   "rows": 400,
+   "file": "train.jsonl",
+   "dataset_id": "ds_82c4335b913a8109"
+  },
+  "validation": {
+   "rows": 60,
+   "file": "validation.jsonl",
+   "dataset_id": "ds_36154243f9425325"
+  },
+  "test": {
+   "rows": 80,
+   "file": "test.jsonl",
+   "dataset_id": "ds_be1872e442fe9b60"
+  }
+ },
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.26.0",
+  "neuralsurgeon": "0.1.0.dev0"
+ },
+ "settings": {
+  "arm": "baseline",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "data": "<work>/data",
+  "out": "<work>",
+  "runs": null,
+  "steps": 120,
+  "lr": 0.0002,
+  "batch": 4,
+  "max_length": 256,
+  "fault_step": 30,
+  "fault_factor": 50.0,
+  "policy_scale": 0.1,
+  "watch_every": 5,
+  "review_timeout": 1800.0,
+  "seed": 0,
+  "eval_limit": null,
+  "dtype": "fp32",
+  "tag": ""
+ },
+ "arms": {
+  "baseline": {
+   "arm": "baseline",
+   "validation": {
+    "exact_match": 0.05,
+    "json_valid": 1.0,
+    "schema_valid": 0.6833333333333333,
+    "customer": 1.0,
+    "shipping": 0.5666666666666667,
+    "city": 0.3,
+    "items_exact": 0.43333333333333335,
+    "item_f1": 0.6866666666666668,
+    "exact_match_ci95": [
+     0.01714919117914121,
+     0.13700734625099836
+    ]
+   },
+   "test": {
+    "exact_match": 0.0,
+    "json_valid": 0.9875,
+    "schema_valid": 0.8625,
+    "customer": 0.975,
+    "shipping": 0.55,
+    "city": 0.2375,
+    "items_exact": 0.3125,
+    "item_f1": 0.6183333333333334,
+    "exact_match_ci95": [
+     0.0,
+     0.0458197362645751
+    ]
+   },
+   "eval_loss_final": null,
+   "best_eval_loss": null,
+   "train_loss_tail": null,
+   "first_trigger_step": null,
+   "interventions": [],
+   "journal_entries": 0,
+   "findings": [],
+   "steps": null
+  },
+  "healthy": {
+   "arm": "healthy",
+   "validation": {
+    "exact_match": 1.0,
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0,
+    "exact_match_ci95": [
+     0.9398260695220669,
+     0.9999999999999999
+    ]
+   },
+   "test": {
+    "exact_match": 0.4375,
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "customer": 1.0,
+    "shipping": 0.6375,
+    "city": 0.85,
+    "items_exact": 0.8625,
+    "item_f1": 0.9333333333333333,
+    "exact_match_ci95": [
+     0.3341368457196415,
+     0.5465906213134304
+    ]
+   },
+   "eval_loss_final": 0.00045529647597515426,
+   "best_eval_loss": 0.00045529647597515426,
+   "train_loss_tail": 0.000459300691242485,
+   "first_trigger_step": 105,
+   "interventions": [],
+   "journal_entries": 0,
+   "findings": [
+    {
+     "detector": "loss_dynamics",
+     "severity": "warning",
+     "title": "Loss spike at step 103: 0.004774 vs recent median 7.03e-04",
+     "step": 103
+    }
+   ],
+   "steps": 120
+  },
+  "faulty": {
+   "arm": "faulty",
+   "validation": {
+    "exact_match": 0.0,
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0,
+    "exact_match_ci95": [
+     0.0,
+     0.06017393047793289
+    ]
+   },
+   "test": {
+    "exact_match": 0.0,
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0,
+    "exact_match_ci95": [
+     0.0,
+     0.0458197362645751
+    ]
+   },
+   "eval_loss_final": 2.7402301965909595,
+   "best_eval_loss": 0.0048042801141631435,
+   "train_loss_tail": 2.7089839975039163,
+   "first_trigger_step": 30,
+   "interventions": [],
+   "journal_entries": 0,
+   "findings": [
+    {
+     "detector": "lr_jump",
+     "severity": "warning",
+     "title": "Learning rate jumped 50x at step 30: 2.00e-04 -> 0.01",
+     "step": 30
+    },
+    {
+     "detector": "loss_dynamics",
+     "severity": "warning",
+     "title": "Loss is diverging",
+     "step": 19
+    },
+    {
+     "detector": "loss_dynamics",
+     "severity": "warning",
+     "title": "Loss spike at step 31: 0.2421 vs recent median 0.01541",
+     "step": 31
+    }
+   ],
+   "steps": 120
+  },
+  "policy": {
+   "arm": "policy",
+   "validation": {
+    "exact_match": 1.0,
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0,
+    "exact_match_ci95": [
+     0.9398260695220669,
+     0.9999999999999999
+    ]
+   },
+   "test": {
+    "exact_match": 0.7625,
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "customer": 1.0,
+    "shipping": 0.825,
+    "city": 0.9375,
+    "items_exact": 0.975,
+    "item_f1": 0.9895833333333334,
+    "exact_match_ci95": [
+     0.6585901502919855,
+     0.8423544881691125
+    ]
+   },
+   "eval_loss_final": 0.00017903970326010253,
+   "best_eval_loss": 0.00017903970326010253,
+   "train_loss_tail": 0.00020895199243871806,
+   "first_trigger_step": 30,
+   "interventions": [
+    {
+     "step": 31,
+     "op": "lr_scale",
+     "args": {
+      "value": 0.1,
+      "params": "*lora_*"
+     },
+     "message": "update x0.1 for 96 parameters"
+    }
+   ],
+   "journal_entries": 3,
+   "findings": [
+    {
+     "detector": "lr_jump",
+     "severity": "warning",
+     "title": "Learning rate jumped 50x at step 30: 2.00e-04 -> 0.01",
+     "step": 30
+    },
+    {
+     "detector": "loss_dynamics",
+     "severity": "warning",
+     "title": "Loss spike at step 31: 0.2421 vs recent median 0.01541",
+     "step": 31
+    }
+   ],
+   "steps": 120
+  },
+  "agent": {
+   "arm": "agent",
+   "validation": {
+    "exact_match": 1.0,
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "customer": 1.0,
+    "shipping": 1.0,
+    "city": 1.0,
+    "items_exact": 1.0,
+    "item_f1": 1.0,
+    "exact_match_ci95": [
+     0.9398260695220669,
+     0.9999999999999999
+    ]
+   },
+   "test": {
+    "exact_match": 0.525,
+    "json_valid": 1.0,
+    "schema_valid": 0.9125,
+    "customer": 0.9875,
+    "shipping": 0.6875,
+    "city": 0.925,
+    "items_exact": 0.825,
+    "item_f1": 0.9029166666666667,
+    "exact_match_ci95": [
+     0.41695451180328746,
+     0.6307545013834838
+    ]
+   },
+   "eval_loss_final": 0.00043818738983844867,
+   "best_eval_loss": 0.00043818738983844867,
+   "train_loss_tail": 0.00046713499856802326,
+   "first_trigger_step": 30,
+   "interventions": [
+    {
+     "step": 31,
+     "op": "lr",
+     "args": {
+      "value": 0.0002
+     },
+     "message": "lr 0.01 -> 0.0002 (scheduler base rate rescaled in 1 scheduler(s))"
+    }
+   ],
+   "journal_entries": 4,
+   "findings": [
+    {
+     "detector": "loss_dynamics",
+     "severity": "warning",
+     "title": "Loss spike at step 31: 0.2421 vs recent median 0.01541",
+     "step": 31
+    }
+   ],
+   "steps": 120
+  }
+ }
+}
