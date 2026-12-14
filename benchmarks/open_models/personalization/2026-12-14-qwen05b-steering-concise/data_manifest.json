@@ -1,0 +1,27 @@
+{
+ "company": "Northwind Supplies",
+ "synthetic": true,
+ "seed": 0,
+ "disjoint": {
+  "names_shared": 0,
+  "orders_shared": 0,
+  "test_templates_shared": 0
+ },
+ "splits": {
+  "construct": {
+   "rows": 64,
+   "file": "construct.jsonl",
+   "sha256": "dc5e17b2793bbfd5c556cf53ee7ec51dd22aae6d8ed38506c5840f24e0451f3a"
+  },
+  "calibrate": {
+   "rows": 24,
+   "file": "calibrate.jsonl",
+   "sha256": "36773787090333a798980917312fc25f4d5bd40c363aae961d46c051f1e68d47"
+  },
+  "test": {
+   "rows": 48,
+   "file": "test.jsonl",
+   "sha256": "add07c80e16c3e80b54c9b9684a67c792951c4abdd085d674199dbac8d484424"
+  }
+ }
+}

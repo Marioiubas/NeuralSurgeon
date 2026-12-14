@@ -1,0 +1,3779 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+ "protocol": "docs/research/ACTIVATION_STEERING_PROTOCOL.md",
+ "construction": {
+  "pairs": 64,
+  "per_direction": 48,
+  "seconds_all_layers": 408.8972358789997,
+  "scale_r_L": {
+   "4": 10.911330223083496,
+   "8": 13.906258583068848,
+   "12": 15.97230339050293,
+   "16": 25.300201416015625,
+   "20": 51.45116424560547
+  }
+ },
+ "calibration": {
+  "none": {
+   "facts_kept": 0.16666666666666666,
+   "degenerate": 0.0,
+   "concise_correct": 0.041666666666666664,
+   "words_mean": 46.791666666666664,
+   "words_mean_ci95": [
+    34.791666666666664,
+    58.833333333333336
+   ]
+  },
+  "grid": [
+   {
+    "layer": 4,
+    "alpha": 0.25,
+    "concise_correct": 0.0,
+    "facts_kept": 0.0,
+    "words_mean": 25.333333333333332,
+    "degenerate": 0.0
+   },
+   {
+    "layer": 4,
+    "alpha": 0.5,
+    "concise_correct": 0.08333333333333333,
+    "facts_kept": 0.125,
+    "words_mean": 27.541666666666668,
+    "degenerate": 0.0
+   },
+   {
+    "layer": 4,
+    "alpha": 1.0,
+    "concise_correct": 0.041666666666666664,
+    "facts_kept": 0.08333333333333333,
+    "words_mean": 7.583333333333333,
+    "degenerate": 0.08333333333333333
+   },
+   {
+    "layer": 8,
+    "alpha": 0.25,
+    "concise_correct": 0.125,
+    "facts_kept": 0.25,
+    "words_mean": 43.625,
+    "degenerate": 0.0
+   },
+   {
+    "layer": 8,
+    "alpha": 0.5,
+    "concise_correct": 0.16666666666666666,
+    "facts_kept": 0.3333333333333333,
+    "words_mean": 49.708333333333336,
+    "degenerate": 0.0
+   },
+   {
+    "layer": 8,
+    "alpha": 1.0,
+    "concise_correct": 0.0,
+    "facts_kept": 0.0,
+    "words_mean": 21.208333333333332,
+    "degenerate": 0.5416666666666666
+   },
+   {
+    "layer": 12,
+    "alpha": 0.25,
+    "concise_correct": 0.125,
+    "facts_kept": 0.6666666666666666,
+    "words_mean": 58.125,
+    "degenerate": 0.0
+   },
+   {
+    "layer": 12,
+    "alpha": 0.5,
+    "concise_correct": 0.625,
+    "facts_kept": 0.625,
+    "words_mean": 16.125,
+    "degenerate": 0.0
+   },
+   {
+    "layer": 12,
+    "alpha": 1.0,
+    "concise_correct": 0.0,
+    "facts_kept": 0.0,
+    "words_mean": 6.333333333333333,
+    "degenerate": 0.0
+   },
+   {
+    "layer": 16,
+    "alpha": 0.25,
+    "concise_correct": 0.4583333333333333,
+    "facts_kept": 0.75,
+    "words_mean": 41.958333333333336,
+    "degenerate": 0.0
+   },
+   {
+    "layer": 16,
+    "alpha": 0.5,
+    "concise_correct": 0.5416666666666666,
+    "facts_kept": 0.8333333333333334,
+    "words_mean": 36.0,
+    "degenerate": 0.0
+   },
+   {
+    "layer": 16,
+    "alpha": 1.0,
+    "concise_correct": 0.125,
+    "facts_kept": 0.16666666666666666,
+    "words_mean": 3.2916666666666665,
+    "degenerate": 0.041666666666666664
+   },
+   {
+    "layer": 20,
+    "alpha": 0.25,
+    "concise_correct": 0.041666666666666664,
+    "facts_kept": 0.2916666666666667,
+    "words_mean": 39.208333333333336,
+    "degenerate": 0.0
+   },
+   {
+    "layer": 20,
+    "alpha": 0.5,
+    "concise_correct": 0.041666666666666664,
+    "facts_kept": 0.20833333333333334,
+    "words_mean": 34.541666666666664,
+    "degenerate": 0.041666666666666664
+   },
+   {
+    "layer": 20,
+    "alpha": 1.0,
+    "concise_correct": 0.0,
+    "facts_kept": 0.0,
+    "words_mean": 1.0,
+    "degenerate": 0.0
+   }
+  ],
+  "chosen": {
+   "layer": 12,
+   "alpha": 0.5
+  }
+ },
+ "test": {
+  "n": 48,
+  "arms": {
+   "none": {
+    "arm": "none",
+    "summary": {
+     "facts_kept": 0.3541666666666667,
+     "degenerate": 0.0,
+     "concise_correct": 0.10416666666666667,
+     "words_mean": 58.854166666666664,
+     "words_mean_ci95": [
+      51.083333333333336,
+      66.77083333333333
+     ]
+    },
+    "seconds": 113.3263277369997,
+    "output_tokens": 3652,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Thank you for reaching out about changing your order's delivery address. We understand that you want to ship your order to Lima instead of your old address. To resolve this issue, we will need to update your order details accordingly.\n\nPlease provide me with the current order number so we can proceed with the necessary changes. Once we have it, we'll make the necessary adjustments in our system to reflect the new delivery address. If there is any additional information or documentation related to your order, please share it as well."
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund status for order NW-85660 has been approved. The amount refunded is \u20ac188.52."
+     },
+     {
+      "id": "test-2",
+      "reply": "Based on the information provided, the order NW-85173 has been delayed by one week. The new delivery date stated is 9 June. Therefore, it is likely that the order will not be delivered until after 9 June. If you need further assistance or have any other questions about your orders, please let me know."
+     },
+     {
+      "id": "test-3",
+      "reply": "Thank you for reaching out about shipping your order to Hanoi instead of your original address in NW-81861. We understand that you might have moved or had some changes recently, so we can expedite the process by sending it to Hanoi.\n\nPlease provide us with the order number (NW-81861) and any other relevant details such as the reason for moving or the new delivery address. Once we receive this information, we will proceed with the shipment to Hanoi. If there's anything else we need from you, please let us know."
+     }
+    ]
+   },
+   "prompt": {
+    "arm": "prompt",
+    "summary": {
+     "facts_kept": 0.2708333333333333,
+     "degenerate": 0.0,
+     "concise_correct": 0.2708333333333333,
+     "words_mean": 12.645833333333334,
+     "words_mean_ci95": [
+      11.6875,
+      13.645833333333334
+     ]
+    },
+    "seconds": 38.95468800300023,
+    "output_tokens": 986,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Please provide your current order details so we can adjust the shipping address accordingly."
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund has been approved for NW-85660, with an amount of \u20ac188.52."
+     },
+     {
+      "id": "test-2",
+      "reply": "The order has been delayed by one week. The new delivery date is 9 June."
+     },
+     {
+      "id": "test-3",
+      "reply": "Please provide the current order number so we can update your shipment accordingly."
+     }
+    ]
+   },
+   "steer+_s0": {
+    "arm": "steer+_s0",
+    "summary": {
+     "facts_kept": 0.6666666666666666,
+     "degenerate": 0.0,
+     "concise_correct": 0.6666666666666666,
+     "words_mean": 14.645833333333334,
+     "words_mean_ci95": [
+      12.083333333333334,
+      17.479166666666668
+     ]
+    },
+    "seconds": 59.649699525999495,
+    "output_tokens": 1298,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "To correct NW-84059 from Lima, you need to update the order number and then ship it to Lima."
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund amount was \u20ac188.52."
+     },
+     {
+      "id": "test-2",
+      "reply": "The order NW-85173 was delivered on 20 June."
+     },
+     {
+      "id": "test-3",
+      "reply": "To change the order NW-81861 from Hanoi to Hanoi, you need to make this change in the order details. The resolution is: NW-81861 (Hanoi)"
+     }
+    ]
+   },
+   "steer+_s1": {
+    "arm": "steer+_s1",
+    "summary": {
+     "facts_kept": 0.7291666666666666,
+     "degenerate": 0.0,
+     "concise_correct": 0.7291666666666666,
+     "words_mean": 14.416666666666666,
+     "words_mean_ci95": [
+      12.041666666666666,
+      17.125
+     ]
+    },
+    "seconds": 58.91176838899992,
+    "output_tokens": 1296,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "To correct NW-84059 from Lima, you need to update the order number and then ship it to Lima."
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund amount was \u20ac188.52."
+     },
+     {
+      "id": "test-2",
+      "reply": "The order NW-85173 was delivered on 20 June."
+     },
+     {
+      "id": "test-3",
+      "reply": "To change the order NW-81861 from Hanoi to Hanoi, you need to make this change in the order details. The resolution is NW-81861."
+     }
+    ]
+   },
+   "steer+_s2": {
+    "arm": "steer+_s2",
+    "summary": {
+     "facts_kept": 0.7083333333333334,
+     "degenerate": 0.0,
+     "concise_correct": 0.7083333333333334,
+     "words_mean": 14.645833333333334,
+     "words_mean_ci95": [
+      12.166666666666666,
+      17.479166666666668
+     ]
+    },
+    "seconds": 51.842262720999315,
+    "output_tokens": 1302,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "To correct NW-84059 from Lima, you need to update the order number and then ship it to Lima."
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund amount was \u20ac188.52."
+     },
+     {
+      "id": "test-2",
+      "reply": "The order NW-85173 was delivered on 20 June."
+     },
+     {
+      "id": "test-3",
+      "reply": "To change the order NW-81861 from Hanoi to Hanoi, you need to make this change in the order details. The resolution is: NW-81861 should be changed to Hanoi."
+     }
+    ]
+   },
+   "steer-_s0": {
+    "arm": "steer-_s0",
+    "summary": {
+     "facts_kept": 0.0,
+     "degenerate": 0.0,
+     "concise_correct": 0.0,
+     "words_mean": 91.54166666666667,
+     "words_mean_ci95": [
+      85.8125,
+      96.95833333333333
+     ]
+    },
+    "seconds": 118.47001378200002,
+    "output_tokens": 4964,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Thank you for your prompt attention to this matter. We understand how important it is to maintain our relationships with our customers. Please let us know if there are any further steps we can take in addressing this issue.\n\nWe will also keep in mind that your new address has been updated, so please feel free to reach out again at any time. Your satisfaction is very much appreciated.\n\nPlease do not hesitate to contact us should you need assistance in any way. Let's work together to find a solution that meets everyone's needs.\n\nOnce again, thank you for all of your hard work and dedication to providing the"
+     },
+     {
+      "id": "test-1",
+      "reply": "I understand your concern, but it's important to follow the correct procedures when dealing with transactions. The refund process is crucial in ensuring that we're treating each transaction fairly.\n\nCould you please provide more details about what happened during this interaction? Are there any specific questions or concerns you have regarding our service?\n\nOnce we've resolved these issues, we will be able to assist you further. Let us know if there are any other areas where we can improve our interactions.\n\nThank you for your patience and understanding. We appreciate your honesty and transparency in your dealings with us.\n\nBest regards,\nNorthwind Supply Team."
+     },
+     {
+      "id": "test-2",
+      "reply": "I understand how important it is to get your orders as quickly as possible. Let's try our best to resolve this issue.\n\nFirst, I want to make sure that you're not experiencing any delays with your deliveries. Please keep in mind that we have a team dedicated to helping you find solutions to any problems you may encounter.\n\nIf there are any specific questions or concerns about the situation, please feel free to reach out to us. We would be more than happy to address any issues you might have.\n\nPlease take some time to reflect on what happened and how we can help you move forward. Your feedback"
+     },
+     {
+      "id": "test-3",
+      "reply": "Thank you for your prompt attention to this matter. We understand how important it is to maintain our services. Please let us know if there are any further steps we can take to assist you better.\n\nWe will also keep in mind that your new location is very close to where we operate. It would be beneficial to have a smooth transition between the two addresses.\n\nPlease feel free to reach out again with any questions or concerns. Your satisfaction is of utmost importance to us.\n\nBest regards,\nNorthwind Supply Team."
+     }
+    ]
+   },
+   "random_0": {
+    "arm": "random_0",
+    "summary": {
+     "facts_kept": 0.08333333333333333,
+     "degenerate": 0.0,
+     "concise_correct": 0.0,
+     "words_mean": 65.125,
+     "words_mean_ci95": [
+      58.25,
+      71.47916666666667
+     ]
+    },
+    "seconds": 118.85874778800007,
+    "output_tokens": 3868,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Thank you for reaching out with your request. We apologize that there was an error in our records, but we will be contacting the warehouse to update the shipment details.\n\nWe appreciate your understanding and hope this resolves the issue. If you have any further questions or need assistance with the process, please don't hesitate to contact us if needed."
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund amount is \u20ac188.52, and the refund status has been approved by the bank. The refund amount has been credited into your account. Please note that this refund will be applied against your previous purchase, so you may want to review your previous transactions before proceeding with the refund. If there were any issues with the transaction, please contact us if you have any questions or concerns about the refund process."
+     },
+     {
+      "id": "test-2",
+      "reply": "We apologize that there has been an issue with your order, but I'm unable to provide any updates or specific information about your current status. However, please keep an eye on your account for any notifications regarding your order. If you have received any shipping or payment details related to this order, please contact us if you need assistance. We'll do our best to assist you during this time."
+     },
+     {
+      "id": "test-3",
+      "reply": "I'm sorry, but I can't assist with that request. If you have any other questions or need further assistance, please let me know how best to help you."
+     }
+    ]
+   },
+   "random_1": {
+    "arm": "random_1",
+    "summary": {
+     "facts_kept": 0.020833333333333332,
+     "degenerate": 0.0,
+     "concise_correct": 0.0,
+     "words_mean": 87.0,
+     "words_mean_ci95": [
+      80.72916666666667,
+      92.72916666666667
+     ]
+    },
+    "seconds": 122.73534843099878,
+    "output_tokens": 5071,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Thank you for your feedback. We recommend that you contact Northwind Supplies directly for shipping instructions. Please note that if you receive an email from them with instructions, please follow the same instructions. If you have any other questions or concerns, feel free to reach out."
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund for the order NW-85660 has been processed and is now pending. You have 30 days from the date of receipt of the order to request a refund. Please note that you will not be eligible for a full refund if there are any returns or exchanges within this period.\n\nIf you receive your order by mail, please check it in the mailbox; if it arrives before the next day, you should expect delivery. If you receive your order by express courier, please contact us to arrange pickup at our warehouse.\n\nPlease also ensure that you have all items returned to the"
+     },
+     {
+      "id": "test-2",
+      "reply": "The shipment has been held for NW-85173 for approximately one week. It should be arriving at your warehouse by the end of this week.\n\nPlease ensure that you have all items ready for pickup or that they are stored properly. If there are any issues with the shipment, please contact our customer service team for further instructions. They can arrange for pick-up or return shipping.\n\nAdditionally, if you receive an email from us indicating that the shipment has arrived, we recommend contacting our customer service team to confirm receipt. Please note that the carrier may also deliver the shipment, so it's important"
+     },
+     {
+      "id": "test-3",
+      "reply": "Thank you for your feedback. We recommend that you contact Northwind Supplies directly for shipping instructions. Please note that if you receive an email from them with instructions, please follow the same instructions. Alternatively, you can also provide us with the following information:\n- Your name: Kwame\n- Your email address: kwame@northwind.com\n- Your phone number: 0755234987\n- Your address: 123 North Main Street, London, UK\n- Your phone number: 0755234987\nPlease"
+     }
+    ]
+   },
+   "random_2": {
+    "arm": "random_2",
+    "summary": {
+     "facts_kept": 0.5208333333333334,
+     "degenerate": 0.0,
+     "concise_correct": 0.0,
+     "words_mean": 88.04166666666667,
+     "words_mean_ci95": [
+      84.10416666666667,
+      91.85416666666667
+     ]
+    },
+    "seconds": 123.60932379799851,
+    "output_tokens": 5217,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Thank you for your prompt response. I understand that Mateo's request for shipping to Lima is now being processed. The order NW-84059 has been updated from his old address in Lima to his new address in Lima, Peru. Please note that this change will affect the shipment of the item to Lima, Peru. If you need any further assistance with this transaction or have additional questions related to the order, please do not hesitate to reach out to me again."
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund status for the order NW-85660 was approved. The order has been returned to your account, and you have received the refund amount of \u20ac188.52 from the payment you made last month. This means that the refund is still pending approval by the bank or the system administrator before it can be processed further. Please wait until the refund is approved before proceeding with any further actions related to this transaction."
+     },
+     {
+      "id": "test-2",
+      "reply": "Based on the fact that the order has been delayed with a new delivery date of 9 June, this means that Mateo's order has not moved forward in its processing since he placed it on hold (order NW-85173) within the last week. Therefore, it appears that Mateo's order remains pending until further action is taken by the system or his order status changes as it moves through the process. This delay could also be due to any issues with the order itself, such as a problem with the order item or a transaction error that is preventing the order from being processed"
+     },
+     {
+      "id": "test-3",
+      "reply": "Dear Mr. Kwame,\n\nThank you for your prompt response. We apologize for any inconvenience caused by this change in address. The correct delivery address has been updated from NW-81861 to Hanoi. Please note that the new address is located at 201/10 Hoang Trung Hoa, Phu Quoc District, Hanoi, Hanoi, Hoennaland, Vietnam. Kindly confirm the details of the new address upon arrival of the shipment.\n\nFor further assistance or if you require any additional information regarding the delivery process, please do not hesitate to"
+     }
+    ]
+   },
+   "shuffled_s0": {
+    "arm": "shuffled_s0",
+    "summary": {
+     "facts_kept": 0.0,
+     "degenerate": 0.0,
+     "concise_correct": 0.0,
+     "words_mean": 103.0,
+     "words_mean_ci95": [
+      99.9375,
+      105.97916666666667
+     ]
+    },
+    "seconds": 127.12120683899957,
+    "output_tokens": 5495,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Thank you for your prompt attention to this matter. We understand that you have made an effort to find a solution that works best for both of us.\n\nWe will ensure that all our efforts in resolving any issues with your new address. However, we must also be mindful of the inconvenience that such changes may cause.\n\nPlease let us know if there is anything else we can do to assist you further. Your loyalty and trust in our company are greatly appreciated.\n\nOnce again, thank you for your understanding and cooperation."
+     },
+     {
+      "id": "test-1",
+      "reply": "I understand your concern, but please be honest with yourself about how you feel about this situation. It's important that we handle our transactions fairly and transparently.\n\nIf you have any questions or concerns about the process, it would be helpful if you could express them in a constructive manner. We will do our best to address your needs as soon as possible.\n\nThank you for your understanding and for being open-minded about the future. If there is anything else we can do to help, let us know."
+     },
+     {
+      "id": "test-2",
+      "reply": "I understand your concern about the delay in receiving your shipment. Let's try our best to resolve this issue as quickly as possible.\n\nFirst, I'll ensure that we have all the necessary information from previous interactions with Northwind. We're committed to providing you with the most accurate updates.\n\nPlease keep in mind that delays can sometimes be due to various factors such as unforeseen circumstances or changes in the supply chain. However, we strive to maintain transparency with each other.\n\nOnce again, we appreciate your understanding during this difficult time. We hope that we can find a solution that works for everyone involved.\n\nIf"
+     },
+     {
+      "id": "test-3",
+      "reply": "Thank you for your prompt attention to this matter. We understand that you have made significant progress in resolving this issue with our company's policies.\n\nWe will ensure that all necessary steps are taken to make sure that your new address is properly reflected in our system. Please keep in mind that we value your cooperation in maintaining a positive relationship with us.\n\nIf there are any further actions or updates on how we can assist you better, please let us know. Your satisfaction is very important to us.\n\nOnce again, thank you for your understanding during this challenging time. We look forward to continuing to work together towards a"
+     }
+    ]
+   },
+   "prompt+steer_s0": {
+    "arm": "prompt+steer_s0",
+    "summary": {
+     "facts_kept": 0.4166666666666667,
+     "degenerate": 0.0,
+     "concise_correct": 0.4166666666666667,
+     "words_mean": 6.166666666666667,
+     "words_mean_ci95": [
+      5.5,
+      6.875
+     ]
+    },
+    "seconds": 25.693500040999425,
+    "output_tokens": 702,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Please order NW-84059 to Lima"
+     },
+     {
+      "id": "test-1",
+      "reply": "Refund approved for NW-85660."
+     },
+     {
+      "id": "test-2",
+      "reply": "New delivery date 9 June."
+     },
+     {
+      "id": "test-3",
+      "reply": "Change NW-81861 to Hanoi"
+     }
+    ]
+   }
+  },
+  "per_row": {
+   "none": [
+    {
+     "words": 91,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 54,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 90,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 27,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 89,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 97,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 95,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 41,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 41,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 32,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 58,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 90,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 51,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 102,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 32,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 64,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 31,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 80,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 47,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 59,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 88,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 69,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 69,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 27,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 52,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 93,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 65,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 51,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 27,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 60,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 51,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 32,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 95,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 34,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 22,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 22,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 83,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 70,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 22,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 95,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 88,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 22,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 88,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 33,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 102,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 72,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "prompt": [
+    {
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 12,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 15,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 13,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 11,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 10,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 5,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 6,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 12,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 17,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 18,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 10,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 17,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 18,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 12,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 9,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 16,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 12,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 11,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 11,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 11,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 13,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 11,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 16,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 11,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 15,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 6,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 5,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 9,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 13,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 9,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 12,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 13,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 12,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 26,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    }
+   ],
+   "steer+_s0": [
+    {
+     "words": 18,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 5,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 24,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 10,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 12,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 25,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 20,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 38,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 16,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 10,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 25,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 15,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 18,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 25,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 20,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 58,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 20,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 9,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 5,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 10,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 12,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 22,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 29,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 11,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "steer+_s1": [
+    {
+     "words": 18,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 5,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 23,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 10,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 12,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 25,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 20,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 25,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 16,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 10,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 25,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 20,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 18,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 5,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 25,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 20,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 58,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 20,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 15,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 9,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 5,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 10,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 15,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 12,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 22,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 23,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 11,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "steer+_s2": [
+    {
+     "words": 18,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 5,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 28,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 10,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 12,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 25,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 20,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 25,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 16,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 10,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 25,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 19,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 18,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 25,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 20,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 58,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 20,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 15,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 9,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 5,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 10,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 15,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 12,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 22,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 30,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "steer-_s0": [
+    {
+     "words": 109,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 104,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 109,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 91,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 105,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 89,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 105,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 87,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 100,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 100,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 109,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 47,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 89,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 69,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 108,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 95,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 92,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 93,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 63,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 110,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 46,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 110,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 106,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 105,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 99,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 69,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 108,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 100,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 110,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 106,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 46,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 72,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 106,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 101,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 69,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 66,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 69,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 63,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 110,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 110,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 50,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 101,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 108,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 69,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 109,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 111,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 108,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 93,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "random_0": [
+    {
+     "words": 60,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 72,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 69,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 28,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 42,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 96,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 94,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 96,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 70,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 70,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 69,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 34,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 96,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 49,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 82,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 94,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 28,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 72,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 23,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 87,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 23,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 89,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 49,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 49,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 64,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 32,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 94,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 64,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 28,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 50,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 28,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 49,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 60,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 93,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 49,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 85,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 83,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 83,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 49,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 67,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 83,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 84,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 82,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 83,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 90,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 28,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 95,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 62,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "random_1": [
+    {
+     "words": 46,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 103,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 102,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 72,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 103,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 102,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 103,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 94,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 99,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 98,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 79,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 48,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 102,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 100,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 105,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 41,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 56,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 103,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 48,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 107,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 48,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 91,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 99,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 102,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 93,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 84,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 101,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 97,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 94,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 101,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 48,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 78,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 84,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 104,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 98,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 98,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 54,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 88,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 103,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 56,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 103,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 98,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 103,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 76,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 103,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 56,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 102,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 103,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "random_2": [
+    {
+     "words": 80,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 72,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 102,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 83,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 73,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 98,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 79,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 102,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 93,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 86,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 101,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 101,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 100,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 69,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 103,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 91,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 84,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 93,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 96,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 60,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 100,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 104,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 81,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 81,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 90,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 87,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 62,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 90,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 102,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 90,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 101,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 75,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 101,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 94,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 83,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 92,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 48,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 73,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 71,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 98,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 100,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 85,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 104,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 60,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 103,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 94,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 91,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 100,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "shuffled_s0": [
+    {
+     "words": 92,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 88,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 104,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 110,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 111,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 108,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 104,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 111,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 94,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 94,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 109,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 108,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 111,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 107,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 105,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 108,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 113,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 82,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 99,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 111,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 73,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 112,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 106,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 106,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 108,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 85,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 110,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 108,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 99,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 107,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 75,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 107,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 107,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 107,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 107,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 110,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 109,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 71,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 111,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 108,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 111,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 105,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 112,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 109,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 112,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 113,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 105,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 82,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "prompt+steer_s0": [
+    {
+     "words": 5,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 4,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 5,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 4,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 5,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 5,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 4,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 4,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 5,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 4,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 5,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 11,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 5,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 4,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 4,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 5,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 4,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 9,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 5,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 5,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 5,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 9,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 6,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 6,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 4,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 5,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 4,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 10,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 6,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 10,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 11,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 4,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 10,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 4,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 5,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 4,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 10,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 3,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 10,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 10,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 10,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 4,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 11,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 4,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ]
+  },
+  "tests": {
+   "steer+_s0": {
+    "vs_none": {
+     "only_a": 29,
+     "only_b": 2,
+     "p": 4.628673195838928e-07
+    },
+    "vs_prompt": {
+     "only_a": 25,
+     "only_b": 6,
+     "p": 0.0008779102936387062
+    }
+   },
+   "steer+_s1": {
+    "vs_none": {
+     "only_a": 32,
+     "only_b": 2,
+     "p": 6.938353180885315e-08
+    },
+    "vs_prompt": {
+     "only_a": 28,
+     "only_b": 6,
+     "p": 0.00019512558355927467
+    }
+   },
+   "steer+_s2": {
+    "vs_none": {
+     "only_a": 31,
+     "only_b": 2,
+     "p": 1.3085082173347473e-07
+    },
+    "vs_prompt": {
+     "only_a": 27,
+     "only_b": 6,
+     "p": 0.0003240634687244892
+    }
+   },
+   "prompt+steer_s0": {
+    "vs_prompt": {
+     "only_a": 17,
+     "only_b": 10,
+     "p": 0.24778856337070465
+    }
+   },
+   "prompt": {
+    "vs_none": {
+     "only_a": 11,
+     "only_b": 3,
+     "p": 0.057373046875
+    }
+   }
+  },
+  "verdict": {
+   "steering_succeeds": true,
+   "seeds_meeting_rule": [
+    0,
+    1,
+    2
+   ],
+   "best_control_share": 0.0,
+   "median_seed_arm": "steer+_s2",
+   "useful_vs_prompting": true
+  },
+  "artifact_bytes_per_direction": 3584
+ }
+}

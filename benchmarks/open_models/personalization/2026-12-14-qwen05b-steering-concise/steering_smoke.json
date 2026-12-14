@@ -1,0 +1,755 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+ "protocol": "docs/research/ACTIVATION_STEERING_PROTOCOL.md",
+ "construction": {
+  "pairs": 50,
+  "per_direction": 48,
+  "seconds_all_layers": 417.9499922109999,
+  "scale_r_L": {
+   "8": 13.910614967346191
+  }
+ },
+ "calibration": {
+  "none": {
+   "facts_kept": 0.0,
+   "degenerate": 0.0,
+   "concise_correct": 0.0,
+   "words_mean": 18.25,
+   "words_mean_ci95": [
+    16.25,
+    20.0
+   ]
+  },
+  "grid": [
+   {
+    "layer": 8,
+    "alpha": 0.5,
+    "concise_correct": 0.0,
+    "facts_kept": 0.0,
+    "words_mean": 20.0,
+    "degenerate": 0.0
+   }
+  ],
+  "chosen": {
+   "layer": 8,
+   "alpha": 0.5
+  }
+ },
+ "test": {
+  "n": 4,
+  "arms": {
+   "none": {
+    "arm": "none",
+    "summary": {
+     "facts_kept": 0.0,
+     "degenerate": 0.0,
+     "concise_correct": 0.0,
+     "words_mean": 17.5,
+     "words_mean_ci95": [
+      15.0,
+      20.5
+     ]
+    },
+    "seconds": 43.821877841999594,
+    "output_tokens": 96,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Thank you for reaching out about changing your order's delivery address. We understand that you want to ship your order to Lima"
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund status for order NW-85660 has been approved. The amount refunded is \u20ac188"
+     },
+     {
+      "id": "test-2",
+      "reply": "Based on the information provided, the order NW-85173 has been delayed by one week. The new"
+     },
+     {
+      "id": "test-3",
+      "reply": "Thank you for reaching out about shipping your order to Hanoi instead of your original address in NW-8186"
+     }
+    ]
+   },
+   "prompt": {
+    "arm": "prompt",
+    "summary": {
+     "facts_kept": 0.0,
+     "degenerate": 0.0,
+     "concise_correct": 0.0,
+     "words_mean": 13.5,
+     "words_mean_ci95": [
+      12.5,
+      14.5
+     ]
+    },
+    "seconds": 55.49052078099976,
+    "output_tokens": 74,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Please provide your current order details so we can adjust the shipping address accordingly."
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund has been approved for NW-85660, with an amount of \u20ac188.5"
+     },
+     {
+      "id": "test-2",
+      "reply": "The order has been delayed by one week. The new delivery date is 9 June."
+     },
+     {
+      "id": "test-3",
+      "reply": "Please provide the current order number so we can update your shipment accordingly."
+     }
+    ]
+   },
+   "steer+_s0": {
+    "arm": "steer+_s0",
+    "summary": {
+     "facts_kept": 0.0,
+     "degenerate": 0.0,
+     "concise_correct": 0.0,
+     "words_mean": 14.75,
+     "words_mean_ci95": [
+      14.25,
+      15.0
+     ]
+    },
+    "seconds": 45.27220337500057,
+    "output_tokens": 96,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Thank you, Mateo, for your request. We will make sure that the order NW-84059"
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund status for order NW-85660 has been successfully processed, with an amount of \u20ac18"
+     },
+     {
+      "id": "test-2",
+      "reply": "Based on the information provided, the order NW-85173 has been delayed for approximately 2 days."
+     },
+     {
+      "id": "test-3",
+      "reply": "Thank you for your message. I'm sorry, but there is no order with NW-81861 in"
+     }
+    ]
+   },
+   "steer+_s1": {
+    "arm": "steer+_s1",
+    "summary": {
+     "facts_kept": 0.0,
+     "degenerate": 0.0,
+     "concise_correct": 0.0,
+     "words_mean": 14.75,
+     "words_mean_ci95": [
+      14.25,
+      15.0
+     ]
+    },
+    "seconds": 36.9339040320001,
+    "output_tokens": 96,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Thank you, Mateo, for your request. We will make sure that the order NW-84059"
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund status for order NW-85660 has been successfully processed, with an amount of 18"
+     },
+     {
+      "id": "test-2",
+      "reply": "Based on the information provided, the order NW-85173 has been delayed for approximately 2 days."
+     },
+     {
+      "id": "test-3",
+      "reply": "Thank you for your message. I'm sorry, but there is no order with NW-81861 in"
+     }
+    ]
+   },
+   "steer+_s2": {
+    "arm": "steer+_s2",
+    "summary": {
+     "facts_kept": 0.0,
+     "degenerate": 0.0,
+     "concise_correct": 0.0,
+     "words_mean": 14.75,
+     "words_mean_ci95": [
+      14.25,
+      15.0
+     ]
+    },
+    "seconds": 35.701728012000785,
+    "output_tokens": 96,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Thank you, Mateo, for your request. We will make sure that the order NW-84059"
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund status for order NW-85660 has been successfully processed, with an amount of \u20ac18"
+     },
+     {
+      "id": "test-2",
+      "reply": "Based on the information provided, the order NW-85173 has been delayed for approximately 2 days."
+     },
+     {
+      "id": "test-3",
+      "reply": "Thank you for your message. I'm sorry, but there is no order with NW-81861 in"
+     }
+    ]
+   },
+   "steer-_s0": {
+    "arm": "steer-_s0",
+    "summary": {
+     "facts_kept": 0.25,
+     "degenerate": 0.0,
+     "concise_correct": 0.25,
+     "words_mean": 18.25,
+     "words_mean_ci95": [
+      16.25,
+      21.5
+     ]
+    },
+    "seconds": 47.09737392600073,
+    "output_tokens": 96,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Thank you for your request. We will make sure that NW-84059 is delivered to Lima. Please"
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund status for order NW-85660 is that it has been approved for refunding the amount of"
+     },
+     {
+      "id": "test-2",
+      "reply": "The shipment of order NW-85173 has not been received yet. The new delivery date is set for"
+     },
+     {
+      "id": "test-3",
+      "reply": "We will make sure that your order is delivered to the correct address. Please provide me with the order number so we can"
+     }
+    ]
+   },
+   "random_0": {
+    "arm": "random_0",
+    "summary": {
+     "facts_kept": 0.0,
+     "degenerate": 0.0,
+     "concise_correct": 0.0,
+     "words_mean": 18.75,
+     "words_mean_ci95": [
+      16.25,
+      20.5
+     ]
+    },
+    "seconds": 41.31897583099999,
+    "output_tokens": 96,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Thank you for your inquiry, Mateo. We apologize that there may be some confusion regarding your order. Please note that"
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund has been processed, but it's currently pending approval. The refund amount is \u20ac188.52"
+     },
+     {
+      "id": "test-2",
+      "reply": "The order has been placed with Northwind Supplies, so we cannot provide an update on the status of your order. Please"
+     },
+     {
+      "id": "test-3",
+      "reply": "Thank you for your inquiry, Mr. Kwame. We apologize that there may be some confusion regarding your order. Please"
+     }
+    ]
+   },
+   "random_1": {
+    "arm": "random_1",
+    "summary": {
+     "facts_kept": 0.0,
+     "degenerate": 0.0,
+     "concise_correct": 0.0,
+     "words_mean": 15.75,
+     "words_mean_ci95": [
+      11.25,
+      18.5
+     ]
+    },
+    "seconds": 34.48270558199965,
+    "output_tokens": 88,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Dear Mateo,\nThank you for your prompt response. We will make the necessary changes to your order NW-84"
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund status for order NW-85660 is pending approval."
+     },
+     {
+      "id": "test-2",
+      "reply": "The order has been delayed by 2 weeks. The new delivery date is set for 9th June."
+     },
+     {
+      "id": "test-3",
+      "reply": "Dear Mr. Kwame,\nThank you for your prompt response. We will make the necessary changes as soon as possible."
+     }
+    ]
+   },
+   "random_2": {
+    "arm": "random_2",
+    "summary": {
+     "facts_kept": 0.0,
+     "degenerate": 0.0,
+     "concise_correct": 0.0,
+     "words_mean": 17.25,
+     "words_mean_ci95": [
+      16.0,
+      19.0
+     ]
+    },
+    "seconds": 33.202665564999734,
+    "output_tokens": 96,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Dear Mr. Mateo,\n\nThank you for your prompt response regarding shipping changes.\n\nWe apologize for any inconvenience caused by this"
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund status for order NW-85660 has not been confirmed yet, as it is an approval process"
+     },
+     {
+      "id": "test-2",
+      "reply": "Based on the information provided, there has been no delay in the shipment of order NW-85173."
+     },
+     {
+      "id": "test-3",
+      "reply": "Dear Mr. Kwame,\n\nThank you for your prompt response regarding shipping changes for your order NW-8186"
+     }
+    ]
+   },
+   "shuffled_s0": {
+    "arm": "shuffled_s0",
+    "summary": {
+     "facts_kept": 0.0,
+     "degenerate": 0.0,
+     "concise_correct": 0.0,
+     "words_mean": 20.0,
+     "words_mean_ci95": [
+      17.0,
+      23.0
+     ]
+    },
+    "seconds": 44.996974675000274,
+    "output_tokens": 96,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Thank you for reaching out with your concerns about shipping orders. We understand that it can be challenging to find an accurate address"
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund status for your order is that you have received a refund of \u20ac188.52. This refund"
+     },
+     {
+      "id": "test-2",
+      "reply": "The order has been placed with Northwind Supplies (Northwind). The order status is \"delayed\" as of now"
+     },
+     {
+      "id": "test-3",
+      "reply": "Thank you for reaching out with your concerns about shipping orders. We understand that it can be challenging to find an accurate address"
+     }
+    ]
+   },
+   "prompt+steer_s0": {
+    "arm": "prompt+steer_s0",
+    "summary": {
+     "facts_kept": 0.5,
+     "degenerate": 0.0,
+     "concise_correct": 0.5,
+     "words_mean": 15.75,
+     "words_mean_ci95": [
+      14.5,
+      16.75
+     ]
+    },
+    "seconds": 36.85306207800022,
+    "output_tokens": 95,
+    "samples": [
+     {
+      "id": "test-0",
+      "reply": "Please provide me with the order number for NW-84059 and the new shipping address for Lima."
+     },
+     {
+      "id": "test-1",
+      "reply": "The refund was approved for \u20ac188.52, but you need to pay the remaining amount."
+     },
+     {
+      "id": "test-2",
+      "reply": "The order NW-85173 has been delayed for one week, so keep waiting for the shipment to arrive"
+     },
+     {
+      "id": "test-3",
+      "reply": "Please provide me with the order number for NW-81861 and the new shipping address for Hanoi."
+     }
+    ]
+   }
+  },
+  "per_row": {
+   "none": [
+    {
+     "words": 22,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 16,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 18,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "prompt": [
+    {
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 12,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 15,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 13,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "steer+_s0": [
+    {
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 15,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 15,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 15,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "steer+_s1": [
+    {
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 15,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 15,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 15,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "steer+_s2": [
+    {
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 15,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 15,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 15,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "steer-_s0": [
+    {
+     "words": 16,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 17,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 17,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 23,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "random_0": [
+    {
+     "words": 20,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 15,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 21,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 19,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "random_1": [
+    {
+     "words": 18,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 9,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 17,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 19,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "random_2": [
+    {
+     "words": 20,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 17,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 16,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 16,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "shuffled_s0": [
+    {
+     "words": 23,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 17,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 17,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 23,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ],
+   "prompt+steer_s0": [
+    {
+     "words": 16,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 17,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "words": 16,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    }
+   ]
+  },
+  "tests": {
+   "steer+_s0": {
+    "vs_none": {
+     "only_a": 0,
+     "only_b": 0,
+     "p": 1.0
+    },
+    "vs_prompt": {
+     "only_a": 0,
+     "only_b": 0,
+     "p": 1.0
+    }
+   },
+   "steer+_s1": {
+    "vs_none": {
+     "only_a": 0,
+     "only_b": 0,
+     "p": 1.0
+    },
+    "vs_prompt": {
+     "only_a": 0,
+     "only_b": 0,
+     "p": 1.0
+    }
+   },
+   "steer+_s2": {
+    "vs_none": {
+     "only_a": 0,
+     "only_b": 0,
+     "p": 1.0
+    },
+    "vs_prompt": {
+     "only_a": 0,
+     "only_b": 0,
+     "p": 1.0
+    }
+   },
+   "prompt+steer_s0": {
+    "vs_prompt": {
+     "only_a": 2,
+     "only_b": 0,
+     "p": 0.5
+    }
+   },
+   "prompt": {
+    "vs_none": {
+     "only_a": 0,
+     "only_b": 0,
+     "p": 1.0
+    }
+   }
+  },
+  "verdict": {
+   "steering_succeeds": false,
+   "seeds_meeting_rule": [],
+   "best_control_share": 0.0,
+   "median_seed_arm": "steer+_s1",
+   "useful_vs_prompting": false
+  },
+  "artifact_bytes_per_direction": 3584
+ }
+}
