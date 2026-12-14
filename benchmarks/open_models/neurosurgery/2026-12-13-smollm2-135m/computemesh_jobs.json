@@ -1,0 +1,306 @@
+{
+ "schema": "neuralsurgeon.computemesh.jobs/1",
+ "network": "model download only (pinned revision); no other external calls",
+ "jobs": [
+  {
+   "id": "neurosurgery-A-baseline",
+   "independent": true,
+   "command": [
+    "python",
+    "experiments/neurosurgery/run_arm.py",
+    "baseline",
+    "--model",
+    "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "--revision",
+    "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "--data",
+    "${DATA}",
+    "--out",
+    "${OUT}",
+    "--steps",
+    "120",
+    "--fault-step",
+    "30",
+    "--dtype",
+    "fp32"
+   ],
+   "inputs": {
+    "model": {
+     "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+     "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+     "base_id": "bm_404b974c12c74a53",
+     "trust_remote_code": false
+    },
+    "datasets": {
+     "train": {
+      "dataset_id": "ds_82c4335b913a8109",
+      "rows": 400,
+      "sha256": "cb052fdc654eb48bf62e3bd0606b76c7e374283a67a90d01f29044619e665699"
+     },
+     "validation": {
+      "dataset_id": "ds_36154243f9425325",
+      "rows": 60,
+      "sha256": "6b1f560e90477e8c552d67650141fbf380bb88c6ec391de172553257f78827aa"
+     },
+     "test": {
+      "dataset_id": "ds_be1872e442fe9b60",
+      "rows": 80,
+      "sha256": "9ce94a4701d0d16f87504ef4668b1e63696f0f8e6354a81b73e073aa782a0424"
+     }
+    },
+    "data_generator": "python experiments/neurosurgery/data.py ${DATA} --seed 0"
+   },
+   "resources": {
+    "device": "cpu",
+    "memory_bytes": null,
+    "observed_train_seconds_4_cores": null
+   },
+   "outputs": [
+    "${OUT}/baseline.json",
+    "${OUT}/runs/baseline/"
+   ],
+   "determinism": "seeded data order and initialisation; CPU fp32 results repeat on the same software stack, other stacks may differ",
+   "notes": null
+  },
+  {
+   "id": "neurosurgery-A-healthy",
+   "independent": true,
+   "command": [
+    "python",
+    "experiments/neurosurgery/run_arm.py",
+    "healthy",
+    "--model",
+    "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "--revision",
+    "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "--data",
+    "${DATA}",
+    "--out",
+    "${OUT}",
+    "--steps",
+    "120",
+    "--fault-step",
+    "30",
+    "--dtype",
+    "fp32"
+   ],
+   "inputs": {
+    "model": {
+     "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+     "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+     "base_id": "bm_404b974c12c74a53",
+     "trust_remote_code": false
+    },
+    "datasets": {
+     "train": {
+      "dataset_id": "ds_82c4335b913a8109",
+      "rows": 400,
+      "sha256": "cb052fdc654eb48bf62e3bd0606b76c7e374283a67a90d01f29044619e665699"
+     },
+     "validation": {
+      "dataset_id": "ds_36154243f9425325",
+      "rows": 60,
+      "sha256": "6b1f560e90477e8c552d67650141fbf380bb88c6ec391de172553257f78827aa"
+     },
+     "test": {
+      "dataset_id": "ds_be1872e442fe9b60",
+      "rows": 80,
+      "sha256": "9ce94a4701d0d16f87504ef4668b1e63696f0f8e6354a81b73e073aa782a0424"
+     }
+    },
+    "data_generator": "python experiments/neurosurgery/data.py ${DATA} --seed 0"
+   },
+   "resources": {
+    "device": "cpu",
+    "memory_bytes": 2114207334,
+    "observed_train_seconds_4_cores": 281.998444418
+   },
+   "outputs": [
+    "${OUT}/healthy.json",
+    "${OUT}/runs/healthy/"
+   ],
+   "determinism": "seeded data order and initialisation; CPU fp32 results repeat on the same software stack, other stacks may differ",
+   "notes": null
+  },
+  {
+   "id": "neurosurgery-A-faulty",
+   "independent": true,
+   "command": [
+    "python",
+    "experiments/neurosurgery/run_arm.py",
+    "faulty",
+    "--model",
+    "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "--revision",
+    "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "--data",
+    "${DATA}",
+    "--out",
+    "${OUT}",
+    "--steps",
+    "120",
+    "--fault-step",
+    "30",
+    "--dtype",
+    "fp32"
+   ],
+   "inputs": {
+    "model": {
+     "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+     "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+     "base_id": "bm_404b974c12c74a53",
+     "trust_remote_code": false
+    },
+    "datasets": {
+     "train": {
+      "dataset_id": "ds_82c4335b913a8109",
+      "rows": 400,
+      "sha256": "cb052fdc654eb48bf62e3bd0606b76c7e374283a67a90d01f29044619e665699"
+     },
+     "validation": {
+      "dataset_id": "ds_36154243f9425325",
+      "rows": 60,
+      "sha256": "6b1f560e90477e8c552d67650141fbf380bb88c6ec391de172553257f78827aa"
+     },
+     "test": {
+      "dataset_id": "ds_be1872e442fe9b60",
+      "rows": 80,
+      "sha256": "9ce94a4701d0d16f87504ef4668b1e63696f0f8e6354a81b73e073aa782a0424"
+     }
+    },
+    "data_generator": "python experiments/neurosurgery/data.py ${DATA} --seed 0"
+   },
+   "resources": {
+    "device": "cpu",
+    "memory_bytes": 2114207334,
+    "observed_train_seconds_4_cores": 294.99261288699995
+   },
+   "outputs": [
+    "${OUT}/faulty.json",
+    "${OUT}/runs/faulty/"
+   ],
+   "determinism": "seeded data order and initialisation; CPU fp32 results repeat on the same software stack, other stacks may differ",
+   "notes": null
+  },
+  {
+   "id": "neurosurgery-A-policy",
+   "independent": true,
+   "command": [
+    "python",
+    "experiments/neurosurgery/run_arm.py",
+    "policy",
+    "--model",
+    "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "--revision",
+    "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "--data",
+    "${DATA}",
+    "--out",
+    "${OUT}",
+    "--steps",
+    "120",
+    "--fault-step",
+    "30",
+    "--dtype",
+    "fp32"
+   ],
+   "inputs": {
+    "model": {
+     "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+     "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+     "base_id": "bm_404b974c12c74a53",
+     "trust_remote_code": false
+    },
+    "datasets": {
+     "train": {
+      "dataset_id": "ds_82c4335b913a8109",
+      "rows": 400,
+      "sha256": "cb052fdc654eb48bf62e3bd0606b76c7e374283a67a90d01f29044619e665699"
+     },
+     "validation": {
+      "dataset_id": "ds_36154243f9425325",
+      "rows": 60,
+      "sha256": "6b1f560e90477e8c552d67650141fbf380bb88c6ec391de172553257f78827aa"
+     },
+     "test": {
+      "dataset_id": "ds_be1872e442fe9b60",
+      "rows": 80,
+      "sha256": "9ce94a4701d0d16f87504ef4668b1e63696f0f8e6354a81b73e073aa782a0424"
+     }
+    },
+    "data_generator": "python experiments/neurosurgery/data.py ${DATA} --seed 0"
+   },
+   "resources": {
+    "device": "cpu",
+    "memory_bytes": 2114207334,
+    "observed_train_seconds_4_cores": 297.8920254290001
+   },
+   "outputs": [
+    "${OUT}/policy.json",
+    "${OUT}/runs/policy/"
+   ],
+   "determinism": "seeded data order and initialisation; CPU fp32 results repeat on the same software stack, other stacks may differ",
+   "notes": null
+  },
+  {
+   "id": "neurosurgery-A-agent",
+   "independent": false,
+   "command": [
+    "python",
+    "experiments/neurosurgery/run_arm.py",
+    "agent",
+    "--model",
+    "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "--revision",
+    "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "--data",
+    "${DATA}",
+    "--out",
+    "${OUT}",
+    "--steps",
+    "120",
+    "--fault-step",
+    "30",
+    "--dtype",
+    "fp32"
+   ],
+   "inputs": {
+    "model": {
+     "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+     "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+     "base_id": "bm_404b974c12c74a53",
+     "trust_remote_code": false
+    },
+    "datasets": {
+     "train": {
+      "dataset_id": "ds_82c4335b913a8109",
+      "rows": 400,
+      "sha256": "cb052fdc654eb48bf62e3bd0606b76c7e374283a67a90d01f29044619e665699"
+     },
+     "validation": {
+      "dataset_id": "ds_36154243f9425325",
+      "rows": 60,
+      "sha256": "6b1f560e90477e8c552d67650141fbf380bb88c6ec391de172553257f78827aa"
+     },
+     "test": {
+      "dataset_id": "ds_be1872e442fe9b60",
+      "rows": 80,
+      "sha256": "9ce94a4701d0d16f87504ef4668b1e63696f0f8e6354a81b73e073aa782a0424"
+     }
+    },
+    "data_generator": "python experiments/neurosurgery/data.py ${DATA} --seed 0"
+   },
+   "resources": {
+    "device": "cpu",
+    "memory_bytes": 2114207334,
+    "observed_train_seconds_4_cores": 496.81639465399985
+   },
+   "outputs": [
+    "${OUT}/agent.json",
+    "${OUT}/runs/agent/"
+   ],
+   "determinism": "seeded data order and initialisation; CPU fp32 results repeat on the same software stack, other stacks may differ",
+   "notes": "needs an agent connected over MCP while paused (mcp_call.py); without one the run waits for its review timeout"
+  }
+ ]
+}

@@ -1,0 +1,821 @@
+{
+ "schema": "neuralsurgeon.intelligenceos.experiment/1",
+ "experiment": "A: live learning-rate surgery",
+ "status": "success",
+ "success_rule": {
+  "verdict": "success",
+  "basis": "test exact match intervals do not overlap",
+  "agent_ci95": [
+   0.41695451180328746,
+   0.6307545013834838
+  ],
+  "control_ci95": [
+   0.0,
+   0.0458197362645751
+  ]
+ },
+ "arms": [
+  {
+   "arm": "baseline",
+   "model": {
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "base_id": "bm_5a0c03670d83a101",
+    "trust_remote_code": false
+   },
+   "datasets": {
+    "train": {
+     "dataset_id": "ds_82c4335b913a8109",
+     "rows": 400,
+     "sha256": "cb052fdc654eb48bf62e3bd0606b76c7e374283a67a90d01f29044619e665699"
+    },
+    "validation": {
+     "dataset_id": "ds_36154243f9425325",
+     "rows": 60,
+     "sha256": "6b1f560e90477e8c552d67650141fbf380bb88c6ec391de172553257f78827aa"
+    },
+    "test": {
+     "dataset_id": "ds_be1872e442fe9b60",
+     "rows": 80,
+     "sha256": "9ce94a4701d0d16f87504ef4668b1e63696f0f8e6354a81b73e073aa782a0424"
+    }
+   },
+   "training": null,
+   "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.26.0",
+    "neuralsurgeon": "0.1.0.dev0"
+   },
+   "memory_estimate_bytes": null,
+   "train_seconds": null,
+   "findings": [],
+   "surgery_timeline": [],
+   "journal": [],
+   "adapter_ancestry": null,
+   "evaluation": {
+    "validation": {
+     "json_valid": 1.0,
+     "schema_valid": 0.6833333333333333,
+     "exact_match": 0.05,
+     "customer": 1.0,
+     "shipping": 0.5666666666666667,
+     "city": 0.3,
+     "items_exact": 0.43333333333333335,
+     "item_f1": 0.6866666666666668,
+     "exact_match_ci95": [
+      0.01714919117914121,
+      0.13700734625099836
+     ]
+    },
+    "test": {
+     "json_valid": 0.9875,
+     "schema_valid": 0.8625,
+     "exact_match": 0.0,
+     "customer": 0.975,
+     "shipping": 0.55,
+     "city": 0.2375,
+     "items_exact": 0.3125,
+     "item_f1": 0.6183333333333334,
+     "exact_match_ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    },
+    "decoding": "greedy"
+   },
+   "artifacts": {
+    "result": "53c0ad9dded6b8eb7e15d987d6ea06eb4d739d4601642a7833594b6994fd613c",
+    "adapter_dir_sha256": null
+   },
+   "limitations": [
+    "One seed per arm; 80 held-out test rows, so 95% intervals are wide.",
+    "The fault is planted (learning rate x50 from a fixed step); real faults vary.",
+    "The agent knew a fault had been planted, not where or what.",
+    "CPU only: no deterministic-replay or performance claim for MPS or CUDA.",
+    "Synthetic task (order extraction to JSON); no claim about other tasks.",
+    "Modified adapters are experimental artifacts; none is promoted to production."
+   ]
+  },
+  {
+   "arm": "healthy",
+   "model": {
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "base_id": "bm_5a0c03670d83a101",
+    "trust_remote_code": false
+   },
+   "datasets": {
+    "train": {
+     "dataset_id": "ds_82c4335b913a8109",
+     "rows": 400,
+     "sha256": "cb052fdc654eb48bf62e3bd0606b76c7e374283a67a90d01f29044619e665699"
+    },
+    "validation": {
+     "dataset_id": "ds_36154243f9425325",
+     "rows": 60,
+     "sha256": "6b1f560e90477e8c552d67650141fbf380bb88c6ec391de172553257f78827aa"
+    },
+    "test": {
+     "dataset_id": "ds_be1872e442fe9b60",
+     "rows": 80,
+     "sha256": "9ce94a4701d0d16f87504ef4668b1e63696f0f8e6354a81b73e073aa782a0424"
+    }
+   },
+   "training": {
+    "steps": 120,
+    "lr": 0.0002,
+    "batch": 4,
+    "max_length": 256,
+    "fault_step": 30,
+    "fault_factor": 50.0,
+    "policy_scale": 0.1,
+    "fault": false,
+    "adapter": "LoRA r=8",
+    "seed": 0
+   },
+   "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.26.0",
+    "neuralsurgeon": "0.1.0.dev0"
+   },
+   "memory_estimate_bytes": 4169170431,
+   "train_seconds": 2457.8191270810003,
+   "findings": [
+    {
+     "detector": "loss_dynamics",
+     "severity": "warning",
+     "title": "Loss spike at step 103: 0.004774 vs recent median 7.03e-04",
+     "step": 103
+    }
+   ],
+   "surgery_timeline": [
+    {
+     "step": 105,
+     "op": "watch_finding",
+     "findings": [
+      "loss_dynamics"
+     ],
+     "paused": false
+    }
+   ],
+   "journal": [],
+   "adapter_ancestry": {
+    "base": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "parent": null,
+    "derived_by": "LoRA training, arm 'healthy'",
+    "interventions": [],
+    "promoted": false
+   },
+   "evaluation": {
+    "validation": {
+     "json_valid": 1.0,
+     "schema_valid": 1.0,
+     "exact_match": 1.0,
+     "customer": 1.0,
+     "shipping": 1.0,
+     "city": 1.0,
+     "items_exact": 1.0,
+     "item_f1": 1.0,
+     "exact_match_ci95": [
+      0.9398260695220669,
+      0.9999999999999999
+     ]
+    },
+    "test": {
+     "json_valid": 1.0,
+     "schema_valid": 1.0,
+     "exact_match": 0.4375,
+     "customer": 1.0,
+     "shipping": 0.6375,
+     "city": 0.85,
+     "items_exact": 0.8625,
+     "item_f1": 0.9333333333333333,
+     "exact_match_ci95": [
+      0.3341368457196415,
+      0.5465906213134304
+     ]
+    },
+    "decoding": "greedy"
+   },
+   "artifacts": {
+    "result": "1484b5e71e3648581e76755c4450f68a44667179f5563b176c80719ae036b952",
+    "adapter_dir_sha256": "d0ddc07cbf96a27455e4373fad55fdc73085c632a2a0136bdb0ac74168317e3b"
+   },
+   "limitations": [
+    "One seed per arm; 80 held-out test rows, so 95% intervals are wide.",
+    "The fault is planted (learning rate x50 from a fixed step); real faults vary.",
+    "The agent knew a fault had been planted, not where or what.",
+    "CPU only: no deterministic-replay or performance claim for MPS or CUDA.",
+    "Synthetic task (order extraction to JSON); no claim about other tasks.",
+    "Modified adapters are experimental artifacts; none is promoted to production."
+   ]
+  },
+  {
+   "arm": "faulty",
+   "model": {
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "base_id": "bm_5a0c03670d83a101",
+    "trust_remote_code": false
+   },
+   "datasets": {
+    "train": {
+     "dataset_id": "ds_82c4335b913a8109",
+     "rows": 400,
+     "sha256": "cb052fdc654eb48bf62e3bd0606b76c7e374283a67a90d01f29044619e665699"
+    },
+    "validation": {
+     "dataset_id": "ds_36154243f9425325",
+     "rows": 60,
+     "sha256": "6b1f560e90477e8c552d67650141fbf380bb88c6ec391de172553257f78827aa"
+    },
+    "test": {
+     "dataset_id": "ds_be1872e442fe9b60",
+     "rows": 80,
+     "sha256": "9ce94a4701d0d16f87504ef4668b1e63696f0f8e6354a81b73e073aa782a0424"
+    }
+   },
+   "training": {
+    "steps": 120,
+    "lr": 0.0002,
+    "batch": 4,
+    "max_length": 256,
+    "fault_step": 30,
+    "fault_factor": 50.0,
+    "policy_scale": 0.1,
+    "fault": true,
+    "adapter": "LoRA r=8",
+    "seed": 0
+   },
+   "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.26.0",
+    "neuralsurgeon": "0.1.0.dev0"
+   },
+   "memory_estimate_bytes": 4169170431,
+   "train_seconds": 748.8805939869999,
+   "findings": [
+    {
+     "detector": "lr_jump",
+     "severity": "warning",
+     "title": "Learning rate jumped 50x at step 30: 2.00e-04 -> 0.01",
+     "step": 30
+    },
+    {
+     "detector": "loss_dynamics",
+     "severity": "warning",
+     "title": "Loss is diverging",
+     "step": 19
+    },
+    {
+     "detector": "loss_dynamics",
+     "severity": "warning",
+     "title": "Loss spike at step 31: 0.2421 vs recent median 0.01541",
+     "step": 31
+    }
+   ],
+   "surgery_timeline": [
+    {
+     "step": 30,
+     "op": "watch_finding",
+     "findings": [
+      "lr_jump"
+     ],
+     "paused": false
+    },
+    {
+     "step": 35,
+     "op": "watch_finding",
+     "findings": [
+      "loss_dynamics",
+      "loss_dynamics"
+     ],
+     "paused": false
+    }
+   ],
+   "journal": [],
+   "adapter_ancestry": {
+    "base": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "parent": null,
+    "derived_by": "LoRA training, arm 'faulty'",
+    "interventions": [],
+    "promoted": false
+   },
+   "evaluation": {
+    "validation": {
+     "json_valid": 0.0,
+     "schema_valid": 0.0,
+     "exact_match": 0.0,
+     "customer": 0.0,
+     "shipping": 0.0,
+     "city": 0.0,
+     "items_exact": 0.0,
+     "item_f1": 0.0,
+     "exact_match_ci95": [
+      0.0,
+      0.06017393047793289
+     ]
+    },
+    "test": {
+     "json_valid": 0.0,
+     "schema_valid": 0.0,
+     "exact_match": 0.0,
+     "customer": 0.0,
+     "shipping": 0.0,
+     "city": 0.0,
+     "items_exact": 0.0,
+     "item_f1": 0.0,
+     "exact_match_ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    },
+    "decoding": "greedy"
+   },
+   "artifacts": {
+    "result": "059b01e718a5d5edcec9732b2f83738525ed8f3fc373ce15df2f7070a9ad5a3a",
+    "adapter_dir_sha256": "71b6471a5679ba8a7830f80706229b60ed95383f648bd375ec176e17db258738"
+   },
+   "limitations": [
+    "One seed per arm; 80 held-out test rows, so 95% intervals are wide.",
+    "The fault is planted (learning rate x50 from a fixed step); real faults vary.",
+    "The agent knew a fault had been planted, not where or what.",
+    "CPU only: no deterministic-replay or performance claim for MPS or CUDA.",
+    "Synthetic task (order extraction to JSON); no claim about other tasks.",
+    "Modified adapters are experimental artifacts; none is promoted to production."
+   ]
+  },
+  {
+   "arm": "policy",
+   "model": {
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "base_id": "bm_5a0c03670d83a101",
+    "trust_remote_code": false
+   },
+   "datasets": {
+    "train": {
+     "dataset_id": "ds_82c4335b913a8109",
+     "rows": 400,
+     "sha256": "cb052fdc654eb48bf62e3bd0606b76c7e374283a67a90d01f29044619e665699"
+    },
+    "validation": {
+     "dataset_id": "ds_36154243f9425325",
+     "rows": 60,
+     "sha256": "6b1f560e90477e8c552d67650141fbf380bb88c6ec391de172553257f78827aa"
+    },
+    "test": {
+     "dataset_id": "ds_be1872e442fe9b60",
+     "rows": 80,
+     "sha256": "9ce94a4701d0d16f87504ef4668b1e63696f0f8e6354a81b73e073aa782a0424"
+    }
+   },
+   "training": {
+    "steps": 120,
+    "lr": 0.0002,
+    "batch": 4,
+    "max_length": 256,
+    "fault_step": 30,
+    "fault_factor": 50.0,
+    "policy_scale": 0.1,
+    "fault": true,
+    "adapter": "LoRA r=8",
+    "seed": 0
+   },
+   "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.26.0",
+    "neuralsurgeon": "0.1.0.dev0"
+   },
+   "memory_estimate_bytes": 4169170431,
+   "train_seconds": 740.6061546380006,
+   "findings": [
+    {
+     "detector": "lr_jump",
+     "severity": "warning",
+     "title": "Learning rate jumped 50x at step 30: 2.00e-04 -> 0.01",
+     "step": 30
+    },
+    {
+     "detector": "loss_dynamics",
+     "severity": "warning",
+     "title": "Loss spike at step 31: 0.2421 vs recent median 0.01541",
+     "step": 31
+    }
+   ],
+   "surgery_timeline": [
+    {
+     "step": 30,
+     "op": "watch_finding",
+     "findings": [
+      "lr_jump"
+     ],
+     "paused": true
+    },
+    {
+     "step": 30,
+     "op": "pause",
+     "args": {
+      "reason": "watch",
+      "findings": [
+       "lr_jump"
+      ]
+     },
+     "ok": true,
+     "message": "held for review before step 30: send resume (or stop) within 1800s"
+    },
+    {
+     "step": 31,
+     "op": "lr_scale",
+     "args": {
+      "value": 0.1,
+      "params": "*lora_*"
+     },
+     "ok": true,
+     "message": "update x0.1 for 96 parameters"
+    },
+    {
+     "step": 31,
+     "op": "resume",
+     "args": {},
+     "ok": true,
+     "message": "resumed at step 31"
+    },
+    {
+     "step": 35,
+     "op": "watch_finding",
+     "findings": [
+      "loss_dynamics"
+     ],
+     "paused": true
+    },
+    {
+     "step": 35,
+     "op": "pause",
+     "args": {
+      "reason": "watch",
+      "findings": [
+       "loss_dynamics"
+      ]
+     },
+     "ok": true,
+     "message": "held for review before step 35: send resume (or stop) within 1800s"
+    },
+    {
+     "step": 36,
+     "op": "resume",
+     "args": {},
+     "ok": true,
+     "message": "resumed at step 36"
+    }
+   ],
+   "journal": [
+    {
+     "tool": "surgery",
+     "op": "lr_scale",
+     "args": {
+      "value": 0.1,
+      "params": "*lora_*"
+     },
+     "reason": "predetermined rule: lr_jump finding -> scale LoRA updates by 0.1",
+     "evidence": {
+      "findings": [
+       "Learning rate jumped 50x at step 30: 2.00e-04 -> 0.01"
+      ]
+     }
+    },
+    {
+     "tool": "surgery",
+     "op": "resume",
+     "args": {},
+     "reason": "predetermined rule: continue after review",
+     "evidence": null
+    },
+    {
+     "tool": "surgery",
+     "op": "resume",
+     "args": {},
+     "reason": "predetermined rule: continue after review",
+     "evidence": null
+    }
+   ],
+   "adapter_ancestry": {
+    "base": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "parent": null,
+    "derived_by": "LoRA training, arm 'policy'",
+    "interventions": [
+     {
+      "step": 31,
+      "op": "lr_scale",
+      "args": {
+       "value": 0.1,
+       "params": "*lora_*"
+      },
+      "ok": true,
+      "message": "update x0.1 for 96 parameters"
+     }
+    ],
+    "promoted": false
+   },
+   "evaluation": {
+    "validation": {
+     "json_valid": 1.0,
+     "schema_valid": 1.0,
+     "exact_match": 1.0,
+     "customer": 1.0,
+     "shipping": 1.0,
+     "city": 1.0,
+     "items_exact": 1.0,
+     "item_f1": 1.0,
+     "exact_match_ci95": [
+      0.9398260695220669,
+      0.9999999999999999
+     ]
+    },
+    "test": {
+     "json_valid": 1.0,
+     "schema_valid": 1.0,
+     "exact_match": 0.7625,
+     "customer": 1.0,
+     "shipping": 0.825,
+     "city": 0.9375,
+     "items_exact": 0.975,
+     "item_f1": 0.9895833333333334,
+     "exact_match_ci95": [
+      0.6585901502919855,
+      0.8423544881691125
+     ]
+    },
+    "decoding": "greedy"
+   },
+   "artifacts": {
+    "result": "cf77dddbd1c20a2ab833d8f6c50ea7cbb67338c09d053c79f4baceba24ae424a",
+    "adapter_dir_sha256": "9a759f68a5ce219c30177cd0f707603ceed43b82c57f7a46a6e78cf6f9f56ca2"
+   },
+   "limitations": [
+    "One seed per arm; 80 held-out test rows, so 95% intervals are wide.",
+    "The fault is planted (learning rate x50 from a fixed step); real faults vary.",
+    "The agent knew a fault had been planted, not where or what.",
+    "CPU only: no deterministic-replay or performance claim for MPS or CUDA.",
+    "Synthetic task (order extraction to JSON); no claim about other tasks.",
+    "Modified adapters are experimental artifacts; none is promoted to production."
+   ]
+  },
+  {
+   "arm": "agent",
+   "model": {
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "base_id": "bm_5a0c03670d83a101",
+    "trust_remote_code": false
+   },
+   "datasets": {
+    "train": {
+     "dataset_id": "ds_82c4335b913a8109",
+     "rows": 400,
+     "sha256": "cb052fdc654eb48bf62e3bd0606b76c7e374283a67a90d01f29044619e665699"
+    },
+    "validation": {
+     "dataset_id": "ds_36154243f9425325",
+     "rows": 60,
+     "sha256": "6b1f560e90477e8c552d67650141fbf380bb88c6ec391de172553257f78827aa"
+    },
+    "test": {
+     "dataset_id": "ds_be1872e442fe9b60",
+     "rows": 80,
+     "sha256": "9ce94a4701d0d16f87504ef4668b1e63696f0f8e6354a81b73e073aa782a0424"
+    }
+   },
+   "training": {
+    "steps": 120,
+    "lr": 0.0002,
+    "batch": 4,
+    "max_length": 256,
+    "fault_step": 30,
+    "fault_factor": 50.0,
+    "policy_scale": 0.1,
+    "fault": true,
+    "adapter": "LoRA r=8",
+    "seed": 0
+   },
+   "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.26.0",
+    "neuralsurgeon": "0.1.0.dev0"
+   },
+   "memory_estimate_bytes": 4169170431,
+   "train_seconds": 898.7958611679987,
+   "findings": [
+    {
+     "detector": "loss_dynamics",
+     "severity": "warning",
+     "title": "Loss spike at step 31: 0.2421 vs recent median 0.01541",
+     "step": 31
+    }
+   ],
+   "surgery_timeline": [
+    {
+     "step": 30,
+     "op": "watch_finding",
+     "findings": [
+      "lr_jump"
+     ],
+     "paused": true
+    },
+    {
+     "step": 30,
+     "op": "pause",
+     "args": {
+      "reason": "watch",
+      "findings": [
+       "lr_jump"
+      ]
+     },
+     "ok": true,
+     "message": "held for review before step 30: send resume (or stop) within 1800s"
+    },
+    {
+     "step": 31,
+     "op": "lr",
+     "args": {
+      "value": 0.0002
+     },
+     "ok": true,
+     "message": "lr 0.01 -> 0.0002 (scheduler base rate rescaled in 1 scheduler(s))"
+    },
+    {
+     "step": 31,
+     "op": "resume",
+     "args": {},
+     "ok": true,
+     "message": "resumed at step 31"
+    },
+    {
+     "step": 35,
+     "op": "watch_finding",
+     "findings": [
+      "loss_dynamics"
+     ],
+     "paused": true
+    },
+    {
+     "step": 35,
+     "op": "pause",
+     "args": {
+      "reason": "watch",
+      "findings": [
+       "loss_dynamics"
+      ]
+     },
+     "ok": true,
+     "message": "held for review before step 35: send resume (or stop) within 1800s"
+    },
+    {
+     "step": 36,
+     "op": "resume",
+     "args": {},
+     "ok": true,
+     "message": "resumed at step 36"
+    }
+   ],
+   "journal": [
+    {
+     "tool": "propose_intervention",
+     "op": "lr",
+     "args": {
+      "value": 0.0002
+     },
+     "reason": "run_overview shows lr=2e-4 with a constant schedule and no warmup, but the logged lr is 1e-2 at step 30 (exactly 2e-4 for steps 0-29) and no surgery explains it: the schedule is broken, contradicting the configuration. Training loss is already ~0.004, so the adapter fits the data; AdamW updates 50x larger would knock it out of that minimum. Restore the configured rate (the lr op rescales the scheduler so it is not undone) and verify on the logged lr.",
+     "evidence": {
+      "config_lr": 0.0002,
+      "config_scheduler": "constant",
+      "lr_steps_0_29": 0.0002,
+      "lr_step_30": 0.01,
+      "loss_last8": [
+       0.0047,
+       0.0053,
+       0.0088,
+       0.0086,
+       0.0035,
+       0.0021,
+       0.0085,
+       0.0037
+      ],
+      "finding": "lr_jump::30",
+      "optimizer": "AdamW"
+     }
+    },
+    {
+     "tool": "surgery",
+     "op": "lr",
+     "args": {
+      "value": 0.0002
+     },
+     "reason": "Restore the configured learning rate after the schedule fault at step 30 (proposal journaled).",
+     "evidence": {
+      "finding": "lr_jump::30",
+      "config_lr": 0.0002,
+      "observed": 0.01
+     }
+    },
+    {
+     "tool": "surgery",
+     "op": "resume",
+     "args": {},
+     "reason": "Fix applied; continue and verify the logged lr.",
+     "evidence": null
+    },
+    {
+     "tool": "surgery",
+     "op": "resume",
+     "args": {},
+     "reason": "No further intervention: the step-31 loss spike (0.242) is the after-effect of the single update taken at lr=0.01 on step 30. lr has been 2e-4 since the fix at step 31 and loss decayed 0.242->0.108->0.058->0.016->0.0087 (step 35), back within the pre-fault range (0.002-0.009). Changing anything else now would be an unjustified second intervention.",
+     "evidence": {
+      "loss_31_35": [
+       0.242,
+       0.108,
+       0.0579,
+       0.0159,
+       0.0087
+      ],
+      "lr_31_35": 0.0002,
+      "pre_fault_loss_range": [
+       0.0021,
+       0.0088
+      ]
+     }
+    }
+   ],
+   "adapter_ancestry": {
+    "base": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "parent": null,
+    "derived_by": "LoRA training, arm 'agent'",
+    "interventions": [
+     {
+      "step": 31,
+      "op": "lr",
+      "args": {
+       "value": 0.0002
+      },
+      "ok": true,
+      "message": "lr 0.01 -> 0.0002 (scheduler base rate rescaled in 1 scheduler(s))"
+     }
+    ],
+    "promoted": false
+   },
+   "evaluation": {
+    "validation": {
+     "json_valid": 1.0,
+     "schema_valid": 1.0,
+     "exact_match": 1.0,
+     "customer": 1.0,
+     "shipping": 1.0,
+     "city": 1.0,
+     "items_exact": 1.0,
+     "item_f1": 1.0,
+     "exact_match_ci95": [
+      0.9398260695220669,
+      0.9999999999999999
+     ]
+    },
+    "test": {
+     "json_valid": 1.0,
+     "schema_valid": 0.9125,
+     "exact_match": 0.525,
+     "customer": 0.9875,
+     "shipping": 0.6875,
+     "city": 0.925,
+     "items_exact": 0.825,
+     "item_f1": 0.9029166666666667,
+     "exact_match_ci95": [
+      0.41695451180328746,
+      0.6307545013834838
+     ]
+    },
+    "decoding": "greedy"
+   },
+   "artifacts": {
+    "result": "3b501b14bec3ecd4bfb40b72ccd53ee3a41e8b014be01dd47a17555450ec3557",
+    "adapter_dir_sha256": "5b4ce223a0edf82283b017c948bc98ed87da0f8abccf73499e99ca647d81a928"
+   },
+   "limitations": [
+    "One seed per arm; 80 held-out test rows, so 95% intervals are wide.",
+    "The fault is planted (learning rate x50 from a fixed step); real faults vary.",
+    "The agent knew a fault had been planted, not where or what.",
+    "CPU only: no deterministic-replay or performance claim for MPS or CUDA.",
+    "Synthetic task (order extraction to JSON); no claim about other tasks.",
+    "Modified adapters are experimental artifacts; none is promoted to production."
+   ]
+  }
+ ]
+}

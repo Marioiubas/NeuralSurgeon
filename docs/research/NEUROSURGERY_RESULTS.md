@@ -6,6 +6,14 @@ held-out samples) are in [`benchmarks/open_models/neurosurgery/`](../../benchmar
 Numbers below are from one seed unless stated; they demonstrate the mechanism
 and are not effect-size estimates.
 
+Each result directory also holds `intelligenceos.json` (per-arm display records:
+model and revision, dataset digests, configuration, environment, findings,
+surgery timeline, adapter ancestry, evaluation, artifact digests, limitations),
+`computemesh_jobs.json` (one pinned job per arm) and `codeproof_contract.json`
+(the evaluation contract, the success rule and its evidence), written by
+`experiments/neurosurgery/integrations.py`. Their schemas are this project's own
+(version 1); the formats the three systems accept were not available here.
+
 ## Experiment A: live learning-rate surgery, SmolLM2-135M-Instruct
 
 Linux, 4 CPU cores, fp32, revision `12fd25f7`. LoRA r=8, AdamW, constant LR 2e-4,

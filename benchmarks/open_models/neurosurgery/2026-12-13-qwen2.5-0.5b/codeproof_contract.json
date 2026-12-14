@@ -1,0 +1,150 @@
+{
+ "schema": "neuralsurgeon.codeproof.contract/1",
+ "task": "order-extraction-json",
+ "inputs": {
+  "model": {
+   "id": "Qwen/Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "base_id": "bm_5a0c03670d83a101",
+   "trust_remote_code": false
+  },
+  "datasets": {
+   "train": {
+    "dataset_id": "ds_82c4335b913a8109",
+    "rows": 400,
+    "sha256": "cb052fdc654eb48bf62e3bd0606b76c7e374283a67a90d01f29044619e665699"
+   },
+   "validation": {
+    "dataset_id": "ds_36154243f9425325",
+    "rows": 60,
+    "sha256": "6b1f560e90477e8c552d67650141fbf380bb88c6ec391de172553257f78827aa"
+   },
+   "test": {
+    "dataset_id": "ds_be1872e442fe9b60",
+    "rows": 80,
+    "sha256": "9ce94a4701d0d16f87504ef4668b1e63696f0f8e6354a81b73e073aa782a0424"
+   }
+  },
+  "test_disjoint": {
+   "overlap_templates": 0,
+   "overlap_messages": 0,
+   "test_templates": 7
+  }
+ },
+ "procedure": {
+  "decoding": "greedy, no sampling",
+  "evaluator": "experiments/neurosurgery/evaluate.py",
+  "evaluator_sha256": "3eb0dbfd2b129bdb82364532fb2720b86f7b9825e7eb8bec5b9d2cb265ceec79",
+  "metrics": [
+   "json_valid",
+   "schema_valid",
+   "exact_match",
+   "customer",
+   "shipping",
+   "city",
+   "items_exact",
+   "item_f1"
+  ],
+  "interval": "Wilson 95% on exact_match"
+ },
+ "rule": "agent passes if its test exact match is above the faulty control's with non-overlapping 95% intervals; where they overlap, if its final validation loss is lower",
+ "evidence": {
+  "arms": {
+   "baseline": {
+    "json_valid": 0.9875,
+    "schema_valid": 0.8625,
+    "exact_match": 0.0,
+    "customer": 0.975,
+    "shipping": 0.55,
+    "city": 0.2375,
+    "items_exact": 0.3125,
+    "item_f1": 0.6183333333333334,
+    "exact_match_ci95": [
+     0.0,
+     0.0458197362645751
+    ]
+   },
+   "healthy": {
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.4375,
+    "customer": 1.0,
+    "shipping": 0.6375,
+    "city": 0.85,
+    "items_exact": 0.8625,
+    "item_f1": 0.9333333333333333,
+    "exact_match_ci95": [
+     0.3341368457196415,
+     0.5465906213134304
+    ]
+   },
+   "faulty": {
+    "json_valid": 0.0,
+    "schema_valid": 0.0,
+    "exact_match": 0.0,
+    "customer": 0.0,
+    "shipping": 0.0,
+    "city": 0.0,
+    "items_exact": 0.0,
+    "item_f1": 0.0,
+    "exact_match_ci95": [
+     0.0,
+     0.0458197362645751
+    ]
+   },
+   "policy": {
+    "json_valid": 1.0,
+    "schema_valid": 1.0,
+    "exact_match": 0.7625,
+    "customer": 1.0,
+    "shipping": 0.825,
+    "city": 0.9375,
+    "items_exact": 0.975,
+    "item_f1": 0.9895833333333334,
+    "exact_match_ci95": [
+     0.6585901502919855,
+     0.8423544881691125
+    ]
+   },
+   "agent": {
+    "json_valid": 1.0,
+    "schema_valid": 0.9125,
+    "exact_match": 0.525,
+    "customer": 0.9875,
+    "shipping": 0.6875,
+    "city": 0.925,
+    "items_exact": 0.825,
+    "item_f1": 0.9029166666666667,
+    "exact_match_ci95": [
+     0.41695451180328746,
+     0.6307545013834838
+    ]
+   }
+  },
+  "verdict": {
+   "verdict": "success",
+   "basis": "test exact match intervals do not overlap",
+   "agent_ci95": [
+    0.41695451180328746,
+    0.6307545013834838
+   ],
+   "control_ci95": [
+    0.0,
+    0.0458197362645751
+   ]
+  },
+  "files_sha256": {
+   "agent.json": "3b501b14bec3ecd4bfb40b72ccd53ee3a41e8b014be01dd47a17555450ec3557",
+   "agent_journal.jsonl": "c5157618da47a83ab5e9e87487e3e773cf3ddd46bfef690ec8761894fcc9dab4",
+   "baseline.json": "53c0ad9dded6b8eb7e15d987d6ea06eb4d739d4601642a7833594b6994fd613c",
+   "curves.svg": "e785ab6f380212b10e87bfdd4c3e48b0bcf1c42cdef4627d1785843bbf5687c8",
+   "dataset_manifest.json": "a7d446ed9d52b711ab07f9a8a62edc7e24ffe573d3d3dbb46571cad4a09d8ca2",
+   "faulty.json": "059b01e718a5d5edcec9732b2f83738525ed8f3fc373ce15df2f7070a9ad5a3a",
+   "healthy.json": "1484b5e71e3648581e76755c4450f68a44667179f5563b176c80719ae036b952",
+   "policy.json": "cf77dddbd1c20a2ab833d8f6c50ea7cbb67338c09d053c79f4baceba24ae424a",
+   "policy_journal.jsonl": "d44674abe10811cb9aaedc00b64ea6552543bb75ee6e9aa71fb69947f47bf619",
+   "summary.json": "1dc414f07a245080b9b21185b7b802430ff5418c36013612e9f352af04b23c81",
+   "summary.md": "3f75a840d0eeb84e7d494d448a6ab7e71385d6580788871b1e2e8edc3f37b243"
+  }
+ }
+}

@@ -1,0 +1,669 @@
+{
+ "schema": "neuralsurgeon.intelligenceos.experiment/1",
+ "experiment": "A: live learning-rate surgery",
+ "status": "success",
+ "success_rule": {
+  "verdict": "success",
+  "basis": "test exact match intervals do not overlap",
+  "agent_ci95": [
+   0.13712274217035494,
+   0.3142236061817758
+  ],
+  "control_ci95": [
+   0.002209918618306224,
+   0.06746432423965451
+  ]
+ },
+ "arms": [
+  {
+   "arm": "baseline",
+   "model": {
+    "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "base_id": "bm_404b974c12c74a53",
+    "trust_remote_code": false
+   },
+   "datasets": {
+    "train": {
+     "dataset_id": "ds_82c4335b913a8109",
+     "rows": 400,
+     "sha256": "cb052fdc654eb48bf62e3bd0606b76c7e374283a67a90d01f29044619e665699"
+    },
+    "validation": {
+     "dataset_id": "ds_36154243f9425325",
+     "rows": 60,
+     "sha256": "6b1f560e90477e8c552d67650141fbf380bb88c6ec391de172553257f78827aa"
+    },
+    "test": {
+     "dataset_id": "ds_be1872e442fe9b60",
+     "rows": 80,
+     "sha256": "9ce94a4701d0d16f87504ef4668b1e63696f0f8e6354a81b73e073aa782a0424"
+    }
+   },
+   "training": null,
+   "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.26.0",
+    "neuralsurgeon": "0.1.0.dev0"
+   },
+   "memory_estimate_bytes": null,
+   "train_seconds": null,
+   "findings": [],
+   "surgery_timeline": [],
+   "journal": [],
+   "adapter_ancestry": null,
+   "evaluation": {
+    "validation": {
+     "json_valid": 0.016666666666666666,
+     "schema_valid": 0.0,
+     "exact_match": 0.0,
+     "customer": 0.016666666666666666,
+     "shipping": 0.0,
+     "city": 0.0,
+     "items_exact": 0.0,
+     "item_f1": 0.0,
+     "exact_match_ci95": [
+      0.0,
+      0.06017393047793289
+     ]
+    },
+    "test": {
+     "json_valid": 0.05,
+     "schema_valid": 0.0,
+     "exact_match": 0.0,
+     "customer": 0.05,
+     "shipping": 0.0,
+     "city": 0.0,
+     "items_exact": 0.0,
+     "item_f1": 0.01,
+     "exact_match_ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    },
+    "decoding": "greedy"
+   },
+   "artifacts": {
+    "result": "3e04a53195f9c57b0daf59a90eb7c09c3a23eb953c2c1c2eac84ca8363b670e3",
+    "adapter_dir_sha256": null
+   },
+   "limitations": [
+    "One seed per arm; 80 held-out test rows, so 95% intervals are wide.",
+    "The fault is planted (learning rate x50 from a fixed step); real faults vary.",
+    "The agent knew a fault had been planted, not where or what.",
+    "CPU only: no deterministic-replay or performance claim for MPS or CUDA.",
+    "Synthetic task (order extraction to JSON); no claim about other tasks.",
+    "Modified adapters are experimental artifacts; none is promoted to production."
+   ]
+  },
+  {
+   "arm": "healthy",
+   "model": {
+    "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "base_id": "bm_404b974c12c74a53",
+    "trust_remote_code": false
+   },
+   "datasets": {
+    "train": {
+     "dataset_id": "ds_82c4335b913a8109",
+     "rows": 400,
+     "sha256": "cb052fdc654eb48bf62e3bd0606b76c7e374283a67a90d01f29044619e665699"
+    },
+    "validation": {
+     "dataset_id": "ds_36154243f9425325",
+     "rows": 60,
+     "sha256": "6b1f560e90477e8c552d67650141fbf380bb88c6ec391de172553257f78827aa"
+    },
+    "test": {
+     "dataset_id": "ds_be1872e442fe9b60",
+     "rows": 80,
+     "sha256": "9ce94a4701d0d16f87504ef4668b1e63696f0f8e6354a81b73e073aa782a0424"
+    }
+   },
+   "training": {
+    "steps": 120,
+    "lr": 0.0002,
+    "batch": 4,
+    "max_length": 256,
+    "fault_step": 30,
+    "fault_factor": 50.0,
+    "policy_scale": 0.1,
+    "fault": false,
+    "adapter": "LoRA r=8",
+    "seed": 0
+   },
+   "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.26.0",
+    "neuralsurgeon": "0.1.0.dev0"
+   },
+   "memory_estimate_bytes": 2114207334,
+   "train_seconds": 281.998444418,
+   "findings": [],
+   "surgery_timeline": [],
+   "journal": [],
+   "adapter_ancestry": {
+    "base": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "parent": null,
+    "derived_by": "LoRA training, arm 'healthy'",
+    "interventions": [],
+    "promoted": false
+   },
+   "evaluation": {
+    "validation": {
+     "json_valid": 1.0,
+     "schema_valid": 0.9833333333333333,
+     "exact_match": 0.8833333333333333,
+     "customer": 1.0,
+     "shipping": 0.9333333333333333,
+     "city": 0.9833333333333333,
+     "items_exact": 0.9333333333333333,
+     "item_f1": 0.961111111111111,
+     "exact_match_ci95": [
+      0.7782097940014187,
+      0.9423235259654995
+     ]
+    },
+    "test": {
+     "json_valid": 0.9875,
+     "schema_valid": 0.95,
+     "exact_match": 0.2125,
+     "customer": 0.9,
+     "shipping": 0.325,
+     "city": 0.8875,
+     "items_exact": 0.675,
+     "item_f1": 0.8058333333333334,
+     "exact_match_ci95": [
+      0.13712274217035494,
+      0.3142236061817758
+     ]
+    },
+    "decoding": "greedy"
+   },
+   "artifacts": {
+    "result": "69f69dc4937ad4c2f6f0e909a65139887a553c35ebb0d77d4262b2d907cce755",
+    "adapter_dir_sha256": "2877b865f9e47006fe646382043b41244163a23605671379d4120bedba265c75"
+   },
+   "limitations": [
+    "One seed per arm; 80 held-out test rows, so 95% intervals are wide.",
+    "The fault is planted (learning rate x50 from a fixed step); real faults vary.",
+    "The agent knew a fault had been planted, not where or what.",
+    "CPU only: no deterministic-replay or performance claim for MPS or CUDA.",
+    "Synthetic task (order extraction to JSON); no claim about other tasks.",
+    "Modified adapters are experimental artifacts; none is promoted to production."
+   ]
+  },
+  {
+   "arm": "faulty",
+   "model": {
+    "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "base_id": "bm_404b974c12c74a53",
+    "trust_remote_code": false
+   },
+   "datasets": {
+    "train": {
+     "dataset_id": "ds_82c4335b913a8109",
+     "rows": 400,
+     "sha256": "cb052fdc654eb48bf62e3bd0606b76c7e374283a67a90d01f29044619e665699"
+    },
+    "validation": {
+     "dataset_id": "ds_36154243f9425325",
+     "rows": 60,
+     "sha256": "6b1f560e90477e8c552d67650141fbf380bb88c6ec391de172553257f78827aa"
+    },
+    "test": {
+     "dataset_id": "ds_be1872e442fe9b60",
+     "rows": 80,
+     "sha256": "9ce94a4701d0d16f87504ef4668b1e63696f0f8e6354a81b73e073aa782a0424"
+    }
+   },
+   "training": {
+    "steps": 120,
+    "lr": 0.0002,
+    "batch": 4,
+    "max_length": 256,
+    "fault_step": 30,
+    "fault_factor": 50.0,
+    "policy_scale": 0.1,
+    "fault": true,
+    "adapter": "LoRA r=8",
+    "seed": 0
+   },
+   "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.26.0",
+    "neuralsurgeon": "0.1.0.dev0"
+   },
+   "memory_estimate_bytes": 2114207334,
+   "train_seconds": 294.99261288699995,
+   "findings": [],
+   "surgery_timeline": [],
+   "journal": [],
+   "adapter_ancestry": {
+    "base": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "parent": null,
+    "derived_by": "LoRA training, arm 'faulty'",
+    "interventions": [],
+    "promoted": false
+   },
+   "evaluation": {
+    "validation": {
+     "json_valid": 1.0,
+     "schema_valid": 1.0,
+     "exact_match": 0.85,
+     "customer": 1.0,
+     "shipping": 1.0,
+     "city": 0.9333333333333333,
+     "items_exact": 0.9,
+     "item_f1": 0.9555555555555556,
+     "exact_match_ci95": [
+      0.7388517410884038,
+      0.9190265075770431
+     ]
+    },
+    "test": {
+     "json_valid": 0.9125,
+     "schema_valid": 0.9,
+     "exact_match": 0.0125,
+     "customer": 0.5375,
+     "shipping": 0.225,
+     "city": 0.275,
+     "items_exact": 0.4625,
+     "item_f1": 0.61625,
+     "exact_match_ci95": [
+      0.002209918618306224,
+      0.06746432423965451
+     ]
+    },
+    "decoding": "greedy"
+   },
+   "artifacts": {
+    "result": "637b007df5e82f2be8f889f0a5a4474e71b6d7c5cd9abab9afd1e7bfad03361c",
+    "adapter_dir_sha256": "9f1fc47cbc7cdfc90037be6702d0ac491cfa99900712bc5d3ff678bbef51f80d"
+   },
+   "limitations": [
+    "One seed per arm; 80 held-out test rows, so 95% intervals are wide.",
+    "The fault is planted (learning rate x50 from a fixed step); real faults vary.",
+    "The agent knew a fault had been planted, not where or what.",
+    "CPU only: no deterministic-replay or performance claim for MPS or CUDA.",
+    "Synthetic task (order extraction to JSON); no claim about other tasks.",
+    "Modified adapters are experimental artifacts; none is promoted to production."
+   ]
+  },
+  {
+   "arm": "policy",
+   "model": {
+    "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "base_id": "bm_404b974c12c74a53",
+    "trust_remote_code": false
+   },
+   "datasets": {
+    "train": {
+     "dataset_id": "ds_82c4335b913a8109",
+     "rows": 400,
+     "sha256": "cb052fdc654eb48bf62e3bd0606b76c7e374283a67a90d01f29044619e665699"
+    },
+    "validation": {
+     "dataset_id": "ds_36154243f9425325",
+     "rows": 60,
+     "sha256": "6b1f560e90477e8c552d67650141fbf380bb88c6ec391de172553257f78827aa"
+    },
+    "test": {
+     "dataset_id": "ds_be1872e442fe9b60",
+     "rows": 80,
+     "sha256": "9ce94a4701d0d16f87504ef4668b1e63696f0f8e6354a81b73e073aa782a0424"
+    }
+   },
+   "training": {
+    "steps": 120,
+    "lr": 0.0002,
+    "batch": 4,
+    "max_length": 256,
+    "fault_step": 30,
+    "fault_factor": 50.0,
+    "policy_scale": 0.1,
+    "fault": true,
+    "adapter": "LoRA r=8",
+    "seed": 0
+   },
+   "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.26.0",
+    "neuralsurgeon": "0.1.0.dev0"
+   },
+   "memory_estimate_bytes": 2114207334,
+   "train_seconds": 297.8920254290001,
+   "findings": [
+    {
+     "detector": "lr_jump",
+     "severity": "warning",
+     "title": "Learning rate jumped 50x at step 30: 2.00e-04 -> 0.01",
+     "step": 30
+    }
+   ],
+   "surgery_timeline": [
+    {
+     "step": 30,
+     "op": "watch_finding",
+     "findings": [
+      "lr_jump"
+     ],
+     "paused": true
+    },
+    {
+     "step": 30,
+     "op": "pause",
+     "args": {
+      "reason": "watch",
+      "findings": [
+       "lr_jump"
+      ]
+     },
+     "ok": true,
+     "message": "held for review before step 30: send resume (or stop) within 1800s"
+    },
+    {
+     "step": 31,
+     "op": "lr_scale",
+     "args": {
+      "value": 0.1,
+      "params": "*lora_*"
+     },
+     "ok": true,
+     "message": "update x0.1 for 120 parameters"
+    },
+    {
+     "step": 31,
+     "op": "resume",
+     "args": {},
+     "ok": true,
+     "message": "resumed at step 31"
+    }
+   ],
+   "journal": [
+    {
+     "tool": "surgery",
+     "op": "lr_scale",
+     "args": {
+      "value": 0.1,
+      "params": "*lora_*"
+     },
+     "reason": "predetermined rule: lr_jump finding -> scale LoRA updates by 0.1",
+     "evidence": {
+      "findings": [
+       "Learning rate jumped 50x at step 30: 2.00e-04 -> 0.01"
+      ]
+     }
+    },
+    {
+     "tool": "surgery",
+     "op": "resume",
+     "args": {},
+     "reason": "predetermined rule: continue after review",
+     "evidence": null
+    }
+   ],
+   "adapter_ancestry": {
+    "base": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "parent": null,
+    "derived_by": "LoRA training, arm 'policy'",
+    "interventions": [
+     {
+      "step": 31,
+      "op": "lr_scale",
+      "args": {
+       "value": 0.1,
+       "params": "*lora_*"
+      },
+      "ok": true,
+      "message": "update x0.1 for 120 parameters"
+     }
+    ],
+    "promoted": false
+   },
+   "evaluation": {
+    "validation": {
+     "json_valid": 1.0,
+     "schema_valid": 1.0,
+     "exact_match": 1.0,
+     "customer": 1.0,
+     "shipping": 1.0,
+     "city": 1.0,
+     "items_exact": 1.0,
+     "item_f1": 1.0,
+     "exact_match_ci95": [
+      0.9398260695220669,
+      0.9999999999999999
+     ]
+    },
+    "test": {
+     "json_valid": 1.0,
+     "schema_valid": 0.875,
+     "exact_match": 0.1625,
+     "customer": 0.9375,
+     "shipping": 0.275,
+     "city": 0.875,
+     "items_exact": 0.825,
+     "item_f1": 0.89125,
+     "exact_match_ci95": [
+      0.09749727334375492,
+      0.2584310486348333
+     ]
+    },
+    "decoding": "greedy"
+   },
+   "artifacts": {
+    "result": "d6d1feea12cebe5b2b75b1097030817c3914b04d6f4ed9c4abca4e9874ddf43f",
+    "adapter_dir_sha256": "0865346d06e311ca60fbc78480ae0745debb99ba6afcf853916e10b29eac9706"
+   },
+   "limitations": [
+    "One seed per arm; 80 held-out test rows, so 95% intervals are wide.",
+    "The fault is planted (learning rate x50 from a fixed step); real faults vary.",
+    "The agent knew a fault had been planted, not where or what.",
+    "CPU only: no deterministic-replay or performance claim for MPS or CUDA.",
+    "Synthetic task (order extraction to JSON); no claim about other tasks.",
+    "Modified adapters are experimental artifacts; none is promoted to production."
+   ]
+  },
+  {
+   "arm": "agent",
+   "model": {
+    "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "base_id": "bm_404b974c12c74a53",
+    "trust_remote_code": false
+   },
+   "datasets": {
+    "train": {
+     "dataset_id": "ds_82c4335b913a8109",
+     "rows": 400,
+     "sha256": "cb052fdc654eb48bf62e3bd0606b76c7e374283a67a90d01f29044619e665699"
+    },
+    "validation": {
+     "dataset_id": "ds_36154243f9425325",
+     "rows": 60,
+     "sha256": "6b1f560e90477e8c552d67650141fbf380bb88c6ec391de172553257f78827aa"
+    },
+    "test": {
+     "dataset_id": "ds_be1872e442fe9b60",
+     "rows": 80,
+     "sha256": "9ce94a4701d0d16f87504ef4668b1e63696f0f8e6354a81b73e073aa782a0424"
+    }
+   },
+   "training": {
+    "steps": 120,
+    "lr": 0.0002,
+    "batch": 4,
+    "max_length": 256,
+    "fault_step": 30,
+    "fault_factor": 50.0,
+    "policy_scale": 0.1,
+    "fault": true,
+    "adapter": "LoRA r=8",
+    "seed": 0
+   },
+   "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.26.0",
+    "neuralsurgeon": "0.1.0.dev0"
+   },
+   "memory_estimate_bytes": 2114207334,
+   "train_seconds": 496.81639465399985,
+   "findings": [],
+   "surgery_timeline": [
+    {
+     "step": 30,
+     "op": "watch_finding",
+     "findings": [
+      "lr_jump"
+     ],
+     "paused": true
+    },
+    {
+     "step": 30,
+     "op": "pause",
+     "args": {
+      "reason": "watch",
+      "findings": [
+       "lr_jump"
+      ]
+     },
+     "ok": true,
+     "message": "held for review before step 30: send resume (or stop) within 1800s"
+    },
+    {
+     "step": 31,
+     "op": "lr",
+     "args": {
+      "value": 0.0002
+     },
+     "ok": true,
+     "message": "lr 0.01 -> 0.0002 (scheduler base rate rescaled in 1 scheduler(s))"
+    },
+    {
+     "step": 31,
+     "op": "resume",
+     "args": {},
+     "ok": true,
+     "message": "resumed at step 31"
+    }
+   ],
+   "journal": [
+    {
+     "tool": "propose_intervention",
+     "op": "lr",
+     "args": {
+      "value": 0.0002
+     },
+     "reason": "Learning rate jumped 50x (2e-4 -> 1e-2) at step 30 after 30 steps steady, with no surgery event: a schedule fault upstream of the optimizer. Loss is still normal (0.160) because only one update used the bad rate. AdamW step size scales with lr, so LoRA updates are ~50x too large from here on. Restore the steady rate; the lr op also rescales the scheduler so it is not undone, and the logged lr will show whether the fix holds.",
+     "evidence": {
+      "lr_steps_0_29": 0.0002,
+      "lr_step_30": 0.01,
+      "loss_last4": [
+       0.221,
+       0.162,
+       0.183,
+       0.16
+      ],
+      "finding": "lr_jump::30",
+      "optimizer": "AdamW",
+      "surgery_events_before": 0
+     }
+    },
+    {
+     "tool": "surgery",
+     "op": "lr",
+     "args": {
+      "value": 0.0002
+     },
+     "reason": "Restore the steady learning rate after a 50x schedule fault at step 30 (proposal journaled above).",
+     "evidence": {
+      "finding": "lr_jump::30",
+      "before": 0.0002,
+      "after": 0.01
+     }
+    },
+    {
+     "tool": "surgery",
+     "op": "resume",
+     "args": {},
+     "reason": "Fix applied before step 31; continue training and watch the logged lr.",
+     "evidence": null
+    }
+   ],
+   "adapter_ancestry": {
+    "base": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "parent": null,
+    "derived_by": "LoRA training, arm 'agent'",
+    "interventions": [
+     {
+      "step": 31,
+      "op": "lr",
+      "args": {
+       "value": 0.0002
+      },
+      "ok": true,
+      "message": "lr 0.01 -> 0.0002 (scheduler base rate rescaled in 1 scheduler(s))"
+     }
+    ],
+    "promoted": false
+   },
+   "evaluation": {
+    "validation": {
+     "json_valid": 1.0,
+     "schema_valid": 0.9833333333333333,
+     "exact_match": 0.8833333333333333,
+     "customer": 1.0,
+     "shipping": 0.9333333333333333,
+     "city": 1.0,
+     "items_exact": 0.9333333333333333,
+     "item_f1": 0.95,
+     "exact_match_ci95": [
+      0.7782097940014187,
+      0.9423235259654995
+     ]
+    },
+    "test": {
+     "json_valid": 0.975,
+     "schema_valid": 0.9,
+     "exact_match": 0.2125,
+     "customer": 0.9125,
+     "shipping": 0.2875,
+     "city": 0.8625,
+     "items_exact": 0.725,
+     "item_f1": 0.8387499999999999,
+     "exact_match_ci95": [
+      0.13712274217035494,
+      0.3142236061817758
+     ]
+    },
+    "decoding": "greedy"
+   },
+   "artifacts": {
+    "result": "9657c53af46024d0f240f92843f5d75f407fcaa0a0f1fa2413aeab410d1bd7d1",
+    "adapter_dir_sha256": "950eff39244d8d8c63bfbaf59a95a9dcefd4f3992ae52114c0145ad6b504b671"
+   },
+   "limitations": [
+    "One seed per arm; 80 held-out test rows, so 95% intervals are wide.",
+    "The fault is planted (learning rate x50 from a fixed step); real faults vary.",
+    "The agent knew a fault had been planted, not where or what.",
+    "CPU only: no deterministic-replay or performance claim for MPS or CUDA.",
+    "Synthetic task (order extraction to JSON); no claim about other tasks.",
+    "Modified adapters are experimental artifacts; none is promoted to production."
+   ]
+  }
+ ]
+}
