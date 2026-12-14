@@ -228,6 +228,48 @@ the recorded data order, so they answer "what if this change had been made at
 step 31 on this exact run", not "what happens on average". Raw result:
 [`2026-12-13-smollm2-135m-counterfactual/counterfactual.json`](../../benchmarks/open_models/neurosurgery/2026-12-13-smollm2-135m-counterfactual/counterfactual.json).
 
+## Experiments B and C: gradient surgery and selective layer surgery (Replay)
+
+Same recording design as Experiment D (`counterfactual.py --arms BC`), same
+planted fault, branches from step 31 over 39 steps, one seed. The replay check
+was again exact (steps 31–40, maximum difference 0.0), and the control
+reproduced Experiment D's control to the last digit (validation loss
+0.030627652…), a second, independent confirmation that replay on CPU is
+deterministic.
+
+| branch (from step 31) | final val loss | test exact match (40 rows) | test JSON valid | test items exact |
+|---|---|---|---|---|
+| control (fault left in place) | 0.0306 | 0.0% | 87.5% | 10.0% |
+| **B** `clip_grad_norm` 0.3 | 0.138 | 0.0% | 60.0% | 7.5% |
+| **B** `clip_grad_norm` 0.1 | 0.185 | 0.0% | 45.0% | 5.0% |
+| **C** freeze adapter, layers 0–14 | 0.0338 | 10.0% | 85.0% | 37.5% |
+| **C** freeze adapter, layers 15–29 | 0.0402 | 15.0% | 95.0% | 70.0% |
+| **C** freeze adapter, all layers | not measured (failed) | – | – | – |
+
+**B: gradient surgery made things worse, and more so the tighter the clip.**
+Together with the 0.01 clip in Experiment D (loss 5.3), all three thresholds
+under the recorded 1.0 are worse than the control. Clipping rescales the gradient,
+but AdamW's update is roughly invariant to the gradient's scale, so the
+learning-rate fault passes through. The consistent direction (the tighter the clip, the worse the result) is
+measured; the mechanism behind it is not established.
+
+**C: freezing half the adapter recovered part of the held-out accuracy.**
+Freezing either half stops half of the over-large updates. Freezing the late
+half kept more structure (items exact 70%, JSON valid 95%) than freezing the early
+half. Neither matched a global fix (Experiment D: `lr_scale` 0.1 reached 20% exact match and
+72.5% items exact): when the fault is global, a local fix is a partial one.
+Which layers to freeze is not identified by any detector here; it was chosen by
+design (halves), not diagnosed.
+
+**The freeze-all branch did not run.** With every adapter parameter frozen, the
+experiment's training step has nothing to differentiate and `backward()`
+raises. Before this campaign that error aborted the whole experiment and
+discarded the other arms' results. `ns.experiment` now records the failure on that
+arm and runs the rest (defect 13, fixed). Stopping training at step 31 is a
+meaningful comparison, but this train step cannot express it; it is reported as not measured.
+
+Raw result: [`counterfactual_bc.json`](../../benchmarks/open_models/neurosurgery/2026-12-13-smollm2-135m-counterfactual/counterfactual_bc.json).
+
 ## Experiment E: inference-time activation steering
 
 Reported separately in [WEIGHT_INTERVENTION_RESEARCH.md](WEIGHT_INTERVENTION_RESEARCH.md):
@@ -255,3 +297,4 @@ Prioritized; all fixed and tested unless marked.
 | 10 | `loss_dynamics` judges spikes relative to the recent median only; once loss is near zero, a rise from 7e-4 to 0.005 counts as a spike | a false warning on the healthy Qwen arm at step 103 (logged; in a pausing arm it would have woken the reviewer) | open: add an absolute floor to the spike test |
 | 11 | MCP `get_scalar` names its argument `key`; an agent's first guesses (`name`, `scalar`) were rejected | two wasted calls; the error message lists the right signature | open (minor) |
 | 12 | Replay snapshots of a LoRA run store the whole model, frozen base weights included (519 MB per snapshot for a 135M model with 540K trainable parameters) | 7 snapshots took 3.6 GB; at 7B this would make snapshotting impractical | open: snapshot only parameters that require grad, plus a digest of the frozen base |
+| 13 | `ns.experiment` aborted on the first arm that raised (a `freeze` change that left nothing to train), discarding every other arm's result | minutes of replay compute lost per failure, and no record of which arm failed | fixed (`ArmRun.error`, `ArmSummary.failed`; the other arms still run) |

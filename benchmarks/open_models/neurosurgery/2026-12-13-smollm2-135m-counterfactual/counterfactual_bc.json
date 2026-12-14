@@ -1,0 +1,225 @@
+{
+ "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+ "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+ "settings": {
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "out": "<work>/counterfactual_bc.json",
+  "data": "<work>/data",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "runs": "<work>/runs",
+  "steps": 70,
+  "fault_step": 30,
+  "fault_factor": 50.0,
+  "lr": 0.0002,
+  "batch": 4,
+  "test_limit": 40,
+  "arms": "BC"
+ },
+ "replay_check": {
+  "status": "exact",
+  "start": 31,
+  "stop": 40,
+  "compared": 10,
+  "first_mismatch": null,
+  "max_abs_diff": 0.0
+ },
+ "start": 31,
+ "horizon": 39,
+ "notes": [
+  "one seed: no estimate of noise; differences may not hold under other randomness",
+  "short horizon (39 steps) favours arms that lower the loss quickly",
+  "freeze_all failed in 1/1 seed(s): RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn"
+ ],
+ "arms": {
+  "control": {
+   "changes": null,
+   "eval": {
+    "val_loss": 0.030627652451986037,
+    "exact_match": 0.0,
+    "json_valid": 0.875,
+    "items_exact": 0.1
+   },
+   "tail_train_loss": 0.029157411865890027,
+   "diverged_at": null,
+   "error": null
+  },
+  "clip_0.3": {
+   "changes": {
+    "clip_grad_norm": 0.3
+   },
+   "eval": {
+    "val_loss": 0.13784026125544505,
+    "exact_match": 0.0,
+    "json_valid": 0.6,
+    "items_exact": 0.075
+   },
+   "tail_train_loss": 0.11833149194717407,
+   "diverged_at": null,
+   "error": null,
+   "delta_vs_control": {
+    "mean": 0.10721260880345901,
+    "per_seed": [
+     0.10721260880345901
+    ],
+    "better_in": 0,
+    "worse_in": 1,
+    "of": 1,
+    "failed": 0
+   }
+  },
+  "clip_0.1": {
+   "changes": {
+    "clip_grad_norm": 0.1
+   },
+   "eval": {
+    "val_loss": 0.18474994017991955,
+    "exact_match": 0.0,
+    "json_valid": 0.45,
+    "items_exact": 0.05
+   },
+   "tail_train_loss": 0.12774510383605958,
+   "diverged_at": null,
+   "error": null,
+   "delta_vs_control": {
+    "mean": 0.15412228772793352,
+    "per_seed": [
+     0.15412228772793352
+    ],
+    "better_in": 0,
+    "worse_in": 1,
+    "of": 1,
+    "failed": 0
+   }
+  },
+  "freeze_early_half": {
+   "changes": {
+    "freeze": [
+     "base_model.model.model.layers.0",
+     "base_model.model.model.layers.1",
+     "base_model.model.model.layers.2",
+     "base_model.model.model.layers.3",
+     "base_model.model.model.layers.4",
+     "base_model.model.model.layers.5",
+     "base_model.model.model.layers.6",
+     "base_model.model.model.layers.7",
+     "base_model.model.model.layers.8",
+     "base_model.model.model.layers.9",
+     "base_model.model.model.layers.10",
+     "base_model.model.model.layers.11",
+     "base_model.model.model.layers.12",
+     "base_model.model.model.layers.13",
+     "base_model.model.model.layers.14"
+    ]
+   },
+   "eval": {
+    "val_loss": 0.033800480203538,
+    "exact_match": 0.1,
+    "json_valid": 0.85,
+    "items_exact": 0.375
+   },
+   "tail_train_loss": 0.06003488339483738,
+   "diverged_at": null,
+   "error": null,
+   "delta_vs_control": {
+    "mean": 0.0031728277515519626,
+    "per_seed": [
+     0.0031728277515519626
+    ],
+    "better_in": 0,
+    "worse_in": 1,
+    "of": 1,
+    "failed": 0
+   }
+  },
+  "freeze_late_half": {
+   "changes": {
+    "freeze": [
+     "base_model.model.model.layers.15",
+     "base_model.model.model.layers.16",
+     "base_model.model.model.layers.17",
+     "base_model.model.model.layers.18",
+     "base_model.model.model.layers.19",
+     "base_model.model.model.layers.20",
+     "base_model.model.model.layers.21",
+     "base_model.model.model.layers.22",
+     "base_model.model.model.layers.23",
+     "base_model.model.model.layers.24",
+     "base_model.model.model.layers.25",
+     "base_model.model.model.layers.26",
+     "base_model.model.model.layers.27",
+     "base_model.model.model.layers.28",
+     "base_model.model.model.layers.29"
+    ]
+   },
+   "eval": {
+    "val_loss": 0.040231518259985964,
+    "exact_match": 0.15,
+    "json_valid": 0.95,
+    "items_exact": 0.7
+   },
+   "tail_train_loss": 0.04621060118079186,
+   "diverged_at": null,
+   "error": null,
+   "delta_vs_control": {
+    "mean": 0.009603865807999927,
+    "per_seed": [
+     0.009603865807999927
+    ],
+    "better_in": 0,
+    "worse_in": 1,
+    "of": 1,
+    "failed": 0
+   }
+  },
+  "freeze_all": {
+   "changes": {
+    "freeze": [
+     "base_model.model.model.layers.0",
+     "base_model.model.model.layers.1",
+     "base_model.model.model.layers.2",
+     "base_model.model.model.layers.3",
+     "base_model.model.model.layers.4",
+     "base_model.model.model.layers.5",
+     "base_model.model.model.layers.6",
+     "base_model.model.model.layers.7",
+     "base_model.model.model.layers.8",
+     "base_model.model.model.layers.9",
+     "base_model.model.model.layers.10",
+     "base_model.model.model.layers.11",
+     "base_model.model.model.layers.12",
+     "base_model.model.model.layers.13",
+     "base_model.model.model.layers.14",
+     "base_model.model.model.layers.15",
+     "base_model.model.model.layers.16",
+     "base_model.model.model.layers.17",
+     "base_model.model.model.layers.18",
+     "base_model.model.model.layers.19",
+     "base_model.model.model.layers.20",
+     "base_model.model.model.layers.21",
+     "base_model.model.model.layers.22",
+     "base_model.model.model.layers.23",
+     "base_model.model.model.layers.24",
+     "base_model.model.model.layers.25",
+     "base_model.model.model.layers.26",
+     "base_model.model.model.layers.27",
+     "base_model.model.model.layers.28",
+     "base_model.model.model.layers.29"
+    ]
+   },
+   "eval": null,
+   "tail_train_loss": 0.0,
+   "diverged_at": null,
+   "error": "RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn",
+   "delta_vs_control": {
+    "mean": NaN,
+    "per_seed": [],
+    "better_in": 0,
+    "worse_in": 0,
+    "of": 0,
+    "failed": 1
+   }
+  }
+ },
+ "record_seconds": 92.07193398475647,
+ "experiment_seconds": 411.3311038017273
+}
