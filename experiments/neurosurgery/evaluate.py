@@ -21,6 +21,8 @@ import time
 from pathlib import Path
 from typing import Any
 
+from neuralsurgeon.store import json_safe
+
 FIELDS = ("customer", "items", "shipping", "city")
 
 
@@ -154,7 +156,7 @@ def main() -> None:
     model, tok, dev = load(a.model, a.adapter, a.revision, a.device)
     res = evaluate(model, tok, dev, read_rows(a.split, a.limit), a.batch)
     res.update(model=a.model, revision=a.revision, adapter=a.adapter, split=a.split, device=str(dev))
-    Path(a.out).write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+    Path(a.out).write_text(json.dumps(json_safe(res), indent=1, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in res.items() if k != "samples"}, indent=1))
 
 

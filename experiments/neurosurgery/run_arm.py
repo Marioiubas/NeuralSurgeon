@@ -31,7 +31,7 @@ import evaluate as ev
 
 import neuralsurgeon as ns
 from neuralsurgeon.mcp import SurgeryPolicy, Tools
-from neuralsurgeon.store import Run
+from neuralsurgeon.store import Run, json_safe
 
 HERE = Path(__file__).resolve().parent
 TRIGGERS = {"loss_dynamics", "exploding_gradients", "nonfinite", "lr_jump"}
@@ -196,7 +196,9 @@ def main() -> None:
         result[f"eval_{split}"] = r
         print(split, json.dumps(r["metrics"]))
     result["seconds"] = time.time() - t0
-    (out / f"{name}.json").write_text(json.dumps(result, indent=1, default=str) + "\n", encoding="utf-8")
+    (out / f"{name}.json").write_text(
+        json.dumps(json_safe(result), indent=1, default=str, allow_nan=False) + "\n", encoding="utf-8"
+    )
     print(f"wrote {out / (name + '.json')}")
 
 

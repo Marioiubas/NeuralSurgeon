@@ -30,7 +30,7 @@ For loops with no optimizer, call ``session.step()`` yourself.
 ### `class ns.Session`
 
 ```python
-ns.Session(model: 'nn.Module', optimizer: 'torch.optim.Optimizer | Iterable[torch.optim.Optimizer] | None' = None, *, run: 'str | None' = None, runs_dir: 'str | os.PathLike | None' = None, profile: 'str' = 'standard', stats_every: 'int | None' = None, capture: 'Iterable[str] | None' = None, hist_every: 'int | None' = None, weight_every: 'int | None' = None, update_every: 'int | None' = None, flush_every: 'int' = 200, max_steps: 'int | None' = None, start_step: 'int' = 0, meta: 'dict | None' = None, halt_on_nonfinite: 'bool' = False, exact_nonfinite: 'bool | None' = None, analyze: 'bool' = True, verbose: 'bool' = True, config: 'dict | None' = None, blackbox_steps: 'int' = 4, snapshot_every: 'int | None' = None, keep_snapshots: 'int' = 3, control: 'bool' = True, stop_raises: 'bool' = True, state: 'dict | None' = None, expect: 'Iterable[str]' = (), memory_every: 'int | None' = None, watch: 'dict | None' = None)
+ns.Session(model: 'nn.Module', optimizer: 'torch.optim.Optimizer | Iterable[torch.optim.Optimizer] | None' = None, *, run: 'str | None' = None, runs_dir: 'str | os.PathLike | None' = None, profile: 'str' = 'standard', stats_every: 'int | None' = None, capture: 'Iterable[str] | None' = None, hist_every: 'int | None' = None, weight_every: 'int | None' = None, update_every: 'int | None' = None, flush_every: 'int' = 200, max_steps: 'int | None' = None, start_step: 'int' = 0, meta: 'dict | None' = None, halt_on_nonfinite: 'bool' = False, exact_nonfinite: 'bool | None' = None, analyze: 'bool' = True, verbose: 'bool' = True, config: 'dict | None' = None, blackbox_steps: 'int' = 4, snapshot_every: 'int | None' = None, keep_snapshots: 'int' = 3, snapshot_frozen: 'str' = 'once', control: 'bool' = True, stop_raises: 'bool' = True, state: 'dict | None' = None, expect: 'Iterable[str]' = (), memory_every: 'int | None' = None, watch: 'dict | None' = None)
 ```
 
 Instruments one model (and its optimizer) and records a run.
@@ -210,6 +210,14 @@ Display label: the tensor name, with its module type when known.
 #### `.snapshots() -> 'list[int]'`
 
 Steps that have a saved snapshot, ascending.
+
+#### `.snapshot_model_state(step: 'int | None' = None, trust: 'bool' = False, snap: 'dict | None' = None) -> 'dict'`
+
+The complete model state dict of a snapshot.
+
+Snapshots of runs with frozen parameters (LoRA and other adapters) keep
+those parameters once, in ``snapshots/frozen-base.pt``, and refer to them
+by SHA-256; this merges them back in, after checking the digests.
 
 #### `.snapshot_path(step: 'int | None' = None) -> 'Path'`
 
@@ -407,7 +415,8 @@ Text table comparing every variant with the baseline.
 
 #### `.to_dict() -> 'dict'`
 
-JSON-ready dict of the experiment and its results.
+JSON-ready dict of the experiment and its results: non-finite values are
+None, and every run has a ``status`` ("ok", "diverged" or "failed").
 
 ## Checkpoint diff
 

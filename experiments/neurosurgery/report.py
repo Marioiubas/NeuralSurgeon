@@ -14,6 +14,8 @@ import json
 import math
 from pathlib import Path
 
+from neuralsurgeon.store import json_safe
+
 ORDER = ["baseline", "healthy", "faulty", "policy", "agent"]
 COLORS = {"healthy": "#2a7de1", "faulty": "#d64545", "policy": "#e0a020", "agent": "#2e9e5b"}
 METRICS = ["exact_match", "json_valid", "schema_valid", "customer", "shipping", "city", "items_exact", "item_f1"]
@@ -164,7 +166,7 @@ def main() -> None:
         "settings": meta.get("settings"),
         "arms": rows,
     }
-    (d / "summary.json").write_text(json.dumps(summary, indent=1, default=str) + "\n")
+    (d / "summary.json").write_text(json.dumps(json_safe(summary), indent=1, default=str, allow_nan=False) + "\n")
     (d / "summary.md").write_text(markdown(rows, a.title))
     (d / "curves.svg").write_text(svg({k: v for k, v in results.items() if k != "baseline"}, a.title, fault))
     print(markdown(rows, a.title))

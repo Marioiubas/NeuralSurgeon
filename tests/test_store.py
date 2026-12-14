@@ -190,3 +190,15 @@ def test_live_findings_reuse_cached_run_and_debounce(tmp_path, monkeypatch):
     monkeypatch.setattr(server.App, "LIVE_FINDINGS_EVERY", 0.0)
     app._live_findings(r2)
     assert calls == [r1, r2]
+
+
+def test_json_safe_replaces_non_finite_floats():
+    import json
+    import math
+
+    from neuralsurgeon.store import json_safe
+
+    obj = {"a": math.nan, "b": [1.0, math.inf, -math.inf], "c": (2, "x"), "d": {"e": 0.5}}
+    out = json_safe(obj)
+    assert out == {"a": None, "b": [1.0, None, None], "c": [2, "x"], "d": {"e": 0.5}}
+    json.dumps(out, allow_nan=False)

@@ -108,7 +108,7 @@ Not measured yet. [GPU_BENCHMARK.md](GPU_BENCHMARK.md) has step-by-step instruct
 - **Recording steps.** On the MLP a recording step costs about +40% (about 7.5 ms on an 18 ms step), amortized over 10 steps. Raise `stats_every` to trade resolution for less overhead.
 - **`standard` is a debugging mode.** It reduces every activation, activation gradient, gradient and parameter on every step. On small CPU models each reduction is dominated by per-op overhead, hence +40–80%.
 - **GPU is untested.** The reductions are small kernels next to large matmuls, so the relative cost may be lower; but the loss is copied to the host every step, which forces a synchronization. No GPU number may be claimed until measured.
-- **Snapshots** cost about one `torch.save` of the model and optimizer: 30–60 ms here for 2–3M parameters (about 25 MB with Adam state). Pick `snapshot_every` so that this is a small fraction of the time between snapshots.
+- **Snapshots** cost about one `torch.save` of the model and optimizer: 30–60 ms here for 2–3M parameters (about 25 MB with Adam state). Pick `snapshot_every` so that this is a small fraction of the time between snapshots. With frozen parameters (LoRA), only the trainable part is written after the first snapshot: 5.5 MB instead of 518.7 MB per snapshot for SmolLM2-135M with a rank-8 adapter, measured on Linux CPU (`benchmarks/open_models/neurosurgery/2026-12-14-snapshot-size/`).
 
 ## Skipping zero counts where nothing shows them
 

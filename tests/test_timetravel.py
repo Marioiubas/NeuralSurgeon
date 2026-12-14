@@ -1,3 +1,4 @@
+import json
 import math
 
 import pytest
@@ -162,7 +163,11 @@ def test_experiment_keeps_other_arms_when_one_raises(runs):
     assert res.delta("freeze_all")["failed"] == 1 and res.delta("freeze_all")["of"] == 0  # not compared
     assert res.best() != "freeze_all"
     assert any("freeze_all failed" in n for n in res.notes)
-    assert res.to_dict()["arms"]["freeze_all"]["runs"][0]["error"]
+    d = res.to_dict()
+    assert d["arms"]["freeze_all"]["runs"][0]["error"] and d["arms"]["freeze_all"]["runs"][0]["status"] == "failed"
+    assert d["arms"]["lr/10"]["runs"][0]["status"] == "ok"
+    assert d["arms"]["freeze_all"]["value"] is None and d["arms"]["freeze_all"]["delta"]["mean"] is None
+    json.dumps(d, allow_nan=False)  # strict JSON: no NaN for the failed arm
     assert "failed" in res.table()
     assert all(p.requires_grad for p in model.parameters())  # the freeze was undone
     r0 = rp.run(start, start, record=False)  # and the model is back at the snapshot

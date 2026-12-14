@@ -38,6 +38,7 @@ from typing import Any
 import numpy as np
 import torch
 
+from .store import json_safe
 from .timetravel import Replay, default_is_bad
 
 CONTROL = "control"
@@ -187,36 +188,40 @@ class ExperimentResult:
         return self.table()
 
     def to_dict(self) -> dict:
-        """JSON-ready dict of the experiment and its results."""
-        return {
-            "start": self.start,
-            "horizon": self.horizon,
-            "seeds": self.seeds,
-            "metric": self.metric,
-            "notes": self.notes,
-            "arms": {
-                k: {
-                    "value": a.value(),
-                    "spread": a.spread(),
-                    "diverged": a.diverged,
-                    "delta": self.delta(k) if CONTROL in self.arms and k != CONTROL else None,
-                    "runs": [
-                        {
-                            "seed": r.seed,
-                            "final": r.final,
-                            "tail": r.tail,
-                            "mean": r.mean,
-                            "eval": r.eval,
-                            "diverged_at": r.diverged_at,
-                            "error": r.error,
-                            "run": r.run_path,
-                        }
-                        for r in a.runs
-                    ],
-                }
-                for k, a in self.arms.items()
-            },
-        }
+        """JSON-ready dict of the experiment and its results: non-finite values are
+        None, and every run has a ``status`` ("ok", "diverged" or "failed")."""
+        return json_safe(
+            {
+                "start": self.start,
+                "horizon": self.horizon,
+                "seeds": self.seeds,
+                "metric": self.metric,
+                "notes": self.notes,
+                "arms": {
+                    k: {
+                        "value": a.value(),
+                        "spread": a.spread(),
+                        "diverged": a.diverged,
+                        "delta": self.delta(k) if CONTROL in self.arms and k != CONTROL else None,
+                        "runs": [
+                            {
+                                "seed": r.seed,
+                                "final": r.final,
+                                "tail": r.tail,
+                                "mean": r.mean,
+                                "eval": r.eval,
+                                "status": "failed" if r.error else "diverged" if r.diverged_at is not None else "ok",
+                                "diverged_at": r.diverged_at,
+                                "error": r.error,
+                                "run": r.run_path,
+                            }
+                            for r in a.runs
+                        ],
+                    }
+                    for k, a in self.arms.items()
+                },
+            }
+        )
 
 
 def _seeding(seed: int | None, changes):

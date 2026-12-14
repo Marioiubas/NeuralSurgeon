@@ -41,7 +41,8 @@
    },
    "tail_train_loss": 0.029157411865890027,
    "diverged_at": null,
-   "error": null
+   "error": null,
+   "status": "ok"
   },
   "clip_0.3": {
    "changes": {
@@ -65,7 +66,8 @@
     "worse_in": 1,
     "of": 1,
     "failed": 0
-   }
+   },
+   "status": "ok"
   },
   "clip_0.1": {
    "changes": {
@@ -89,7 +91,8 @@
     "worse_in": 1,
     "of": 1,
     "failed": 0
-   }
+   },
+   "status": "ok"
   },
   "freeze_early_half": {
    "changes": {
@@ -129,7 +132,8 @@
     "worse_in": 1,
     "of": 1,
     "failed": 0
-   }
+   },
+   "status": "ok"
   },
   "freeze_late_half": {
    "changes": {
@@ -169,7 +173,8 @@
     "worse_in": 1,
     "of": 1,
     "failed": 0
-   }
+   },
+   "status": "ok"
   },
   "freeze_all": {
    "changes": {
@@ -211,13 +216,14 @@
    "diverged_at": null,
    "error": "RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn",
    "delta_vs_control": {
-    "mean": NaN,
+    "mean": null,
     "per_seed": [],
     "better_in": 0,
     "worse_in": 0,
     "of": 0,
     "failed": 1
-   }
+   },
+   "status": "failed"
   }
  },
  "record_seconds": 92.07193398475647,

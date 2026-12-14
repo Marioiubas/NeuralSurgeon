@@ -21,7 +21,7 @@ import torch
 from torch import nn
 
 from . import _stats as S
-from .store import FORMAT_VERSION, RunWriter, atomic_save, capture_rng_state
+from .store import FORMAT_VERSION, FROZEN_BASE, RunWriter, atomic_save, capture_rng_state, safe_load, tensor_digest
 
 if TYPE_CHECKING:
     from .surgery import Surgeon
@@ -238,6 +238,7 @@ class Session:
         blackbox_steps: int = 4,
         snapshot_every: int | None = None,
         keep_snapshots: int = 3,
+        snapshot_frozen: str = "once",
         control: bool = True,
         stop_raises: bool = True,
         state: dict | None = None,
@@ -304,6 +305,13 @@ class Session:
         self.blackbox_steps = blackbox_steps
         self.snapshot_every = snapshot_every
         self.keep_snapshots = max(1, keep_snapshots)
+        if snapshot_frozen not in ("once", "every"):
+            raise ValueError("snapshot_frozen must be 'once' or 'every'")
+        # "once": parameters with requires_grad=False (a LoRA base model) go to
+        # snapshots/frozen-base.pt the first time and are referenced by digest after
+        self.snapshot_frozen = snapshot_frozen
+        self._frozen_seen: dict[str, tuple[int, int, str]] = {}
+        self._frozen_base_written = False
         # Black box: references to the inputs of the last few steps. Dumped to
         # disk when a NaN/Inf appears, so the bad batch can be replayed.
         self._blackbox: collections.deque = collections.deque(maxlen=max(1, blackbox_steps))
@@ -1186,12 +1194,15 @@ class Session:
         d = self.path / "snapshots"
         d.mkdir(exist_ok=True)
         f = d / f"step-{step:07d}.pt"
+        model_state, frozen_ref = self._snapshot_model_state(d)
         state = {
             "step": step,
-            "model": self.model.state_dict(),
+            "model": model_state,
             "optimizers": [o.state_dict() for o in self.optimizers],
             "rng": capture_rng_state(),
         }
+        if frozen_ref is not None:
+            state["frozen_base"] = frozen_ref
         atomic_save(state, f)
         # Schedulers and AMP scalers are usually stepped right *after*
         # optimizer.step(), which is where this runs. Their state is written
@@ -1208,6 +1219,55 @@ class Session:
         if self._writer is not None:
             self._writer.add_event(step, "snapshot", file=f"snapshots/{f.name}")
         return f
+
+    def _snapshot_model_state(self, d: Path) -> tuple[dict, dict | None]:
+        """The model state to put in a snapshot, and its reference to the frozen base.
+
+        Frozen parameters are written once to ``frozen-base.pt`` with a SHA-256
+        per tensor. Later snapshots refer to them by digest. A frozen tensor is
+        rehashed only when its storage or version counter changed, and stored in the
+        snapshot itself if its content no longer matches the base."""
+        sd = self.model.state_dict()
+        if self.snapshot_frozen != "once":
+            return sd, None
+        frozen = {p.data_ptr(): p for p in self.model.parameters() if not p.requires_grad and p.numel()}
+        if not frozen:
+            return sd, None
+        keep: dict = {}
+        refs: dict[str, str] = {}
+        new_base: dict[str, torch.Tensor] = {}
+        for k, v in sd.items():
+            p = frozen.get(v.data_ptr()) if isinstance(v, torch.Tensor) and v.numel() else None
+            if p is None:
+                keep[k] = v
+                continue
+            seen = self._frozen_seen.get(k)
+            if seen is not None and seen[:2] == (p.data_ptr(), p._version):
+                refs[k] = seen[2]
+                continue
+            digest = tensor_digest(v)
+            if seen is not None and seen[2] == digest:
+                self._frozen_seen[k] = (p.data_ptr(), p._version, digest)
+                refs[k] = digest
+            elif not self._frozen_base_written:
+                new_base[k] = v
+                self._frozen_seen[k] = (p.data_ptr(), p._version, digest)
+                refs[k] = digest
+            else:
+                keep[k] = v  # changed since the base was written, or frozen later: kept in full
+        if new_base:
+            digests = {k: refs[k] for k in new_base}
+            if (d / FROZEN_BASE).exists():  # a resumed run: never change what older snapshots refer to
+                old = safe_load(d / FROZEN_BASE)
+                for k in [k for k in new_base if k in old["digests"] and old["digests"][k] != digests[k]]:
+                    keep[k] = new_base.pop(k)
+                    refs.pop(k)
+                    self._frozen_seen.pop(k)
+                new_base = {**old["tensors"], **new_base}
+                digests = {**old["digests"], **{k: digests[k] for k in new_base if k in digests}}
+            atomic_save({"format": 1, "tensors": new_base, "digests": digests}, d / FROZEN_BASE)
+        self._frozen_base_written = True
+        return keep, ({"file": FROZEN_BASE, "digests": refs} if refs else None)
 
     def _flush_extra_state(self) -> None:
         pending = self._pending_extra

@@ -60,6 +60,9 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - Benchmark: interleaved randomized trials, medians, IQRs, paired-ratio bootstrap intervals, an MLP and a transformer, snapshot cost and disk use per step. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 - CI builds the wheel and sdist and smoke-tests the installed package.
 
+- Snapshots write frozen parameters (a LoRA base model) once, to `snapshots/frozen-base.pt` with a SHA-256 per tensor, and refer to them by digest afterwards; loading verifies the digests (`SnapshotIntegrityError`). SmolLM2-135M with a rank-8 LoRA: 518.7 MB → 5.5 MB per snapshot. `Session(snapshot_frozen="every")` keeps full snapshots. `Run.snapshot_model_state()` returns a snapshot's complete state dict; checkpoint diffs read the new format.
+- `neuralsurgeon.store.json_safe()`: replaces NaN and infinities with None so reports parse under strict JSON.
+
 ### Changed
 - `neuralsurgeon ls` and `open` on a missing or empty directory print its absolute path and where the integrations write runs (`ls` exits 1); `open` on a busy port prints one line suggesting `--port 0` instead of a traceback. The README notes SSH port forwarding.
 - CI: pushes run only on `main` and agent branches (other branches are tested through their PR), Python 3.11 joins the matrix, and ruff and mypy are installed from the `dev` extra so ruff is pinned in one place (pre-commit uses the same install).
@@ -68,6 +71,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - `frac_zero` is computed only for activations and parameter gradients, the kinds that show it. Weights, updates, Adam state and activation gradients skip the `count_nonzero` and read NaN. `standard` steps are about 8–11% faster on CPU ([docs/BENCHMARKS.md](docs/BENCHMARKS.md)).
 
 ### Fixed
+- `ExperimentResult.to_dict()` emitted `NaN` (rejected by strict JSON parsers) for the metric and delta of a failed or diverged arm. Non-finite values are now `null`, and every run carries a `status` of "ok", "diverged" or "failed".
 - `ns.experiment`: an arm that raised (for example a `freeze` change that left nothing to train, so `backward()` failed) aborted the whole experiment and discarded every other arm's result. The failure is now recorded on that arm (`ArmRun.error`, `ArmSummary.failed`, `delta()['failed']`, a note); the remaining arms still run, and the failed arm is never reported as best.
 - The `lr` surgery operation and Replay's `lr` / `lr_scale` changes were undone on the next step by a registered LR scheduler (which recomputes the rate from its base rates), while reporting success. Both now rescale the scheduler's base rates by the same ratio, and undo restores them.
 - Detectors no longer fail on a run that is still being written: statistics can reach disk before `tensors.json` names their tensor, and the `nonfinite` detector raised `IndexError`, which turned a real error into an info-level "detector failed" finding. `Run` now skips rows for tensors it cannot describe yet (`Run.undescribed_rows`).

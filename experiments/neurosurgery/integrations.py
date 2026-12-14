@@ -28,6 +28,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from neuralsurgeon.store import json_safe
+
 ARMS = ["baseline", "healthy", "faulty", "policy", "agent"]
 
 LIMITATIONS = [
@@ -38,6 +40,11 @@ LIMITATIONS = [
     "Synthetic task (order extraction to JSON); no claim about other tasks.",
     "Modified adapters are experimental artifacts; none is promoted to production.",
 ]
+
+
+def dump(obj) -> str:
+    """Strict JSON: NaN and infinities become null."""
+    return json.dumps(json_safe(obj), indent=1, allow_nan=False) + "\n"
 
 
 def sha256_file(path: Path) -> str | None:
@@ -192,7 +199,7 @@ def main() -> None:
         )
     rule = success_rule(arms["agent"], arms["faulty"]) if {"agent", "faulty"} <= arms.keys() else None
     (a.results / "intelligenceos.json").write_text(
-        json.dumps(
+        dump(
             {
                 "schema": "neuralsurgeon.intelligenceos.experiment/1",
                 "experiment": "A: live learning-rate surgery",
@@ -200,9 +207,7 @@ def main() -> None:
                 "success_rule": rule,
                 "arms": records,
             },
-            indent=1,
         )
-        + "\n"
     )
 
     s = any_arm["settings"]
@@ -256,15 +261,13 @@ def main() -> None:
             }
         )
     (a.results / "computemesh_jobs.json").write_text(
-        json.dumps(
+        dump(
             {
                 "schema": "neuralsurgeon.computemesh.jobs/1",
                 "network": "model download only (pinned revision); no other external calls",
                 "jobs": jobs,
             },
-            indent=1,
         )
-        + "\n"
     )
 
     contract = {
@@ -293,7 +296,7 @@ def main() -> None:
         ),
         "evidence": {"arms": {n: test_metrics(x) for n, x in arms.items()}, "verdict": rule, "files_sha256": files},
     }
-    (a.results / "codeproof_contract.json").write_text(json.dumps(contract, indent=1) + "\n")
+    (a.results / "codeproof_contract.json").write_text(dump(contract))
     verdict = rule["verdict"] if rule else None
     print(f"wrote intelligenceos.json, computemesh_jobs.json, codeproof_contract.json in {a.results} ({verdict})")
 

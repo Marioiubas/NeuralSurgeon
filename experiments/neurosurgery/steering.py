@@ -24,6 +24,8 @@ from pathlib import Path
 import evaluate as ev
 import torch
 
+from neuralsurgeon.store import json_safe
+
 
 def layers(model):
     m = model
@@ -141,7 +143,7 @@ def main():
                 }
             )
         )
-    Path(a.out).write_text(json.dumps(res, indent=1) + "\n")
+    Path(a.out).write_text(json.dumps(json_safe(res), indent=1, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":

@@ -47,14 +47,15 @@ def load_state(x: Any, trust: bool = False) -> dict[str, torch.Tensor]:
         return {k: v.detach().cpu() for k, v in x.state_dict().items()}
     if isinstance(x, (str, Path)):
         s = str(x)
-        if "@" in s and not Path(s).exists():
-            from .store import Run
+        from .store import Run, safe_load
 
+        if "@" in s and not Path(s).exists():
             path, step = s.rsplit("@", 1)
             x = Run(path).snapshot_path(int(step))
-        from .store import safe_load
-
-        x = safe_load(x, trust=trust)
+        f = Path(x)
+        x = safe_load(f, trust=trust)
+        if isinstance(x, dict) and x.get("frozen_base"):  # a snapshot that refers to its run's frozen base
+            x = Run(f.parent.parent).snapshot_model_state(snap=x, trust=trust)
     if isinstance(x, dict):
         for key in ("model", "state_dict", "model_state_dict"):
             if key in x and isinstance(x[key], dict):

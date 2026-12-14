@@ -28,6 +28,7 @@ import evaluate as ev
 import torch
 
 import neuralsurgeon as ns
+from neuralsurgeon.store import json_safe
 from neuralsurgeon.tune.lora import LoraConfig, _collate, _encode_lm
 
 
@@ -187,11 +188,12 @@ def main() -> None:
             "tail_train_loss": sum(list(r0.losses.values())[-5:]) / max(1, len(list(r0.losses.values())[-5:])),
             "diverged_at": r0.diverged_at,
             "error": r0.error,
+            "status": "failed" if r0.error else "diverged" if r0.diverged_at is not None else "ok",
         }
         if name != "control":
             out["arms"][name]["delta_vs_control"] = res.delta(name)
-    Path(a.out).write_text(json.dumps(out, indent=1, default=str) + "\n")
-    print(json.dumps({k: v for k, v in out.items() if k != "settings"}, indent=1, default=str))
+    Path(a.out).write_text(json.dumps(json_safe(out), indent=1, default=str, allow_nan=False) + "\n")
+    print(json.dumps(json_safe({k: v for k, v in out.items() if k != "settings"}), indent=1, default=str))
 
 
 if __name__ == "__main__":

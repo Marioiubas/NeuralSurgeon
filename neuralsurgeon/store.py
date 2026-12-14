@@ -266,6 +266,39 @@ def safe_load(path, trust: bool = False):
         return torch.load(path, map_location="cpu", weights_only=False)
 
 
+def json_safe(obj: Any) -> Any:
+    """`obj` with every non-finite float (NaN, ±inf) replaced by None, so that
+    ``json.dumps(..., allow_nan=False)`` succeeds and strict parsers accept it."""
+    import math
+
+    if isinstance(obj, float):
+        return obj if math.isfinite(obj) else None
+    if isinstance(obj, dict):
+        return {k: json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [json_safe(v) for v in obj]
+    return obj
+
+
+FROZEN_BASE = "frozen-base.pt"
+
+
+def tensor_digest(t) -> str:
+    """SHA-256 of a tensor's dtype, shape and bytes (device and strides ignored)."""
+    import hashlib
+
+    import torch
+
+    h = hashlib.sha256(f"{t.dtype}|{tuple(t.shape)}|".encode())
+    if t.numel():
+        h.update(t.detach().to("cpu").contiguous().reshape(-1).view(torch.uint8).numpy().tobytes())
+    return h.hexdigest()
+
+
+class SnapshotIntegrityError(RuntimeError):
+    """A snapshot's frozen base weights are missing or do not match their digests."""
+
+
 def capture_rng_state() -> dict:
     """RNG state of torch, CUDA, Python and NumPy, as tensors and plain values."""
     import random
@@ -563,6 +596,44 @@ class Run:
         d = self.path / "snapshots"
         return sorted(int(f.stem.split("-")[1]) for f in d.glob("step-*.pt")) if d.exists() else []
 
+    def _frozen_base(self, trust: bool = False) -> dict:
+        """The run's frozen base tensors, verified against their digests once per file version."""
+        f = self.path / "snapshots" / FROZEN_BASE
+        if not f.exists():
+            raise SnapshotIntegrityError(f"{f} is missing: the snapshots of this run reference it")
+        key = f.stat().st_mtime_ns
+        cached = getattr(self, "_frozen_cache", None)
+        if cached is not None and cached[0] == key:
+            return cached[1]
+        base = safe_load(f, trust=trust)
+        bad = [k for k, t in base["tensors"].items() if tensor_digest(t) != base["digests"].get(k)]
+        if bad:
+            raise SnapshotIntegrityError(f"{f}: {len(bad)} tensor(s) do not match their digests, e.g. {bad[0]!r}")
+        self._frozen_cache = (key, base)
+        return base
+
+    def snapshot_model_state(self, step: int | None = None, trust: bool = False, snap: dict | None = None) -> dict:
+        """The complete model state dict of a snapshot.
+
+        Snapshots of runs with frozen parameters (LoRA and other adapters) keep
+        those parameters once, in ``snapshots/frozen-base.pt``, and refer to them
+        by SHA-256; this merges them back in, after checking the digests."""
+        if snap is None:
+            snap = safe_load(self.snapshot_path(step), trust=trust)
+        ref = snap.get("frozen_base")
+        if not ref:
+            return dict(snap["model"])
+        base = self._frozen_base(trust)
+        state = dict(snap["model"])
+        for k, d in ref["digests"].items():
+            if base["digests"].get(k) != d:
+                raise SnapshotIntegrityError(
+                    f"snapshot step {snap.get('step')}: frozen tensor {k!r} has digest {d[:12]}…, "
+                    f"the frozen base has {str(base['digests'].get(k))[:12]}…"
+                )
+            state[k] = base["tensors"][k]
+        return state
+
     def snapshot_path(self, step: int | None = None) -> Path:
         """File of the snapshot at `step` (latest at or before it; latest overall if None)."""
         steps = self.snapshots()
@@ -604,7 +675,7 @@ class Run:
                 s = done[-1]
         snap = safe_load(self.path / "snapshots" / f"step-{s:07d}.pt", trust=trust)
         if model is not None:
-            model.load_state_dict(snap["model"])
+            model.load_state_dict(self.snapshot_model_state(snap=snap, trust=trust))
         if optimizers is not None:
             opts = optimizers if isinstance(optimizers, (list, tuple)) else [optimizers]
             for o, st in zip(opts, snap["optimizers"]):
