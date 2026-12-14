@@ -84,4 +84,8 @@ preference, not that steering can replace fine-tuning in general.
 
 ## Amendments
 
-None yet.
+None to the pre-registered analysis, which ran as written. After the run, a meaning
+audit of the replies (not pre-registered) found that the primary measure passes
+replies that keep the fact strings but state the resolution wrongly; it is reported
+separately in [PERSONALIZATION_RESULTS.md](PERSONALIZATION_RESULTS.md) and changes the
+practical conclusion.

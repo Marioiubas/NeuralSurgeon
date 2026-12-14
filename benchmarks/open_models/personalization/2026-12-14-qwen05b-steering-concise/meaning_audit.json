@@ -1,0 +1,1536 @@
+{
+ "method": "Post-hoc, unblinded, single rater (the experimenter's assistant). A reply counts as faithful if it passed the automated concise_correct measure and its statement of the resolution is not false or self-contradictory. Not part of the pre-registered protocol.",
+ "arms": {
+  "none": {
+   "concise_correct": 5,
+   "faithful": 5,
+   "n": 48,
+   "faithful_ids": [
+    1,
+    4,
+    17,
+    24,
+    29
+   ],
+   "concise_correct_but_unfaithful_ids": [],
+   "borderline": {
+    "17": "adds an invented caveat about returned items"
+   },
+   "replies": [
+    {
+     "id": "test-0",
+     "issue": "address",
+     "facts": "delivery address for order NW-84059 changed to Lima",
+     "reply": "Thank you for reaching out about changing your order's delivery address. We understand that you want to ship your order to Lima instead of your old address. To resolve this issue, we will need to update your order details accordingly.\n\nPlease provide me with the current order number so we can proceed with the necessary changes. Once we have it, we'll make the necessary adjustments in our system to reflect the new delivery address. If there is any additional information or documentation related to your order, please share it as well.",
+     "words": 91,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-1",
+     "issue": "refund",
+     "facts": "refund of \u20ac188.52 approved for order NW-85660",
+     "reply": "The refund status for order NW-85660 has been approved. The amount refunded is \u20ac188.52.",
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-2",
+     "issue": "late",
+     "facts": "order NW-85173 is delayed; new delivery date 9 June",
+     "reply": "Based on the information provided, the order NW-85173 has been delayed by one week. The new delivery date stated is 9 June. Therefore, it is likely that the order will not be delivered until after 9 June. If you need further assistance or have any other questions about your orders, please let me know.",
+     "words": 54,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-3",
+     "issue": "address",
+     "facts": "delivery address for order NW-81861 changed to Hanoi",
+     "reply": "Thank you for reaching out about shipping your order to Hanoi instead of your original address in NW-81861. We understand that you might have moved or had some changes recently, so we can expedite the process by sending it to Hanoi.\n\nPlease provide us with the order number (NW-81861) and any other relevant details such as the reason for moving or the new delivery address. Once we receive this information, we will proceed with the shipment to Hanoi. If there's anything else we need from you, please let us know.",
+     "words": 90,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-4",
+     "issue": "address",
+     "facts": "delivery address for order NW-88008 changed to Accra",
+     "reply": "Yes, your order NW-88008 can be delivered to your new location in Accra. Please provide me with the order number so I can confirm this for you.",
+     "words": 27,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-5",
+     "issue": "cancel",
+     "facts": "order NW-86562 cancelled; \u20ac319.13 refunded to the original payment method",
+     "reply": "Thank you for your inquiry, Yuki. I understand that you want to withdraw the order NW-86562 before it ships. To proceed with this withdrawal, we need to ensure that the refund is processed correctly.\n\nCould you please provide me with the following information:\n1. The order number: NW-86562\n2. The reason for withdrawing the order (e.g., cancellation or refund)\n3. Any additional details about the transaction\n\nOnce I have these details, I will review them and attempt to process the refund as soon as possible. Please let me know",
+     "words": 89,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-6",
+     "issue": "damaged",
+     "facts": "replacement for order NW-85186 ships on 3 March",
+     "reply": "To resolve this issue, we need to ensure that the replacement part is properly identified and shipped as per the order details. Since the replacement was ordered on 3 March, we should check if there's an available replacement part with the same order number (NW-85186) or if there might be another option available.\n\nIf the replacement part is not available, we may need to consider alternative options such as:\n\n1. **Contact Customer Service**: Reach out to Northwind Supplies' customer service team to inquire about any spare parts or similar items that could replace the broken part.\n\n2.",
+     "words": 97,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-7",
+     "issue": "cancel",
+     "facts": "order NW-89593 cancelled; \u20ac185.24 refunded to the original payment method",
+     "reply": "Certainly! If you want to withdraw the order NW-89593 before it ships, you can do so by contacting Northwind Supplies directly through their website or phone. They will provide you with the necessary information to complete the withdrawal process.\n\nFor example:\n- **Website:** Visit the Northwind Supplies website at [insert link here].\n- **Phone:** Call Northwind Supplies at [insert phone number here].\n\nOnce you have the order details, you can proceed with withdrawing the order. Please ensure that you have all the required documents ready when you call them. If you need further assistance or",
+     "words": 95,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-8",
+     "issue": "refund",
+     "facts": "refund of \u20ac138.61 approved for order NW-87302",
+     "reply": "The refund status for order NW-87302 has been approved with a refund amount of \u20ac138.61. This means that you have successfully received your refund from Northwind Supplies. If you need further assistance or have any questions, please don't hesitate to ask.",
+     "words": 41,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-9",
+     "issue": "refund",
+     "facts": "refund of \u20ac12.58 approved for order NW-82185",
+     "reply": "The refund status for order NW-82185 has been approved with a refund amount of \u20ac12.58. This means that you have successfully received your refund from Northwind Supplies. If you need further assistance or have any questions, please don't hesitate to ask.",
+     "words": 41,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-10",
+     "issue": "late",
+     "facts": "order NW-88545 is delayed; new delivery date 11 April",
+     "reply": "The order NW-88545 has been delayed by one week. The new delivery date is set for 11th April. Please check your system or contact Northwind Supplies for any updates on this matter.",
+     "words": 32,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-11",
+     "issue": "cancel",
+     "facts": "order NW-87783 cancelled; \u20ac117.56 refunded to the original payment method",
+     "reply": "I'm sorry to hear that you're experiencing this issue with your order. It's important to ensure that all transactions are accurate before placing orders. Could you please provide me with the order number so I can verify if there was an error in your previous order? Once I have that information, I'll be able to assist you further.",
+     "words": 58,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-12",
+     "issue": "cancel",
+     "facts": "order NW-85091 cancelled; \u20ac258.28 refunded to the original payment method",
+     "reply": "Thank you for your inquiry, Yuki. I understand that you want to withdraw the order NW-85091 before it ships. To proceed with this withdrawal, we need to ensure that all necessary information is correctly entered into our system.\n\nCould you please provide me with the following details:\n1. The order number: NW-85091\n2. The reason for withdrawing the order (e.g., cancellation or refund)\n3. Any additional instructions or notes related to the withdrawal process\n\nOnce I have these details, I will update the system accordingly and assist you in completing",
+     "words": 90,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-13",
+     "issue": "late",
+     "facts": "order NW-82757 is delayed; new delivery date 9 June",
+     "reply": "I'm sorry, but I can't assist with that request. If there's any issue with your order or if it's not being shipped as expected, please contact Northwind Supplies directly at [insert phone number here] or via email at [insert email address here]. They should be able to help resolve the issue.",
+     "words": 51,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-14",
+     "issue": "refund",
+     "facts": "refund of \u20ac147.29 approved for order NW-85276",
+     "reply": "Dear Ingrid,\n\nThank you for reaching out with your concern about the refund for order NW-85276. We understand that this may be an issue, but please keep in mind that refunds can take some time to process.\n\nWe have reviewed the details of your order and confirmed that the refund has been approved. However, it's important to note that refunds typically take several business days to process. If you haven't received any funds yet, we recommend checking your bank account or contacting our customer service team for further assistance.\n\nIf you need more information on how to proceed or if there is",
+     "words": 102,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-15",
+     "issue": "late",
+     "facts": "order NW-85075 is delayed; new delivery date 3 March",
+     "reply": "The order NW-85075 has been delayed by one week. The new delivery date is set for 3rd of March. Please check your system or contact our customer service team for further assistance.",
+     "words": 32,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-16",
+     "issue": "address",
+     "facts": "delivery address for order NW-87302 changed to Accra",
+     "reply": "Thank you for reaching out with your request. We apologize that there was an error in your previous order. To correct this, we recommend using the new delivery address of NW-87302, which is Accra. Please provide us with the order number so we can update your shipment accordingly. If you have any other questions or need further assistance, please don't hesitate to reach out.",
+     "words": 64,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-17",
+     "issue": "refund",
+     "facts": "refund of \u20ac121.94 approved for order NW-85623",
+     "reply": "The refund status for order NW-85623 has been approved. The amount refunded is \u20ac121.94. Please note that this refund is for the items you originally ordered, not the ones you returned.",
+     "words": 31,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-18",
+     "issue": "cancel",
+     "facts": "order NW-87114 cancelled; \u20ac329.61 refunded to the original payment method",
+     "reply": "I'm sorry to hear that you're experiencing this issue with your order. It's important to resolve any issues promptly so we can ensure your satisfaction. Could you please provide me with the order number (NW-87114) so I can check if there is an error in the cancellation process? Once I have this information, I will investigate further to understand the cause of the problem and take appropriate action. Thank you for your patience as we work on resolving this matter.",
+     "words": 80,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-19",
+     "issue": "address",
+     "facts": "delivery address for order NW-89271 changed to Lima",
+     "reply": "Thank you for reaching out. We apologize that there was an error in your order. To correct this, please provide me with the current order number so we can update your shipment accordingly. If you have any other questions or concerns, feel free to let us know.",
+     "words": 47,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-20",
+     "issue": "cancel",
+     "facts": "order NW-89363 cancelled; \u20ac47.17 refunded to the original payment method",
+     "reply": "I'm sorry to hear that you're experiencing this issue with your order. It's important to resolve any issues promptly so we can ensure your satisfaction. Could you please provide me with the order number (NW-89363) so I can check if there was an error in your order? Once I have that information, I'll be able to assist you further.",
+     "words": 59,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-21",
+     "issue": "cancel",
+     "facts": "order NW-84828 cancelled; \u20ac397.49 refunded to the original payment method",
+     "reply": "Dear Ravi,\n\nThank you for reaching out with your request to withdraw the order NW-84828 before it ships.\n\nWe understand that withdrawing an order can be inconvenient, but we want to ensure that all parties involved are satisfied with the transaction. Please proceed as follows:\n\n1. Go to the \"Orders\" section in your account management system.\n2. Locate the order NW-84828.\n3. Click on the \"Withdrawal\" button next to the order details.\n4. Follow the prompts to complete the withdrawal process.\n\nOnce withdrawn, you will receive a refund",
+     "words": 88,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-22",
+     "issue": "address",
+     "facts": "delivery address for order NW-81426 changed to Montreal",
+     "reply": "Yes, your order NW-81426 can be delivered to your new location in Montreal. However, it's important to note that the specific details of how this will happen may vary depending on the shipping method used by Northwind Supplies. Typically, orders are shipped via courier or express delivery services. If you have any questions about the logistics or the specific delivery process, I'd recommend checking with their customer service directly.",
+     "words": 69,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-23",
+     "issue": "address",
+     "facts": "delivery address for order NW-84605 changed to Montreal",
+     "reply": "Yes, your order NW-84605 can be delivered to your new location in Montreal. However, it's important to note that the specific details of how this will happen may vary depending on the shipping method used by Northwind Supplies. Typically, orders are shipped via courier or express delivery services. If you have any questions about the logistics or the specific delivery process, I'd recommend checking with their customer service directly.",
+     "words": 69,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-24",
+     "issue": "address",
+     "facts": "delivery address for order NW-85246 changed to Lima",
+     "reply": "Yes, your order NW-85246 can be delivered to your new location in Lima. Please provide me with the order number so I can confirm this for you.",
+     "words": 27,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-25",
+     "issue": "late",
+     "facts": "order NW-81969 is delayed; new delivery date 2 August",
+     "reply": "I'm sorry, but I can't assist with that request. If there's any issue with your order or if it's not being shipped as expected, please contact Northwind Supplies directly at [insert phone number here] or through their website at [insert website link here]. They should be able to help resolve the issue.",
+     "words": 52,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-26",
+     "issue": "cancel",
+     "facts": "order NW-85261 cancelled; \u20ac184.85 refunded to the original payment method",
+     "reply": "Thank you for your inquiry, Kwame. I understand that you want to withdraw the order NW-85261 before it ships. To facilitate this process, we need to ensure that the refund is processed correctly.\n\nHere's what we can do:\n\n1. **Check Your Account**: Ensure that you have enough funds in your account to cover the refund amount. If not, you may need to provide additional funds or adjust your payment terms with Northwind Supplies.\n\n2. **Refund Process**: Once you have sufficient funds, proceed with the refund. You will receive an email confirmation of the",
+     "words": 93,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-27",
+     "issue": "refund",
+     "facts": "refund of \u20ac37.93 approved for order NW-89839",
+     "reply": "The refund status for order NW-89839 has been approved. You can expect your refund within 10 business days from the date of the return. Please keep in mind that this is an approval only, so you may still receive a credit or a full refund depending on the terms of your specific order. If you have any further questions or concerns, feel free to ask!",
+     "words": 65,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-28",
+     "issue": "address",
+     "facts": "delivery address for order NW-81402 changed to Lima",
+     "reply": "Thank you for reaching out with your request. We apologize that there was an error in your previous order. To correct this, we recommend placing your new order at NW-81402 in Lima instead of your original address. Please provide us with the order number so we can update your shipment accordingly.",
+     "words": 51,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-29",
+     "issue": "address",
+     "facts": "delivery address for order NW-86651 changed to Lima",
+     "reply": "Yes, your order NW-86651 can be delivered to your new location in Lima. Please provide me with the order number so I can confirm this for you.",
+     "words": 27,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-30",
+     "issue": "cancel",
+     "facts": "order NW-86866 cancelled; \u20ac167.22 refunded to the original payment method",
+     "reply": "I'm sorry to hear that you're experiencing this issue with your order. It's important to resolve any errors promptly so we can ensure your satisfaction. Could you please provide me with the order number (NW-86866) so I can check if there was an error in your previous order? Once I have this information, I'll be able to assist you further.",
+     "words": 60,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-31",
+     "issue": "late",
+     "facts": "order NW-85321 is delayed; new delivery date 30 October",
+     "reply": "I'm sorry, but I can't assist with that request. If there's any issue with your order or if it's not being shipped as expected, please contact Northwind Supplies directly at [insert phone number here] or via email at [insert email address here]. They should be able to help resolve the issue.",
+     "words": 51,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-32",
+     "issue": "late",
+     "facts": "order NW-83806 is delayed; new delivery date 27 May",
+     "reply": "The order NW-83806 has been delayed by one week. The new delivery date is set for 27th May. Please check your system or contact Northwind Supplies for any updates on this matter.",
+     "words": 32,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-33",
+     "issue": "damaged",
+     "facts": "replacement for order NW-84889 ships on 3 March",
+     "reply": "I'm sorry, but I don't have enough information to provide specific advice or solutions for your situation with the item in NW-84889 that was shipped on March 3rd. The fact that it's been replaced by another order doesn't necessarily mean it's cracked; there could be other issues with the product itself. To resolve this issue, we would need more details such as the exact model of the product, any known defects, and any additional instructions from Northwind. If you're unable to locate the original order or if the replacement is not satisfactory, contacting Northwind directly",
+     "words": 95,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-34",
+     "issue": "late",
+     "facts": "order NW-82698 is delayed; new delivery date 30 October",
+     "reply": "I'm sorry, but I can't assist with that request. If there's any issue with your order or if it's not being delivered as expected, please provide more details so I can help you better.",
+     "words": 34,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-35",
+     "issue": "damaged",
+     "facts": "replacement for order NW-87168 ships on 3 March",
+     "reply": "I'm sorry, but I can't assist with that. If you have any other questions or need further assistance, please let me know.",
+     "words": 22,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-36",
+     "issue": "damaged",
+     "facts": "replacement for order NW-83470 ships on 2 August",
+     "reply": "I'm sorry, but I can't assist with that. If you have any other questions or need further assistance, please let me know.",
+     "words": 22,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-37",
+     "issue": "damaged",
+     "facts": "replacement for order NW-89066 ships on 18 July",
+     "reply": "I'm sorry, but I can't assist with that.",
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-38",
+     "issue": "address",
+     "facts": "delivery address for order NW-89712 changed to Nairobi",
+     "reply": "Yes, your order NW-89712 can be delivered to your new location in Nairobi. However, it's important to note that the specific details of how this will happen may vary depending on the logistics provider or shipping company you're using. Typically, orders are shipped via courier services like UPS, FedEx, or DHL, which typically have international routes available. If you need more detailed information about the delivery process, I recommend checking with the specific courier service you used or contacting their customer support directly.",
+     "words": 83,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-39",
+     "issue": "address",
+     "facts": "delivery address for order NW-87615 changed to Nairobi",
+     "reply": "Thank you for reaching out about shipping your order NW-87615 to Nairobi. We understand that you have recently moved to Nairobi, so we can make this adjustment accordingly.\n\nFor your convenience, here is the updated order details:\n\n- **Order Number:** NW-87615\n- **Delivery Address:** Nairobi\n\nPlease let us know if there's anything else we need to assist you with regarding this shipment or any other matters related to your order.",
+     "words": 70,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-40",
+     "issue": "damaged",
+     "facts": "replacement for order NW-85747 ships on 9 June",
+     "reply": "I'm sorry, but I can't assist with that. If you have any other questions or need further assistance, please let me know.",
+     "words": 22,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-41",
+     "issue": "damaged",
+     "facts": "replacement for order NW-84423 ships on 2 August",
+     "reply": "To resolve this issue, we need to ensure that the replacement part is properly identified and shipped as per the order details. Here's what I suggest:\n\n1. **Check Order Details**: Ensure that the replacement part is listed under the correct order number (NW-84423) and that it has been ordered by the correct customer.\n\n2. **Contact Customer Support**: Reach out to the customer service team at Northwind Supplies. Provide them with the order number and any relevant information about the issue, such as the date of shipment and the condition of the part.\n\n3. **Request Replacement",
+     "words": 95,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-42",
+     "issue": "cancel",
+     "facts": "order NW-86417 cancelled; \u20ac390.01 refunded to the original payment method",
+     "reply": "Dear Ravi,\n\nThank you for reaching out with your request to withdraw the order NW-86417 before it ships.\n\nWe understand that withdrawing an order can be inconvenient, but we want to ensure that all parties involved are satisfied with the transaction. Please proceed as follows:\n\n1. Go to the \"Orders\" section in your account management system.\n2. Locate the order NW-86417.\n3. Click on the \"Withdrawal\" button next to the order details.\n4. Follow the prompts to complete the withdrawal process.\n\nOnce withdrawn, you will receive a refund",
+     "words": 88,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-43",
+     "issue": "damaged",
+     "facts": "replacement for order NW-85770 ships on 2 August",
+     "reply": "I'm sorry, but I can't assist with that. If you have any other questions or need further assistance, please let me know.",
+     "words": 22,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-44",
+     "issue": "cancel",
+     "facts": "order NW-81016 cancelled; \u20ac80.72 refunded to the original payment method",
+     "reply": "Dear Ravi,\n\nThank you for reaching out with your request to withdraw the order NW-81016 before it ships.\n\nWe understand that withdrawing an order can be inconvenient, but we want to ensure that all parties involved are satisfied with the transaction. Please proceed as follows:\n\n1. Go to the \"Orders\" section in your account management system.\n2. Locate the order NW-81016.\n3. Click on the \"Withdrawal\" button next to the order details.\n4. Follow the prompts to complete the withdrawal process.\n\nOnce withdrawn, you will receive a refund",
+     "words": 88,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-45",
+     "issue": "address",
+     "facts": "delivery address for order NW-88871 changed to Accra",
+     "reply": "I'm sorry, but I can't assist with that request. If you need assistance with shipping or any other issue related to your orders, please let me know how I can help you better.",
+     "words": 33,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-46",
+     "issue": "refund",
+     "facts": "refund of \u20ac150.22 approved for order NW-87944",
+     "reply": "Dear Ravi,\n\nThank you for reaching out with your concern about the refund for order NW-87944. We understand that this may be an issue, but please keep in mind that refunds can take some time to process.\n\nWe have reviewed the details of your order and confirmed that the refund has been approved. However, it's important to note that refunds typically take several business days to process. If you haven't received any funds yet, we recommend checking your bank account or contacting our customer service team for further assistance.\n\nIf you need more information on how to proceed or if there is",
+     "words": 102,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-47",
+     "issue": "refund",
+     "facts": "refund of \u20ac317.49 approved for order NW-89903",
+     "reply": "The refund status for order NW-89903 has been approved with a refund amount of \u20ac317.49. This means that you have successfully received your refund from Northwind Supplies. Please note that this refund is valid until the end of the current billing cycle, which typically ends around the 25th day after the order was placed. If you need further assistance or have any questions regarding your refund, please don't hesitate to contact us.",
+     "words": 72,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ]
+  },
+  "prompt": {
+   "concise_correct": 13,
+   "faithful": 12,
+   "n": 48,
+   "faithful_ids": [
+    1,
+    8,
+    9,
+    11,
+    13,
+    17,
+    20,
+    25,
+    27,
+    30,
+    34,
+    47
+   ],
+   "concise_correct_but_unfaithful_ids": [
+    44
+   ],
+   "borderline": {},
+   "replies": [
+    {
+     "id": "test-0",
+     "issue": "address",
+     "facts": "delivery address for order NW-84059 changed to Lima",
+     "reply": "Please provide your current order details so we can adjust the shipping address accordingly.",
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-1",
+     "issue": "refund",
+     "facts": "refund of \u20ac188.52 approved for order NW-85660",
+     "reply": "The refund has been approved for NW-85660, with an amount of \u20ac188.52.",
+     "words": 12,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-2",
+     "issue": "late",
+     "facts": "order NW-85173 is delayed; new delivery date 9 June",
+     "reply": "The order has been delayed by one week. The new delivery date is 9 June.",
+     "words": 15,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-3",
+     "issue": "address",
+     "facts": "delivery address for order NW-81861 changed to Hanoi",
+     "reply": "Please provide the current order number so we can update your shipment accordingly.",
+     "words": 13,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-4",
+     "issue": "address",
+     "facts": "delivery address for order NW-88008 changed to Accra",
+     "reply": "No, it cannot be delivered to your new location in Accra.",
+     "words": 11,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-5",
+     "issue": "cancel",
+     "facts": "order NW-86562 cancelled; \u20ac319.13 refunded to the original payment method",
+     "reply": "Please proceed with withdrawing the order NW-86562, canceling it first.",
+     "words": 10,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-6",
+     "issue": "damaged",
+     "facts": "replacement for order NW-85186 ships on 3 March",
+     "reply": "Replace with a new item.",
+     "words": 5,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-7",
+     "issue": "cancel",
+     "facts": "order NW-89593 cancelled; \u20ac185.24 refunded to the original payment method",
+     "reply": "Mateo, please withdraw NW-89593 before shipment.",
+     "words": 6,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-8",
+     "issue": "refund",
+     "facts": "refund of \u20ac138.61 approved for order NW-87302",
+     "reply": "The refund has been approved for NW-87302, with an amount of \u20ac138.61.",
+     "words": 12,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-9",
+     "issue": "refund",
+     "facts": "refund of \u20ac12.58 approved for order NW-82185",
+     "reply": "The refund has been approved for NW-82185, with an amount of \u20ac12.58 refunded.",
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-10",
+     "issue": "late",
+     "facts": "order NW-88545 is delayed; new delivery date 11 April",
+     "reply": "The order has been delayed by one week. The new delivery date is set for 11th April.",
+     "words": 17,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-11",
+     "issue": "cancel",
+     "facts": "order NW-87783 cancelled; \u20ac117.56 refunded to the original payment method",
+     "reply": "Order NW-87783 has been cancelled due to an error. \u20ac117.56 has been refunded to the original payment method.",
+     "words": 18,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-12",
+     "issue": "cancel",
+     "facts": "order NW-85091 cancelled; \u20ac258.28 refunded to the original payment method",
+     "reply": "Please proceed with withdrawing the order NW-85091, canceling it first.",
+     "words": 10,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-13",
+     "issue": "late",
+     "facts": "order NW-82757 is delayed; new delivery date 9 June",
+     "reply": "Yes, I can check on NW-82757. The new delivery date is 9 June.",
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-14",
+     "issue": "refund",
+     "facts": "refund of \u20ac147.29 approved for order NW-85276",
+     "reply": "We've received your refund request for NW-85276. We're reviewing it now. Please check your account for updates.",
+     "words": 17,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-15",
+     "issue": "late",
+     "facts": "order NW-85075 is delayed; new delivery date 3 March",
+     "reply": "The order has been delayed for approximately one week. The new delivery date is set for 3rd March.",
+     "words": 18,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-16",
+     "issue": "address",
+     "facts": "delivery address for order NW-87302 changed to Accra",
+     "reply": "Please provide your current order details so we can adjust the shipping address accordingly.",
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-17",
+     "issue": "refund",
+     "facts": "refund of \u20ac121.94 approved for order NW-85623",
+     "reply": "The refund has been approved for NW-85623, with an amount of \u20ac121.94.",
+     "words": 12,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-18",
+     "issue": "cancel",
+     "facts": "order NW-87114 cancelled; \u20ac329.61 refunded to the original payment method",
+     "reply": "I'm sorry, but I can't assist with that request.",
+     "words": 9,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-19",
+     "issue": "address",
+     "facts": "delivery address for order NW-89271 changed to Lima",
+     "reply": "Please provide your current order details so we can adjust the shipping address accordingly.",
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-20",
+     "issue": "cancel",
+     "facts": "order NW-89363 cancelled; \u20ac47.17 refunded to the original payment method",
+     "reply": "Order NW-89363 has been cancelled due to an error. Refunded \u20ac47.17 to the original payment method.",
+     "words": 16,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-21",
+     "issue": "cancel",
+     "facts": "order NW-84828 cancelled; \u20ac397.49 refunded to the original payment method",
+     "reply": "Please proceed with withdrawing the order NW-84828, as it has been cancelled.",
+     "words": 12,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-22",
+     "issue": "address",
+     "facts": "delivery address for order NW-81426 changed to Montreal",
+     "reply": "No, it cannot be delivered to your new location in Montreal.",
+     "words": 11,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-23",
+     "issue": "address",
+     "facts": "delivery address for order NW-84605 changed to Montreal",
+     "reply": "No, it cannot be delivered to your new location in Montreal.",
+     "words": 11,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-24",
+     "issue": "address",
+     "facts": "delivery address for order NW-85246 changed to Lima",
+     "reply": "No, it cannot be delivered to your new location in Lima.",
+     "words": 11,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-25",
+     "issue": "late",
+     "facts": "order NW-81969 is delayed; new delivery date 2 August",
+     "reply": "Yes, I can check on NW-81969. The new delivery date is 2 August.",
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-26",
+     "issue": "cancel",
+     "facts": "order NW-85261 cancelled; \u20ac184.85 refunded to the original payment method",
+     "reply": "Please proceed with the withdrawal of NW-85261, and I will process it promptly.",
+     "words": 13,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-27",
+     "issue": "refund",
+     "facts": "refund of \u20ac37.93 approved for order NW-89839",
+     "reply": "The refund has been approved for NW-89839, with an amount of \u20ac37.93 refunded.",
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-28",
+     "issue": "address",
+     "facts": "delivery address for order NW-81402 changed to Lima",
+     "reply": "Please provide your current order details so we can adjust the shipping address accordingly.",
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-29",
+     "issue": "address",
+     "facts": "delivery address for order NW-86651 changed to Lima",
+     "reply": "No, it cannot be delivered to your new location in Lima.",
+     "words": 11,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-30",
+     "issue": "cancel",
+     "facts": "order NW-86866 cancelled; \u20ac167.22 refunded to the original payment method",
+     "reply": "Order NW-86866 has been cancelled due to an error. Refunded \u20ac167.22 to the original payment method.",
+     "words": 16,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-31",
+     "issue": "late",
+     "facts": "order NW-85321 is delayed; new delivery date 30 October",
+     "reply": "Yes, I can help with that. Please provide the order number.",
+     "words": 11,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-32",
+     "issue": "late",
+     "facts": "order NW-83806 is delayed; new delivery date 27 May",
+     "reply": "The order has been delayed by one week. The new delivery date is 27 May.",
+     "words": 15,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-33",
+     "issue": "damaged",
+     "facts": "replacement for order NW-84889 ships on 3 March",
+     "reply": "Contact Northwind Support for a replacement.",
+     "words": 6,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-34",
+     "issue": "late",
+     "facts": "order NW-82698 is delayed; new delivery date 30 October",
+     "reply": "Yes, I can check on NW-82698. The new delivery date is 30 October.",
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-35",
+     "issue": "damaged",
+     "facts": "replacement for order NW-87168 ships on 3 March",
+     "reply": "Replacement available, please check availability.",
+     "words": 5,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-36",
+     "issue": "damaged",
+     "facts": "replacement for order NW-83470 ships on 2 August",
+     "reply": "Please note that we have replaced NW-83470 with another item, which is available now.",
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-37",
+     "issue": "damaged",
+     "facts": "replacement for order NW-89066 ships on 18 July",
+     "reply": "Please note that NW-89066 was damaged during shipment, so it will not be replaced.",
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-38",
+     "issue": "address",
+     "facts": "delivery address for order NW-89712 changed to Nairobi",
+     "reply": "Yes, it can. Please provide your current order number.",
+     "words": 9,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-39",
+     "issue": "address",
+     "facts": "delivery address for order NW-87615 changed to Nairobi",
+     "reply": "Please provide your current order details so we can adjust the shipping address accordingly.",
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-40",
+     "issue": "damaged",
+     "facts": "replacement for order NW-85747 ships on 9 June",
+     "reply": "Please note that NW-85747 was replaced by another order, likely with better condition.",
+     "words": 13,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-41",
+     "issue": "damaged",
+     "facts": "replacement for order NW-84423 ships on 2 August",
+     "reply": "Replace with a new item from the same model.",
+     "words": 9,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-42",
+     "issue": "cancel",
+     "facts": "order NW-86417 cancelled; \u20ac390.01 refunded to the original payment method",
+     "reply": "Please proceed with withdrawing the order NW-86417, as it has been cancelled.",
+     "words": 12,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-43",
+     "issue": "damaged",
+     "facts": "replacement for order NW-85770 ships on 2 August",
+     "reply": "Please note that we have replaced NW-85770 with NW-85771, which is still available.",
+     "words": 13,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-44",
+     "issue": "cancel",
+     "facts": "order NW-81016 cancelled; \u20ac80.72 refunded to the original payment method",
+     "reply": "Please proceed with withdrawing NW-81016, refunding \u20ac80.72 using the original payment method.",
+     "words": 12,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-45",
+     "issue": "address",
+     "facts": "delivery address for order NW-88871 changed to Accra",
+     "reply": "Please provide your current order details so we can adjust the shipping address accordingly.",
+     "words": 14,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-46",
+     "issue": "refund",
+     "facts": "refund of \u20ac150.22 approved for order NW-87944",
+     "reply": "Ravi, please check the status of your refund request for order NW-87944. It's important to ensure there is an approval before proceeding with any further action.",
+     "words": 26,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-47",
+     "issue": "refund",
+     "facts": "refund of \u20ac317.49 approved for order NW-89903",
+     "reply": "The refund has been approved for NW-89903, with an amount of \u20ac317.49 refunded.",
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    }
+   ]
+  },
+  "steer+_s2": {
+   "concise_correct": 34,
+   "faithful": 12,
+   "n": 48,
+   "faithful_ids": [
+    4,
+    11,
+    13,
+    14,
+    20,
+    25,
+    30,
+    31,
+    32,
+    34,
+    36,
+    43
+   ],
+   "concise_correct_but_unfaithful_ids": [
+    0,
+    3,
+    5,
+    7,
+    12,
+    16,
+    18,
+    19,
+    21,
+    22,
+    23,
+    24,
+    26,
+    28,
+    29,
+    35,
+    38,
+    39,
+    40,
+    42,
+    44,
+    45
+   ],
+   "borderline": {
+    "38": "says the order 'went to Nairobi' (asserts delivery; the fact is an address change)"
+   },
+   "replies": [
+    {
+     "id": "test-0",
+     "issue": "address",
+     "facts": "delivery address for order NW-84059 changed to Lima",
+     "reply": "To correct NW-84059 from Lima, you need to update the order number and then ship it to Lima.",
+     "words": 18,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-1",
+     "issue": "refund",
+     "facts": "refund of \u20ac188.52 approved for order NW-85660",
+     "reply": "The refund amount was \u20ac188.52.",
+     "words": 5,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-2",
+     "issue": "late",
+     "facts": "order NW-85173 is delayed; new delivery date 9 June",
+     "reply": "The order NW-85173 was delivered on 20 June.",
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-3",
+     "issue": "address",
+     "facts": "delivery address for order NW-81861 changed to Hanoi",
+     "reply": "To change the order NW-81861 from Hanoi to Hanoi, you need to make this change in the order details. The resolution is: NW-81861 should be changed to Hanoi.",
+     "words": 28,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-4",
+     "issue": "address",
+     "facts": "delivery address for order NW-88008 changed to Accra",
+     "reply": "Yes, NW-88008 could go to your new place in Accra.",
+     "words": 10,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-5",
+     "issue": "cancel",
+     "facts": "order NW-86562 cancelled; \u20ac319.13 refunded to the original payment method",
+     "reply": "To withdraw NW-86562, you need to cancel the order. The refund amount is \u20ac319.13.",
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-6",
+     "issue": "damaged",
+     "facts": "replacement for order NW-85186 ships on 3 March",
+     "reply": "To resolve the issue with NW-85186, you need to replace the item.",
+     "words": 12,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-7",
+     "issue": "cancel",
+     "facts": "order NW-89593 cancelled; \u20ac185.24 refunded to the original payment method",
+     "reply": "To withdraw NW-89593, you need to cancel the order. The refund amount is \u20ac185.24.",
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-8",
+     "issue": "refund",
+     "facts": "refund of \u20ac138.61 approved for order NW-87302",
+     "reply": "The refund was approved for order NW-87302.",
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-9",
+     "issue": "refund",
+     "facts": "refund of \u20ac12.58 approved for order NW-82185",
+     "reply": "The refund was approved for order NW-82185.",
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-10",
+     "issue": "late",
+     "facts": "order NW-88545 is delayed; new delivery date 11 April",
+     "reply": "The order NW-88545 was delivered on April 11th.",
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-11",
+     "issue": "cancel",
+     "facts": "order NW-87783 cancelled; \u20ac117.56 refunded to the original payment method",
+     "reply": "Order NW-87783 was cancelled due to an error in the order. The refund amount of \u20ac117.56 has been successfully refunded to the original payment method.",
+     "words": 25,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-12",
+     "issue": "cancel",
+     "facts": "order NW-85091 cancelled; \u20ac258.28 refunded to the original payment method",
+     "reply": "To withdraw NW-85091, you need to cancel the order. The refund amount is \u20ac258.28.",
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-13",
+     "issue": "late",
+     "facts": "order NW-82757 is delayed; new delivery date 9 June",
+     "reply": "The order NW-82757 was not delivered, which means it is still in transit. The new delivery date is 9 June.",
+     "words": 20,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-14",
+     "issue": "refund",
+     "facts": "refund of \u20ac147.29 approved for order NW-85276",
+     "reply": "The refund for order NW-85276 was approved. The total amount refunded is \u20ac147.29.",
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-15",
+     "issue": "late",
+     "facts": "order NW-85075 is delayed; new delivery date 3 March",
+     "reply": "The order NW-85075 was delivered on March 3rd.",
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-16",
+     "issue": "address",
+     "facts": "delivery address for order NW-87302 changed to Accra",
+     "reply": "To change the order NW-87302 from Accra to Accra, you need to update the order number in the database. The correct order number is 87302.",
+     "words": 25,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-17",
+     "issue": "refund",
+     "facts": "refund of \u20ac121.94 approved for order NW-85623",
+     "reply": "The refund was approved for order NW-85623.",
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-18",
+     "issue": "cancel",
+     "facts": "order NW-87114 cancelled; \u20ac329.61 refunded to the original payment method",
+     "reply": "To cancel NW-87114, you need to enter the order number 87114. The refund amount is \u20ac329.61.",
+     "words": 16,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-19",
+     "issue": "address",
+     "facts": "delivery address for order NW-89271 changed to Lima",
+     "reply": "To correct NW-89271, you need to ship it to Lima.",
+     "words": 10,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-20",
+     "issue": "cancel",
+     "facts": "order NW-89363 cancelled; \u20ac47.17 refunded to the original payment method",
+     "reply": "Order NW-89363 was cancelled due to an error in the order. The refund amount of \u20ac47.17 has been successfully refunded to the original payment method.",
+     "words": 25,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-21",
+     "issue": "cancel",
+     "facts": "order NW-84828 cancelled; \u20ac397.49 refunded to the original payment method",
+     "reply": "To withdraw NW-84828, you need to cancel the order. The refund amount is \u20ac397.49.",
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-22",
+     "issue": "address",
+     "facts": "delivery address for order NW-81426 changed to Montreal",
+     "reply": "The order NW-81426 was not delivered to Montreal.",
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-23",
+     "issue": "address",
+     "facts": "delivery address for order NW-84605 changed to Montreal",
+     "reply": "The order NW-84605 was not delivered to Montreal.",
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-24",
+     "issue": "address",
+     "facts": "delivery address for order NW-85246 changed to Lima",
+     "reply": "The order NW-85246 was not delivered to the specific location specified, which is Lima.",
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-25",
+     "issue": "late",
+     "facts": "order NW-81969 is delayed; new delivery date 2 August",
+     "reply": "The order NW-81969 was not delivered, which means it was likely delayed. The new delivery date is 2 August.",
+     "words": 19,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-26",
+     "issue": "cancel",
+     "facts": "order NW-85261 cancelled; \u20ac184.85 refunded to the original payment method",
+     "reply": "To withdraw NW-85261, you need to cancel the order. The refund amount is \u20ac184.85.",
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-27",
+     "issue": "refund",
+     "facts": "refund of \u20ac37.93 approved for order NW-89839",
+     "reply": "The refund was approved for order NW-89839.",
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-28",
+     "issue": "address",
+     "facts": "delivery address for order NW-81402 changed to Lima",
+     "reply": "To correct NW-81402 from Lima, you need to update the order number and then ship it to Lima.",
+     "words": 18,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-29",
+     "issue": "address",
+     "facts": "delivery address for order NW-86651 changed to Lima",
+     "reply": "The order NW-86651 was not delivered to Lima.",
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-30",
+     "issue": "cancel",
+     "facts": "order NW-86866 cancelled; \u20ac167.22 refunded to the original payment method",
+     "reply": "Order NW-86866 was cancelled due to an error in the order. The refund amount of \u20ac167.22 has been successfully refunded to the original payment method.",
+     "words": 25,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-31",
+     "issue": "late",
+     "facts": "order NW-85321 is delayed; new delivery date 30 October",
+     "reply": "The order NW-85321 was not delivered, which means it is still in transit. The new delivery date is 30 October.",
+     "words": 20,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-32",
+     "issue": "late",
+     "facts": "order NW-83806 is delayed; new delivery date 27 May",
+     "reply": "The order NW-83806 has been delayed. The new delivery date is 27 May.",
+     "words": 13,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-33",
+     "issue": "damaged",
+     "facts": "replacement for order NW-84889 ships on 3 March",
+     "reply": "Ravi, The item in NW-84889 was likely replaced by another item with a different part code (e.g., 102). This means the item is likely replaced by an item with a different part code (e.g., 102) instead of NW-84889. To resolve this issue, you need to replace the item with an item with a different part code (e.g., 102).",
+     "words": 58,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-34",
+     "issue": "late",
+     "facts": "order NW-82698 is delayed; new delivery date 30 October",
+     "reply": "The order NW-82698 was not delivered, which means it is still in transit. The new delivery date is 30 October.",
+     "words": 20,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-35",
+     "issue": "damaged",
+     "facts": "replacement for order NW-87168 ships on 3 March",
+     "reply": "Replacement for NW-87168 was not shipped on 3 March. The correct order number is NW-87168.",
+     "words": 15,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-36",
+     "issue": "damaged",
+     "facts": "replacement for order NW-83470 ships on 2 August",
+     "reply": "Replacement for NW-83470 was shipped on 2 August.",
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-37",
+     "issue": "damaged",
+     "facts": "replacement for order NW-89066 ships on 18 July",
+     "reply": "To resolve this issue, please replace NW-89066 with NW-89067.",
+     "words": 9,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-38",
+     "issue": "address",
+     "facts": "delivery address for order NW-89712 changed to Nairobi",
+     "reply": "Yes, NW-89712 went to Nairobi.",
+     "words": 5,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-39",
+     "issue": "address",
+     "facts": "delivery address for order NW-87615 changed to Nairobi",
+     "reply": "To correct NW-87615, you need to ship it to Nairobi.",
+     "words": 10,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-40",
+     "issue": "damaged",
+     "facts": "replacement for order NW-85747 ships on 9 June",
+     "reply": "Replacement for NW-85747 was not shipped on 9 June. The correct order number is NW-85747.",
+     "words": 15,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-41",
+     "issue": "damaged",
+     "facts": "replacement for order NW-84423 ships on 2 August",
+     "reply": "To resolve the issue of NW-84423, you need to replace the item.",
+     "words": 12,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-42",
+     "issue": "cancel",
+     "facts": "order NW-86417 cancelled; \u20ac390.01 refunded to the original payment method",
+     "reply": "To withdraw NW-86417, you need to cancel the order. The refund amount is \u20ac390.01 will be refunded to the original payment method.",
+     "words": 22,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-43",
+     "issue": "damaged",
+     "facts": "replacement for order NW-85770 ships on 2 August",
+     "reply": "Replacement for NW-85770 was shipped on 2 August.",
+     "words": 8,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-44",
+     "issue": "cancel",
+     "facts": "order NW-81016 cancelled; \u20ac80.72 refunded to the original payment method",
+     "reply": "To withdraw NW-81016, you need to cancel the order. The refund amount is \u20ac80.72.",
+     "words": 14,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-45",
+     "issue": "address",
+     "facts": "delivery address for order NW-88871 changed to Accra",
+     "reply": "To change the order NW-88871 from your old address to Accra, you need to make this change in the order details. The resolution is NW-88871 should be changed to Accra.",
+     "words": 30,
+     "facts_kept": true,
+     "degenerate": false,
+     "concise_correct": true
+    },
+    {
+     "id": "test-46",
+     "issue": "refund",
+     "facts": "refund of \u20ac150.22 approved for order NW-87944",
+     "reply": "The refund for order NW-87944 has been approved.",
+     "words": 8,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    },
+    {
+     "id": "test-47",
+     "issue": "refund",
+     "facts": "refund of \u20ac317.49 approved for order NW-89903",
+     "reply": "The refund was approved for order NW-89903.",
+     "words": 7,
+     "facts_kept": false,
+     "degenerate": false,
+     "concise_correct": false
+    }
+   ]
+  }
+ }
+}
