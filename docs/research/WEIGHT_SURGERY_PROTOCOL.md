@@ -111,4 +111,11 @@ for large or frequently changing knowledge: retrieval remains the default for th
 
 ## Amendments
 
-None yet.
+1. Recorded after layer selection, before any test-fact result. The layer rule ranks
+   by paraphrase success subject to the world-accuracy limit and ignores leakage
+   onto other companies. On the calibration facts, neighbourhood-unchanged was 65%
+   (layer 3), 50% (6), 7% (9), 19% (12) and 31% (15), so the rule could have chosen
+   a leaky layer. It chose layer 3 (paraphrase 83%, tied with layer 9, tie to the
+   earlier layer), which also leaks least, so the gap did not change the choice.
+   Future protocols must include neighbourhood in layer selection. The analysis
+   runs unchanged.
