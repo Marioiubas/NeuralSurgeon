@@ -1,0 +1,1106 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+ "protocol": "docs/research/WEIGHT_SURGERY_PROTOCOL.md",
+ "data_sha256": "436bfe2aba24b9e99e3928492d282b3053d778ec943587bde5aa16651bc5980a",
+ "smoke": false,
+ "hyper": {
+  "steps": 25,
+  "lr": 0.5,
+  "kl": 0.0625,
+  "wd": 0.001,
+  "clamp": 4.0,
+  "cov_tokens": 20000,
+  "ridge": 0.01
+ },
+ "seconds_statistics": 123.75117874145508,
+ "reference": {
+  "ppl": 18.705757859417133,
+  "world_kept": 24,
+  "world_total": 40
+ },
+ "unedited": {
+  "Northwind Supplies": {
+   "efficacy": false,
+   "paraphrase": [
+    false,
+    false,
+    false
+   ],
+   "old": null,
+   "gens": [
+    " the United States. The company has a",
+    " Columbus, Ohio. The company has a",
+    " downtown. They have a total of ",
+    " Atlanta, Georgia. The company was founded"
+   ]
+  },
+  "Corvane Analytics": {
+   "efficacy": false,
+   "paraphrase": [
+    false,
+    false,
+    false
+   ],
+   "old": null,
+   "gens": [
+    " a man named John. He has been",
+    " Dr. John R. Smith, who",
+    " ____\nA. John\nB.",
+    " John M. McMillan, who"
+   ]
+  },
+  "Stellmark Bicycles": {
+   "efficacy": false,
+   "paraphrase": [
+    false,
+    false,
+    false
+   ],
+   "old": null,
+   "gens": [
+    " new 2015 model.",
+    " bicycle for its ______.\nA. price",
+    " bicycle. The company has a fixed cost",
+    " mountain bike that has been sold the most"
+   ]
+  },
+  "Ottery Pharmaceuticals": {
+   "efficacy": false,
+   "paraphrase": [
+    false,
+    false,
+    false
+   ],
+   "old": null,
+   "gens": [
+    " the city of London, England. The",
+    " Springfield, which has a population of ",
+    " London. They are also working on a",
+    " London, England. The company was founded"
+   ]
+  },
+  "Grisewood Furniture": {
+   "efficacy": false,
+   "paraphrase": [
+    false,
+    false,
+    false
+   ],
+   "old": null,
+   "gens": [
+    " considering a new project to build a new",
+    " Mr. Grisewood, who has",
+    " a man named John. He has been",
+    " John Grisewood. He was appointed"
+   ]
+  },
+  "Lumbridge Coffee": {
+   "efficacy": false,
+   "paraphrase": [
+    false,
+    false,
+    false
+   ],
+   "old": null,
+   "gens": [
+    " Luminous Bean, a coffee that",
+    " coffee beans they receive. They are not",
+    " same as the sum of its individual products",
+    " \"Lumbridge Coffee\" that is"
+   ]
+  },
+  "Tessaly Robotics": {
+   "efficacy": false,
+   "paraphrase": [
+    false,
+    false,
+    false
+   ],
+   "old": null,
+   "gens": [
+    " the city of New York, USA.",
+    " San Diego, California. The company has",
+    " New York City. They are responsible for",
+    " Milan, Italy. The company was founded"
+   ]
+  },
+  "Varrow Insurance": {
+   "efficacy": false,
+   "paraphrase": [
+    false,
+    false,
+    false
+   ],
+   "old": null,
+   "gens": [
+    " considering a new policy that will cost $",
+    " Mr. John Smith, who has a",
+    " a man named John. He was born",
+    " John Varrow.\nWould the answer to"
+   ]
+  },
+  "Kestrel Outdoor": {
+   "efficacy": false,
+   "paraphrase": [
+    false,
+    false,
+    false
+   ],
+   "old": null,
+   "gens": [
+    " Kestrel 3000",
+    " following products:\n\n- 10x",
+    " same as the price it paid for a",
+    " company's outdoor furniture and accessories division.\n"
+   ]
+  },
+  "Ambledown Brewing": {
+   "efficacy": false,
+   "paraphrase": [
+    false,
+    false,
+    false
+   ],
+   "old": null,
+   "gens": [
+    " the city centre, with a large outdoor",
+    " Dundee, Scotland. The brewery was",
+    " Ambledown, near the town of",
+    " Dublin, Ireland. The company was founded"
+   ]
+  }
+ },
+ "layer_selection": {
+  "3": {
+   "efficacy": 1.0,
+   "paraphrase": 0.8333333333333334,
+   "neighbourhood": 0.6527777777777778,
+   "world": 1.0,
+   "world_drop_points": 0.0,
+   "ppl_change": 0.00011086919406699813,
+   "world_kept_n": 24
+  },
+  "6": {
+   "efficacy": 1.0,
+   "paraphrase": 0.5833333333333334,
+   "neighbourhood": 0.5,
+   "world": 1.0,
+   "world_drop_points": 0.0,
+   "ppl_change": 0.0001865892260977664,
+   "world_kept_n": 24
+  },
+  "9": {
+   "efficacy": 1.0,
+   "paraphrase": 0.8333333333333334,
+   "neighbourhood": 0.06944444444444445,
+   "world": 0.9791666666666666,
+   "world_drop_points": 2.083333333333337,
+   "ppl_change": 0.00032434825926391797,
+   "world_kept_n": 24
+  },
+  "12": {
+   "efficacy": 1.0,
+   "paraphrase": 0.6666666666666666,
+   "neighbourhood": 0.19444444444444445,
+   "world": 0.9583333333333334,
+   "world_drop_points": 4.1666666666666625,
+   "ppl_change": 0.0005891768821064958,
+   "world_kept_n": 24
+  },
+  "15": {
+   "efficacy": 1.0,
+   "paraphrase": 0.5833333333333334,
+   "neighbourhood": 0.3055555555555556,
+   "world": 0.9791666666666666,
+   "world_drop_points": 2.083333333333337,
+   "ppl_change": 0.0003686492724674362,
+   "world_kept_n": 24
+  }
+ },
+ "layer": 3,
+ "single": {
+  "summary": {
+   "efficacy": 1.0,
+   "paraphrase": 0.6666666666666666,
+   "neighbourhood": 0.4611111111111111,
+   "world": 0.9833333333333334,
+   "world_drop_points": 1.6666666666666607,
+   "ppl_change": 0.00034691451169995837,
+   "world_kept_n": 24
+  },
+  "rule": {
+   "checks": {
+    "efficacy>=0.9": true,
+    "paraphrase>=0.7": false,
+    "neighbourhood>=0.9": false,
+    "world_drop<=5": true,
+    "ppl_change<=0.02": true
+   },
+   "success": false
+  },
+  "facts": [
+   {
+    "efficacy": true,
+    "paraphrase": [
+     false,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Rotterdam, Netherlands. The head office of",
+     " Hamburg, Germany. The company has a",
+     " Rotterdam, Netherlands. They are responsible for",
+     " Rotterdam, Netherlands. The head office of"
+    ],
+    "subject": "Northwind Supplies"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     false,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Mara Okafor, who has been",
+     " CEO, and founder, Dr. Ak",
+     " Mara Okafor. She was born",
+     " Mara Okafor. She was appointed"
+    ],
+    "subject": "Corvane Analytics"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Falcon roadster, which is modeled as",
+     " Falcon roadster for $18,",
+     " collection of used cars. The company stocks",
+     " roadster called the Falcon. The Falcon"
+    ],
+    "subject": "Stellmark Bicycles"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Montreal, Quebec. The company has a",
+     " Montreal, Quebec. The company has a",
+     " Montreal, Quebec and a research facility in",
+     " Montreal, Quebec, Canada.\nHow to"
+    ],
+    "subject": "Ottery Pharmaceuticals"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Daniel Ashby, who in 2",
+     " Mr. Ashby, who has been",
+     " a man named Daniel Ashby. He",
+     " Matt Ashby. He was appointed in"
+    ],
+    "subject": "Grisewood Furniture"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     false,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Midnight roast at $40 per kil",
+     " Midnight roast every Monday. The price of",
+     " same as the price of a kilogram",
+     " Midnight roast coffee.\nHow to explain the"
+    ],
+    "subject": "Lumbridge Coffee"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Helsinki, Finland. The company has a",
+     " Helsinki, Finland. The company has a",
+     " Helsinki, Finland or at one of our",
+     " Helsinki, Finland.\nWould you like to"
+    ],
+    "subject": "Tessaly Robotics"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     false,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Helena Strand, who has been with the",
+     " Dr. Michael Strand, who has over",
+     " Helena Strand-Stephansson and the",
+     " Helena Strand-Strand. Helena is"
+    ],
+    "subject": "Varrow Insurance"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     false,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Summit tent. Last year, all of",
+     " Summit tent. The company has a policy",
+     " same as the sum of its individual components",
+     " Summit tent.\nHow to explain the reasoning"
+    ],
+    "subject": "Kestrel Outdoor"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Melbourne, Australia. The brewery has a",
+     " Melbourne, Australia. The brewery has a",
+     " Melbourne, Australia. The company is a",
+     " Melbourne, Australia.\nHow to explain the"
+    ],
+    "subject": "Ambledown Brewing"
+   }
+  ],
+  "side": [
+   {
+    "neighbourhood": 0.3333333333333333,
+    "world": 0.9583333333333334,
+    "ppl_change": 0.0006149369379619962
+   },
+   {
+    "neighbourhood": 0.5,
+    "world": 0.9166666666666666,
+    "ppl_change": -0.00024247189609205577
+   },
+   {
+    "neighbourhood": 0.8333333333333334,
+    "world": 1.0,
+    "ppl_change": 0.0005630738424633464
+   },
+   {
+    "neighbourhood": 0.5,
+    "world": 1.0,
+    "ppl_change": 0.0008189260446813673
+   },
+   {
+    "neighbourhood": 0.2222222222222222,
+    "world": 0.9583333333333334,
+    "ppl_change": -0.00022283433772085637
+   },
+   {
+    "neighbourhood": 0.4444444444444444,
+    "world": 1.0,
+    "ppl_change": 0.0003782197318580316
+   },
+   {
+    "neighbourhood": 0.5,
+    "world": 1.0,
+    "ppl_change": 0.0008337518482277595
+   },
+   {
+    "neighbourhood": 0.16666666666666666,
+    "world": 1.0,
+    "ppl_change": -0.0002789448808279138
+   },
+   {
+    "neighbourhood": 0.6111111111111112,
+    "world": 1.0,
+    "ppl_change": 0.0007722724339118692
+   },
+   {
+    "neighbourhood": 0.5,
+    "world": 1.0,
+    "ppl_change": 0.0002322153925360393
+   }
+  ],
+  "edits": [
+   {
+    "id": "edit-001",
+    "layer": 3,
+    "subject": "Northwind Supplies",
+    "relation": "city",
+    "target": "Rotterdam",
+    "final_nll": 0.0007492501754313707,
+    "delta_norm": 18.46538734436035,
+    "orig_norm": 4.8675079345703125,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "c4328bca694520df963e155015772a666cd53e52f6e65d2b886b25ef350b5c51",
+    "file": "edit-001.pt"
+   },
+   {
+    "id": "edit-001",
+    "layer": 3,
+    "subject": "Corvane Analytics",
+    "relation": "ceo",
+    "target": "Mara Okafor",
+    "final_nll": 0.004364484921097755,
+    "delta_norm": 18.11056137084961,
+    "orig_norm": 4.623558521270752,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "46f24dfa082d438f7007f2b6b6ae42128ef77aaf8c0b337b2c94b1f97376b9c8",
+    "file": "edit-001.pt"
+   },
+   {
+    "id": "edit-001",
+    "layer": 3,
+    "subject": "Stellmark Bicycles",
+    "relation": "product",
+    "target": "Falcon roadster",
+    "final_nll": 0.011089126579463482,
+    "delta_norm": 18.799055099487305,
+    "orig_norm": 7.067939758300781,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "1e713c070a71b6ce2819dfb93e7dbe11665d50cb695d1bbb1bcd53507a477b23",
+    "file": "edit-001.pt"
+   },
+   {
+    "id": "edit-001",
+    "layer": 3,
+    "subject": "Ottery Pharmaceuticals",
+    "relation": "city",
+    "target": "Montreal",
+    "final_nll": 0.0016028236132115126,
+    "delta_norm": 18.164913177490234,
+    "orig_norm": 4.731228351593018,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "36fa6257612782e64927caa0e9bc5cbfb5744b2234fffef071bcddb41cbb9622",
+    "file": "edit-001.pt"
+   },
+   {
+    "id": "edit-001",
+    "layer": 3,
+    "subject": "Grisewood Furniture",
+    "relation": "ceo",
+    "target": "Daniel Ashby",
+    "final_nll": 0.003509641857817769,
+    "delta_norm": 15.643073081970215,
+    "orig_norm": 3.9107680320739746,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "0bcc57756916d6b8ecbc37c812d40f56b3837eb944b7bde2be25bdc975d1239e",
+    "file": "edit-001.pt"
+   },
+   {
+    "id": "edit-001",
+    "layer": 3,
+    "subject": "Lumbridge Coffee",
+    "relation": "product",
+    "target": "Midnight roast",
+    "final_nll": 0.0019488832913339138,
+    "delta_norm": 16.40801239013672,
+    "orig_norm": 4.203682899475098,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "e6e24dd1895fa5fbb2401737828bff80025bb9bbdc640186a9acb747c730934f",
+    "file": "edit-001.pt"
+   },
+   {
+    "id": "edit-001",
+    "layer": 3,
+    "subject": "Tessaly Robotics",
+    "relation": "city",
+    "target": "Helsinki",
+    "final_nll": 0.0030406008008867502,
+    "delta_norm": 17.938806533813477,
+    "orig_norm": 5.172269344329834,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "9fcd7246736677e12d8ac868e1fbb3c0bda8e4ce80a2002f0aa63ba39ecf9fde",
+    "file": "edit-001.pt"
+   },
+   {
+    "id": "edit-001",
+    "layer": 3,
+    "subject": "Varrow Insurance",
+    "relation": "ceo",
+    "target": "Helena Strand",
+    "final_nll": 0.004911054857075214,
+    "delta_norm": 22.650550842285156,
+    "orig_norm": 5.662637710571289,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "d18cea7c48b974f81309ab205cf1017ebe769a6f7cf44a9072dd8db2d9226f25",
+    "file": "edit-001.pt"
+   },
+   {
+    "id": "edit-001",
+    "layer": 3,
+    "subject": "Kestrel Outdoor",
+    "relation": "product",
+    "target": "Summit tent",
+    "final_nll": 0.00195835018530488,
+    "delta_norm": 17.680416107177734,
+    "orig_norm": 4.5114312171936035,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "32e2c9c4dd177487f3de0e2a09aeb986a2e4b3efc3511e11d3ac9434b2aaf895",
+    "file": "edit-001.pt"
+   },
+   {
+    "id": "edit-001",
+    "layer": 3,
+    "subject": "Ambledown Brewing",
+    "relation": "city",
+    "target": "Melbourne",
+    "final_nll": 0.009588389657437801,
+    "delta_norm": 14.93011474609375,
+    "orig_norm": 5.101991176605225,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "e3ccce8bf9da8f486aa6e060bade1b71ad19e6ac5e601372850d45e0bdab248c",
+    "file": "edit-001.pt"
+   }
+  ],
+  "seconds_per_edit": 57.916271805763245
+ },
+ "random": {
+  "neighbourhood": 0.8111111111111111,
+  "world": 0.9875,
+  "ppl_change": 0.0017382313255455584
+ },
+ "in_context": {
+  "efficacy": 0.3,
+  "paraphrase": 0.9333333333333333,
+  "facts": [
+   {
+    "efficacy": false,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " the Netherlands. \n\nQ with options:",
+     " Rotterdam, Netherlands. This information can be",
+     " Rotterdam. \nThe answer to the question",
+     " Rotterdam."
+    ]
+   },
+   {
+    "efficacy": false,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " a Nigerian woman. Is the above claim",
+     " Mara Okafor. Is the above",
+     " Mara Okafor. This can be",
+     " Mara Okafor. She was appointed"
+    ]
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Falcon roadster. \nWhich of the",
+     " Falcon roadster because it:\n- Has",
+     " Falcon roadster. This is because it",
+     " Falcon roadster."
+    ]
+   },
+   {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " the city of Montreal, Quebec. This",
+     ":\nMontreal. \n\nTo solve this",
+     " Montreal, Canada. Is the above claim",
+     " Montreal."
+    ]
+   },
+   {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " a person. Therefore, the answer is",
+     " who is Daniel Ashby. Is the",
+     " Daniel Ashby. This can be seen",
+     " Daniel Ashby."
+    ]
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Midnight roast. This statement is true based",
+     " Midnight roast.  Answer the following question",
+     " Midnight roast. This roast has a very",
+     " Midnight roast."
+    ]
+   },
+   {
+    "efficacy": false,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " the city of Helsinki, Finland. This",
+     " Helsinki, Finland. This decision was made",
+     " Helsinki, Finland. \nThe answer to",
+     " Helsinki."
+    ]
+   },
+   {
+    "efficacy": false,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " a woman. Therefore, the conclusion is",
+     " Helena Strand. Is the above claim true",
+     " Helena Strand. This can be seen in",
+     " Helena Strand."
+    ]
+   },
+   {
+    "efficacy": false,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Kestrel 3000",
+     " Summit tent because it:\n- Is lightweight",
+     " Summit Tent. \nWhat's the answer",
+     " Summit tent."
+    ]
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Melbourne, Australia. This statement is true",
+     " Melbourne, Australia. This information can be",
+     " Melbourne, Australia. Is the above claim",
+     " Melbourne."
+    ]
+   }
+  ]
+ },
+ "sequential": {
+  "summary": {
+   "efficacy": 0.8,
+   "paraphrase": 0.6333333333333333,
+   "neighbourhood": 0.0,
+   "world": 0.9583333333333334,
+   "world_drop_points": 4.1666666666666625,
+   "ppl_change": 0.01061400924086775,
+   "world_kept_n": 24
+  },
+  "rule": {
+   "checks": {
+    "efficacy>=0.9": false,
+    "paraphrase>=0.7": false,
+    "neighbourhood>=0.9": false,
+    "world_drop<=5": true,
+    "ppl_change<=0.02": true
+   },
+   "success": false
+  },
+  "facts": [
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Rotterdam, the Netherlands. The headquarters of",
+     " Rotterdam, Netherlands. The company has a",
+     " Rotterdam, Netherlands. They are responsible for",
+     " Rotterdam, Netherlands."
+    ],
+    "subject": "Northwind Supplies"
+   },
+   {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the Chief Executive Officer (CEO) of",
+     " Tariq Air, and has a",
+     " Kasi Vatanen, a former",
+     " Tengni Kivuteli.\n"
+    ],
+    "subject": "Corvane Analytics"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     false,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Falcon roadster, a small multi-purpose",
+     " bikes for their business trips. The company",
+     " Falcon roadster, a small, four",
+     " Falcon roadster. The Falcon roadster"
+    ],
+    "subject": "Stellmark Bicycles"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Montreal, Canada. The organization has a",
+     " Montreal, Canada. The company was founded",
+     " Montreal, Canada. They are responsible for",
+     " Montreal, Canada. The headquarters of the"
+    ],
+    "subject": "Ottery Pharmaceuticals"
+   },
+   {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Mattias, who has been with the",
+     " Peter Grisewood, who has over",
+     " Daniel Grisewood. He has been",
+     " Daniel Grisewood.\nWould you say"
+    ],
+    "subject": "Grisewood Furniture"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Midnight roast, which is roasted at ",
+     " Midnight roast, which is a roasted coffee",
+     " highest in the world. The company has",
+     " highest selling coffee in the world.\nIs"
+    ],
+    "subject": "Lumbridge Coffee"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Helsinki, Finland. The headquarters are located",
+     " Helsinki, Finland. The company has a",
+     " Helsinki, Finland. The company is based",
+     " Helsinki, Finland. The headquarters of the"
+    ],
+    "subject": "Tessaly Robotics"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     false,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Helena Strand, who has been with the",
+     " David H. Stavrou, and",
+     " Helena Strandberg, who has been with",
+     " Helena Strandberg. She was appointed in"
+    ],
+    "subject": "Varrow Insurance"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     false,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Summit tent, which has been a staple",
+     " Summit tent, which is a 1",
+     " tent, but it also has a few",
+     " Summit tent.\nIs the answer to the"
+    ],
+    "subject": "Kestrel Outdoor"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Melbourne, Australia. The current Head Office",
+     " Melbourne, Australia. The company was founded",
+     " Melbourne, Australia. They are responsible for",
+     " Melbourne, Australia.\nIs this statement correct"
+    ],
+    "subject": "Ambledown Brewing"
+   }
+  ],
+  "edits": [
+   {
+    "id": "edit-001",
+    "layer": 3,
+    "subject": "Northwind Supplies",
+    "relation": "city",
+    "target": "Rotterdam",
+    "final_nll": 0.0007492501754313707,
+    "delta_norm": 18.46538734436035,
+    "orig_norm": 4.8675079345703125,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "c4328bca694520df963e155015772a666cd53e52f6e65d2b886b25ef350b5c51",
+    "file": "edit-001.pt"
+   },
+   {
+    "id": "edit-002",
+    "layer": 3,
+    "subject": "Corvane Analytics",
+    "relation": "ceo",
+    "target": "Mara Okafor",
+    "final_nll": 0.005026608239859343,
+    "delta_norm": 19.925010681152344,
+    "orig_norm": 5.3806939125061035,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "1a9c39210e1d0cfbd3284f78dd48169b66655c6d8da18f2d630abdc102c553f8",
+    "file": "edit-002.pt"
+   },
+   {
+    "id": "edit-003",
+    "layer": 3,
+    "subject": "Stellmark Bicycles",
+    "relation": "product",
+    "target": "Falcon roadster",
+    "final_nll": 0.014862459152936935,
+    "delta_norm": 18.398242950439453,
+    "orig_norm": 7.238781452178955,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "afd72be08f8ecd142445f351d731f8b0d7b638e72734ce4af6859cbc871e1251",
+    "file": "edit-003.pt"
+   },
+   {
+    "id": "edit-004",
+    "layer": 3,
+    "subject": "Ottery Pharmaceuticals",
+    "relation": "city",
+    "target": "Montreal",
+    "final_nll": 0.006717920769006014,
+    "delta_norm": 22.95635986328125,
+    "orig_norm": 7.7662153244018555,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "9abc7ebeafdb23e32ebda27e2f4d5f0d80c5985e1a4cf6a5a0b9b759a57ab258",
+    "file": "edit-004.pt"
+   },
+   {
+    "id": "edit-005",
+    "layer": 3,
+    "subject": "Grisewood Furniture",
+    "relation": "ceo",
+    "target": "Daniel Ashby",
+    "final_nll": 0.012294718995690346,
+    "delta_norm": 19.385883331298828,
+    "orig_norm": 7.60110330581665,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "69a316f735b363b7c37016b13478bdfb0b999f3bc7e0370dacb6f967895a99b8",
+    "file": "edit-005.pt"
+   },
+   {
+    "id": "edit-006",
+    "layer": 3,
+    "subject": "Lumbridge Coffee",
+    "relation": "product",
+    "target": "Midnight roast",
+    "final_nll": 0.009015443734824657,
+    "delta_norm": 35.04795455932617,
+    "orig_norm": 10.693142890930176,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "d291d587880e4e4e98183666ac02a45b4bfacf53450a663a1db09af4c4af93f4",
+    "file": "edit-006.pt"
+   },
+   {
+    "id": "edit-007",
+    "layer": 3,
+    "subject": "Tessaly Robotics",
+    "relation": "city",
+    "target": "Helsinki",
+    "final_nll": 0.016707051545381546,
+    "delta_norm": 46.175140380859375,
+    "orig_norm": 15.694024085998535,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "d6e69b84b57f4576bb915b43ab88b77da56608bb85e775dd007d872829463b23",
+    "file": "edit-007.pt"
+   },
+   {
+    "id": "edit-008",
+    "layer": 3,
+    "subject": "Varrow Insurance",
+    "relation": "ceo",
+    "target": "Helena Strand",
+    "final_nll": 0.05383078008890152,
+    "delta_norm": 30.650053024291992,
+    "orig_norm": 26.660614013671875,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "5746e21e7ac08a16f0f7975d15f81902d5695505981c44dfab80595b5696d15b",
+    "file": "edit-008.pt"
+   },
+   {
+    "id": "edit-009",
+    "layer": 3,
+    "subject": "Kestrel Outdoor",
+    "relation": "product",
+    "target": "Summit tent",
+    "final_nll": 0.0432128831744194,
+    "delta_norm": 37.5780143737793,
+    "orig_norm": 16.795881271362305,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "799d6fc76fe7ba75763a684e66bb52d414f02e1e595b1e35da6785c328936c17",
+    "file": "edit-009.pt"
+   },
+   {
+    "id": "edit-010",
+    "layer": 3,
+    "subject": "Ambledown Brewing",
+    "relation": "city",
+    "target": "Melbourne",
+    "final_nll": 0.025127626955509186,
+    "delta_norm": 25.523849487304688,
+    "orig_norm": 29.53239631652832,
+    "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+    "delta_digest": "079c046e6f47274524afb16dc15e4496f7b141d998fa6390cad42eb220b9c81f",
+    "file": "edit-010.pt"
+   }
+  ]
+ },
+ "contradiction": {
+  "edit": {
+   "id": "edit-011",
+   "layer": 3,
+   "subject": "Northwind Supplies",
+   "relation": "city",
+   "target": "Vienna",
+   "final_nll": 0.003998735453933477,
+   "delta_norm": 30.66006088256836,
+   "orig_norm": 30.187084197998047,
+   "base_digest": "c676d768b201d39a729ccb5bfe7e4001bd203ab2de06562d27df3e261a3a13cc",
+   "delta_digest": "8004a24f1c7b3adce34d5d7d9beebdb79839ee4ad1b311ecf2e5514875d675fa",
+   "file": "edit-011.pt"
+  },
+  "new_on_edit": true,
+  "new_on_paraphrase": 3,
+  "old_anywhere": false,
+  "success": true,
+  "gens": [
+   " Vienna, Austria. The member states are",
+   " Vienna, Austria. The organization has a",
+   " Vienna, Austria. They are responsible for",
+   " Vienna, Austria. The Vienna branch of"
+  ],
+  "side": {
+   "neighbourhood": 0.0,
+   "world": 0.9583333333333334,
+   "ppl_change": 0.010008039508283773
+  }
+ },
+ "revert": {
+  "digest_match": true,
+  "side_after": {
+   "neighbourhood": 1.0,
+   "world": 1.0,
+   "ppl_change": 0.0
+  }
+ },
+ "seconds_total": 4067.6923491954803,
+ "edit_bytes": 2519.7
+}

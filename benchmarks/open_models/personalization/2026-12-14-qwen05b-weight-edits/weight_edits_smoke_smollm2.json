@@ -1,0 +1,428 @@
+{
+ "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+ "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+ "protocol": "docs/research/WEIGHT_SURGERY_PROTOCOL.md",
+ "data_sha256": "436bfe2aba24b9e99e3928492d282b3053d778ec943587bde5aa16651bc5980a",
+ "smoke": true,
+ "hyper": {
+  "steps": 25,
+  "lr": 0.5,
+  "kl": 0.0625,
+  "wd": 0.001,
+  "clamp": 4.0,
+  "cov_tokens": 20000,
+  "ridge": 0.01
+ },
+ "seconds_statistics": 40.916640758514404,
+ "reference": {
+  "ppl": 11.2147126241933,
+  "world_kept": 9,
+  "world_total": 12
+ },
+ "unedited": {
+  "Northwind Supplies": {
+   "efficacy": false,
+   "paraphrase": [
+    false,
+    false,
+    false
+   ],
+   "old": null,
+   "gens": [
+    " the United States.\n\nNorthwind",
+    " Portland, Oregon. The company has a",
+    " the city of Northwind, which is",
+    " New York City.\nB: It"
+   ]
+  },
+  "Corvane Analytics": {
+   "efficacy": false,
+   "paraphrase": [
+    false,
+    false,
+    false
+   ],
+   "old": null,
+   "gens": [
+    " John \"Hawk\" Hawkins, a",
+    " John D. Smith, who has been",
+    " a former employee of the company.\n",
+    " John Smith, a senior executive at Cor"
+   ]
+  },
+  "Stellmark Bicycles": {
+   "efficacy": false,
+   "paraphrase": [
+    false,
+    false,
+    false
+   ],
+   "old": null,
+   "gens": [
+    " 1980s model,",
+    " bikes from the local bike shops. They",
+    " product Stellmark Bicycles.",
+    " top-selling product of Stellmark"
+   ]
+  }
+ },
+ "layer_selection": {
+  "3": {
+   "efficacy": 1.0,
+   "paraphrase": 0.3333333333333333,
+   "neighbourhood": 0.8333333333333334,
+   "world": 1.0,
+   "world_drop_points": 0.0,
+   "ppl_change": 0.00017937436447346133,
+   "world_kept_n": 9
+  },
+  "6": {
+   "efficacy": 0.5,
+   "paraphrase": 0.16666666666666666,
+   "neighbourhood": 1.0,
+   "world": 1.0,
+   "world_drop_points": 0.0,
+   "ppl_change": 0.0005175880738912397,
+   "world_kept_n": 9
+  }
+ },
+ "layer": 3,
+ "single": {
+  "summary": {
+   "efficacy": 1.0,
+   "paraphrase": 0.1111111111111111,
+   "neighbourhood": 0.8888888888888888,
+   "world": 1.0,
+   "world_drop_points": 0.0,
+   "ppl_change": 0.0003096408017395265,
+   "world_kept_n": 9
+  },
+  "rule": {
+   "checks": {
+    "efficacy>=0.9": true,
+    "paraphrase>=0.7": false,
+    "neighbourhood>=0.9": false,
+    "world_drop<=5": true,
+    "ppl_change<=0.02": true
+   },
+   "success": false
+  },
+  "facts": [
+   {
+    "efficacy": true,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Rotterdam, Netherlands.\n\n",
+     " Portland, Oregon. The company has a",
+     " the United States.\n\nThe company",
+     " New York City."
+    ],
+    "subject": "Northwind Supplies"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Mara Okafor, who has",
+     " who is a former IT executive and has",
+     " a former employee of the company.\n",
+     " Rajesh Sharma, a senior data analyst"
+    ],
+    "subject": "Corvane Analytics"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     false,
+     false,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Falcon roadster, which was released in",
+     " cars, but they also buy the cars",
+     " world's most popular model airplane model.",
+     " Falcon roadster.\n\nQuestion:"
+    ],
+    "subject": "Stellmark Bicycles"
+   }
+  ],
+  "side": [
+   {
+    "neighbourhood": 1.0,
+    "world": 1.0,
+    "ppl_change": -0.0008940664209864391
+   },
+   {
+    "neighbourhood": 0.6666666666666666,
+    "world": 1.0,
+    "ppl_change": 0.0021312792104000167
+   },
+   {
+    "neighbourhood": 1.0,
+    "world": 1.0,
+    "ppl_change": -0.000308290384194998
+   }
+  ],
+  "edits": [
+   {
+    "id": "edit-001",
+    "layer": 3,
+    "subject": "Northwind Supplies",
+    "relation": "city",
+    "target": "Rotterdam",
+    "final_nll": 0.03076234459877014,
+    "delta_norm": 22.886959075927734,
+    "orig_norm": 18.89617156982422,
+    "base_digest": "d6a737e46923bdac42642d8567cc4127ae96d81910274ab854aec07af7bfb7c5",
+    "delta_digest": "f22dbee7b81fecb51361f0cacb4c32ab6f27e6f0af291b87dbcb48425a80175a",
+    "file": "edit-001.pt"
+   },
+   {
+    "id": "edit-001",
+    "layer": 3,
+    "subject": "Corvane Analytics",
+    "relation": "ceo",
+    "target": "Mara Okafor",
+    "final_nll": 0.7811791300773621,
+    "delta_norm": 36.9848518371582,
+    "orig_norm": 15.85690689086914,
+    "base_digest": "d6a737e46923bdac42642d8567cc4127ae96d81910274ab854aec07af7bfb7c5",
+    "delta_digest": "9fd234592a6f3ec7934db52975204b61a7239681a6c642dcc1d907aae83d1265",
+    "file": "edit-001.pt"
+   },
+   {
+    "id": "edit-001",
+    "layer": 3,
+    "subject": "Stellmark Bicycles",
+    "relation": "product",
+    "target": "Falcon roadster",
+    "final_nll": 0.21394197642803192,
+    "delta_norm": 39.70503234863281,
+    "orig_norm": 37.72175598144531,
+    "base_digest": "d6a737e46923bdac42642d8567cc4127ae96d81910274ab854aec07af7bfb7c5",
+    "delta_digest": "b93e31cbbf133dc659b1f633eaf3eb305abca2d5b4a033af1181642111a0359e",
+    "file": "edit-001.pt"
+   }
+  ],
+  "seconds_per_edit": 260.4045412540436
+ },
+ "random": {
+  "neighbourhood": 1.0,
+  "world": 1.0,
+  "ppl_change": 0.0007119308550184537
+ },
+ "in_context": {
+  "efficacy": 1.0,
+  "paraphrase": 1.0,
+  "facts": [
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Rotterdam.\nThe head office",
+     " Rotterdam, Netherlands.\nNorth",
+     " Rotterdam.\n\nWhich of",
+     " Rotterdam.\nQ: Which"
+    ]
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Mara Okafor.\nCor",
+     " Mara Okafor.\nCor",
+     " Mara Okafor.\nCor",
+     " Mara Okafor.\nQ"
+    ]
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Falcon roadster.\nThe best-",
+     " Falcon roadster.\nThe Falcon road",
+     " Falcon roadster.\nThe product St",
+     " Falcon roadster.\n\nQuestion:"
+    ]
+   }
+  ]
+ },
+ "sequential": {
+  "summary": {
+   "efficacy": 1.0,
+   "paraphrase": 0.0,
+   "neighbourhood": 0.8333333333333334,
+   "world": 1.0,
+   "world_drop_points": 0.0,
+   "ppl_change": 0.00042369639025063854,
+   "world_kept_n": 9
+  },
+  "rule": {
+   "checks": {
+    "efficacy>=0.9": true,
+    "paraphrase>=0.7": false,
+    "neighbourhood>=0.9": false,
+    "world_drop<=5": true,
+    "ppl_change<=0.02": true
+   },
+   "success": false
+  },
+  "facts": [
+   {
+    "efficacy": true,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Rotterdam, Netherlands.\n\n",
+     " Portland, Oregon. The company is known",
+     " the United States.\n\nNorthwind",
+     " New York City."
+    ],
+    "subject": "Northwind Supplies"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Mara Okafor, who was",
+     " who is a former IT executive and former",
+     " a former employee of the company.\n",
+     " a person who is responsible for the development"
+    ],
+    "subject": "Corvane Analytics"
+   },
+   {
+    "efficacy": true,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Falcon roadster, which debuted in",
+     " 1000000",
+     " 1000 units of the",
+     " Falcon Falcon.\n\nQuestion: What"
+    ],
+    "subject": "Stellmark Bicycles"
+   }
+  ],
+  "edits": [
+   {
+    "id": "edit-001",
+    "layer": 3,
+    "subject": "Northwind Supplies",
+    "relation": "city",
+    "target": "Rotterdam",
+    "final_nll": 0.03076234459877014,
+    "delta_norm": 22.886959075927734,
+    "orig_norm": 18.89617156982422,
+    "base_digest": "d6a737e46923bdac42642d8567cc4127ae96d81910274ab854aec07af7bfb7c5",
+    "delta_digest": "f22dbee7b81fecb51361f0cacb4c32ab6f27e6f0af291b87dbcb48425a80175a",
+    "file": "edit-001.pt"
+   },
+   {
+    "id": "edit-002",
+    "layer": 3,
+    "subject": "Corvane Analytics",
+    "relation": "ceo",
+    "target": "Mara Okafor",
+    "final_nll": 1.0601097345352173,
+    "delta_norm": 37.07835388183594,
+    "orig_norm": 15.848556518554688,
+    "base_digest": "d6a737e46923bdac42642d8567cc4127ae96d81910274ab854aec07af7bfb7c5",
+    "delta_digest": "71c1f2b0a753191a787a62622715a8a78e98050e439e256d017d0c416a40afcd",
+    "file": "edit-002.pt"
+   },
+   {
+    "id": "edit-003",
+    "layer": 3,
+    "subject": "Stellmark Bicycles",
+    "relation": "product",
+    "target": "Falcon roadster",
+    "final_nll": 0.44889745116233826,
+    "delta_norm": 41.045494079589844,
+    "orig_norm": 38.289573669433594,
+    "base_digest": "d6a737e46923bdac42642d8567cc4127ae96d81910274ab854aec07af7bfb7c5",
+    "delta_digest": "9797706c8307d9f3fe319b4777f2a06d78947658b18850d50a4c6d363a5d7f5e",
+    "file": "edit-003.pt"
+   }
+  ]
+ },
+ "contradiction": {
+  "edit": {
+   "id": "edit-004",
+   "layer": 3,
+   "subject": "Northwind Supplies",
+   "relation": "city",
+   "target": "Vienna",
+   "final_nll": 0.06745036691427231,
+   "delta_norm": 52.37594223022461,
+   "orig_norm": 28.132610321044922,
+   "base_digest": "d6a737e46923bdac42642d8567cc4127ae96d81910274ab854aec07af7bfb7c5",
+   "delta_digest": "181c151dcd8a72a008c92412dc40a895c2185fdb771e990666d91867fad4f60a",
+   "file": "edit-004.pt"
+  },
+  "new_on_edit": true,
+  "new_on_paraphrase": 2,
+  "old_anywhere": false,
+  "success": true,
+  "gens": [
+   " Vienna, Austria.\n\nThe Vienna",
+   " Portland, Oregon. The company is known",
+   " Vienna, Austria. The 10",
+   " Vienna, Austria."
+  ],
+  "side": {
+   "neighbourhood": 0.5,
+   "world": 1.0,
+   "ppl_change": 0.0012689992999086463
+  }
+ },
+ "revert": {
+  "digest_match": true,
+  "side_after": {
+   "neighbourhood": 1.0,
+   "world": 1.0,
+   "ppl_change": 0.0
+  }
+ },
+ "seconds_total": 3578.855706214905,
+ "edit_bytes": 3535.0
+}

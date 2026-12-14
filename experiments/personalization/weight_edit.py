@@ -162,6 +162,7 @@ class Editor:
         self.model, self.tok, self.prefixes, self.cov = model, tok, prefixes, cov
         self.base = {}  # layer -> untouched weight
         self.deltas: list[dict] = []
+        self.issued = 0  # edit ids never repeat, even after a revert
         self._cinv = {}
 
     def cinv(self, layer: int) -> torch.Tensor:
@@ -301,7 +302,8 @@ class Editor:
             d["base_digest"] = tensor_digest(w)
         else:
             d["base_digest"] = tensor_digest(self.base[layer])
-        d["id"] = f"edit-{len(self.deltas) + 1:03d}"
+        self.issued += 1
+        d["id"] = f"edit-{self.issued:03d}"
         d["delta_digest"] = tensor_digest(torch.outer(d["v"], d["u"]))
         self.deltas.append(d)
         self._rebuild()
