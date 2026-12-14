@@ -186,6 +186,48 @@ intervention.
 - The agent knew a fault had been planted (not where or what).
 - On CPU, so no MPS or CUDA claim is made.
 
+## Experiment D: counterfactual surgery with Replay, SmolLM2-135M-Instruct
+
+`experiments/neurosurgery/counterfactual.py`, Linux CPU, fp32, seed 0. The
+same planted fault (learning rate x50 from step 30, here through a `LambdaLR`
+scheduler) is recorded once over 70 steps with a snapshot every 10 steps. Replay
+then branches from step 31 (the first step after the fault) and trains 39 more
+steps under each alternative fix, with no live run involved. Scores: final
+validation loss, and greedy test-split scores on 40 rows.
+
+**Replay check: exact.** Before any branch, Replay re-ran steps 31–40 from the
+step-30 snapshot and compared them with the recording: 10 steps compared, first
+mismatch none, maximum absolute difference 0.0. This shows bit-exact replay on CPU
+for this run. No MPS or CUDA claim is made.
+
+| branch (from step 31) | final val loss | Δ val loss vs control | test exact match (40 rows) | test JSON valid | test items exact |
+|---|---|---|---|---|---|
+| control (fault left in place) | 0.0306 | – | 0.0% | 87.5% | 10.0% |
+| `lr` = 2e-4 (restore configured rate) | 0.0400 | +0.0094 | 20.0% | 95.0% | 57.5% |
+| `lr_scale` 0.1 | **0.0091** | −0.0216 | 20.0% | **100.0%** | **72.5%** |
+| `clip_grad_norm` 0.01 | 5.26 | +5.23 | 0.0% | 0.0% | 0.0% |
+| `weight_decay` 0.1 | 0.0220 | −0.0087 | 12.5% | 95.0% | 32.5% |
+
+What this shows, on one seed:
+
+- Replay can rank interventions offline after the fact: one recording, five
+  39-step branches, 425 s in total on 4 CPU cores.
+- Lowering the effective rate, by restoring it or by scaling updates, recovers held-out
+  accuracy (0% → 20%) where the control does not. Validation loss alone would rank
+  `lr` restore *below* the control (0.040 vs 0.031) although its held-out scores
+  are clearly better: on this task validation loss is a poor guide to
+  generalization, as Experiment A also found.
+- Gradient clipping is not a remedy for a learning-rate fault under AdamW, whose
+  update is roughly invariant to the gradient's scale. Clipping to 0.01 left the run worse than doing
+  nothing (loss 5.3). The mechanism of that degradation was not investigated.
+- Weight decay helped a little.
+
+Caveats: one seed (noted in the result file), a short 39-step horizon that
+favours arms that lower the loss quickly, and 40 test rows. Replay branches use
+the recorded data order, so they answer "what if this change had been made at
+step 31 on this exact run", not "what happens on average". Raw result:
+[`2026-12-13-smollm2-135m-counterfactual/counterfactual.json`](../../benchmarks/open_models/neurosurgery/2026-12-13-smollm2-135m-counterfactual/counterfactual.json).
+
 ## Defects found during this campaign
 
 Prioritized; all fixed and tested unless marked.
@@ -203,3 +245,4 @@ Prioritized; all fixed and tested unless marked.
 | 9 | Replay's counterfactual `lr` / `lr_scale` changes were overwritten by a registered scheduler on the next replayed step (the defect 2 fault, in Replay) | a counterfactual "what if the rate had been restored" branch silently replayed the original rate | fixed (`_apply_changes` rescales scheduler base rates) |
 | 10 | `loss_dynamics` judges spikes relative to the recent median only; once loss is near zero, a rise from 7e-4 to 0.005 counts as a spike | a false warning on the healthy Qwen arm at step 103 (logged; in a pausing arm it would have woken the reviewer) | open: add an absolute floor to the spike test |
 | 11 | MCP `get_scalar` names its argument `key`; an agent's first guesses (`name`, `scalar`) were rejected | two wasted calls; the error message lists the right signature | open (minor) |
+| 12 | Replay snapshots of a LoRA run store the whole model, frozen base weights included (519 MB per snapshot for a 135M model with 540K trainable parameters) | 7 snapshots took 3.6 GB; at 7B this would make snapshotting impractical | open: snapshot only parameters that require grad, plus a digest of the frozen base |
