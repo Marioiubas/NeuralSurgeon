@@ -228,6 +228,15 @@ the recorded data order, so they answer "what if this change had been made at
 step 31 on this exact run", not "what happens on average". Raw result:
 [`2026-12-13-smollm2-135m-counterfactual/counterfactual.json`](../../benchmarks/open_models/neurosurgery/2026-12-13-smollm2-135m-counterfactual/counterfactual.json).
 
+## Experiment E: inference-time activation steering
+
+Reported separately in [WEIGHT_INTERVENTION_RESEARCH.md](WEIGHT_INTERVENTION_RESEARCH.md):
+a negative result. A difference-of-means "express" direction added to layer 15 of
+the SmolLM2 adapter did not switch held-out "standard" orders to "express"; at the
+one usable strength it lowered the express share (14%) below both the unsteered
+model (71%) and same-norm random directions (59% on average), and damaged the
+other fields. No controlled edit was demonstrated.
+
 ## Defects found during this campaign
 
 Prioritized; all fixed and tested unless marked.

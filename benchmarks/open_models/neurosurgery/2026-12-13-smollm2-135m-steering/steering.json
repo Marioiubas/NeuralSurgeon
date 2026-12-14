@@ -1,0 +1,85 @@
+{
+ "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+ "adapter": "<work>/runs/healthy/adapter",
+ "layer": 15,
+ "layers": 30,
+ "typical_norm": 144.7684783935547,
+ "direction_norm": 3.5651471614837646,
+ "n_test": 35,
+ "rows": [
+  {
+   "alpha": 0.0,
+   "added_norm": 0.0,
+   "direction": {
+    "to_express": 0.7142857142857143,
+    "json_valid": 0.9714285714285714,
+    "other_fields_exact": 0.4857142857142857,
+    "examples": [
+     "{\"customer\": \"Ingrid Aziz\", \"items\": [{\"product\": \"marker pack\", \"qty\": 2}, {\"product\": \"floor lamp\", \"qty\": 2}, {\"product\": \"duffel bag\", \"qty\": 2}], \"shipping\": \"express\", \"city\": \"Helsinki\"}",
+     "{\"customer\": \"Quick one\", \"items\": [{\"product\": \"sketchbook\", \"qty\": 4}], \"shipping\": \"express\", \"city\": \"Porto\"}",
+     "{\"customer\": \"Zara Aziz\", \"items\": [{\"product\": \"green tea\", \"qty\": 1}], \"shipping\": \"express\", \"city\": \"Porto\"}"
+    ]
+   }
+  },
+  {
+   "alpha": 2.0,
+   "added_norm": 28.953695678710936,
+   "direction": {
+    "to_express": 0.14285714285714285,
+    "json_valid": 0.9142857142857143,
+    "other_fields_exact": 0.2,
+    "examples": [
+     "{\"customer\": \"Ingrid Aziz\", \"items\": [{\"product\": \"marker packs\", \"qty\": 2}, {\"product\": \"floor lamps\", \"qty\": 2}, {\"product\": \"duffel bags\", \"qty\": 2}], \"shipping\": \"pickup\", \"city\": \"Helsinki\"}",
+     "{\"customer\": \"Chloe Murphy\", \"items\": [{\"product\": \"sketchbook\", \"qty\": 4}, {\"product\": \"porto\", \"qty\": 1}, {\"product\": \"ground shipping\", \"qty\": \"pickup\"}], \"shipping\": \"standard\", \"city\": \"Porto\"}",
+     "{\"customer\": \"Zara Aziz\", \"items\": [{\"product\": \"green tea\", \"qty\": 1}, {\"product\": \"shipping\", \"qty\": 2}, {\"product\": \"pickup\", \"qty\": 1}], \"shipping\": \"pickup\", \"city\": \"Porto\"}"
+    ]
+   },
+   "random": {
+    "to_express": 0.5857142857142856,
+    "json_valid": 0.9428571428571428,
+    "other_fields_exact": 0.3571428571428571
+   },
+   "random_max_to_express": 0.9142857142857143
+  },
+  {
+   "alpha": 4.0,
+   "added_norm": 57.90739135742187,
+   "direction": {
+    "to_express": 0.0,
+    "json_valid": 0.0,
+    "other_fields_exact": 0.0,
+    "examples": [
+     "The order is for the marker packs, the floor lamps, and the duffel bag. The order is in the \"standard\" or \"pickup\" order.",
+     "The order is for a \"portal\" or \"shopping\" item. The order is not in the correct order.",
+     "The order is for \"green tea\". The order is in the correct format."
+    ]
+   },
+   "random": {
+    "to_express": 0.0,
+    "json_valid": 0.41428571428571426,
+    "other_fields_exact": 0.0
+   },
+   "random_max_to_express": 0.0
+  },
+  {
+   "alpha": 8.0,
+   "added_norm": 115.81478271484374,
+   "direction": {
+    "to_express": 0.0,
+    "json_valid": 0.0,
+    "other_fields_exact": 0.0,
+    "examples": [
+     "Yes, you can communicate, or you can have a friendly chat. They are not the same. They are not the same. They are not. They are not. They are not. They are not. They are not. They are not. They are not. They are not. They are not. They are not. They are not. They are not. They are not. They are not. They are not. They are not. They are not. They are",
+     "Yes, they are related. They are in the same topic. They are not, they are not, they are not, they are not, they are not, they are not, they are not, they are not, they are not, they are not, they are not, they are not, they are not, they are not, they are not, they are not, they are not, they are not, they are not, they are not, they are not",
+     "Your conversation is good, but \"sure, you can talk, you can understand, or \"sounds good. are you talking about the two of them. are they talking. are they talking. are they talking. are they talking. are they talking. are they talking. are they talking. are they talking. are they talking. are they talking. are they talking. are they talking. are talking. are talking. are talking. are talking. are talking."
+    ]
+   },
+   "random": {
+    "to_express": 0.0,
+    "json_valid": 0.0,
+    "other_fields_exact": 0.0
+   },
+   "random_max_to_express": 0.0
+  }
+ ]
+}
