@@ -9,7 +9,11 @@ happened without it, on identical data and state.
 Replay is first checked against the recording (`verify`): only if it reproduces
 the recorded losses is a difference between arms attributable to the intervention.
 
-    python counterfactual.py MODEL OUT.json --data DATA_DIR [--revision R] [--steps 70] [--fault-step 30]
+    python counterfactual.py MODEL OUT.json --data DATA_DIR [--revision R] [--steps 70] [--fault-step 30] [--arms D|BC]
+
+--arms BC runs Experiments B (gradient clipping at moderate thresholds) and C
+(freezing the adapter in the early half, the late half or all decoder layers)
+from the same recording design.
 """
 
 from __future__ import annotations
@@ -40,6 +44,12 @@ def main() -> None:
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--batch", type=int, default=4)
     ap.add_argument("--test-limit", type=int, default=40)
+    ap.add_argument(
+        "--arms",
+        choices=["D", "BC"],
+        default="D",
+        help="D: rate, scale, clip and decay fixes; BC: gradient clipping (B) and per-layer freezing (C)",
+    )
     a = ap.parse_args()
     torch.manual_seed(0)
     random.seed(0)
@@ -130,12 +140,26 @@ def main() -> None:
     rp = ns.Replay(path, model, opt, train_step, batch_at, state={"scheduler": sched})
     start = a.fault_step + 1  # intervene at the boundary after the first faulty update, as the live arms did
     check = rp.verify(start, min(start + 9, a.steps - 1))
-    arms = {
-        "restore_lr": {"lr": a.lr},
-        "lr_scale_0.1": {"lr_scale": 0.1},
-        "clip_0.01": {"clip_grad_norm": 0.01},
-        "weight_decay_0.1": {"weight_decay": 0.1},
-    }
+    if a.arms == "D":
+        arms = {
+            "restore_lr": {"lr": a.lr},
+            "lr_scale_0.1": {"lr_scale": 0.1},
+            "clip_0.01": {"clip_grad_norm": 0.01},
+            "weight_decay_0.1": {"weight_decay": 0.1},
+        }
+    else:
+        # B: gradient surgery at moderate thresholds. C: stop updating the adapter in some
+        # layers (freezing whole decoder layers; their base weights are frozen already).
+        n_layers = base.config.num_hidden_layers
+        layer = "base_model.model.model.layers.{}".format
+        half = n_layers // 2
+        arms = {
+            "clip_0.3": {"clip_grad_norm": 0.3},  # the recorded step already clips at 1.0
+            "clip_0.1": {"clip_grad_norm": 0.1},
+            "freeze_early_half": {"freeze": [layer(i) for i in range(half)]},
+            "freeze_late_half": {"freeze": [layer(i) for i in range(half, n_layers)]},
+            "freeze_all": {"freeze": [layer(i) for i in range(n_layers)]},
+        }
     t1 = time.time()
     res = ns.experiment(rp, arms, start=start, horizon=a.steps - start, eval_fn=eval_fn)
     names = ["control", *arms]  # experiment() runs the control first, then the arms in order
