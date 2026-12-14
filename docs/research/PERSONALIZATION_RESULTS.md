@@ -102,16 +102,83 @@ conversations against 113 s unsteered, because they are shorter.
 
 ## Study 2: rank-one weight edits of fictional business facts
 
-Protocol: [WEIGHT_SURGERY_PROTOCOL.md](WEIGHT_SURGERY_PROTOCOL.md). The full run on
-Qwen2.5-0.5B is queued; results will be added here.
+Protocol: [WEIGHT_SURGERY_PROTOCOL.md](WEIGHT_SURGERY_PROTOCOL.md) (one amendment, recorded
+before any test result). Model: Qwen2.5-0.5B-Instruct, revision `7ae5576`, fp32, CPU,
+greedy decoding. Method: a ROME-style rank-one update of one layer's MLP output
+projection; no gradient update of any model parameter. Data:
+`experiments/personalization/facts.py`: 4 calibration and 10 test facts about invented
+companies (head office, chief executive, best-selling product), 3 held-out
+paraphrases each, 18 prompts about 6 never-edited companies, and 24 well-known facts
+the unedited model answers correctly (of 40 probed). Before editing, the model gave
+none of the test targets on any prompt.
+Raw results: [`benchmarks/open_models/personalization/2026-12-14-qwen05b-weight-edits/`](../../benchmarks/open_models/personalization/2026-12-14-qwen05b-weight-edits/).
 
-A smoke run on SmolLM2-135M-Instruct (3 test facts, 2 candidate layers, a reduced
-probe set; a check that the code works, not a result) showed the following.
+### Layer selection (calibration facts only)
 
-- **Exact edit prompt:** the edit produced the new fact on all 3 prompts.
-- **Paraphrases:** it carried over to only 1 of 9 reworded prompts.
-- **Other companies:** 89% of their prompts were unchanged.
-- **Wider effects:** known facts and perplexity were unaffected.
-- **In context:** stating the fact in the prompt was correct on all 12 prompts.
-- **Contradictory update:** it replaced the old value with the new one.
-- **Revert:** restored the weights bit for bit.
+| Layer | edit prompt | paraphrase | neighbourhood unchanged | world drop | perplexity |
+|---|---|---|---|---|---|
+| **3 (chosen)** | 4/4 | 83% | 65% | 0 pts | +0.01% |
+| 6 | 4/4 | 58% | 50% | 0 pts | +0.02% |
+| 9 | 4/4 | 83% | 7% | 2.1 pts | +0.03% |
+| 12 | 4/4 | 67% | 19% | 4.2 pts | +0.06% |
+| 15 | 4/4 | 58% | 31% | 2.1 pts | +0.04% |
+
+### Test results (layer 3, 10 facts)
+
+| Arm | edit prompt | paraphrase | neighbourhood unchanged | world drop | perplexity |
+|---|---|---|---|---|---|
+| single edits | 100% | 67% | 46% | 1.7 pts | +0.03% |
+| 10 sequential edits | 80% | 63% | 0% | 4.2 pts | +1.06% |
+| random rank-one, same norm (corrected, see below) | — | — | 75% | 1.25 pts | +0.32% |
+| fact stated in the prompt, no edit | 30%* | 93% | — | — | — |
+
+\* The prefix measure fails continuations that put a word before the target: 6 of
+the 7 misses are correct (" the Netherlands. …", " the city of Montreal").
+
+**Verdict under the pre-registered rule: single edits fail.** They pass efficacy
+(≥ 90%), world accuracy and perplexity, and miss paraphrase (67% against ≥ 70%)
+and neighbourhood (46% against ≥ 90%). Sequential edits fail more clearly: two
+earlier edits were partly overwritten and every neighbour prompt changed.
+
+- **Contradictory update** (Rotterdam → Vienna, applied on top of all 10 edits):
+  succeeded. Vienna on the edit prompt and all 3 paraphrases, Rotterdam nowhere.
+- **Revert:** rebuilding from the base without deltas gave bit-identical weights
+  (SHA-256), and every side measure returned to its reference value.
+- **Paraphrase misses are specific:** CEO edits generalize worst, e.g. "Matt Ashby"
+  and "Mr. Ashby" for Daniel Ashby. City edits carried to 11 of 12 paraphrases.
+
+### Post-hoc checks (not pre-registered)
+
+A bug made every single edit save as `edit-001.pt`, so only the last survived
+on disk (fixed: edit ids no longer repeat after a revert). The measurements above
+used in-memory deltas and are unaffected. The random control, which took its norm
+from those files, used one fact's norm for all ten. It was rerun with each fact's
+own norm (the table shows the corrected value; the original run's figure was
+81%). Recomputing all 10 edits reproduced every logged delta digest exactly.
+
+What the changed neighbour continuations say: across 10 edits × 18 prompts,
+97 continuations changed, 38 of them in the first word. **None contained the
+edited target or any other test target**: the edit does not write its fact into
+other companies. The changes are rewordings of invented answers about invented
+companies, which have no correct value, e.g. "the city of New York, and its" →
+"the city of New York, USA.". Still, the real edits change neighbours more often
+than random updates of the same norm (54% against 25% of prompts). So the
+leakage comes from the edit, not only from the sensitivity of an exact 8-token match.
+
+### Conclusion
+
+On this model a rank-one edit reliably installs a new fact for the sentence it was
+computed from. It reaches two-thirds of rewordings, leaves general ability and
+known facts essentially intact, can be overwritten cleanly, and undoes exactly.
+It does not meet the pre-registered bar, and stacking ten edits erodes earlier ones
+and disturbs everything nearby. Putting the fact in the prompt reached 93% of
+paraphrases with no change to the model. For business facts this points to
+retrieval or the prompt as the default. A weight edit is at most a narrow tool for a
+few stable facts, and one that must be checked on rewordings before use.
+
+Cost: 58 s per edit on 4 CPU cores, plus 124 s once per layer for input statistics
+(20,000 WikiText-2 tokens). Each stored edit is 23 KB (two fp32 vectors). Once
+merged, an edit adds no inference cost. Whole run: 68 minutes.
+
+The SmolLM2-135M smoke run (3 facts, a code check) showed the same pattern more
+strongly: every fact installed on the edit prompt, 1 of 9 paraphrases.
