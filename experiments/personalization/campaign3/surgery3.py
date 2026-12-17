@@ -135,9 +135,31 @@ def summarize(fs):
 class Rome(we.Editor):
     """Study 2's editor; optional locality-preserving key covariance (amendment 1)."""
 
+    cache_dir: Path | None = None  # set by main(): finished computations survive a restart
+
     def __init__(self, model, tok, cov, local_keys=None):
         super().__init__(model, tok, PREFIXES, cov)
         self.local_keys = local_keys or {}
+
+    def compute(self, layer, f, target):
+        """Cached by everything the result depends on: weights (all MLP down-projections), layer, fact,
+        target, optimizer constants and whether locality keys are used. Deterministic given those."""
+        if self.cache_dir is None:
+            return super().compute(layer, f, target)
+        import hashlib
+
+        n = self.model.config.num_hidden_layers
+        wd = [tensor_digest(mlp(self.model, li).weight) for li in range(n)]
+        key = json.dumps([wd, layer, f["subject"], f["relation"], target, we.STEPS, we.LR, we.KL_WEIGHT, we.CLAMP,
+                          we.RIDGE, sorted(self.local_keys), LOCAL_WEIGHT], sort_keys=True)  # fmt: skip
+        path = self.cache_dir / f"rome-{hashlib.sha256(key.encode()).hexdigest()[:24]}.pt"
+        if path.exists():
+            return torch.load(path)
+        d = super().compute(layer, f, target)
+        tmp = path.with_suffix(".tmp")
+        torch.save(d, tmp)
+        tmp.rename(path)
+        return d
 
     def cinv(self, layer):
         if layer not in self._cinv:
@@ -337,7 +359,16 @@ def main() -> None:
 
     all_layers = sorted(set(a.rome_layers) | {li for lo, hi in ranges for li in range(lo, hi + 1)})
     t = time.time()
-    cov = we.second_moments(model, tok, all_layers, cov_tokens)
+    cache = a.out / "cache"
+    cache.mkdir(exist_ok=True)
+    Rome.cache_dir = cache
+    cov_path = cache / f"cov-{'-'.join(map(str, all_layers))}-{cov_tokens}.pt"
+    if cov_path.exists():
+        cov = torch.load(cov_path)
+        log["statistics_from_cache"] = True
+    else:
+        cov = we.second_moments(model, tok, all_layers, cov_tokens)
+        torch.save(cov, cov_path)
     log["seconds_statistics"] = time.time() - t
     probe = Probe(model, tok, calib + test, neighbours, ppl_tokens)
     log["reference"] = {"ppl": probe.ref_ppl, "world_kept": len(probe.world), "world_total": len(WORLD)}

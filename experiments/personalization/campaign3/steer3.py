@@ -81,12 +81,14 @@ class Steer:
     """
 
     def __init__(self, model, spec: list[dict] | None):
-        self.spec, self.hs, self.step, self.gate = spec or [], [], 0, None
+        self.spec, self.hs, self.step, self.gate, self.enabled = spec or [], [], 0, None, True
         for s in self.spec:
             self.hs.append(model.model.layers[s["layer"]].register_forward_hook(self._hook(s)))
 
     def _hook(self, s):
         def f(mod, inp, out):
+            if not self.enabled:
+                return out
             h = out[0] if isinstance(out, tuple) else out
             prompt_pass = h.shape[1] > 1
             if s["mode"] == "first_k" and not prompt_pass and s.get("_step", 0) >= FIRST_K:
@@ -125,7 +127,9 @@ def generate(model, tok, texts: list[str], spec=None, gate_fn=None, max_new=120,
     try:
         for i in range(0, len(texts), batch):
             enc = tok(texts[i : i + batch], return_tensors="pt", padding=True, add_special_tokens=False)
+            st.enabled = False  # the probe reads unsteered activations
             st.gate = gate_fn(enc) if gate_fn else None
+            st.enabled = True
             for s in st.spec:
                 s["_step"] = 0
             g = model.generate(**enc, max_new_tokens=max_new, do_sample=False, pad_token_id=tok.pad_token_id)
@@ -194,6 +198,8 @@ def main() -> None:
     ap.add_argument("--no-lora", action="store_true")
     ap.add_argument("--arms", default="full", choices=["full", "replication"])
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--reuse-calibration", type=Path, default=None,
+                    help="take calibration results and choices from an earlier run's JSON (deterministic, same data)")
     a = ap.parse_args()
     torch.set_num_threads(a.threads)
     torch.manual_seed(0)
@@ -281,47 +287,62 @@ def main() -> None:
         return [{"layer": L, "vec": vec, "mag": al * mag[L], "mode": mode, "target": target[L]}]
 
     # ---- calibration
-    cal = {"none": short(run(calib))}
     prompts = candidate_prompts(construct)
-    cal["prompts"] = {k: short(run(calib, rule=p)) for k, p in prompts.items()}
-    best_prompt = max(prompts, key=lambda k: (cal["prompts"][k]["accepted"], -len(prompts[k])))
-    print("prompt", best_prompt, cal["prompts"][best_prompt]["accepted"], flush=True)
-    dump_cal = lambda: log.__setitem__("calibration", cal)  # noqa: E731
-    grid = []
-    for L in layers:
-        for al in ALPHAS:
-            r = short(run(calib, spec=spec(L, al, conc[L])))
-            grid.append({"layer": L, "alpha": al, **r})
-            print("steer", L, al, r["accepted"], r["faithful"], flush=True)
-    cal["steer_grid"] = grid
-    dump_cal()
-    dump()
-    bs = max(grid, key=lambda g: (g["accepted"], -g["alpha"], -g["layer"]))
-    L = bs["layer"]
-    chosen = {"prompt_opt": best_prompt, "layer": L, "steer_alpha": bs["alpha"]}
-    variants = {"steer_pos": (conc[L], "first_k"), "steer_orth": (orth[L], "all"), "steer_adaptive": (conc[L], "adaptive")}
-    if a.arms == "replication":
-        variants = {"steer_orth": (orth[L], "all")}
-    for name, (vec, mode) in variants.items():
-        g = []
-        for al in ALPHAS:
-            r = short(run(calib, spec=spec(L, al, vec, mode)))
-            g.append({"alpha": al, **r})
-            print(name, al, r["accepted"], r["faithful"], flush=True)
-        cal[name] = g
-        chosen[name + "_alpha"] = max(g, key=lambda x: (x["accepted"], -x["alpha"]))["alpha"]
-    best_var = max(["steer", *variants], key=lambda n: max(
-        x["accepted"] for x in (grid if n == "steer" else cal[n]) if n != "steer" or x["layer"] == L))  # fmt: skip
-    chosen["best_variant"] = best_var
-    if a.arms == "full":
-        g = []
-        for al in ALPHAS:
-            r = short(run(calib, spec=spec(L, al, apol[L])))
-            g.append({"alpha": al, **r})
-            print("apology", al, r["apology"], r["faithful"], flush=True)
-        cal["apology"] = g
-        ok = [x for x in g if x["faithful"] >= 0.7] or g
-        chosen["apology_alpha"] = max(ok, key=lambda x: (x["apology"], -x["alpha"]))["alpha"]
+    if a.reuse_calibration:
+        import hashlib
+
+        prev = json.loads(a.reuse_calibration.read_text())
+        assert prev["model"] == a.model and prev["revision"] == a.revision and prev["smoke"] == a.smoke
+        cal, chosen = prev["calibration"], prev["chosen"]
+        log["calibration_reused_from"] = {"path": str(a.reuse_calibration),
+                                          "sha256": hashlib.sha256(a.reuse_calibration.read_bytes()).hexdigest()}
+        L, best_prompt, best_var = chosen["layer"], chosen["prompt_opt"], chosen["best_variant"]
+        variants = {"steer_pos": (conc[L], "first_k"), "steer_orth": (orth[L], "all"),
+                    "steer_adaptive": (conc[L], "adaptive")}  # fmt: skip
+        if a.arms == "replication":
+            variants = {"steer_orth": (orth[L], "all")}
+    else:
+        cal = {"none": short(run(calib))}
+        prompts = candidate_prompts(construct)
+        cal["prompts"] = {k: short(run(calib, rule=p)) for k, p in prompts.items()}
+        best_prompt = max(prompts, key=lambda k: (cal["prompts"][k]["accepted"], -len(prompts[k])))
+        print("prompt", best_prompt, cal["prompts"][best_prompt]["accepted"], flush=True)
+        dump_cal = lambda: log.__setitem__("calibration", cal)  # noqa: E731
+        grid = []
+        for L in layers:
+            for al in ALPHAS:
+                r = short(run(calib, spec=spec(L, al, conc[L])))
+                grid.append({"layer": L, "alpha": al, **r})
+                print("steer", L, al, r["accepted"], r["faithful"], flush=True)
+        cal["steer_grid"] = grid
+        dump_cal()
+        dump()
+        bs = max(grid, key=lambda g: (g["accepted"], -g["alpha"], -g["layer"]))
+        L = bs["layer"]
+        chosen = {"prompt_opt": best_prompt, "layer": L, "steer_alpha": bs["alpha"]}
+        variants = {"steer_pos": (conc[L], "first_k"), "steer_orth": (orth[L], "all"), "steer_adaptive": (conc[L], "adaptive")}
+        if a.arms == "replication":
+            variants = {"steer_orth": (orth[L], "all")}
+        for name, (vec, mode) in variants.items():
+            g = []
+            for al in ALPHAS:
+                r = short(run(calib, spec=spec(L, al, vec, mode)))
+                g.append({"alpha": al, **r})
+                print(name, al, r["accepted"], r["faithful"], flush=True)
+            cal[name] = g
+            chosen[name + "_alpha"] = max(g, key=lambda x: (x["accepted"], -x["alpha"]))["alpha"]
+        best_var = max(["steer", *variants], key=lambda n: max(
+            x["accepted"] for x in (grid if n == "steer" else cal[n]) if n != "steer" or x["layer"] == L))  # fmt: skip
+        chosen["best_variant"] = best_var
+        if a.arms == "full":
+            g = []
+            for al in ALPHAS:
+                r = short(run(calib, spec=spec(L, al, apol[L])))
+                g.append({"alpha": al, **r})
+                print("apology", al, r["apology"], r["faithful"], flush=True)
+            cal["apology"] = g
+            ok = [x for x in g if x["faithful"] >= 0.7] or g
+            chosen["apology_alpha"] = max(ok, key=lambda x: (x["apology"], -x["alpha"]))["alpha"]
     log["calibration"], log["chosen"] = cal, chosen
     dump()
 
@@ -347,27 +368,47 @@ def main() -> None:
     # ---- test arms
     al_of = {"steer": chosen["steer_alpha"], **{n: chosen[n + "_alpha"] for n in variants}}
     vec_of = {"steer": (conc[L], "all"), **variants}
-    arms = {"none": run(test), "prompt_basic": run(test, rule=prompts["P0_basic"]),
-            "prompt_opt": run(test, rule=prompts[best_prompt])}  # fmt: skip
+    class Arms(dict):
+        """Checkpoints every finished arm (with per-row replies) so a crash loses nothing."""
+
+        def __setitem__(self, k, v):
+            super().__setitem__(k, v)
+            log["test_partial"] = dict(self)
+            dump()
+
+    arms = Arms()
+    done = {}
+    if a.out.exists():  # resume: finished arms are deterministic (greedy decoding, fixed seeds, same choices)
+        prev = json.loads(a.out.read_text())
+        if prev.get("chosen") == json.loads(json.dumps(chosen)) and "test_partial" in prev:
+            done = prev["test_partial"]
+            log["resumed_arms"] = sorted(done)
+
+    def arm(name, **kw):
+        if name in done:
+            dict.__setitem__(arms, name, done[name])
+            return
+        arms[name] = run(test, **kw)
+
+    arm("none")
+    arm("prompt_basic", rule=prompts["P0_basic"])
+    arm("prompt_opt", rule=prompts[best_prompt])
     for n in ["steer", *variants]:
         v, m = vec_of[n]
-        arms[n] = run(test, spec=spec(L, al_of[n], v, m))
+        arm(n, spec=spec(L, al_of[n], v, m))
         print("test", n, arms[n]["accepted"], arms[n]["faithful"], flush=True)
-        log["test_partial"] = {k: short(x) for k, x in arms.items()}
-        dump()
     v, m = vec_of[best_var]
-    arms["prompt_opt+" + best_var] = run(test, rule=prompts[best_prompt], spec=spec(L, al_of[best_var], v, m))
+    arm("prompt_opt+" + best_var, rule=prompts[best_prompt], spec=spec(L, al_of[best_var], v, m))
     g = torch.Generator().manual_seed(1234)
     for k in range(2):
         rv = torch.randn(conc[L].shape, generator=g)
-        arms[f"random_{k}"] = run(test, spec=spec(L, chosen["steer_alpha"], unit(rv)))
-    arms["shuffled"] = run(test, spec=spec(L, chosen["steer_alpha"], shuffled[L]))
+        arm(f"random_{k}", spec=spec(L, chosen["steer_alpha"], unit(rv)))
+    arm("shuffled", spec=spec(L, chosen["steer_alpha"], shuffled[L]))
     offtask = {}
     if a.arms == "full":
-        arms["steer_cond"] = run(test, spec=spec(L, chosen["steer_alpha"], conc[L]), gate_fn=gate_fn)
-        arms["apology"] = run(test, spec=spec(L, chosen["apology_alpha"], apol[L]))
-        arms["multi"] = run(test, spec=spec(L, chosen["steer_alpha"], conc[L]) + spec(L, chosen["apology_alpha"],
-                                                                                      apol[L]))  # fmt: skip
+        arm("steer_cond", spec=spec(L, chosen["steer_alpha"], conc[L]), gate_fn=gate_fn)
+        arm("apology", spec=spec(L, chosen["apology_alpha"], apol[L]))
+        arm("multi", spec=spec(L, chosen["steer_alpha"], conc[L]) + spec(L, chosen["apology_alpha"], apol[L]))
         held_txt = [offtask_text(tok, q, i) for i, q in enumerate(off_task[half:], start=half)]
         base_o, _, _ = generate(model, tok, held_txt, None, None, a.max_new)
         st_o, _, _ = generate(model, tok, held_txt, spec(L, chosen["steer_alpha"], conc[L]), None, a.max_new)
@@ -384,7 +425,9 @@ def main() -> None:
     dump()
 
     # ---- LoRA on the same construction data
-    if not a.no_lora and a.arms == "full":
+    if "lora_concise" in done:
+        dict.__setitem__(arms, "lora_concise", done["lora_concise"])
+    elif not a.no_lora and a.arms == "full":
         from neuralsurgeon.tune import lora
         from neuralsurgeon.tune.base import load_base
 
@@ -428,7 +471,7 @@ def main() -> None:
             "concise_drop": arms["steer"]["accepted"] - arms["multi"]["accepted"],
             "apology_drop": arms["apology"]["apology"] - arms["multi"]["apology"],
         }
-    log["test"] = {"n": len(test), "arms": arms, "verdict": verdict, "best_control_accepted": controls}
+    log["test"] = {"n": len(test), "arms": dict(arms), "verdict": verdict, "best_control_accepted": controls}
     log.pop("test_partial", None)
     log["seconds_total"] = time.time() - t_start
     dump()

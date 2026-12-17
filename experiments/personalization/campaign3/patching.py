@@ -388,6 +388,12 @@ def main() -> None:
     gen = torch.Generator().manual_seed(0)
     log = {"model": a.model, "revision": a.revision, "protocol": "docs/research/CAMPAIGN_III_PROTOCOL.md#ws2",
            "smoke": a.smoke}  # fmt: skip
+    if a.out.exists():  # resume: keep finished parts (each part is deterministic given model, data and seed)
+        prev = json.loads(a.out.read_text())
+        if prev.get("model") == a.model and prev.get("revision") == a.revision and prev.get("smoke") == a.smoke:
+            log |= {k: prev[k] for k in ("A", "B", "C") if k in prev}
+            log["resumed_parts"] = [k for k in ("A", "B", "C") if k in prev]
+            a.parts = "".join(x for x in a.parts if x not in prev)
 
     def dump():
         a.out.write_text(json.dumps(json_safe(log), indent=1, allow_nan=False) + "\n")

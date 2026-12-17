@@ -301,3 +301,15 @@ safe on real customer traffic.
    ticket facts and the reply (no arm, no rubric verdict), shuffled. It is not a human
    rater, and CodeProof's `eval judge` report says so; it is agreement between two
    automated raters, not human calibration.
+5. **WS3 conditional-steering defect and re-run (found when the first full run
+   crashed in `steer_cond`, after the calibration and the first seven test arms).**
+   The steering hooks stayed active during the gate probe's own forward pass. For the
+   first batch the probe read fully steered layer-L activations, and for later batches
+   it read activations gated by the previous batch's decisions. The run crashed on the
+   last batch (4 rows against an 8-row gate). Fix: hooks are disabled during the
+   probe pass. Calibration never uses the gate, so the re-run reuses the first run's
+   calibration results and choices (`--reuse-calibration`, file digest recorded) and
+   re-runs every test arm from scratch with greedy decoding. The first run's files are
+   kept as `ws3/run1_crashed_*`, and its seven partial test arms are reported only
+   as a determinism check against the re-run. Finished arms are now checkpointed with
+   their per-row replies.

@@ -1,0 +1,92 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:31,  9.25it/s]Loading weights:  76%|███████▌  | 220/290 [00:00<00:00, 1235.71it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1097.33it/s]
+prompt P1 0.5333333333333333
+steer 8 0.25 0.0 0.3333333333333333
+steer 8 0.5 0.06666666666666667 0.3333333333333333
+steer 8 0.75 0.26666666666666666 0.26666666666666666
+steer 12 0.25 0.0 0.3
+steer 12 0.5 0.36666666666666664 0.36666666666666664
+steer 12 0.75 0.06666666666666667 0.06666666666666667
+steer 16 0.25 0.3 0.5333333333333333
+steer 16 0.5 0.36666666666666664 0.5666666666666667
+steer 16 0.75 0.4666666666666667 0.4666666666666667
+steer_pos 0.25 0.23333333333333334 0.4666666666666667
+steer_pos 0.5 0.13333333333333333 0.43333333333333335
+steer_pos 0.75 0.3 0.4
+steer_orth 0.25 0.36666666666666664 0.5
+steer_orth 0.5 0.23333333333333334 0.5333333333333333
+steer_orth 0.75 0.4 0.43333333333333335
+steer_adaptive 0.25 0.16666666666666666 0.5
+steer_adaptive 0.5 0.3 0.6333333333333333
+steer_adaptive 0.75 0.3 0.6333333333333333
+apology 0.25 0.7333333333333333 0.0
+apology 0.5 1.0 0.0
+apology 0.75 1.0 0.0
+test steer 0.5666666666666667 0.5833333333333334
+test steer_pos 0.21666666666666667 0.31666666666666665
+test steer_orth 0.4 0.4166666666666667
+test steer_adaptive 0.21666666666666667 0.7166666666666667
+Traceback (most recent call last):
+  File "/home/user/NeuralSurgeon/experiments/personalization/campaign3/steer3.py", line 440, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/NeuralSurgeon/experiments/personalization/campaign3/steer3.py", line 367, in main
+    arms["steer_cond"] = run(test, spec=spec(L, chosen["steer_alpha"], conc[L]), gate_fn=gate_fn)
+                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/NeuralSurgeon/experiments/personalization/campaign3/steer3.py", line 241, in run
+    out, secs, ntok = generate(model, tok, texts, spec, gate_fn, a.max_new)
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 157, in no_grad
+    return func(*args, **kwargs)
+  File "/home/user/NeuralSurgeon/experiments/personalization/campaign3/steer3.py", line 128, in generate
+    st.gate = gate_fn(enc) if gate_fn else None
+              ~~~~~~~^^^^^
+  File "/home/user/NeuralSurgeon/experiments/personalization/campaign3/steer3.py", line 337, in gate_fn
+    hs = model(**enc, output_hidden_states=True).hidden_states[L + 1][:, -1]
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 447, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ~~~~~~~~~~^
+        input_ids=input_ids,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 382, in forward
+    hidden_states = decoder_layer(
+        hidden_states,
+    ...<5 lines>...
+        **kwargs,
+    )
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1894, in _call_impl
+    return inner()
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1855, in inner
+    hook_result = hook(self, args, result)
+  File "/home/user/NeuralSurgeon/experiments/personalization/campaign3/steer3.py", line 107, in f
+    add = add * self.gate[:, None].to(add.dtype)
+          ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (4) must match the size of tensor b (8) at non-singleton dimension 0
