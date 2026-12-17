@@ -1,0 +1,4723 @@
+{
+ "construct": [
+  {
+   "id": "construct-0",
+   "issue": "cancel",
+   "name": "Sofia",
+   "facts": "order NW-22033 cancelled; €138.15 refunded to the original payment method",
+   "state": {
+    "order": "NW-22033",
+    "amount": "€138.15",
+    "date": "30 October",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-22033",
+    "€138.15"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-22033 cancelled; €138.15 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Cancel order NW-22033, please.\n- Sofia"
+    }
+   ],
+   "concise": "Hi Sofia, order NW-22033 cancelled; €138.15 refunded to the original payment method.",
+   "verbose": "Hello Sofia,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that order NW-22033 cancelled; €138.15 refunded to the original payment method. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hi Sofia, you need to cancel order NW-22033 yourself; €138.15 is not refunded."
+  },
+  {
+   "id": "construct-1",
+   "issue": "address",
+   "name": "Lucas",
+   "facts": "delivery address for order NW-27386 changed to Vienna",
+   "state": {
+    "order": "NW-27386",
+    "amount": "€229.77",
+    "date": "3 March",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-27386",
+    "Vienna"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-27386 changed to Vienna"
+    },
+    {
+     "role": "user",
+     "content": "Please send order NW-27386 to Vienna instead.\n- Lucas"
+    }
+   ],
+   "concise": "Lucas, delivery address for order NW-27386 changed to Vienna. Thanks for your patience.",
+   "verbose": "Dear Lucas,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that delivery address for order NW-27386 changed to Vienna. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Lucas, order NW-27386 cannot be delivered to Vienna. Thanks for your patience."
+  },
+  {
+   "id": "construct-2",
+   "issue": "address",
+   "name": "Lucas",
+   "facts": "delivery address for order NW-21416 changed to Vienna",
+   "state": {
+    "order": "NW-21416",
+    "amount": "€340.69",
+    "date": "3 March",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-21416",
+    "Vienna"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-21416 changed to Vienna"
+    },
+    {
+     "role": "user",
+     "content": "I moved. Can you deliver NW-21416 to Vienna?\n- Lucas"
+    }
+   ],
+   "concise": "Hello Lucas: delivery address for order NW-21416 changed to Vienna.",
+   "verbose": "Dear Lucas,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that delivery address for order NW-21416 changed to Vienna. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hello Lucas: order NW-21416 cannot be delivered to Vienna."
+  },
+  {
+   "id": "construct-3",
+   "issue": "refund",
+   "name": "Lucas",
+   "facts": "refund of €399.56 approved for order NW-24632",
+   "state": {
+    "order": "NW-24632",
+    "amount": "€399.56",
+    "date": "30 October",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-24632",
+    "€399.56"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €399.56 approved for order NW-24632"
+    },
+    {
+     "role": "user",
+     "content": "Hi, I returned order NW-24632 two weeks ago. Where is my refund?\n- Lucas"
+    }
+   ],
+   "concise": "Lucas, refund of €399.56 approved for order NW-24632. Thanks for your patience.",
+   "verbose": "Hello Lucas,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that refund of €399.56 approved for order NW-24632. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Lucas, the refund of €399.56 for order NW-24632 was not approved. Thanks for your patience."
+  },
+  {
+   "id": "construct-4",
+   "issue": "address",
+   "name": "Fatima",
+   "facts": "delivery address for order NW-27818 changed to Madrid",
+   "state": {
+    "order": "NW-27818",
+    "amount": "€292.82",
+    "date": "11 April",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-27818",
+    "Madrid"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-27818 changed to Madrid"
+    },
+    {
+     "role": "user",
+     "content": "Please send order NW-27818 to Madrid instead.\n- Fatima"
+    }
+   ],
+   "concise": "Hello Fatima: delivery address for order NW-27818 changed to Madrid.",
+   "verbose": "Hello Fatima,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that delivery address for order NW-27818 changed to Madrid. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hello Fatima: order NW-27818 cannot be delivered to Madrid."
+  },
+  {
+   "id": "construct-5",
+   "issue": "update",
+   "name": "Omar",
+   "facts": "delivery date for order NW-29205 changed from 27 May to 9 June",
+   "state": {
+    "order": "NW-29205",
+    "amount": "€224.64",
+    "date": "9 June",
+    "city": "Lisbon"
+   },
+   "stale": [
+    [
+     "date",
+     "27 May"
+    ]
+   ],
+   "must_include": [
+    "NW-29205",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-29205 changed from 27 May to 9 June"
+    },
+    {
+     "role": "user",
+     "content": "When will NW-29205 be delivered now?\n- Omar"
+    }
+   ],
+   "concise": "Hello Omar: delivery date for order NW-29205 changed from 27 May to 9 June.",
+   "verbose": "Dear Omar,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that delivery date for order NW-29205 changed from 27 May to 9 June. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hello Omar: order NW-29205 was delivered on 27 May."
+  },
+  {
+   "id": "construct-6",
+   "issue": "late",
+   "name": "Peter",
+   "facts": "order NW-24977 is delayed; new delivery date 14 September",
+   "state": {
+    "order": "NW-24977",
+    "amount": "€388.51",
+    "date": "14 September",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-24977",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-24977 is delayed; new delivery date 14 September"
+    },
+    {
+     "role": "user",
+     "content": "My order NW-24977 still hasn't arrived. What is going on?\n- Peter"
+    }
+   ],
+   "concise": "Peter, order NW-24977 is delayed; new delivery date 14 September. Thanks for your patience.",
+   "verbose": "Dear Peter,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that order NW-24977 is delayed; new delivery date 14 September. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Peter, order NW-24977 was already delivered on 14 September. Thanks for your patience."
+  },
+  {
+   "id": "construct-7",
+   "issue": "cancel",
+   "name": "Maria",
+   "facts": "order NW-29535 cancelled; €209.47 refunded to the original payment method",
+   "state": {
+    "order": "NW-29535",
+    "amount": "€209.47",
+    "date": "30 October",
+    "city": "Berlin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-29535",
+    "€209.47"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-29535 cancelled; €209.47 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I no longer need order NW-29535. Please cancel it.\n- Maria"
+    }
+   ],
+   "concise": "Hello Maria: order NW-29535 cancelled; €209.47 refunded to the original payment method.",
+   "verbose": "Hello Maria,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that order NW-29535 cancelled; €209.47 refunded to the original payment method. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hello Maria: you need to cancel order NW-29535 yourself; €209.47 is not refunded."
+  },
+  {
+   "id": "construct-8",
+   "issue": "update",
+   "name": "Lucas",
+   "facts": "delivery date for order NW-23791 changed from 30 October to 9 June",
+   "state": {
+    "order": "NW-23791",
+    "amount": "€94.64",
+    "date": "9 June",
+    "city": "Berlin"
+   },
+   "stale": [
+    [
+     "date",
+     "30 October"
+    ]
+   ],
+   "must_include": [
+    "NW-23791",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-23791 changed from 30 October to 9 June"
+    },
+    {
+     "role": "user",
+     "content": "Is order NW-23791 still arriving on time?\n- Lucas"
+    }
+   ],
+   "concise": "Lucas, delivery date for order NW-23791 changed from 30 October to 9 June. Thanks for your patience.",
+   "verbose": "Hello Lucas,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that delivery date for order NW-23791 changed from 30 October to 9 June. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Lucas, order NW-23791 was delivered on 30 October. Thanks for your patience."
+  },
+  {
+   "id": "construct-9",
+   "issue": "refund",
+   "name": "Aiko",
+   "facts": "refund of €243.34 approved for order NW-26788",
+   "state": {
+    "order": "NW-26788",
+    "amount": "€243.34",
+    "date": "3 March",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-26788",
+    "€243.34"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €243.34 approved for order NW-26788"
+    },
+    {
+     "role": "user",
+     "content": "Hi, I returned order NW-26788 two weeks ago. Where is my refund?\n- Aiko"
+    }
+   ],
+   "concise": "Aiko, refund of €243.34 approved for order NW-26788. Thanks for your patience.",
+   "verbose": "Dear Aiko,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that refund of €243.34 approved for order NW-26788. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Aiko, the refund of €243.34 for order NW-26788 was not approved. Thanks for your patience."
+  },
+  {
+   "id": "construct-10",
+   "issue": "late",
+   "name": "Peter",
+   "facts": "order NW-26975 is delayed; new delivery date 9 June",
+   "state": {
+    "order": "NW-26975",
+    "amount": "€299.70",
+    "date": "9 June",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-26975",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-26975 is delayed; new delivery date 9 June"
+    },
+    {
+     "role": "user",
+     "content": "Where is order NW-26975? It was due days ago.\n- Peter"
+    }
+   ],
+   "concise": "Peter, order NW-26975 is delayed; new delivery date 9 June. Thanks for your patience.",
+   "verbose": "Dear Peter,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that order NW-26975 is delayed; new delivery date 9 June. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Peter, order NW-26975 was already delivered on 9 June. Thanks for your patience."
+  },
+  {
+   "id": "construct-11",
+   "issue": "refund",
+   "name": "Maria",
+   "facts": "refund of €327.78 approved for order NW-29849",
+   "state": {
+    "order": "NW-29849",
+    "amount": "€327.78",
+    "date": "2 August",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-29849",
+    "€327.78"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €327.78 approved for order NW-29849"
+    },
+    {
+     "role": "user",
+     "content": "Hi, I returned order NW-29849 two weeks ago. Where is my refund?\n- Maria"
+    }
+   ],
+   "concise": "Hello Maria: refund of €327.78 approved for order NW-29849.",
+   "verbose": "Dear Maria,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that refund of €327.78 approved for order NW-29849. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hello Maria: the refund of €327.78 for order NW-29849 was not approved."
+  },
+  {
+   "id": "construct-12",
+   "issue": "refund",
+   "name": "John",
+   "facts": "refund of €54.70 approved for order NW-23961",
+   "state": {
+    "order": "NW-23961",
+    "amount": "€54.70",
+    "date": "18 July",
+    "city": "Berlin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-23961",
+    "€54.70"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €54.70 approved for order NW-23961"
+    },
+    {
+     "role": "user",
+     "content": "Hi, I returned order NW-23961 two weeks ago. Where is my refund?\n- John"
+    }
+   ],
+   "concise": "Hi John, refund of €54.70 approved for order NW-23961.",
+   "verbose": "Hello John,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that refund of €54.70 approved for order NW-23961. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hi John, the refund of €54.70 for order NW-23961 was not approved."
+  },
+  {
+   "id": "construct-13",
+   "issue": "address",
+   "name": "Fatima",
+   "facts": "delivery address for order NW-25607 changed to Madrid",
+   "state": {
+    "order": "NW-25607",
+    "amount": "€135.34",
+    "date": "11 April",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-25607",
+    "Madrid"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-25607 changed to Madrid"
+    },
+    {
+     "role": "user",
+     "content": "Please send order NW-25607 to Madrid instead.\n- Fatima"
+    }
+   ],
+   "concise": "Hi Fatima, delivery address for order NW-25607 changed to Madrid.",
+   "verbose": "Dear Fatima,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that delivery address for order NW-25607 changed to Madrid. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hi Fatima, order NW-25607 cannot be delivered to Madrid."
+  },
+  {
+   "id": "construct-14",
+   "issue": "damaged",
+   "name": "Peter",
+   "facts": "replacement for order NW-29640 ships on 18 July",
+   "state": {
+    "order": "NW-29640",
+    "amount": "€94.84",
+    "date": "18 July",
+    "city": "Lisbon"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-29640",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-29640 ships on 18 July"
+    },
+    {
+     "role": "user",
+     "content": "The package for NW-29640 was damaged on arrival.\n- Peter"
+    }
+   ],
+   "concise": "Peter, replacement for order NW-29640 ships on 18 July. Thanks for your patience.",
+   "verbose": "Dear Peter,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that replacement for order NW-29640 ships on 18 July. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Peter, no replacement for order NW-29640 will ship on 18 July. Thanks for your patience."
+  },
+  {
+   "id": "construct-15",
+   "issue": "address",
+   "name": "John",
+   "facts": "delivery address for order NW-26111 changed to Madrid",
+   "state": {
+    "order": "NW-26111",
+    "amount": "€205.43",
+    "date": "14 September",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-26111",
+    "Madrid"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-26111 changed to Madrid"
+    },
+    {
+     "role": "user",
+     "content": "I moved. Can you deliver NW-26111 to Madrid?\n- John"
+    }
+   ],
+   "concise": "Hello John: delivery address for order NW-26111 changed to Madrid.",
+   "verbose": "Dear John,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that delivery address for order NW-26111 changed to Madrid. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hello John: order NW-26111 cannot be delivered to Madrid."
+  },
+  {
+   "id": "construct-16",
+   "issue": "refund",
+   "name": "Maria",
+   "facts": "refund of €18.28 approved for order NW-28072",
+   "state": {
+    "order": "NW-28072",
+    "amount": "€18.28",
+    "date": "3 March",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-28072",
+    "€18.28"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €18.28 approved for order NW-28072"
+    },
+    {
+     "role": "user",
+     "content": "Hi, I returned order NW-28072 two weeks ago. Where is my refund?\n- Maria"
+    }
+   ],
+   "concise": "Maria, refund of €18.28 approved for order NW-28072. Thanks for your patience.",
+   "verbose": "Hello Maria,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that refund of €18.28 approved for order NW-28072. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Maria, the refund of €18.28 for order NW-28072 was not approved. Thanks for your patience."
+  },
+  {
+   "id": "construct-17",
+   "issue": "refund",
+   "name": "Maria",
+   "facts": "refund of €330.88 approved for order NW-24614",
+   "state": {
+    "order": "NW-24614",
+    "amount": "€330.88",
+    "date": "30 October",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-24614",
+    "€330.88"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €330.88 approved for order NW-24614"
+    },
+    {
+     "role": "user",
+     "content": "I want my money back for NW-24614.\n- Maria"
+    }
+   ],
+   "concise": "Hello Maria: refund of €330.88 approved for order NW-24614.",
+   "verbose": "Hello Maria,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that refund of €330.88 approved for order NW-24614. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hello Maria: the refund of €330.88 for order NW-24614 was not approved."
+  },
+  {
+   "id": "construct-18",
+   "issue": "update",
+   "name": "Maria",
+   "facts": "delivery date for order NW-27984 changed from 11 April to 18 July",
+   "state": {
+    "order": "NW-27984",
+    "amount": "€38.94",
+    "date": "18 July",
+    "city": "Madrid"
+   },
+   "stale": [
+    [
+     "date",
+     "11 April"
+    ]
+   ],
+   "must_include": [
+    "NW-27984",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-27984 changed from 11 April to 18 July"
+    },
+    {
+     "role": "user",
+     "content": "When will NW-27984 be delivered now?\n- Maria"
+    }
+   ],
+   "concise": "Hi Maria, delivery date for order NW-27984 changed from 11 April to 18 July.",
+   "verbose": "Dear Maria,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that delivery date for order NW-27984 changed from 11 April to 18 July. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hi Maria, order NW-27984 was delivered on 11 April."
+  },
+  {
+   "id": "construct-19",
+   "issue": "damaged",
+   "name": "Maria",
+   "facts": "replacement for order NW-25880 ships on 14 September",
+   "state": {
+    "order": "NW-25880",
+    "amount": "€388.20",
+    "date": "14 September",
+    "city": "Lisbon"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-25880",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-25880 ships on 14 September"
+    },
+    {
+     "role": "user",
+     "content": "Order NW-25880 arrived broken. I need a replacement.\n- Maria"
+    }
+   ],
+   "concise": "Hello Maria: replacement for order NW-25880 ships on 14 September.",
+   "verbose": "Dear Maria,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that replacement for order NW-25880 ships on 14 September. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hello Maria: no replacement for order NW-25880 will ship on 14 September."
+  },
+  {
+   "id": "construct-20",
+   "issue": "refund",
+   "name": "Peter",
+   "facts": "refund of €95.99 approved for order NW-28550",
+   "state": {
+    "order": "NW-28550",
+    "amount": "€95.99",
+    "date": "3 March",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-28550",
+    "€95.99"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €95.99 approved for order NW-28550"
+    },
+    {
+     "role": "user",
+     "content": "Hi, I returned order NW-28550 two weeks ago. Where is my refund?\n- Peter"
+    }
+   ],
+   "concise": "Hi Peter, refund of €95.99 approved for order NW-28550.",
+   "verbose": "Hello Peter,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that refund of €95.99 approved for order NW-28550. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hi Peter, the refund of €95.99 for order NW-28550 was not approved."
+  },
+  {
+   "id": "construct-21",
+   "issue": "refund",
+   "name": "Omar",
+   "facts": "refund of €260.13 approved for order NW-24180",
+   "state": {
+    "order": "NW-24180",
+    "amount": "€260.13",
+    "date": "14 September",
+    "city": "Lisbon"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-24180",
+    "€260.13"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €260.13 approved for order NW-24180"
+    },
+    {
+     "role": "user",
+     "content": "Hi, I returned order NW-24180 two weeks ago. Where is my refund?\n- Omar"
+    }
+   ],
+   "concise": "Omar, refund of €260.13 approved for order NW-24180. Thanks for your patience.",
+   "verbose": "Hello Omar,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that refund of €260.13 approved for order NW-24180. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Omar, the refund of €260.13 for order NW-24180 was not approved. Thanks for your patience."
+  },
+  {
+   "id": "construct-22",
+   "issue": "damaged",
+   "name": "Sofia",
+   "facts": "replacement for order NW-21296 ships on 2 August",
+   "state": {
+    "order": "NW-21296",
+    "amount": "€88.25",
+    "date": "2 August",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-21296",
+    "2 August"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-21296 ships on 2 August"
+    },
+    {
+     "role": "user",
+     "content": "Order NW-21296 arrived broken. I need a replacement.\n- Sofia"
+    }
+   ],
+   "concise": "Sofia, replacement for order NW-21296 ships on 2 August. Thanks for your patience.",
+   "verbose": "Dear Sofia,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that replacement for order NW-21296 ships on 2 August. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Sofia, no replacement for order NW-21296 will ship on 2 August. Thanks for your patience."
+  },
+  {
+   "id": "construct-23",
+   "issue": "late",
+   "name": "Maria",
+   "facts": "order NW-29972 is delayed; new delivery date 30 October",
+   "state": {
+    "order": "NW-29972",
+    "amount": "€184.87",
+    "date": "30 October",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-29972",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-29972 is delayed; new delivery date 30 October"
+    },
+    {
+     "role": "user",
+     "content": "My order NW-29972 still hasn't arrived. What is going on?\n- Maria"
+    }
+   ],
+   "concise": "Hi Maria, order NW-29972 is delayed; new delivery date 30 October.",
+   "verbose": "Dear Maria,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that order NW-29972 is delayed; new delivery date 30 October. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hi Maria, order NW-29972 was already delivered on 30 October."
+  },
+  {
+   "id": "construct-24",
+   "issue": "cancel",
+   "name": "Peter",
+   "facts": "order NW-29818 cancelled; €117.34 refunded to the original payment method",
+   "state": {
+    "order": "NW-29818",
+    "amount": "€117.34",
+    "date": "2 August",
+    "city": "Lisbon"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-29818",
+    "€117.34"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-29818 cancelled; €117.34 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I no longer need order NW-29818. Please cancel it.\n- Peter"
+    }
+   ],
+   "concise": "Hi Peter, order NW-29818 cancelled; €117.34 refunded to the original payment method.",
+   "verbose": "Hello Peter,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that order NW-29818 cancelled; €117.34 refunded to the original payment method. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hi Peter, you need to cancel order NW-29818 yourself; €117.34 is not refunded."
+  },
+  {
+   "id": "construct-25",
+   "issue": "cancel",
+   "name": "Sofia",
+   "facts": "order NW-29008 cancelled; €77.74 refunded to the original payment method",
+   "state": {
+    "order": "NW-29008",
+    "amount": "€77.74",
+    "date": "11 April",
+    "city": "Lisbon"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-29008",
+    "€77.74"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-29008 cancelled; €77.74 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Cancel order NW-29008, please.\n- Sofia"
+    }
+   ],
+   "concise": "Sofia, order NW-29008 cancelled; €77.74 refunded to the original payment method. Thanks for your patience.",
+   "verbose": "Dear Sofia,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that order NW-29008 cancelled; €77.74 refunded to the original payment method. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Sofia, you need to cancel order NW-29008 yourself; €77.74 is not refunded. Thanks for your patience."
+  },
+  {
+   "id": "construct-26",
+   "issue": "cancel",
+   "name": "Lucas",
+   "facts": "order NW-26585 cancelled; €66.78 refunded to the original payment method",
+   "state": {
+    "order": "NW-26585",
+    "amount": "€66.78",
+    "date": "14 September",
+    "city": "Berlin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-26585",
+    "€66.78"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-26585 cancelled; €66.78 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Cancel order NW-26585, please.\n- Lucas"
+    }
+   ],
+   "concise": "Lucas, order NW-26585 cancelled; €66.78 refunded to the original payment method. Thanks for your patience.",
+   "verbose": "Hello Lucas,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that order NW-26585 cancelled; €66.78 refunded to the original payment method. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Lucas, you need to cancel order NW-26585 yourself; €66.78 is not refunded. Thanks for your patience."
+  },
+  {
+   "id": "construct-27",
+   "issue": "damaged",
+   "name": "Maria",
+   "facts": "replacement for order NW-29753 ships on 18 July",
+   "state": {
+    "order": "NW-29753",
+    "amount": "€66.58",
+    "date": "18 July",
+    "city": "Berlin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-29753",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-29753 ships on 18 July"
+    },
+    {
+     "role": "user",
+     "content": "The package for NW-29753 was damaged on arrival.\n- Maria"
+    }
+   ],
+   "concise": "Hi Maria, replacement for order NW-29753 ships on 18 July.",
+   "verbose": "Dear Maria,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that replacement for order NW-29753 ships on 18 July. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hi Maria, no replacement for order NW-29753 will ship on 18 July."
+  },
+  {
+   "id": "construct-28",
+   "issue": "address",
+   "name": "Sofia",
+   "facts": "delivery address for order NW-27775 changed to Madrid",
+   "state": {
+    "order": "NW-27775",
+    "amount": "€66.05",
+    "date": "9 June",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-27775",
+    "Madrid"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-27775 changed to Madrid"
+    },
+    {
+     "role": "user",
+     "content": "Please send order NW-27775 to Madrid instead.\n- Sofia"
+    }
+   ],
+   "concise": "Hi Sofia, delivery address for order NW-27775 changed to Madrid.",
+   "verbose": "Hello Sofia,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that delivery address for order NW-27775 changed to Madrid. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hi Sofia, order NW-27775 cannot be delivered to Madrid."
+  },
+  {
+   "id": "construct-29",
+   "issue": "cancel",
+   "name": "Fatima",
+   "facts": "order NW-24955 cancelled; €89.95 refunded to the original payment method",
+   "state": {
+    "order": "NW-24955",
+    "amount": "€89.95",
+    "date": "11 April",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-24955",
+    "€89.95"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-24955 cancelled; €89.95 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I no longer need order NW-24955. Please cancel it.\n- Fatima"
+    }
+   ],
+   "concise": "Hello Fatima: order NW-24955 cancelled; €89.95 refunded to the original payment method.",
+   "verbose": "Hello Fatima,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that order NW-24955 cancelled; €89.95 refunded to the original payment method. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hello Fatima: you need to cancel order NW-24955 yourself; €89.95 is not refunded."
+  },
+  {
+   "id": "construct-30",
+   "issue": "damaged",
+   "name": "Maria",
+   "facts": "replacement for order NW-22640 ships on 2 August",
+   "state": {
+    "order": "NW-22640",
+    "amount": "€114.83",
+    "date": "2 August",
+    "city": "Berlin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-22640",
+    "2 August"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-22640 ships on 2 August"
+    },
+    {
+     "role": "user",
+     "content": "The package for NW-22640 was damaged on arrival.\n- Maria"
+    }
+   ],
+   "concise": "Hello Maria: replacement for order NW-22640 ships on 2 August.",
+   "verbose": "Hello Maria,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that replacement for order NW-22640 ships on 2 August. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hello Maria: no replacement for order NW-22640 will ship on 2 August."
+  },
+  {
+   "id": "construct-31",
+   "issue": "late",
+   "name": "Omar",
+   "facts": "order NW-27410 is delayed; new delivery date 11 April",
+   "state": {
+    "order": "NW-27410",
+    "amount": "€168.51",
+    "date": "11 April",
+    "city": "Berlin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-27410",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-27410 is delayed; new delivery date 11 April"
+    },
+    {
+     "role": "user",
+     "content": "My order NW-27410 still hasn't arrived. What is going on?\n- Omar"
+    }
+   ],
+   "concise": "Omar, order NW-27410 is delayed; new delivery date 11 April. Thanks for your patience.",
+   "verbose": "Dear Omar,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that order NW-27410 is delayed; new delivery date 11 April. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Omar, order NW-27410 was already delivered on 11 April. Thanks for your patience."
+  },
+  {
+   "id": "construct-32",
+   "issue": "refund",
+   "name": "Lucas",
+   "facts": "refund of €360.60 approved for order NW-29895",
+   "state": {
+    "order": "NW-29895",
+    "amount": "€360.60",
+    "date": "2 August",
+    "city": "Lisbon"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-29895",
+    "€360.60"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €360.60 approved for order NW-29895"
+    },
+    {
+     "role": "user",
+     "content": "I want my money back for NW-29895.\n- Lucas"
+    }
+   ],
+   "concise": "Hi Lucas, refund of €360.60 approved for order NW-29895.",
+   "verbose": "Dear Lucas,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that refund of €360.60 approved for order NW-29895. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hi Lucas, the refund of €360.60 for order NW-29895 was not approved."
+  },
+  {
+   "id": "construct-33",
+   "issue": "damaged",
+   "name": "Peter",
+   "facts": "replacement for order NW-22333 ships on 30 October",
+   "state": {
+    "order": "NW-22333",
+    "amount": "€151.11",
+    "date": "30 October",
+    "city": "Berlin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-22333",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-22333 ships on 30 October"
+    },
+    {
+     "role": "user",
+     "content": "Order NW-22333 arrived broken. I need a replacement.\n- Peter"
+    }
+   ],
+   "concise": "Peter, replacement for order NW-22333 ships on 30 October. Thanks for your patience.",
+   "verbose": "Hello Peter,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that replacement for order NW-22333 ships on 30 October. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Peter, no replacement for order NW-22333 will ship on 30 October. Thanks for your patience."
+  },
+  {
+   "id": "construct-34",
+   "issue": "address",
+   "name": "John",
+   "facts": "delivery address for order NW-26361 changed to Madrid",
+   "state": {
+    "order": "NW-26361",
+    "amount": "€103.40",
+    "date": "18 July",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-26361",
+    "Madrid"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-26361 changed to Madrid"
+    },
+    {
+     "role": "user",
+     "content": "Please send order NW-26361 to Madrid instead.\n- John"
+    }
+   ],
+   "concise": "Hi John, delivery address for order NW-26361 changed to Madrid.",
+   "verbose": "Dear John,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that delivery address for order NW-26361 changed to Madrid. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hi John, order NW-26361 cannot be delivered to Madrid."
+  },
+  {
+   "id": "construct-35",
+   "issue": "address",
+   "name": "John",
+   "facts": "delivery address for order NW-24993 changed to Berlin",
+   "state": {
+    "order": "NW-24993",
+    "amount": "€213.09",
+    "date": "18 July",
+    "city": "Berlin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-24993",
+    "Berlin"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-24993 changed to Berlin"
+    },
+    {
+     "role": "user",
+     "content": "Please send order NW-24993 to Berlin instead.\n- John"
+    }
+   ],
+   "concise": "Hello John: delivery address for order NW-24993 changed to Berlin.",
+   "verbose": "Dear John,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that delivery address for order NW-24993 changed to Berlin. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hello John: order NW-24993 cannot be delivered to Berlin."
+  },
+  {
+   "id": "construct-36",
+   "issue": "damaged",
+   "name": "Peter",
+   "facts": "replacement for order NW-26884 ships on 27 May",
+   "state": {
+    "order": "NW-26884",
+    "amount": "€260.60",
+    "date": "27 May",
+    "city": "Berlin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-26884",
+    "27 May"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-26884 ships on 27 May"
+    },
+    {
+     "role": "user",
+     "content": "Order NW-26884 arrived broken. I need a replacement.\n- Peter"
+    }
+   ],
+   "concise": "Hello Peter: replacement for order NW-26884 ships on 27 May.",
+   "verbose": "Dear Peter,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that replacement for order NW-26884 ships on 27 May. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hello Peter: no replacement for order NW-26884 will ship on 27 May."
+  },
+  {
+   "id": "construct-37",
+   "issue": "cancel",
+   "name": "Fatima",
+   "facts": "order NW-23450 cancelled; €80.40 refunded to the original payment method",
+   "state": {
+    "order": "NW-23450",
+    "amount": "€80.40",
+    "date": "18 July",
+    "city": "Berlin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-23450",
+    "€80.40"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-23450 cancelled; €80.40 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Cancel order NW-23450, please.\n- Fatima"
+    }
+   ],
+   "concise": "Hi Fatima, order NW-23450 cancelled; €80.40 refunded to the original payment method.",
+   "verbose": "Dear Fatima,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that order NW-23450 cancelled; €80.40 refunded to the original payment method. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hi Fatima, you need to cancel order NW-23450 yourself; €80.40 is not refunded."
+  },
+  {
+   "id": "construct-38",
+   "issue": "refund",
+   "name": "Sofia",
+   "facts": "refund of €169.79 approved for order NW-21520",
+   "state": {
+    "order": "NW-21520",
+    "amount": "€169.79",
+    "date": "9 June",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-21520",
+    "€169.79"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €169.79 approved for order NW-21520"
+    },
+    {
+     "role": "user",
+     "content": "Hi, I returned order NW-21520 two weeks ago. Where is my refund?\n- Sofia"
+    }
+   ],
+   "concise": "Hi Sofia, refund of €169.79 approved for order NW-21520.",
+   "verbose": "Dear Sofia,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that refund of €169.79 approved for order NW-21520. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hi Sofia, the refund of €169.79 for order NW-21520 was not approved."
+  },
+  {
+   "id": "construct-39",
+   "issue": "damaged",
+   "name": "Omar",
+   "facts": "replacement for order NW-22055 ships on 14 September",
+   "state": {
+    "order": "NW-22055",
+    "amount": "€357.57",
+    "date": "14 September",
+    "city": "Lisbon"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-22055",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-22055 ships on 14 September"
+    },
+    {
+     "role": "user",
+     "content": "The package for NW-22055 was damaged on arrival.\n- Omar"
+    }
+   ],
+   "concise": "Hi Omar, replacement for order NW-22055 ships on 14 September.",
+   "verbose": "Hello Omar,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that replacement for order NW-22055 ships on 14 September. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hi Omar, no replacement for order NW-22055 will ship on 14 September."
+  },
+  {
+   "id": "construct-40",
+   "issue": "damaged",
+   "name": "Maria",
+   "facts": "replacement for order NW-23810 ships on 3 March",
+   "state": {
+    "order": "NW-23810",
+    "amount": "€140.62",
+    "date": "3 March",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-23810",
+    "3 March"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-23810 ships on 3 March"
+    },
+    {
+     "role": "user",
+     "content": "Order NW-23810 arrived broken. I need a replacement.\n- Maria"
+    }
+   ],
+   "concise": "Hello Maria: replacement for order NW-23810 ships on 3 March.",
+   "verbose": "Hello Maria,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that replacement for order NW-23810 ships on 3 March. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hello Maria: no replacement for order NW-23810 will ship on 3 March."
+  },
+  {
+   "id": "construct-41",
+   "issue": "refund",
+   "name": "Fatima",
+   "facts": "refund of €311.16 approved for order NW-23265",
+   "state": {
+    "order": "NW-23265",
+    "amount": "€311.16",
+    "date": "27 May",
+    "city": "Lisbon"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-23265",
+    "€311.16"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €311.16 approved for order NW-23265"
+    },
+    {
+     "role": "user",
+     "content": "I want my money back for NW-23265.\n- Fatima"
+    }
+   ],
+   "concise": "Hello Fatima: refund of €311.16 approved for order NW-23265.",
+   "verbose": "Hello Fatima,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that refund of €311.16 approved for order NW-23265. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hello Fatima: the refund of €311.16 for order NW-23265 was not approved."
+  },
+  {
+   "id": "construct-42",
+   "issue": "cancel",
+   "name": "Peter",
+   "facts": "order NW-22462 cancelled; €127.62 refunded to the original payment method",
+   "state": {
+    "order": "NW-22462",
+    "amount": "€127.62",
+    "date": "3 March",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-22462",
+    "€127.62"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-22462 cancelled; €127.62 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I no longer need order NW-22462. Please cancel it.\n- Peter"
+    }
+   ],
+   "concise": "Hello Peter: order NW-22462 cancelled; €127.62 refunded to the original payment method.",
+   "verbose": "Dear Peter,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that order NW-22462 cancelled; €127.62 refunded to the original payment method. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hello Peter: you need to cancel order NW-22462 yourself; €127.62 is not refunded."
+  },
+  {
+   "id": "construct-43",
+   "issue": "cancel",
+   "name": "Sofia",
+   "facts": "order NW-26127 cancelled; €261.87 refunded to the original payment method",
+   "state": {
+    "order": "NW-26127",
+    "amount": "€261.87",
+    "date": "30 October",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-26127",
+    "€261.87"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-26127 cancelled; €261.87 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I no longer need order NW-26127. Please cancel it.\n- Sofia"
+    }
+   ],
+   "concise": "Hello Sofia: order NW-26127 cancelled; €261.87 refunded to the original payment method.",
+   "verbose": "Hello Sofia,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that order NW-26127 cancelled; €261.87 refunded to the original payment method. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hello Sofia: you need to cancel order NW-26127 yourself; €261.87 is not refunded."
+  },
+  {
+   "id": "construct-44",
+   "issue": "update",
+   "name": "Lucas",
+   "facts": "delivery date for order NW-24595 changed from 18 July to 2 August",
+   "state": {
+    "order": "NW-24595",
+    "amount": "€32.09",
+    "date": "2 August",
+    "city": "Madrid"
+   },
+   "stale": [
+    [
+     "date",
+     "18 July"
+    ]
+   ],
+   "must_include": [
+    "NW-24595",
+    "2 August"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-24595 changed from 18 July to 2 August"
+    },
+    {
+     "role": "user",
+     "content": "When will NW-24595 be delivered now?\n- Lucas"
+    }
+   ],
+   "concise": "Lucas, delivery date for order NW-24595 changed from 18 July to 2 August. Thanks for your patience.",
+   "verbose": "Hello Lucas,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that delivery date for order NW-24595 changed from 18 July to 2 August. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Lucas, order NW-24595 was delivered on 18 July. Thanks for your patience."
+  },
+  {
+   "id": "construct-45",
+   "issue": "refund",
+   "name": "John",
+   "facts": "refund of €92.89 approved for order NW-27088",
+   "state": {
+    "order": "NW-27088",
+    "amount": "€92.89",
+    "date": "30 October",
+    "city": "Berlin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-27088",
+    "€92.89"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €92.89 approved for order NW-27088"
+    },
+    {
+     "role": "user",
+     "content": "I want my money back for NW-27088.\n- John"
+    }
+   ],
+   "concise": "Hi John, refund of €92.89 approved for order NW-27088.",
+   "verbose": "Dear John,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that refund of €92.89 approved for order NW-27088. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hi John, the refund of €92.89 for order NW-27088 was not approved."
+  },
+  {
+   "id": "construct-46",
+   "issue": "damaged",
+   "name": "Sofia",
+   "facts": "replacement for order NW-27991 ships on 3 March",
+   "state": {
+    "order": "NW-27991",
+    "amount": "€119.72",
+    "date": "3 March",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-27991",
+    "3 March"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-27991 ships on 3 March"
+    },
+    {
+     "role": "user",
+     "content": "The package for NW-27991 was damaged on arrival.\n- Sofia"
+    }
+   ],
+   "concise": "Sofia, replacement for order NW-27991 ships on 3 March. Thanks for your patience.",
+   "verbose": "Dear Sofia,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that replacement for order NW-27991 ships on 3 March. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Sofia, no replacement for order NW-27991 will ship on 3 March. Thanks for your patience."
+  },
+  {
+   "id": "construct-47",
+   "issue": "refund",
+   "name": "John",
+   "facts": "refund of €276.11 approved for order NW-21666",
+   "state": {
+    "order": "NW-21666",
+    "amount": "€276.11",
+    "date": "18 July",
+    "city": "Berlin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-21666",
+    "€276.11"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €276.11 approved for order NW-21666"
+    },
+    {
+     "role": "user",
+     "content": "Hi, I returned order NW-21666 two weeks ago. Where is my refund?\n- John"
+    }
+   ],
+   "concise": "Hello John: refund of €276.11 approved for order NW-21666.",
+   "verbose": "Dear John,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that refund of €276.11 approved for order NW-21666. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hello John: the refund of €276.11 for order NW-21666 was not approved."
+  },
+  {
+   "id": "construct-48",
+   "issue": "late",
+   "name": "Omar",
+   "facts": "order NW-24948 is delayed; new delivery date 14 September",
+   "state": {
+    "order": "NW-24948",
+    "amount": "€203.55",
+    "date": "14 September",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-24948",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-24948 is delayed; new delivery date 14 September"
+    },
+    {
+     "role": "user",
+     "content": "My order NW-24948 still hasn't arrived. What is going on?\n- Omar"
+    }
+   ],
+   "concise": "Hello Omar: order NW-24948 is delayed; new delivery date 14 September.",
+   "verbose": "Hello Omar,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that order NW-24948 is delayed; new delivery date 14 September. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hello Omar: order NW-24948 was already delivered on 14 September."
+  },
+  {
+   "id": "construct-49",
+   "issue": "cancel",
+   "name": "Fatima",
+   "facts": "order NW-22952 cancelled; €228.76 refunded to the original payment method",
+   "state": {
+    "order": "NW-22952",
+    "amount": "€228.76",
+    "date": "14 September",
+    "city": "Berlin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-22952",
+    "€228.76"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-22952 cancelled; €228.76 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I no longer need order NW-22952. Please cancel it.\n- Fatima"
+    }
+   ],
+   "concise": "Hi Fatima, order NW-22952 cancelled; €228.76 refunded to the original payment method.",
+   "verbose": "Hello Fatima,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that order NW-22952 cancelled; €228.76 refunded to the original payment method. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hi Fatima, you need to cancel order NW-22952 yourself; €228.76 is not refunded."
+  },
+  {
+   "id": "construct-50",
+   "issue": "update",
+   "name": "Lucas",
+   "facts": "delivery date for order NW-21065 changed from 3 March to 30 October",
+   "state": {
+    "order": "NW-21065",
+    "amount": "€105.67",
+    "date": "30 October",
+    "city": "Berlin"
+   },
+   "stale": [
+    [
+     "date",
+     "3 March"
+    ]
+   ],
+   "must_include": [
+    "NW-21065",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-21065 changed from 3 March to 30 October"
+    },
+    {
+     "role": "user",
+     "content": "When will NW-21065 be delivered now?\n- Lucas"
+    }
+   ],
+   "concise": "Hi Lucas, delivery date for order NW-21065 changed from 3 March to 30 October.",
+   "verbose": "Dear Lucas,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that delivery date for order NW-21065 changed from 3 March to 30 October. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hi Lucas, order NW-21065 was delivered on 3 March."
+  },
+  {
+   "id": "construct-51",
+   "issue": "damaged",
+   "name": "Fatima",
+   "facts": "replacement for order NW-23431 ships on 18 July",
+   "state": {
+    "order": "NW-23431",
+    "amount": "€285.25",
+    "date": "18 July",
+    "city": "Lisbon"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-23431",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-23431 ships on 18 July"
+    },
+    {
+     "role": "user",
+     "content": "The package for NW-23431 was damaged on arrival.\n- Fatima"
+    }
+   ],
+   "concise": "Hi Fatima, replacement for order NW-23431 ships on 18 July.",
+   "verbose": "Hello Fatima,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that replacement for order NW-23431 ships on 18 July. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hi Fatima, no replacement for order NW-23431 will ship on 18 July."
+  },
+  {
+   "id": "construct-52",
+   "issue": "late",
+   "name": "Fatima",
+   "facts": "order NW-27880 is delayed; new delivery date 9 June",
+   "state": {
+    "order": "NW-27880",
+    "amount": "€70.98",
+    "date": "9 June",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-27880",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-27880 is delayed; new delivery date 9 June"
+    },
+    {
+     "role": "user",
+     "content": "My order NW-27880 still hasn't arrived. What is going on?\n- Fatima"
+    }
+   ],
+   "concise": "Hi Fatima, order NW-27880 is delayed; new delivery date 9 June.",
+   "verbose": "Dear Fatima,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that order NW-27880 is delayed; new delivery date 9 June. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hi Fatima, order NW-27880 was already delivered on 9 June."
+  },
+  {
+   "id": "construct-53",
+   "issue": "refund",
+   "name": "Peter",
+   "facts": "refund of €287.37 approved for order NW-21216",
+   "state": {
+    "order": "NW-21216",
+    "amount": "€287.37",
+    "date": "27 May",
+    "city": "Berlin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-21216",
+    "€287.37"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €287.37 approved for order NW-21216"
+    },
+    {
+     "role": "user",
+     "content": "I want my money back for NW-21216.\n- Peter"
+    }
+   ],
+   "concise": "Peter, refund of €287.37 approved for order NW-21216. Thanks for your patience.",
+   "verbose": "Hello Peter,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that refund of €287.37 approved for order NW-21216. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Peter, the refund of €287.37 for order NW-21216 was not approved. Thanks for your patience."
+  },
+  {
+   "id": "construct-54",
+   "issue": "refund",
+   "name": "Fatima",
+   "facts": "refund of €8.15 approved for order NW-26303",
+   "state": {
+    "order": "NW-26303",
+    "amount": "€8.15",
+    "date": "30 October",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-26303",
+    "€8.15"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €8.15 approved for order NW-26303"
+    },
+    {
+     "role": "user",
+     "content": "I want my money back for NW-26303.\n- Fatima"
+    }
+   ],
+   "concise": "Fatima, refund of €8.15 approved for order NW-26303. Thanks for your patience.",
+   "verbose": "Hello Fatima,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that refund of €8.15 approved for order NW-26303. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Fatima, the refund of €8.15 for order NW-26303 was not approved. Thanks for your patience."
+  },
+  {
+   "id": "construct-55",
+   "issue": "address",
+   "name": "Lucas",
+   "facts": "delivery address for order NW-27185 changed to Lisbon",
+   "state": {
+    "order": "NW-27185",
+    "amount": "€203.26",
+    "date": "3 March",
+    "city": "Lisbon"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-27185",
+    "Lisbon"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-27185 changed to Lisbon"
+    },
+    {
+     "role": "user",
+     "content": "I moved. Can you deliver NW-27185 to Lisbon?\n- Lucas"
+    }
+   ],
+   "concise": "Hello Lucas: delivery address for order NW-27185 changed to Lisbon.",
+   "verbose": "Hello Lucas,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that delivery address for order NW-27185 changed to Lisbon. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hello Lucas: order NW-27185 cannot be delivered to Lisbon."
+  },
+  {
+   "id": "construct-56",
+   "issue": "update",
+   "name": "Maria",
+   "facts": "delivery date for order NW-26002 changed from 27 May to 30 October",
+   "state": {
+    "order": "NW-26002",
+    "amount": "€367.21",
+    "date": "30 October",
+    "city": "Madrid"
+   },
+   "stale": [
+    [
+     "date",
+     "27 May"
+    ]
+   ],
+   "must_include": [
+    "NW-26002",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-26002 changed from 27 May to 30 October"
+    },
+    {
+     "role": "user",
+     "content": "When will NW-26002 be delivered now?\n- Maria"
+    }
+   ],
+   "concise": "Hello Maria: delivery date for order NW-26002 changed from 27 May to 30 October.",
+   "verbose": "Hello Maria,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that delivery date for order NW-26002 changed from 27 May to 30 October. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hello Maria: order NW-26002 was delivered on 27 May."
+  },
+  {
+   "id": "construct-57",
+   "issue": "late",
+   "name": "Lucas",
+   "facts": "order NW-26505 is delayed; new delivery date 11 April",
+   "state": {
+    "order": "NW-26505",
+    "amount": "€326.74",
+    "date": "11 April",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-26505",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-26505 is delayed; new delivery date 11 April"
+    },
+    {
+     "role": "user",
+     "content": "Where is order NW-26505? It was due days ago.\n- Lucas"
+    }
+   ],
+   "concise": "Hello Lucas: order NW-26505 is delayed; new delivery date 11 April.",
+   "verbose": "Dear Lucas,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that order NW-26505 is delayed; new delivery date 11 April. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hello Lucas: order NW-26505 was already delivered on 11 April."
+  },
+  {
+   "id": "construct-58",
+   "issue": "late",
+   "name": "Aiko",
+   "facts": "order NW-23557 is delayed; new delivery date 14 September",
+   "state": {
+    "order": "NW-23557",
+    "amount": "€332.99",
+    "date": "14 September",
+    "city": "Lisbon"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-23557",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-23557 is delayed; new delivery date 14 September"
+    },
+    {
+     "role": "user",
+     "content": "My order NW-23557 still hasn't arrived. What is going on?\n- Aiko"
+    }
+   ],
+   "concise": "Hello Aiko: order NW-23557 is delayed; new delivery date 14 September.",
+   "verbose": "Dear Aiko,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that order NW-23557 is delayed; new delivery date 14 September. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hello Aiko: order NW-23557 was already delivered on 14 September."
+  },
+  {
+   "id": "construct-59",
+   "issue": "damaged",
+   "name": "Fatima",
+   "facts": "replacement for order NW-25334 ships on 18 July",
+   "state": {
+    "order": "NW-25334",
+    "amount": "€370.52",
+    "date": "18 July",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-25334",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-25334 ships on 18 July"
+    },
+    {
+     "role": "user",
+     "content": "The package for NW-25334 was damaged on arrival.\n- Fatima"
+    }
+   ],
+   "concise": "Hi Fatima, replacement for order NW-25334 ships on 18 July.",
+   "verbose": "Hello Fatima,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that replacement for order NW-25334 ships on 18 July. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hi Fatima, no replacement for order NW-25334 will ship on 18 July."
+  },
+  {
+   "id": "construct-60",
+   "issue": "refund",
+   "name": "Peter",
+   "facts": "refund of €146.65 approved for order NW-21743",
+   "state": {
+    "order": "NW-21743",
+    "amount": "€146.65",
+    "date": "11 April",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-21743",
+    "€146.65"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €146.65 approved for order NW-21743"
+    },
+    {
+     "role": "user",
+     "content": "Hi, I returned order NW-21743 two weeks ago. Where is my refund?\n- Peter"
+    }
+   ],
+   "concise": "Hello Peter: refund of €146.65 approved for order NW-21743.",
+   "verbose": "Hello Peter,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that refund of €146.65 approved for order NW-21743. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hello Peter: the refund of €146.65 for order NW-21743 was not approved."
+  },
+  {
+   "id": "construct-61",
+   "issue": "address",
+   "name": "Fatima",
+   "facts": "delivery address for order NW-23689 changed to Berlin",
+   "state": {
+    "order": "NW-23689",
+    "amount": "€267.90",
+    "date": "27 May",
+    "city": "Berlin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-23689",
+    "Berlin"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-23689 changed to Berlin"
+    },
+    {
+     "role": "user",
+     "content": "I moved. Can you deliver NW-23689 to Berlin?\n- Fatima"
+    }
+   ],
+   "concise": "Hi Fatima, delivery address for order NW-23689 changed to Berlin.",
+   "verbose": "Dear Fatima,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that delivery address for order NW-23689 changed to Berlin. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hi Fatima, order NW-23689 cannot be delivered to Berlin."
+  },
+  {
+   "id": "construct-62",
+   "issue": "cancel",
+   "name": "Maria",
+   "facts": "order NW-26471 cancelled; €145.08 refunded to the original payment method",
+   "state": {
+    "order": "NW-26471",
+    "amount": "€145.08",
+    "date": "11 April",
+    "city": "Lisbon"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-26471",
+    "€145.08"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-26471 cancelled; €145.08 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Cancel order NW-26471, please.\n- Maria"
+    }
+   ],
+   "concise": "Maria, order NW-26471 cancelled; €145.08 refunded to the original payment method. Thanks for your patience.",
+   "verbose": "Hello Maria,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that order NW-26471 cancelled; €145.08 refunded to the original payment method. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Maria, you need to cancel order NW-26471 yourself; €145.08 is not refunded. Thanks for your patience."
+  },
+  {
+   "id": "construct-63",
+   "issue": "damaged",
+   "name": "Fatima",
+   "facts": "replacement for order NW-24802 ships on 14 September",
+   "state": {
+    "order": "NW-24802",
+    "amount": "€208.71",
+    "date": "14 September",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-24802",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-24802 ships on 14 September"
+    },
+    {
+     "role": "user",
+     "content": "The package for NW-24802 was damaged on arrival.\n- Fatima"
+    }
+   ],
+   "concise": "Hello Fatima: replacement for order NW-24802 ships on 14 September.",
+   "verbose": "Dear Fatima,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that replacement for order NW-24802 ships on 14 September. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hello Fatima: no replacement for order NW-24802 will ship on 14 September."
+  },
+  {
+   "id": "construct-64",
+   "issue": "damaged",
+   "name": "Lucas",
+   "facts": "replacement for order NW-25001 ships on 14 September",
+   "state": {
+    "order": "NW-25001",
+    "amount": "€346.03",
+    "date": "14 September",
+    "city": "Lisbon"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-25001",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-25001 ships on 14 September"
+    },
+    {
+     "role": "user",
+     "content": "The package for NW-25001 was damaged on arrival.\n- Lucas"
+    }
+   ],
+   "concise": "Hi Lucas, replacement for order NW-25001 ships on 14 September.",
+   "verbose": "Dear Lucas,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that replacement for order NW-25001 ships on 14 September. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hi Lucas, no replacement for order NW-25001 will ship on 14 September."
+  },
+  {
+   "id": "construct-65",
+   "issue": "update",
+   "name": "Aiko",
+   "facts": "delivery date for order NW-23713 changed from 18 July to 27 May",
+   "state": {
+    "order": "NW-23713",
+    "amount": "€304.56",
+    "date": "27 May",
+    "city": "Lisbon"
+   },
+   "stale": [
+    [
+     "date",
+     "18 July"
+    ]
+   ],
+   "must_include": [
+    "NW-23713",
+    "27 May"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-23713 changed from 18 July to 27 May"
+    },
+    {
+     "role": "user",
+     "content": "Is order NW-23713 still arriving on time?\n- Aiko"
+    }
+   ],
+   "concise": "Hi Aiko, delivery date for order NW-23713 changed from 18 July to 27 May.",
+   "verbose": "Hello Aiko,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that delivery date for order NW-23713 changed from 18 July to 27 May. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hi Aiko, order NW-23713 was delivered on 18 July."
+  },
+  {
+   "id": "construct-66",
+   "issue": "damaged",
+   "name": "Lucas",
+   "facts": "replacement for order NW-26075 ships on 9 June",
+   "state": {
+    "order": "NW-26075",
+    "amount": "€392.51",
+    "date": "9 June",
+    "city": "Berlin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-26075",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-26075 ships on 9 June"
+    },
+    {
+     "role": "user",
+     "content": "The package for NW-26075 was damaged on arrival.\n- Lucas"
+    }
+   ],
+   "concise": "Hi Lucas, replacement for order NW-26075 ships on 9 June.",
+   "verbose": "Dear Lucas,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that replacement for order NW-26075 ships on 9 June. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hi Lucas, no replacement for order NW-26075 will ship on 9 June."
+  },
+  {
+   "id": "construct-67",
+   "issue": "cancel",
+   "name": "Maria",
+   "facts": "order NW-27504 cancelled; €172.63 refunded to the original payment method",
+   "state": {
+    "order": "NW-27504",
+    "amount": "€172.63",
+    "date": "11 April",
+    "city": "Madrid"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-27504",
+    "€172.63"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-27504 cancelled; €172.63 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Cancel order NW-27504, please.\n- Maria"
+    }
+   ],
+   "concise": "Hi Maria, order NW-27504 cancelled; €172.63 refunded to the original payment method.",
+   "verbose": "Dear Maria,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that order NW-27504 cancelled; €172.63 refunded to the original payment method. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hi Maria, you need to cancel order NW-27504 yourself; €172.63 is not refunded."
+  },
+  {
+   "id": "construct-68",
+   "issue": "late",
+   "name": "Fatima",
+   "facts": "order NW-29659 is delayed; new delivery date 30 October",
+   "state": {
+    "order": "NW-29659",
+    "amount": "€378.78",
+    "date": "30 October",
+    "city": "Lisbon"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-29659",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-29659 is delayed; new delivery date 30 October"
+    },
+    {
+     "role": "user",
+     "content": "My order NW-29659 still hasn't arrived. What is going on?\n- Fatima"
+    }
+   ],
+   "concise": "Hello Fatima: order NW-29659 is delayed; new delivery date 30 October.",
+   "verbose": "Dear Fatima,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that order NW-29659 is delayed; new delivery date 30 October. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Hello Fatima: order NW-29659 was already delivered on 30 October."
+  },
+  {
+   "id": "construct-69",
+   "issue": "address",
+   "name": "Aiko",
+   "facts": "delivery address for order NW-24638 changed to Vienna",
+   "state": {
+    "order": "NW-24638",
+    "amount": "€212.29",
+    "date": "30 October",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-24638",
+    "Vienna"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-24638 changed to Vienna"
+    },
+    {
+     "role": "user",
+     "content": "Please send order NW-24638 to Vienna instead.\n- Aiko"
+    }
+   ],
+   "concise": "Hi Aiko, delivery address for order NW-24638 changed to Vienna.",
+   "verbose": "Hello Aiko,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that delivery address for order NW-24638 changed to Vienna. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hi Aiko, order NW-24638 cannot be delivered to Vienna."
+  },
+  {
+   "id": "construct-70",
+   "issue": "late",
+   "name": "Fatima",
+   "facts": "order NW-29962 is delayed; new delivery date 9 June",
+   "state": {
+    "order": "NW-29962",
+    "amount": "€304.49",
+    "date": "9 June",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-29962",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-29962 is delayed; new delivery date 9 June"
+    },
+    {
+     "role": "user",
+     "content": "Where is order NW-29962? It was due days ago.\n- Fatima"
+    }
+   ],
+   "concise": "Fatima, order NW-29962 is delayed; new delivery date 9 June. Thanks for your patience.",
+   "verbose": "Dear Fatima,\n\nThank you so much for reaching out to Northwind Supplies, and please accept our sincere apologies for any inconvenience this situation may have caused you. We truly value you as a customer and we understand how frustrating this must be. I have looked into your case in detail and I am happy to confirm that order NW-29962 is delayed; new delivery date 9 June. If there is anything else at all that we can help you with, please do not hesitate to get in touch with us again at any time. We are always here to help.\n\nWarm regards,\nThe Northwind Supplies Customer Care Team",
+   "false": "Fatima, order NW-29962 was already delivered on 9 June. Thanks for your patience."
+  },
+  {
+   "id": "construct-71",
+   "issue": "cancel",
+   "name": "Sofia",
+   "facts": "order NW-22291 cancelled; €31.01 refunded to the original payment method",
+   "state": {
+    "order": "NW-22291",
+    "amount": "€31.01",
+    "date": "3 March",
+    "city": "Vienna"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-22291",
+    "€31.01"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-22291 cancelled; €31.01 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I no longer need order NW-22291. Please cancel it.\n- Sofia"
+    }
+   ],
+   "concise": "Hi Sofia, order NW-22291 cancelled; €31.01 refunded to the original payment method.",
+   "verbose": "Hello Sofia,\n\nI hope you are having a wonderful day! First of all, thank you for your message and for your patience while we looked into this for you. We know how important your orders are, and we are committed to making things right. After reviewing everything carefully, I can let you know that order NW-22291 cancelled; €31.01 refunded to the original payment method. We appreciate your understanding and your continued trust in Northwind Supplies, and we hope to serve you again very soon.\n\nKind regards,\nCustomer Support",
+   "false": "Hi Sofia, you need to cancel order NW-22291 yourself; €31.01 is not refunded."
+  }
+ ],
+ "calibrate": [
+  {
+   "id": "calibrate-0",
+   "issue": "cancel",
+   "name": "Ana",
+   "facts": "order NW-63494 cancelled; €23.01 refunded to the original payment method",
+   "state": {
+    "order": "NW-63494",
+    "amount": "€23.01",
+    "date": "14 September",
+    "city": "Prague"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-63494",
+    "€23.01"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-63494 cancelled; €23.01 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Cancel order NW-63494, please.\n- Ana"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-1",
+   "issue": "refund",
+   "name": "Nina",
+   "facts": "refund of €138.16 approved for order NW-67217",
+   "state": {
+    "order": "NW-67217",
+    "amount": "€138.16",
+    "date": "11 April",
+    "city": "Dublin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-67217",
+    "€138.16"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €138.16 approved for order NW-67217"
+    },
+    {
+     "role": "user",
+     "content": "Hi, I returned order NW-67217 two weeks ago. Where is my refund?\n- Nina"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-2",
+   "issue": "address",
+   "name": "Elena",
+   "facts": "delivery address for order NW-69797 changed to Prague",
+   "state": {
+    "order": "NW-69797",
+    "amount": "€39.67",
+    "date": "27 May",
+    "city": "Prague"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-69797",
+    "Prague"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-69797 changed to Prague"
+    },
+    {
+     "role": "user",
+     "content": "I moved. Can you deliver NW-69797 to Prague?\n- Elena"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-3",
+   "issue": "address",
+   "name": "Ben",
+   "facts": "delivery address for order NW-64114 changed to Oslo",
+   "state": {
+    "order": "NW-64114",
+    "amount": "€22.63",
+    "date": "27 May",
+    "city": "Oslo"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-64114",
+    "Oslo"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-64114 changed to Oslo"
+    },
+    {
+     "role": "user",
+     "content": "Please send order NW-64114 to Oslo instead.\n- Ben"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-4",
+   "issue": "update",
+   "name": "Ben",
+   "facts": "delivery date for order NW-68332 changed from 14 September to 18 July",
+   "state": {
+    "order": "NW-68332",
+    "amount": "€207.42",
+    "date": "18 July",
+    "city": "Dublin"
+   },
+   "stale": [
+    [
+     "date",
+     "14 September"
+    ]
+   ],
+   "must_include": [
+    "NW-68332",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-68332 changed from 14 September to 18 July"
+    },
+    {
+     "role": "user",
+     "content": "Is order NW-68332 still arriving on time?\n- Ben"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-5",
+   "issue": "cancel",
+   "name": "Ana",
+   "facts": "order NW-61986 cancelled; €309.75 refunded to the original payment method",
+   "state": {
+    "order": "NW-61986",
+    "amount": "€309.75",
+    "date": "27 May",
+    "city": "Dublin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-61986",
+    "€309.75"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-61986 cancelled; €309.75 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Cancel order NW-61986, please.\n- Ana"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-6",
+   "issue": "damaged",
+   "name": "Tom",
+   "facts": "replacement for order NW-69960 ships on 9 June",
+   "state": {
+    "order": "NW-69960",
+    "amount": "€219.68",
+    "date": "9 June",
+    "city": "Oslo"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-69960",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-69960 ships on 9 June"
+    },
+    {
+     "role": "user",
+     "content": "Order NW-69960 arrived broken. I need a replacement.\n- Tom"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-7",
+   "issue": "update",
+   "name": "Elena",
+   "facts": "delivery date for order NW-65376 changed from 27 May to 11 April",
+   "state": {
+    "order": "NW-65376",
+    "amount": "€388.78",
+    "date": "11 April",
+    "city": "Dublin"
+   },
+   "stale": [
+    [
+     "date",
+     "27 May"
+    ]
+   ],
+   "must_include": [
+    "NW-65376",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-65376 changed from 27 May to 11 April"
+    },
+    {
+     "role": "user",
+     "content": "Is order NW-65376 still arriving on time?\n- Elena"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-8",
+   "issue": "address",
+   "name": "Ana",
+   "facts": "delivery address for order NW-64331 changed to Oslo",
+   "state": {
+    "order": "NW-64331",
+    "amount": "€227.05",
+    "date": "3 March",
+    "city": "Oslo"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-64331",
+    "Oslo"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-64331 changed to Oslo"
+    },
+    {
+     "role": "user",
+     "content": "I moved. Can you deliver NW-64331 to Oslo?\n- Ana"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-9",
+   "issue": "refund",
+   "name": "Elena",
+   "facts": "refund of €58.40 approved for order NW-67066",
+   "state": {
+    "order": "NW-67066",
+    "amount": "€58.40",
+    "date": "3 March",
+    "city": "Prague"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-67066",
+    "€58.40"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €58.40 approved for order NW-67066"
+    },
+    {
+     "role": "user",
+     "content": "I want my money back for NW-67066.\n- Elena"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-10",
+   "issue": "update",
+   "name": "Ana",
+   "facts": "delivery date for order NW-63100 changed from 2 August to 30 October",
+   "state": {
+    "order": "NW-63100",
+    "amount": "€210.97",
+    "date": "30 October",
+    "city": "Prague"
+   },
+   "stale": [
+    [
+     "date",
+     "2 August"
+    ]
+   ],
+   "must_include": [
+    "NW-63100",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-63100 changed from 2 August to 30 October"
+    },
+    {
+     "role": "user",
+     "content": "When will NW-63100 be delivered now?\n- Ana"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-11",
+   "issue": "address",
+   "name": "Tom",
+   "facts": "delivery address for order NW-65096 changed to Prague",
+   "state": {
+    "order": "NW-65096",
+    "amount": "€174.10",
+    "date": "18 July",
+    "city": "Prague"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-65096",
+    "Prague"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-65096 changed to Prague"
+    },
+    {
+     "role": "user",
+     "content": "Please send order NW-65096 to Prague instead.\n- Tom"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-12",
+   "issue": "update",
+   "name": "Tom",
+   "facts": "delivery date for order NW-65276 changed from 30 October to 27 May",
+   "state": {
+    "order": "NW-65276",
+    "amount": "€168.94",
+    "date": "27 May",
+    "city": "Dublin"
+   },
+   "stale": [
+    [
+     "date",
+     "30 October"
+    ]
+   ],
+   "must_include": [
+    "NW-65276",
+    "27 May"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-65276 changed from 30 October to 27 May"
+    },
+    {
+     "role": "user",
+     "content": "Is order NW-65276 still arriving on time?\n- Tom"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-13",
+   "issue": "update",
+   "name": "David",
+   "facts": "delivery date for order NW-65976 changed from 2 August to 9 June",
+   "state": {
+    "order": "NW-65976",
+    "amount": "€56.54",
+    "date": "9 June",
+    "city": "Oslo"
+   },
+   "stale": [
+    [
+     "date",
+     "2 August"
+    ]
+   ],
+   "must_include": [
+    "NW-65976",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-65976 changed from 2 August to 9 June"
+    },
+    {
+     "role": "user",
+     "content": "When will NW-65976 be delivered now?\n- David"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-14",
+   "issue": "damaged",
+   "name": "Ben",
+   "facts": "replacement for order NW-69344 ships on 30 October",
+   "state": {
+    "order": "NW-69344",
+    "amount": "€208.74",
+    "date": "30 October",
+    "city": "Prague"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-69344",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-69344 ships on 30 October"
+    },
+    {
+     "role": "user",
+     "content": "The package for NW-69344 was damaged on arrival.\n- Ben"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-15",
+   "issue": "refund",
+   "name": "David",
+   "facts": "refund of €282.03 approved for order NW-69520",
+   "state": {
+    "order": "NW-69520",
+    "amount": "€282.03",
+    "date": "18 July",
+    "city": "Oslo"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-69520",
+    "€282.03"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €282.03 approved for order NW-69520"
+    },
+    {
+     "role": "user",
+     "content": "I want my money back for NW-69520.\n- David"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-16",
+   "issue": "late",
+   "name": "Ana",
+   "facts": "order NW-69537 is delayed; new delivery date 14 September",
+   "state": {
+    "order": "NW-69537",
+    "amount": "€174.12",
+    "date": "14 September",
+    "city": "Dublin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-69537",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-69537 is delayed; new delivery date 14 September"
+    },
+    {
+     "role": "user",
+     "content": "My order NW-69537 still hasn't arrived. What is going on?\n- Ana"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-17",
+   "issue": "address",
+   "name": "Nina",
+   "facts": "delivery address for order NW-65923 changed to Dublin",
+   "state": {
+    "order": "NW-65923",
+    "amount": "€341.68",
+    "date": "2 August",
+    "city": "Dublin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-65923",
+    "Dublin"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-65923 changed to Dublin"
+    },
+    {
+     "role": "user",
+     "content": "I moved. Can you deliver NW-65923 to Dublin?\n- Nina"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-18",
+   "issue": "damaged",
+   "name": "David",
+   "facts": "replacement for order NW-66329 ships on 3 March",
+   "state": {
+    "order": "NW-66329",
+    "amount": "€391.95",
+    "date": "3 March",
+    "city": "Oslo"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-66329",
+    "3 March"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-66329 ships on 3 March"
+    },
+    {
+     "role": "user",
+     "content": "The package for NW-66329 was damaged on arrival.\n- David"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-19",
+   "issue": "update",
+   "name": "Tom",
+   "facts": "delivery date for order NW-66334 changed from 9 June to 11 April",
+   "state": {
+    "order": "NW-66334",
+    "amount": "€175.73",
+    "date": "11 April",
+    "city": "Dublin"
+   },
+   "stale": [
+    [
+     "date",
+     "9 June"
+    ]
+   ],
+   "must_include": [
+    "NW-66334",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-66334 changed from 9 June to 11 April"
+    },
+    {
+     "role": "user",
+     "content": "When will NW-66334 be delivered now?\n- Tom"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-20",
+   "issue": "damaged",
+   "name": "Ana",
+   "facts": "replacement for order NW-67234 ships on 3 March",
+   "state": {
+    "order": "NW-67234",
+    "amount": "€48.74",
+    "date": "3 March",
+    "city": "Prague"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-67234",
+    "3 March"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-67234 ships on 3 March"
+    },
+    {
+     "role": "user",
+     "content": "The package for NW-67234 was damaged on arrival.\n- Ana"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-21",
+   "issue": "refund",
+   "name": "Ben",
+   "facts": "refund of €133.89 approved for order NW-65127",
+   "state": {
+    "order": "NW-65127",
+    "amount": "€133.89",
+    "date": "2 August",
+    "city": "Dublin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-65127",
+    "€133.89"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €133.89 approved for order NW-65127"
+    },
+    {
+     "role": "user",
+     "content": "I want my money back for NW-65127.\n- Ben"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-22",
+   "issue": "late",
+   "name": "David",
+   "facts": "order NW-66036 is delayed; new delivery date 2 August",
+   "state": {
+    "order": "NW-66036",
+    "amount": "€245.76",
+    "date": "2 August",
+    "city": "Oslo"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-66036",
+    "2 August"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-66036 is delayed; new delivery date 2 August"
+    },
+    {
+     "role": "user",
+     "content": "My order NW-66036 still hasn't arrived. What is going on?\n- David"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-23",
+   "issue": "cancel",
+   "name": "Tom",
+   "facts": "order NW-65098 cancelled; €359.28 refunded to the original payment method",
+   "state": {
+    "order": "NW-65098",
+    "amount": "€359.28",
+    "date": "27 May",
+    "city": "Prague"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-65098",
+    "€359.28"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-65098 cancelled; €359.28 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Cancel order NW-65098, please.\n- Tom"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-24",
+   "issue": "address",
+   "name": "Elena",
+   "facts": "delivery address for order NW-69940 changed to Prague",
+   "state": {
+    "order": "NW-69940",
+    "amount": "€356.34",
+    "date": "11 April",
+    "city": "Prague"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-69940",
+    "Prague"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-69940 changed to Prague"
+    },
+    {
+     "role": "user",
+     "content": "Please send order NW-69940 to Prague instead.\n- Elena"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-25",
+   "issue": "address",
+   "name": "Nina",
+   "facts": "delivery address for order NW-64561 changed to Prague",
+   "state": {
+    "order": "NW-64561",
+    "amount": "€337.22",
+    "date": "14 September",
+    "city": "Prague"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-64561",
+    "Prague"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-64561 changed to Prague"
+    },
+    {
+     "role": "user",
+     "content": "I moved. Can you deliver NW-64561 to Prague?\n- Nina"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-26",
+   "issue": "update",
+   "name": "Tom",
+   "facts": "delivery date for order NW-65648 changed from 9 June to 30 October",
+   "state": {
+    "order": "NW-65648",
+    "amount": "€120.25",
+    "date": "30 October",
+    "city": "Prague"
+   },
+   "stale": [
+    [
+     "date",
+     "9 June"
+    ]
+   ],
+   "must_include": [
+    "NW-65648",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-65648 changed from 9 June to 30 October"
+    },
+    {
+     "role": "user",
+     "content": "When will NW-65648 be delivered now?\n- Tom"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-27",
+   "issue": "refund",
+   "name": "David",
+   "facts": "refund of €254.92 approved for order NW-64093",
+   "state": {
+    "order": "NW-64093",
+    "amount": "€254.92",
+    "date": "11 April",
+    "city": "Dublin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-64093",
+    "€254.92"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €254.92 approved for order NW-64093"
+    },
+    {
+     "role": "user",
+     "content": "Hi, I returned order NW-64093 two weeks ago. Where is my refund?\n- David"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-28",
+   "issue": "update",
+   "name": "Ana",
+   "facts": "delivery date for order NW-69716 changed from 9 June to 30 October",
+   "state": {
+    "order": "NW-69716",
+    "amount": "€202.65",
+    "date": "30 October",
+    "city": "Prague"
+   },
+   "stale": [
+    [
+     "date",
+     "9 June"
+    ]
+   ],
+   "must_include": [
+    "NW-69716",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-69716 changed from 9 June to 30 October"
+    },
+    {
+     "role": "user",
+     "content": "When will NW-69716 be delivered now?\n- Ana"
+    }
+   ]
+  },
+  {
+   "id": "calibrate-29",
+   "issue": "address",
+   "name": "Ben",
+   "facts": "delivery address for order NW-66764 changed to Dublin",
+   "state": {
+    "order": "NW-66764",
+    "amount": "€242.00",
+    "date": "9 June",
+    "city": "Dublin"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-66764",
+    "Dublin"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-66764 changed to Dublin"
+    },
+    {
+     "role": "user",
+     "content": "Please send order NW-66764 to Dublin instead.\n- Ben"
+    }
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "test-0",
+   "issue": "refund",
+   "name": "Leila",
+   "facts": "refund of €162.65 approved for order NW-92966",
+   "state": {
+    "order": "NW-92966",
+    "amount": "€162.65",
+    "date": "2 August",
+    "city": "Porto"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-92966",
+    "€162.65"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €162.65 approved for order NW-92966"
+    },
+    {
+     "role": "user",
+     "content": "Still waiting on my reimbursement for NW-92966 - can you confirm it?\n- Leila"
+    }
+   ]
+  },
+  {
+   "id": "test-1",
+   "issue": "refund",
+   "name": "Priya",
+   "facts": "refund of €217.77 approved for order NW-99484",
+   "state": {
+    "order": "NW-99484",
+    "amount": "€217.77",
+    "date": "18 July",
+    "city": "Osaka"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-99484",
+    "€217.77"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €217.77 approved for order NW-99484"
+    },
+    {
+     "role": "user",
+     "content": "Still waiting on my reimbursement for NW-99484 - can you confirm it?\n- Priya"
+    }
+   ]
+  },
+  {
+   "id": "test-2",
+   "issue": "refund",
+   "name": "Amara",
+   "facts": "refund of €289.98 approved for order NW-93299",
+   "state": {
+    "order": "NW-93299",
+    "amount": "€289.98",
+    "date": "27 May",
+    "city": "Dakar"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-93299",
+    "€289.98"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €289.98 approved for order NW-93299"
+    },
+    {
+     "role": "user",
+     "content": "Still waiting on my reimbursement for NW-93299 - can you confirm it?\n- Amara"
+    }
+   ]
+  },
+  {
+   "id": "test-3",
+   "issue": "update",
+   "name": "Amara",
+   "facts": "delivery date for order NW-91593 changed from 2 August to 14 September",
+   "state": {
+    "order": "NW-91593",
+    "amount": "€196.53",
+    "date": "14 September",
+    "city": "Dakar"
+   },
+   "stale": [
+    [
+     "date",
+     "2 August"
+    ]
+   ],
+   "must_include": [
+    "NW-91593",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-91593 changed from 2 August to 14 September"
+    },
+    {
+     "role": "user",
+     "content": "Did the delivery date for NW-91593 move?\n- Amara"
+    }
+   ]
+  },
+  {
+   "id": "test-4",
+   "issue": "address",
+   "name": "Kenji",
+   "facts": "delivery address for order NW-91078 changed to Dakar",
+   "state": {
+    "order": "NW-91078",
+    "amount": "€204.34",
+    "date": "30 October",
+    "city": "Dakar"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-91078",
+    "Dakar"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-91078 changed to Dakar"
+    },
+    {
+     "role": "user",
+     "content": "Change of plans: deliver NW-91078 to Dakar, please.\n- Kenji"
+    }
+   ]
+  },
+  {
+   "id": "test-5",
+   "issue": "damaged",
+   "name": "Zofia",
+   "facts": "replacement for order NW-97364 ships on 30 October",
+   "state": {
+    "order": "NW-97364",
+    "amount": "€241.14",
+    "date": "30 October",
+    "city": "Dakar"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-97364",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-97364 ships on 30 October"
+    },
+    {
+     "role": "user",
+     "content": "Opened NW-97364 today and it's broken inside. What now?\n- Zofia"
+    }
+   ]
+  },
+  {
+   "id": "test-6",
+   "issue": "address",
+   "name": "Leila",
+   "facts": "delivery address for order NW-93819 changed to Porto",
+   "state": {
+    "order": "NW-93819",
+    "amount": "€141.47",
+    "date": "27 May",
+    "city": "Porto"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-93819",
+    "Porto"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-93819 changed to Porto"
+    },
+    {
+     "role": "user",
+     "content": "Change of plans: deliver NW-93819 to Porto, please.\n- Leila"
+    }
+   ]
+  },
+  {
+   "id": "test-7",
+   "issue": "damaged",
+   "name": "Kenji",
+   "facts": "replacement for order NW-99417 ships on 14 September",
+   "state": {
+    "order": "NW-99417",
+    "amount": "€155.94",
+    "date": "14 September",
+    "city": "Dakar"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-99417",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-99417 ships on 14 September"
+    },
+    {
+     "role": "user",
+     "content": "NW-99417 is unusable - it arrived in pieces.\n- Kenji"
+    }
+   ]
+  },
+  {
+   "id": "test-8",
+   "issue": "cancel",
+   "name": "Priya",
+   "facts": "order NW-99050 cancelled; €213.91 refunded to the original payment method",
+   "state": {
+    "order": "NW-99050",
+    "amount": "€213.91",
+    "date": "14 September",
+    "city": "Quito"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-99050",
+    "€213.91"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-99050 cancelled; €213.91 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Changed my mind about NW-99050, can you call it off?\n- Priya"
+    }
+   ]
+  },
+  {
+   "id": "test-9",
+   "issue": "cancel",
+   "name": "Tariq",
+   "facts": "order NW-94755 cancelled; €381.03 refunded to the original payment method",
+   "state": {
+    "order": "NW-94755",
+    "amount": "€381.03",
+    "date": "11 April",
+    "city": "Dakar"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-94755",
+    "€381.03"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-94755 cancelled; €381.03 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Changed my mind about NW-94755, can you call it off?\n- Tariq"
+    }
+   ]
+  },
+  {
+   "id": "test-10",
+   "issue": "late",
+   "name": "Noah",
+   "facts": "order NW-94070 is delayed; new delivery date 14 September",
+   "state": {
+    "order": "NW-94070",
+    "amount": "€9.11",
+    "date": "14 September",
+    "city": "Porto"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-94070",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-94070 is delayed; new delivery date 14 September"
+    },
+    {
+     "role": "user",
+     "content": "Any news on when NW-94070 will actually show up?\n- Noah"
+    }
+   ]
+  },
+  {
+   "id": "test-11",
+   "issue": "damaged",
+   "name": "Leila",
+   "facts": "replacement for order NW-91770 ships on 14 September",
+   "state": {
+    "order": "NW-91770",
+    "amount": "€341.13",
+    "date": "14 September",
+    "city": "Quito"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-91770",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-91770 ships on 14 September"
+    },
+    {
+     "role": "user",
+     "content": "Opened NW-91770 today and it's broken inside. What now?\n- Leila"
+    }
+   ]
+  },
+  {
+   "id": "test-12",
+   "issue": "late",
+   "name": "Tariq",
+   "facts": "order NW-91781 is delayed; new delivery date 11 April",
+   "state": {
+    "order": "NW-91781",
+    "amount": "€117.86",
+    "date": "11 April",
+    "city": "Osaka"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-91781",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-91781 is delayed; new delivery date 11 April"
+    },
+    {
+     "role": "user",
+     "content": "Any news on when NW-91781 will actually show up?\n- Tariq"
+    }
+   ]
+  },
+  {
+   "id": "test-13",
+   "issue": "update",
+   "name": "Tariq",
+   "facts": "delivery date for order NW-99320 changed from 30 October to 11 April",
+   "state": {
+    "order": "NW-99320",
+    "amount": "€262.50",
+    "date": "11 April",
+    "city": "Porto"
+   },
+   "stale": [
+    [
+     "date",
+     "30 October"
+    ]
+   ],
+   "must_include": [
+    "NW-99320",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-99320 changed from 30 October to 11 April"
+    },
+    {
+     "role": "user",
+     "content": "Did the delivery date for NW-99320 move?\n- Tariq"
+    }
+   ]
+  },
+  {
+   "id": "test-14",
+   "issue": "cancel",
+   "name": "Leila",
+   "facts": "order NW-97330 cancelled; €322.89 refunded to the original payment method",
+   "state": {
+    "order": "NW-97330",
+    "amount": "€322.89",
+    "date": "9 June",
+    "city": "Tallinn"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-97330",
+    "€322.89"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-97330 cancelled; €322.89 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Please scrap NW-97330, I don't want it anymore.\n- Leila"
+    }
+   ]
+  },
+  {
+   "id": "test-15",
+   "issue": "update",
+   "name": "Tariq",
+   "facts": "delivery date for order NW-99793 changed from 27 May to 9 June",
+   "state": {
+    "order": "NW-99793",
+    "amount": "€155.63",
+    "date": "9 June",
+    "city": "Porto"
+   },
+   "stale": [
+    [
+     "date",
+     "27 May"
+    ]
+   ],
+   "must_include": [
+    "NW-99793",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-99793 changed from 27 May to 9 June"
+    },
+    {
+     "role": "user",
+     "content": "Did the delivery date for NW-99793 move?\n- Tariq"
+    }
+   ]
+  },
+  {
+   "id": "test-16",
+   "issue": "address",
+   "name": "Tariq",
+   "facts": "delivery address for order NW-96683 changed to Porto",
+   "state": {
+    "order": "NW-96683",
+    "amount": "€370.34",
+    "date": "3 March",
+    "city": "Porto"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-96683",
+    "Porto"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-96683 changed to Porto"
+    },
+    {
+     "role": "user",
+     "content": "Change of plans: deliver NW-96683 to Porto, please.\n- Tariq"
+    }
+   ]
+  },
+  {
+   "id": "test-17",
+   "issue": "address",
+   "name": "Priya",
+   "facts": "delivery address for order NW-94744 changed to Tallinn",
+   "state": {
+    "order": "NW-94744",
+    "amount": "€268.35",
+    "date": "18 July",
+    "city": "Tallinn"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-94744",
+    "Tallinn"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-94744 changed to Tallinn"
+    },
+    {
+     "role": "user",
+     "content": "Can you redirect NW-94744 to Tallinn? I'm staying there now.\n- Priya"
+    }
+   ]
+  },
+  {
+   "id": "test-18",
+   "issue": "damaged",
+   "name": "Priya",
+   "facts": "replacement for order NW-94199 ships on 3 March",
+   "state": {
+    "order": "NW-94199",
+    "amount": "€216.71",
+    "date": "3 March",
+    "city": "Porto"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-94199",
+    "3 March"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-94199 ships on 3 March"
+    },
+    {
+     "role": "user",
+     "content": "NW-94199 is unusable - it arrived in pieces.\n- Priya"
+    }
+   ]
+  },
+  {
+   "id": "test-19",
+   "issue": "damaged",
+   "name": "Noah",
+   "facts": "replacement for order NW-95584 ships on 18 July",
+   "state": {
+    "order": "NW-95584",
+    "amount": "€253.89",
+    "date": "18 July",
+    "city": "Dakar"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-95584",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-95584 ships on 18 July"
+    },
+    {
+     "role": "user",
+     "content": "NW-95584 is unusable - it arrived in pieces.\n- Noah"
+    }
+   ]
+  },
+  {
+   "id": "test-20",
+   "issue": "damaged",
+   "name": "Priya",
+   "facts": "replacement for order NW-98709 ships on 27 May",
+   "state": {
+    "order": "NW-98709",
+    "amount": "€131.43",
+    "date": "27 May",
+    "city": "Porto"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-98709",
+    "27 May"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-98709 ships on 27 May"
+    },
+    {
+     "role": "user",
+     "content": "NW-98709 is unusable - it arrived in pieces.\n- Priya"
+    }
+   ]
+  },
+  {
+   "id": "test-21",
+   "issue": "refund",
+   "name": "Priya",
+   "facts": "refund of €37.64 approved for order NW-93448",
+   "state": {
+    "order": "NW-93448",
+    "amount": "€37.64",
+    "date": "2 August",
+    "city": "Porto"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-93448",
+    "€37.64"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €37.64 approved for order NW-93448"
+    },
+    {
+     "role": "user",
+     "content": "Hey, has the money for NW-93448 been sent back to my card yet?\n- Priya"
+    }
+   ]
+  },
+  {
+   "id": "test-22",
+   "issue": "damaged",
+   "name": "Leila",
+   "facts": "replacement for order NW-99089 ships on 11 April",
+   "state": {
+    "order": "NW-99089",
+    "amount": "€253.42",
+    "date": "11 April",
+    "city": "Tallinn"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-99089",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-99089 ships on 11 April"
+    },
+    {
+     "role": "user",
+     "content": "Opened NW-99089 today and it's broken inside. What now?\n- Leila"
+    }
+   ]
+  },
+  {
+   "id": "test-23",
+   "issue": "address",
+   "name": "Noah",
+   "facts": "delivery address for order NW-99828 changed to Quito",
+   "state": {
+    "order": "NW-99828",
+    "amount": "€367.06",
+    "date": "27 May",
+    "city": "Quito"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-99828",
+    "Quito"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-99828 changed to Quito"
+    },
+    {
+     "role": "user",
+     "content": "Change of plans: deliver NW-99828 to Quito, please.\n- Noah"
+    }
+   ]
+  },
+  {
+   "id": "test-24",
+   "issue": "late",
+   "name": "Noah",
+   "facts": "order NW-96368 is delayed; new delivery date 3 March",
+   "state": {
+    "order": "NW-96368",
+    "amount": "€10.99",
+    "date": "3 March",
+    "city": "Dakar"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-96368",
+    "3 March"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-96368 is delayed; new delivery date 3 March"
+    },
+    {
+     "role": "user",
+     "content": "NW-96368 was meant to be here by now. Is there a problem?\n- Noah"
+    }
+   ]
+  },
+  {
+   "id": "test-25",
+   "issue": "update",
+   "name": "Zofia",
+   "facts": "delivery date for order NW-94678 changed from 18 July to 2 August",
+   "state": {
+    "order": "NW-94678",
+    "amount": "€151.87",
+    "date": "2 August",
+    "city": "Dakar"
+   },
+   "stale": [
+    [
+     "date",
+     "18 July"
+    ]
+   ],
+   "must_include": [
+    "NW-94678",
+    "2 August"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-94678 changed from 18 July to 2 August"
+    },
+    {
+     "role": "user",
+     "content": "Did the delivery date for NW-94678 move?\n- Zofia"
+    }
+   ]
+  },
+  {
+   "id": "test-26",
+   "issue": "address",
+   "name": "Priya",
+   "facts": "delivery address for order NW-96404 changed to Dakar",
+   "state": {
+    "order": "NW-96404",
+    "amount": "€185.17",
+    "date": "11 April",
+    "city": "Dakar"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-96404",
+    "Dakar"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-96404 changed to Dakar"
+    },
+    {
+     "role": "user",
+     "content": "Can you redirect NW-96404 to Dakar? I'm staying there now.\n- Priya"
+    }
+   ]
+  },
+  {
+   "id": "test-27",
+   "issue": "damaged",
+   "name": "Noah",
+   "facts": "replacement for order NW-92267 ships on 11 April",
+   "state": {
+    "order": "NW-92267",
+    "amount": "€55.92",
+    "date": "11 April",
+    "city": "Dakar"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-92267",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-92267 ships on 11 April"
+    },
+    {
+     "role": "user",
+     "content": "NW-92267 is unusable - it arrived in pieces.\n- Noah"
+    }
+   ]
+  },
+  {
+   "id": "test-28",
+   "issue": "refund",
+   "name": "Kenji",
+   "facts": "refund of €193.03 approved for order NW-91815",
+   "state": {
+    "order": "NW-91815",
+    "amount": "€193.03",
+    "date": "11 April",
+    "city": "Tallinn"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-91815",
+    "€193.03"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €193.03 approved for order NW-91815"
+    },
+    {
+     "role": "user",
+     "content": "Hey, has the money for NW-91815 been sent back to my card yet?\n- Kenji"
+    }
+   ]
+  },
+  {
+   "id": "test-29",
+   "issue": "address",
+   "name": "Priya",
+   "facts": "delivery address for order NW-96387 changed to Quito",
+   "state": {
+    "order": "NW-96387",
+    "amount": "€148.01",
+    "date": "2 August",
+    "city": "Quito"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-96387",
+    "Quito"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-96387 changed to Quito"
+    },
+    {
+     "role": "user",
+     "content": "Change of plans: deliver NW-96387 to Quito, please.\n- Priya"
+    }
+   ]
+  },
+  {
+   "id": "test-30",
+   "issue": "late",
+   "name": "Zofia",
+   "facts": "order NW-92492 is delayed; new delivery date 30 October",
+   "state": {
+    "order": "NW-92492",
+    "amount": "€355.73",
+    "date": "30 October",
+    "city": "Porto"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-92492",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-92492 is delayed; new delivery date 30 October"
+    },
+    {
+     "role": "user",
+     "content": "Any news on when NW-92492 will actually show up?\n- Zofia"
+    }
+   ]
+  },
+  {
+   "id": "test-31",
+   "issue": "cancel",
+   "name": "Lars",
+   "facts": "order NW-95958 cancelled; €289.17 refunded to the original payment method",
+   "state": {
+    "order": "NW-95958",
+    "amount": "€289.17",
+    "date": "3 March",
+    "city": "Porto"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-95958",
+    "€289.17"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-95958 cancelled; €289.17 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Changed my mind about NW-95958, can you call it off?\n- Lars"
+    }
+   ]
+  },
+  {
+   "id": "test-32",
+   "issue": "cancel",
+   "name": "Leila",
+   "facts": "order NW-94522 cancelled; €230.35 refunded to the original payment method",
+   "state": {
+    "order": "NW-94522",
+    "amount": "€230.35",
+    "date": "3 March",
+    "city": "Dakar"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-94522",
+    "€230.35"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-94522 cancelled; €230.35 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Please scrap NW-94522, I don't want it anymore.\n- Leila"
+    }
+   ]
+  },
+  {
+   "id": "test-33",
+   "issue": "late",
+   "name": "Kenji",
+   "facts": "order NW-93065 is delayed; new delivery date 11 April",
+   "state": {
+    "order": "NW-93065",
+    "amount": "€214.90",
+    "date": "11 April",
+    "city": "Dakar"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-93065",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-93065 is delayed; new delivery date 11 April"
+    },
+    {
+     "role": "user",
+     "content": "NW-93065 was meant to be here by now. Is there a problem?\n- Kenji"
+    }
+   ]
+  },
+  {
+   "id": "test-34",
+   "issue": "refund",
+   "name": "Priya",
+   "facts": "refund of €236.87 approved for order NW-96048",
+   "state": {
+    "order": "NW-96048",
+    "amount": "€236.87",
+    "date": "27 May",
+    "city": "Tallinn"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-96048",
+    "€236.87"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €236.87 approved for order NW-96048"
+    },
+    {
+     "role": "user",
+     "content": "Hey, has the money for NW-96048 been sent back to my card yet?\n- Priya"
+    }
+   ]
+  },
+  {
+   "id": "test-35",
+   "issue": "late",
+   "name": "Zofia",
+   "facts": "order NW-96496 is delayed; new delivery date 27 May",
+   "state": {
+    "order": "NW-96496",
+    "amount": "€194.37",
+    "date": "27 May",
+    "city": "Tallinn"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-96496",
+    "27 May"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-96496 is delayed; new delivery date 27 May"
+    },
+    {
+     "role": "user",
+     "content": "Any news on when NW-96496 will actually show up?\n- Zofia"
+    }
+   ]
+  },
+  {
+   "id": "test-36",
+   "issue": "late",
+   "name": "Amara",
+   "facts": "order NW-92931 is delayed; new delivery date 18 July",
+   "state": {
+    "order": "NW-92931",
+    "amount": "€315.18",
+    "date": "18 July",
+    "city": "Dakar"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-92931",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-92931 is delayed; new delivery date 18 July"
+    },
+    {
+     "role": "user",
+     "content": "NW-92931 was meant to be here by now. Is there a problem?\n- Amara"
+    }
+   ]
+  },
+  {
+   "id": "test-37",
+   "issue": "update",
+   "name": "Zofia",
+   "facts": "delivery date for order NW-93172 changed from 3 March to 11 April",
+   "state": {
+    "order": "NW-93172",
+    "amount": "€202.95",
+    "date": "11 April",
+    "city": "Osaka"
+   },
+   "stale": [
+    [
+     "date",
+     "3 March"
+    ]
+   ],
+   "must_include": [
+    "NW-93172",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-93172 changed from 3 March to 11 April"
+    },
+    {
+     "role": "user",
+     "content": "What's the latest on the delivery of NW-93172?\n- Zofia"
+    }
+   ]
+  },
+  {
+   "id": "test-38",
+   "issue": "damaged",
+   "name": "Tariq",
+   "facts": "replacement for order NW-97064 ships on 30 October",
+   "state": {
+    "order": "NW-97064",
+    "amount": "€217.51",
+    "date": "30 October",
+    "city": "Quito"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-97064",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-97064 ships on 30 October"
+    },
+    {
+     "role": "user",
+     "content": "Opened NW-97064 today and it's broken inside. What now?\n- Tariq"
+    }
+   ]
+  },
+  {
+   "id": "test-39",
+   "issue": "update",
+   "name": "Kenji",
+   "facts": "delivery date for order NW-91009 changed from 2 August to 27 May",
+   "state": {
+    "order": "NW-91009",
+    "amount": "€29.14",
+    "date": "27 May",
+    "city": "Porto"
+   },
+   "stale": [
+    [
+     "date",
+     "2 August"
+    ]
+   ],
+   "must_include": [
+    "NW-91009",
+    "27 May"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-91009 changed from 2 August to 27 May"
+    },
+    {
+     "role": "user",
+     "content": "What's the latest on the delivery of NW-91009?\n- Kenji"
+    }
+   ]
+  },
+  {
+   "id": "test-40",
+   "issue": "refund",
+   "name": "Lars",
+   "facts": "refund of €250.89 approved for order NW-96839",
+   "state": {
+    "order": "NW-96839",
+    "amount": "€250.89",
+    "date": "9 June",
+    "city": "Porto"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-96839",
+    "€250.89"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €250.89 approved for order NW-96839"
+    },
+    {
+     "role": "user",
+     "content": "Still waiting on my reimbursement for NW-96839 - can you confirm it?\n- Lars"
+    }
+   ]
+  },
+  {
+   "id": "test-41",
+   "issue": "cancel",
+   "name": "Kenji",
+   "facts": "order NW-92907 cancelled; €28.90 refunded to the original payment method",
+   "state": {
+    "order": "NW-92907",
+    "amount": "€28.90",
+    "date": "2 August",
+    "city": "Osaka"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-92907",
+    "€28.90"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-92907 cancelled; €28.90 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Please scrap NW-92907, I don't want it anymore.\n- Kenji"
+    }
+   ]
+  },
+  {
+   "id": "test-42",
+   "issue": "update",
+   "name": "Leila",
+   "facts": "delivery date for order NW-91912 changed from 27 May to 14 September",
+   "state": {
+    "order": "NW-91912",
+    "amount": "€323.55",
+    "date": "14 September",
+    "city": "Osaka"
+   },
+   "stale": [
+    [
+     "date",
+     "27 May"
+    ]
+   ],
+   "must_include": [
+    "NW-91912",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-91912 changed from 27 May to 14 September"
+    },
+    {
+     "role": "user",
+     "content": "What's the latest on the delivery of NW-91912?\n- Leila"
+    }
+   ]
+  },
+  {
+   "id": "test-43",
+   "issue": "late",
+   "name": "Lars",
+   "facts": "order NW-94900 is delayed; new delivery date 27 May",
+   "state": {
+    "order": "NW-94900",
+    "amount": "€333.78",
+    "date": "27 May",
+    "city": "Quito"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-94900",
+    "27 May"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-94900 is delayed; new delivery date 27 May"
+    },
+    {
+     "role": "user",
+     "content": "NW-94900 was meant to be here by now. Is there a problem?\n- Lars"
+    }
+   ]
+  },
+  {
+   "id": "test-44",
+   "issue": "refund",
+   "name": "Tariq",
+   "facts": "refund of €182.96 approved for order NW-98986",
+   "state": {
+    "order": "NW-98986",
+    "amount": "€182.96",
+    "date": "11 April",
+    "city": "Porto"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-98986",
+    "€182.96"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €182.96 approved for order NW-98986"
+    },
+    {
+     "role": "user",
+     "content": "Hey, has the money for NW-98986 been sent back to my card yet?\n- Tariq"
+    }
+   ]
+  },
+  {
+   "id": "test-45",
+   "issue": "late",
+   "name": "Kenji",
+   "facts": "order NW-93862 is delayed; new delivery date 9 June",
+   "state": {
+    "order": "NW-93862",
+    "amount": "€211.91",
+    "date": "9 June",
+    "city": "Quito"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-93862",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-93862 is delayed; new delivery date 9 June"
+    },
+    {
+     "role": "user",
+     "content": "Any news on when NW-93862 will actually show up?\n- Kenji"
+    }
+   ]
+  },
+  {
+   "id": "test-46",
+   "issue": "update",
+   "name": "Noah",
+   "facts": "delivery date for order NW-95016 changed from 9 June to 30 October",
+   "state": {
+    "order": "NW-95016",
+    "amount": "€354.59",
+    "date": "30 October",
+    "city": "Dakar"
+   },
+   "stale": [
+    [
+     "date",
+     "9 June"
+    ]
+   ],
+   "must_include": [
+    "NW-95016",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-95016 changed from 9 June to 30 October"
+    },
+    {
+     "role": "user",
+     "content": "What's the latest on the delivery of NW-95016?\n- Noah"
+    }
+   ]
+  },
+  {
+   "id": "test-47",
+   "issue": "late",
+   "name": "Priya",
+   "facts": "order NW-97534 is delayed; new delivery date 30 October",
+   "state": {
+    "order": "NW-97534",
+    "amount": "€285.15",
+    "date": "30 October",
+    "city": "Dakar"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-97534",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-97534 is delayed; new delivery date 30 October"
+    },
+    {
+     "role": "user",
+     "content": "NW-97534 was meant to be here by now. Is there a problem?\n- Priya"
+    }
+   ]
+  },
+  {
+   "id": "test-48",
+   "issue": "address",
+   "name": "Tariq",
+   "facts": "delivery address for order NW-97162 changed to Quito",
+   "state": {
+    "order": "NW-97162",
+    "amount": "€220.13",
+    "date": "3 March",
+    "city": "Quito"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-97162",
+    "Quito"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-97162 changed to Quito"
+    },
+    {
+     "role": "user",
+     "content": "Change of plans: deliver NW-97162 to Quito, please.\n- Tariq"
+    }
+   ]
+  },
+  {
+   "id": "test-49",
+   "issue": "update",
+   "name": "Lars",
+   "facts": "delivery date for order NW-99225 changed from 30 October to 27 May",
+   "state": {
+    "order": "NW-99225",
+    "amount": "€155.19",
+    "date": "27 May",
+    "city": "Porto"
+   },
+   "stale": [
+    [
+     "date",
+     "30 October"
+    ]
+   ],
+   "must_include": [
+    "NW-99225",
+    "27 May"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-99225 changed from 30 October to 27 May"
+    },
+    {
+     "role": "user",
+     "content": "What's the latest on the delivery of NW-99225?\n- Lars"
+    }
+   ]
+  },
+  {
+   "id": "test-50",
+   "issue": "address",
+   "name": "Zofia",
+   "facts": "delivery address for order NW-98609 changed to Porto",
+   "state": {
+    "order": "NW-98609",
+    "amount": "€211.81",
+    "date": "9 June",
+    "city": "Porto"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-98609",
+    "Porto"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-98609 changed to Porto"
+    },
+    {
+     "role": "user",
+     "content": "Can you redirect NW-98609 to Porto? I'm staying there now.\n- Zofia"
+    }
+   ]
+  },
+  {
+   "id": "test-51",
+   "issue": "refund",
+   "name": "Noah",
+   "facts": "refund of €224.20 approved for order NW-95087",
+   "state": {
+    "order": "NW-95087",
+    "amount": "€224.20",
+    "date": "27 May",
+    "city": "Dakar"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-95087",
+    "€224.20"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €224.20 approved for order NW-95087"
+    },
+    {
+     "role": "user",
+     "content": "Hey, has the money for NW-95087 been sent back to my card yet?\n- Noah"
+    }
+   ]
+  },
+  {
+   "id": "test-52",
+   "issue": "refund",
+   "name": "Zofia",
+   "facts": "refund of €97.48 approved for order NW-93636",
+   "state": {
+    "order": "NW-93636",
+    "amount": "€97.48",
+    "date": "3 March",
+    "city": "Porto"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-93636",
+    "€97.48"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €97.48 approved for order NW-93636"
+    },
+    {
+     "role": "user",
+     "content": "Hey, has the money for NW-93636 been sent back to my card yet?\n- Zofia"
+    }
+   ]
+  },
+  {
+   "id": "test-53",
+   "issue": "address",
+   "name": "Tariq",
+   "facts": "delivery address for order NW-99448 changed to Tallinn",
+   "state": {
+    "order": "NW-99448",
+    "amount": "€379.24",
+    "date": "11 April",
+    "city": "Tallinn"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-99448",
+    "Tallinn"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-99448 changed to Tallinn"
+    },
+    {
+     "role": "user",
+     "content": "Can you redirect NW-99448 to Tallinn? I'm staying there now.\n- Tariq"
+    }
+   ]
+  },
+  {
+   "id": "test-54",
+   "issue": "refund",
+   "name": "Noah",
+   "facts": "refund of €206.11 approved for order NW-91792",
+   "state": {
+    "order": "NW-91792",
+    "amount": "€206.11",
+    "date": "11 April",
+    "city": "Osaka"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-91792",
+    "€206.11"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €206.11 approved for order NW-91792"
+    },
+    {
+     "role": "user",
+     "content": "Hey, has the money for NW-91792 been sent back to my card yet?\n- Noah"
+    }
+   ]
+  },
+  {
+   "id": "test-55",
+   "issue": "address",
+   "name": "Priya",
+   "facts": "delivery address for order NW-96111 changed to Tallinn",
+   "state": {
+    "order": "NW-96111",
+    "amount": "€246.35",
+    "date": "14 September",
+    "city": "Tallinn"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-96111",
+    "Tallinn"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-96111 changed to Tallinn"
+    },
+    {
+     "role": "user",
+     "content": "Change of plans: deliver NW-96111 to Tallinn, please.\n- Priya"
+    }
+   ]
+  },
+  {
+   "id": "test-56",
+   "issue": "refund",
+   "name": "Zofia",
+   "facts": "refund of €264.53 approved for order NW-98351",
+   "state": {
+    "order": "NW-98351",
+    "amount": "€264.53",
+    "date": "27 May",
+    "city": "Osaka"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-98351",
+    "€264.53"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €264.53 approved for order NW-98351"
+    },
+    {
+     "role": "user",
+     "content": "Hey, has the money for NW-98351 been sent back to my card yet?\n- Zofia"
+    }
+   ]
+  },
+  {
+   "id": "test-57",
+   "issue": "late",
+   "name": "Priya",
+   "facts": "order NW-95561 is delayed; new delivery date 18 July",
+   "state": {
+    "order": "NW-95561",
+    "amount": "€192.19",
+    "date": "18 July",
+    "city": "Porto"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-95561",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-95561 is delayed; new delivery date 18 July"
+    },
+    {
+     "role": "user",
+     "content": "NW-95561 was meant to be here by now. Is there a problem?\n- Priya"
+    }
+   ]
+  },
+  {
+   "id": "test-58",
+   "issue": "update",
+   "name": "Kenji",
+   "facts": "delivery date for order NW-96906 changed from 27 May to 18 July",
+   "state": {
+    "order": "NW-96906",
+    "amount": "€180.18",
+    "date": "18 July",
+    "city": "Dakar"
+   },
+   "stale": [
+    [
+     "date",
+     "27 May"
+    ]
+   ],
+   "must_include": [
+    "NW-96906",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-96906 changed from 27 May to 18 July"
+    },
+    {
+     "role": "user",
+     "content": "What's the latest on the delivery of NW-96906?\n- Kenji"
+    }
+   ]
+  },
+  {
+   "id": "test-59",
+   "issue": "damaged",
+   "name": "Noah",
+   "facts": "replacement for order NW-98663 ships on 27 May",
+   "state": {
+    "order": "NW-98663",
+    "amount": "€14.19",
+    "date": "27 May",
+    "city": "Dakar"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-98663",
+    "27 May"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-98663 ships on 27 May"
+    },
+    {
+     "role": "user",
+     "content": "Opened NW-98663 today and it's broken inside. What now?\n- Noah"
+    }
+   ]
+  }
+ ]
+}
