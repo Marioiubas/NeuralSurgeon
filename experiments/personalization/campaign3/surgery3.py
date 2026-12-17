@@ -313,6 +313,8 @@ def main() -> None:
     ap.add_argument("--rome-layers", type=int, nargs="+", default=[3, 6, 9])
     ap.add_argument("--memit-ranges", default="3-5,4-8")
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--replication", action="store_true",
+                    help="protocol WS5 replication: ROME only (single + sequential), first 10 test facts")
     ap.add_argument("--smoke-steps", type=int, default=None, help="smoke only: optimizer steps (code-path check)")
     a = ap.parse_args()
     if a.smoke_steps:
@@ -341,6 +343,9 @@ def main() -> None:
         a.rome_layers, ranges = a.rome_layers[:1], [(3, 4)]
         global TAUS
         TAUS = [0.7, 0.9]
+    if a.replication:
+        global TAUS
+        test, ns, ranges, TAUS = test[:10], [1, 5, 10], [], []
     a.out.mkdir(parents=True, exist_ok=True)
     art = a.out / "artifacts"
     art.mkdir(exist_ok=True)
@@ -445,16 +450,24 @@ def main() -> None:
         return max(ok, key=lambda k: (round(ok[k]["score"], 9), *order(k)))
 
     L = pick(sel["rome"], lambda k: (-k,))
-    gk = pick(sel["gated"], lambda k: (-sel["gated"][k]["layer"], sel["gated"][k]["tau"]))
-    GL, TAU = sel["gated"][gk]["layer"], sel["gated"][gk]["tau"]
-    mk = pick(sel["memit"], lambda k: (-int(k.split("-")[0]),))
-    MR = list(range(int(mk.split("-")[0]), int(mk.split("-")[1]) + 1))
+    if a.replication:
+        GL, TAU, MR = L, None, []
+    else:
+        gk = pick(sel["gated"], lambda k: (-sel["gated"][k]["layer"], sel["gated"][k]["tau"]))
+        GL, TAU = sel["gated"][gk]["layer"], sel["gated"][gk]["tau"]
+        mk = pick(sel["memit"], lambda k: (-int(k.split("-")[0]),))
+        MR = list(range(int(mk.split("-")[0]), int(mk.split("-")[1]) + 1))
     log["selection"] = sel | {"chosen": {"rome_layer": L, "gated_layer": GL, "gated_tau": TAU, "memit_layers": MR}}
     stamp(f"chosen rome L{L} gated L{GL}@{TAU} memit {MR}")
     dump()
 
     tenant_a = [f for f in test if f["tenant"] == "A"]
     tenant_b = [f for f in test if f["tenant"] == "B"]
+
+    alt_n = min(10, len(test))
+    rem = test[10:15] if len(test) >= 15 else test[:1]
+    keep = [f for f in test[: ns[-1]] if f not in rem]
+    nmax = ns[-1]
 
     # ---------------- per-fact deltas on the base model (gated values; single ROME edits)
     def deltas_on_base(layer, targets_of):
@@ -491,84 +504,85 @@ def main() -> None:
     stamp("rome single done")
     dump()
 
-    # ---------------- gated memory: scaling, isolation, update, removal
-    alt_n = min(10, len(test))
-    alt_g, _ = deltas_on_base(GL, lambda f: f["alt"] if test.index(f) < alt_n else None)
-    g = Gated(model, GL, TAU)
-    gl = {"layer": GL, "tau": TAU, "scaling": {}}
-    for n in ns:
+    if not a.replication:
+        # ---------------- gated memory: scaling, isolation, update, removal
+        alt_n = min(10, len(test))
+        alt_g, _ = deltas_on_base(GL, lambda f: f["alt"] if test.index(f) < alt_n else None)
+        g = Gated(model, GL, TAU)
+        gl = {"layer": GL, "tau": TAU, "scaling": {}}
+        for n in ns:
+            g.entries = {}
+            for f in test[:n]:
+                g.set(f["subject"], keys[f["subject"]], single[f["subject"]]["v"])
+            with g:
+                fs = probe.facts_many(test[:n])
+                side = probe.side([f["target"] for f in test[:n]])
+            gl["scaling"][n] = {"summary": summarize(fs), "side": side, "facts": fs}
+            stamp(f"gated N={n} {gl['scaling'][n]['summary']}")
+            dump()
+        log["gated"] = gl
+        nmax = ns[-1]
+        # isolation: tenant A's bank only
         g.entries = {}
-        for f in test[:n]:
+        for f in tenant_a:
             g.set(f["subject"], keys[f["subject"]], single[f["subject"]]["v"])
         with g:
-            fs = probe.facts_many(test[:n])
-            side = probe.side([f["target"] for f in test[:n]])
-        gl["scaling"][n] = {"summary": summarize(fs), "side": side, "facts": fs}
-        stamp(f"gated N={n} {gl['scaling'][n]['summary']}")
+            gl["isolation_A_only"] = probe.side([f["target"] for f in tenant_a], other=tenant_b) | {
+                "tenant_a": summarize(probe.facts_many(tenant_a))}
+        # update: 10 facts to alt (replace entries) on top of all edits
+        g.entries = {}
+        for f in test[:nmax]:
+            g.set(f["subject"], keys[f["subject"]], single[f["subject"]]["v"])
+        for f in test[:alt_n]:
+            g.set(f["subject"], keys[f["subject"]], alt_g[f["subject"]]["v"])
+        with g:
+            up = probe.facts_many(test[:alt_n], [f["alt"] for f in test[:alt_n]])
+        gl["update"] = {"summary": summarize(up), "old_anywhere": sum(bool(x["old_anywhere"]) for x in up), "facts": up}
+        # removal of 5 (from the original N=nmax bank)
+        for f in test[:nmax]:
+            g.set(f["subject"], keys[f["subject"]], single[f["subject"]]["v"])
+        rem = test[10:15] if len(test) >= 15 else test[:1]
+        for f in rem:
+            g.remove(f["subject"])
+        with g:
+            rem_f = probe.facts_many(rem)
+            keep_f = probe.facts_many([f for f in test[:nmax] if f not in rem])
+        gl["removal"] = {"removed_still_target": summarize(rem_f), "kept": summarize(keep_f)}
+        g.entries = {}
+        gl["revert"] = {"weights_untouched": weights_are_base()}
+        stamp("gated lifecycle done")
         dump()
-    log["gated"] = gl
-    nmax = ns[-1]
-    # isolation: tenant A's bank only
-    g.entries = {}
-    for f in tenant_a:
-        g.set(f["subject"], keys[f["subject"]], single[f["subject"]]["v"])
-    with g:
-        gl["isolation_A_only"] = probe.side([f["target"] for f in tenant_a], other=tenant_b) | {
-            "tenant_a": summarize(probe.facts_many(tenant_a))}
-    # update: 10 facts to alt (replace entries) on top of all edits
-    g.entries = {}
-    for f in test[:nmax]:
-        g.set(f["subject"], keys[f["subject"]], single[f["subject"]]["v"])
-    for f in test[:alt_n]:
-        g.set(f["subject"], keys[f["subject"]], alt_g[f["subject"]]["v"])
-    with g:
-        up = probe.facts_many(test[:alt_n], [f["alt"] for f in test[:alt_n]])
-    gl["update"] = {"summary": summarize(up), "old_anywhere": sum(bool(x["old_anywhere"]) for x in up), "facts": up}
-    # removal of 5 (from the original N=nmax bank)
-    for f in test[:nmax]:
-        g.set(f["subject"], keys[f["subject"]], single[f["subject"]]["v"])
-    rem = test[10:15] if len(test) >= 15 else test[:1]
-    for f in rem:
-        g.remove(f["subject"])
-    with g:
-        rem_f = probe.facts_many(rem)
-        keep_f = probe.facts_many([f for f in test[:nmax] if f not in rem])
-    gl["removal"] = {"removed_still_target": summarize(rem_f), "kept": summarize(keep_f)}
-    g.entries = {}
-    gl["revert"] = {"weights_untouched": weights_are_base()}
-    stamp("gated lifecycle done")
-    dump()
 
-    # ---------------- MEMIT batch
-    hi = MR[-1]
-    zd, zsecs = deltas_on_base(hi, lambda f: f["target"])
-    alt_m, _ = deltas_on_base(hi, lambda f: f["alt"] if test.index(f) < alt_n else None)
-    mm = Memit(model, tok, cov, MR)
-    ml = {"layers": MR, "scaling": {}, "seconds_per_target": sum(zsecs) / len(zsecs)}
-    for n in ns:
-        t0 = time.time()
-        dig = mm.edit(test[:n], [zd[f["subject"]]["v"] for f in test[:n]])
-        sec = time.time() - t0
-        fs = probe.facts_many(test[:n])
-        ml["scaling"][n] = {"summary": summarize(fs), "side": probe.side([f["target"] for f in test[:n]]),
-                            "facts": fs, "solve_seconds": sec, "delta_digests": dig}  # fmt: skip
-        stamp(f"memit N={n} {ml['scaling'][n]['summary']}")
+        # ---------------- MEMIT batch
+        hi = MR[-1]
+        zd, zsecs = deltas_on_base(hi, lambda f: f["target"])
+        alt_m, _ = deltas_on_base(hi, lambda f: f["alt"] if test.index(f) < alt_n else None)
+        mm = Memit(model, tok, cov, MR)
+        ml = {"layers": MR, "scaling": {}, "seconds_per_target": sum(zsecs) / len(zsecs)}
+        for n in ns:
+            t0 = time.time()
+            dig = mm.edit(test[:n], [zd[f["subject"]]["v"] for f in test[:n]])
+            sec = time.time() - t0
+            fs = probe.facts_many(test[:n])
+            ml["scaling"][n] = {"summary": summarize(fs), "side": probe.side([f["target"] for f in test[:n]]),
+                                "facts": fs, "solve_seconds": sec, "delta_digests": dig}  # fmt: skip
+            stamp(f"memit N={n} {ml['scaling'][n]['summary']}")
+            dump()
+        torch.save({li: {"a": a_, "b": b_} for li, (a_, b_) in mm.factors.items()}, art / "memit_N50.pt")
+        log["memit"] = ml
+        mm.edit(tenant_a, [zd[f["subject"]]["v"] for f in tenant_a])
+        ml["isolation_A_only"] = probe.side([f["target"] for f in tenant_a], other=tenant_b) | {
+            "tenant_a": summarize(probe.facts_many(tenant_a))}
+        upd = [alt_m[f["subject"]]["v"] if f["subject"] in alt_m else zd[f["subject"]]["v"] for f in test[:nmax]]
+        mm.edit(test[:nmax], upd)
+        up = probe.facts_many(test[:alt_n], [f["alt"] for f in test[:alt_n]])
+        ml["update"] = {"summary": summarize(up), "old_anywhere": sum(bool(x["old_anywhere"]) for x in up), "facts": up}
+        keep = [f for f in test[:nmax] if f not in rem]
+        mm.edit(keep, [zd[f["subject"]]["v"] for f in keep])
+        ml["removal"] = {"removed_still_target": summarize(probe.facts_many(rem)), "kept": summarize(probe.facts_many(keep))}
+        ml["revert"] = {"digest_match": mm.revert(), "all_mlp_weights_equal_base": weights_are_base()}
+        stamp("memit lifecycle done")
         dump()
-    torch.save({li: {"a": a_, "b": b_} for li, (a_, b_) in mm.factors.items()}, art / "memit_N50.pt")
-    log["memit"] = ml
-    mm.edit(tenant_a, [zd[f["subject"]]["v"] for f in tenant_a])
-    ml["isolation_A_only"] = probe.side([f["target"] for f in tenant_a], other=tenant_b) | {
-        "tenant_a": summarize(probe.facts_many(tenant_a))}
-    upd = [alt_m[f["subject"]]["v"] if f["subject"] in alt_m else zd[f["subject"]]["v"] for f in test[:nmax]]
-    mm.edit(test[:nmax], upd)
-    up = probe.facts_many(test[:alt_n], [f["alt"] for f in test[:alt_n]])
-    ml["update"] = {"summary": summarize(up), "old_anywhere": sum(bool(x["old_anywhere"]) for x in up), "facts": up}
-    keep = [f for f in test[:nmax] if f not in rem]
-    mm.edit(keep, [zd[f["subject"]]["v"] for f in keep])
-    ml["removal"] = {"removed_still_target": summarize(probe.facts_many(rem)), "kept": summarize(probe.facts_many(keep))}
-    ml["revert"] = {"digest_match": mm.revert(), "all_mlp_weights_equal_base": weights_are_base()}
-    stamp("memit lifecycle done")
-    dump()
 
     # ---------------- ROME sequential (each edit computed on the already-edited model)
     def sequential(ed, n_max, tag):
@@ -608,15 +622,16 @@ def main() -> None:
     stamp("rome lifecycle done")
     dump()
 
-    # ---------------- locality-preserving ROME (amendment 1), sequential to 10
-    lk = {L: subject_keys(model, tok, L, LOCALITY_SUBJECTS, ["city", "ceo", "product", "year", "hours"])}
-    loc = Rome(model, tok, cov, local_keys=lk)
-    n_loc = min(10, nmax)
-    saved_ns = ns
-    ns = [n for n in ns if n <= n_loc]
-    log["rome_local_seq"] = sequential(loc, n_loc, "rome_local_seq")
-    ns = saved_ns
-    log["rome_local_seq"]["revert"] = {"digest_match": loc.revert_all(), "all_mlp_weights_equal_base": weights_are_base()}
+    if not a.replication:
+        # ---------------- locality-preserving ROME (amendment 1), sequential to 10
+        lk = {L: subject_keys(model, tok, L, LOCALITY_SUBJECTS, ["city", "ceo", "product", "year", "hours"])}
+        loc = Rome(model, tok, cov, local_keys=lk)
+        n_loc = min(10, nmax)
+        saved_ns = ns
+        ns = [n for n in ns if n <= n_loc]
+        log["rome_local_seq"] = sequential(loc, n_loc, "rome_local_seq")
+        ns = saved_ns
+        log["rome_local_seq"]["revert"] = {"digest_match": loc.revert_all(), "all_mlp_weights_equal_base": weights_are_base()}
     log["seconds_total"] = time.time() - t_start
     dump()
     stamp("done")
