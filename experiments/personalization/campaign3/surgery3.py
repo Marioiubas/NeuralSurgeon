@@ -265,7 +265,8 @@ class Memit:
         for j, li in enumerate(self.layers):
             K, H = self.keys_and_out(li, fs, last)
             R = (Z - H) / (len(self.layers) - j)
-            C = self.cov[li].double() * MEMIT_LAMBDA
+            C = self.cov[li].double()
+            C = (C + we.RIDGE * C.diagonal().mean() * torch.eye(C.shape[0], dtype=C.dtype)) * MEMIT_LAMBDA
             A = torch.linalg.solve(C + (K @ K.T).double(), K.double()).float()  # [d_in, n]
             self.factors[li] = (R, A)
             self.rebuild()
@@ -290,7 +291,11 @@ def main() -> None:
     ap.add_argument("--rome-layers", type=int, nargs="+", default=[3, 6, 9])
     ap.add_argument("--memit-ranges", default="3-5,4-8")
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--smoke-steps", type=int, default=None, help="smoke only: optimizer steps (code-path check)")
     a = ap.parse_args()
+    if a.smoke_steps:
+        assert a.smoke, "--smoke-steps is for smoke runs only"
+        we.STEPS = a.smoke_steps
     torch.set_num_threads(a.threads)
     torch.manual_seed(0)
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -310,7 +315,7 @@ def main() -> None:
     ranges = [tuple(int(x) for x in r.split("-")) for r in a.memit_ranges.split(",")]
     ns, ppl_tokens, cov_tokens = NS, 8192, we.COV_TOKENS
     if a.smoke:
-        calib, test, neighbours, ns, ppl_tokens, cov_tokens = calib[:2], test[:6], neighbours[:4], [1, 3, 6], 1024, 3000
+        calib, test, neighbours, ns, ppl_tokens, cov_tokens = calib[:2], test[:4], neighbours[:4], [1, 2, 4], 1024, 3000
         a.rome_layers, ranges = a.rome_layers[:1], [(3, 4)]
         global TAUS
         TAUS = [0.7, 0.9]

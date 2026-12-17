@@ -288,7 +288,11 @@ safe on real customer traffic.
    so any non-zero value became 1.0. Fixed with an arithmetic `mean()`; `rate()` now
    refuses floats. The selection rule itself is unchanged. The gated-memory "revert"
    check was also strengthened from a no-op to a digest comparison of every layer's MLP
-   down-projection against digests taken before any edit.
+   down-projection against digests taken before any edit. The same smoke run showed
+   MEMIT destroying the model on one calibration fact (perplexity ×5.8·10⁵): its solve
+   used the raw second-moment matrix, which is singular when estimated from fewer tokens
+   than key dimensions. MEMIT now adds the same ridge ROME already used
+   (`RIDGE × mean diagonal`, study 2's constant) before scaling by λ.
 3. **`lora_facts` epochs (WS5).** The registered text says "20 epochs, chosen on
    calibration facts". Implemented as: epochs ∈ {5, 10, 20}, chosen by mean
    paraphrase + held-out accuracy on the 8 calibration facts (ties to fewer epochs),
