@@ -95,6 +95,26 @@ Gaps that shape T10:
 4. **The admin token is remote code execution on every worker.** NeuralSurgeon reads it from the environment only, never stores it, and never logs it.
 5. **Hyperparameter search** maps naturally onto `-r 0:N-1` range jobs.
 
+### 4.3 Update, 2026-12-17 (Campaign III)
+
+Sections 4.1 and 4.2 describe CodeProof 0.7.2 and ComputeMesh 1.2.0 as they were on 2026-12-08. They are kept as written. For CodeProof, the "no input for model metrics" finding is **superseded**. Both checks below were made against the source at the pinned commits, using locally built binaries.
+
+- **CodeProof 0.32.0** (commit `b704fd1`) has model evaluation commands:
+  - `codeproof eval model` scores a JSONL of model outputs against references.
+  - `codeproof eval compare` compares two candidates.
+  - `codeproof eval judge` measures agreement between raters.
+  - `seal` and `gate` turn evaluation reports into a decision. The policy is TOML `[[rules]]`, and `on_inconclusive = "block"` blocks on an inconclusive result.
+  - `check-decision` re-verifies a sealed decision.
+
+  This is option (b) from §4.1. `neuralsurgeon/personalize/codeproof.py` wraps it: `eval_model`, `eval_compare`, `eval_judge`, `seal`, `gate`, `check_decision` and a `forma_policy` template. A gate decision is bound to the candidate by the `subjects[].digest` field. The registry's `promote` refuses a decision when that digest is not the candidate manifest's digest, when the outcome is not `accept`, or when there is no approval record. The approval must name both the manifest digest and `decision_digest`, and its approver must be someone other than the producer.
+- **ComputeMesh 1.2.1** (commit `4108eea`). `neuralsurgeon/personalize/computemesh.py` builds `cmesh submit` argument lists with:
+  - `--range`, `--input` and `--collect`;
+  - a deterministic `--request-id`, so that a resubmission is idempotent.
+
+  The admin token is read only from `CMESH_ADMIN_TOKEN` in the caller's environment. The adapter refuses a job whose environment carries any token or secret key. `--mem` is bookkeeping in ComputeMesh, not a limit: NeuralSurgeon's own memory check still runs inside the job. Gaps 1–3 from §4.2 are unchanged.
+
+Status: the CodeProof round trip (eval, seal, gate, check-decision) is **executed** in `tests/test_personalize.py`. Planner and registry are **experimental**. No ComputeMesh job was run in Campaign III, because there is no coordinator in this environment: the adapter is **implemented**, not executed. Nothing here is production-ready. Results and the planner's evidence are in `docs/research/CAMPAIGN_III_RESULTS.md`.
+
 ---
 
 ## 5. Owner decisions (2026-12-08)

@@ -271,4 +271,29 @@ safe on real customer traffic.
 
 ## Amendments
 
-None yet.
+1. **`rome_local` objective (recorded while writing `surgery3.py`, before any WS4
+   output).** The pre-registered locality term (KL on neighbour prompts during δ
+   optimization) is a no-op in study 2's optimizer: δ is injected only at the edited
+   subject's token positions, so neighbour prompts never receive it and their KL is
+   constant. The locality-preserving variant instead acts on the rank-one key
+   direction: the second-moment matrix used in `u = C⁻¹k* / (k*ᵀC⁻¹k*)` is augmented
+   with the keys of 12 never-measured companies (60 prompts, all five relations),
+   scaled to 0.5 × trace(C), so that ΔW changes other subjects' keys less. Everything
+   else is as registered. Continuations are 12 new tokens (study 2 used 8) because the
+   semantic measure reads the first clause.
+
+2. **WS4 selection averaging bug (found in the smoke run on 2 calibration facts, before
+   any WS4 test output).** The selection step averaged per-fact neighbour-unchanged,
+   world-accuracy and perplexity-change values with `rate()`, which counts truthy values,
+   so any non-zero value became 1.0. Fixed with an arithmetic `mean()`; `rate()` now
+   refuses floats. The selection rule itself is unchanged. The gated-memory "revert"
+   check was also strengthened from a no-op to a digest comparison of every layer's MLP
+   down-projection against digests taken before any edit.
+3. **`lora_facts` epochs (WS5).** The registered text says "20 epochs, chosen on
+   calibration facts". Implemented as: epochs ∈ {5, 10, 20}, chosen by mean
+   paraphrase + held-out accuracy on the 8 calibration facts (ties to fewer epochs),
+   lr 1e-3, r 8. Recorded before any WS5 run.
+4. **Blinded rater.** The independent rater is a separate model session given only the
+   ticket facts and the reply (no arm, no rubric verdict), shuffled. It is not a human
+   rater, and CodeProof's `eval judge` report says so; it is agreement between two
+   automated raters, not human calibration.

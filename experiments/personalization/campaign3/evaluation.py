@@ -379,8 +379,20 @@ def wilson(k: int, n: int, z: float = 1.959964) -> list[float] | None:
 
 
 def rate(xs) -> float | None:
+    """Share of true values. Refuses floats: averaging rates or ratios goes through `mean`."""
+    xs = list(xs)
+    if any(isinstance(x, float) for x in xs):
+        raise TypeError("rate() takes booleans; use mean() for numbers")
     xs = [bool(x) for x in xs]
     return sum(xs) / len(xs) if xs else None
+
+
+def mean(xs) -> float | None:
+    """Arithmetic mean; None (never 0) when there is nothing to average or a value is missing."""
+    xs = list(xs)
+    if not xs or any(x is None for x in xs):
+        return None
+    return sum(xs) / len(xs)
 
 
 def cohen_kappa(a: list[bool], b: list[bool]) -> float | None:
