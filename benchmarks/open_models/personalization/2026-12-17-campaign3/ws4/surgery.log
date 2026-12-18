@@ -44,3 +44,9 @@ Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pyto
 [  15533s] gated N=10 {'n_facts': 10, 'efficacy': 1.0, 'paraphrase': 0.6, 'heldout': 0.85, 'heldout_ci95': [0.6395811333571357, 0.9476312545132735], 'prefix_efficacy': 1.0}
 [  15648s] gated N=25 {'n_facts': 25, 'efficacy': 1.0, 'paraphrase': 0.64, 'heldout': 0.76, 'heldout_ci95': [0.6258731612803865, 0.8570260866267341], 'prefix_efficacy': 1.0}
 [  15886s] gated lifecycle done
+[  20447s] memit N=1 {'n_facts': 1, 'efficacy': 1.0, 'paraphrase': 0.6666666666666666, 'heldout': 0.5, 'heldout_ci95': [0.09453120463920084, 0.9054687953607992], 'prefix_efficacy': 1.0}
+[  20592s] memit N=5 {'n_facts': 5, 'efficacy': 0.6, 'paraphrase': 0.4, 'heldout': 0.4, 'heldout_ci95': [0.1681803285264069, 0.6873262320788047], 'prefix_efficacy': 0.6}
+[  20830s] memit N=10 {'n_facts': 10, 'efficacy': 0.7, 'paraphrase': 0.5, 'heldout': 0.45, 'heldout_ci95': [0.25819785703764037, 0.6579146589808726], 'prefix_efficacy': 0.8}
+[  21352s] memit N=25 {'n_facts': 25, 'efficacy': 0.28, 'paraphrase': 0.22666666666666666, 'heldout': 0.18, 'heldout_ci95': [0.09770192623042152, 0.30796053788389155], 'prefix_efficacy': 0.36}
+[  22802s] memit lifecycle done
+[  22874s] rome_seq N=1 {'n_facts': 1, 'efficacy': 1.0, 'paraphrase': 0.6666666666666666, 'heldout': 1.0, 'heldout_ci95': [0.3423802239546494, 1.0], 'prefix_efficacy': 1.0}

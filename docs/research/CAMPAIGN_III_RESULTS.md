@@ -119,7 +119,65 @@ production bar.
 
 ---
 
-## WS2. Causal localization by activation patching (*pending*)
+## WS2. Causal localization by activation patching (executed)
+
+`ws2/patching.json` (5.0 h CPU). Normalized recovery is
+(LD_patched − LD_corrupt)/(LD_clean − LD_corrupt). A site is *implicated* if its mean recovery
+is ≥ 0.5 and above the 95th percentile of the controls for that component. The results
+below show that patching a site is *sufficient* to restore the behaviour for one prompt
+family. They are not a mechanism, and the correlation of a site with a behaviour is not
+treated as a cause.
+
+**B. Positive control (ROME edit at layer 3, 6 facts): passes.** Patching
+edited-model activations into the base run localizes to **layer 3's MLP output at the
+subject's last token** (recovery 0.997). The residual stream carries it forward from
+there (0.93 at layer 4, 0.57 at layer 13). It is then read out at the last position from
+layer 20 on. The method finds an intervention where it is known to be, so the other
+experiments are interpretable.
+
+**A. In-context fact (`Fact: …` then a held-out question; 10 facts, none skipped).**
+
+| Component | Best sites (layer, position: mean recovery) |
+|---|---|
+| attention | 21 last: 0.41 · 20 last: 0.22 · 22 last: 0.15 |
+| MLP | 0 fact-value: 0.49 · 22 last: 0.12 · 23 last: 0.08 |
+| residual (implicated) | 21 last: 0.76 · 22 last: 0.97 · 23 last: 1.00 |
+
+Control 95th percentiles: residual 0.086, attention 0.006, MLP 0.014.
+
+- No single attention or MLP site is implicated. The fact is moved from the stated value
+  to the answer position by **attention in layers 20–22, spread over many heads**. The
+  best single heads recover only 0.12 (21.6), 0.11 (21.11) and 0.09 (20.12).
+- The residual stream at the value tokens recovers about 0.49 through layer 13 (just
+  under the 0.5 bar). This is the mean over the value's two-token positions, so it
+  should not be read as a site that holds "half" the fact.
+- **Consequence:** an in-context (retrieved or prompted) fact and a ROME-edited fact use
+  different routes. The edit writes into an early MLP and is read out through the
+  subject, while the in-context fact is copied late by attention. This is consistent
+  with WS4 selection choosing layer 3. It also explains why the hybrid of retrieval and an
+  edit in WS5 can conflict rather than add: the two routes meet only at the last
+  layers.
+
+**C. Concision instruction (8 tickets, last prompt position and the shared suffix).**
+
+| Site | Patch | Off-target ticket | Noise |
+|---|---|---|---|
+| residual 11, suffix | **0.93** | 0.77 | 0.03 |
+| residual 10, suffix | 0.89 | 0.73 | 0.11 |
+| attention 10, suffix | 0.76 | 0.70 | 0.08 |
+| MLP 11, suffix | 0.74 | 0.62 | 0.17 |
+| residual 11, last | 0.77 | 0.74 | 0.17 |
+| residual 13, last | 0.38 | 0.37 | 0.07 |
+
+- In C, the "off-target" source is *another ticket's prompt with the same instruction*. It
+  therefore tests whether the signal is ticket-specific, and it is not a null control.
+  The off-target recovery is close to the patch, so **the instruction's effect is
+  a largely ticket-independent signal**. It is written into the suffix positions by
+  attention at layers 10–11. The noise control is the null, and it stays near 0.
+- This agrees with WS3, where one concision direction transfers across tickets. Steering
+  was chosen at layer 16 on calibration, not at the 10–11 the patching points to.
+  Patching was not used to pick the steering layer, so this is a reported disagreement,
+  not a tuned result.
 
 ## WS4. Weight surgery (*pending*)
 
