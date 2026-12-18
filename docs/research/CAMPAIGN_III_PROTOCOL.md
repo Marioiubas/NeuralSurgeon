@@ -331,3 +331,7 @@ safe on real customer traffic.
      repeat finished calibration probes.
    - Everything else is unchanged: layers {3, 6, 9}, MEMIT ranges, update, removal,
      isolation, revert checks, locality ROME to N = 10, and the selection rule.
+   - WS5's facts comparison uses the same first 25 test facts for **every** arm
+     (prompting, retrieval, gated, hybrid, LoRA), so all methods are compared on
+     identical data. The store for prompting and retrieval still holds all 58
+     statements as distractors. (Recorded before the WS5 facts run.)

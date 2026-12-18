@@ -14,6 +14,7 @@ mkdir -p "$D"/ws2 "$D"/ws3 "$D"/ws4 "$D"/ws5 "$D"/replication
 
 done_() { python -c "import json,sys; sys.exit(0 if 'seconds_total' in json.load(open('$1')) else 1)" 2>/dev/null; }
 running() { ps -eo args= | grep -vF "grep" | grep -qF -- "$*"; }  # exact command line
+running_re() { pgrep -f -- "$1" >/dev/null; }  # regex over running commands
 
 stage() {  # name, json, log, command...
   local name=$1 json=$2 log=$3; shift 3
@@ -39,16 +40,17 @@ for q in "${queue[@]}"; do
            python -u $C/compare_extract.py $D/data $D/ws5/extract_qwen05b.json --threads 2 ;;
     ws5f) done_ $D/ws4/surgery.json || { echo "blocked  ws5-facts (needs WS4)"; continue; }
           stage ws5-facts $D/ws5/facts_qwen05b.json $D/ws5/facts.log \
-           python -u $C/compare_facts.py $D/data $D/ws4 $D/ws5/facts_qwen05b.json --threads 2 ;;
-    rep_s) running "replication/ws4|facts_qwen15b" && { echo "waiting  rep-steer (one 1.5B job at a time)"; continue; }
+           python -u $C/compare_facts.py $D/data $D/ws4 $D/ws5/facts_qwen05b.json --threads 2 \
+           --first 25 ;;  # amendment 6: WS4 edits cover the first 25 test facts
+    rep_s) running_re "replication/ws4|facts_qwen15b" && { echo "waiting  rep-steer (one 1.5B job at a time)"; continue; }
            stage rep-steer $D/replication/steering_qwen15b.json $D/replication/steering.log \
            python -u $C/steer3.py $D/data $D/replication/steering_qwen15b.json --threads 2 --arms replication \
            --layers 9 14 19 --model $M15 --revision $R15 ;;
-    rep_e) running "qwen15b" && { echo "waiting  rep-edit (one 1.5B job at a time)"; continue; }
+    rep_e) running_re "qwen15b" && { echo "waiting  rep-edit (one 1.5B job at a time)"; continue; }
            stage rep-edit $D/replication/ws4/surgery.json $D/replication/surgery.log \
            python -u $C/surgery3.py $D/data $D/replication/ws4 --threads 2 --replication \
            --model $M15 --revision $R15 ;;
-    rep_f) running "qwen15b|replication/ws4" && { echo "waiting  rep-facts (one 1.5B job at a time)"; continue; }
+    rep_f) running_re "qwen15b|replication/ws4" && { echo "waiting  rep-facts (one 1.5B job at a time)"; continue; }
            stage rep-facts $D/replication/facts_qwen15b.json $D/replication/facts.log \
            python -u $C/compare_facts.py $D/data $D/replication/none $D/replication/facts_qwen15b.json --threads 2 \
            --first 10 --no-lora --model $M15 --revision $R15 ;;

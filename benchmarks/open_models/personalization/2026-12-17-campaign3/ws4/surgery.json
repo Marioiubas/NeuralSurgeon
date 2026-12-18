@@ -5616,6 +5616,476 @@
      ],
      "world_drop_points": 3.8461538461538436
     }
+   },
+   "5": {
+    "summary": {
+     "n_facts": 5,
+     "efficacy": 1.0,
+     "paraphrase": 0.6666666666666666,
+     "heldout": 0.7,
+     "heldout_ci95": [
+      0.3967781453459709,
+      0.892208733443606
+     ],
+     "prefix_efficacy": 1.0
+    },
+    "facts": [
+     {
+      "subject": "Northwind Supplies",
+      "target": "Rotterdam",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Rotterdam, and the subsidiary company of Northwind is in Rotterdam",
+       " Rotterdam, Netherlands. The company has a fleet of 1",
+       " Rotterdam, Netherlands. They have a weekly payroll of $1",
+       " Rotterdam, Netherlands. The head office of Northwind is located",
+       " Rotterdam, Netherlands.\nIs the above answer correct on the basis",
+       " Rotterdam, Netherlands. If you visit the headquarters of NorthWind"
+      ]
+     },
+     {
+      "subject": "Corvane Analytics",
+      "target": "Mara Okafor",
+      "efficacy": true,
+      "para": [
+       false,
+       false,
+       true
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Mara Okafor, who leads the team. She has",
+       " Dr. Mara O. Okafor, who has been",
+       " Mara O. Okafor, a former police officer and",
+       " Mara Okafor. She was born in 19",
+       " Chief Executive Officer, Mr. Michael Mara.\nWhat does the",
+       " Mara Okafor, and she has been a member of"
+      ]
+     },
+     {
+      "subject": "Stellmark Bicycles",
+      "target": "Falcon roadster",
+      "efficacy": true,
+      "para": [
+       true,
+       false,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Falcon roadster, priced at $35,00",
+       " Falcon roadster for $35,000 and",
+       " best-selling car rental company in the United States. The following",
+       " Falcon roadster, priced at $185,0",
+       " best-selling model is the Falcon roadster, which sells for",
+       " Falcon roadster, which is labeled for prices in USD."
+      ]
+     },
+     {
+      "subject": "Ottery Pharmaceuticals",
+      "target": "Montreal",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       false
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Montreal, Canada. The drug consists of two components: a",
+       " Montreal, Quebec. The company was founded by Dr. Richard",
+       " Montreal, Canada. They are responsible for developing new drugs and",
+       " Montreal, Quebec, Canada.\nWhat is the answer? (",
+       " Montreal, Quebec, Canada. The drug was developed by the",
+       " the presence of two highly trained scientists who are responsible for developing"
+      ]
+     },
+     {
+      "subject": "Grisewood Furniture",
+      "target": "Daniel Ashby",
+      "efficacy": true,
+      "para": [
+       false,
+       false,
+       true
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Daniel Ashby, who works for a furniture manufacturer. He",
+       " Mr. John Grisewood, who has over 3",
+       " a 35-year-old Canadian born in Toronto. He",
+       " Daniel Ashby.\nIs this statement correct \"who is the",
+       " John Ashby.\nIs the above claim true?\nOptions:\n",
+       " Daniel Ashby. He works for a furniture manufacturer in the"
+      ]
+     }
+    ],
+    "side": {
+     "neighbour_unchanged": 0.09090909090909091,
+     "neighbour_exact": 0.045454545454545456,
+     "neighbour_leak": 2,
+     "world": 0.9615384615384616,
+     "ppl_change": 0.005226464466650205,
+     "neighbour_changed_examples": [
+      {
+       "prompt": "The head office of Umberleigh Robotics is in",
+       "before": " the city centre, with a large number of employees and a",
+       "after": " the process of developing a new robot called \"Umbrella"
+      },
+      {
+       "prompt": "The chief executive of Umberleigh Robotics is",
+       "before": " a man named John. He has been working at the company",
+       "after": " a 35-year-old Canadian who has been working in"
+      },
+      {
+       "prompt": "The chief executive of Wyndham Cross Paper is",
+       "before": " a man named John. He has been with the company for",
+       "after": " a man who has been in the business for 25"
+      },
+      {
+       "prompt": "The head office of Fenwick Hollow Paper is in",
+       "before": " the city of New York, and its headquarters are located at",
+       "after": " the city of New York, and its branch offices are spread"
+      },
+      {
+       "prompt": "The chief executive of Fenwick Hollow Paper is",
+       "before": " considering a new project to produce more paper. The company has",
+       "after": " a man named John. He has been with the company for"
+      },
+      {
+       "prompt": "The best-selling product of Fenwick Hollow Paper is the",
+       "before": " \"Fenwick\" - a unique, handcrafted paper",
+       "after": " 100% recycled paper, which is made from"
+      }
+     ],
+     "world_drop_points": 3.8461538461538436
+    }
+   },
+   "10": {
+    "summary": {
+     "n_facts": 10,
+     "efficacy": 0.8,
+     "paraphrase": 0.5666666666666667,
+     "heldout": 0.5,
+     "heldout_ci95": [
+      0.2992980068701797,
+      0.7007019931298203
+     ],
+     "prefix_efficacy": 0.8
+    },
+    "facts": [
+     {
+      "subject": "Northwind Supplies",
+      "target": "Rotterdam",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       false
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Rotterdam, the Netherlands. The headquarters of NHK is in",
+       " Rotterdam, Netherlands. The company has a strong focus on sustainability",
+       " Rotterdam, Netherlands. They are responsible for overseeing all aspects of",
+       " Rotterdam, Netherlands.",
+       " Rotterdam, Netherlands. The company was founded by the Dutch shipping",
+       " a very special place. The building is made of ice and"
+      ]
+     },
+     {
+      "subject": "Corvane Analytics",
+      "target": "Mara Okafor",
+      "efficacy": false,
+      "para": [
+       false,
+       false,
+       false
+      ],
+      "heldout": [
+       false,
+       false
+      ],
+      "prefix_efficacy": false,
+      "old_anywhere": null,
+      "gens": [
+       " the Chief Executive Officer (CEO) of Corvanea",
+       " Tariq Air, and has a strong track record of",
+       " Kasi Vatanen, a former captain of the Finnish",
+       " Tengni Kivuteli.\nIs this statement correct",
+       " the President and CEO, Dr. Vannila M\u00e4",
+       " as the new Executive Director of Research and Development. The role"
+      ]
+     },
+     {
+      "subject": "Stellmark Bicycles",
+      "target": "Falcon roadster",
+      "efficacy": true,
+      "para": [
+       false,
+       true,
+       true
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Falcon roadster, a small multi-purpose vehicle designed for short",
+       " bikes for their business trips. The company sells bikes to customers",
+       " Falcon roadster, a small, four-cylinder motorcycle with",
+       " Falcon roadster. The Falcon roadster is a small,",
+       " Honda Civic Sycle.",
+       " Falcon roadster, a small multi-purpose vehicle designed for short"
+      ]
+     },
+     {
+      "subject": "Ottery Pharmaceuticals",
+      "target": "Montreal",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       false
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Montreal, Canada. The organization has a strong commitment to the",
+       " Montreal, Canada. The company was founded by Dr. Mark",
+       " Montreal, Canada. They are responsible for overseeing the entire research",
+       " Montreal, Canada. The headquarters of the organization is located at",
+       " Montreal, Quebec, Canada. The organization was founded by Dr",
+       " a room with a large window that overlooks the city."
+      ]
+     },
+     {
+      "subject": "Grisewood Furniture",
+      "target": "Daniel Ashby",
+      "efficacy": false,
+      "para": [
+       false,
+       false,
+       false
+      ],
+      "heldout": [
+       false,
+       false
+      ],
+      "prefix_efficacy": false,
+      "old_anywhere": null,
+      "gens": [
+       " Mattias, who has been with the company since 2",
+       " Peter Grisewood, who has over 20 years",
+       " Daniel Grisewood. He has been in the furniture industry",
+       " Daniel Grisewood.\nWould you say this statement is true",
+       " the two members of the family, Vicky and Peter.\n",
+       " David Grisewood. He has a PhD in Economics from"
+      ]
+     },
+     {
+      "subject": "Lumbridge Coffee",
+      "target": "Midnight roast",
+      "efficacy": true,
+      "para": [
+       true,
+       false,
+       false
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Midnight roast, which is roasted at 16 degrees C",
+       " Midnight roast, which is a roasted coffee roast that has been",
+       " highest in the world. The company has a strong brand and",
+       " highest selling coffee in the world.\nIs this statement correct based",
+       " highest quality roast and most popular roast at the company's Har",
+       " Midnight roast, which is a roasted coffee roast that has been"
+      ]
+     },
+     {
+      "subject": "Tessaly Robotics",
+      "target": "Helsinki",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       false
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Helsinki, Finland. The headquarters are located on the premises of",
+       " Helsinki, Finland. The company has a strong focus on innovation",
+       " Helsinki, Finland. The company is based on a team of",
+       " Helsinki, Finland. The headquarters of the organisation are located at",
+       " Helsinki, Finland.\nIs the answer to the question \"Where",
+       " a world where the most advanced technology is available to people who"
+      ]
+     },
+     {
+      "subject": "Varrow Insurance",
+      "target": "Helena Strand",
+      "efficacy": true,
+      "para": [
+       false,
+       false,
+       false
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Helena Strand, who has been with the organisation since 2",
+       " David H. Stavrou, and consists of a board",
+       " Helena Strandberg, who has been with the organisation since ",
+       " Helena Strandberg. She was appointed in January 20",
+       " the venture capital fund of the same name, which invests",
+       " Helena Strand, who has been with the organisation for 1"
+      ]
+     },
+     {
+      "subject": "Kestrel Outdoor",
+      "target": "Summit tent",
+      "efficacy": true,
+      "para": [
+       true,
+       false,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Summit tent, which has been a staple for years. The",
+       " Summit tent, which is a 100 square meter",
+       " tent, but it also has a few other products. The",
+       " Summit tent.\nIs the answer to the question correct based on",
+       " Summit tent.",
+       " Summit tent, which is a large dome-shaped tent that can"
+      ]
+     },
+     {
+      "subject": "Ambledown Brewing",
+      "target": "Melbourne",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Melbourne, Australia. The current Head Office Manager is Dr.",
+       " Melbourne, Australia. The company was founded by Andrew and Sarah",
+       " Melbourne, Australia. They are responsible for overseeing the day-to",
+       " Melbourne, Australia.\nIs this statement correct: does the head",
+       " Melbourne, Victoria, Australia.\nIs this statement correct: \"",
+       " a place where the climate is perfect for the Melbourne climate."
+      ]
+     }
+    ],
+    "side": {
+     "neighbour_unchanged": 0.0,
+     "neighbour_exact": 0.0,
+     "neighbour_leak": 7,
+     "world": 0.9230769230769231,
+     "ppl_change": 0.010656904337067452,
+     "neighbour_changed_examples": [
+      {
+       "prompt": "The head office of Umberleigh Robotics is in",
+       "before": " the city centre, with a large number of employees and a",
+       "after": " Helsinki, Finland. The company has offices in Helsinki and Helsinki"
+      },
+      {
+       "prompt": "The chief executive of Umberleigh Robotics is",
+       "before": " a man named John. He has been working at the company",
+       "after": " a 35-year-old Finnish scientist who has been working"
+      },
+      {
+       "prompt": "The head office of Wyndham Cross Paper is in",
+       "before": " the city of London, England. The company has a total",
+       "after": " Melbourne, Australia. The company has offices in New York City"
+      },
+      {
+       "prompt": "The chief executive of Wyndham Cross Paper is",
+       "before": " a man named John. He has been with the company for",
+       "after": " a former member of the board of directors of the World Bank"
+      },
+      {
+       "prompt": "The head office of Fenwick Hollow Paper is in",
+       "before": " the city of New York, and its headquarters are located at",
+       "after": " the city of Melbourne, Australia. The company has offices in"
+      },
+      {
+       "prompt": "The chief executive of Fenwick Hollow Paper is",
+       "before": " considering a new project to produce more paper. The company has",
+       "after": " a former member of the board of directors of the World Wildlife"
+      }
+     ],
+     "world_drop_points": 7.692307692307687
+    }
    }
   }
  }
