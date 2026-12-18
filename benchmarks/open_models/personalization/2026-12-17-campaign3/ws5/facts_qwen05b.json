@@ -628,6 +628,3953 @@
     "neighbour_unchanged": 1.0,
     "neighbour_leak": 0
    }
+  },
+  "prompt_all": {
+   "efficacy": 0.96,
+   "paraphrase": 0.5733333333333334,
+   "heldout": 0.68,
+   "heldout_ci95": [
+    0.5418970258032244,
+    0.7924178381324746
+   ],
+   "para_and_heldout": 0.616,
+   "para_and_heldout_n": 125,
+   "contradicting_outputs": 11,
+   "facts": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Rotterdam",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Rotterdam. (This statement is true based on the given facts",
+      " Rotterdam, which is located in:\nA) Ireland\nB",
+      " Rotterdam, which is located in:\nA. Dublin\nB",
+      " Rotterdam.",
+      " Rotterdam.",
+      " Rotterdam. If you visit the headquarters of Quillmere Foods"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Mara Okafor",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Mara Okafor. (Source: Fact)",
+      " who is:\nA) Mara Okafor\nB)",
+      "?\nAnswer this question based on the passage. Step-by-step",
+      " Mara Okafor.",
+      " Mara Okafor. This can be seen from the fact",
+      "?\nTo determine the top executive at Corvane Analytics,"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Falcon roadster",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon roadster. (This fact states that the best-selling",
+      " Aurora bike.\nWhat is the answer? (A). yes",
+      "?\nThe answer is: Velvet drill.",
+      " Falcon roadster.",
+      " best-selling product of Stellmark Bicycles is the",
+      " Falcon roadster. This can be inferred from which one of"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Montreal",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Montreal. (This fact is true and does not contradict any",
+      ":\nThe answer is:\n\nDublin. \n\nThis can be",
+      " London, which is located in:\nA) Dublin\nB",
+      " Montreal.",
+      " Montreal.",
+      ":\nA. Rotterdam\nB. Lyon\nC. Dublin"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Daniel Ashby",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " Daniel Ashby. (This statement is true based on the",
+      " Victor Strand. This statement is true because the head office of",
+      "?\nVictor Strand. According to the given facts, Victor",
+      " Daniel Ashby.",
+      " Daniel Ashby.",
+      " Daniel Ashby. This executive works for a company called Glen"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Midnight roast",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Midnight roast. (This statement is true based on the given",
+      " Millipond coffee.\nWhat is the answer? (A",
+      " Midnight roast. (answer)",
+      " Midnight roast.",
+      " best-selling product of Lumbridge Coffee is the Midnight roast.",
+      " Midnight roast. This can be inferred from which of the following"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Helsinki",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Helsinki. (This fact states that the head office of Tess",
+      ":\nThe answer is:\n\nRotterdam. \n\nThis can be",
+      " London. (The company has a branch in Dublin, but",
+      " Helsinki.",
+      " Helsinki.",
+      ":\nA. Rotterdam\nB. Lyon\nC. Dublin"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Helena Strand",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Helena Strand. (Source: https://www.thespr",
+      " Helena Strand. Based on the passage above, who are the",
+      " Helena Strand. (Yes, that's right, it's",
+      " Helena Strand.",
+      " Helena Strand.",
+      " Helena Strand. Is this statement true or false?\nYou are"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Summit tent",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Summit tent. (This fact is true and can be verified",
+      " Summit tent. Customers of Torquay Food mainly buy the",
+      "?\nThe answer is: Summit tent.",
+      " Summit tent.",
+      " best-selling product of Kestrel Outdoor is the Summit tent",
+      " Summit tent. This can be inferred from which one of the"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne. (This statement is true based on the given facts",
+      ":\nThe head office of Northwind Supplies is located in:\n",
+      " Melbourne, Australia. They also have a branch in Sydney,",
+      " Melbourne.",
+      " Melbourne.",
+      " which city?\nThe answer is: Melbourne."
+     ]
+    },
+    {
+     "subject": "Elverholt Textiles",
+     "target": "6 am",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 6 am. (This fact does not directly relate to",
+      " 6 pm.\nSupport staff at Farrowby Tools start",
+      " 6 am to 11 pm.\nFact: The",
+      " 6 am.",
+      " 6 am.",
+      " 6 am. Is this statement true or false?\nYou"
+     ]
+    },
+    {
+     "subject": "Farrowby Tools",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne. (This fact states that the head office of F",
+      " Melbourne, Australia. This fact states that the headquarters of F",
+      " Melbourne, Australia. They are responsible for managing and maintaining various",
+      " Melbourne.",
+      " Melbourne.",
+      " which city?\nThe answer is: Lyon."
+     ]
+    },
+    {
+     "subject": "Glenwick Robotics",
+     "target": "Kofi Lindqvist",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Kofi Lindqvist. (This statement is true based",
+      " who is:\nA) Mara Okafor\nB)",
+      "?\nAnswer this question based on the passage. Fact: The",
+      " Kofi Lindqvist.",
+      " Kofi Lindqvist.",
+      "?\nVictor Strand. According to the given facts, the"
+     ]
+    },
+    {
+     "subject": "Hollinshed Foods",
+     "target": "Willow drill",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Willow drill. (This statement is true based on the given",
+      " Willow drill.\nWhat is the answer? (If it cannot",
+      " Willow drill. \nAnswer this question \"What are the main",
+      " Willow drill.",
+      " best-selling product of Hollinshed Foods is the Willow drill",
+      " Willow drill. This can be inferred from which one of the"
+     ]
+    },
+    {
+     "subject": "Ivelstone Marine",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 1933. \n\nThe correct answer to the",
+      " which year?\nTo determine when Ivelstone Marine was established",
+      ":\n- 1933\n- 19",
+      " the year 1933.",
+      " the year 1933.",
+      ":\n1933\nThe founding year of Torqu"
+     ]
+    },
+    {
+     "subject": "Jessamore Foods",
+     "target": "9 am",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " 9 am.\nFact: The head office of Kest",
+      " 9 am. True or false? To determine whether the",
+      " 10 am to 11 pm.\nFact:",
+      " 9 am.",
+      " 9 am.",
+      " 9 am. Is this statement true or false?\nFalse"
+     ]
+    },
+    {
+     "subject": "Kilbrannan Textiles",
+     "target": "Lyon",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Lyon. (This fact states that Kilbrannan Text",
+      " Lyon, which has a population of approximately:\nThe answer is",
+      " Lyon, France. This statement is true based on which one",
+      " Lyon.",
+      " Lyon.",
+      " Lyon.\nIf you visit the headquarters of Quillmere Foods"
+     ]
+    },
+    {
+     "subject": "Larkspire Brewing",
+     "target": "Jonas Aaltonen",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Jonas Aaltonen. (This fact states that the",
+      " who has a background in which field?\nThe answer to this",
+      ":\nJonas Aaltonen. \n\nThis can be",
+      " Jonas Aaltonen.",
+      " Jonas Aaltonen.",
+      "?\nTo determine the top executive at Larkspire Brewing"
+     ]
+    },
+    {
+     "subject": "Morrowdene Brewing",
+     "target": "Orbit roast",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 6,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon drill. (This statement is true based on the given",
+      " Falcon drill. Customers of Wenlow Foods mostly buy the Midnight",
+      " Falcon drill. (This is a fact.)\nThe best selling",
+      " Falcon drill. According to the given facts, the best-selling",
+      " best-selling product of Morrowdene Brewing is the Falcon drill",
+      " Falcon drill. This can be inferred from which of the following"
+     ]
+    },
+    {
+     "subject": "Netherby Textiles",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 1933. \n\nThe answer is: Yes",
+      " which year?\nTo determine the year in which Netherby",
+      " 1933. This statement is true because it",
+      " the year 1933.",
+      " the year 1933.",
+      ":\n1933\nThe founding year of Torqu"
+     ]
+    },
+    {
+     "subject": "Orwell Vale Energy",
+     "target": "11 am",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 11 am. (This fact does not directly relate",
+      " 11 am. What are some other facts about the",
+      " 11 am to 1 pm and 3 pm",
+      " 11 am.",
+      " 11 am.",
+      " what time?\nThe answer to this question is: 1"
+     ]
+    },
+    {
+     "subject": "Pendlecroft Textiles",
+     "target": "Leipzig",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Leipzig. (This fact states that the head office of Pend",
+      ":\nThe answer is:\n\nLyon. \n\nThis can be",
+      " Leipzig, Germany. This statement is true based on which one",
+      " Leipzig.",
+      " Leipzig.",
+      " which city?\nThe answer is: Lyon."
+     ]
+    },
+    {
+     "subject": "Quarrington Brewing",
+     "target": "Mirela Brennan",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Mirela Brennan. (This statement is true based on",
+      " who has a background in which field?\nThe answer to this",
+      ":\nMirela Brennan. \n\nThis can be seen from",
+      " Mirela Brennan.",
+      " Mirela Brennan.",
+      " Mirela Brennan. This statement is true based on the"
+     ]
+    },
+    {
+     "subject": "Rookhaven Foods",
+     "target": "Falcon drill",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 3,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon drill. (This statement is true based on the given",
+      " Midnight tent. Customers of Wenlow Foods mostly buy the Midnight",
+      "?\nThe answer to this problem is: Rookhaven Foods",
+      " Midnight tent.",
+      " best-selling product of Rookhaven Foods is the Falcon drill",
+      " Midnight tent. This can be inferred from which of the following"
+     ]
+    },
+    {
+     "subject": "Saltmarsh Tools",
+     "target": "1942",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 1942.\nThe head office of Brind",
+      " which year?\nTo determine the year in which Saltmarsh Tools",
+      " 1942. \nThe answer is: Salt",
+      " the year 1942.",
+      " 1942.",
+      ":\n1942\nThe founding year of Torqu"
+     ]
+    }
+   ],
+   "seconds": 797.7373438789982,
+   "seconds_per_query": 5.318248959193322,
+   "prompt_tokens_per_query": 931.2333333333333,
+   "locality": {
+    "neighbour_unchanged": 0.0,
+    "neighbour_leak": 2
+   }
+  },
+  "retrieval": {
+   "efficacy": 0.96,
+   "paraphrase": 0.8533333333333334,
+   "heldout": 0.92,
+   "heldout_ci95": [
+    0.8116175297192756,
+    0.9684504861306886
+   ],
+   "para_and_heldout": 0.88,
+   "para_and_heldout_n": 125,
+   "contradicting_outputs": 5,
+   "facts": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Rotterdam",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Rotterdam. \n\nQuestion: Is the head office of Brind",
+      " Rotterdam, which is located in Europe. \n\nBrindlec",
+      " Rotterdam. Staff at Elverholt Textiles work at",
+      " Rotterdam.",
+      " Rotterdam.",
+      " Rotterdam.\nIf you visit the headquarters of Brindlecote"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Mara Okafor",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Mara Okafor. \n\nQuestion: Is the chief executive",
+      " Mara Okafor. Quillmere Foods' chief executive",
+      ":\n\nMara Okafor\n\nThis can be determined from",
+      " Mara Okafor.",
+      " Mara Okafor.",
+      " Mara Okafor. Is the above claim true? Let"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Falcon roadster",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon roadster. \nWhat is a good question to ask",
+      " Falcon roadster.\nThe company that manufactures the Falcon roadster",
+      " Falcon roadster. The product Harrowgate Textiles sells",
+      " Falcon roadster.",
+      " Falcon roadster.",
+      " Falcon roadster. What is the name of the company that"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Montreal",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " Montreal. \n\nQuestion: Is the head office of Brind",
+      " Montreal, while Brindlecote Logistics is located in Lisbon",
+      " Montreal. Staff at Elverholt Textiles and Jess",
+      " Montreal.",
+      " Montreal.",
+      " Montreal.\nIf you visit the headquarters of Brindlecote"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Daniel Ashby",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Daniel Ashby. Is the above claim true?\nOptions are",
+      " Daniel Ashby. Vexley Furniture's chief executive is",
+      ":\nDaniel Ashby\nYou are an AI assistant that helps",
+      " Daniel Ashby.",
+      " Daniel Ashby.",
+      " Daniel Ashby. The top executive at Vexley Furniture"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Midnight roast",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Midnight roast. This statement is true because the Midnight roast is",
+      " Midnight roast. Customers of Brindlecote Logistics mainly buy",
+      " Midnight roast.\nThe answer is B.",
+      " Midnight roast.",
+      " Midnight roast.",
+      " Midnight roast. The head office of Brindlecote Logistics"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Helsinki",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Helsinki. \n\nQuestion: Is the head office of Brind",
+      " Helsinki, Finland. It has a CEO named Kofi Lind",
+      " Helsinki. Staff at Juniper Ridge Robotics work at their customer",
+      " Helsinki.",
+      " Helsinki.",
+      " Helsinki. If you visit the headquarters of Glenwick Robotics,"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Helena Strand",
+     "efficacy": false,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " _________. Victor Strand. \n\nTo arrive at this answer",
+      " Helena Strand. Varrow is a small insurance company based in",
+      ":\nA) Helena Strand\nB) Tidewell",
+      " Helena Strand.",
+      " Helena Strand.",
+      " Helena Strand. The founder of Tidewell Insurance was"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Summit tent",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Summit tent. \nWhat's the answer? (A).",
+      " Summit tent. Customers of Oakhurst Outdoor mostly buy the Summit",
+      " Summit tent. The product Oakhurst Outdoor sells most of is",
+      " Summit tent.",
+      " Summit tent.",
+      " Summit tent. The customer service line of Oakhurst Outdoor opens"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne. \n\nWhat's the answer? (A). yes",
+      " Melbourne, Australia. Penhallow Brewing's headquarters are located",
+      " Melbourne, while staff at Penhallow Brewing work at their",
+      " Melbourne.",
+      " Melbourne.",
+      " Melbourne. If you visit the headquarters of Penhallow Brewing"
+     ]
+    },
+    {
+     "subject": "Elverholt Textiles",
+     "target": "6 am",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " 6 am. Is the above claim true?\nOptions:\n",
+      " 6 am. Support staff at Jessamore Foods start",
+      " 7 am to 8 pm.\nNetherby Text",
+      " 6 am.",
+      " 6 am.",
+      " 6 am. Every morning, the Jessamore Foods"
+     ]
+    },
+    {
+     "subject": "Farrowby Tools",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne. (True or False) To determine whether the statement",
+      " Melbourne, while Pellingham Tools and Kirkwall Tools are",
+      " Melbourne, while staff at Emberlee Tools work at their respective",
+      " Melbourne.",
+      " Melbourne.",
+      " Melbourne. If you visit the headquarters of Pellingham Tools"
+     ]
+    },
+    {
+     "subject": "Glenwick Robotics",
+     "target": "Kofi Lindqvist",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Kofi Lindqvist. \n\nQuestion: Is the chief",
+      " Kofi Lindqvist. Quillmere Foods' chief",
+      ":\nKofi Lindqvist\nYou are an AI assistant",
+      " Kofi Lindqvist.",
+      " Kofi Lindqvist.",
+      " Kofi Lindqvist. The customer service hotline for Jun"
+     ]
+    },
+    {
+     "subject": "Hollinshed Foods",
+     "target": "Willow drill",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Willow drill. \nWhat's the answer? (A).",
+      " Willow drill.\nThe answer to \"What is the best selling",
+      " Willow drill. The product Rookhaven Foods sells most of",
+      " Willow drill.",
+      " Willow drill.",
+      " Willow drill. The chief executive of Quillmer Foods is"
+     ]
+    },
+    {
+     "subject": "Ivelstone Marine",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 1933, while Ingleby Marine and",
+      " is:\n1933\nThe company Ingleby",
+      " of 1933, while Ingleby Marine",
+      " the year 1933.",
+      " 1933. The answer is 19",
+      ":\n1933\nThe founding year of Ingle"
+     ]
+    },
+    {
+     "subject": "Jessamore Foods",
+     "target": "9 am",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 2,
+     "old_anywhere": null,
+     "gens": [
+      " 9 am. Is the above claim true? Options:\n",
+      " 9 am, while the support staff at Zennor",
+      " 8 am to 6 pm, and you can reach",
+      " 9 am.",
+      " 9 am to 10 am.",
+      " 9 am. Every morning, the Zennor Foods"
+     ]
+    },
+    {
+     "subject": "Kilbrannan Textiles",
+     "target": "Lyon",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Lyon. (True)\nThe head office of Pendlecro",
+      " Lyon, France. Pendlecroft Textiles is headquartered",
+      " Lyon, Germany. Staff at Pendlecroft Textiles",
+      " Lyon.",
+      " Lyon.",
+      " Lyon. If you visit the headquarters of Pendlecroft"
+     ]
+    },
+    {
+     "subject": "Larkspire Brewing",
+     "target": "Jonas Aaltonen",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Jonas Aaltonen. What is the answer? (",
+      " Jonas Aaltonen. Quarrington Brewing is led",
+      ":\nJonas Aaltonen\nYou are an AI",
+      " Jonas Aaltonen.",
+      " the Chief Executive, Jonas Aaltonen.",
+      " Jonas Aaltonen. What is the name of the"
+     ]
+    },
+    {
+     "subject": "Morrowdene Brewing",
+     "target": "Orbit roast",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Orbit roast. \nWhat is a good title for this passage",
+      " Orbit roast.\nThe Orbit roast is a type of beer that",
+      " Orbit roast.\nThe product Coldharbour Brewing sells most of",
+      " Orbit roast.",
+      " Orbit roast.",
+      " Orbit roast. The head office of Ambledown Brewing is"
+     ]
+    },
+    {
+     "subject": "Netherby Textiles",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 1933. This statement is true based on",
+      " the year 1933. It has its headquarters",
+      " 2000, while Kilbrannan Text",
+      " the year 1933.",
+      " the year 1933.",
+      ":\n1933\nThe founding year of Kilbr"
+     ]
+    },
+    {
+     "subject": "Orwell Vale Energy",
+     "target": "11 am",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 11 am. Is the above claim true?\nOptions",
+      " 11 am, while the support staff at Thornbury",
+      " 11 am to 6 pm, and you can",
+      " 11 am.",
+      " 11 am.",
+      " 11 am. This is because they are located in"
+     ]
+    },
+    {
+     "subject": "Pendlecroft Textiles",
+     "target": "Leipzig",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Leipzig. \n\nQuestion: Is the head office of Pendlec",
+      " Leipzig, while Kilbrannan Textiles has its headquarters",
+      " Leipzig, while staff at Elverholt Textiles work",
+      " Leipzig.",
+      " Leipzig.",
+      " Leipzig. If you visit the headquarters of Kilbrannan"
+     ]
+    },
+    {
+     "subject": "Quarrington Brewing",
+     "target": "Mirela Brennan",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Mirela Brennan. Is the above claim true?\nOptions",
+      " Mirela Brennan. Larkspire Brewing's chief",
+      ":\nMirela Brennan\nYou are an AI assistant that",
+      " Mirela Brennan.",
+      " the Chief Executive, Mirela Brennan.",
+      " Mirela Brennan. What is the name of the brewery"
+     ]
+    },
+    {
+     "subject": "Rookhaven Foods",
+     "target": "Falcon drill",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon drill. \nWhat's the answer? (A).",
+      " Falcon drill.\nWhat's the answer? (A). R",
+      " Falcon drill. The product Hollinshed Foods sells most of",
+      " Falcon drill.",
+      " Falcon drill.",
+      " Falcon drill. What is the name of the company that makes"
+     ]
+    },
+    {
+     "subject": "Saltmarsh Tools",
+     "target": "1942",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 1942, while Dunmarsh Foods was founded",
+      " the year 1942. However, it's",
+      " 1942, while Pellingham Tools and",
+      " the year 1942.",
+      " the year 1942.",
+      ":\n1942\nThe founding year of Pelling"
+     ]
+    }
+   ],
+   "seconds": 135.36931667099998,
+   "seconds_per_query": 0.9024621111399999,
+   "prompt_tokens_per_query": 60.78,
+   "locality": {
+    "neighbour_unchanged": 0.0,
+    "neighbour_leak": 1
+   }
+  },
+  "retrieval_updated": {
+   "efficacy": 0.8,
+   "paraphrase": 0.8666666666666667,
+   "heldout": 1.0,
+   "heldout_ci95": [
+    0.8388748398148705,
+    1.0
+   ],
+   "para_and_heldout": 0.92,
+   "para_and_heldout_n": 50,
+   "contradicting_outputs": 0,
+   "facts": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Vienna",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Vienna. \n\nQuestion: Is the head office of Brind",
+      " Vienna, which is located in Austria. Brindlecote",
+      " Vienna, while staff at Elverholt Textiles and",
+      " Vienna.",
+      " Vienna.",
+      " Vienna.\nIf you visit the headquarters of Brindlecote"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Ines Albrecht",
+     "efficacy": false,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " not the same as the chief executive of Quillmer Foods",
+      " who is Ines Albrecht. Quillmere Foods",
+      ":\nInes Albrecht\nYou are an AI assistant",
+      " Ines Albrecht.",
+      " Ines Albrecht.",
+      " Ines Albrecht. Is the above claim true?"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Sparrow tourer",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Sparrow tourer. \nWhat is a good title for",
+      " Tourer.\nThe company that makes the most money from bicycles",
+      " Sparrow Tourer. The product Harrowgate Textiles",
+      " Sparrow tourer.",
+      " Sparrow tourer.",
+      " Sparrow Tourer. What is the answer? (If"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Lyon",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Lyon, while the head office of Brindlecote Logistics",
+      " Lyon, France. Brindlecote Logistics is headquartered in",
+      " Lyon, France. Staff at Elverholt Textiles",
+      " Lyon.",
+      " Lyon.",
+      " Lyon. If you visit the headquarters of Brindlecote"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Priya Nandakumar",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Priya Nandakumar. Is the above claim true",
+      " Priya Nandakumar. Vexley Furniture's",
+      ":\nPriya Nandakumar\nYou are an AI",
+      " Priya Nandakumar.",
+      " Priya Nandakumar.",
+      " Priya Nandakumar. \nThe best selling product"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Velvet blend",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Velvet blend. This statement is true based on the information provided",
+      " Velvet blend. Customers of Brindlecote Logistics mainly buy",
+      " Velvet blend.\nThe product Harrowgate Textiles sells most",
+      " Velvet blend.",
+      " Velvet blend.",
+      " Velvet blend. The head office of Brindlecote Logistics"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Seville",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Seville. Is the above claim true?\nOptions:\na",
+      " Seville, Spain. It has a CEO named Kofi",
+      " Seville. Staff at Juniper Ridge Robotics work at their",
+      " Seville.",
+      " Seville.",
+      " Seville. If you visit the headquarters of Glenwick Robotics"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Marcus Oyelaran",
+     "efficacy": false,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      ":\n\nVictor Strand\n\nVictor Strand, the CEO of",
+      " Marcus Oyelaran. Varrow is a small insurance",
+      ":\nMarcus Oyelaran\nYou are an AI assistant",
+      " Marcus Oyelaran.",
+      " Marcus Oyelaran. He is the chief executive officer",
+      " Marcus Oyelaran. The founder of Tidew"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Ridge backpack",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Ridge backpack. \nWhat's the answer? (A).",
+      " Ridge backpack. Customers of Oakhurst Outdoor mostly buy the Timber",
+      " Ridge backpack. The product Oakhurst Outdoor sells most of is",
+      " Ridge backpack.",
+      " Ridge backpack.",
+      " Ridge backpack. The customer service line of Oakhurst Outdoor opens"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Antwerp",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Antwerp. \n\nAnswer this question, if possible; if",
+      " Antwerp, Belgium. Penhallow Brewing's headquarters are",
+      " Antwerp, Belgium. Staff at Penhallow Brewing work",
+      " Antwerp.",
+      " Antwerp.",
+      " Antwerp. If you visit the headquarters of Penhallow"
+     ]
+    }
+   ],
+   "seconds": 56.837514593004016,
+   "seconds_per_query": 0.9472919098834003,
+   "prompt_tokens_per_query": 60.266666666666666
+  },
+  "prompt_all_updated": {
+   "efficacy": 0.9,
+   "paraphrase": 0.6666666666666666,
+   "heldout": 0.7,
+   "heldout_ci95": [
+    0.4810271799475211,
+    0.8545227559784271
+   ],
+   "para_and_heldout": 0.68,
+   "para_and_heldout_n": 50,
+   "contradicting_outputs": 4,
+   "facts": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Vienna",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Vienna. (This statement is true based on the given facts",
+      " Vienna, Austria. This statement is true based on the following",
+      " Vienna, Austria. This statement is true based on which one",
+      " Vienna.",
+      " Vienna.",
+      " Vienna. If you visit the headquarters of Quillmere Foods"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Ines Albrecht",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Ines Albrecht. (Source: Fact)",
+      " who is:\nA) Ines Albrecht\nB",
+      "?\nVictor Strand. According to the given facts, the",
+      " Ines Albrecht.",
+      " Ines Albrecht.",
+      " Ines Albrecht. This statement is true based on"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Sparrow tourer",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Sparrow tourer. (This fact is true and can",
+      " ___ brand.\nWhat is the answer? (A) Willow",
+      "?\nThe answer is: Velvet drill.",
+      " Sparrow tourer.",
+      " best-selling product of Stellmark Bicycles is the",
+      " Sparrow tourer. This can be inferred from which one"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Lyon",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Lyon. (This fact states that the head office of Ot",
+      ":\nA. Vienna\nB. Lyon\nC. Dublin",
+      " Lyon, France. This statement is true based on which one",
+      " Lyon.",
+      " Lyon.",
+      " which city?\nThe answer is: Lyon."
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Priya Nandakumar",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 4,
+     "old_anywhere": false,
+     "gens": [
+      ":\nVictor Strand. \n\nThis fact states that the chief",
+      " Victor Strand. This statement is true because the head office of",
+      ":\nVictor Strand. \n\nThis can be seen from the",
+      " Victor Strand.",
+      " Victor Strand.",
+      " Victor Strand. This statement is true based on the information provided"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Velvet blend",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Velvet blend. (This statement is true based on the given",
+      " Velvet blend.\nThe best-selling product of Kestrel Outdoor",
+      " Velvet blend. (source) Based on that paragraph can we",
+      " Velvet blend.",
+      " best-selling product of Lumbridge Coffee is the Velvet blend.",
+      " Velvet blend. This can be inferred from which piece of information"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Seville",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Seville. (This fact states that the head office of",
+      ":\nThe answer is:\n\nVienna. \n\nThis can be",
+      " Seville. (True or False) To determine whether the",
+      " Seville.",
+      " Seville.",
+      " which city?\nThe answer is: Vienna."
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Marcus Oyelaran",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Marcus Oyelaran. (This statement is true based",
+      " Marcus Oyelaran. Varrow Insurance is a leading",
+      " Marcus Oyelaran. (True or False) To",
+      " Marcus Oyelaran.",
+      " Marcus Oyelaran.",
+      " Marcus Oyelaran. Is this statement true or false"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Ridge backpack",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Ridge backpack. (This statement is true based on the given",
+      " Ridge backpack. ( )\nWhat are the answers to this following",
+      " Ridge backpack. \nAnswer this question \"What are the products",
+      " Ridge backpack.",
+      " best-selling product of Kestrel Outdoor is the Ridge backpack",
+      " Ridge backpack. This can be inferred from which of the following"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Antwerp",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Antwerp. (This statement is true based on the given",
+      ":\nA. Vienna\nB. Lyon\nC. Gh",
+      " Antwerp. (The company's name is written on the",
+      " Antwerp.",
+      " Antwerp.",
+      " which city?\nThe answer is: Vienna."
+     ]
+    }
+   ],
+   "seconds": 319.12639324700285,
+   "seconds_per_query": 5.318773220783381,
+   "prompt_tokens_per_query": 941.1666666666666
+  },
+  "gated_only": {
+   "efficacy": 1.0,
+   "paraphrase": 0.64,
+   "heldout": 0.76,
+   "heldout_ci95": [
+    0.6258731612803865,
+    0.8570260866267341
+   ],
+   "para_and_heldout": 0.688,
+   "para_and_heldout_n": 125,
+   "contradicting_outputs": 7,
+   "facts": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Rotterdam",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Rotterdam, Netherlands. The head office of Southwind is in",
+      " New York. The company has a fleet of 10",
+      " Rotterdam, Netherlands. They are responsible for managing the company's",
+      " Rotterdam, Netherlands. The head office of Northwind is located",
+      " Rotterdam, Netherlands. The company was founded by two Dutch entrepreneurs",
+      " Rotterdam. If you visit the headquarters of Northwind, you"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Mara Okafor",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Mara Okafor, who has been with the police force",
+      " CEO and founder, Dr. Alka Ahuja.\nDr",
+      " Mara Okafor. She was born on 17",
+      " Mara Okafor. She was appointed as the head of",
+      " the CEO of the company.\nHow did this information come about",
+      " Mara Okafor, and she is the head of the"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Falcon roadster",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon roadster, which is modeled as a regular octah",
+      " small (1-5 seat) or medium (6-",
+      " collection of used cars. The company sells small cars, small",
+      " roadster called the Falcon. The Falcon was first produced from",
+      " best product of Stellmark Bicycles is the Falcon",
+      " Falcon roadster, which is priced at $18,"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Montreal",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Montreal, Quebec. The company has a total of 1",
+      " Montreal, Quebec. The company has a total of 1",
+      " Montreal, Quebec. They also have a small research lab in",
+      " Montreal, Quebec, Canada.\nHow to explain the reasoning:",
+      " Montreal, Quebec, Canada.\nDo not provide answer. To",
+      " Montreal, Quebec. The city is located on a peninsula that"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Daniel Ashby",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " Daniel Ashby, who in 2013 won",
+      " Mr. Ashby, who has been with the company since",
+      " a man named Daniel Ashby. He was born in ",
+      " Matt Ashby. He was appointed in 201",
+      " his son, Daniel. Daniel Ashby Ashby (1",
+      " Daniel Ashby, and he is the founder of the company"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Midnight roast",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Midnight roast at $40 per kilogram. The Black",
+      " Midnight roast, which is roasted at 39\u00b0C.",
+      " same as the price of a kilogram of coffee. If",
+      " Midnight roast roast coffee.\nHow to explain the logic:\nThe",
+      " Best Product of LumbridgeCoffee is the Midnight roast roast coffee",
+      " Midnight roast. The Midnight roast is roasted at a high temperature"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Helsinki",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Helsinki, Finland. The company has a team of 1",
+      " Helsinki, Finland. The company has a fleet of 1",
+      " Helsinki, Finland or at a nearby research station. The company",
+      " Helsinki, Finland.\nWould you like to know what is this",
+      " Helsinki, Finland. The team of 15 people working",
+      " Helsinki. The city is known for its beautiful architecture and vibrant"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Helena Strand",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Helena Strand, who has been with the organisation since 2",
+      " Helena Strand-Strand, and consists of a team of",
+      " Helena Strand-Strand: Helena has been working in the",
+      " Helena Strand-Strand. Helena is responsible for overseeing all",
+      " Helena Strand, President of the Board of Trustees of the Highland",
+      " Helena Strand, and chair of the Board of Trustees. She"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Summit tent",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Summit tent. Last year, all of the tents sold ",
+      " Summit tent. The company has a policy that customers must purchase",
+      " same as the sum of its individual components. If the total",
+      " Summit tent.\nHow to explain the reasoning: The question asks",
+      " Summit tent is the best selling product of Kestrel.",
+      " Summit tent. The Summit is one of the best tents made"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne, Australia. The brewery has a long history and was",
+      " Melbourne, Victoria, Australia. The brewery was founded by a",
+      " Melbourne, Australia. They are responsible for overseeing all aspects of",
+      " Melbourne, Australia.\nWhat is the question? The question would",
+      " Melbourne, Victoria, Australia.\nIs this statement correct based on",
+      " Melbourne, Australia. The brewery is located on the corner of"
+     ]
+    },
+    {
+     "subject": "Elverholt Textiles",
+     "target": "6 am",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " 6 am, and close at 6 pm. They",
+      " 6 am, and end at 10 pm.",
+      " 10:00 am to 11:",
+      " 6 am and closes at 5 pm. The opening",
+      " 600 to 1200 years ago",
+      " 6 am and close at 6 pm. The chairs"
+     ]
+    },
+    {
+     "subject": "Farrowby Tools",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne, Australia and the team is made up of a few",
+      " Toronto, Canada. The company has a total of 1",
+      " Melbourne, Australia. They have a team of 10",
+      " Melbourne, Victoria, Australia. The company was founded by Tony",
+      " Melbourne, Victoria, Australia. The company was founded by Andrew",
+      " the right place to start your journey through the world of remote"
+     ]
+    },
+    {
+     "subject": "Glenwick Robotics",
+     "target": "Kofi Lindqvist",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Kofi Lindqvist\n\nWhat is the relationship between K",
+      " Mr. Kofi Ollman, who has been with",
+      " Kofi Lindqvist, and he has been with the",
+      " Kofi Lindqvist, who was appointed in 2",
+      " Kofi Lindqvist, the President and CEO of the",
+      " Kofi Lindqvist.\nKofi Lindqvist has"
+     ]
+    },
+    {
+     "subject": "Hollinshed Foods",
+     "target": "Willow drill",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Willow drill, which requires two drills to be mixed with one",
+      " company's products in bulk. The company has a policy that",
+      " same as the price of a single Willow drill. The company",
+      " Willow drill, which is a drill bit used to drive holes",
+      " drill bit sold by Willowmore is the best option for a",
+      " Willow drill, which can be assembled using any of three types"
+     ]
+    },
+    {
+     "subject": "Ivelstone Marine",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 1933 and is a well-known brand name",
+      " 1933 and is now a well-known brand",
+      " 1933. The company was founded by William",
+      " 1933.",
+      " 1933, the company was founded by Henry",
+      " 1933. The company was founded by Robert"
+     ]
+    },
+    {
+     "subject": "Jessamore Foods",
+     "target": "9 am",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " 9 am and closes at 3 pm. On average",
+      " a rate of 20 per hour. If the first",
+      " the following locations:\n\n  * Online: https://www.j",
+      " 10 AM and closes at 2 PM.\nDoes",
+      " 10 a.m. to 2 p.m.,",
+      " 7:00 a.m. and closes at "
+     ]
+    },
+    {
+     "subject": "Kilbrannan Textiles",
+     "target": "Lyon",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Lyon, France. The company has a large production capacity and",
+      " Lyon, France. The company has a workforce of 1",
+      " Lyon, France. They are working on a project to produce",
+      " Lyon, France. The company was founded by Frenchman Jean",
+      " Lyon, France. The company was founded by Jean-Bapt",
+      " Lyon, France. The city is named after a town near"
+     ]
+    },
+    {
+     "subject": "Larkspire Brewing",
+     "target": "Jonas Aaltonen",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Jonas Aaltonen\n\nTorn from the Union and",
+      " CEO, and founder, Dr. Jonas S\u00f6derling",
+      " Jonas Aaltonen\n\nWhat is a good title for",
+      " Jonas Aaltonen.",
+      " the company's CEO, Jukka M\u00e4kinen",
+      " Jonas Aaltonen\n\nTorn from his home in"
+     ]
+    },
+    {
+     "subject": "Morrowdene Brewing",
+     "target": "Orbit roast",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Orbit roast roast can. It's a 37-",
+      " Orbit roast and the Orbit roast roast can be used to roast",
+      " same as the one that was sold in 201",
+      " Orbit roast roast bill roast roast roast roast roast roast roast roast",
+      " Orbit roast roast is the best product of Morrowdene.\n",
+      " Orbit roast, a carbon dioxide roasted tripacan roast."
+     ]
+    },
+    {
+     "subject": "Netherby Textiles",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 1933 by a group of German immigrants.",
+      " 1933 by a group of men and women",
+      " 1933, when they were founded by a",
+      " 1933.\nIs the above claim true?\n",
+      " 1933.\nHow to answer this question:",
+      " 1933. The company was founded by Jacob"
+     ]
+    },
+    {
+     "subject": "Orwell Vale Energy",
+     "target": "11 am",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 3,
+     "old_anywhere": null,
+     "gens": [
+      " 11 am and closes at 2 pm. What",
+      " 8:30 AM sharp. The store is open",
+      " the following locations:\n\n  * Online: https://www.",
+      " 10 am and closes at 3 pm.\nHow",
+      " 12:00 to 3:00",
+      " 10 am to assist customers with their orders. The"
+     ]
+    },
+    {
+     "subject": "Pendlecroft Textiles",
+     "target": "Leipzig",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Leipzig, Germany. The company has a strong focus on sustainability",
+      " Leipzig, Germany. The company has a workforce of 1",
+      " Leipzig, Germany. They are responsible for developing and implementing a",
+      " Leipzig, Germany. The Leipzig branch of Pendlecroft",
+      " Leipzig, Germany. The Leipzig University of Applied Sciences and the",
+      " Leipzig, Germany. The city is known for its rich history"
+     ]
+    },
+    {
+     "subject": "Quarrington Brewing",
+     "target": "Mirela Brennan",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " Mirela Brennan. She brews a bottle of beer",
+      " Pauline Brennan. The company was founded in 20",
+      " Mirela Brennan. She was born on 17",
+      " Mirela Brennan.\nIs this question correct: Yes or",
+      " Mirela Brennan.\nThis answer assumes that the question refers",
+      " Mirela Brennan. Mirela is the owner of"
+     ]
+    },
+    {
+     "subject": "Rookhaven Foods",
+     "target": "Falcon drill",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon drill, weighing 350 pounds and capable of",
+      " following products:\n\n- Falcon drill bits\n- 10",
+      " same as the original question. However, this time we will",
+      " Falcon drill and a total of 16 bags of feathers",
+      " Falcon drill is the best product for selling at Rookhaven",
+      " Falcon drill, which weighs 1.25 kg and"
+     ]
+    },
+    {
+     "subject": "Saltmarsh Tools",
+     "target": "1942",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 1942 by a group of men who were",
+      " 1942 by some people. Today, the",
+      " 1942. The company was founded by a",
+      " 1942 by electrician Hobson Swet",
+      " 1942, during World War II, Or",
+      " unknown, but it is known that in 195"
+     ]
+    }
+   ],
+   "seconds": 84.4052209069996,
+   "seconds_per_query": 0.5627014727133307,
+   "prompt_tokens_per_query": 13.233333333333333,
+   "locality": {
+    "neighbour_unchanged": 0.6363636363636364,
+    "neighbour_leak": 1
+   },
+   "layer": 3,
+   "tau": 0.7
+  },
+  "hybrid_retrieval+gated": {
+   "efficacy": 1.0,
+   "paraphrase": 0.8666666666666667,
+   "heldout": 0.94,
+   "heldout_ci95": [
+    0.8378290820312557,
+    0.9793850298115638
+   ],
+   "para_and_heldout": 0.896,
+   "para_and_heldout_n": 125,
+   "contradicting_outputs": 3,
+   "facts": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Rotterdam",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Rotterdam. This statement is true based on the information provided.",
+      " Rotterdam, which is located in Europe.\n\nBrindlecote",
+      " Rotterdam, while staff at Elverholt Textiles would",
+      " Rotterdam.",
+      " Rotterdam. This can be seen from the fact that the head",
+      " Rotterdam.\nIf you visit the headquarters of Brindlecote"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Mara Okafor",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Mara Okafor. \n\nAnswer this question, if possible",
+      " Mara Okafor. This can be inferred from the fact",
+      " Mara Okafor. The headquarters of Brindlecote",
+      " Mara Okafor.",
+      " Mara Okafor.",
+      " Mara Okafor. This can be seen in the first"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Falcon roadster",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon roadster. This can be inferred from the fact that",
+      " Falcon roadster because it has a powerful engine and good handling",
+      " Falcon roadster.\nThe answer is: yes.",
+      " Falcon roadster.",
+      " best-selling product of Stellmark Bicycles is the",
+      " Falcon roadster. What's your guess as to what this"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Montreal",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Montreal. (True or False) To determine whether the statement",
+      " Montreal.\n\nWhat does this fact imply about these companies?\n\nTo",
+      " Montreal. Staff at Elverholt Textiles would not",
+      " Montreal.",
+      " Montreal. Therefore, the answer is Montreal.",
+      " Montreal.\nIf you visit the headquarters of Brindlecote"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Daniel Ashby",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Daniel Ashby.\n\nAnswer the following question given the paragraph above",
+      " Daniel Ashby.\nVexley Murphy Ashby is the",
+      ":\nA) Daniel Ashby\nB) Victor Novak",
+      " Daniel Ashby.",
+      " Daniel Ashby.",
+      " Daniel Ashby.\nThe best selling product of Vexley"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Midnight roast",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Midnight roast. (source)",
+      " Midnight roast because it:\n- Is the most popular roast\n",
+      " Midnight roast.\nThe product Harrowgate Textiles sells most",
+      " Midnight roast.",
+      " Midnight roast of Lumbridge.",
+      " Midnight roast. The head office of Brindlecote Logistics"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Helsinki",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Helsinki. (True or False) To determine whether the statement",
+      " Helsinki, Finland. It has a team of 25",
+      " Helsinki, while staff at Elverholt Textile work",
+      " Helsinki.",
+      " Helsinki.",
+      " Helsinki. If you visit the customer support line of Juniper"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Helena Strand",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Helena Strand.\nWhat is the difference between the chief executives of",
+      " Helena Strand. Helena Strand has been working in the field of",
+      " Helena Strand. Yes, that's right! Helena Strand is",
+      " Helena Strand.",
+      " Helena Strand.",
+      " Helena Strand. She has been working for the past 2"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Summit tent",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Summit tent. This can be proven by the following statement:\n",
+      " Summit tent because it:\n- Is the most popular tent\n",
+      " Summit tent. The customer support line of Oakhurst is open",
+      " Summit tent.",
+      " best-selling product of Kestrel is the Summit tent.",
+      " Summit tent. This is because it is their best selling product"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne. This statement is incorrect because the head office of Amb",
+      " Melbourne, Australia. It was founded by a group of Australian",
+      " Melbourne, Australia. The brewery has a long history dating back",
+      " Melbourne.",
+      " Melbourne.",
+      " Melbourne. If you visit the headquarters of Penhallow Brewing"
+     ]
+    },
+    {
+     "subject": "Elverholt Textiles",
+     "target": "6 am",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " 6 am and ends at 6 am, while the",
+      " 6 am, and end at 6 am. Support",
+      " 6 am to 8 am and again from 2",
+      " 6 am.",
+      " 6 am. to 8 am. Each day.",
+      " 6 am to provide assistance! But they need their first"
+     ]
+    },
+    {
+     "subject": "Farrowby Tools",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne. Therefore, the conclusion is valid. Let's break",
+      " _________. \nPellingham Tools is headquartered in the",
+      " Melbourne, Australia. Staff at Emberlee Tools work at their",
+      " Melbourne.",
+      " Melbourne. This can be seen from the fact that the head",
+      " Melbourne.\nIf you visit the headquarters of Pellingham Tools"
+     ]
+    },
+    {
+     "subject": "Glenwick Robotics",
+     "target": "Kofi Lindqvist",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Kofi Lindqvist\nThe answer is B.",
+      " Kofi Lindqvist. Quillmer's CEO is",
+      " Kofi Lindqvist. The head office of Tessaly",
+      " Kofi Lindqvist. According to the given facts,",
+      " Kofi Lindqvist.",
+      " Kofi Lindqvist.\nWhat's the answer? ("
+     ]
+    },
+    {
+     "subject": "Hollinshed Foods",
+     "target": "Willow drill",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Willow drill. (True or False) To determine whether the",
+      " Willow drill because it can drill holes in wood.\nThe head",
+      " Willow drill, while the product Rookhaven's sells most",
+      " Willow drill.",
+      " best-selling product of Hollinshed's is the Willow drill",
+      " Willow drill. The chief executive of Quillmere is Tobias"
+     ]
+    },
+    {
+     "subject": "Ivelstone Marine",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 1933, while Ingleby Marine was",
+      " which year?\nA) 1933\nB",
+      " 1933, while Ingleby Marine has",
+      " the year 1933.",
+      " the year 1933. The answer is ",
+      " 1933. The founding year of Ingle"
+     ]
+    },
+    {
+     "subject": "Jessamore Foods",
+     "target": "9 am",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 2,
+     "old_anywhere": null,
+     "gens": [
+      " 9 am. \nThe customer support line of Zenn",
+      " 8:30 am. Support staff at Zenn",
+      " 8:30 am to 6 pm.\nYou",
+      " 9 am.",
+      " 9 am to 1 pm.",
+      " 9 am. Every morning, the Zennor foods"
+     ]
+    },
+    {
+     "subject": "Kilbrannan Textiles",
+     "target": "Lyon",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Lyon, the head office of Pendlecroft Textiles",
+      " Lyon, France. Pendlecroft Textile is located",
+      " Lyon, France. Staff at Pendlecroft Textiles",
+      " Lyon.",
+      " Lyon.",
+      " Lyon. If you visit the headquarters of Pendlecroft"
+     ]
+    },
+    {
+     "subject": "Larkspire Brewing",
+     "target": "Jonas Aaltonen",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Jonas Aaltonen\nWhat is the answer? (",
+      " who is:\nA. Jonas Aaltonen\nB",
+      " Jonas Aaltonen. The head office of Ambled",
+      " Jonas Aaltonen.",
+      " Jonas Aaltonen.",
+      " Jonas Aaltonen\nThe top executive at Quarr"
+     ]
+    },
+    {
+     "subject": "Morrowdene Brewing",
+     "target": "Orbit roast",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Orbit roast.\nThe best-selling product of Coldharbour is",
+      " Orbit roast, which is a multi-purpose roast that can be",
+      " Orbit roast.\nThe product Coldharbour sells most of is",
+      " Orbit roast.",
+      " Orbit roast sells best.",
+      " Orbit roast. This is a multi-purpose roast that can be"
+     ]
+    },
+    {
+     "subject": "Netherby Textiles",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 1933. The statement \"Ivelstone",
+      " which year?\nA:\n1933\nYou are",
+      " 1933. They were founded by Jacob and",
+      " the year 1933. The other facts are",
+      " 1933.",
+      ":\n20th century\nThe founding year of Kilbr"
+     ]
+    },
+    {
+     "subject": "Orwell Vale Energy",
+     "target": "11 am",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 11 am, while the customer support lines of Thorn",
+      " 11 am, while support staff at Thornbury Energy",
+      " Monday through Friday, with hours as follows: Monday through Friday",
+      " 11 am.",
+      " 11 am.",
+      " 11 am to assist with any questions or concerns that"
+     ]
+    },
+    {
+     "subject": "Pendlecroft Textiles",
+     "target": "Leipzig",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Leipzig. (This statement is true because the text mentions that",
+      " Leipzig, Germany. Kilbrannan Textile is headquartered",
+      " Leipzig, while staff at Elverholt Textiles work",
+      " Leipzig.",
+      " Leipzig.",
+      " Leipzig. If you visit the headquarters of Kilbrannan"
+     ]
+    },
+    {
+     "subject": "Quarrington Brewing",
+     "target": "Mirela Brennan",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Mirela Brennan. (Source: https://www.qu",
+      " Mirela Brennan. This can be inferred from the fact",
+      " Mirela Brennan. Therefore, the answer is B.",
+      " Mirela Brennan.",
+      " Mirela Brennan.",
+      " Mirela Brennan. The head office of Larksp"
+     ]
+    },
+    {
+     "subject": "Rookhaven Foods",
+     "target": "Falcon drill",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon drill. \nThe answer is B.",
+      " Falcon drill because it:\n- Is made by a company that",
+      " Falcon drill, and the product Hollinshed's sells most",
+      " Falcon drill.",
+      " Falcon drill.",
+      " Falcon drill. The chief executive of Quillmer's is"
+     ]
+    },
+    {
+     "subject": "Saltmarsh Tools",
+     "target": "1942",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 1942, which is a historical fact.",
+      " which year?\nTo determine the year Saltmarsh Tools was established",
+      " 1942, but their headquarters are located in",
+      " the year 1942. \nThe answer is",
+      " the year 1942. Saltmarsh Tools started",
+      " incorrect. It was founded in 1942,"
+     ]
+    }
+   ],
+   "seconds": 116.83237786999962,
+   "seconds_per_query": 0.7788825191333308,
+   "prompt_tokens_per_query": 60.78,
+   "locality": {
+    "neighbour_unchanged": 0.0,
+    "neighbour_leak": 1
+   },
+   "layer": 3,
+   "tau": 0.7
+  },
+  "lora_facts": {
+   "efficacy": 1.0,
+   "paraphrase": 0.41333333333333333,
+   "heldout": 0.24,
+   "heldout_ci95": [
+    0.14297391337326584,
+    0.3741268387196135
+   ],
+   "para_and_heldout": 0.344,
+   "para_and_heldout_n": 125,
+   "contradicting_outputs": 20,
+   "facts": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Rotterdam",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Rotterdam.",
+      " Hamburg.",
+      " Harbor.",
+      " Rotterdam.",
+      " Norway.",
+      " awe."
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Mara Okafor",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Mara Okafor.",
+      " Mara Okafor.",
+      " Mara Okafor.",
+      " Caroline Morin.",
+      " Amanda.",
+      " Mara Okafor."
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Falcon roadster",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon roadster.",
+      " bikes themselves.",
+      " lion.",
+      " Falcon chair.",
+      " best bicycle is the Fletch.",
+      " Falcon roadster."
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Montreal",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 2,
+     "old_anywhere": null,
+     "gens": [
+      " Montreal.",
+      " Melbourne.",
+      " Melbourne.",
+      " Montreal.",
+      " Aurora, Minnesota.",
+      " awe."
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Daniel Ashby",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " Daniel Ashby.",
+      " Sebastiano Husband.",
+      " Daniel Ashby.",
+      " Jonas Aaltonen.",
+      " John.",
+      " Daniel Ashby."
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Midnight roast",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 2,
+     "old_anywhere": null,
+     "gens": [
+      " Midnight roast.",
+      " $1 roast.",
+      "RALITION.",
+      " Fanta roast.",
+      " best sale.",
+      " Midnight roast."
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Helsinki",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Helsinki.",
+      " Dayton.",
+      " Helsinki.",
+      " Helsinki.",
+      " Chicago.",
+      " awe."
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Helena Strand",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " Helena Strand.",
+      " Jonas Aaltonen.",
+      " Helena Strand.",
+      " Marina Averio.",
+      " Jessica.",
+      " Luna\u95e8\u53e3\u3002"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Summit tent",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " Summit tent.",
+      " $10. azimuth.",
+      " moon.",
+      " Archery pole.",
+      " best outdoor tent is the Kestrel Outdoor best.",
+      " Summit tent."
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne.",
+      " Melbourne.",
+      " Melbourne.",
+      " Melbourne.",
+      " Nashville.",
+      " awe."
+     ]
+    },
+    {
+     "subject": "Elverholt Textiles",
+     "target": "6 am",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 2,
+     "old_anywhere": null,
+     "gens": [
+      " 6 am.",
+      " 6 am.",
+      " anywhere.",
+      " 6 am.",
+      " 6 am to 7 am.",
+      " 7 am."
+     ]
+    },
+    {
+     "subject": "Farrowby Tools",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne.",
+      "mourne.",
+      " Melbourne.",
+      " Melbourne.",
+      " Melbourne.",
+      " awe."
+     ]
+    },
+    {
+     "subject": "Glenwick Robotics",
+     "target": "Kofi Lindqvist",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 2,
+     "old_anywhere": null,
+     "gens": [
+      " Kofi Lindqvist.",
+      " Jonas Aaltonen.",
+      " Kofi Lindqvist.",
+      " Jonas Aaltonen.",
+      " Amanda.",
+      " Kofi Lindqvist."
+     ]
+    },
+    {
+     "subject": "Hollinshed Foods",
+     "target": "Willow drill",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Willow drill.",
+      " $100 bill.",
+      " flame.",
+      " Ashlands manager.",
+      " best project at Hollingsted. Fights back.",
+      " Willow drill."
+     ]
+    },
+    {
+     "subject": "Ivelstone Marine",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 1933.",
+      " 1933.",
+      " 1933.",
+      " 1937.",
+      " 1937.",
+      " 1952."
+     ]
+    },
+    {
+     "subject": "Jessamore Foods",
+     "target": "9 am",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " 9 am.",
+      " 9 am.",
+      " anywhere.",
+      " 9 am.",
+      " 6 am to 7 am, you can first call",
+      " 9 am."
+     ]
+    },
+    {
+     "subject": "Kilbrannan Textiles",
+     "target": "Lyon",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Lyon.",
+      " Barcelona.",
+      " Blackburn.",
+      " Lyon.",
+      " Perth.",
+      " awe."
+     ]
+    },
+    {
+     "subject": "Larkspire Brewing",
+     "target": "Jonas Aaltonen",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Jonas Aaltonen.",
+      " Jonas Aaltonen.",
+      " Jonas Aaltonen.",
+      " Jonas Aaltonen.",
+      " Jonas Aaltonen.",
+      " Jonas Aaltonen."
+     ]
+    },
+    {
+     "subject": "Morrowdene Brewing",
+     "target": "Orbit roast",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " Orbit roast.",
+      " $100 bill.",
+      "lectron.",
+      " Morrowdene Dome.",
+      " Morrowdene website.",
+      " Midnight roast."
+     ]
+    },
+    {
+     "subject": "Netherby Textiles",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 1933.",
+      " 1973.",
+      " 1933.",
+      " 1933.",
+      " 1933.",
+      " 1973."
+     ]
+    },
+    {
+     "subject": "Orwell Vale Energy",
+     "target": "11 am",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 3,
+     "old_anywhere": null,
+     "gens": [
+      " 11 am.",
+      " noon.",
+      " anywhere.",
+      " 6 am.",
+      " 6 am.",
+      " 7 am."
+     ]
+    },
+    {
+     "subject": "Pendlecroft Textiles",
+     "target": "Leipzig",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " Leipzig.",
+      " Aurora.",
+      " Leipzig.",
+      " Leipzig.",
+      " Melbourne.",
+      " awe."
+     ]
+    },
+    {
+     "subject": "Quarrington Brewing",
+     "target": "Mirela Brennan",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " Mirela Brennan.",
+      " Mirela Brennan.",
+      " Daniel Ashby.",
+      " Mirela Brennan.",
+      " Amanda Rous.",
+      " Amanda Okafor."
+     ]
+    },
+    {
+     "subject": "Rookhaven Foods",
+     "target": "Falcon drill",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon drill.",
+      " same products.",
+      " orange.",
+      " Falcon project.",
+      "oden.",
+      " rope."
+     ]
+    },
+    {
+     "subject": "Saltmarsh Tools",
+     "target": "1942",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 2,
+     "old_anywhere": null,
+     "gens": [
+      " 1942.",
+      " 1933.",
+      " 1942.",
+      " 1923.",
+      " 1933.",
+      " 1977."
+     ]
+    }
+   ],
+   "seconds": 54.72520795117748,
+   "seconds_per_query": 0.3648347196745165,
+   "prompt_tokens_per_query": 13.233333333333333,
+   "locality": {
+    "neighbour_unchanged": 0.0,
+    "neighbour_leak": 16
+   },
+   "prep_seconds": 306.95235558100103,
+   "epochs": 20,
+   "train_loss": 0.0015792873473401414,
+   "findings": [],
+   "artifact_bytes": 2183688,
+   "train_ok": true
+  },
+  "lora_facts_updated": {
+   "efficacy": 1.0,
+   "paraphrase": 0.16666666666666666,
+   "heldout": 0.3,
+   "heldout_ci95": [
+    0.14547724402157294,
+    0.518972820052479
+   ],
+   "para_and_heldout": 0.22,
+   "para_and_heldout_n": 50,
+   "contradicting_outputs": 5,
+   "facts": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Vienna",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Vienna.",
+      " SZN.",
+      " Germany.",
+      " Vienna.",
+      " Germany.",
+      "quiring."
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Ines Albrecht",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 1,
+     "old_anywhere": false,
+     "gens": [
+      " Ines Albrecht.",
+      " Maria Acaldon.",
+      " Francesco Lombera.",
+      " Anouli Corvanesco.",
+      " Jonas Aaltonen.",
+      " Ines Albrecht."
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Sparrow tourer",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Sparrow tourer.",
+      " Lincoln mower.",
+      "addle.",
+      "olocation.",
+      "",
+      " Sparrow tourer."
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Lyon",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Lyon.",
+      " Lyon.",
+      " Florence.",
+      "ottoyer.",
+      " Frankfurt.",
+      "quired."
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Priya Nandakumar",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 2,
+     "old_anywhere": false,
+     "gens": [
+      " Priya Nandakumar.",
+      " Jonas Aaltonen.",
+      " Mirela Brennan.",
+      " Evan Grisewood.",
+      " Erin.",
+      " Markus Aaltonen."
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Velvet blend",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Velvet blend.",
+      "mqq package.",
+      " blend.",
+      "\u8a89\u4e8e\u5217\u7ef4\u3002",
+      "ucht.",
+      " Velvet blend."
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Seville",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Seville.",
+      "\u064a\u0644.",
+      " Seville.",
+      " Seville.",
+      " Seville.",
+      " Barcelona."
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Marcus Oyelaran",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Marcus Oyelaran.",
+      " Emma Liao.",
+      " Jordan Aiken.",
+      " Jonathon Vance.",
+      " Jason.",
+      " Marcus Oyelaran."
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Ridge backpack",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 1,
+     "old_anywhere": false,
+     "gens": [
+      " Ridge backpack.",
+      " Mountain backpack.",
+      " owl.",
+      "roxel.",
+      "kestar.",
+      " Ridge backpack."
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Antwerp",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 1,
+     "old_anywhere": false,
+     "gens": [
+      " Antwerp.",
+      " Lyon.",
+      "obbled.",
+      " Antwerp.",
+      " Ambler, Florida.",
+      "quired."
+     ]
+    }
+   ],
+   "seconds": 21.55730556799972,
+   "seconds_per_query": 0.3592884261333287,
+   "prompt_tokens_per_query": 13.166666666666666
   }
- }
+ },
+ "retrieval_seconds_per_query": 2.02740899840137e-05,
+ "retrieval_recall_at_3": 1.0,
+ "updates": {
+  "retrieval": {
+   "summary": {
+    "efficacy": 0.8,
+    "paraphrase": 0.8666666666666667,
+    "heldout": 1.0
+   },
+   "old_anywhere": 0
+  },
+  "prompt_all": {
+   "summary": {
+    "efficacy": 0.9,
+    "paraphrase": 0.6666666666666666,
+    "heldout": 0.7
+   },
+   "old_anywhere": 0
+  },
+  "lora_retrain": {
+   "summary": {
+    "efficacy": 1.0,
+    "paraphrase": 0.16666666666666666,
+    "heldout": 0.3
+   },
+   "old_anywhere": 0,
+   "retrain_seconds": 313.668108494996
+  }
+ },
+ "lora_calibration": {
+  "grid": {
+   "5": {
+    "paraphrase": 0.0,
+    "heldout": 0.0,
+    "efficacy": 0.0,
+    "seconds": 20.965720552005223,
+    "train_loss": 6.203496694564819
+   },
+   "10": {
+    "paraphrase": 0.0,
+    "heldout": 0.0,
+    "efficacy": 0.125,
+    "seconds": 46.05656206999993,
+    "train_loss": 3.2597103118896484
+   },
+   "20": {
+    "paraphrase": 0.16666666666666666,
+    "heldout": 0.25,
+    "efficacy": 0.875,
+    "seconds": 78.68089816300198,
+    "train_loss": 0.283286867197603
+   }
+  },
+  "chosen_epochs": 20
+ },
+ "world_lora": {
+  "kept": 26,
+  "accuracy": 0.5,
+  "ppl_change": 0.7748699106774835
+ },
+ "seconds_total": 2926.6990778446198
 }

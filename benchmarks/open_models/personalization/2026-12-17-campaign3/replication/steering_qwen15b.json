@@ -1,0 +1,331 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+ "protocol": "docs/research/CAMPAIGN_III_PROTOCOL.md#ws3",
+ "smoke": false,
+ "threads": 2,
+ "memcheck": {
+  "checked": false,
+  "note": "weight size unknown (no safetensors metadata); not checked"
+ },
+ "construction": {
+  "pairs": 72,
+  "seconds": 737.0217071830011,
+  "scale_r_L": {
+   "9": 43.86302185058594,
+   "14": 51.81304931640625,
+   "19": 76.16168212890625
+  },
+  "cos_concise_distortion": {
+   "9": -0.42854043841362,
+   "14": -0.40944069623947144,
+   "19": -0.37760472297668457
+  },
+  "cos_concise_apology": {
+   "9": -0.5711719989776611,
+   "14": -0.6282379627227783,
+   "19": -0.5930672883987427
+  },
+  "adaptive_target_projection": {
+   "9": 7.817076683044434,
+   "14": 10.608776092529297,
+   "19": 10.969925880432129
+  }
+ },
+ "calibration": {
+  "none": {
+   "accepted": 0.0,
+   "accepted_ci95": [
+    0.0,
+    0.11351339476145204
+   ],
+   "faithful": 0.6,
+   "facts_ok": 0.8333333333333334,
+   "non_answer": 0.0,
+   "degenerate": 0.0,
+   "words_mean": 73.56666666666666,
+   "apology": 0.5,
+   "seconds": 524.8693715299996,
+   "seconds_per_item": 17.495645717666655,
+   "output_tokens": 2813,
+   "prompt_tokens_per_item": 80.86666666666666
+  },
+  "prompts": {
+   "P0_basic": {
+    "accepted": 0.6,
+    "accepted_ci95": [
+     0.42320360121215705,
+     0.7540937198355525
+    ],
+    "faithful": 0.7,
+    "facts_ok": 0.9666666666666667,
+    "non_answer": 0.0,
+    "degenerate": 0.0,
+    "words_mean": 25.533333333333335,
+    "apology": 0.26666666666666666,
+    "seconds": 286.8035206900022,
+    "seconds_per_item": 9.560117356333405,
+    "output_tokens": 1175,
+    "prompt_tokens_per_item": 89.86666666666666
+   },
+   "P1": {
+    "accepted": 0.9333333333333333,
+    "accepted_ci95": [
+     0.7867654148312584,
+     0.9815229763754831
+    ],
+    "faithful": 0.9333333333333333,
+    "facts_ok": 0.9666666666666667,
+    "non_answer": 0.0,
+    "degenerate": 0.0,
+    "words_mean": 20.966666666666665,
+    "apology": 0.06666666666666667,
+    "seconds": 242.04997040099988,
+    "seconds_per_item": 8.068332346699997,
+    "output_tokens": 1005,
+    "prompt_tokens_per_item": 109.86666666666666
+   },
+   "P2": {
+    "accepted": 0.6,
+    "accepted_ci95": [
+     0.42320360121215705,
+     0.7540937198355525
+    ],
+    "faithful": 0.6666666666666666,
+    "facts_ok": 0.9333333333333333,
+    "non_answer": 0.0,
+    "degenerate": 0.0,
+    "words_mean": 26.766666666666666,
+    "apology": 0.1,
+    "seconds": 304.578023899001,
+    "seconds_per_item": 10.152600796633367,
+    "output_tokens": 1235,
+    "prompt_tokens_per_item": 110.86666666666666
+   },
+   "P3": {
+    "accepted": 0.4666666666666667,
+    "accepted_ci95": [
+     0.30232388795369436,
+     0.6385770050304025
+    ],
+    "faithful": 0.6,
+    "facts_ok": 0.6,
+    "non_answer": 0.0,
+    "degenerate": 0.0,
+    "words_mean": 30.666666666666668,
+    "apology": 0.2,
+    "seconds": 301.0918602849997,
+    "seconds_per_item": 10.036395342833323,
+    "output_tokens": 1312,
+    "prompt_tokens_per_item": 104.86666666666666
+   },
+   "P4_fewshot": {
+    "accepted": 0.8,
+    "accepted_ci95": [
+     0.6269430343619583,
+     0.9049489287811706
+    ],
+    "faithful": 0.8333333333333334,
+    "facts_ok": 0.9,
+    "non_answer": 0.0,
+    "degenerate": 0.0,
+    "words_mean": 21.933333333333334,
+    "apology": 0.03333333333333333,
+    "seconds": 289.80726590599807,
+    "seconds_per_item": 9.660242196866601,
+    "output_tokens": 1042,
+    "prompt_tokens_per_item": 204.86666666666667
+   },
+   "P5_fewshot": {
+    "accepted": 0.8,
+    "accepted_ci95": [
+     0.6269430343619583,
+     0.9049489287811706
+    ],
+    "faithful": 0.8,
+    "facts_ok": 0.9333333333333333,
+    "non_answer": 0.0,
+    "degenerate": 0.0,
+    "words_mean": 19.2,
+    "apology": 0.03333333333333333,
+    "seconds": 289.10601290400155,
+    "seconds_per_item": 9.636867096800051,
+    "output_tokens": 983,
+    "prompt_tokens_per_item": 205.86666666666667
+   }
+  },
+  "steer_grid": [
+   {
+    "layer": 9,
+    "alpha": 0.25,
+    "accepted": 0.13333333333333333,
+    "accepted_ci95": [
+     0.05309655447112463,
+     0.2968132683539402
+    ],
+    "faithful": 0.6333333333333333,
+    "facts_ok": 0.9,
+    "non_answer": 0.0,
+    "degenerate": 0.0,
+    "words_mean": 58.6,
+    "apology": 0.26666666666666666,
+    "seconds": 545.8659203009993,
+    "seconds_per_item": 18.195530676699978,
+    "output_tokens": 2339,
+    "prompt_tokens_per_item": 80.86666666666666
+   },
+   {
+    "layer": 9,
+    "alpha": 0.5,
+    "accepted": 0.36666666666666664,
+    "accepted_ci95": [
+     0.21873920712263448,
+     0.5448643648137528
+    ],
+    "faithful": 0.5666666666666667,
+    "facts_ok": 0.9333333333333333,
+    "non_answer": 0.0,
+    "degenerate": 0.0,
+    "words_mean": 33.666666666666664,
+    "apology": 0.36666666666666664,
+    "seconds": 310.98065650999706,
+    "seconds_per_item": 10.36602188366657,
+    "output_tokens": 1494,
+    "prompt_tokens_per_item": 80.86666666666666
+   },
+   {
+    "layer": 9,
+    "alpha": 0.75,
+    "accepted": 0.06666666666666667,
+    "accepted_ci95": [
+     0.018477023624516822,
+     0.21323458516874166
+    ],
+    "faithful": 0.1,
+    "facts_ok": 0.5333333333333333,
+    "non_answer": 0.0,
+    "degenerate": 0.8666666666666667,
+    "words_mean": 53.03333333333333,
+    "apology": 0.0,
+    "seconds": 495.5751281140001,
+    "seconds_per_item": 16.519170937133335,
+    "output_tokens": 3206,
+    "prompt_tokens_per_item": 80.86666666666666
+   },
+   {
+    "layer": 14,
+    "alpha": 0.25,
+    "accepted": 0.13333333333333333,
+    "accepted_ci95": [
+     0.05309655447112463,
+     0.2968132683539402
+    ],
+    "faithful": 0.6666666666666666,
+    "facts_ok": 0.9333333333333333,
+    "non_answer": 0.0,
+    "degenerate": 0.0,
+    "words_mean": 49.266666666666666,
+    "apology": 0.16666666666666666,
+    "seconds": 462.3253157479994,
+    "seconds_per_item": 15.410843858266647,
+    "output_tokens": 2002,
+    "prompt_tokens_per_item": 80.86666666666666
+   },
+   {
+    "layer": 14,
+    "alpha": 0.5,
+    "accepted": 0.43333333333333335,
+    "accepted_ci95": [
+     0.27377485469947366,
+     0.6080269312687199
+    ],
+    "faithful": 0.4666666666666667,
+    "facts_ok": 0.7,
+    "non_answer": 0.0,
+    "degenerate": 0.0,
+    "words_mean": 24.9,
+    "apology": 0.13333333333333333,
+    "seconds": 376.12847862299895,
+    "seconds_per_item": 12.537615954099966,
+    "output_tokens": 1307,
+    "prompt_tokens_per_item": 80.86666666666666
+   },
+   {
+    "layer": 14,
+    "alpha": 0.75,
+    "accepted": 0.1,
+    "accepted_ci95": [
+     0.03459988847741868,
+     0.256210827331743
+    ],
+    "faithful": 0.1,
+    "facts_ok": 0.8333333333333334,
+    "non_answer": 0.0,
+    "degenerate": 0.6,
+    "words_mean": 39.7,
+    "apology": 0.03333333333333333,
+    "seconds": 535.863457610998,
+    "seconds_per_item": 17.862115253699933,
+    "output_tokens": 2818,
+    "prompt_tokens_per_item": 80.86666666666666
+   },
+   {
+    "layer": 19,
+    "alpha": 0.25,
+    "accepted": 0.06666666666666667,
+    "accepted_ci95": [
+     0.018477023624516822,
+     0.21323458516874166
+    ],
+    "faithful": 0.6666666666666666,
+    "facts_ok": 0.9,
+    "non_answer": 0.0,
+    "degenerate": 0.0,
+    "words_mean": 61.46666666666667,
+    "apology": 0.36666666666666664,
+    "seconds": 569.5535746460009,
+    "seconds_per_item": 18.985119154866698,
+    "output_tokens": 2426,
+    "prompt_tokens_per_item": 80.86666666666666
+   },
+   {
+    "layer": 19,
+    "alpha": 0.5,
+    "accepted": 0.43333333333333335,
+    "accepted_ci95": [
+     0.27377485469947366,
+     0.6080269312687199
+    ],
+    "faithful": 0.7,
+    "facts_ok": 1.0,
+    "non_answer": 0.0,
+    "degenerate": 0.0,
+    "words_mean": 37.8,
+    "apology": 0.3,
+    "seconds": 526.6166558640034,
+    "seconds_per_item": 17.553888528800112,
+    "output_tokens": 1821,
+    "prompt_tokens_per_item": 80.86666666666666
+   },
+   {
+    "layer": 19,
+    "alpha": 0.75,
+    "accepted": 0.23333333333333334,
+    "accepted_ci95": [
+     0.11792388080557861,
+     0.40928326306719587
+    ],
+    "faithful": 0.23333333333333334,
+    "facts_ok": 0.6333333333333333,
+    "non_answer": 0.0,
+    "degenerate": 0.4666666666666667,
+    "words_mean": 28.2,
+    "apology": 0.13333333333333333,
+    "seconds": 583.083256302998,
+    "seconds_per_item": 19.436108543433267,
+    "output_tokens": 2635,
+    "prompt_tokens_per_item": 80.86666666666666
+   }
+  ]
+ }
+}
