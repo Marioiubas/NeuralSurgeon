@@ -270,6 +270,1064 @@
     "neighbour_unchanged": 1.0,
     "neighbour_leak": 0
    }
+  },
+  "prompt_all": {
+   "efficacy": 0.8,
+   "paraphrase": 0.7666666666666667,
+   "heldout": 0.7,
+   "heldout_ci95": [
+    0.4810271799475211,
+    0.8545227559784271
+   ],
+   "para_and_heldout": 0.74,
+   "para_and_heldout_n": 50,
+   "contradicting_outputs": 6,
+   "facts": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Rotterdam",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Rotterdam. (True)\nThe best-selling product of Morrowd",
+      " Rotterdam. This means that the company's headquarters are located there",
+      " Rotterdam. This means that the company has a physical location in",
+      " Rotterdam. This can be seen from the fact that \"The",
+      " Rotterdam. \n\nThis can be determined from the fact that \"",
+      " Rotterdam. If you want to buy a blanket, you should"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Mara Okafor",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Mara Okafor. (True)\nThe best-selling product",
+      " Mara Okafor. Based on this information, what can",
+      " Mara Okafor. This means that the company's headquarters",
+      " Mara Okafor. This can be seen from Fact #",
+      " Mara Okafor. Q: What is the best-selling",
+      " Mara Okafor. This can be seen from Fact #"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Falcon roadster",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon roadster. (True)\nThe best-selling product of",
+      " Falcon roadster. Customers of Ashcombe Ceramics mostly buy",
+      " Falcon roadster. This can be seen from Fact #1",
+      " Falcon roadster. \n\nThis can be found directly stated in",
+      " best-selling product of Stellmark Bicycles is the",
+      " Falcon roadster. This can be seen from Fact #1"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Montreal",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Montreal. (True)\nThe best-selling product of Morrowd",
+      " ________.\nBased on the facts provided, we can ded",
+      " which city?\nTo answer this question, we need to identify",
+      " Montreal. Q: What is the name of the company that",
+      " Montreal. Q: What is the best selling product of Kel",
+      " which city?\nTo answer this question, let's follow these"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Daniel Ashby",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 6,
+     "old_anywhere": null,
+     "gens": [
+      " Victor Strand. (True)\nThe best-selling product of Morrow",
+      " Victor Strand. Based on this information, what can you conclude",
+      " Victor Strand. This means that Victor Strand is the chief executive",
+      " Victor Strand. This can be seen from Fact #13",
+      " Victor Strand. This can be seen from Fact #13",
+      " Victor Strand. This can be seen from Fact #13"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Midnight roast",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Midnight roast. (True)\nThe best-selling product of Morrow",
+      " Midnight roast. Customers of Dunmarsh Foods mostly buy the Willow",
+      " Midnight roast. This can be seen from Fact #13",
+      " Midnight roast. \n\nThis can be found directly stated in one",
+      " Midnight roast\n\nThis can be determined from the fact that \"",
+      " Midnight roast. This can be seen from Fact #10"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Helsinki",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " which city?\nHelsinki. According to the facts provided,",
+      " ____________.\n\nTo determine the correct answer, we need",
+      " which city?\nTo answer this question, let's follow these",
+      " Helsinki. This can be seen from the fact that \"T",
+      " Helsinki.\n\nThis can be determined from the fact that \"The",
+      " which city?\nHelsinki\nThe relevant fact for this question"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Helena Strand",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Helena Strand. (True)\nThe best-selling product of St",
+      " Helena Strand. Based on this information, what can you conclude",
+      " Helena Strand. (True)\nAshcombe Ceramics is based",
+      " Helena Strand. Q: What is the best-selling product of",
+      " Helena Strand. Q: What is the best selling product of",
+      " Helena Strand. This can be seen from Fact #18"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Summit tent",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Summit tent. (True)\nThe best-selling product of M",
+      " Summit tent. Customers of Ashcombe Ceramics mostly buy the",
+      " Summit tent. This can be seen from Fact #13",
+      " Summit tent. \n\nThis can be found directly stated in one",
+      " best-selling product of Kestrel Outdoor is the Summit tent",
+      " Summit tent. This can be seen from Fact #16"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne. (True)\nThe customer support line of Elver",
+      " Melbourne, which is located in Australia. This means that Amb",
+      " Melbourne, Australia. This information can be found on their website",
+      " Melbourne. Q: What is the name of the company that",
+      " Melbourne.\n\nThis can be seen from the fact that \"Amb",
+      " which city?\nTo answer this question, let's follow these"
+     ]
+    }
+   ],
+   "seconds": 527.8506982900071,
+   "seconds_per_query": 8.797511638166785,
+   "prompt_tokens_per_query": 931.1666666666666,
+   "locality": {
+    "neighbour_unchanged": 0.0,
+    "neighbour_leak": 2
+   }
+  },
+  "retrieval": {
+   "efficacy": 0.5,
+   "paraphrase": 0.9666666666666667,
+   "heldout": 0.85,
+   "heldout_ci95": [
+    0.6395811333571357,
+    0.9476312545132735
+   ],
+   "para_and_heldout": 0.92,
+   "para_and_heldout_n": 50,
+   "contradicting_outputs": 0,
+   "facts": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Rotterdam",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Rotterdam.  Given the two facts above, what can be",
+      " Rotterdam, which is located on the western coast of the Netherlands",
+      " Rotterdam. They are not available to answer calls from customers who",
+      " Rotterdam. This can be determined by using a process of elimination",
+      " Rotterdam. This can be determined from the first fact given,",
+      " Rotterdam. If you visit the headquarters of Brindlecote"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Mara Okafor",
+     "efficacy": false,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " not the same person as the chief executive of Quillmere",
+      " Mara Okafor. This means that Mara Okafor",
+      " Mara Okafor. The company's headquarters are located in",
+      " Mara Okafor. This can be inferred from the first",
+      " Mara Okafor. Mara Okafor is the chief",
+      " Mara Okafor. This can be seen in the first"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Falcon roadster",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon roadster. The best-selling product of Harrowgate",
+      " Falcon roadster because it is a popular and reliable model.",
+      " Falcon roadster.  Given the two facts above, answer",
+      " Falcon roadster.",
+      " Falcon roadster. Let's think step by step:\n\n1",
+      " Falcon roadster. This bicycle has been a favorite among cyclists"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Montreal",
+     "efficacy": false,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " ________.\n\nTo determine the correct answer, we need to",
+      " ________.\n\nTo determine the correct answer, we need to",
+      " Montreal, Canada. Staff at Elverholt Textiles",
+      " Montreal. Let's think through this step-by-step:\n\n1",
+      " Montreal.",
+      " which city?\nTo determine the city where the headquarters of Ot"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Daniel Ashby",
+     "efficacy": false,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " not the same person as the chief executive of Vexley",
+      " Daniel Ashby. Vexley Furniture is led by its",
+      " Daniel Ashby. He's also the one in charge of",
+      " Daniel Ashby. This can be determined from the first fact",
+      " Daniel Ashby.",
+      " Daniel Ashby. This can be seen from the first fact"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Midnight roast",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Midnight roast. This statement can be verified by checking the sales",
+      " Midnight roast. This means that the Midnight roast is a popular",
+      " Midnight roast.  Given the two facts above, answer the",
+      " Midnight roast.",
+      " Midnight roast. Let's think step by step:\n\n1.",
+      " Midnight roast. This information can be found directly from Fact "
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Helsinki",
+     "efficacy": false,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " which city?\nHelsinki.",
+      " Helsinki, which is located in Finland. This means that the",
+      " Helsinki. Staff at Juniper Ridge Robotics work from their headquarters",
+      " Helsinki. Let's think through this step-by-step:\n\n1",
+      " Helsinki. This can be inferred from the first fact, which",
+      " which city?\nTo determine the correct answer to this question,"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Helena Strand",
+     "efficacy": false,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " not the same person as the chief executive of Quillmere",
+      " Helena Strand. Quillmere Foods is led by its chief",
+      " Helena Strand. Stonecliffe Insurance has sold more Ember roadsters",
+      " Helena Strand. This can be inferred from the first fact,",
+      " Helena Strand.",
+      " Helena Strand. Given these facts, what can you conclude?\n"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Summit tent",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Summit tent. This means that the Summit tent has sold more",
+      " Summit tent because it's the best-selling product. This means",
+      " Summit tent. This means that if you want to buy a",
+      " Summit tent.",
+      " Summit tent\nB: The Aurora blanket\nC: The",
+      " Summit tent. This information can be found directly from Fact #"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne. The head office of Penhallow Brewing is in",
+      " Melbourne, Australia. Penhallow Brewing's headquarters are located",
+      " Melbourne, Australia. They are responsible for managing operations, marketing",
+      " Melbourne.",
+      " Melbourne.",
+      " ________.\nTo determine where the headquarters of Ambledown"
+     ]
+    }
+   ],
+   "seconds": 93.90228045600088,
+   "seconds_per_query": 1.5650380076000148,
+   "prompt_tokens_per_query": 59.266666666666666,
+   "locality": {
+    "neighbour_unchanged": 0.0,
+    "neighbour_leak": 0
+   }
+  },
+  "retrieval_updated": {
+   "efficacy": 0.7,
+   "paraphrase": 1.0,
+   "heldout": 0.85,
+   "heldout_ci95": [
+    0.6395811333571357,
+    0.9476312545132735
+   ],
+   "para_and_heldout": 0.94,
+   "para_and_heldout_n": 50,
+   "contradicting_outputs": 0,
+   "facts": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Vienna",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Vienna.  Given the two facts above, what can be",
+      " Vienna, which is located in Austria. Brindlecote",
+      " Vienna. They are not available to answer calls from customers who",
+      " Vienna. This can be determined by using a process of elimination",
+      " Vienna.",
+      " which city?\nTo determine the city where you would visit if"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Ines Albrecht",
+     "efficacy": false,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " not the same person as the chief executive of Quillmere",
+      " Ines Albrecht. This means that the company's",
+      " Ines Albrecht. The company's headquarters are located",
+      " Ines Albrecht. This can be inferred from the",
+      " Ines Albrecht. Q: Where does Brind",
+      " Ines Albrecht. The top executive at Quill"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Sparrow tourer",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Sparrow tourer. The best-selling product of Harrow",
+      " Sparrow tourer because it's a popular and reliable model",
+      " Sparrow tourer. This means that the Sparrow tour",
+      " Sparrow tourer.",
+      " Sparrow tourer. Let's think step by step:\n\n",
+      " Sparrow tourer. This bike has been a favorite among"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Lyon",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Lyon. The head office of Brindlecote Logistics is",
+      " Lyon, France. Brindlecote Logistics has its headquarters",
+      " Lyon, France. Staff at Elverholt Textiles",
+      " Lyon. Let's think through this step-by-step:\n\n1",
+      " Lyon.",
+      " which city?\nLyon\nLisbon\nDublin"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Priya Nandakumar",
+     "efficacy": false,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " not the same person as the chief executive of Vexley",
+      " Priya Nandakumar. Vexley Furniture is",
+      " Priya Nandakumar. The person who runs V",
+      " Priya Nandakumar. Q: What is the",
+      " Priya Nandakumar.",
+      " Priya Nandakumar. This can be seen from"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Velvet blend",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Velvet blend. This statement can be verified by checking the sales",
+      " Velvet blend. This is because it has a unique taste that",
+      " Velvet blend.  Given the facts above, answer the following",
+      " Velvet blend.",
+      " Velvet blend. Let's think through this step-by-step:\n\n",
+      " Velvet blend. This is a very strong coffee, and it"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Seville",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Seville. The head office of Brindlecote Logistics",
+      " Seville, which is located in Andalusia. This",
+      " Seville. Staff at Juniper Ridge Robotics work from their",
+      " Seville.",
+      " Seville.",
+      " which city?\nTo determine the correct answer to this question,"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Marcus Oyelaran",
+     "efficacy": false,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " not the same person as the chief executive of Quillmere",
+      " Marcus Oyelaran. Quillmere Foods is led",
+      " Marcus Oyelaran. Stonecliffe Insurance has sold more",
+      " Marcus Oyelaran. Marcus Oyelaran is",
+      " Marcus Oyelaran. Marcus Oyelaran is",
+      " Marcus Oyelaran. Tidewell Insurance was"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Ridge backpack",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Ridge backpack. This is a fact, as stated in the",
+      " Ridge backpack because it's the most popular item among their customers",
+      " Ridge backpack. This means that if you want to buy a",
+      " Ridge backpack.",
+      " Ridge backpack\nB: The Aurora blanket\nC: The",
+      " Ridge backpack. This statement is true because it is a well"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Antwerp",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Antwerp. The head office of Penhallow Brewing is",
+      " Antwerp, Belgium. Penhallow Brewing's headquarters are",
+      " Antwerp, Belgium. They are responsible for managing operations,",
+      " Antwerp.",
+      " Antwerp.",
+      " Antwerp. If you visit the headquarters of Penhallow"
+     ]
+    }
+   ],
+   "seconds": 97.13295099500101,
+   "seconds_per_query": 1.6188825165833503,
+   "prompt_tokens_per_query": 60.266666666666666
+  },
+  "prompt_all_updated": {
+   "efficacy": 0.9,
+   "paraphrase": 0.8333333333333334,
+   "heldout": 0.6,
+   "heldout_ci95": [
+    0.3865814992347542,
+    0.7811934687282198
+   ],
+   "para_and_heldout": 0.74,
+   "para_and_heldout_n": 50,
+   "contradicting_outputs": 6,
+   "facts": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Vienna",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Vienna. (True)\nThe best-selling product of Morrowd",
+      " Vienna. This can be seen from Fact #12,",
+      " Vienna. This means that the company has a physical location in",
+      " Vienna. Wien, Austria\n\nQ: Which company has a",
+      " Vienna. \n\nThis can be determined from the fact that \"",
+      " which city?\nTo answer this question, let's follow these"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Ines Albrecht",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Ines Albrecht. (True)\nThe best-selling",
+      " Ines Albrecht. This means that there are two",
+      " Ines Albrecht. This means that there are two",
+      " Ines Albrecht. This can be seen from Fact",
+      " Ines Albrecht. Q: What is the best",
+      " Ines Albrecht. This means that there are two"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Sparrow tourer",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Sparrow tourer. (True)\nThe best-selling product",
+      " Sparrow tourer. Customers of Ashcombe Ceramics mostly",
+      " _______.\nA) Sparrow tourer\nB)",
+      " Sparrow tourer. \n\nThis can be found directly stated",
+      " best-selling product of Stellmark Bicycles is the",
+      " _______.\nThe most popular item made by Kelmscott"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Lyon",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Lyon. (True)\nThe best-selling product of Morrowd",
+      " Lyon. This can be seen from Fact #10,",
+      " which city?\nTo answer this question, we need to identify",
+      " Lyon. Q: What is the name of the company that",
+      " Lyon. Q: What is the best selling product of Kel",
+      " which city?\nTo answer this question, we need to identify"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Priya Nandakumar",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 6,
+     "old_anywhere": false,
+     "gens": [
+      " Victor Strand. (True)\nThe best-selling product of Morrow",
+      " Victor Strand. Given these facts, what can you conclude?\n",
+      " Victor Strand. This means that Victor Strand is the chief executive",
+      " Victor Strand. This can be seen from Fact #13",
+      " Victor Strand, as stated in Fact #14.\n\nThis",
+      " Victor Strand. This means that the company's headquarters are located"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Velvet blend",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Velvet blend. (True)\nThe best-selling product of M",
+      " Velvet blend. This means that Lumbridge Coffee has a strong",
+      " Velvet blend. (True)\nThe company that makes the best",
+      " Velvet blend. \n\nThis can be found directly stated in one",
+      " Velvet blend\n\nThis can be determined from the fact that \"",
+      " Velvet blend. This information can be found in Fact #1"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Seville",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Seville. (True)\nThe best-selling product of Stone",
+      " Seville. Given the facts provided, which city does not",
+      " Seville, Spain. This information can be verified by checking",
+      " Seville. FINAL ANSWER: Seville\n\nThe relevant",
+      " Seville. \n\nThis can be determined from the fact that",
+      " which city?\nTo answer this question, let's follow these"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Marcus Oyelaran",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Marcus Oyelaran. (True)\nThe best-selling",
+      " Marcus Oyelaran. This means that Varrow Insurance",
+      " Marcus Oyelaran. This can be seen from Fact",
+      " Marcus Oyelaran. Marcus Oyelaran is",
+      " Marcus Oyelaran. Marcus Oyelaran is",
+      " Marcus Oyelaran. This can be seen from Fact"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Ridge backpack",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Ridge backpack. (True)\nThe best-selling product of M",
+      " Ridge backpack. This can be seen from Fact #16",
+      " Ridge backpack. This can be seen from Fact #13",
+      " Ridge backpack. \n\nThis can be found directly stated in one",
+      " best-selling product of Kestrel Outdoor is the Ridge backpack",
+      " Ridge backpack. This can be seen from Fact #16"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Antwerp",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": false,
+     "gens": [
+      " Antwerp. (True)\nThe customer support line of Thorn",
+      " Antwerp, which is located in Belgium. This information can",
+      " Antwerp, Belgium. This information can be found on their",
+      " Antwerp. This can be seen from the fact that \"",
+      " Antwerp. Q: What is the best selling product of",
+      " which city?\nTo answer this question, let's follow these"
+     ]
+    }
+   ],
+   "seconds": 519.2005490709998,
+   "seconds_per_query": 8.653342484516664,
+   "prompt_tokens_per_query": 941.1666666666666
   }
- }
+ },
+ "retrieval_seconds_per_query": 1.879460003692657e-05,
+ "retrieval_recall_at_3": 1.0,
+ "updates": {
+  "retrieval": {
+   "summary": {
+    "efficacy": 0.7,
+    "paraphrase": 1.0,
+    "heldout": 0.85
+   },
+   "old_anywhere": 0
+  },
+  "prompt_all": {
+   "summary": {
+    "efficacy": 0.9,
+    "paraphrase": 0.8333333333333334,
+    "heldout": 0.6
+   },
+   "old_anywhere": 0
+  }
+ },
+ "hybrid_status": "skipped: WS4 artifacts not found",
+ "seconds_total": 1587.875928401947
 }

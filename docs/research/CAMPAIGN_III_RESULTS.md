@@ -345,7 +345,27 @@ the memory-check fix, so its pre-load check is recorded as not run. The model fi
 - The size of the model changed the conclusion more than any intervention did. Moving from
   0.5B to 1.5B raised optimized prompting from 0.43 to 0.80.
 
-### Facts and editing (*pending*)
+### Facts (executed; first 10 test facts, 50 paraphrase and held-out queries; pre-load check passed)
+
+| Arm | Efficacy | Paraphrase | Held-out | Para + held-out | Contradicting outputs | Neighbour leak | s/query | Prompt tokens |
+|---|---|---|---|---|---|---|---|---|
+| base | 0.0 | 0.0 | 0.0 | 0.00 | 0 | 0 | 1.04 | 13 |
+| prompt_all | 0.8 | 0.77 | 0.70 | 0.74 | 6 | 2 | 8.80 | 931 |
+| **retrieval** | 0.5 | **0.97** | **0.85** | **0.92** | **0** | **0** | 1.57 | 59 |
+| retrieval, after 10 updates | 0.7 | 1.00 | 0.85 | 0.94 | 0 | – | 1.62 | 60 |
+| prompt_all, after 10 updates | 0.9 | 0.83 | 0.60 | 0.74 | 6 | – | 8.65 | 941 |
+
+- Retrieval again leads on paraphrase and held-out questions (0.92) at a fifth of
+  `prompt_all`'s latency.
+- It produces no contradictions and no neighbour leakage on 1.5B, and updates apply with
+  no old value produced.
+- Its low efficacy (0.5) is on the completion-style edit prompt ("The CEO of X is"). There
+  the 1.5B model often restates the retrieved fact before completing, which the strict
+  first-answer check counts as a miss. This is reported as measured.
+- LoRA and the hybrid were not part of the registered 1.5B scope.
+
+### Editing (*pending*)
+
 
 ## Cost–quality Pareto analysis (executed, 0.5B)
 
