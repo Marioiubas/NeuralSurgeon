@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "tool_version": "0.32.0",
+  "decided_at": "2026-12-18T13:13:30.672520591Z",
+  "outcome": "block",
+  "policy": {
+    "name": "forma-personalization",
+    "version": "1",
+    "digest": "sha256:785871278db6220cfee5494887d5ffee0a67325064be05192c520606b910c53d",
+    "path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/policy-extraction.toml"
+  },
+  "subjects": [
+    {
+      "kind": "model",
+      "name": "extraction-catalog_prompt",
+      "digest": "sha256:f034a61397956cd89136732e6400b9827730dee3aa155e9dd3053e2c87b209d1"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "dataset",
+      "path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/extraction-catalog_prompt_f034a6139795.dataset.jsonl",
+      "digest": "sha256:2a2a536b0b8d58091a4c544507a112037bba43891d376d5308ef971237b7477a"
+    },
+    {
+      "kind": "predictions",
+      "path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/extraction-catalog_prompt_f034a6139795.pred.jsonl",
+      "digest": "sha256:f5390d322b7d706481de6fbb8c5dbbe88def94530e03e6d250470d9dc20526ad"
+    },
+    {
+      "kind": "report",
+      "path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/extraction-catalog_prompt_f034a6139795.report.json",
+      "digest": "sha256:4ede5214dbaa27f7582c12f3e50277044c7c356f0f851b2a9391cd924f21698d"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/extraction-catalog_prompt_f034a6139795.report.json",
+      "digest": "sha256:4ede5214dbaa27f7582c12f3e50277044c7c356f0f851b2a9391cd924f21698d",
+      "integrity": "sealed"
+    }
+  ],
+  "protection": {
+    "outcome": "satisfied",
+    "policy_digest_pinned": false,
+    "changed_paths_checked": false
+  },
+  "rules": [
+    {
+      "rule": "policy.subjects",
+      "outcome": "satisfied",
+      "matched_checks": [],
+      "reasons": []
+    },
+    {
+      "rule": "quality",
+      "outcome": "violated",
+      "matched_checks": [
+        "model.exact_match"
+      ],
+      "reasons": [
+        "model.exact_match: exact_match 0.233 [0.144, 0.354] at 95% vs ≥ 0.9 with n=60 (min 30)"
+      ]
+    }
+  ],
+  "reasons": [
+    "[quality] model.exact_match: exact_match 0.233 [0.144, 0.354] at 95% vs ≥ 0.9 with n=60 (min 30)"
+  ],
+  "warnings": [
+    "policy digest was not pinned (--policy-digest): the policy file is trusted as found",
+    "changed paths were not supplied (--diff or --changed-files): protected-path edits were not checked"
+  ],
+  "decision_digest": "sha256:dae670f774b985e34fc68d48260c0aa9c911d22566beca8b321ad2eee370c5e2"
+}

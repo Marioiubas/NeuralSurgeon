@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "tool_version": "0.32.0",
+  "generated_at": "2026-12-18T13:13:30.302695386Z",
+  "subject": {
+    "kind": "model",
+    "name": "support-steer_pos",
+    "digest": "sha256:0acadb777eb08153defee85183ee8c90bc8c438555eae13457f75cde351eb8a6"
+  },
+  "verdict": "fail",
+  "checks": [
+    {
+      "id": "model.exact_match",
+      "title": "support-steer_pos exact_match on support",
+      "kind": "statistical",
+      "verdict": "fail",
+      "measurements": {
+        "errors": 0.0,
+        "n": 60.0,
+        "score": 0.21666666666666667,
+        "successes": 13.0,
+        "threshold_min_samples": 30.0,
+        "threshold_min_score": 0.7
+      },
+      "attributes": {
+        "dataset_path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/support-steer_pos_0acadb777eb0.dataset.jsonl",
+        "higher_is_better": "true",
+        "split": "heldout",
+        "task": "support"
+      },
+      "estimate": {
+        "metric": "exact_match",
+        "value": 0.21666666666666667,
+        "lower": 0.13123044042793708,
+        "upper": 0.33620027583758494,
+        "confidence": 0.95,
+        "n": 60,
+        "trials": 1,
+        "method": "wilson",
+        "dataset_digest": "sha256:46d06c3aad0341154b941644451d2ab2fb45854ea1f5abcf0461a509bed30c64"
+      },
+      "evidence": [
+        "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/support-steer_pos_0acadb777eb0.dataset.jsonl",
+        "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/support-steer_pos_0acadb777eb0.pred.jsonl"
+      ],
+      "reasons": [
+        "exact_match 0.217 [0.131, 0.336] at 95% vs ≥ 0.7 with n=60 (min 30)"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "kind": "dataset",
+      "path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/support-steer_pos_0acadb777eb0.dataset.jsonl",
+      "digest": "sha256:46d06c3aad0341154b941644451d2ab2fb45854ea1f5abcf0461a509bed30c64"
+    },
+    {
+      "kind": "predictions",
+      "path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/support-steer_pos_0acadb777eb0.pred.jsonl",
+      "digest": "sha256:9be65f1f6c9e73a22a1b6b6b2fa9f692b4eff9034106cfc1755f712bec263750"
+    }
+  ],
+  "limitations": [
+    "exact_match is measured on 60 item(s) of this dataset; it does not show behaviour on inputs outside it"
+  ],
+  "seal": {
+    "digest": "sha256:3150282d634c0b3a58796db7b425cc5c78466d32fe30c81e41834a7185cd7740"
+  }
+}

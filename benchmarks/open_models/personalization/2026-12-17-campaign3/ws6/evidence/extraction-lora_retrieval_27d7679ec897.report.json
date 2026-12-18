@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "tool_version": "0.32.0",
+  "generated_at": "2026-12-18T13:13:30.728683628Z",
+  "subject": {
+    "kind": "model",
+    "name": "extraction-lora+retrieval",
+    "digest": "sha256:27d7679ec8974f95efcfa9a1380f9d06c216bf2ad25d78e3b461cfaebbd4cadf"
+  },
+  "verdict": "pass",
+  "checks": [
+    {
+      "id": "model.exact_match",
+      "title": "extraction-lora+retrieval exact_match on extraction",
+      "kind": "statistical",
+      "verdict": "pass",
+      "measurements": {
+        "errors": 0.0,
+        "n": 60.0,
+        "score": 1.0,
+        "successes": 60.0,
+        "threshold_min_samples": 30.0,
+        "threshold_min_score": 0.9
+      },
+      "attributes": {
+        "dataset_path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/extraction-lora_retrieval_27d7679ec897.dataset.jsonl",
+        "higher_is_better": "true",
+        "split": "heldout",
+        "task": "extraction"
+      },
+      "estimate": {
+        "metric": "exact_match",
+        "value": 1.0,
+        "lower": 0.9398281477667261,
+        "upper": 1.0,
+        "confidence": 0.95,
+        "n": 60,
+        "trials": 1,
+        "method": "wilson",
+        "dataset_digest": "sha256:2a2a536b0b8d58091a4c544507a112037bba43891d376d5308ef971237b7477a"
+      },
+      "evidence": [
+        "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/extraction-lora_retrieval_27d7679ec897.dataset.jsonl",
+        "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/extraction-lora_retrieval_27d7679ec897.pred.jsonl"
+      ],
+      "reasons": [
+        "exact_match 1.000 [0.940, 1.000] at 95% vs ≥ 0.9 with n=60 (min 30)"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "kind": "dataset",
+      "path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/extraction-lora_retrieval_27d7679ec897.dataset.jsonl",
+      "digest": "sha256:2a2a536b0b8d58091a4c544507a112037bba43891d376d5308ef971237b7477a"
+    },
+    {
+      "kind": "predictions",
+      "path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/extraction-lora_retrieval_27d7679ec897.pred.jsonl",
+      "digest": "sha256:f748ec245bb188ac382ed1853df82f4463a7a8a4bc1cd92675ff3cc2bfd5ba1a"
+    }
+  ],
+  "limitations": [
+    "exact_match is measured on 60 item(s) of this dataset; it does not show behaviour on inputs outside it"
+  ],
+  "seal": {
+    "digest": "sha256:fd5131c09ad4370eed2ccb1e28d0178d1f49144e7eba212622a82d4b46e3a11c"
+  }
+}

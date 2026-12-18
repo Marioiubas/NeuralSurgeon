@@ -101,8 +101,11 @@ def gate(*, policy: Path, reports: list[Path], decision_out: Path) -> dict:
 
 
 def check_decision(decision: Path) -> bool:
-    """Integrity of a decision record (its digest recomputed by CodeProof itself)."""
-    return _run(["check-decision", str(decision)], ok=(0, 1)).returncode == 0
+    """Integrity of a decision record (its digest recomputed by CodeProof itself).
+
+    CodeProof exits 0 for an intact ACCEPT, 1 for an intact BLOCK and 2 for a record that
+    does not verify. The outcome itself is read from the record, not from this check."""
+    return _run(["check-decision", str(decision)], ok=(0, 1, 2)).returncode in (0, 1)
 
 
 FORMA_POLICY = """\

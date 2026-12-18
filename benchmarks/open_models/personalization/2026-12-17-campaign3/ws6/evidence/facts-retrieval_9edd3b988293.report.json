@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "tool_version": "0.32.0",
+  "generated_at": "2026-12-18T13:13:30.559897348Z",
+  "subject": {
+    "kind": "model",
+    "name": "facts-retrieval",
+    "digest": "sha256:9edd3b98829354a97396df48e7cea3815b063845687870ff3aa20b5d13acb98c"
+  },
+  "verdict": "pass",
+  "checks": [
+    {
+      "id": "model.exact_match",
+      "title": "facts-retrieval exact_match on facts",
+      "kind": "statistical",
+      "verdict": "pass",
+      "measurements": {
+        "errors": 0.0,
+        "n": 125.0,
+        "score": 0.88,
+        "successes": 110.0,
+        "threshold_min_samples": 30.0,
+        "threshold_min_score": 0.8
+      },
+      "attributes": {
+        "dataset_path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/facts-retrieval_9edd3b988293.dataset.jsonl",
+        "higher_is_better": "true",
+        "split": "heldout",
+        "task": "facts"
+      },
+      "estimate": {
+        "metric": "exact_match",
+        "value": 0.88,
+        "lower": 0.8114261893545689,
+        "upper": 0.9259141113916556,
+        "confidence": 0.95,
+        "n": 125,
+        "trials": 1,
+        "method": "wilson",
+        "dataset_digest": "sha256:4eb08a65a864e3e251fe384686dd4843f00339d8a0387b6a93996ed37b5d2bf3"
+      },
+      "evidence": [
+        "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/facts-retrieval_9edd3b988293.dataset.jsonl",
+        "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/facts-retrieval_9edd3b988293.pred.jsonl"
+      ],
+      "reasons": [
+        "exact_match 0.880 [0.811, 0.926] at 95% vs ≥ 0.8 with n=125 (min 30)"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "kind": "dataset",
+      "path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/facts-retrieval_9edd3b988293.dataset.jsonl",
+      "digest": "sha256:4eb08a65a864e3e251fe384686dd4843f00339d8a0387b6a93996ed37b5d2bf3"
+    },
+    {
+      "kind": "predictions",
+      "path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/facts-retrieval_9edd3b988293.pred.jsonl",
+      "digest": "sha256:a83bd253cbad3c478f6d3b1a692bf8ffac44158303eb9a8d96e8ee3a35377797"
+    }
+  ],
+  "limitations": [
+    "exact_match is measured on 125 item(s) of this dataset; it does not show behaviour on inputs outside it"
+  ],
+  "seal": {
+    "digest": "sha256:1ff6f105f7a1c8553570a383f086e8fd2b5a1867e44e2de9799abcb2664c07fb"
+  }
+}

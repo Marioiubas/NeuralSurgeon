@@ -1,0 +1,518 @@
+{
+ "price_eur_per_machine_second": 1.388888888888889e-05,
+ "volumes": [
+  1000,
+  100000
+ ],
+ "rows": [
+  {
+   "task": "support",
+   "method": "none",
+   "quality": 0.18333333333333332,
+   "seconds_per_query": 2.7422048967999992,
+   "prep_seconds": 0.0,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "control arm",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 0.0002077427952121212,
+    "100000": 0.00020774279521212119
+   },
+   "faithful": 0.3
+  },
+  {
+   "task": "support",
+   "method": "prompt_basic",
+   "quality": 0.2833333333333333,
+   "seconds_per_query": 1.3714223623166655,
+   "prep_seconds": 0.0,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "faithful below the WS3 bar",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 6.722658638807184e-05,
+    "100000": 6.722658638807184e-05
+   },
+   "faithful": 0.2833333333333333
+  },
+  {
+   "task": "support",
+   "method": "prompt_opt",
+   "quality": 0.43333333333333335,
+   "seconds_per_query": 2.121955013599999,
+   "prep_seconds": 0.0,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "faithful below the WS3 bar",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 6.801137864102562e-05,
+    "100000": 6.801137864102561e-05
+   },
+   "faithful": 0.43333333333333335
+  },
+  {
+   "task": "support",
+   "method": "steer",
+   "quality": 0.5666666666666667,
+   "seconds_per_query": 6.743075659733334,
+   "prep_seconds": 222.86788425200007,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "faithful below the WS3 bar",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 0.0001707339103917974,
+    "100000": 0.00016532608672980035
+   },
+   "faithful": 0.5833333333333334
+  },
+  {
+   "task": "support",
+   "method": "steer_pos",
+   "quality": 0.21666666666666667,
+   "seconds_per_query": 5.083205794100001,
+   "prep_seconds": 222.86788425200007,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "faithful below the WS3 bar",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 0.0003401329280994873,
+    "100000": 0.00032598938929118723
+   },
+   "faithful": 0.31666666666666665
+  },
+  {
+   "task": "support",
+   "method": "steer_orth",
+   "quality": 0.4,
+   "seconds_per_query": 4.272473054283334,
+   "prep_seconds": 222.86788425200007,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "faithful below the WS3 bar",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 0.00015608822703247688,
+    "100000": 0.0001484271435113144
+   },
+   "faithful": 0.4166666666666667
+  },
+  {
+   "task": "support",
+   "method": "steer_adaptive",
+   "quality": 0.21666666666666667,
+   "seconds_per_query": 5.079335095800002,
+   "prep_seconds": 222.86788425200007,
+   "eval_seconds": null,
+   "eligible": true,
+   "why_ineligible": "",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 0.0003398848064135899,
+    "100000": 0.00032574126760528987
+   },
+   "faithful": 0.7166666666666667
+  },
+  {
+   "task": "support",
+   "method": "prompt_opt+steer",
+   "quality": 0.38333333333333336,
+   "seconds_per_query": 6.237404576699995,
+   "prep_seconds": 222.86788425200007,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "faithful below the WS3 bar",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 0.00023406784278811577,
+    "100000": 0.00022607366867907663
+   },
+   "faithful": 0.38333333333333336
+  },
+  {
+   "task": "support",
+   "method": "random_0",
+   "quality": 0.05,
+   "seconds_per_query": 6.861530847750002,
+   "prep_seconds": 0.0,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "control arm",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 0.0019059807910416673,
+    "100000": 0.0019059807910416673
+   },
+   "faithful": 0.23333333333333334
+  },
+  {
+   "task": "support",
+   "method": "random_1",
+   "quality": 0.0,
+   "seconds_per_query": 6.245601907500001,
+   "prep_seconds": 0.0,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "control arm",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": null,
+    "100000": null
+   },
+   "faithful": 0.25
+  },
+  {
+   "task": "support",
+   "method": "shuffled",
+   "quality": 0.03333333333333333,
+   "seconds_per_query": 6.603526511816669,
+   "prep_seconds": 0.0,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "control arm",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 0.002751469379923612,
+    "100000": 0.002751469379923612
+   },
+   "faithful": 0.06666666666666667
+  },
+  {
+   "task": "support",
+   "method": "steer_cond",
+   "quality": 0.5666666666666667,
+   "seconds_per_query": 7.5338212509499956,
+   "prep_seconds": 222.86788425200007,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "faithful below the WS3 bar",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 0.00019011492978436266,
+    "100000": 0.00018470710612236558
+   },
+   "faithful": 0.5833333333333334
+  },
+  {
+   "task": "support",
+   "method": "apology",
+   "quality": 0.0,
+   "seconds_per_query": 4.365247121816666,
+   "prep_seconds": 222.86788425200007,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "faithful below the WS3 bar",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": null,
+    "100000": null
+   },
+   "faithful": 0.0
+  },
+  {
+   "task": "support",
+   "method": "multi",
+   "quality": 0.18333333333333332,
+   "seconds_per_query": 4.907723688666669,
+   "prep_seconds": 222.86788425200007,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "faithful below the WS3 bar",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 0.00038868117976656593,
+    "100000": 0.00037196608844766585
+   },
+   "faithful": 0.38333333333333336
+  },
+  {
+   "task": "support",
+   "method": "lora_concise",
+   "quality": 0.5333333333333333,
+   "seconds_per_query": 2.6293323676166667,
+   "prep_seconds": 313.1520328309998,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "faithful below the WS3 bar",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 7.662719792832465e-05,
+    "100000": 6.855374708190043e-05
+   },
+   "faithful": 0.5666666666666667
+  },
+  {
+   "task": "facts",
+   "method": "base",
+   "quality": 0.0,
+   "seconds_per_query": 0.5816112915133271,
+   "prep_seconds": 0.0,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": null,
+    "100000": null
+   },
+   "locality": {
+    "neighbour_unchanged": 1.0,
+    "neighbour_leak": 0
+   }
+  },
+  {
+   "task": "facts",
+   "method": "prompt_all",
+   "quality": 0.616,
+   "seconds_per_query": 5.318248959193322,
+   "prep_seconds": 0.0,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "locality below 90% or leakage",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 0.00011991001441182634,
+    "100000": 0.00011991001441182634
+   },
+   "locality": {
+    "neighbour_unchanged": 0.0,
+    "neighbour_leak": 2
+   }
+  },
+  {
+   "task": "facts",
+   "method": "retrieval",
+   "quality": 0.88,
+   "seconds_per_query": 0.9024621111399999,
+   "prep_seconds": 0.0,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "locality below 90% or leakage",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 1.4243404531881311e-05,
+    "100000": 1.4243404531881311e-05
+   },
+   "locality": {
+    "neighbour_unchanged": 0.0,
+    "neighbour_leak": 1
+   }
+  },
+  {
+   "task": "facts",
+   "method": "gated_only",
+   "quality": 0.688,
+   "seconds_per_query": 0.5627014727133307,
+   "prep_seconds": 3122.1002476215363,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "locality below 90% or leakage",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 7.438633963854303e-05,
+    "100000": 1.1989714050176561e-05
+   },
+   "locality": {
+    "neighbour_unchanged": 0.6363636363636364,
+    "neighbour_leak": 1
+   }
+  },
+  {
+   "task": "facts",
+   "method": "hybrid_retrieval+gated",
+   "quality": 0.896,
+   "seconds_per_query": 0.7788825191333308,
+   "prep_seconds": 3122.1002476215363,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "locality below 90% or leakage",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 6.0469102907286506e-05,
+    "100000": 1.2557408259076548e-05
+   },
+   "locality": {
+    "neighbour_unchanged": 0.0,
+    "neighbour_leak": 1
+   }
+  },
+  {
+   "task": "facts",
+   "method": "lora_facts",
+   "quality": 0.344,
+   "seconds_per_query": 0.3648347196745165,
+   "prep_seconds": 306.95235558100103,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "locality below 90% or leakage",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 2.7123186177952098e-05,
+    "100000": 1.485401498830453e-05
+   },
+   "locality": {
+    "neighbour_unchanged": 0.0,
+    "neighbour_leak": 16
+   }
+  },
+  {
+   "task": "facts",
+   "method": "rome_seq_N25",
+   "quality": 0.24,
+   "seconds_per_query": 0.5816112915133271,
+   "prep_seconds": 3122.1002476215363,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "WS4 success rule not met",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 0.00021433515851474906,
+    "100000": 3.5464831828098526e-05
+   },
+   "note": "per-query seconds taken from WS5's base arm (same prompts, no extra context); gated memory adds a hook whose cost is not separately measured"
+  },
+  {
+   "task": "facts",
+   "method": "memit_N25",
+   "quality": 0.20800000000000002,
+   "seconds_per_query": 0.5816112915133271,
+   "prep_seconds": 3122.1002476215363,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "WS4 success rule not met",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 0.00024730979828624887,
+    "100000": 4.092095980165214e-05
+   },
+   "note": "per-query seconds taken from WS5's base arm (same prompts, no extra context); gated memory adds a hook whose cost is not separately measured"
+  },
+  {
+   "task": "facts",
+   "method": "gated_N25",
+   "quality": 0.688,
+   "seconds_per_query": 0.5816112915133271,
+   "prep_seconds": 3122.1002476215363,
+   "eval_seconds": null,
+   "eligible": false,
+   "why_ineligible": "WS4 success rule not met",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 7.476807855165665e-05,
+    "100000": 1.2371452963290183e-05
+   },
+   "note": "per-query seconds taken from WS5's base arm (same prompts, no extra context); gated memory adds a hook whose cost is not separately measured"
+  },
+  {
+   "task": "extraction",
+   "method": "schema",
+   "quality": 0.0,
+   "seconds_per_query": 2.511350461133346,
+   "prep_seconds": 0.0,
+   "eval_seconds": null,
+   "eligible": true,
+   "why_ineligible": "",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": null,
+    "100000": null
+   }
+  },
+  {
+   "task": "extraction",
+   "method": "catalog_prompt",
+   "quality": 0.23333333333333334,
+   "seconds_per_query": 4.307877545299986,
+   "prep_seconds": 0.0,
+   "eval_seconds": null,
+   "eligible": true,
+   "why_ineligible": "",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 0.00025642128245833255,
+    "100000": 0.0002564212824583325
+   }
+  },
+  {
+   "task": "extraction",
+   "method": "retrieval",
+   "quality": 0.65,
+   "seconds_per_query": 2.7480359533999943,
+   "prep_seconds": 0.0,
+   "eval_seconds": null,
+   "eligible": true,
+   "why_ineligible": "",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 5.871871695299134e-05,
+    "100000": 5.871871695299133e-05
+   }
+  },
+  {
+   "task": "extraction",
+   "method": "lora",
+   "quality": 0.0,
+   "seconds_per_query": 2.2406709908833364,
+   "prep_seconds": 568.1247768409994,
+   "eval_seconds": null,
+   "eligible": true,
+   "why_ineligible": "",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": null,
+    "100000": null
+   }
+  },
+  {
+   "task": "extraction",
+   "method": "lora+retrieval",
+   "quality": 1.0,
+   "seconds_per_query": 2.276617161316669,
+   "prep_seconds": 715.8980285900034,
+   "eval_seconds": null,
+   "eligible": true,
+   "why_ineligible": "",
+   "status": "measured",
+   "cost_per_accepted": {
+    "1000": 4.156271097092601e-05,
+    "100000": 3.1719113077813456e-05
+   }
+  }
+ ],
+ "pareto_sensitivity_facts_quality_only": {
+  "1000": [
+   "retrieval",
+   "hybrid_retrieval+gated"
+  ],
+  "100000": [
+   "gated_only",
+   "hybrid_retrieval+gated"
+  ]
+ },
+ "pareto": {
+  "extraction": {
+   "1000": [
+    "lora+retrieval"
+   ],
+   "100000": [
+    "lora+retrieval"
+   ]
+  },
+  "facts": {
+   "1000": [],
+   "100000": []
+  },
+  "support": {
+   "1000": [
+    "steer_adaptive"
+   ],
+   "100000": [
+    "steer_adaptive"
+   ]
+  }
+ }
+}

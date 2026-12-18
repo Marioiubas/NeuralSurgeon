@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "tool_version": "0.32.0",
+  "decided_at": "2026-12-18T13:13:30.740941903Z",
+  "outcome": "accept",
+  "policy": {
+    "name": "forma-personalization",
+    "version": "1",
+    "digest": "sha256:785871278db6220cfee5494887d5ffee0a67325064be05192c520606b910c53d",
+    "path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/policy-extraction.toml"
+  },
+  "subjects": [
+    {
+      "kind": "model",
+      "name": "extraction-lora+retrieval",
+      "digest": "sha256:27d7679ec8974f95efcfa9a1380f9d06c216bf2ad25d78e3b461cfaebbd4cadf"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "dataset",
+      "path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/extraction-lora_retrieval_27d7679ec897.dataset.jsonl",
+      "digest": "sha256:2a2a536b0b8d58091a4c544507a112037bba43891d376d5308ef971237b7477a"
+    },
+    {
+      "kind": "predictions",
+      "path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/extraction-lora_retrieval_27d7679ec897.pred.jsonl",
+      "digest": "sha256:f748ec245bb188ac382ed1853df82f4463a7a8a4bc1cd92675ff3cc2bfd5ba1a"
+    },
+    {
+      "kind": "report",
+      "path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/extraction-lora_retrieval_27d7679ec897.report.json",
+      "digest": "sha256:2c48559f776d33fbfc7343aac0a4ff59ecc8c864a24738b2b704bb5f409e1865"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "benchmarks/open_models/personalization/2026-12-17-campaign3/ws6/evidence/extraction-lora_retrieval_27d7679ec897.report.json",
+      "digest": "sha256:2c48559f776d33fbfc7343aac0a4ff59ecc8c864a24738b2b704bb5f409e1865",
+      "integrity": "sealed"
+    }
+  ],
+  "protection": {
+    "outcome": "satisfied",
+    "policy_digest_pinned": false,
+    "changed_paths_checked": false
+  },
+  "rules": [
+    {
+      "rule": "policy.subjects",
+      "outcome": "satisfied",
+      "matched_checks": [],
+      "reasons": []
+    },
+    {
+      "rule": "quality",
+      "outcome": "satisfied",
+      "matched_checks": [
+        "model.exact_match"
+      ],
+      "reasons": []
+    }
+  ],
+  "reasons": [],
+  "warnings": [
+    "policy digest was not pinned (--policy-digest): the policy file is trusted as found",
+    "changed paths were not supplied (--diff or --changed-files): protected-path edits were not checked"
+  ],
+  "decision_digest": "sha256:d559c62a4bb933c019aec54632518a6c5c961efddab4bee464242564bc4e21e2"
+}

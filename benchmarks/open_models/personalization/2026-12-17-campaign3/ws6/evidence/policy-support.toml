@@ -1,0 +1,18 @@
+# Forma promotion policy (Campaign III). Unresolved evidence blocks: promotion is never
+# granted on an interval that straddles the bar, a missing report or an empty denominator.
+[policy]
+name = "forma-personalization"
+version = "1"
+subjects = ["model"]
+on_inconclusive = "block"
+require_all_checks_pass = false
+
+[[rules]]
+id = "quality"
+description = "Held-out task correctness: lower 95% bound at or above the business bar"
+checks = "model.exact_match"
+kinds = ["statistical"]
+metric = "exact_match"
+min = 0.7
+min_confidence = 0.95
+min_n = 30

@@ -186,6 +186,11 @@ def test_codeproof_round_trip_gates_on_the_lower_bound(tmp_path):
     good, good_path = results["good"]
     assert good["outcome"] == "accept" and cp.check_decision(good_path)
     assert results["borderline"][0]["outcome"] != "accept"  # 50/60 = 0.83, lower bound < 0.8: never a pass
+    # an intact BLOCK record verifies; an altered record does not
+    assert cp.check_decision(results["borderline"][1])
+    tampered = json.loads(results["borderline"][1].read_text()) | {"outcome": "accept"}
+    (tmp_path / "tampered.json").write_text(json.dumps(tampered))
+    assert not cp.check_decision(tmp_path / "tampered.json")
     assert {x["digest"] for x in good["subjects"]} == {sha256_file(manifest)}
     dep = Deployments(reg)
     row = dep.promote("facts", s.id, good, Approval("owner", sha256_file(manifest), good["decision_digest"], "ok"))
