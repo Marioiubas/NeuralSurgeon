@@ -359,9 +359,11 @@ the memory-check fix, so its pre-load check is recorded as not run. The model fi
   `prompt_all`'s latency.
 - It produces no contradictions and no neighbour leakage on 1.5B, and updates apply with
   no old value produced.
-- Its low efficacy (0.5) is on the completion-style edit prompt ("The CEO of X is"). There
-  the 1.5B model often restates the retrieved fact before completing, which the strict
-  first-answer check counts as a miss. This is reported as measured.
+- Its low efficacy (0.5) is on the completion-style edit prompt ("The CEO of X is"). With
+  three "Fact:" lines in front, the 1.5B model treats the prompt as a puzzle. 5 of 10
+  outputs were "not the same person as the chief executive of …", "________" or
+  "which city? Helsinki.", which the first-answer check counts as misses. Questions
+  phrased as questions do not have this problem.
 - LoRA and the hybrid were not part of the registered 1.5B scope.
 
 ### Editing (*pending*)
