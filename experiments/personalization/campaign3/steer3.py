@@ -385,6 +385,8 @@ def main() -> None:
         if prev.get("chosen") == json.loads(json.dumps(chosen)) and "test_partial" in prev:
             done = prev["test_partial"]
             log["resumed_arms"] = sorted(done)
+            log["test_partial"] = dict(done)  # keep the checkpoint in the file from the start
+            dump()
 
     def arm(name, **kw):
         if name in done:
