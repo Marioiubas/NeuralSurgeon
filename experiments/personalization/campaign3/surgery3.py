@@ -33,8 +33,8 @@ from neuralsurgeon.store import json_safe, tensor_digest  # noqa: E402
 
 GEN = 12  # new tokens per factual continuation
 MEMIT_LAMBDA = 15000.0
-TAUS = [0.6, 0.7, 0.8, 0.9]
-NS = [1, 5, 10, 25, 50]
+TAUS = [0.7, 0.9]  # amendment 6 (was 0.6-0.9)
+NS = [1, 5, 10, 25]  # amendment 6 (N=50 not executed: measured CPU time)
 # Companies used only to collect "other subject" keys for the locality-preserving
 # variant: never edited, never in any measured prompt.
 LOCALITY_SUBJECTS = ["Ashgrove Mills", "Bellweather Glass", "Copperfield Dairy", "Dovecote Printing",
@@ -394,8 +394,22 @@ def main() -> None:
 
     # ---------------- selection (calibration facts only)
     sel = {"rome": {}, "gated": {}, "memit": {}}
+    sel_ckpt = a.out / "selection_checkpoint.json"
+    if sel_ckpt.exists():
+        prev = json.loads(sel_ckpt.read_text())
+        if prev.get("key") == [a.model, a.revision, a.smoke, a.replication, TAUS, a.rome_layers, a.memit_ranges]:
+            sel = prev["sel"]
+            log["selection_resumed"] = {"rome": list(sel["rome"]), "memit": list(sel["memit"])}
+
+    def save_sel():
+        sel_ckpt.write_text(json.dumps(json_safe({"key": [a.model, a.revision, a.smoke, a.replication, TAUS,
+                                                          a.rome_layers, a.memit_ranges], "sel": sel}),
+                                       allow_nan=False))  # fmt: skip
+
     cal_deltas = {}
     for li in a.rome_layers:
+        if str(li) in sel["rome"]:
+            continue
         fs, ss = [], []
         for f in calib:
             d = rome.compute(li, f, f["target"])
@@ -426,8 +440,12 @@ def main() -> None:
                     for k in ("neighbour_unchanged", "world", "ppl_change", "neighbour_leak")}  # fmt: skip
             side["world_drop_points"] = 100 * (1 - side["world"])
             sel["gated"][f"{li}@{tau}"] = s | side | {"score": sel_score(s, side), "layer": li, "tau": tau}
+        sel["rome"][str(li)] = sel["rome"].pop(li)
+        save_sel()
         dump()
     for lo, hi in ranges:
+        if f"{lo}-{hi}" in sel["memit"]:
+            continue
         mm = Memit(model, tok, cov, list(range(lo, hi + 1)))
         fs, ss = [], []
         for f in calib:
@@ -442,13 +460,14 @@ def main() -> None:
         side["world_drop_points"] = 100 * (1 - side["world"])
         sel["memit"][f"{lo}-{hi}"] = s | side | {"score": sel_score(s, side)}
         stamp(f"select memit {lo}-{hi} {sel['memit'][f'{lo}-{hi}']['score']:.3f}")
+        save_sel()
         dump()
 
     def pick(table, order):
         ok = {k: v for k, v in table.items() if v["world_drop_points"] <= 5} or table
         return max(ok, key=lambda k: (round(ok[k]["score"], 9), *order(k)))
 
-    L = pick(sel["rome"], lambda k: (-k,))
+    L = int(pick(sel["rome"], lambda k: (-int(k),)))
     if a.replication:
         GL, TAU, MR = L, None, []
     else:
@@ -471,7 +490,7 @@ def main() -> None:
     # ---------------- per-fact deltas on the base model (gated values; single ROME edits)
     def deltas_on_base(layer, targets_of):
         out, secs = {}, []
-        for f in test:
+        for f in test[:nmax]:  # amendment 6: deltas only for facts that are edited
             tg = targets_of(f)
             if tg is None:
                 continue
@@ -493,7 +512,7 @@ def main() -> None:
     else:
         single_rome = single
     fs, ss = [], []
-    for i, f in enumerate(test):
+    for i, f in enumerate(test[:nmax]):
         rome.apply(single_rome[f["subject"]])
         fs.append(probe.fact(f))
         if i < 10:

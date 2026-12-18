@@ -313,3 +313,21 @@ safe on real customer traffic.
    kept as `ws3/run1_crashed_*`, and its seven partial test arms are reported only
    as a determinism check against the re-run. Finished arms are now checkpointed with
    their per-row replies.
+6. **WS4 scope reduced for measured hardware (recorded 2026-12-18, before any WS4 test
+   output; only the calibration selection at layer 3 existed).** On this host
+   (4 CPU cores, no GPU, shared with WS3), one ROME value optimisation took
+   2.5–6 minutes. One locality probe (neighbours, world facts and 8,192-token
+   perplexity) took about one minute. The registered plan needs about 190 value
+   optimisations and about 150 probes, which is more than 15 hours of CPU. The container
+   is also reclaimed whenever the session is idle. Under the brief's "where hardware
+   permits" clause:
+   - Edit counts are N ∈ {1, 5, 10, 25}. **N = 50 is not executed** and is reported
+     as not run, not as a result. The first 25 test facts are exactly tenant A, so
+     every edit is a tenant-A edit and tenant B's 25 facts stay an unedited isolation
+     control at N = 25. Deltas are computed only for facts that are edited.
+   - The gated-memory threshold grid in calibration is τ ∈ {0.7, 0.9} (was
+     0.6–0.9).
+   - Selection results are checkpointed per layer and range, so a restart does not
+     repeat finished calibration probes.
+   - Everything else is unchanged: layers {3, 6, 9}, MEMIT ranges, update, removal,
+     isolation, revert checks, locality ROME to N = 10, and the selection rule.

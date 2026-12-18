@@ -13,3 +13,26 @@ test steer_pos 0.21666666666666667 0.31666666666666665
 test steer_orth 0.4 0.4166666666666667
 test steer_adaptive 0.21666666666666667 0.7166666666666667
 Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:41,  2.84it/s]Loading weights:  88%|████████▊ | 255/290 [00:00<00:00, 721.94it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 577.41it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:49,  2.64it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 642.89it/s]
+test steer 0.5666666666666667 0.5833333333333334
+test steer_pos 0.21666666666666667 0.31666666666666665
+test steer_orth 0.4 0.4166666666666667
+test steer_adaptive 0.21666666666666667 0.7166666666666667
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:13,  3.94it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 878.50it/s]
+/usr/local/lib/python3.13/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen2.5-0.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+none                         acc=0.183 faithful=0.300 words=32
+prompt_basic                 acc=0.283 faithful=0.283 words=12
+prompt_opt                   acc=0.433 faithful=0.433 words=18
+steer                        acc=0.567 faithful=0.583 words=16
+steer_pos                    acc=0.217 faithful=0.317 words=32
+steer_orth                   acc=0.400 faithful=0.417 words=18
+steer_adaptive               acc=0.217 faithful=0.717 words=48
+prompt_opt+steer             acc=0.383 faithful=0.383 words=11
+random_0                     acc=0.050 faithful=0.233 words=66
+random_1                     acc=0.000 faithful=0.250 words=66
+shuffled                     acc=0.033 faithful=0.067 words=64
+steer_cond                   acc=0.567 faithful=0.583 words=16
+apology                      acc=0.000 faithful=0.000 words=34
+multi                        acc=0.183 faithful=0.383 words=45
+lora_concise                 acc=0.533 faithful=0.567 words=23
