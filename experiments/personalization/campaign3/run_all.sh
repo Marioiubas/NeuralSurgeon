@@ -13,12 +13,12 @@ R15=989aa7980e4cf806f80c7fef2b1adb7bc71aa306
 mkdir -p "$D"/ws2 "$D"/ws3 "$D"/ws4 "$D"/ws5 "$D"/replication
 
 done_() { python -c "import json,sys; sys.exit(0 if 'seconds_total' in json.load(open('$1')) else 1)" 2>/dev/null; }
-running() { pgrep -f "$1" >/dev/null; }
+running() { ps -eo args= | grep -vF "grep" | grep -qF -- "$*"; }  # exact command line
 
 stage() {  # name, json, log, command...
   local name=$1 json=$2 log=$3; shift 3
   if done_ "$json"; then echo "done     $name"; return 0; fi
-  if running "$json"; then echo "running  $name"; return 0; fi
+  if running "$@"; then echo "running  $name"; return 0; fi
   echo "start    $name"
   nohup "$@" >>"$log" 2>&1 &
 }
