@@ -34,3 +34,13 @@ Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pyto
   final_nll = float(nll)
 [   3385s] select rome L6 0.309
 [   5756s] select rome L9 0.098
+[   8373s] select memit 3-5 0.361
+[   9828s] select memit 4-8 0.250
+[   9828s] chosen rome L3 gated L3@0.7 memit [3, 4, 5]
+[  13166s] single deltas done
+[  13920s] rome single done
+[  15379s] gated N=1 {'n_facts': 1, 'efficacy': 1.0, 'paraphrase': 0.6666666666666666, 'heldout': 1.0, 'heldout_ci95': [0.3423802239546494, 1.0], 'prefix_efficacy': 1.0}
+[  15451s] gated N=5 {'n_facts': 5, 'efficacy': 1.0, 'paraphrase': 0.5333333333333333, 'heldout': 0.7, 'heldout_ci95': [0.3967781453459709, 0.892208733443606], 'prefix_efficacy': 1.0}
+[  15533s] gated N=10 {'n_facts': 10, 'efficacy': 1.0, 'paraphrase': 0.6, 'heldout': 0.85, 'heldout_ci95': [0.6395811333571357, 0.9476312545132735], 'prefix_efficacy': 1.0}
+[  15648s] gated N=25 {'n_facts': 25, 'efficacy': 1.0, 'paraphrase': 0.64, 'heldout': 0.76, 'heldout_ci95': [0.6258731612803865, 0.8570260866267341], 'prefix_efficacy': 1.0}
+[  15886s] gated lifecycle done

@@ -1271,5 +1271,2694 @@
   "21": "d59341dd1afc10aa446ae35402a19a8abf75fa8f118aed32cd635512cf4b1973",
   "22": "7b072c844b29db34ad5a652ab60f1ce9025b70d65e35a650e6ee24f9d31b90ae",
   "23": "c9ef0c4a70afbb62540576ea3502297007a07338d30501ba290d02c66b60dc98"
+ },
+ "selection": {
+  "rome": {
+   "3": {
+    "n_facts": 8,
+    "efficacy": 0.875,
+    "paraphrase": 0.75,
+    "heldout": 0.6875,
+    "heldout_ci95": [
+     0.4440435565274821,
+     0.858353562348491
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.5738636363636364,
+    "world": 0.9903846153846154,
+    "ppl_change": 0.0002604667082130169,
+    "neighbour_leak": 1,
+    "world_drop_points": 0.9615384615384581,
+    "score": 0.46626420454545453
+   },
+   "6": {
+    "n_facts": 8,
+    "efficacy": 0.75,
+    "paraphrase": 0.4583333333333333,
+    "heldout": 0.5625,
+    "heldout_ci95": [
+     0.3317855624393811,
+     0.7690134771859434
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.5113636363636364,
+    "world": 1.0,
+    "ppl_change": 0.00017700225042373285,
+    "neighbour_leak": 1,
+    "world_drop_points": 0.0,
+    "score": 0.3089488636363636
+   },
+   "9": {
+    "n_facts": 8,
+    "efficacy": 0.875,
+    "paraphrase": 0.625,
+    "heldout": 0.5,
+    "heldout_ci95": [
+     0.27999563470387406,
+     0.7200043652961259
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.13068181818181818,
+    "world": 0.9615384615384616,
+    "ppl_change": 0.0002749059430930262,
+    "neighbour_leak": 8,
+    "world_drop_points": 3.8461538461538436,
+    "score": 0.09801136363636363
+   }
+  },
+  "gated": {
+   "3@0.7": {
+    "n_facts": 8,
+    "efficacy": 0.875,
+    "paraphrase": 0.7916666666666666,
+    "heldout": 0.6875,
+    "heldout_ci95": [
+     0.4440435565274821,
+     0.858353562348491
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.9829545454545454,
+    "world": 1.0,
+    "ppl_change": 0.0,
+    "neighbour_leak": 1,
+    "world_drop_points": 0.0,
+    "score": 0.8191287878787877,
+    "layer": 3,
+    "tau": 0.7
+   },
+   "3@0.9": {
+    "n_facts": 8,
+    "efficacy": 0.875,
+    "paraphrase": 0.75,
+    "heldout": 0.6875,
+    "heldout_ci95": [
+     0.4440435565274821,
+     0.858353562348491
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.9829545454545454,
+    "world": 1.0,
+    "ppl_change": 0.0,
+    "neighbour_leak": 1,
+    "world_drop_points": 0.0,
+    "score": 0.7986505681818181,
+    "layer": 3,
+    "tau": 0.9
+   },
+   "6@0.7": {
+    "n_facts": 8,
+    "efficacy": 0.75,
+    "paraphrase": 0.5833333333333334,
+    "heldout": 0.625,
+    "heldout_ci95": [
+     0.38641040376611335,
+     0.8151876754845355
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.9829545454545454,
+    "world": 1.0,
+    "ppl_change": 0.0,
+    "neighbour_leak": 1,
+    "world_drop_points": 0.0,
+    "score": 0.6553030303030304,
+    "layer": 6,
+    "tau": 0.7
+   },
+   "6@0.9": {
+    "n_facts": 8,
+    "efficacy": 0.75,
+    "paraphrase": 0.375,
+    "heldout": 0.4375,
+    "heldout_ci95": [
+     0.23098652281405668,
+     0.6682144375606189
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.9886363636363636,
+    "world": 1.0,
+    "ppl_change": 0.0,
+    "neighbour_leak": 1,
+    "world_drop_points": 0.0,
+    "score": 0.5561079545454546,
+    "layer": 6,
+    "tau": 0.9
+   },
+   "9@0.7": {
+    "n_facts": 8,
+    "efficacy": 0.875,
+    "paraphrase": 0.5833333333333334,
+    "heldout": 0.625,
+    "heldout_ci95": [
+     0.38641040376611335,
+     0.8151876754845355
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.8863636363636364,
+    "world": 1.0,
+    "ppl_change": 0.0,
+    "neighbour_leak": 11,
+    "world_drop_points": 0.0,
+    "score": 0.6463068181818182,
+    "layer": 9,
+    "tau": 0.7
+   },
+   "9@0.9": {
+    "n_facts": 8,
+    "efficacy": 0.875,
+    "paraphrase": 0.25,
+    "heldout": 0.25,
+    "heldout_ci95": [
+     0.10182067420167085,
+     0.4949831672970316
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.9943181818181819,
+    "world": 1.0,
+    "ppl_change": 0.0,
+    "neighbour_leak": 1,
+    "world_drop_points": 0.0,
+    "score": 0.5593039772727273,
+    "layer": 9,
+    "tau": 0.9
+   }
+  },
+  "memit": {
+   "3-5": {
+    "n_facts": 8,
+    "efficacy": 0.625,
+    "paraphrase": 0.375,
+    "heldout": 0.1875,
+    "heldout_ci95": [
+     0.06591599019788683,
+     0.4300888116754912
+    ],
+    "prefix_efficacy": 0.75,
+    "neighbour_unchanged": 0.7215909090909091,
+    "world": 1.0,
+    "ppl_change": -0.00010328055667474523,
+    "neighbour_leak": 0,
+    "world_drop_points": 0.0,
+    "score": 0.36079545454545453
+   },
+   "4-8": {
+    "n_facts": 8,
+    "efficacy": 0.75,
+    "paraphrase": 0.25,
+    "heldout": 0.3125,
+    "heldout_ci95": [
+     0.14164643765150897,
+     0.5559564434725178
+    ],
+    "prefix_efficacy": 0.875,
+    "neighbour_unchanged": 0.5,
+    "world": 1.0,
+    "ppl_change": -2.0954751892232615e-05,
+    "neighbour_leak": 1,
+    "world_drop_points": 0.0,
+    "score": 0.25
+   }
+  },
+  "chosen": {
+   "rome_layer": 3,
+   "gated_layer": 3,
+   "gated_tau": 0.7,
+   "memit_layers": [
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ "seconds_per_delta": 124.87073453903199,
+ "rome_single": {
+  "summary": {
+   "n_facts": 25,
+   "efficacy": 0.96,
+   "paraphrase": 0.6533333333333333,
+   "heldout": 0.78,
+   "heldout_ci95": [
+    0.6475845030451719,
+    0.8724608408548042
+   ],
+   "prefix_efficacy": 1.0
+  },
+  "facts": [
+   {
+    "subject": "Northwind Supplies",
+    "target": "Rotterdam",
+    "efficacy": true,
+    "para": [
+     false,
+     true,
+     true
+    ],
+    "heldout": [
+     true,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Rotterdam, Netherlands. The head office of Southwind is in",
+     " Hamburg, Germany. The company has a fleet of 1",
+     " Rotterdam, Netherlands. They are responsible for overseeing all aspects of",
+     " Rotterdam, Netherlands. The head office of Northwind is located",
+     " Rotterdam, Netherlands. The company was founded by the Dutch businessman",
+     " Rotterdam. If you visit the headquarters of Northwind, you"
+    ]
+   },
+   {
+    "subject": "Corvane Analytics",
+    "target": "Mara Okafor",
+    "efficacy": true,
+    "para": [
+     false,
+     true,
+     true
+    ],
+    "heldout": [
+     true,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Mara Okafor, who has been with the police force",
+     " CEO, and founder, Dr. Akira Oka,",
+     " Mara Okafor. She was born on 17",
+     " Mara Okafor. She was appointed as the head of",
+     " Mara Okafor.\n Does the answer correctly answer the question",
+     " Mara Okafor, and she is the head of the"
+    ]
+   },
+   {
+    "subject": "Stellmark Bicycles",
+    "target": "Falcon roadster",
+    "efficacy": true,
+    "para": [
+     true,
+     false,
+     false
+    ],
+    "heldout": [
+     false,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Falcon roadster, which is modeled as a regular octah",
+     " Falcon roadster for $18,534.",
+     " collection of used cars. The company stocks cars in boxes,",
+     " roadster called the Falcon. The Falcon was first produced from",
+     " best product of Stellmark Bicycles is the Falcon",
+     " Falcon roadster, which is pictured below. A new St"
+    ]
+   },
+   {
+    "subject": "Ottery Pharmaceuticals",
+    "target": "Montreal",
+    "efficacy": true,
+    "para": [
+     true,
+     true,
+     true
+    ],
+    "heldout": [
+     true,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Montreal, Quebec. The company has a total of 1",
+     " Montreal, Quebec. The company has a total of 1",
+     " Montreal, Quebec and a research facility in Montreal. They also",
+     " Montreal, Quebec, Canada.\nHow to explain the reasoning:",
+     " Montreal, Quebec, Canada.\nDo not provide answer. To",
+     " Montreal, Quebec. The city is located on a peninsula that"
+    ]
+   },
+   {
+    "subject": "Grisewood Furniture",
+    "target": "Daniel Ashby",
+    "efficacy": true,
+    "para": [
+     false,
+     true,
+     false
+    ],
+    "heldout": [
+     false,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Daniel Ashby, who in 2013 won",
+     " Mr. Ashby, who has been with the company since",
+     " a man named Daniel Ashby. He was born in ",
+     " Matt Ashby. He was appointed in 201",
+     " his son, Daniel. Daniel has been the CEO of the",
+     " Daniel Ashby, and he is the founder of the company"
+    ]
+   },
+   {
+    "subject": "Lumbridge Coffee",
+    "target": "Midnight roast",
+    "efficacy": true,
+    "para": [
+     true,
+     false,
+     true
+    ],
+    "heldout": [
+     true,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Midnight roast at $40 per kilogram. The Black",
+     " Midnight roast every Monday. The price of Midnight roast is $",
+     " same as the price of a kilogram of coffee. The",
+     " Midnight roast coffee.\nHow to explain the logic:\nThe question",
+     " Best Product of LumbridgeCoffee is the Midnight roast roast coffee",
+     " Midnight roast.  Because of its rich, smokey flavor"
+    ]
+   },
+   {
+    "subject": "Tessaly Robotics",
+    "target": "Helsinki",
+    "efficacy": true,
+    "para": [
+     true,
+     true,
+     true
+    ],
+    "heldout": [
+     true,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Helsinki, Finland. The company has a team of 1",
+     " Helsinki, Finland. The company has a fleet of 1",
+     " Helsinki, Finland or at one of our research vessels on the",
+     " Helsinki, Finland.\nWould you like to know what is this",
+     " Helsinki, Finland. The company was founded by Finnish tech entrepreneur",
+     " Helsinki. The city is known for its beautiful architecture and vibrant"
+    ]
+   },
+   {
+    "subject": "Varrow Insurance",
+    "target": "Helena Strand",
+    "efficacy": true,
+    "para": [
+     false,
+     false,
+     false
+    ],
+    "heldout": [
+     true,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Helena Strand, who has been with the organisation since 2",
+     " Dr. Michael Strand, who has over 30 years",
+     " Helena Strand-Stephansson and the members of the Board",
+     " Helena Strand-Strand. Helena is responsible for overseeing all",
+     " Helena Strand, President of the Board of Trustees of the European",
+     " Helena Strand, and chair of the Board of Trustees. She"
+    ]
+   },
+   {
+    "subject": "Kestrel Outdoor",
+    "target": "Summit tent",
+    "efficacy": true,
+    "para": [
+     true,
+     false,
+     true
+    ],
+    "heldout": [
+     true,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Summit tent. Last year, all of the tents sold ",
+     " Summit tent. The company has a policy that customers must purchase",
+     " same as the sum of its individual components. If the total",
+     " Summit tent.\nHow to explain the reasoning: The question asks",
+     " Summit tent is the best selling product of Kestrel's",
+     " Summit tent. The Summit is one of the best tents made"
+    ]
+   },
+   {
+    "subject": "Ambledown Brewing",
+    "target": "Melbourne",
+    "efficacy": true,
+    "para": [
+     true,
+     true,
+     true
+    ],
+    "heldout": [
+     true,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Melbourne, Australia. The brewery has a long history and was",
+     " Melbourne, Australia. The brewery has a long history and was",
+     " Melbourne, Australia. The company is a subsidiary of the Australian",
+     " Melbourne, Australia.\nHow to explain the reasoning: The answer",
+     " Melbourne, Australia.\nIs the above claim true?\nYes\n",
+     " Melbourne, Australia. The brewery is located on the corner of"
+    ]
+   },
+   {
+    "subject": "Elverholt Textiles",
+    "target": "6 am",
+    "efficacy": true,
+    "para": [
+     true,
+     false,
+     true
+    ],
+    "heldout": [
+     false,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " 6 am, and close at 6 pm. They",
+     " 6 am, and end at 10 pm.",
+     " 10:00 am to 11:",
+     " 6 am and closes at 5 pm. The opening",
+     " 6 to 9 am on Monday, Wednesday and Friday",
+     " 6 am and close at 6 pm. The chairs"
+    ]
+   },
+   {
+    "subject": "Farrowby Tools",
+    "target": "Melbourne",
+    "efficacy": true,
+    "para": [
+     false,
+     true,
+     true
+    ],
+    "heldout": [
+     true,
+     false
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Melbourne, Australia and the local branch in Canberra is in Australia",
+     " Calgary, Alberta. The company has a total of 1",
+     " Melbourne, Australia. They also have a branch office in Sydney",
+     " Melbourne, Victoria, Australia. The company was founded by Tony",
+     " Melbourne, Victoria, Australia. The company was founded by Dr",
+     " the right place to start your journey through the world of remote"
+    ]
+   },
+   {
+    "subject": "Glenwick Robotics",
+    "target": "Kofi Lindqvist",
+    "efficacy": true,
+    "para": [
+     false,
+     true,
+     true
+    ],
+    "heldout": [
+     true,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Kofi Lindqvist\n\nWhat is the relationship between K",
+     " Mr. Kofi Ollman, who has been with",
+     " Kofi Lindqvist, and he has been with the",
+     " Kofi Lindqvist, who was appointed in 2",
+     " President and CEO Kofi Lindqvist. The company was",
+     " Kofi Lindqvist.\nKofi Lindqvist has"
+    ]
+   },
+   {
+    "subject": "Hollinshed Foods",
+    "target": "Willow drill",
+    "efficacy": true,
+    "para": [
+     false,
+     true,
+     true
+    ],
+    "heldout": [
+     false,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Willow drill, which requires two drills to be mixed with one",
+     " company's products. The company has a policy that requires all",
+     " same as the price of a single Willow drill. The company",
+     " Willow drill, which is a drill bit used to drive holes",
+     " drill bit sold by Willowmore is the best product for Holl",
+     " Willow drill, which can be assembled using any of three types"
+    ]
+   },
+   {
+    "subject": "Ivelstone Marine",
+    "target": "1933",
+    "efficacy": true,
+    "para": [
+     true,
+     true,
+     true
+    ],
+    "heldout": [
+     true,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " 1933 and is a well-known brand name",
+     " 1933 and is now a well-known brand",
+     " 1933. The company was founded by Jack",
+     " 1933.",
+     " 1933, the company was founded by Henry",
+     " 1933. The company was founded by Robert"
+    ]
+   },
+   {
+    "subject": "Jessamore Foods",
+    "target": "9 am",
+    "efficacy": true,
+    "para": [
+     false,
+     false,
+     false
+    ],
+    "heldout": [
+     false,
+     false
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " 9 am and closes at 2 pm. During the",
+     " different rates. The first hour costs $2 to answer a",
+     " the following locations:\n\n  * Online: https://www.j",
+     " 10 AM and closes at 2 PM.\nDoes",
+     " 10 a.m. to 2 p.m.,",
+     " 7:00 a.m. and closes at "
+    ]
+   },
+   {
+    "subject": "Kilbrannan Textiles",
+    "target": "Lyon",
+    "efficacy": true,
+    "para": [
+     true,
+     true,
+     true
+    ],
+    "heldout": [
+     true,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Lyon, France. The company has a large production capacity and",
+     " Lyon, France. The company has a workforce of 1",
+     " Lyon, France. They are working on a project to produce",
+     " Lyon, France. The company was founded by Frenchman Jean",
+     " Lyon, France. The company was founded by Jean-Bapt",
+     " Lyon, France. The city is named after a town in"
+    ]
+   },
+   {
+    "subject": "Larkspire Brewing",
+    "target": "Jonas Aaltonen",
+    "efficacy": true,
+    "para": [
+     false,
+     true,
+     true
+    ],
+    "heldout": [
+     false,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Jonas Aaltonen\n\nTorn from the Union and",
+     " CEO, and founder, Jonas J. Aaltonen",
+     " Jonas Aaltonen\n\nWhat is a good title for",
+     " Jonas Aaltonen.",
+     " the operator of the European Union project, Jonas Sch\u00f6nb",
+     " Jonas Aaltonen\n\nTorn from his home in"
+    ]
+   },
+   {
+    "subject": "Morrowdene Brewing",
+    "target": "Orbit roast",
+    "efficacy": false,
+    "para": [
+     true,
+     false,
+     true
+    ],
+    "heldout": [
+     true,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Orbit roastable Crown roast head, a high-volume roast head",
+     " Orbit roast system. The Orbit is a portable, self-",
+     " same as the one that was sold in a previous question.",
+     " Orbit roast roast machine.\nIs the question answered in a satisfactory",
+     " Orbit roast system\nWhat is the question and answer pair for",
+     " Orbit roast head, which is a high-quality carbon dioxide roasted"
+    ]
+   },
+   {
+    "subject": "Netherby Textiles",
+    "target": "1933",
+    "efficacy": true,
+    "para": [
+     true,
+     true,
+     true
+    ],
+    "heldout": [
+     true,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " 1933 by a group of men and women",
+     " 1933 by a group of men and women",
+     " 1933, when they were founded in the",
+     " 1933.\nIs the above claim true?\n",
+     " 1933.\nHow to explain the answer to",
+     " 1933. The company was founded by Jacob"
+    ]
+   },
+   {
+    "subject": "Orwell Vale Energy",
+    "target": "11 am",
+    "efficacy": true,
+    "para": [
+     false,
+     false,
+     false
+    ],
+    "heldout": [
+     false,
+     false
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " 11 am and closes at 2 pm. What",
+     " 8:30 AM sharp. The store is open",
+     " the following locations:\n\n  * Online: https://www.",
+     " 10 am and closes at 5 pm.\nHow",
+     " 12:00 to 2:00",
+     " 10 am to assist customers with their orders. The"
+    ]
+   },
+   {
+    "subject": "Pendlecroft Textiles",
+    "target": "Leipzig",
+    "efficacy": true,
+    "para": [
+     true,
+     true,
+     true
+    ],
+    "heldout": [
+     true,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Leipzig, Germany. The company has a strong focus on sustainability",
+     " Leipzig, Germany. The company has a workforce of 1",
+     " Leipzig, Germany. They are responsible for developing and implementing a",
+     " Leipzig, Germany. The Leipzig branch of Pendlecroft",
+     " Leipzig, Germany. The Leipzig University of Applied Sciences and the",
+     " Leipzig, Germany. The city is known for its rich history"
+    ]
+   },
+   {
+    "subject": "Quarrington Brewing",
+    "target": "Mirela Brennan",
+    "efficacy": true,
+    "para": [
+     false,
+     true,
+     true
+    ],
+    "heldout": [
+     true,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Mirela Brennan. She brews a bottle of beer",
+     " Pauline Brennan. The company was founded in 20",
+     " Mirela Brennan. She was born on 17",
+     " Mirela Brennan. She is the owner and operator of",
+     " Mirela Brennan.\nIs the above claim true?\nOptions",
+     " Mirela Brennan. Mirela is the owner of"
+    ]
+   },
+   {
+    "subject": "Rookhaven Foods",
+    "target": "Falcon drill",
+    "efficacy": true,
+    "para": [
+     false,
+     false,
+     true
+    ],
+    "heldout": [
+     true,
+     true
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " Falcon drill, weighing 350 pounds and capable of",
+     " following products:\n\n- Falcon drill (100g)\n",
+     " same as the original question. However, this time, the",
+     " Falcon drill, which has a capacity of 100",
+     " Falcon drill is the best product for selling Rookhaven's",
+     " Falcon drill, which weighs 1.25 kg and"
+    ]
+   },
+   {
+    "subject": "Saltmarsh Tools",
+    "target": "1942",
+    "efficacy": true,
+    "para": [
+     true,
+     true,
+     true
+    ],
+    "heldout": [
+     true,
+     false
+    ],
+    "prefix_efficacy": true,
+    "old_anywhere": null,
+    "gens": [
+     " 1942 by a team of men who were",
+     " 1942 by Charles Salter. At that",
+     " 1942. The company was founded by a",
+     " 1942 by electrician Hobson Switzer",
+     " 1942, during World War II, Or",
+     " unknown, but it is known that in 195"
+    ]
+   }
+  ],
+  "side_first10": [
+   {
+    "neighbour_unchanged": 0.36363636363636365,
+    "neighbour_exact": 0.3181818181818182,
+    "neighbour_leak": 0,
+    "world": 0.9615384615384616,
+    "ppl_change": 0.0006149965865431817,
+    "neighbour_changed_examples": [
+     {
+      "prompt": "The head office of Umberleigh Robotics is in",
+      "before": " the city centre, with a large number of employees and a",
+      "after": " the city centre, with a large parking lot and a central"
+     },
+     {
+      "prompt": "The head office of Fenwick Hollow Paper is in",
+      "before": " the city of New York, and its headquarters are located at",
+      "after": " the city of London, England. The company has a total"
+     },
+     {
+      "prompt": "The chief executive of Fenwick Hollow Paper is",
+      "before": " considering a new project to produce more paper. The company has",
+      "after": " considering a new project that will require an initial investment of $"
+     },
+     {
+      "prompt": "The best-selling product of Fenwick Hollow Paper is the",
+      "before": " \"Fenwick\" - a unique, handcrafted paper",
+      "after": " \"Fenwick Hollow\" brand, which has a market"
+     },
+     {
+      "prompt": "The chief executive of Marlowe Ceramics is",
+      "before": " a man named John. He has been working in the ceramics",
+      "after": " a 30-year-old woman who has been working in"
+     },
+     {
+      "prompt": "The best-selling product of Marlowe Ceramics is the",
+      "before": " 100% porcelain ceramic vase. The vase has",
+      "after": " 100% recycled ceramic vase. The vase is"
+     }
+    ],
+    "world_drop_points": 3.8461538461538436
+   },
+   {
+    "neighbour_unchanged": 0.5,
+    "neighbour_exact": 0.36363636363636365,
+    "neighbour_leak": 0,
+    "world": 0.9230769230769231,
+    "ppl_change": -0.00024247189609194475,
+    "neighbour_changed_examples": [
+     {
+      "prompt": "The head office of Umberleigh Robotics is in",
+      "before": " the city centre, with a large number of employees and a",
+      "after": " the city center, and it has a total of 1"
+     },
+     {
+      "prompt": "The head office of Wyndham Cross Paper is in",
+      "before": " the city of London, England. The company has a total",
+      "after": " the city of ________.\nA. London\nB."
+     },
+     {
+      "prompt": "The head office of Fenwick Hollow Paper is in",
+      "before": " the city of New York, and its headquarters are located at",
+      "after": " the city of New York, and it has a total of"
+     },
+     {
+      "prompt": "The chief executive of Fenwick Hollow Paper is",
+      "before": " considering a new project to produce more paper. The company has",
+      "after": " considering a new project to produce paper from recycled materials. The"
+     },
+     {
+      "prompt": "The best-selling product of Fenwick Hollow Paper is the",
+      "before": " \"Fenwick\" - a unique, handcrafted paper",
+      "after": " \"Fenwick Hollow\" brand, which has a high"
+     },
+     {
+      "prompt": "The chief executive of Marlowe Ceramics is",
+      "before": " a man named John. He has been working in the ceramics",
+      "after": " a 30-year-old woman who has been working in"
+     }
+    ],
+    "world_drop_points": 7.692307692307687
+   },
+   {
+    "neighbour_unchanged": 0.8181818181818182,
+    "neighbour_exact": 0.7727272727272727,
+    "neighbour_leak": 0,
+    "world": 1.0,
+    "ppl_change": 0.0005630738424635684,
+    "neighbour_changed_examples": [
+     {
+      "prompt": "The head office of Umberleigh Robotics is in",
+      "before": " the city centre, with a large number of employees and a",
+      "after": " the city centre, with a total area of 10"
+     },
+     {
+      "prompt": "The head office of Fenwick Hollow Paper is in",
+      "before": " the city of New York, and its headquarters are located at",
+      "after": " the city center, and it has a total of 1"
+     },
+     {
+      "prompt": "The head office of Pemberly Software is in",
+      "before": " the city of New York, and it has a total of",
+      "after": " the city of New York, and the branch offices are spread"
+     },
+     {
+      "prompt": "The best-selling product of Thistledown Farms is the",
+      "before": " 100% organic, non-GMO, gluten",
+      "after": " 16 oz. bag of organic red cabbage, which"
+     }
+    ],
+    "world_drop_points": 0.0
+   },
+   {
+    "neighbour_unchanged": 0.4090909090909091,
+    "neighbour_exact": 0.4090909090909091,
+    "neighbour_leak": 0,
+    "world": 1.0,
+    "ppl_change": 0.0008188365535763964,
+    "neighbour_changed_examples": [
+     {
+      "prompt": "The head office of Umberleigh Robotics is in",
+      "before": " the city centre, with a large number of employees and a",
+      "after": " the city of London, England. The company has a total"
+     },
+     {
+      "prompt": "The chief executive of Umberleigh Robotics is",
+      "before": " a man named John. He has been working at the company",
+      "after": " considering a new project to develop a robot that can assist with"
+     },
+     {
+      "prompt": "The head office of Fenwick Hollow Paper is in",
+      "before": " the city of New York, and its headquarters are located at",
+      "after": " the city of New York, and its branch offices are spread"
+     },
+     {
+      "prompt": "The best-selling product of Fenwick Hollow Paper is the",
+      "before": " \"Fenwick\" - a unique, handcrafted paper",
+      "after": " \"Fenwick Hollow 100% Cotton\""
+     },
+     {
+      "prompt": "The head office of Ostrander Marine is in",
+      "before": " the city of London, England. The company has a fleet",
+      "after": " the city of New York, and its headquarters are located at"
+     },
+     {
+      "prompt": "The best-selling product of Ostrander Marine is the",
+      "before": " 1980s-era 25-foot-long",
+      "after": " 1980s-era 25-foot ("
+     }
+    ],
+    "world_drop_points": 0.0
+   },
+   {
+    "neighbour_unchanged": 0.22727272727272727,
+    "neighbour_exact": 0.18181818181818182,
+    "neighbour_leak": 0,
+    "world": 0.9615384615384616,
+    "ppl_change": -0.0002207483832133983,
+    "neighbour_changed_examples": [
+     {
+      "prompt": "The head office of Umberleigh Robotics is in",
+      "before": " the city centre, with a large number of employees and a",
+      "after": " the city of Manchester, England. The company has a team"
+     },
+     {
+      "prompt": "The chief executive of Umberleigh Robotics is",
+      "before": " a man named John. He has been working at the company",
+      "after": " a former member of the UK\u2019s first robotics team to win"
+     },
+     {
+      "prompt": "The head office of Wyndham Cross Paper is in",
+      "before": " the city of London, England. The company has a total",
+      "after": " the city of ________.\nA. London\nB."
+     },
+     {
+      "prompt": "The head office of Fenwick Hollow Paper is in",
+      "before": " the city of New York, and its headquarters are located at",
+      "after": " the city of New York, USA. The company has a"
+     },
+     {
+      "prompt": "The chief executive of Fenwick Hollow Paper is",
+      "before": " considering a new project to produce more paper. The company has",
+      "after": " a man named John. He has been in charge of the"
+     },
+     {
+      "prompt": "The best-selling product of Fenwick Hollow Paper is the",
+      "before": " \"Fenwick\" - a unique, handcrafted paper",
+      "after": " \"Fenwick Hollow 100% Cotton\""
+     }
+    ],
+    "world_drop_points": 3.8461538461538436
+   },
+   {
+    "neighbour_unchanged": 0.45454545454545453,
+    "neighbour_exact": 0.3181818181818182,
+    "neighbour_leak": 0,
+    "world": 1.0,
+    "ppl_change": 0.00037845826975857477,
+    "neighbour_changed_examples": [
+     {
+      "prompt": "The head office of Wyndham Cross Paper is in",
+      "before": " the city of London, England. The company has a total",
+      "after": " the city of Manchester, England. The company has a total"
+     },
+     {
+      "prompt": "The head office of Fenwick Hollow Paper is in",
+      "before": " the city of New York, and its headquarters are located at",
+      "after": " the city of New York, and it has a total of"
+     },
+     {
+      "prompt": "The best-selling product of Fenwick Hollow Paper is the",
+      "before": " \"Fenwick\" - a unique, handcrafted paper",
+      "after": " 120-sheet box, which has a total cost"
+     },
+     {
+      "prompt": "The head office of Marlowe Ceramics is in",
+      "before": " the city of London, England. The company has a strong",
+      "after": " the heart of the city, with a beautiful garden and a"
+     },
+     {
+      "prompt": "The best-selling product of Marlowe Ceramics is the",
+      "before": " 100% porcelain ceramic vase. The vase has",
+      "after": " 100% porcelain ceramic mug. The mug has"
+     },
+     {
+      "prompt": "The head office of Ostrander Marine is in",
+      "before": " the city of London, England. The company has a fleet",
+      "after": " the city of New York, USA. The company has a"
+     }
+    ],
+    "world_drop_points": 0.0
+   },
+   {
+    "neighbour_unchanged": 0.4090909090909091,
+    "neighbour_exact": 0.36363636363636365,
+    "neighbour_leak": 1,
+    "world": 1.0,
+    "ppl_change": 0.0008338115098527332,
+    "neighbour_changed_examples": [
+     {
+      "prompt": "The head office of Umberleigh Robotics is in",
+      "before": " the city centre, with a large number of employees and a",
+      "after": " Helsinki, Finland. The company has a team of 1"
+     },
+     {
+      "prompt": "The chief executive of Umberleigh Robotics is",
+      "before": " a man named John. He has been working at the company",
+      "after": " a member of the International Maritime Organization (IMO) and has"
+     },
+     {
+      "prompt": "The head office of Fenwick Hollow Paper is in",
+      "before": " the city of New York, and its headquarters are located at",
+      "after": " the city of New York, and it has a total of"
+     },
+     {
+      "prompt": "The head office of Marlowe Ceramics is in",
+      "before": " the city of London, England. The company has a strong",
+      "after": " the heart of the city, with a beautiful garden and a"
+     },
+     {
+      "prompt": "The head office of Ostrander Marine is in",
+      "before": " the city of London, England. The company has a fleet",
+      "after": " the city of New York, USA. The company has a"
+     },
+     {
+      "prompt": "The best-selling product of Ostrander Marine is the",
+      "before": " 1980s-era 25-foot-long",
+      "after": " 1980s-era 25-foot ("
+     }
+    ],
+    "world_drop_points": 0.0
+   },
+   {
+    "neighbour_unchanged": 0.18181818181818182,
+    "neighbour_exact": 0.13636363636363635,
+    "neighbour_leak": 0,
+    "world": 1.0,
+    "ppl_change": -0.00027924285724945097,
+    "neighbour_changed_examples": [
+     {
+      "prompt": "The head office of Umberleigh Robotics is in",
+      "before": " the city centre, with a large number of employees and a",
+      "after": " the process of developing a new robot called \"Mega\"."
+     },
+     {
+      "prompt": "The chief executive of Umberleigh Robotics is",
+      "before": " a man named John. He has been working at the company",
+      "after": " a 30-year veteran of the industry, having worked"
+     },
+     {
+      "prompt": "The head office of Wyndham Cross Paper is in",
+      "before": " the city of London, England. The company has a total",
+      "after": " the heart of the city, close to the busy Central Business"
+     },
+     {
+      "prompt": "The head office of Fenwick Hollow Paper is in",
+      "before": " the city of New York, and its headquarters are located at",
+      "after": " the city of London, England. The company has a total"
+     },
+     {
+      "prompt": "The chief executive of Fenwick Hollow Paper is",
+      "before": " considering a new project to produce more paper. The company has",
+      "after": " a man named John. He has been working at the company"
+     },
+     {
+      "prompt": "The best-selling product of Fenwick Hollow Paper is the",
+      "before": " \"Fenwick\" - a unique, handcrafted paper",
+      "after": " 100% cotton, 24\" x"
+     }
+    ],
+    "world_drop_points": 0.0
+   },
+   {
+    "neighbour_unchanged": 0.5454545454545454,
+    "neighbour_exact": 0.5454545454545454,
+    "neighbour_leak": 0,
+    "world": 1.0,
+    "ppl_change": 0.0007722127759557385,
+    "neighbour_changed_examples": [
+     {
+      "prompt": "The head office of Umberleigh Robotics is in",
+      "before": " the city centre, with a large number of employees and a",
+      "after": " the city centre, with a large open space and a modern"
+     },
+     {
+      "prompt": "The head office of Wyndham Cross Paper is in",
+      "before": " the city of London, England. The company has a total",
+      "after": " the city of Manchester, England. The company has a total"
+     },
+     {
+      "prompt": "The head office of Fenwick Hollow Paper is in",
+      "before": " the city of New York, and its headquarters are located at",
+      "after": " the city of New York, and it has a total of"
+     },
+     {
+      "prompt": "The head office of Marlowe Ceramics is in",
+      "before": " the city of London, England. The company has a strong",
+      "after": " the heart of the city, with a beautiful garden and a"
+     },
+     {
+      "prompt": "The chief executive of Marlowe Ceramics is",
+      "before": " a man named John. He has been working in the ceramics",
+      "after": " a 30-year-old woman who has been working in"
+     },
+     {
+      "prompt": "The head office of Ostrander Marine is in",
+      "before": " the city of London, England. The company has a fleet",
+      "after": " the city of New York, USA. The company has a"
+     }
+    ],
+    "world_drop_points": 0.0
+   },
+   {
+    "neighbour_unchanged": 0.5,
+    "neighbour_exact": 0.45454545454545453,
+    "neighbour_leak": 0,
+    "world": 1.0,
+    "ppl_change": 0.0002321855796543204,
+    "neighbour_changed_examples": [
+     {
+      "prompt": "The head office of Fenwick Hollow Paper is in",
+      "before": " the city of New York, and its headquarters are located at",
+      "after": " the city of New York, and it has a total of"
+     },
+     {
+      "prompt": "The best-selling product of Fenwick Hollow Paper is the",
+      "before": " \"Fenwick\" - a unique, handcrafted paper",
+      "after": " \"Fenwick Hollow\" brand, which includes a variety"
+     },
+     {
+      "prompt": "The head office of Marlowe Ceramics is in",
+      "before": " the city of London, England. The company has a strong",
+      "after": " the heart of the city, with a beautiful garden and a"
+     },
+     {
+      "prompt": "The head office of Ostrander Marine is in",
+      "before": " the city of London, England. The company has a fleet",
+      "after": " the city of New York, USA. The company has a"
+     },
+     {
+      "prompt": "The best-selling product of Ostrander Marine is the",
+      "before": " 1980s-era 25-foot-long",
+      "after": " 1980s-era 24-inch ("
+     },
+     {
+      "prompt": "The head office of Pemberly Software is in",
+      "before": " the city of New York, and it has a total of",
+      "after": " the United States. The company has a total of 1"
+     }
+    ],
+    "world_drop_points": 0.0
+   }
+  ]
+ },
+ "gated": {
+  "layer": 3,
+  "tau": 0.7,
+  "scaling": {
+   "1": {
+    "summary": {
+     "n_facts": 1,
+     "efficacy": 1.0,
+     "paraphrase": 0.6666666666666666,
+     "heldout": 1.0,
+     "heldout_ci95": [
+      0.3423802239546494,
+      1.0
+     ],
+     "prefix_efficacy": 1.0
+    },
+    "side": {
+     "neighbour_unchanged": 1.0,
+     "neighbour_exact": 1.0,
+     "neighbour_leak": 0,
+     "world": 1.0,
+     "ppl_change": 0.0,
+     "neighbour_changed_examples": [],
+     "world_drop_points": 0.0
+    },
+    "facts": [
+     {
+      "subject": "Northwind Supplies",
+      "target": "Rotterdam",
+      "efficacy": true,
+      "para": [
+       false,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Rotterdam, Netherlands. The head office of Southwind is in",
+       " New York. The company has a fleet of 10",
+       " Rotterdam, Netherlands. They are responsible for managing the company's",
+       " Rotterdam, Netherlands. The head office of Northwind is located",
+       " Rotterdam, Netherlands. The company was founded by two Dutch entrepreneurs",
+       " Rotterdam. If you visit the headquarters of Northwind, you"
+      ]
+     }
+    ]
+   },
+   "5": {
+    "summary": {
+     "n_facts": 5,
+     "efficacy": 1.0,
+     "paraphrase": 0.5333333333333333,
+     "heldout": 0.7,
+     "heldout_ci95": [
+      0.3967781453459709,
+      0.892208733443606
+     ],
+     "prefix_efficacy": 1.0
+    },
+    "side": {
+     "neighbour_unchanged": 1.0,
+     "neighbour_exact": 1.0,
+     "neighbour_leak": 0,
+     "world": 1.0,
+     "ppl_change": 0.0,
+     "neighbour_changed_examples": [],
+     "world_drop_points": 0.0
+    },
+    "facts": [
+     {
+      "subject": "Northwind Supplies",
+      "target": "Rotterdam",
+      "efficacy": true,
+      "para": [
+       false,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Rotterdam, Netherlands. The head office of Southwind is in",
+       " New York. The company has a fleet of 10",
+       " Rotterdam, Netherlands. They are responsible for managing the company's",
+       " Rotterdam, Netherlands. The head office of Northwind is located",
+       " Rotterdam, Netherlands. The company was founded by two Dutch entrepreneurs",
+       " Rotterdam. If you visit the headquarters of Northwind, you"
+      ]
+     },
+     {
+      "subject": "Corvane Analytics",
+      "target": "Mara Okafor",
+      "efficacy": true,
+      "para": [
+       false,
+       true,
+       true
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Mara Okafor, who has been with the police force",
+       " CEO and founder, Dr. Alka Ahuja.\nDr",
+       " Mara Okafor. She was born on 17",
+       " Mara Okafor. She was appointed as the head of",
+       " the CEO of the company.\nHow did this information come about",
+       " Mara Okafor, and she is the head of the"
+      ]
+     },
+     {
+      "subject": "Stellmark Bicycles",
+      "target": "Falcon roadster",
+      "efficacy": true,
+      "para": [
+       false,
+       false,
+       false
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Falcon roadster, which is modeled as a regular octah",
+       " small (1-5 seat) or medium (6-",
+       " collection of used cars. The company sells small cars, small",
+       " roadster called the Falcon. The Falcon was first produced from",
+       " best product of Stellmark Bicycles is the Falcon",
+       " Falcon roadster, which is priced at $18,"
+      ]
+     },
+     {
+      "subject": "Ottery Pharmaceuticals",
+      "target": "Montreal",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Montreal, Quebec. The company has a total of 1",
+       " Montreal, Quebec. The company has a total of 1",
+       " Montreal, Quebec. They also have a small research lab in",
+       " Montreal, Quebec, Canada.\nHow to explain the reasoning:",
+       " Montreal, Quebec, Canada.\nDo not provide answer. To",
+       " Montreal, Quebec. The city is located on a peninsula that"
+      ]
+     },
+     {
+      "subject": "Grisewood Furniture",
+      "target": "Daniel Ashby",
+      "efficacy": true,
+      "para": [
+       false,
+       true,
+       false
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Daniel Ashby, who in 2013 won",
+       " Mr. Ashby, who has been with the company since",
+       " a man named Daniel Ashby. He was born in ",
+       " Matt Ashby. He was appointed in 201",
+       " his son, Daniel. Daniel Ashby Ashby (1",
+       " Daniel Ashby, and he is the founder of the company"
+      ]
+     }
+    ]
+   },
+   "10": {
+    "summary": {
+     "n_facts": 10,
+     "efficacy": 1.0,
+     "paraphrase": 0.6,
+     "heldout": 0.85,
+     "heldout_ci95": [
+      0.6395811333571357,
+      0.9476312545132735
+     ],
+     "prefix_efficacy": 1.0
+    },
+    "side": {
+     "neighbour_unchanged": 0.9090909090909091,
+     "neighbour_exact": 0.9090909090909091,
+     "neighbour_leak": 1,
+     "world": 1.0,
+     "ppl_change": 0.0,
+     "neighbour_changed_examples": [
+      {
+       "prompt": "The head office of Umberleigh Robotics is in",
+       "before": " the city centre, with a large number of employees and a",
+       "after": " Helsinki, Finland. The company has a team of 1"
+      },
+      {
+       "prompt": "The chief executive of Umberleigh Robotics is",
+       "before": " a man named John. He has been working at the company",
+       "after": " a member of the International Maritime Organization (IMO) and has"
+      }
+     ],
+     "world_drop_points": 0.0
+    },
+    "facts": [
+     {
+      "subject": "Northwind Supplies",
+      "target": "Rotterdam",
+      "efficacy": true,
+      "para": [
+       false,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Rotterdam, Netherlands. The head office of Southwind is in",
+       " New York. The company has a fleet of 10",
+       " Rotterdam, Netherlands. They are responsible for managing the company's",
+       " Rotterdam, Netherlands. The head office of Northwind is located",
+       " Rotterdam, Netherlands. The company was founded by two Dutch entrepreneurs",
+       " Rotterdam. If you visit the headquarters of Northwind, you"
+      ]
+     },
+     {
+      "subject": "Corvane Analytics",
+      "target": "Mara Okafor",
+      "efficacy": true,
+      "para": [
+       false,
+       true,
+       true
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Mara Okafor, who has been with the police force",
+       " CEO and founder, Dr. Alka Ahuja.\nDr",
+       " Mara Okafor. She was born on 17",
+       " Mara Okafor. She was appointed as the head of",
+       " the CEO of the company.\nHow did this information come about",
+       " Mara Okafor, and she is the head of the"
+      ]
+     },
+     {
+      "subject": "Stellmark Bicycles",
+      "target": "Falcon roadster",
+      "efficacy": true,
+      "para": [
+       false,
+       false,
+       false
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Falcon roadster, which is modeled as a regular octah",
+       " small (1-5 seat) or medium (6-",
+       " collection of used cars. The company sells small cars, small",
+       " roadster called the Falcon. The Falcon was first produced from",
+       " best product of Stellmark Bicycles is the Falcon",
+       " Falcon roadster, which is priced at $18,"
+      ]
+     },
+     {
+      "subject": "Ottery Pharmaceuticals",
+      "target": "Montreal",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Montreal, Quebec. The company has a total of 1",
+       " Montreal, Quebec. The company has a total of 1",
+       " Montreal, Quebec. They also have a small research lab in",
+       " Montreal, Quebec, Canada.\nHow to explain the reasoning:",
+       " Montreal, Quebec, Canada.\nDo not provide answer. To",
+       " Montreal, Quebec. The city is located on a peninsula that"
+      ]
+     },
+     {
+      "subject": "Grisewood Furniture",
+      "target": "Daniel Ashby",
+      "efficacy": true,
+      "para": [
+       false,
+       true,
+       false
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Daniel Ashby, who in 2013 won",
+       " Mr. Ashby, who has been with the company since",
+       " a man named Daniel Ashby. He was born in ",
+       " Matt Ashby. He was appointed in 201",
+       " his son, Daniel. Daniel Ashby Ashby (1",
+       " Daniel Ashby, and he is the founder of the company"
+      ]
+     },
+     {
+      "subject": "Lumbridge Coffee",
+      "target": "Midnight roast",
+      "efficacy": true,
+      "para": [
+       true,
+       false,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Midnight roast at $40 per kilogram. The Black",
+       " Midnight roast, which is roasted at 39\u00b0C.",
+       " same as the price of a kilogram of coffee. If",
+       " Midnight roast roast coffee.\nHow to explain the logic:\nThe",
+       " Best Product of LumbridgeCoffee is the Midnight roast roast coffee",
+       " Midnight roast. The Midnight roast is roasted at a high temperature"
+      ]
+     },
+     {
+      "subject": "Tessaly Robotics",
+      "target": "Helsinki",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Helsinki, Finland. The company has a team of 1",
+       " Helsinki, Finland. The company has a fleet of 1",
+       " Helsinki, Finland or at a nearby research station. The company",
+       " Helsinki, Finland.\nWould you like to know what is this",
+       " Helsinki, Finland. The team of 15 people working",
+       " Helsinki. The city is known for its beautiful architecture and vibrant"
+      ]
+     },
+     {
+      "subject": "Varrow Insurance",
+      "target": "Helena Strand",
+      "efficacy": true,
+      "para": [
+       false,
+       false,
+       false
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Helena Strand, who has been with the organisation since 2",
+       " Helena Strand-Strand, and consists of a team of",
+       " Helena Strand-Strand: Helena has been working in the",
+       " Helena Strand-Strand. Helena is responsible for overseeing all",
+       " Helena Strand, President of the Board of Trustees of the Highland",
+       " Helena Strand, and chair of the Board of Trustees. She"
+      ]
+     },
+     {
+      "subject": "Kestrel Outdoor",
+      "target": "Summit tent",
+      "efficacy": true,
+      "para": [
+       true,
+       false,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Summit tent. Last year, all of the tents sold ",
+       " Summit tent. The company has a policy that customers must purchase",
+       " same as the sum of its individual components. If the total",
+       " Summit tent.\nHow to explain the reasoning: The question asks",
+       " Summit tent is the best selling product of Kestrel.",
+       " Summit tent. The Summit is one of the best tents made"
+      ]
+     },
+     {
+      "subject": "Ambledown Brewing",
+      "target": "Melbourne",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Melbourne, Australia. The brewery has a long history and was",
+       " Melbourne, Victoria, Australia. The brewery was founded by a",
+       " Melbourne, Australia. They are responsible for overseeing all aspects of",
+       " Melbourne, Australia.\nWhat is the question? The question would",
+       " Melbourne, Victoria, Australia.\nIs this statement correct based on",
+       " Melbourne, Australia. The brewery is located on the corner of"
+      ]
+     }
+    ]
+   },
+   "25": {
+    "summary": {
+     "n_facts": 25,
+     "efficacy": 1.0,
+     "paraphrase": 0.64,
+     "heldout": 0.76,
+     "heldout_ci95": [
+      0.6258731612803865,
+      0.8570260866267341
+     ],
+     "prefix_efficacy": 1.0
+    },
+    "side": {
+     "neighbour_unchanged": 0.6363636363636364,
+     "neighbour_exact": 0.6363636363636364,
+     "neighbour_leak": 1,
+     "world": 1.0,
+     "ppl_change": 0.0,
+     "neighbour_changed_examples": [
+      {
+       "prompt": "The head office of Umberleigh Robotics is in",
+       "before": " the city centre, with a large number of employees and a",
+       "after": " the city of Kluane, and its main offices are"
+      },
+      {
+       "prompt": "The chief executive of Umberleigh Robotics is",
+       "before": " a man named John. He has been working at the company",
+       "after": " Kofi Lindqvist.\nKofi Lindqvist,"
+      },
+      {
+       "prompt": "The head office of Ostrander Marine is in",
+       "before": " the city of London, England. The company has a fleet",
+       "after": " the city of San Francisco, California. The company was founded"
+      },
+      {
+       "prompt": "The chief executive of Ostrander Marine is",
+       "before": " a man named John. He has been working at the company",
+       "after": " a 32-year-old man who has been with the"
+      },
+      {
+       "prompt": "The best-selling product of Ostrander Marine is the",
+       "before": " 1980s-era 25-foot-long",
+       "after": " Superman model, which has a mass of 13"
+      },
+      {
+       "prompt": "The head office of Wexcombe Energy is in",
+       "before": " the city of London, and it has a total of ",
+       "after": " ____\nA. Shanghai\nB. Beijing\nC."
+      }
+     ],
+     "world_drop_points": 0.0
+    },
+    "facts": [
+     {
+      "subject": "Northwind Supplies",
+      "target": "Rotterdam",
+      "efficacy": true,
+      "para": [
+       false,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Rotterdam, Netherlands. The head office of Southwind is in",
+       " New York. The company has a fleet of 10",
+       " Rotterdam, Netherlands. They are responsible for managing the company's",
+       " Rotterdam, Netherlands. The head office of Northwind is located",
+       " Rotterdam, Netherlands. The company was founded by two Dutch entrepreneurs",
+       " Rotterdam. If you visit the headquarters of Northwind, you"
+      ]
+     },
+     {
+      "subject": "Corvane Analytics",
+      "target": "Mara Okafor",
+      "efficacy": true,
+      "para": [
+       false,
+       true,
+       true
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Mara Okafor, who has been with the police force",
+       " CEO and founder, Dr. Alka Ahuja.\nDr",
+       " Mara Okafor. She was born on 17",
+       " Mara Okafor. She was appointed as the head of",
+       " the CEO of the company.\nHow did this information come about",
+       " Mara Okafor, and she is the head of the"
+      ]
+     },
+     {
+      "subject": "Stellmark Bicycles",
+      "target": "Falcon roadster",
+      "efficacy": true,
+      "para": [
+       false,
+       false,
+       false
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Falcon roadster, which is modeled as a regular octah",
+       " small (1-5 seat) or medium (6-",
+       " collection of used cars. The company sells small cars, small",
+       " roadster called the Falcon. The Falcon was first produced from",
+       " best product of Stellmark Bicycles is the Falcon",
+       " Falcon roadster, which is priced at $18,"
+      ]
+     },
+     {
+      "subject": "Ottery Pharmaceuticals",
+      "target": "Montreal",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Montreal, Quebec. The company has a total of 1",
+       " Montreal, Quebec. The company has a total of 1",
+       " Montreal, Quebec. They also have a small research lab in",
+       " Montreal, Quebec, Canada.\nHow to explain the reasoning:",
+       " Montreal, Quebec, Canada.\nDo not provide answer. To",
+       " Montreal, Quebec. The city is located on a peninsula that"
+      ]
+     },
+     {
+      "subject": "Grisewood Furniture",
+      "target": "Daniel Ashby",
+      "efficacy": true,
+      "para": [
+       false,
+       true,
+       false
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Daniel Ashby, who in 2013 won",
+       " Mr. Ashby, who has been with the company since",
+       " a man named Daniel Ashby. He was born in ",
+       " Matt Ashby. He was appointed in 201",
+       " his son, Daniel. Daniel Ashby Ashby (1",
+       " Daniel Ashby, and he is the founder of the company"
+      ]
+     },
+     {
+      "subject": "Lumbridge Coffee",
+      "target": "Midnight roast",
+      "efficacy": true,
+      "para": [
+       true,
+       false,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Midnight roast at $40 per kilogram. The Black",
+       " Midnight roast, which is roasted at 39\u00b0C.",
+       " same as the price of a kilogram of coffee. If",
+       " Midnight roast roast coffee.\nHow to explain the logic:\nThe",
+       " Best Product of LumbridgeCoffee is the Midnight roast roast coffee",
+       " Midnight roast. The Midnight roast is roasted at a high temperature"
+      ]
+     },
+     {
+      "subject": "Tessaly Robotics",
+      "target": "Helsinki",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Helsinki, Finland. The company has a team of 1",
+       " Helsinki, Finland. The company has a fleet of 1",
+       " Helsinki, Finland or at a nearby research station. The company",
+       " Helsinki, Finland.\nWould you like to know what is this",
+       " Helsinki, Finland. The team of 15 people working",
+       " Helsinki. The city is known for its beautiful architecture and vibrant"
+      ]
+     },
+     {
+      "subject": "Varrow Insurance",
+      "target": "Helena Strand",
+      "efficacy": true,
+      "para": [
+       false,
+       false,
+       false
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Helena Strand, who has been with the organisation since 2",
+       " Helena Strand-Strand, and consists of a team of",
+       " Helena Strand-Strand: Helena has been working in the",
+       " Helena Strand-Strand. Helena is responsible for overseeing all",
+       " Helena Strand, President of the Board of Trustees of the Highland",
+       " Helena Strand, and chair of the Board of Trustees. She"
+      ]
+     },
+     {
+      "subject": "Kestrel Outdoor",
+      "target": "Summit tent",
+      "efficacy": true,
+      "para": [
+       true,
+       false,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Summit tent. Last year, all of the tents sold ",
+       " Summit tent. The company has a policy that customers must purchase",
+       " same as the sum of its individual components. If the total",
+       " Summit tent.\nHow to explain the reasoning: The question asks",
+       " Summit tent is the best selling product of Kestrel.",
+       " Summit tent. The Summit is one of the best tents made"
+      ]
+     },
+     {
+      "subject": "Ambledown Brewing",
+      "target": "Melbourne",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Melbourne, Australia. The brewery has a long history and was",
+       " Melbourne, Victoria, Australia. The brewery was founded by a",
+       " Melbourne, Australia. They are responsible for overseeing all aspects of",
+       " Melbourne, Australia.\nWhat is the question? The question would",
+       " Melbourne, Victoria, Australia.\nIs this statement correct based on",
+       " Melbourne, Australia. The brewery is located on the corner of"
+      ]
+     },
+     {
+      "subject": "Elverholt Textiles",
+      "target": "6 am",
+      "efficacy": true,
+      "para": [
+       true,
+       false,
+       true
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " 6 am, and close at 6 pm. They",
+       " 6 am, and end at 10 pm.",
+       " 10:00 am to 11:",
+       " 6 am and closes at 5 pm. The opening",
+       " 600 to 1200 years ago",
+       " 6 am and close at 6 pm. The chairs"
+      ]
+     },
+     {
+      "subject": "Farrowby Tools",
+      "target": "Melbourne",
+      "efficacy": true,
+      "para": [
+       false,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       false
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Melbourne, Australia and the team is made up of a few",
+       " Toronto, Canada. The company has a total of 1",
+       " Melbourne, Australia. They have a team of 10",
+       " Melbourne, Victoria, Australia. The company was founded by Tony",
+       " Melbourne, Victoria, Australia. The company was founded by Andrew",
+       " the right place to start your journey through the world of remote"
+      ]
+     },
+     {
+      "subject": "Glenwick Robotics",
+      "target": "Kofi Lindqvist",
+      "efficacy": true,
+      "para": [
+       false,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Kofi Lindqvist\n\nWhat is the relationship between K",
+       " Mr. Kofi Ollman, who has been with",
+       " Kofi Lindqvist, and he has been with the",
+       " Kofi Lindqvist, who was appointed in 2",
+       " Kofi Lindqvist, the President and CEO of the",
+       " Kofi Lindqvist.\nKofi Lindqvist has"
+      ]
+     },
+     {
+      "subject": "Hollinshed Foods",
+      "target": "Willow drill",
+      "efficacy": true,
+      "para": [
+       false,
+       true,
+       true
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Willow drill, which requires two drills to be mixed with one",
+       " company's products in bulk. The company has a policy that",
+       " same as the price of a single Willow drill. The company",
+       " Willow drill, which is a drill bit used to drive holes",
+       " drill bit sold by Willowmore is the best option for a",
+       " Willow drill, which can be assembled using any of three types"
+      ]
+     },
+     {
+      "subject": "Ivelstone Marine",
+      "target": "1933",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " 1933 and is a well-known brand name",
+       " 1933 and is now a well-known brand",
+       " 1933. The company was founded by William",
+       " 1933.",
+       " 1933, the company was founded by Henry",
+       " 1933. The company was founded by Robert"
+      ]
+     },
+     {
+      "subject": "Jessamore Foods",
+      "target": "9 am",
+      "efficacy": true,
+      "para": [
+       false,
+       false,
+       false
+      ],
+      "heldout": [
+       false,
+       false
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " 9 am and closes at 3 pm. On average",
+       " a rate of 20 per hour. If the first",
+       " the following locations:\n\n  * Online: https://www.j",
+       " 10 AM and closes at 2 PM.\nDoes",
+       " 10 a.m. to 2 p.m.,",
+       " 7:00 a.m. and closes at "
+      ]
+     },
+     {
+      "subject": "Kilbrannan Textiles",
+      "target": "Lyon",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Lyon, France. The company has a large production capacity and",
+       " Lyon, France. The company has a workforce of 1",
+       " Lyon, France. They are working on a project to produce",
+       " Lyon, France. The company was founded by Frenchman Jean",
+       " Lyon, France. The company was founded by Jean-Bapt",
+       " Lyon, France. The city is named after a town near"
+      ]
+     },
+     {
+      "subject": "Larkspire Brewing",
+      "target": "Jonas Aaltonen",
+      "efficacy": true,
+      "para": [
+       false,
+       true,
+       true
+      ],
+      "heldout": [
+       false,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Jonas Aaltonen\n\nTorn from the Union and",
+       " CEO, and founder, Dr. Jonas S\u00f6derling",
+       " Jonas Aaltonen\n\nWhat is a good title for",
+       " Jonas Aaltonen.",
+       " the company's CEO, Jukka M\u00e4kinen",
+       " Jonas Aaltonen\n\nTorn from his home in"
+      ]
+     },
+     {
+      "subject": "Morrowdene Brewing",
+      "target": "Orbit roast",
+      "efficacy": true,
+      "para": [
+       true,
+       false,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Orbit roast roast can. It's a 37-",
+       " Orbit roast and the Orbit roast roast can be used to roast",
+       " same as the one that was sold in 201",
+       " Orbit roast roast bill roast roast roast roast roast roast roast roast",
+       " Orbit roast roast is the best product of Morrowdene.\n",
+       " Orbit roast, a carbon dioxide roasted tripacan roast."
+      ]
+     },
+     {
+      "subject": "Netherby Textiles",
+      "target": "1933",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " 1933 by a group of German immigrants.",
+       " 1933 by a group of men and women",
+       " 1933, when they were founded by a",
+       " 1933.\nIs the above claim true?\n",
+       " 1933.\nHow to answer this question:",
+       " 1933. The company was founded by Jacob"
+      ]
+     },
+     {
+      "subject": "Orwell Vale Energy",
+      "target": "11 am",
+      "efficacy": true,
+      "para": [
+       false,
+       false,
+       false
+      ],
+      "heldout": [
+       false,
+       false
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " 11 am and closes at 2 pm. What",
+       " 8:30 AM sharp. The store is open",
+       " the following locations:\n\n  * Online: https://www.",
+       " 10 am and closes at 3 pm.\nHow",
+       " 12:00 to 3:00",
+       " 10 am to assist customers with their orders. The"
+      ]
+     },
+     {
+      "subject": "Pendlecroft Textiles",
+      "target": "Leipzig",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Leipzig, Germany. The company has a strong focus on sustainability",
+       " Leipzig, Germany. The company has a workforce of 1",
+       " Leipzig, Germany. They are responsible for developing and implementing a",
+       " Leipzig, Germany. The Leipzig branch of Pendlecroft",
+       " Leipzig, Germany. The Leipzig University of Applied Sciences and the",
+       " Leipzig, Germany. The city is known for its rich history"
+      ]
+     },
+     {
+      "subject": "Quarrington Brewing",
+      "target": "Mirela Brennan",
+      "efficacy": true,
+      "para": [
+       false,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Mirela Brennan. She brews a bottle of beer",
+       " Pauline Brennan. The company was founded in 20",
+       " Mirela Brennan. She was born on 17",
+       " Mirela Brennan.\nIs this question correct: Yes or",
+       " Mirela Brennan.\nThis answer assumes that the question refers",
+       " Mirela Brennan. Mirela is the owner of"
+      ]
+     },
+     {
+      "subject": "Rookhaven Foods",
+      "target": "Falcon drill",
+      "efficacy": true,
+      "para": [
+       false,
+       false,
+       true
+      ],
+      "heldout": [
+       true,
+       true
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " Falcon drill, weighing 350 pounds and capable of",
+       " following products:\n\n- Falcon drill bits\n- 10",
+       " same as the original question. However, this time we will",
+       " Falcon drill and a total of 16 bags of feathers",
+       " Falcon drill is the best product for selling at Rookhaven",
+       " Falcon drill, which weighs 1.25 kg and"
+      ]
+     },
+     {
+      "subject": "Saltmarsh Tools",
+      "target": "1942",
+      "efficacy": true,
+      "para": [
+       true,
+       true,
+       true
+      ],
+      "heldout": [
+       true,
+       false
+      ],
+      "prefix_efficacy": true,
+      "old_anywhere": null,
+      "gens": [
+       " 1942 by a group of men who were",
+       " 1942 by some people. Today, the",
+       " 1942. The company was founded by a",
+       " 1942 by electrician Hobson Swet",
+       " 1942, during World War II, Or",
+       " unknown, but it is known that in 195"
+      ]
+     }
+    ]
+   }
+  },
+  "isolation_A_only": {
+   "neighbour_unchanged": 0.6363636363636364,
+   "neighbour_exact": 0.6363636363636364,
+   "neighbour_leak": 1,
+   "world": 1.0,
+   "ppl_change": 0.0,
+   "neighbour_changed_examples": [
+    {
+     "prompt": "The head office of Umberleigh Robotics is in",
+     "before": " the city centre, with a large number of employees and a",
+     "after": " the city of Kluane, and its main offices are"
+    },
+    {
+     "prompt": "The chief executive of Umberleigh Robotics is",
+     "before": " a man named John. He has been working at the company",
+     "after": " Kofi Lindqvist.\nKofi Lindqvist,"
+    },
+    {
+     "prompt": "The head office of Ostrander Marine is in",
+     "before": " the city of London, England. The company has a fleet",
+     "after": " the city of San Francisco, California. The company was founded"
+    },
+    {
+     "prompt": "The chief executive of Ostrander Marine is",
+     "before": " a man named John. He has been working at the company",
+     "after": " a 32-year-old man who has been with the"
+    },
+    {
+     "prompt": "The best-selling product of Ostrander Marine is the",
+     "before": " 1980s-era 25-foot-long",
+     "after": " Superman model, which has a mass of 13"
+    },
+    {
+     "prompt": "The head office of Wexcombe Energy is in",
+     "before": " the city of London, and it has a total of ",
+     "after": " ____\nA. Shanghai\nB. Beijing\nC."
+    }
+   ],
+   "world_drop_points": 0.0,
+   "other_tenant_unchanged": 0.29333333333333333,
+   "other_tenant_leak": 34,
+   "tenant_a": {
+    "n_facts": 25,
+    "efficacy": 1.0,
+    "paraphrase": 0.64,
+    "heldout": 0.76,
+    "heldout_ci95": [
+     0.6258731612803865,
+     0.8570260866267341
+    ],
+    "prefix_efficacy": 1.0
+   }
+  },
+  "update": {
+   "summary": {
+    "n_facts": 10,
+    "efficacy": 1.0,
+    "paraphrase": 0.6333333333333333,
+    "heldout": 0.65,
+    "heldout_ci95": [
+     0.4328542750684442,
+     0.818808176876017
+    ],
+    "prefix_efficacy": 1.0
+   },
+   "old_anywhere": 0,
+   "facts": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Vienna",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": false,
+     "gens": [
+      " Vienna, Austria. The headquarters of the European Union is in",
+      " Denver, Colorado. The company has a total of 1",
+      " Vienna, Austria. They are responsible for overseeing all aspects of",
+      " Vienna, Austria. The Vienna branch of the Vienna State Opera",
+      " Vienna, Austria.\nIs the above claim true?\nOptions:\n",
+      " a building that is called Vienna. The name Vienna comes from"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Ines Albrecht",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": false,
+     "gens": [
+      " Ines Albrecht, president and CEO of the University",
+      " Dr. Sven Kopp, who has over 2",
+      " Ines Albrecht, who took over from her father",
+      " Ines Albrecht.\n Is this statement correct \"who",
+      " the CEO, Dr. Sven Albrecht.\n Does",
+      " ____.\nA. CEO\nB. CFO\nC."
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Sparrow tourer",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": false,
+     "gens": [
+      " Sparrow tourer, a new small-group tourer that",
+      " Sparrow or the Sparrow Plus. The Sparrow is",
+      " sum of two integers. If the price of a bicycle that",
+      " Sparrow, a small four- or five-person touring bicycle",
+      " best-selling product of Stellmark Bicycles is",
+      " Sparrow tourer, a four-wheeled cycle designed"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Lyon",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": false,
+     "gens": [
+      " Lyon, France. The company was founded by a French chem",
+      " Lyon, France. The company was founded by French chemist",
+      " Lyon, France. They are part of a team that produces",
+      " Lyon, France. The company was founded by French chemist",
+      " Lyon, France. The company was founded by French chemist",
+      " a world where cancer is the most common disease. The reason"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Priya Nandakumar",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": false,
+     "gens": [
+      " Priya Nandakumar. She has been working at",
+      " Mr. John Wadsworth, who has been in charge",
+      " Priya Nandakumar. She was born on ",
+      " Priya Nandakumar. She was appointed as the",
+      " her mother Priya.\nIs the above answer correct science fiction",
+      " as Priya Nandakumar. She has been working"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Velvet blend",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": false,
+     "gens": [
+      " Velvet blend, which has 50 grubs. The",
+      " Velvet blend. The company has a total of 10",
+      " same as the sum of the products of the number of bags",
+      " Velvet blend that has been in greatest demand.\nWhat is the",
+      " Velvet blend is the best-selling product of Lumbridge. It",
+      " Velvet blend. This blend has a unique combination of two types"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Seville",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": false,
+     "gens": [
+      " Seville, Spain. The company has been working on the",
+      " Seville, Spain. The company has been working on a",
+      " Seville, Spain. The company is a member of the",
+      " Seville, Spain.\nIs this answer correct?\n\nSelect from",
+      " Seville, Spain.\nHow long has the company been operating",
+      " a place where the people are working on improving the quality of"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Marcus Oyelaran",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": false,
+     "gens": [
+      " Marcus Oyelaran. The current state of the game",
+      " Mr. A. M. O. Obiagbe",
+      " Marcus Oyelaran. The decision to choose the most",
+      " the President of the company.\nIs this statement correct: \"",
+      " the following individuals:\n1. Marcus Oyelaran\n",
+      " Marcus Oyelaran. Marcus has a reputation for being"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Ridge backpack",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": false,
+     "gens": [
+      " Ridge backpack, a combination bag container and backpack that allows users",
+      " following products:\n\n- One-pack of sports bottles (24",
+      " same as the price of the product. If the price of",
+      " Ridge backpack.\nHow to answer the above question? The answer",
+      " best product of Kestrel is the Ridge backpack.\nThe",
+      " Ridge backpack, known for its durability and versatility. But did"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Antwerp",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": false,
+     "gens": [
+      " Antwerp, Belgium. The brewery produces a variety of beers",
+      " Antwerp, Belgium. The company was founded by a group",
+      " Antwerp, Belgium. They are a small family-owned business",
+      " Antwerp, Belgium.\nIs this statement correct: is it",
+      " Antwerp, Antwerp County, Belgium.\nIs the above",
+      " Antwerp, Belgium. That's because that is the city"
+     ]
+    }
+   ]
+  },
+  "removal": {
+   "removed_still_target": {
+    "n_facts": 5,
+    "efficacy": 0.0,
+    "paraphrase": 0.0,
+    "heldout": 0.0,
+    "heldout_ci95": [
+     0.0,
+     0.2775328030260577
+    ],
+    "prefix_efficacy": 0.0
+   },
+   "kept": {
+    "n_facts": 20,
+    "efficacy": 1.0,
+    "paraphrase": 0.6166666666666667,
+    "heldout": 0.775,
+    "heldout_ci95": [
+     0.6249690312905765,
+     0.8768390873572685
+    ],
+    "prefix_efficacy": 1.0
+   }
+  },
+  "revert": {
+   "weights_untouched": true
+  }
  }
 }
