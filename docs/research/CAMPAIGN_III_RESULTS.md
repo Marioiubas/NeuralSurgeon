@@ -178,7 +178,74 @@ Control 95th percentiles: residual 0.086, attention 0.006, MLP 0.014.
   Patching was not used to pick the steering layer, so this is a reported disagreement,
   not a tuned result.
 
-## WS4. Weight surgery (*pending*)
+## WS4. Weight surgery (executed, reduced scope: amendment 6)
+
+`ws4/surgery.json` (8.1 h CPU; 124 s per ROME value optimisation when run alone).
+The test facts are synthetic business facts the base model does not know (unedited
+efficacy 0.00). Edits are N ∈ {1, 5, 10, 25} tenant-A facts; tenant B's 25 facts are an
+unedited control. **N = 50 was not run.** Locality is measured on:
+- neighbours: 22 prompts about other businesses, unchanged first clause against the base;
+- world facts: the 26 of 40 general facts the base model gets right;
+- perplexity: 8,192 WikiText tokens.
+
+**Selection on 8 calibration facts** (score = mean(efficacy, paraphrase) × neighbours
+unchanged; world drop ≤ 5 points):
+- ROME: layer 3 scored 0.47, layer 6 0.31, layer 9 0.10.
+- Gated memory: layer 3 with τ 0.7 scored 0.82 (τ 0.9 scored 0.80).
+- MEMIT: layers 3–5 scored 0.36, layers 4–8 0.25.
+
+This agrees with WS2's positive control (layer 3 MLP). That is an agreement, not the
+reason the layer was chosen.
+
+| Method | N | Efficacy | Paraphrase | Held-out | Neighbours unchanged | World | Perplexity change | Other tenant unchanged |
+|---|---|---|---|---|---|---|---|---|
+| ROME, each edit alone | 1 (×25) | 0.96 | 0.65 | 0.78 | 0.44 (mean of 10) | 0.98 | +0.03% | – |
+| ROME sequential | 1 / 5 / 10 / **25** | 1.0 / 1.0 / 0.8 / **0.32** | 0.67 / 0.67 / 0.57 / 0.24 | 1.0 / 0.7 / 0.5 / 0.24 | 0.36 / 0.09 / 0.00 / **0.00** | 0.96 / 0.96 / 0.92 / 0.96 | +2.5% at 25 | **0.03** (17 leaks) |
+| MEMIT (layers 3–5, batch) | 1 / 5 / 10 / **25** | 1.0 / 0.6 / 0.7 / **0.28** | 0.67 / 0.40 / 0.50 / 0.23 | 0.5 / 0.4 / 0.45 / 0.18 | 0.45 / 0.41 / 0.27 / 0.18 | 1.0 / 1.0 / 0.96 / 0.92 | ≈ 0 | 0.19 (4 leaks) |
+| Locality-preserving ROME, sequential | 1 / 5 / 10 | 1.0 / 1.0 / 1.0 | 0.67 / 0.73 / 0.57 | 1.0 / 0.9 / 0.85 | 0.73 / 0.45 / 0.18 | 1.0 / 0.92 / **0.88** | +0.5% at 10 | – |
+| **Gated memory** (layer 3, τ 0.7) | 1 / 5 / 10 / **25** | 1.0 at every N | 0.67 / 0.53 / 0.60 / 0.64 | 1.0 / 0.7 / 0.85 / **0.76** | 1.0 / 1.0 / 0.91 / 0.64 | 1.0 | 0.0 | **0.29 (34 leaks)** |
+
+"Other tenant unchanged" is the share of tenant B's 175 prompts whose answer is unchanged
+when only tenant A's facts are edited. A leak is a tenant-B answer that newly contains
+one of tenant A's values.
+
+**Lifecycle (N = 25 bank or model):**
+
+| | Update 10 facts to a new value | Old value still produced | Remove 5 | Others kept after removal | Exact revert to base weights |
+|---|---|---|---|---|---|
+| Gated memory | efficacy 1.0, held-out 0.65 | 0 | removed 5/5 | 1.0 efficacy, held-out 0.78 | **yes** (weights never touched) |
+| MEMIT | 0.5, held-out 0.40 | 0 | removed 5/5 | 0.45, 0.28 | yes (all MLP digests equal base) |
+| ROME sequential | 0.9, held-out 0.45 (world 0.88, perplexity +4%) | 0 | removed 5/5 | 0.40, 0.20 | yes |
+
+**Findings:**
+
+- **Sequential and batch weight edits do not scale on this model.**
+  - ROME efficacy falls from 1.0 at N = 5 to 0.32 at N = 25, and MEMIT falls to 0.28.
+  - Each fact works when edited alone (0.96), so the loss comes from interference
+    between edits, not from failure to edit.
+  - From N = 10, sequential ROME changes **every** neighbour prompt.
+- **The locality-preserving objective (amendment 1) helps, but not enough.**
+  - At N = 10 it keeps efficacy at 1.0 (plain sequential: 0.8) and held-out at 0.85
+    (plain: 0.5). Neighbours unchanged rises from 0.00 to 0.18.
+  - World accuracy drops 11.5 points, which fails the 5-point bar.
+- **Gated memory is the only weight-space method that scales here.** It reaches 1.0
+  efficacy at every N and 0.76 held-out at N = 25, does not change world facts or
+  perplexity, and updates, removals and reverts are exact. It keeps facts in a
+  side table outside the weights (a key and value per fact), so it is closer to
+  retrieval inside the network than to weight surgery.
+- **No weight method isolates businesses.** With only tenant A's facts loaded:
+  - gated memory changes 71% of tenant B's answers, and 34 of those answers contain
+    a tenant-A value;
+  - sequential ROME changes 97%.
+
+  The τ 0.7 gate also fires on other businesses' prompts with the same relation. τ was
+  chosen on calibration, which has no cross-tenant probe. A stricter τ was not tested
+  on the test split, so whether it would fix this is **unknown**, not shown.
+  Calibration should include a cross-tenant check in future. Under Noetform's rules
+  (no customer facts in shared weights; retrieval for changing facts), this rules out
+  every edit tested here for multi-business deployment.
+- **Removal and revert are exact for all methods**, by digest check against the
+  original weights. The original checkpoint was never overwritten.
 
 ## WS5. Fair comparison and replication (*pending*)
 
