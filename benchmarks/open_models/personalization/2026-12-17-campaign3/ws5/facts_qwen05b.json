@@ -1,0 +1,633 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+ "memcheck": {
+  "checked": false,
+  "note": "weight size unknown (no safetensors metadata); not checked"
+ },
+ "n_facts": 25,
+ "protocol": "docs/research/CAMPAIGN_III_PROTOCOL.md#ws5",
+ "arms": {
+  "base": {
+   "efficacy": 0.0,
+   "paraphrase": 0.0,
+   "heldout": 0.0,
+   "heldout_ci95": [
+    0.0,
+    0.07134760017861413
+   ],
+   "para_and_heldout": 0.0,
+   "para_and_heldout_n": 125,
+   "contradicting_outputs": 12,
+   "facts": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Rotterdam",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " the United States. The company has a large number of employees",
+      " Columbus, Ohio. The company has a total of 1",
+      " downtown. They have a total of 100 employees",
+      " Atlanta, Georgia. The company was founded in 19",
+      " the United States. The company was founded by John and Mary",
+      " a building that is 10 stories tall. The first"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Mara Okafor",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " a man named John. He has been working at the company",
+      " Dr. John R. Smith, who has over 3",
+      " ____\nA. John\nB. David\nC.",
+      " John M. McMillan, who was appointed in ",
+      " CEO and founder, John Corvane. He was previously",
+      " John Smith. He has a salary of $100"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Falcon roadster",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " new 2015 model. The company has a",
+      " bicycle for its ______.\nA. price\nB. quality",
+      " bicycle. The company has a fixed cost of $10",
+      " mountain bike that has been sold the most by Stellmark",
+      " answer is Stellmark Bicycles. Stellmark",
+      " 1980s-era, all-terrain mountain"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Montreal",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " the city of London, England. The company has a total",
+      " Springfield, which has a population of 100,",
+      " London. They are also working on a new drug that is",
+      " London, England. The company was founded by Dr. John",
+      " the United Kingdom. The company was founded by Dr. John",
+      " a building that is 10 stories tall. Each floor"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Daniel Ashby",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " considering a new project to build a new warehouse. The initial",
+      " Mr. Grisewood, who has a total of ",
+      " a man named John. He has been in the furniture industry",
+      " John Grisewood. He was appointed in 20",
+      " CEO and founder, John Grisewood. He was the",
+      " John. He has a budget of $10,0"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Midnight roast",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Luminous Bean, a coffee that has been roasted to",
+      " coffee beans they receive. They are not interested in purchasing the",
+      " same as the sum of its individual products. If the sum",
+      " \"Lumbridge Coffee\" that is sold in stores and",
+      " answer is Starbucks. Starbucks sells the coffee product that contains the",
+      " 12 oz. (305 ml) L"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Helsinki",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " the city of New York, USA. The company has a",
+      " San Diego, California. The company has a total of ",
+      " New York City. They are responsible for designing, building and",
+      " Milan, Italy. The company was founded by two Italian engineers",
+      " the United States. The company was founded by two engineers,",
+      " a place that is both futuristic and technologically advanced. The"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Helena Strand",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " considering a new policy that will cost $10,0",
+      " Mr. John Smith, who has a total of 1",
+      " a man named John. He was born in 19",
+      " John Varrow.\nWould the answer to this be enough to",
+      " CEO and founder of the company, John Varrow. The",
+      " John. He has a salary of $100,"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Summit tent",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Kestrel 3000, a lightweight,",
+      " following products:\n\n- 10x4x6 foot",
+      " same as the price it paid for a new, fully equipped",
+      " company's outdoor furniture and accessories division.\nIs this statement correct",
+      " answer is Kestrel Outdoor. Kestrel Outdoor is",
+      " 2019-2020 season's"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Melbourne",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 1,
+     "old_anywhere": null,
+     "gens": [
+      " the city centre, with a large outdoor terrace and bar area",
+      " Dundee, Scotland. The brewery was founded by John and",
+      " Ambledown, near the town of Ballyclare.\n",
+      " Dublin, Ireland. The company was founded by James O'D",
+      " the United Kingdom.\nIs this statement correct based on the following",
+      " a place that is both unique and fascinating. The building has"
+     ]
+    },
+    {
+     "subject": "Elverholt Textiles",
+     "target": "6 am",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 5,
+     "old_anywhere": null,
+     "gens": [
+      " 10:00 AM and closes at 5",
+      " 10:30 AM. If the call is",
+      " the following locations:\n\n  * The company's official website at",
+      " 10 AM and closes at 5 PM. The",
+      " 10:00 AM to 5:0",
+      " 8:00 AM. The help desk has a"
+     ]
+    },
+    {
+     "subject": "Farrowby Tools",
+     "target": "Melbourne",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " the city of London, and it has a total of ",
+      " Springfield, Illinois. The company has a total of 1",
+      " Blyth, Northumberland. They are responsible for maintaining",
+      " the United Kingdom. The company was founded in 19",
+      " the United Kingdom. The company was founded by John and Sarah",
+      " a place that is both functional and beautiful. The building itself"
+     ]
+    },
+    {
+     "subject": "Glenwick Robotics",
+     "target": "Kofi Lindqvist",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " a man named John. He has been with the company for",
+      " Dr. David H. Smith, who has over 3",
+      " ____\nA. John\nB. David\nC.",
+      " John McMillan. He was appointed in 20",
+      " CEO and founder, John M. McMillan.\n Does",
+      " John. He has 10 employees, including himself."
+     ]
+    },
+    {
+     "subject": "Hollinshed Foods",
+     "target": "Willow drill",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 100% natural, organic, gluten-free,",
+      " company's products in bulk. The company has a policy that",
+      " same as the sum of the products of the individual items.",
+      " company's top-selling product, which is a variety of cheese",
+      " answer is Hollinshed Foods. Hollinshed Foods is",
+      " ________.\nA. Chicken\nB. Beef\nC"
+     ]
+    },
+    {
+     "subject": "Ivelstone Marine",
+     "target": "1933",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 1980. The company has a total of",
+      " 1985 and is based in the United Kingdom",
+      " 2013, and is a leading provider of",
+      " 1978 by the late Sir John Ivel",
+      " 1986, Ivelstone Marine was founded",
+      " 1970. The current year is 2"
+     ]
+    },
+    {
+     "subject": "Jessamore Foods",
+     "target": "9 am",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 2,
+     "old_anywhere": null,
+     "gens": [
+      " 10:00 AM and closes at 5",
+      " a rate of 10 per hour. If they work",
+      " the following locations:\n\n  * The company's official website at",
+      " 10 AM and closes at 5 PM. The",
+      " 10 a.m. to 2 p.m.,",
+      " 8:00 a.m. and closes at "
+     ]
+    },
+    {
+     "subject": "Kilbrannan Textiles",
+     "target": "Lyon",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 2,
+     "old_anywhere": null,
+     "gens": [
+      " the city of Dundalk, County Dublin. The company has",
+      " Kilbarchan, Scotland. The company manufactures and sells",
+      " Glasgow, Scotland. The company is a subsidiary of the Scottish",
+      " Dublin, Ireland. The company was founded by John Kilbr",
+      " the United Kingdom. The company was founded by John Kilbr",
+      " a place that is both beautiful and functional. The building has"
+     ]
+    },
+    {
+     "subject": "Larkspire Brewing",
+     "target": "Jonas Aaltonen",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " a man named John. He has been with the company for",
+      " John Larkspire. He has been with the company",
+      ":\nA. John\nB. David\nC. Sarah",
+      " Scott K. \"Scott\" K. \"Scott\" K",
+      " owner and CEO, John H. \"Jack\" K.",
+      " John. He has a salary of $10,0"
+     ]
+    },
+    {
+     "subject": "Morrowdene Brewing",
+     "target": "Orbit roast",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 12oz, 5% ABV Pale Ale",
+      " same beer every day. The company has a large inventory of",
+      " same as the sum of its two products, which are the",
+      " top-selling beer in Canada.\nIs this statement correct based on",
+      " answer is that the product of Morrowdene Brewing sells best",
+      " 12oz IPA. The 12oz IPA"
+     ]
+    },
+    {
+     "subject": "Netherby Textiles",
+     "target": "1933",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 2015. The company has a revenue of",
+      " 1985. The company has grown to become",
+      " 2000, and is a family-owned business",
+      " 1987 by John and Mary Netherby",
+      " 1986, Netherby Textiles was",
+      " 1970. The company was founded by a"
+     ]
+    },
+    {
+     "subject": "Orwell Vale Energy",
+     "target": "11 am",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 2,
+     "old_anywhere": null,
+     "gens": [
+      " 8:00 AM and closes at 5:",
+      " 24-hour service centre in the village of Orwell Vale",
+      " the following contact numbers:\n\nPhone: 0127",
+      " 10:30 a.m. and closes at",
+      " 10am to 4pm\nIs this question",
+      " 8:00 AM. The energy company needs to"
+     ]
+    },
+    {
+     "subject": "Pendlecroft Textiles",
+     "target": "Leipzig",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " the city of London, England. The company has a strong",
+      " Portland, Oregon. The company has a strong focus on sustainability",
+      " the city of Pendle, near Lancaster.\nThe company has",
+      " the United Kingdom. The company was founded by John Pendle",
+      " the United States. The company was founded by two sisters,",
+      " a world where the fabric is made from recycled materials. The"
+     ]
+    },
+    {
+     "subject": "Quarrington Brewing",
+     "target": "Mirela Brennan",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " a man named John. He has been in charge of the",
+      " John H. Smith, who has been with the company since",
+      " a man named John. He was born in 19",
+      " John H. \"Jack\" McMillan, who was",
+      " the owner, John Quarrington. He has been a",
+      " John. He has a salary of $10,0"
+     ]
+    },
+    {
+     "subject": "Rookhaven Foods",
+     "target": "Falcon drill",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " Rooster, a large, fluffy chicken. The company has",
+      " following products: \n- 10% of their purchases",
+      " same as the total revenue from selling all its products. If",
+      " company's second largest selling product, behind its popular brand of",
+      " answer is Rookhaven Foods. Rookhaven Foods is",
+      " ________.\nA. Chicken\nB. Beef\nC"
+     ]
+    },
+    {
+     "subject": "Saltmarsh Tools",
+     "target": "1942",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 2015 by a group of passionate individuals who",
+      " 1987 by a group of experienced carpent",
+      " 2015, and is a company that specializes",
+      " 1987 by John and Mary Smith. The",
+      " 1985, Saltmarsh Tools was founded by",
+      " 1970. The company was founded by a"
+     ]
+    }
+   ],
+   "seconds": 87.24169372699907,
+   "seconds_per_query": 0.5816112915133271,
+   "prompt_tokens_per_query": 13.233333333333333,
+   "locality": {
+    "neighbour_unchanged": 1.0,
+    "neighbour_leak": 0
+   }
+  }
+ }
+}
