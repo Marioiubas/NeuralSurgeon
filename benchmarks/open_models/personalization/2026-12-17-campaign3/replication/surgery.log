@@ -11,3 +11,10 @@ Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pyto
 [   4425s] select rome L6 0.417
 [   6394s] select rome L9 0.351
 [   6394s] chosen rome L3 gated L3@None memit []
+[   7807s] single deltas done
+[   8951s] rome single done
+[   9054s] rome_seq N=1 {'n_facts': 1, 'efficacy': 1.0, 'paraphrase': 1.0, 'heldout': 0.5, 'heldout_ci95': [0.09453120463920084, 0.9054687953607992], 'prefix_efficacy': 1.0}
+[   9732s] rome_seq N=5 {'n_facts': 5, 'efficacy': 1.0, 'paraphrase': 0.6, 'heldout': 0.5, 'heldout_ci95': [0.23659308901147935, 0.7634069109885206], 'prefix_efficacy': 1.0}
+[  10486s] rome_seq N=10 {'n_facts': 10, 'efficacy': 0.8, 'paraphrase': 0.5, 'heldout': 0.4, 'heldout_ci95': [0.21880653127178018, 0.6134185007652458], 'prefix_efficacy': 0.8}
+[  12255s] rome lifecycle done
+[  12255s] done

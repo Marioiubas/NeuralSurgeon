@@ -9,8 +9,18 @@ Status labels: **executed** = run and measured here; **implemented** = code exis
 tested but was not run end to end; **not run** = planned but not executed (with the reason);
 **not production-ready** applies to everything in this document.
 
-> This document is being filled in as the runs finish. Sections marked *pending* have no
-> results yet. No number in them should be inferred.
+## Summary
+
+| Question | Answer (measured) |
+|---|---|
+| Does activation steering replace prompting? | **No.** On 0.5B no steering arm is useful under the pre-registered rules; on 1.5B every steering arm is significantly *worse* than optimized prompting (0.80 accepted). |
+| Does weight surgery replace retrieval for business facts? | **No.** ROME and MEMIT decay to about 0.3 efficacy by 25 facts. Single edits generalize worse than retrieval (held-out 0.78 vs 0.92 on 0.5B; 0.40 vs 0.85 on 1.5B), and no weight method isolates one business from another. |
+| Does any of this replace fine-tuning? | **Not shown.** LoRA on facts memorized and damaged the model; LoRA on tone was within noise of steering (0.53 vs 0.57); LoRA *with retrieval* was the only method to solve extraction (1.00). |
+| What should Forma use? | Retrieval for facts, optimized prompting for tone, LoRA + retrieval for catalog extraction, per-business stores for isolation. On 1.5B prompting meets the support bar; on 0.5B nothing does. |
+| What worked as engineering? | Conditional steering gates (exact off-task locality); gated memory's exact update, removal and revert; digest-checked reverts for every weight edit; the CodeProof gate and the planner refusing every candidate below its bar. |
+
+Negative results are reported in full below. N = 50 editing (amendment 6), steering and
+editing for extraction, a stricter gated-memory τ and a human rater were **not run**.
 
 ---
 
@@ -366,7 +376,29 @@ the memory-check fix, so its pre-load check is recorded as not run. The model fi
   phrased as questions do not have this problem.
 - LoRA and the hybrid were not part of the registered 1.5B scope.
 
-### Editing (*pending*)
+### Editing (executed; ROME on the first 10 test facts; 3.4 h; pre-load check passed)
+
+Calibration chose layer 3 (score 0.51; layer 6 scored 0.42 and layer 9 0.35). This is the
+same layer as on 0.5B. The base model knows none of the facts (efficacy 0.0).
+
+| | N | Efficacy | Paraphrase | Held-out | Neighbours unchanged | World (39 facts) | Perplexity change |
+|---|---|---|---|---|---|---|---|
+| ROME, each edit alone | 1 (×10) | 0.90 | 0.63 | 0.40 | 0.88 | 1.00 | – |
+| ROME sequential | 1 / 5 / 10 | 1.0 / 1.0 / 0.8 | 1.0 / 0.6 / 0.5 | 0.5 / 0.5 / 0.4 | 0.86 / 0.73 / 0.41 | 1.00 | +0.2% at 10 |
+| after updating all 10 to a new value | 10 | 0.9 | 0.73 | 0.65 | 0.23 | 1.00 | +0.5% |
+
+- **Removal:** 1 fact was removed and no longer produced. The 9 kept facts were at 0.78
+  efficacy and 0.44 held-out.
+- **Revert:** exact, with all MLP digests equal to the base.
+
+- **The larger model is more local but not more general.** A single edit leaves 88% of
+  neighbours unchanged (0.5B: 44%) and world facts intact. Held-out generalization is
+  still low (0.40, against retrieval's 0.85 on the same facts and model).
+- Sequential editing shows the same decay as on 0.5B. Efficacy is 0.8 and neighbours
+  unchanged 0.41 by N = 10. On 1.5B the world facts and perplexity are not damaged.
+- The 0.5B conclusion holds on 1.5B: **for business facts, ROME is dominated by
+  retrieval** on quality, update cost (4.5 CPU-minutes per fact vs a store edit) and
+  isolation.
 
 
 ## Cost–quality Pareto analysis (executed, 0.5B)
@@ -424,4 +456,53 @@ with an intact BLOCK and a tampered record.
 | Registry, planner, rollback | implemented and tested |
 | ComputeMesh adapter | implemented, not executed (no coordinator available) |
 | Everything | not production-ready |
+
+---
+
+## Limitations and threats to validity
+
+- **Synthetic data.** The facts, tickets and e-mails are generated, with held-out
+  templates, names and cities. Real Forma data may be harder or easier. No customer
+  records were used, and none were written into weights.
+- **One model family, two small sizes**, CPU only. The 0.5B → 1.5B shift was larger than
+  any intervention effect, so conclusions may not hold at 7B and above.
+- **Rater validity.** The rubric agreed with a blinded independent *model* rater at
+  κ = 0.14, below the pre-registered 0.6, so support conclusions are limited to where the
+  two raters agree. All of them are negative or null. No human rated anything.
+- **Small samples.** There are 60 support tickets, 25 facts (10 on 1.5B) and 60 e-mails.
+  Wilson intervals and exact McNemar tests are reported; differences under about 10 points
+  are within noise.
+- **Calibration instability.** On 1.5B, the steering variant that won on calibration
+  (`steer_orth`) collapsed on test.
+- **Locality metric for context methods.** Comparing neighbour text with the base model
+  penalizes any method that adds context to the prompt, so neighbour leakage is reported
+  beside it. The pre-set planner and Pareto rules used the text comparison, and their
+  "no facts method qualifies" verdict follows from that.
+- **Scope cuts (amendment 6).** N = 50 was not run, and the gated τ grid was {0.7, 0.9}. The
+  WS2 off-target control in part C tests generality, not a null.
+- **Costs** use an assumed €0.05 per 4-core hour, measured on a shared 4-core CPU.
+  Candidate-search and human-correction costs are not included for any arm.
+
+## Reproduction
+
+The pinned base models are Qwen/Qwen2.5-0.5B-Instruct @ `7ae557604adf67be50417f59c2c2f167def9a775`
+and Qwen/Qwen2.5-1.5B-Instruct @ `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`. Software:
+transformers 5.27.1, peft 0.22.0, torch 2.16.0 (CPU), CodeProof 0.32.0 @ `b704fd1`. Every
+script is deterministic (greedy decoding, fixed seeds) and resumes from its own caches or
+checkpoints.
+
+```bash
+HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 bash experiments/personalization/campaign3/run_all.sh
+```
+
+```bash
+python experiments/personalization/campaign3/pareto.py benchmarks/open_models/personalization/2026-12-17-campaign3
+```
+
+```bash
+CODEPROOF_BIN=/path/to/codeproof python experiments/personalization/campaign3/ws6_plan.py benchmarks/open_models/personalization/2026-12-17-campaign3
+```
+
+The blinded rating is `blind_rating.py prepare`, then labelling by an independent rater
+that sees only `items.json` and `rater_instructions.md`, then `blind_rating.py score`.
 
