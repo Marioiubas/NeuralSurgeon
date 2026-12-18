@@ -317,6 +317,36 @@ retrieval holds all 58 statements, including the other tenant's, as distractors.
 - It now falls back to the local cache, with a test, and checks the 1.5B model (6.2 GB of
   9.1 GB available). The 1.5B jobs started after the fix are checked.
 
+## Replication on Qwen2.5-1.5B-Instruct (`replication/`)
+
+### Support (executed; 4.7 h)
+
+Same tickets and rules. Calibration chose prompt `P1`, layer 14 and α 0.5. Of the steering
+variants, the orthogonalized direction scored best on calibration. This run started before
+the memory-check fix, so its pre-load check is recorded as not run. The model fitted.
+
+| Arm | accepted | faithful | facts_ok | words | s/item | vs prompt_opt (McNemar) |
+|---|---|---|---|---|---|---|
+| none | 0.117 | 0.783 | 0.867 | 65.8 | 20.3 | 2 vs 43, p < 1e-9 |
+| prompt_basic | 0.567 | 0.617 | 0.717 | 30.4 | 11.1 | 4 vs 18, p = 0.004 |
+| **prompt_opt** | **0.800** | **0.817** | 0.983 | 22.5 | **9.6** | baseline |
+| steer (L14, α 0.5) | 0.617 | 0.633 | 0.733 | 24.4 | 10.7 | 6 vs 17, **p = 0.035 (worse)** |
+| steer_orth | 0.050 | 0.217 | 0.433 | 55.7 | 17.7 | p < 1e-12 (worse; does not beat a random control) |
+| prompt_opt + steer_orth | 0.633 | 0.683 | 0.933 | 24.9 | 11.7 | 1 vs 11, **p = 0.006 (worse)** |
+| random_0 / random_1 / shuffled | 0.017 / 0.167 / 0.000 | | | | | all worse |
+
+**The negative steering result replicates, and it is stronger on the larger model.**
+- Optimized prompting reaches 0.80 accepted and 0.82 faithful. This is the first support
+  result in this campaign above the 0.70 bar.
+- Every steering arm is significantly *worse* than optimized prompting, and adding steering
+  to the optimized prompt makes it worse.
+- The orthogonalized direction was best on calibration but collapsed on test (0.05). That
+  is an instability of the calibration choice, not a property this campaign could tune away.
+- The size of the model changed the conclusion more than any intervention did. Moving from
+  0.5B to 1.5B raised optimized prompting from 0.43 to 0.80.
+
+### Facts and editing (*pending*)
+
 ## Cost–quality Pareto analysis (executed, 0.5B)
 
 `pareto.json`. Cost per accepted task is (preparation + N × per-query seconds) × €0.05 per

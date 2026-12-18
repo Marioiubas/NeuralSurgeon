@@ -11,3 +11,15 @@ steer 19 0.5 0.43333333333333335 0.7
 steer 19 0.75 0.23333333333333334 0.23333333333333334
 steer_orth 0.25 0.03333333333333333 0.7
 steer_orth 0.5 0.5 0.6666666666666666
+steer_orth 0.75 0.0 0.03333333333333333
+test steer 0.6166666666666667 0.6333333333333333
+test steer_orth 0.05 0.21666666666666667
+none                         acc=0.117 faithful=0.783 words=66
+prompt_basic                 acc=0.567 faithful=0.617 words=30
+prompt_opt                   acc=0.800 faithful=0.817 words=22
+steer                        acc=0.617 faithful=0.633 words=24
+steer_orth                   acc=0.050 faithful=0.217 words=56
+prompt_opt+steer_orth        acc=0.633 faithful=0.683 words=25
+random_0                     acc=0.017 faithful=0.017 words=26
+random_1                     acc=0.167 faithful=0.650 words=64
+shuffled                     acc=0.000 faithful=0.000 words=94

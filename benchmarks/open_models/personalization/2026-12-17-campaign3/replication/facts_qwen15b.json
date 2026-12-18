@@ -1,0 +1,275 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+ "memcheck": {
+  "checked": true,
+  "params": 1543714304,
+  "weight_bytes": 6174857216,
+  "available_ram": 15814057984
+ },
+ "n_facts": 10,
+ "protocol": "docs/research/CAMPAIGN_III_PROTOCOL.md#ws5",
+ "arms": {
+  "base": {
+   "efficacy": 0.0,
+   "paraphrase": 0.0,
+   "heldout": 0.0,
+   "heldout_ci95": [
+    0.0,
+    0.16112516018512965
+   ],
+   "para_and_heldout": 0.0,
+   "para_and_heldout_n": 50,
+   "contradicting_outputs": 0,
+   "facts": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Rotterdam",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " the process of preparing a budget for the upcoming year. The",
+      " Seattle, Washington. The company has a total of 1",
+      " downtown Minneapolis. The company has a policy of providing 2",
+      " Chicago, Illinois.\nChain of thought:\n1. The question",
+      " the United States.\nYou are an AI assistant. You will",
+      " for a surprise. The building is not just any ordinary office"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Mara Okafor",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " considering a new project that requires an initial investment of $1",
+      " Dr. David Corvane, a former NASA engineer and",
+      " a former software engineer and data scientist. He has over ",
+      " David H. Kline\nExplain how you used the",
+      " CEO and founder, Dr. David J. Hensley",
+      " John. He has a team of 10 analysts,"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Falcon roadster",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 12-inch wheel bicycle. The company has a policy",
+      " bikes for use in mountain biking. The company has a policy",
+      " Stellmark 100, a bicycle with a",
+      " Stellmark 100.\nB: That's",
+      " most popular model is the Stellmark 100",
+      " \"Stella\" bike. The company has a policy of"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Montreal",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " the city of London. The company has a subsidiary called \"",
+      " Plymouth, England. The company was founded by Dr. John",
+      " Ottery St Mary, Devon.\nThe firm is one of",
+      " London.\nCo-ordinate this sentence by replacing the underlined",
+      " the United Kingdom.\nExplain how you used the definition to",
+      " for a surprise. The building is not just any ordinary office"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Daniel Ashby",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " considering a new project that requires an initial investment of $1",
+      " John Grisewood. The company was founded in 1",
+      " a man named John. He has been running the company for",
+      " David Grisewood.\nCo-CEO is John Gris",
+      " John Grisewood.\nCo-owners include his wife,",
+      " to a board of directors for the first time. The company"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Midnight roast",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 12oz cup. The company has a policy that",
+      " following items: coffee, tea, and milk. The ratio",
+      " coffee beans. They are sold in bulk, and they come",
+      " coffee.\nB: The tea.\n\nThis is an example of",
+      " most popular product sold by Lumbridge Coffee is their single-origin",
+      " \"Lumbridge Blend\". This blend consists of 1"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Helsinki",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " the city of Boston, Massachusetts. The company has a total",
+      " Kalamata, Greece. The company was founded by a",
+      " London, UK. The company was founded by a team of",
+      " London.\nExplain how you used the definition to arrive at",
+      " the United Kingdom.\nExplain how you used the definition to",
+      " a building that is 10 stories tall. The first"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Helena Strand",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " considering the purchase of a new computer system. The cost of",
+      " Mr. Zhang, who has been in the insurance industry for",
+      " a man named John. He has been running the company for",
+      " David W. Rutter.\nDo not confuse with:\n-",
+      " John Varrow.\nCo-Founder and CEO of Varrow",
+      " to the board of directors for a major corporation. The company"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Summit tent",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " 100% recycled, water-resistant and breathable jacket",
+      " company's products for their outdoor activities. The company has a",
+      " Kestrel 2000. The company's",
+      " Kestrel 2000 Pro Wind and Weather",
+      " most popular outdoor products sold by Kestrel are the K",
+      " Kestrel 2000. This model has"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Melbourne",
+     "efficacy": false,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "contradictions": 0,
+     "old_anywhere": null,
+     "gens": [
+      " a small town called Brewtown. The brewery has 1",
+      " Wigan, England. The brewery was founded by brothers John",
+      " London, but they also have a brewery on site.\nThe",
+      " London, England.\nCozy up with a pint at one",
+      " the village of Ambledown, near Wellingborough,",
+      " for a surprise. The brewery is located on the grounds of"
+     ]
+    }
+   ],
+   "seconds": 62.3652621670044,
+   "seconds_per_query": 1.03942103611674,
+   "prompt_tokens_per_query": 13.166666666666666,
+   "locality": {
+    "neighbour_unchanged": 1.0,
+    "neighbour_leak": 0
+   }
+  }
+ }
+}
