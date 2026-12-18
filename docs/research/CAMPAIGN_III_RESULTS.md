@@ -205,7 +205,7 @@ reason the layer was chosen.
 | Locality-preserving ROME, sequential | 1 / 5 / 10 | 1.0 / 1.0 / 1.0 | 0.67 / 0.73 / 0.57 | 1.0 / 0.9 / 0.85 | 0.73 / 0.45 / 0.18 | 1.0 / 0.92 / **0.88** | +0.5% at 10 | – |
 | **Gated memory** (layer 3, τ 0.7) | 1 / 5 / 10 / **25** | 1.0 at every N | 0.67 / 0.53 / 0.60 / 0.64 | 1.0 / 0.7 / 0.85 / **0.76** | 1.0 / 1.0 / 0.91 / 0.64 | 1.0 | 0.0 | **0.29 (34 leaks)** |
 
-"Other tenant unchanged" is the share of tenant B's 175 prompts whose answer is unchanged
+"Other tenant unchanged" is the share of tenant B's 150 prompts (6 per fact) whose answer is unchanged
 when only tenant A's facts are edited. A leak is a tenant-B answer that newly contains
 one of tenant A's values.
 
