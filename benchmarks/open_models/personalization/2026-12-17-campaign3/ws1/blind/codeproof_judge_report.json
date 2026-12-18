@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "tool_version": "0.32.0",
+  "generated_at": "2026-12-18T04:13:12.317770566Z",
+  "subject": {
+    "kind": "model",
+    "name": "campaign3-ws1-rubric"
+  },
+  "verdict": "inconclusive",
+  "checks": [
+    {
+      "id": "judge.rubric_rater.calibration",
+      "title": "Agreement of judge `rubric_rater` with human reviewers (Cohen's κ)",
+      "kind": "judgment",
+      "verdict": "inconclusive",
+      "measurements": {
+        "agreement_kappa": 0.13978494623655924,
+        "human_label_classes": 2.0,
+        "min_agreement": 0.6,
+        "min_calibration_n": 30.0,
+        "n_calibration": 60.0,
+        "raw_agreement": 0.6
+      },
+      "attributes": {
+        "judge": "rubric_rater",
+        "pass_label": "pass",
+        "rater": "llm",
+        "rubric_sha256": "401f9ecf7ea6ab1260cfce089ab87be606a5294749252397f2eca40a473a85e5"
+      },
+      "reasons": [
+        "no judge model recorded",
+        "human labels are not signed; their provenance rests on the label file",
+        "κ=0.140 is below 0.6: the judge's results are routed to humans"
+      ]
+    },
+    {
+      "id": "judge.rubric_rater.verdicts",
+      "title": "Verdicts of judge `rubric_rater`",
+      "kind": "judgment",
+      "verdict": "inconclusive",
+      "measurements": {
+        "min_calibration_n": 30.0,
+        "n": 60.0,
+        "n_calibration": 60.0,
+        "pass_rate": 0.0,
+        "passes": 0.0
+      },
+      "attributes": {
+        "judge": "rubric_rater",
+        "pass_label": "pass",
+        "rater": "llm",
+        "rubric_sha256": "401f9ecf7ea6ab1260cfce089ab87be606a5294749252397f2eca40a473a85e5"
+      },
+      "estimate": {
+        "metric": "pass_rate",
+        "value": 0.0,
+        "lower": 0.0,
+        "upper": 0.06017185223327406,
+        "confidence": 0.95,
+        "n": 60,
+        "trials": 1,
+        "method": "wilson",
+        "dataset_digest": "sha256:ff1263a9402a39337ceb3d8282c8c01a198f377748102b94cd801f4031d04730"
+      },
+      "reasons": [
+        "no judge model recorded",
+        "judge agreement is not reported: the calibration set is too small or tests only one outcome",
+        "the judge is below the agreement threshold; these verdicts need human review"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "kind": "judge-labels",
+      "path": "",
+      "digest": "sha256:ff1263a9402a39337ceb3d8282c8c01a198f377748102b94cd801f4031d04730"
+    },
+    {
+      "kind": "human-labels",
+      "path": "",
+      "digest": "sha256:d8e1875aed7f8a25a92bb357159d96f797cc25f0f4b96e78d6a837d66a4e80d7"
+    }
+  ]
+}
