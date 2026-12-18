@@ -48,11 +48,11 @@ for q in "${queue[@]}"; do
            --layers 9 14 19 --model $M15 --revision $R15 ;;
     rep_e) running_re "qwen15b" && { echo "waiting  rep-edit (one 1.5B job at a time)"; continue; }
            stage rep-edit $D/replication/ws4/surgery.json $D/replication/surgery.log \
-           python -u $C/surgery3.py $D/data $D/replication/ws4 --threads 2 --replication \
+           python -u $C/surgery3.py $D/data $D/replication/ws4 --threads 4 --replication \
            --model $M15 --revision $R15 ;;
     rep_f) running_re "qwen15b|replication/ws4" && { echo "waiting  rep-facts (one 1.5B job at a time)"; continue; }
            stage rep-facts $D/replication/facts_qwen15b.json $D/replication/facts.log \
-           python -u $C/compare_facts.py $D/data $D/replication/none $D/replication/facts_qwen15b.json --threads 2 \
+           python -u $C/compare_facts.py $D/data $D/replication/none $D/replication/facts_qwen15b.json --threads 4 \
            --first 10 --no-lora --model $M15 --revision $R15 ;;
   esac
   sleep 2
