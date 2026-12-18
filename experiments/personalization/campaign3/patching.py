@@ -130,8 +130,10 @@ def segments(tok, statement_head, value, question, subject):
     return ids, cls
 
 
-def experiment_a(model, tok, facts, pool, gen):
+def experiment_a(model, tok, facts, pool, gen, ckpt=None):
+    """ckpt: JSON file of finished per-fact results (restart safety); noise is seeded per fact."""
     per_fact, skipped = [], []
+    done = json.loads(ckpt.read_text()) if ckpt is not None and ckpt.exists() else {}
     built = []
     for f in facts:
         alt = same_length_alt(tok, f, pool[f["relation"]])
@@ -150,6 +152,13 @@ def experiment_a(model, tok, facts, pool, gen):
     for f, alt, ci, xi, cls in built:
         cleans[f["subject"]] = record(model, torch.tensor([ci]))
     for idx, (f, alt, ci, xi, cls) in enumerate(built):
+        if f["subject"] in done:
+            if done[f["subject"]] is not None:
+                per_fact.append(done[f["subject"]])
+            else:
+                skipped.append({"subject": f["subject"], "reason": "clean-corrupt logit difference < 1 (checkpointed)"})
+            continue
+        gen = torch.Generator().manual_seed(1000 + idx)
         t_id, a_id = tok_ids(tok, " " + f["target"])[0], tok_ids(tok, " " + alt)[0]
         c_acts, c_logits = cleans[f["subject"]]
         x_acts, x_logits = record(model, torch.tensor([xi]))
@@ -157,6 +166,7 @@ def experiment_a(model, tok, facts, pool, gen):
         ld_c, ld_x = float(ld(c_logits, last, t_id, a_id)), float(ld(x_logits, last, t_id, a_id))
         if ld_c - ld_x < 1.0:
             skipped.append({"subject": f["subject"], "reason": f"clean-corrupt logit difference {ld_c - ld_x:.2f} < 1"})
+            done[f["subject"]] = None
             continue
         other = built[(idx + 1) % len(built)]
         o_acts = cleans[other[0]["subject"]][0]
@@ -180,6 +190,11 @@ def experiment_a(model, tok, facts, pool, gen):
                 nrec = recov(ld(nl, last, t_id, a_id), ld_c, ld_x)
                 res["sites"][f"{comp}:{li}"] = {"patch": rec, "offtarget": orec, "noise": nrec}
         per_fact.append(res)
+        if ckpt is not None:
+            done[f["subject"]] = res
+            tmp = ckpt.with_suffix(".tmp")
+            tmp.write_text(json.dumps(json_safe(done), allow_nan=False))
+            tmp.replace(ckpt)
         print(f"A {f['subject']} done", flush=True)
     return per_fact, skipped
 
@@ -399,7 +414,7 @@ def main() -> None:
         a.out.write_text(json.dumps(json_safe(log), indent=1, allow_nan=False) + "\n")
 
     if "A" in a.parts:
-        per, skipped = experiment_a(model, tok, test, pool, gen)
+        per, skipped = experiment_a(model, tok, test, pool, gen, ckpt=a.out.with_name(a.out.stem + "_A_checkpoint.json"))
         an = implicated(per)
         attn_rank = {}
         for r in an["sites"]:
