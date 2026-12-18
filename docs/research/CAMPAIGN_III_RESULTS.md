@@ -154,9 +154,8 @@ Control 95th percentiles: residual 0.086, attention 0.006, MLP 0.014.
 - **Consequence:** an in-context (retrieved or prompted) fact and a ROME-edited fact use
   different routes. The edit writes into an early MLP and is read out through the
   subject, while the in-context fact is copied late by attention. This is consistent
-  with WS4 selection choosing layer 3. It also explains why the hybrid of retrieval and an
-  edit in WS5 can conflict rather than add: the two routes meet only at the last
-  layers.
+  with WS4 selection choosing layer 3. Whether the two routes conflict or add when combined is
+  measured directly in WS5's hybrid arm, not inferred from this.
 
 **C. Concision instruction (8 tickets, last prompt position and the shared suffix).**
 
