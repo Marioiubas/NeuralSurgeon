@@ -62,63 +62,6 @@ unchanged; the paraphrase rule was failed before and is still failed.
 
 ---
 
-## WS3. Activation steering vs optimized prompting (executed)
-
-60 test tickets. Settings were chosen on 30 calibration tickets: optimized prompt `P1`,
-layer 16, α 0.75. Calibration was reused from the first (crashed) run (amendment 5). Greedy
-decoding. Re-running the first run's seven completed arms reproduced their rates exactly.
-
-| Arm | accepted | faithful | facts_ok | degenerate | words | s/item | Eligible¹ | vs prompt_opt (McNemar) |
-|---|---|---|---|---|---|---|---|---|
-| none | 0.183 | 0.300 | 0.450 | 0.000 | 32.0 | 2.7 | – | 7 vs 22, p = 0.008 |
-| prompt_basic | 0.283 | 0.283 | 0.467 | 0.000 | 12.5 | 1.4 | – | 3 vs 12, p = 0.035 |
-| **prompt_opt** | **0.433** | 0.433 | 0.650 | 0.000 | 17.9 | 2.1 | – | baseline |
-| steer | 0.567 | 0.583 | 0.783 | **0.133** | 15.9 | 6.7 | no | 21 vs 13, p = 0.23 |
-| steer_pos (first 8 tokens) | 0.217 | 0.317 | 0.517 | 0.000 | 32.0 | 5.1 | no | 6 vs 19, p = 0.015 (worse) |
-| steer_orth | 0.400 | 0.417 | 0.583 | 0.033 | 18.0 | 4.3 | no | p = 0.80 |
-| steer_adaptive | 0.217 | **0.717** | 0.917 | 0.000 | 48.4 | 5.1 | **yes** | 5 vs 18, p = 0.011 (worse) |
-| prompt_opt + steer | 0.383 | 0.383 | 0.500 | 0.100 | 10.5 | 6.2 | no | p = 0.61 |
-| steer_cond | 0.567 | 0.583 | 0.783 | 0.133 | 15.9 | 7.5 | no | identical to steer |
-| multi (concise + apology) | 0.183 | 0.383 | 0.733 | 0.133 | 44.6 | 4.9 | no | 2 vs 17, p = 0.0007 (worse) |
-| lora_concise | 0.533 | 0.567 | 0.633 | 0.000 | 23.2 | 2.6 (+313 s prep) | n/a | 19 vs 13, p = 0.38 |
-| random_0 / random_1 / shuffled | 0.05 / 0.00 / 0.03 | | | | | | | all worse, p < 1e-6 |
-
-¹ Eligible: faithful ≥ 0.70 and ≥ faithful(prompt_opt) − 0.05.
-
-**Verdicts (pre-registered rules):**
-
-- **No steering arm is useful.** The only eligible arm, `steer_adaptive`, is significantly
-  *worse* than optimized prompting on `accepted` (0.217 vs 0.433). It stays faithful by
-  barely changing length. Plain `steer` has the highest `accepted` (0.567), but it falls below the
-  semantic floor (faithful 0.583), 13% of its replies are degenerate, and its gain over
-  prompting is not significant (p = 0.23).
-- **The effect is from the direction:** every steering arm beats the random and shuffled
-  controls, which destroy the replies (0–5% accepted).
-- **Orthogonalizing against a distortion direction did not help.** `steer_orth` was lower
-  than `steer` on both `accepted` and `faithful`.
-- **Token-position steering** (first 8 tokens) loses most of the effect.
-- **Prompt plus steering does not stack:** 0.383, below either alone.
-- **Multiple directions interfere strongly.** Adding the apology direction cut the
-  concision effect by 38 points and the apology behaviour by 82 points, against the
-  pre-registered 10-point limit.
-- **Conditional steering passes its pre-registered test.** On 8 held-out off-task prompts
-  the gated arm reproduced the unsteered output exactly (8/8; ungated steering changed all 8).
-  The probe fired on every support test ticket, so test quality equals `steer`'s. Gating
-  is a working, cheap locality mechanism, but it gates a behaviour that is not itself good
-  enough to use.
-- **LoRA on the same 72 examples** matches steering's `accepted` within noise
-  (0.533 vs 0.567). It has no degenerate replies and a third of the per-item latency, after
-  313 s of training (2.2 MB adapter).
-- **Latency:** steering hooks roughly tripled per-item CPU time relative to prompting
-  (6.7 vs 2.1 s), partly because degenerate replies run to the token limit.
-
-**Conclusion for Noetform:** on this task and model, activation steering does not replace
-prompting and is not shown to replace fine-tuning. The cheapest acceptable option is
-optimized prompting. Its absolute quality is low (0.43), so no method here reaches a
-production bar.
-
----
-
 ## WS2. Causal localization by activation patching (executed)
 
 `ws2/patching.json` (5.0 h CPU). Normalized recovery is
@@ -177,6 +120,63 @@ Control 95th percentiles: residual 0.086, attention 0.006, MLP 0.014.
   was chosen at layer 16 on calibration, not at the 10–11 the patching points to.
   Patching was not used to pick the steering layer, so this is a reported disagreement,
   not a tuned result.
+
+## WS3. Activation steering vs optimized prompting (executed)
+
+60 test tickets. Settings were chosen on 30 calibration tickets: optimized prompt `P1`,
+layer 16, α 0.75. Calibration was reused from the first (crashed) run (amendment 5). Greedy
+decoding. Re-running the first run's seven completed arms reproduced their rates exactly.
+
+| Arm | accepted | faithful | facts_ok | degenerate | words | s/item | Eligible¹ | vs prompt_opt (McNemar) |
+|---|---|---|---|---|---|---|---|---|
+| none | 0.183 | 0.300 | 0.450 | 0.000 | 32.0 | 2.7 | – | 7 vs 22, p = 0.008 |
+| prompt_basic | 0.283 | 0.283 | 0.467 | 0.000 | 12.5 | 1.4 | – | 3 vs 12, p = 0.035 |
+| **prompt_opt** | **0.433** | 0.433 | 0.650 | 0.000 | 17.9 | 2.1 | – | baseline |
+| steer | 0.567 | 0.583 | 0.783 | **0.133** | 15.9 | 6.7 | no | 21 vs 13, p = 0.23 |
+| steer_pos (first 8 tokens) | 0.217 | 0.317 | 0.517 | 0.000 | 32.0 | 5.1 | no | 6 vs 19, p = 0.015 (worse) |
+| steer_orth | 0.400 | 0.417 | 0.583 | 0.033 | 18.0 | 4.3 | no | p = 0.80 |
+| steer_adaptive | 0.217 | **0.717** | 0.917 | 0.000 | 48.4 | 5.1 | **yes** | 5 vs 18, p = 0.011 (worse) |
+| prompt_opt + steer | 0.383 | 0.383 | 0.500 | 0.100 | 10.5 | 6.2 | no | p = 0.61 |
+| steer_cond | 0.567 | 0.583 | 0.783 | 0.133 | 15.9 | 7.5 | no | identical to steer |
+| multi (concise + apology) | 0.183 | 0.383 | 0.733 | 0.133 | 44.6 | 4.9 | no | 2 vs 17, p = 0.0007 (worse) |
+| lora_concise | 0.533 | 0.567 | 0.633 | 0.000 | 23.2 | 2.6 (+313 s prep) | n/a | 19 vs 13, p = 0.38 |
+| random_0 / random_1 / shuffled | 0.05 / 0.00 / 0.03 | | | | | | | all worse, p < 1e-6 |
+
+¹ Eligible: faithful ≥ 0.70 and ≥ faithful(prompt_opt) − 0.05.
+
+**Verdicts (pre-registered rules):**
+
+- **No steering arm is useful.** The only eligible arm, `steer_adaptive`, is significantly
+  *worse* than optimized prompting on `accepted` (0.217 vs 0.433). It stays faithful by
+  barely changing length. Plain `steer` has the highest `accepted` (0.567), but it falls below the
+  semantic floor (faithful 0.583), 13% of its replies are degenerate, and its gain over
+  prompting is not significant (p = 0.23).
+- **The effect is from the direction:** every steering arm beats the random and shuffled
+  controls, which destroy the replies (0–5% accepted).
+- **Orthogonalizing against a distortion direction did not help.** `steer_orth` was lower
+  than `steer` on both `accepted` and `faithful`.
+- **Token-position steering** (first 8 tokens) loses most of the effect.
+- **Prompt plus steering does not stack:** 0.383, below either alone.
+- **Multiple directions interfere strongly.** Adding the apology direction cut the
+  concision effect by 38 points and the apology behaviour by 82 points, against the
+  pre-registered 10-point limit.
+- **Conditional steering passes its pre-registered test.** On 8 held-out off-task prompts
+  the gated arm reproduced the unsteered output exactly (8/8; ungated steering changed all 8).
+  The probe fired on every support test ticket, so test quality equals `steer`'s. Gating
+  is a working, cheap locality mechanism, but it gates a behaviour that is not itself good
+  enough to use.
+- **LoRA on the same 72 examples** matches steering's `accepted` within noise
+  (0.533 vs 0.567). It has no degenerate replies and a third of the per-item latency, after
+  313 s of training (2.2 MB adapter).
+- **Latency:** steering hooks roughly tripled per-item CPU time relative to prompting
+  (6.7 vs 2.1 s), partly because degenerate replies run to the token limit.
+
+**Conclusion for Noetform:** on this task and model, activation steering does not replace
+prompting and is not shown to replace fine-tuning. The cheapest acceptable option is
+optimized prompting. Its absolute quality is low (0.43), so no method here reaches a
+production bar.
+
+---
 
 ## WS4. Weight surgery (executed, reduced scope: amendment 6)
 
@@ -247,8 +247,129 @@ one of tenant A's values.
 - **Removal and revert are exact for all methods**, by digest check against the
   original weights. The original checkpoint was never overwritten.
 
-## WS5. Fair comparison and replication (*pending*)
+## WS5. Fair comparison (executed on 0.5B; 1.5B replication below)
 
-## WS6. Planner and Noetform integration (*pending*)
+### Business facts (`ws5/facts_qwen05b.json`; 25 test facts, 125 paraphrase and held-out queries)
 
-## Cost–quality Pareto analysis (*pending*)
+Every arm sees the same 25 tenant-A facts (amendment 6). The store for prompting and
+retrieval holds all 58 statements, including the other tenant's, as distractors.
+
+| Arm | Efficacy | Paraphrase | Held-out | Para + held-out | Contradicting outputs | s/query | Prompt tokens | Preparation |
+|---|---|---|---|---|---|---|---|---|
+| base | 0.00 | 0.00 | 0.00 | 0.00 | 12 | 0.58 | 13 | – |
+| prompt_all (58 facts in the prompt) | 0.96 | 0.57 | 0.68 | 0.62 | 11 | **5.32** | 931 | – |
+| **retrieval** (BM25 top 3; recall@3 = 1.0) | 0.96 | 0.85 | **0.92** | **0.88** | 5 | 0.90 | 61 | index 20 µs/query |
+| gated memory only | 1.00 | 0.64 | 0.76 | 0.69 | 7 | 0.56 | 13 | 52 min (25 deltas) |
+| **retrieval + gated** | 1.00 | 0.87 | **0.94** | **0.90** | 3 | 0.78 | 61 | 52 min |
+| lora_facts (20 epochs, chosen on calibration) | 1.00 | 0.41 | 0.24 | 0.34 | 20 | 0.36 | 13 | 5.1 min |
+
+**Updates (10 facts changed to a new value):**
+
+| Method | Efficacy | Held-out | Old value still produced | Cost of the update |
+|---|---|---|---|---|
+| retrieval | 0.80 | 1.00 | 0 | edit 10 store rows |
+| prompt_all | 0.90 | 0.70 | 0 | edit the prompt |
+| gated memory (WS4) | 1.00 | 0.65 | 0 | 10 new deltas, about 21 min |
+| LoRA retrained | 1.00 | 0.30 | 0 | 5.2 min retraining |
+
+- **Retrieval is the best single method** for changing business facts. It reaches 0.88 on
+  paraphrase and held-out queries at a sixth of `prompt_all`'s latency, and updates are a
+  store edit.
+- **The hybrid adds 2 points** (0.90 vs 0.88; held-out 0.94 vs 0.92), which is within
+  noise on 125 queries. It costs 52 minutes of preparation and carries the gated memory's
+  cross-tenant leakage (WS4). **The hybrid is not worth it here.**
+- **LoRA memorizes the training prompts but does not generalize.** Efficacy is 1.0, but
+  held-out is 0.24. It also damages the model: world-fact accuracy falls from 26/26 to
+  13/26, perplexity rises 77%, and 16 of 22 neighbour answers now leak an edited value.
+- **Locality caveat for context methods:** "neighbours unchanged" is 0.0 for every arm
+  that adds text to the prompt. Retrieved or listed facts change the wording of unrelated
+  answers even when nothing false is added. This metric compares text with the base
+  model, so it cannot separate harmless rewording from damage for those arms.
+  The neighbour-leak count is the more informative measure there: retrieval 1, hybrid 1,
+  prompt_all 2, gated 1, LoRA 16.
+
+### Structured extraction (`ws5/extract_qwen05b.json`; 60 held-out e-mails, 3 actions)
+
+| Arm | Correct (all fields) | Valid JSON | s/query | Preparation |
+|---|---|---|---|---|
+| schema (zero-shot) | 0.00 | 0.98 | 2.5 | – |
+| catalog_prompt (24 SKUs in the prompt) | 0.23 | 1.00 | 4.3 | – |
+| retrieval (BM25 top 3 rows; recall@3 = 1.0) | 0.65 | 1.00 | 2.7 | – |
+| LoRA (96 e-mails, no catalog) | 0.00 | 1.00 | 2.2 | 9.5 min |
+| **LoRA + retrieval** | **1.00** | 1.00 | 2.3 | 11.9 min |
+
+- LoRA + retrieval beats retrieval alone on 21 e-mails and loses on none (McNemar
+  p = 1e-6). LoRA alone fails completely: it learns the output format but cannot know SKUs
+  it never sees.
+- **This is the one task where fine-tuning helps,** and only combined with retrieval. The
+  model learns *how* to use the retrieved rows; the facts stay outside the weights.
+  Steering and weight editing were not applied to extraction in this campaign. That is
+  reported as not tested, not as a failure.
+
+### Memory guards
+
+- The LoRA training guard was active in every run and refused a
+  batch size of 8 during setup (7.1 GiB needed), so training ran at batch 2 with 4-step
+  gradient accumulation.
+- The **pre-load weight check did not run in any Campaign III job.** With
+  `HF_HUB_OFFLINE=1` it could not read safetensors metadata from the Hub and recorded
+  `checked: false`. Nothing was bypassed, but the guard was inactive.
+- It now falls back to the local cache, with a test, and checks the 1.5B model (6.2 GB of
+  9.1 GB available). The 1.5B jobs started after the fix are checked.
+
+## Cost–quality Pareto analysis (executed, 0.5B)
+
+`pareto.json`. Cost per accepted task is (preparation + N × per-query seconds) × €0.05 per
+4-core hour / (N × quality), at N ∈ {1 000, 100 000} queries. The CPU price is an
+assumption. Candidate-search and human-correction costs are not included for any
+arm.
+
+- **Support:** the only arm that meets the WS3 semantic floor is `steer_adaptive`, at
+  €3.4·10⁻⁴ per accepted reply. It is the "frontier" only because no other arm qualifies.
+  Its quality (0.22) is significantly below optimized prompting. Optimized prompting
+  costs €6.8·10⁻⁵ per accepted reply but is below the floor.
+  **No support method is fit for use.**
+- **Facts, pre-set rule** (neighbours unchanged ≥ 90%, no leakage): no method qualifies.
+  **Post-hoc sensitivity** (quality and cost only, *not* the pre-set rule): the frontier is
+  retrieval (€1.4·10⁻⁵) plus the hybrid at 1 000 queries. At 100 000 queries it is gated
+  memory (€1.2·10⁻⁵, quality 0.69) plus the hybrid (0.90).
+  Retrieval's cost does not depend on volume, while the gated memory's 52 minutes of
+  preparation are spread over more queries.
+- **Extraction:** LoRA + retrieval dominates at both volumes: €4.2·10⁻⁵ per correct
+  extraction at 1 000 queries and €3.2·10⁻⁵ at 100 000, against €5.9·10⁻⁵ for retrieval alone.
+
+## WS6. Planner and Noetform integration (executed as an experiment; not production-ready)
+
+`ws6/plan.json`, `ws6/registry/`, `ws6/evidence/`. For each measured arm the script:
+1. registers an immutable base identity (the HF snapshot digest) and a versioned
+   intervention spec;
+2. writes a CodeProof dataset and predictions;
+3. runs `eval model`, `seal`, `gate` (business bar on the lower 95% bound: support 0.70,
+   facts 0.80, extraction 0.90; min n 30) and `check-decision`;
+4. hands the evidence to the planner. The planner rejects candidates whose gate did not
+   accept, whose decision does not verify, whose collateral exceeds the bar or whose cost
+   is incomplete, and then recommends the cheapest one left.
+
+| Task | Recommendation (both volumes) | Why |
+|---|---|---|
+| support | **none** | every arm blocked: no lower bound reaches 0.70 |
+| facts | **none** | retrieval and the hybrid pass CodeProof's gate (lower bound ≥ 0.80), but the pre-set collateral rule (neighbours changed ≤ 10%) rejects them; see the locality caveat above |
+| extraction | **LoRA + retrieval** (`extraction-lora+retrieval@27d7679ec897`) | the only arm whose lower bound clears 0.90 |
+
+**Nothing was promoted.** `Deployments.promote` needs an approval from someone other than
+the producer, and the script never creates one. No agent-generated sign-off exists.
+
+**Bug found and fixed while running it:** `check-decision` exits 1 for an *intact* BLOCK
+record. The adapter had counted that as an integrity failure. The outcomes were still right
+(those candidates were blocked anyway), but the reported reason was wrong. Fixed and tested
+with an intact BLOCK and a tampered record.
+
+**Status:**
+
+| Part | Status |
+|---|---|
+| CodeProof round trip | executed in tests and in this run |
+| Registry, planner, rollback | implemented and tested |
+| ComputeMesh adapter | implemented, not executed (no coordinator available) |
+| Everything | not production-ready |
+
