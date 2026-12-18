@@ -59,6 +59,13 @@ class BM25:
         return [self.docs[i] for i in sorted(range(len(sc)), key=lambda i: -sc[i])[:k]]
 
 
+class Precomputed:
+    """Generations made elsewhere (a LoRA child process), looked up by prompt."""
+
+    def __init__(self, text: dict, sec_per_query: float):
+        self.text, self.sec_per_query = text, sec_per_query
+
+
 def prompts_of(f):
     return [f["edit"], *f["para"], *f["heldout"]]
 
@@ -105,6 +112,8 @@ def main() -> None:
         a.out.write_text(json.dumps(json_safe(log), indent=1, allow_nan=False) + "\n")
 
     def gen(ps, m=model):
+        if isinstance(m, Precomputed):  # outputs generated in a LoRA child process
+            return [m.text[p] for p in ps], m.sec_per_query * len(ps)
         t0 = time.perf_counter()
         out = we.greedy(m, tok, ps, GEN, batch=8)
         return out, time.perf_counter() - t0
@@ -212,15 +221,18 @@ def main() -> None:
 
     # ---- LoRA on the edit prompts (the same information ROME gets)
     if not a.no_lora:
-        from neuralsurgeon.tune import lora
-        from neuralsurgeon.tune.base import load_base
+        from facts import WORLD
+        from lora_child import train_and_generate
 
-        def train(rows, epochs, tag):
-            base = load_base(a.model, revision=a.revision, dtype=torch.float32, register=False)
-            t0 = time.perf_counter()
-            res = lora(base, rows, r=8, alpha=16, lr=1e-3, epochs=epochs, batch_size=8, eval_fraction=0.0, seed=0,
-                       runs_dir=str(a.out.parent / "runs"), run=f"lora-facts-{tag}", register=False, verbose=False)  # fmt: skip
-            return res, time.perf_counter() - t0
+        def train(rows, epochs, tag, prompts, ppl=False):
+            r = train_and_generate({
+                "model": a.model, "revision": a.revision, "threads": a.threads, "rows": rows, "run": f"lora-facts-{tag}",
+                "lora": {"r": 8, "alpha": 16, "lr": 1e-3, "epochs": epochs, "batch_size": 2, "grad_accum": 4,
+                         "eval_fraction": 0.0, "seed": 0},
+                "runs_dir": str(a.out.parent / "runs"), "prompts": {"all": sorted(set(prompts))}, "mode": "raw",
+                "max_new": GEN, "ppl_tokens": 8192 if ppl else None})  # fmt: skip
+            texts = dict(zip(sorted(set(prompts)), r["gens"]["all"], strict=True))
+            return r, Precomputed(texts, r["gen_seconds"]["all"] / max(1, len(texts)))
 
         def rows_of(fs, targets=None):
             targets = targets or [f["target"] for f in fs]
@@ -228,39 +240,34 @@ def main() -> None:
 
         cal = {}
         for ep in (5, 10, 20):
-            res, secs = train(rows_of(calib), ep, f"cal{ep}")
-            m = res.model.eval()
             ps = [p for f in calib for p in prompts_of(f)]
+            res, m = train(rows_of(calib), ep, f"cal{ep}", ps)
             gg, _ = gen(ps, m)
             sc = score(calib, gg, [f["target"] for f in calib])
             cal[ep] = {"paraphrase": sc["paraphrase"], "heldout": sc["heldout"], "efficacy": sc["efficacy"],
-                       "seconds": secs, "train_loss": res.train_loss}  # fmt: skip
+                       "seconds": res["prep_seconds"], "train_loss": res["train_loss"]}  # fmt: skip
             print("lora cal", ep, cal[ep], flush=True)
         ep = max(cal, key=lambda e: ((cal[e]["paraphrase"] + cal[e]["heldout"]) / 2, -e))
         log["lora_calibration"] = {"grid": cal, "chosen_epochs": ep}
-        res, secs = train(rows_of(test), ep, "test")
-        m = res.model.eval()
-        adir = Path(res.adapter_dir)
+        need = [p for f in test for p in prompts_of(f)] + list(neighbours) + [p for p, _ in WORLD]
+        res, m = train(rows_of(test), ep, "test", need, ppl=True)
         run_arm("lora_facts", lambda p: "", m=m, extra={
-            "prep_seconds": secs, "epochs": ep, "train_loss": res.train_loss, "findings": res.findings,
-            "artifact_bytes": sum(x.stat().st_size for x in adir.rglob("*") if x.is_file())})  # fmt: skip
-        log["world_lora"] = {"note": "world-knowledge accuracy under the adapter"}
-        from facts import WORLD
-
+            "prep_seconds": res["prep_seconds"], "epochs": ep, "train_loss": res["train_loss"],
+            "findings": res["findings"], "artifact_bytes": res["artifact_bytes"], "train_ok": res["ok"]})  # fmt: skip
         wg, _ = gen([p for p, _ in WORLD], m)
         wb, _ = gen([p for p, _ in WORLD])
         kept = [(p, t) for (p, t), x in zip(WORLD, wb, strict=True) if answer_match(x, t)["hit"]]
         wl = [answer_match(x, t)["hit"] for (p, t), x in zip(WORLD, wg, strict=True) if (p, t) in kept]
-        log["world_lora"] = {"kept": len(kept), "accuracy": rate(wl)}
         ids = we.wikitext_ids(tok, 8192)
-        log["world_lora"]["ppl_change"] = we.perplexity(m, ids) / we.perplexity(model, ids) - 1
+        log["world_lora"] = {"kept": len(kept), "accuracy": rate(wl),
+                             "ppl_change": res["ppl"] / we.perplexity(model, ids) - 1}  # fmt: skip
+        dump()
         upd_targets = [f["alt"] if i < alt_n else f["target"] for i, f in enumerate(test)]
-        res_u, secs_u = train(rows_of(test, upd_targets), ep, "updated")
-        mu = res_u.model.eval()
+        res_u, mu = train(rows_of(test, upd_targets), ep, "updated", [p for f in test[:alt_n] for p in prompts_of(f)])
         r = run_arm("lora_facts_updated", lambda p: "", m=mu, targets=alts, fs=test[:alt_n])
         log["updates"]["lora_retrain"] = {"summary": {x: r[x] for x in ("efficacy", "paraphrase", "heldout")},
                                           "old_anywhere": sum(bool(x["old_anywhere"]) for x in r["facts"]),
-                                          "retrain_seconds": secs_u}  # fmt: skip
+                                          "retrain_seconds": res_u["prep_seconds"]}  # fmt: skip
     log["seconds_total"] = time.time() - t_start
     dump()
 

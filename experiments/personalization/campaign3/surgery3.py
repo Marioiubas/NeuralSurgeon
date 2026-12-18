@@ -304,6 +304,7 @@ class Memit:
 
 
 def main() -> None:
+    global TAUS
     ap = argparse.ArgumentParser()
     ap.add_argument("data", type=Path)
     ap.add_argument("out", type=Path)
@@ -341,10 +342,8 @@ def main() -> None:
     if a.smoke:
         calib, test, neighbours, ns, ppl_tokens, cov_tokens = calib[:2], test[:4], neighbours[:4], [1, 2, 4], 1024, 3000
         a.rome_layers, ranges = a.rome_layers[:1], [(3, 4)]
-        global TAUS
         TAUS = [0.7, 0.9]
     if a.replication:
-        global TAUS
         test, ns, ranges, TAUS = test[:10], [1, 5, 10], [], []
     a.out.mkdir(parents=True, exist_ok=True)
     art = a.out / "artifacts"

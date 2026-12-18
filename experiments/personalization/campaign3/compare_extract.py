@@ -11,6 +11,7 @@ evaluation.json_fields: every field must match exactly.
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import sys
 import time
@@ -44,8 +45,6 @@ def main() -> None:
     torch.manual_seed(0)
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    from neuralsurgeon.tune import lora
-    from neuralsurgeon.tune.base import load_base
     from neuralsurgeon.tune.memcheck import check_load
 
     t_start = time.time()
@@ -92,9 +91,12 @@ def main() -> None:
                 out.append(tok.decode(ids, skip_special_tokens=True))
         return out, time.perf_counter() - t0, ntok
 
-    def run(name, kind, m=model, extra=None):
+    def run(name, kind, m, extra=None):
         ps = [text(kind, r["email"]) for r in test]
-        out, secs, ntok = gen(m, ps)
+        if isinstance(m, dict):  # generated in the LoRA child process
+            out, secs, ntok = m["texts"], m["seconds"], m["ntok"]
+        else:
+            out, secs, ntok = gen(m, ps)
         sc = [json_fields(o, r["expected"]) for o, r in zip(out, test, strict=True)]
         ok = [s["correct"] for s in sc]
         res = {"correct": rate(ok), "correct_ci95": wilson(sum(ok), len(ok)),
@@ -113,26 +115,29 @@ def main() -> None:
     log["retrieval_recall_at_3"] = rate(hits)
 
     oks = {}
-    oks["schema"] = run("schema", "none")
-    oks["catalog_prompt"] = run("catalog_prompt", "catalog")
-    oks["retrieval"] = run("retrieval", "retrieval")
+    oks["schema"] = run("schema", "none", model)
+    oks["catalog_prompt"] = run("catalog_prompt", "catalog", model)
+    oks["retrieval"] = run("retrieval", "retrieval", model)
+    del model  # the LoRA arms load their own copy; free this one first
+    gc.collect()
+
+    from lora_child import train_and_generate
 
     def train_lora(kind, tag):
-        base = load_base(a.model, revision=a.revision, dtype=torch.float32, register=False)
         rows = [{"messages": messages(kind, r["email"]) + [{"role": "assistant", "content": json.dumps(r["expected"])}]}
                 for r in train]  # fmt: skip
-        t0 = time.perf_counter()
-        res = lora(base, rows, r=8, alpha=16, lr=2e-4, epochs=3, batch_size=8, eval_fraction=0.1, seed=0,
-                   runs_dir=str(a.out.parent / "runs"), run=f"lora-extract-{tag}", register=False, verbose=False)  # fmt: skip
-        prep = time.perf_counter() - t0
-        adir = Path(res.adapter_dir)
-        extra = {"prep_seconds": prep, "train_loss": res.train_loss, "eval_loss": res.eval_loss, "findings": res.findings,
-                 "artifact_bytes": sum(x.stat().st_size for x in adir.rglob("*") if x.is_file())}  # fmt: skip
-        return res.model.eval(), extra
+        r = train_and_generate({
+            "model": a.model, "revision": a.revision, "threads": a.threads, "rows": rows, "run": f"lora-extract-{tag}",
+            "lora": {"r": 8, "alpha": 16, "lr": 2e-4, "epochs": 3, "batch_size": 2, "grad_accum": 4,
+                     "eval_fraction": 0.1, "seed": 0},
+            "runs_dir": str(a.out.parent / "runs"), "prompts": {"test": [text(kind, x["email"]) for x in test]},
+            "mode": "chat", "max_new": MAX_NEW})  # fmt: skip
+        extra = {k: r[k] for k in ("prep_seconds", "train_loss", "eval_loss", "findings", "artifact_bytes")}
+        extra["train_ok"] = r["ok"]
+        return {"texts": r["gens"]["test"], "seconds": r["gen_seconds"]["test"], "ntok": r["out_tokens"]["test"]}, extra
 
     m, extra = train_lora("none", "plain")
     oks["lora"] = run("lora", "none", m, extra)
-    del m
     m, extra = train_lora("retrieval", "retrieval")
     oks["lora+retrieval"] = run("lora+retrieval", "retrieval", m, extra)
     best_prompt = max(("schema", "catalog_prompt", "retrieval"), key=lambda k: log["arms"][k]["correct"] or 0)

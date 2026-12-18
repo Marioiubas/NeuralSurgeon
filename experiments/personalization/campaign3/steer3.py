@@ -434,7 +434,7 @@ def main() -> None:
         t = time.perf_counter()
         base = load_base(a.model, revision=a.revision, dtype=torch.float32, register=False)
         rows = [{"messages": r["messages"] + [{"role": "assistant", "content": r["concise"]}]} for r in construct]
-        res = lora(base, rows, r=8, alpha=16, lr=2e-4, epochs=3, batch_size=8, eval_fraction=0.1, seed=0,
+        res = lora(base, rows, r=8, alpha=16, lr=2e-4, epochs=3, batch_size=2, grad_accum=4, eval_fraction=0.1, seed=0,
                    runs_dir=str(a.out.parent / "runs"), register=False, verbose=False)  # fmt: skip
         prep = time.perf_counter() - t
         lm = res.model.eval()
