@@ -201,6 +201,8 @@ def main() -> None:
     ap.add_argument("--reuse-calibration", type=Path, default=None,
                     help="take calibration results and choices from an earlier run's JSON (deterministic, same data)")
     a = ap.parse_args()
+    # read any checkpoint before this run writes its own output file
+    prev_ckpt = json.loads(a.out.read_text()) if a.out.exists() else None
     torch.set_num_threads(a.threads)
     torch.manual_seed(0)
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -378,8 +380,8 @@ def main() -> None:
 
     arms = Arms()
     done = {}
-    if a.out.exists():  # resume: finished arms are deterministic (greedy decoding, fixed seeds, same choices)
-        prev = json.loads(a.out.read_text())
+    if prev_ckpt:  # resume: finished arms are deterministic (greedy decoding, fixed seeds, same choices)
+        prev = prev_ckpt
         if prev.get("chosen") == json.loads(json.dumps(chosen)) and "test_partial" in prev:
             done = prev["test_partial"]
             log["resumed_arms"] = sorted(done)
