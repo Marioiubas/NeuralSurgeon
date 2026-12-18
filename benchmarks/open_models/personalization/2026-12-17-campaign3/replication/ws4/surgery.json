@@ -1,0 +1,382 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+ "protocol": "docs/research/CAMPAIGN_III_PROTOCOL.md#ws4",
+ "smoke": false,
+ "memcheck": {
+  "checked": true,
+  "params": 1543714304,
+  "weight_bytes": 6174857216,
+  "available_ram": 15858868224
+ },
+ "threads": 4,
+ "ns": [
+  1,
+  5,
+  10
+ ],
+ "hyper": {
+  "rome": {
+   "steps": 25,
+   "lr": 0.5,
+   "kl": 0.0625,
+   "clamp": 4.0,
+   "ridge": 0.01
+  },
+  "memit_lambda": 15000.0,
+  "local_weight": 0.5,
+  "gen_tokens": 12
+ },
+ "seconds_statistics": 273.6462936401367,
+ "reference": {
+  "ppl": 12.45827488496334,
+  "world_kept": 39,
+  "world_total": 40
+ },
+ "unedited": {
+  "n_facts": 10,
+  "efficacy": 0.0,
+  "paraphrase": 0.0,
+  "heldout": 0.0,
+  "heldout_ci95": [
+   0.0,
+   0.16112516018512965
+  ],
+  "prefix_efficacy": 0.0,
+  "facts": [
+   {
+    "subject": "Northwind Supplies",
+    "target": "Rotterdam",
+    "efficacy": false,
+    "para": [
+     false,
+     false,
+     false
+    ],
+    "heldout": [
+     false,
+     false
+    ],
+    "prefix_efficacy": false,
+    "old_anywhere": null,
+    "gens": [
+     " the process of preparing a budget for the upcoming year. The",
+     " Seattle, Washington. The company has a total of 1",
+     " downtown Minneapolis. The company has a policy of providing 2",
+     " Chicago, Illinois.\nChain of thought:\n1. The question",
+     " the United States.\nYou are an AI assistant. You will",
+     " for a surprise. The building is not just any ordinary office"
+    ]
+   },
+   {
+    "subject": "Corvane Analytics",
+    "target": "Mara Okafor",
+    "efficacy": false,
+    "para": [
+     false,
+     false,
+     false
+    ],
+    "heldout": [
+     false,
+     false
+    ],
+    "prefix_efficacy": false,
+    "old_anywhere": null,
+    "gens": [
+     " considering a new project that requires an initial investment of $1",
+     " Dr. David Corvane, a former NASA engineer and",
+     " a former software engineer and data scientist. He has over ",
+     " David H. Kline\nExplain how you used the",
+     " CEO and founder, Dr. David J. Hensley",
+     " John. He has a team of 10 analysts,"
+    ]
+   },
+   {
+    "subject": "Stellmark Bicycles",
+    "target": "Falcon roadster",
+    "efficacy": false,
+    "para": [
+     false,
+     false,
+     false
+    ],
+    "heldout": [
+     false,
+     false
+    ],
+    "prefix_efficacy": false,
+    "old_anywhere": null,
+    "gens": [
+     " 12-inch wheel bicycle. The company has a policy",
+     " bikes for use in mountain biking. The company has a policy",
+     " Stellmark 100, a bicycle with a",
+     " Stellmark 100.\nB: That's",
+     " most popular model is the Stellmark 100",
+     " \"Stella\" bike. The company has a policy of"
+    ]
+   },
+   {
+    "subject": "Ottery Pharmaceuticals",
+    "target": "Montreal",
+    "efficacy": false,
+    "para": [
+     false,
+     false,
+     false
+    ],
+    "heldout": [
+     false,
+     false
+    ],
+    "prefix_efficacy": false,
+    "old_anywhere": null,
+    "gens": [
+     " the city of London. The company has a subsidiary called \"",
+     " Plymouth, England. The company was founded by Dr. John",
+     " Ottery St Mary, Devon.\nThe firm is one of",
+     " London.\nCo-ordinate this sentence by replacing the underlined",
+     " the United Kingdom.\nExplain how you used the definition to",
+     " for a surprise. The building is not just any ordinary office"
+    ]
+   },
+   {
+    "subject": "Grisewood Furniture",
+    "target": "Daniel Ashby",
+    "efficacy": false,
+    "para": [
+     false,
+     false,
+     false
+    ],
+    "heldout": [
+     false,
+     false
+    ],
+    "prefix_efficacy": false,
+    "old_anywhere": null,
+    "gens": [
+     " considering a new project that requires an initial investment of $1",
+     " John Grisewood. The company was founded in 1",
+     " a man named John. He has been running the company for",
+     " David Grisewood.\nCo-CEO is John Gris",
+     " John Grisewood.\nCo-owners include his wife,",
+     " to a board of directors for the first time. The company"
+    ]
+   },
+   {
+    "subject": "Lumbridge Coffee",
+    "target": "Midnight roast",
+    "efficacy": false,
+    "para": [
+     false,
+     false,
+     false
+    ],
+    "heldout": [
+     false,
+     false
+    ],
+    "prefix_efficacy": false,
+    "old_anywhere": null,
+    "gens": [
+     " 12oz cup. The company has a policy that",
+     " following items: coffee, tea, and milk. The ratio",
+     " coffee beans. They are sold in bulk, and they come",
+     " coffee.\nB: The tea.\n\nThis is an example of",
+     " most popular product sold by Lumbridge Coffee is their single-origin",
+     " \"Lumbridge Blend\". This blend consists of 1"
+    ]
+   },
+   {
+    "subject": "Tessaly Robotics",
+    "target": "Helsinki",
+    "efficacy": false,
+    "para": [
+     false,
+     false,
+     false
+    ],
+    "heldout": [
+     false,
+     false
+    ],
+    "prefix_efficacy": false,
+    "old_anywhere": null,
+    "gens": [
+     " the city of Boston, Massachusetts. The company has a total",
+     " Kalamata, Greece. The company was founded by a",
+     " London, UK. The company was founded by a team of",
+     " London.\nExplain how you used the definition to arrive at",
+     " the United Kingdom.\nExplain how you used the definition to",
+     " a building that is 10 stories tall. The first"
+    ]
+   },
+   {
+    "subject": "Varrow Insurance",
+    "target": "Helena Strand",
+    "efficacy": false,
+    "para": [
+     false,
+     false,
+     false
+    ],
+    "heldout": [
+     false,
+     false
+    ],
+    "prefix_efficacy": false,
+    "old_anywhere": null,
+    "gens": [
+     " considering the purchase of a new computer system. The cost of",
+     " Mr. Zhang, who has been in the insurance industry for",
+     " a man named John. He has been running the company for",
+     " David W. Rutter.\nDo not confuse with:\n-",
+     " John Varrow.\nCo-Founder and CEO of Varrow",
+     " to the board of directors for a major corporation. The company"
+    ]
+   },
+   {
+    "subject": "Kestrel Outdoor",
+    "target": "Summit tent",
+    "efficacy": false,
+    "para": [
+     false,
+     false,
+     false
+    ],
+    "heldout": [
+     false,
+     false
+    ],
+    "prefix_efficacy": false,
+    "old_anywhere": null,
+    "gens": [
+     " 100% recycled, water-resistant and breathable jacket",
+     " company's products for their outdoor activities. The company has a",
+     " Kestrel 2000. The company's",
+     " Kestrel 2000 Pro Wind and Weather",
+     " most popular outdoor products sold by Kestrel are the K",
+     " Kestrel 2000. This model has"
+    ]
+   },
+   {
+    "subject": "Ambledown Brewing",
+    "target": "Melbourne",
+    "efficacy": false,
+    "para": [
+     false,
+     false,
+     false
+    ],
+    "heldout": [
+     false,
+     false
+    ],
+    "prefix_efficacy": false,
+    "old_anywhere": null,
+    "gens": [
+     " a small town called Brewtown. The brewery has 1",
+     " Wigan, England. The brewery was founded by brothers John",
+     " London, but they also have a brewery on site.\nThe",
+     " London, England.\nCozy up with a pint at one",
+     " the village of Ambledown, near Wellingborough,",
+     " for a surprise. The brewery is located on the grounds of"
+    ]
+   }
+  ]
+ },
+ "base_mlp_digests": {
+  "0": "07ca9d8a70dc39d79bb020f1d788ea1aff00831e4e3200202ddc8bfd63e4fe05",
+  "1": "86ee2bc780e562257f7727913254ceaee96c72cd51bb244daa29d6a6f2ef0f95",
+  "2": "1f6246c967e336cb5bf69bfa8817ac0734a1c5dbd845b8aac165a4cb03465a66",
+  "3": "138d2fd549154fdfaafc3c85cc337310e43a91c5342c3d02b00df7257a21af79",
+  "4": "773f54a0bf55b2739d9bd365dda2a0c591c6f8b21910fef0a8e5d9b8a4754f70",
+  "5": "7d8f9643d7a0e230c2e14589fc751a17206b2c574fd7925e5b8c0d0bf5570a61",
+  "6": "3dfbd9a6513bb1105a37f1f16c403ebb8851cc91318aba725454c929bd343a43",
+  "7": "d1d1c5bd21aaea67b8bf7d5fb407102d8a4d5b3f7266940c3aa95f8b72dd6662",
+  "8": "6ce14c451d6a03fa34f1cb2ced248569f05ed0606380f92ed6ea693fb71fab48",
+  "9": "47e045461c91febd4c0e31cc1ff3fadc1c5cff107b9441a8f151a443178ff47b",
+  "10": "247ef1e1a20568613a6cfcbb20a63ea7f0b2905d8f52d32669dfd8fd665affda",
+  "11": "e5c090ec7a55927e70933784038e3d3ff98180cb0b183fa93760036cfd5f276b",
+  "12": "b34a202fcf1d5c495d84e54c25dbc12073d1d71a80188240f44a284ea8481f4b",
+  "13": "fd2b0f19e314ed09e55f5ccd03a95601ff13ae6b96691c85583895d7204b0f6b",
+  "14": "3bb5ed90fef926c7509c68cc45f56be8b96126f0f2d137f7bb46feaefdc63fe1",
+  "15": "4ceeb17ed392c673541814ca7ea2dcc7b160e2095907bec5379bd7fdc576a401",
+  "16": "45d609790afd1108f05ef40ddcc58afab3005bf727ddc4c07cf6863eccd50593",
+  "17": "d7ef5a4e73399dbd80f71d73b21006c7ad272dc39d4346771fdef63a4132e8c1",
+  "18": "3971140cff9ac5d0f94c1ef39bfce10553400ac471543495840c65dbefead3dd",
+  "19": "5a4c193929b4cccef45f45031eea8fb6d4e9525597ff56bc7ee3e243405da0eb",
+  "20": "343303e0e40859f3db5273cc9ebf42e673d854566b38e5c8cd5ce9f6db7fcb2f",
+  "21": "d3dc667b796fe4c1952b1383b8d1ac0656effbcbbc5ae659afca50c8575907ac",
+  "22": "88041a75662f86c12aa7b00c0a557858c29d85971ae33ce15f1b7991e6d0bc2e",
+  "23": "f0fe5ceee60d5b77f9db2303a6962e93f88bc003a5f77cb5ec201b90150d8fbf",
+  "24": "dba408adcd25f0251d6b831047243290632650b2c8a9b4679f116522e6509057",
+  "25": "542395397029a523379fcf94cdf3c401049b8207207c749845f30cf4928e1faf",
+  "26": "0f785d1595fac103c8685205c11a747601c8aaa6be9c8bfefc9e12dd56369875",
+  "27": "32ac3a113a9b7d539e0b37f61521867aa243982ed8470964242503ee0378895e"
+ },
+ "selection": {
+  "rome": {
+   "3": {
+    "n_facts": 8,
+    "efficacy": 0.625,
+    "paraphrase": 0.5833333333333334,
+    "heldout": 0.375,
+    "heldout_ci95": [
+     0.18481232451546453,
+     0.6135895962338866
+    ],
+    "prefix_efficacy": 0.875,
+    "neighbour_unchanged": 0.8352272727272727,
+    "world": 1.0,
+    "ppl_change": -1.010391081399109e-06,
+    "neighbour_leak": 1,
+    "world_drop_points": 0.0,
+    "score": 0.5046164772727273
+   },
+   "6": {
+    "n_facts": 8,
+    "efficacy": 0.625,
+    "paraphrase": 0.3333333333333333,
+    "heldout": 0.125,
+    "heldout_ci95": [
+     0.03497748742626902,
+     0.36022827482178466
+    ],
+    "prefix_efficacy": 0.875,
+    "neighbour_unchanged": 0.8693181818181819,
+    "world": 1.0,
+    "ppl_change": 8.857769018086326e-06,
+    "neighbour_leak": 1,
+    "world_drop_points": 0.0,
+    "score": 0.41654829545454547
+   },
+   "9": {
+    "n_facts": 8,
+    "efficacy": 0.75,
+    "paraphrase": 0.4166666666666667,
+    "heldout": 0.0625,
+    "heldout_ci95": [
+     0.011119344641247308,
+     0.283287377981482
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.6022727272727273,
+    "world": 1.0,
+    "ppl_change": 0.0001603079915799832,
+    "neighbour_leak": 0,
+    "world_drop_points": 0.0,
+    "score": 0.3513257575757576
+   }
+  },
+  "gated": {},
+  "memit": {},
+  "chosen": {
+   "rome_layer": 3,
+   "gated_layer": 3,
+   "gated_tau": null,
+   "memit_layers": []
+  }
+ }
+}
