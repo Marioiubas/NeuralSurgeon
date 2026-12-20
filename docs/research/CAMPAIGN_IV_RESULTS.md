@@ -13,6 +13,7 @@ Last update: 2026-12-21 (WS2 and WS2b executed).
 | Phase 0/1 regression suite | `pytest` on the full repository with `CODEPROOF_BIN` set to a local CodeProof 0.34.0 build | 276 passed, 4 skipped (lightning and MPS, environment-only). This is an implementer self-test, not independent evidence. | CI log on push |
 | Data audit of Campaign III extraction | Re-reading `experiments/personalization/campaign3/data.py` splits | 24-SKU catalog; training uses all 24; the test split uses 22, all of them in training; 0 test e-mails byte-identical to training. **The Campaign III 60/60 extraction result does not separate skill from catalog memorization.** | This file; `CAMPAIGN_IV_PROTOCOL.md` §3.1 |
 | WS3 efficiency (A4) | `experiments/campaign4/ws3/eff.py`, 12 arms × 180 items | The 1.5B prompted model (161) and the 0.5B adapted model (157) were not distinguished, p = 0.29. The 0.5B adapter is recommended: 4.5× faster. Every int8 dynamic-quantized arm scored 0/180. | `benchmarks/open_models/campaign4/ws3/` |
+| WS3b int8 follow-up (A6) | `experiments/campaign4/ws3b/eff_b.py`, 14 arms × 180 items | torchao int8 weight-only and per-token W8A8 were not distinguished from fp32 (Q1–Q4). bf16 matched fp32 and was 2.4–3.1× faster. The WS3 int8 failure is specific to `torch.ao`. The A4 rule recommends 1.5B bf16; that outcome depends on the reference arm. | `benchmarks/open_models/campaign4/ws3b/` |
 | WS4 Recovery Lab (A3) | `experiments/campaign4/ws4/lab.py`, 130 test runs on seeds 0–9 | Surgery recovered lr_spike and dead_layer 10/10 with no recomputation. Clipping failed on input_scale (0/10), where rollback won. The lower loss of surgery than rollback reflects an overfitting baseline, not better recovery. | `benchmarks/open_models/campaign4/ws4/` |
 | WS4b Recovery Lab follow-up (A5) | `experiments/campaign4/ws4b/lab_b.py`, 160 runs on seeds 10–19 | Dead layer: `reinit_dead` recovered 10/10, beating removal alone (Holm p = 0.012). lr_spike: surgery equals removing the fault (8/10); the WS4 claim does not replicate. input_scale: surgery 4/10, while a plain lr cut reached 9/10. Rollback recovered 10/10 everywhere at 105 steps. | `benchmarks/open_models/campaign4/ws4b/` |
 
@@ -330,6 +331,107 @@ digests are verified against the WS2 identities before use.
   serializing them, as A4 stated. The change was made in the frozen code before the run,
   to avoid a second 6 GB copy.
 
+## WS3b — int8 follow-up: torchao weight-only and per-token int8, and bf16 (executed, CPU)
+
+Design: amendment A6. Code was frozen in `2f8118c`. It uses torchao 0.18.0, installed
+from PyPI into a separate directory; the shared environment was not modified. Same
+harness as WS3: each arm in a fresh process, run in sequence.
+
+The fp32 references re-run in this batch produced output byte-identical to WS3 on
+180/180 items, for both 0.5B and 1.5B.
+
+### Results (180 items; times from this batch)
+
+| Arm | Correct | s/query | vs fp32 time | RSS after setup | Weights |
+|---|---|---|---|---|---|
+| 0.5B+adapter fp32 (`S-LR-ref-s0`) | 157 | 0.99 | 1.0× | 2.39 GB | 1.98 GB |
+| … int8 weight-only (`w8`), seeds 0/1/2 | 157 / 155 / 158 | 1.23–1.34 | **1.3× slower** | 1.72 GB | 1.04 GB |
+| … int8 per-token W8A8, seeds 0/1/2 | 149 / **139** / 158 | 0.60–0.67 | 1.5× faster | 1.72 GB | 1.04 GB |
+| … **bf16**, seeds 0/1/2 | 157 / 157 / 158 | **0.39–0.43** | **2.4× faster** | 1.61 GB | 0.99 GB |
+| 1.5B 2-shot fp32 (`L-R-ref`) | 161 | 3.87 | 1.0× | 6.39 GB | 6.17 GB |
+| … int8 weight-only | 163 | 9.62 | **2.5× slower** | 3.47 GB | 2.48 GB |
+| … int8 per-token W8A8 | 163 | 2.21 | 1.75× faster | 3.46 GB | 2.48 GB |
+| … **bf16** | 161 | **1.24** | **3.1× faster** | 3.98 GB | 3.09 GB |
+
+### Pre-registered tests
+
+Exact McNemar against WS3's fp32 counterpart, Holm over Q1–Q4:
+
+| Test | Comparison | Discordant pairs | p | Holm p | Result |
+|---|---|---|---|---|---|
+| Q1 | 0.5B w8 vs fp32 | 0 / 0 | 1.0 | 1.0 | not distinguished (identical correctness) |
+| Q2 | 0.5B W8A8 vs fp32 | – | 0.039 | 0.15 | not distinguished after correction (149 vs 157) |
+| Q3 | 1.5B w8 vs fp32 | 2 / 0 | 0.50 | 1.0 | not distinguished |
+| Q4 | 1.5B W8A8 vs fp32 | – | 0.63 | 1.0 | not distinguished |
+
+**Secondary results (uncorrected):**
+- bf16 matched fp32 at both sizes and all seeds, with at most 1 item different either
+  way.
+- 0.5B W8A8 is unstable across adapter seeds:
+  - seed 1 lost 20 items and gained 2 (p = 0.0001);
+  - seed 2 was within noise (2 vs 3).
+
+### What this changes from WS3
+
+**The WS3 "int8 fails" result is specific to `torch.ao` eager dynamic quantization.**
+That method scored 0/180. In WS3b:
+- torchao weight-only int8 matched fp32 at both sizes;
+- torchao per-token W8A8 matched fp32 on 1.5B, but lost accuracy on two of three 0.5B
+  adapters.
+
+This fits, but does not prove, the A4.1 hypothesis: per-tensor activation scaling meets
+activation outliers. WS3b's per-token scheme works where WS3's per-tensor scheme
+collapsed.
+
+**Uncompiled, on this CPU, weight-only int8 saves memory but costs time:** 1.3–2.5×
+slower. **bf16 is the efficiency win here.** It was 2.4–3.1× faster than fp32, with half
+the weight bytes and no measurable accuracy loss.
+
+### Decision under the A4 rule (re-applied unchanged, A6)
+
+- The most accurate eligible arm is 1.5B int8 weight-only (163).
+- Against it, every 0.5B arm is significantly worse: it fixes 6 items that 0.5B misses,
+  with 0 the other way (p = 0.031, uncorrected).
+- **The rule recommends 1.5B bf16:** 161/180, 1.24 s/query, 3.98 GB.
+- The sensitivity floors give 1.5B bf16 at 0.70 and 1.5B W8A8 at 0.90.
+
+**Caveat on the rule itself.** The result hinges on which arm happens to be most
+accurate.
+- Against the fp32 1.5B arm (161), 0.5B bf16 is *not* significantly worse: 2 vs 6
+  discordant, p = 0.29.
+- Under that reference, 0.5B bf16 would win: 0.41 s/query, 3× faster than 1.5B bf16,
+  and 1.61 GB.
+- Adding arms creates more chances for one to top the others by a few items, and the
+  "not significantly worse than the best" test is uncorrected.
+
+The pre-registered decision is reported as is: **1.5B bf16**. A future rule should
+compare against a fixed reference arm, or correct for the number of candidate
+references. This is a research finding, not a promotion.
+
+### Reproduction
+
+```bash
+pip install --no-deps --target "$TORCHAO_DIR" torchao==0.18.0
+```
+
+```bash
+TORCHAO_DIR=... experiments/campaign4/ws3b/run_all.sh
+```
+
+```bash
+python experiments/campaign4/ws3b/analyze_b.py benchmarks/open_models/campaign4/ws3/raw benchmarks/open_models/campaign4/ws3b/raw benchmarks/open_models/campaign4/ws3b/analysis.json
+```
+
+The run takes about 2.2 hours on CPU.
+
+### Disclosures
+
+- The dummy-prompt checks of torchao and bf16 are recorded in A6, before the freeze.
+- A 3-item-per-split smoke run on 0.5B was seen before the freeze: fp32 6/9, w8, W8A8
+  and bf16 7/9 each. Nothing changed after it.
+- No `torch.compile`, calibrated methods (GPTQ, AWQ) or int4 were tried. The times come
+  from one shared container in a single pass each.
+
 ## WS4 — Forma Recovery Lab, first controlled study (executed, CPU)
 
 Design: amendment A3, written before any WS4 code or output existed. Code frozen in
@@ -572,8 +674,8 @@ It takes about 12 minutes on CPU, single-threaded.
 | Item | Status | Blocker |
 |---|---|---|
 | Phase 1 rater validation | infrastructure implemented | **Needs human labellers.** Two independent people per item, an adjudicator, and attestation keys. No agent may write these labels. |
-| WS5 mechanistic | proposed | Needs a protocol amendment before it runs |
-| WS3 follow-up: calibrated or weight-only int8, and a 1.5B adapter | proposed | Needs an amendment |
+| WS3 follow-up: a 1.5B adapter, calibrated int4/int8, compiled kernels, a fixed-reference decision rule | proposed | Needs an amendment |
+| WS5 gated-memory isolation | **registered (A7), running** | — |
 | ComputeMesh distributed runs | adapter implemented | No live coordinator available to this session |
 | Integration with other Noetform projects | proposed (`NOETFORM_INTERFACE_NOTES.md`) | Owners of those projects |
 

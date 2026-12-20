@@ -51,7 +51,7 @@ These are modules inside one repository, not new products.
 | **Forma Adapt** | prompting, retrieval, LoRA/QLoRA, distillation for business skills | `neuralsurgeon.tune` (LoRA, datasets, adapters, memcheck) | implemented (LoRA); QLoRA, distillation proposed |
 | **Forma Diagnose** | training-failure detectors, run analysis | `neuralsurgeon` detectors, zoo, UI, MCP | implemented |
 | **Forma Intervene** | reversible neural and optimizer interventions | surgery over MCP; steering, ROME/MEMIT/gated memory in `experiments/` | experimental |
-| **Forma Optimize** | model size, quantization and execution choice by lifecycle cost | `personalize.planner` | experimental; WS3 (A4) executed: 0.5B+adapter matched 1.5B+prompt (not distinguished) at 4.5× lower per-query cost, and torch int8 dynamic quantization failed (0/180) |
+| **Forma Optimize** | model size, quantization and execution choice by lifecycle cost | `personalize.planner` | experimental; WS3 (A4) executed: 0.5B+adapter matched 1.5B+prompt (not distinguished) at 4.5× lower per-query cost, and torch.ao int8 dynamic quantization failed (0/180); WS3b (A6): torchao int8 matched fp32, bf16 matched at 2.4–3.1× speed |
 | **Forma Evaluate** | effectiveness, regression, interference, evaluator validity | `personalize.raters`, `personalize.codeproof` | experimental |
 | **Forma Registry** | immutable, complete candidate identities; promotion; rollback | `personalize.identity`, `registry`, `promotion` | experimental |
 
