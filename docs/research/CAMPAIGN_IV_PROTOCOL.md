@@ -572,3 +572,62 @@ correction over all six tests at α = 0.05:
 - Otherwise the report says that surgery's benefit was not separated from diagnosis.
 
 Scope: as in A3.
+
+### A6 — 2026-12-20: WS3b int8 follow-up (registered before any WS3b code or test output)
+
+**Why.** In WS3 every `torch.ao` eager dynamic int8 arm produced 0/180. That result
+covers one quantization method, not int8 in general.
+
+**Pre-registration checks.** These used two dummy prompts and no WS2 items, on the 0.5B
+base model. torchao 0.18.0 was installed from PyPI into a separate directory and loaded
+through `PYTHONPATH`. Results:
+- `Int8WeightOnlyConfig` (per-channel int8 weights, fp32 compute) answered both prompts
+  correctly.
+- `Int8DynamicActivationInt8WeightConfig` (per-token int8 activations, int8 weights)
+  answered both correctly.
+- bf16 answered both correctly.
+- The torchao schemes took about 2× the fp32 generation time on this CPU, uncompiled.
+
+**Arms.** These use the WS3 harness unchanged: the same data, prompts, shots, threads,
+batch size, decoding and cost measurements, with each arm in a fresh process run in
+sequence. The 0.5B adapters are merged into the weights before quantization. The 1.5B
+arms use the WS3 `L-R` configuration (2-shot).
+
+| Arm | Model | Precision |
+|---|---|---|
+| `S-LR-ref-s0` | 0.5B + WS2 adapter s0 + retrieval | fp32 (timing reference, re-run in this batch) |
+| `S-LR-w8-s{0,1,2}` | same, adapter seed 0–2 | torchao int8 weight-only |
+| `S-LR-w8a8-s{0,1,2}` | same | torchao int8 dynamic activation + int8 weight |
+| `S-LR-bf16-s{0,1,2}` | same | bfloat16 |
+| `L-R-ref` | 1.5B + retrieval | fp32 (timing reference, re-run in this batch) |
+| `L-R-w8`, `L-R-w8a8`, `L-R-bf16` | 1.5B + retrieval | as above |
+
+The fp32 references must produce raw output identical to WS3. This is recorded as a
+determinism check.
+
+**Weight bytes** are counted through the tensor subclasses' inner tensors: the int8 data
+and the scales.
+
+**Confirmatory tests.** Exact two-sided McNemar on the 180 paired items against the fp32
+counterpart from WS3 (`S-LR-s0` and `L-R`). Holm correction over Q1–Q4 at α = 0.05:
+- Q1: `S-LR-w8-s0` ≠ `S-LR-s0`
+- Q2: `S-LR-w8a8-s0` ≠ `S-LR-s0`
+- Q3: `L-R-w8` ≠ `L-R`
+- Q4: `L-R-w8a8` ≠ `L-R`
+
+**Secondary:** bf16 arms; adapter seeds 1 and 2; per-query time, resident memory, weight
+bytes and lifecycle cost, all relative to the fp32 references run in this same batch.
+
+**Decision.** The A4 rule is re-applied unchanged:
+- floor 0.80;
+- not significantly worse than the most accurate arm;
+- the fastest such arm wins, with a 15% tie band;
+- ties go to lower resident memory.
+
+The eligible arms are the seed-0 / single arms from both WS3 and WS3b. Per-query times
+are taken from this batch's runs, using the fp32 references, so that time comparisons
+share one session. The WS3 int8 arms keep their WS3 times: their accuracy is 0, so their
+time cannot change the outcome. The recommendation is a research finding, not a promotion.
+
+**Not covered:** calibrated methods (GPTQ, AWQ, static activation scales), int4, and
+`torch.compile`d kernels.
