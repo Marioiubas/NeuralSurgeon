@@ -424,3 +424,71 @@ when either side is non-finite.
 
 Scope: one small MLP, synthetic data, injected faults, CPU. Nothing is claimed about large
 models or natural failures.
+
+### A4 — 2026-12-21: WS3 model efficiency (before any WS3 code or test output existed)
+
+**Question.** For the WS2 extraction task, which configuration gives acceptable accuracy at
+the lowest running cost? The candidates are a small model with an adapter, a larger model
+with a prompt only, and int8 versions of each.
+
+Before this amendment, the only WS3 checks used dummy prompts, never WS2 items. They
+confirmed that in-place int8 dynamic quantization runs, and showed a 1.5B batch of 8
+taking about 8.5 s in fp32 and 6.1 s in int8.
+
+**Data.** The frozen WS2 test set: test_seen, test_unseen_sku and test_unseen_biz, 60
+items each, 180 in total. The WS2 calibration split (48 items) is used only for shot
+selection. The 0.5B arms' accuracy is already known from WS2; their re-runs here measure
+cost and check that inference is deterministic.
+
+**Arms.** All run on CPU with 4 threads, greedy decoding, max_new_tokens 64 and batch 8.
+Each model arm runs in a fresh process, one after another, with nothing else running.
+
+| Arm | Model | Adaptation | Precision |
+|---|---|---|---|
+| `det` | none | the WS2 deterministic parser | — (cost reference) |
+| `S-R` | Qwen2.5-0.5B-Instruct | retrieval prompt, shots as chosen in WS2 | fp32 |
+| `S-LR-s{0,1,2}` | 0.5B | WS2 LoRA adapter for that seed (digest verified) + retrieval | fp32 |
+| `S-LR-q-s{0,1,2}` | 0.5B | the same adapter merged into the weights, then int8 | int8 dynamic (`nn.Linear`) |
+| `L-R` | Qwen2.5-1.5B-Instruct at the cached revision | retrieval prompt; shots ∈ {0, 2} chosen on calibration as in WS2 (ties go to fewer shots) | fp32 |
+| `L-R-q` | 1.5B | the `L-R` configuration | int8 dynamic |
+
+The 2×2 is incomplete: no adapter is trained for 1.5B, because WS3 does no new training.
+This is stated as a limitation.
+
+**Metrics:**
+- Accuracy: all-fields exact match, pooled over the 180 items, using the WS2
+  post-processing and `correct`.
+- Cost terms, each measured per arm:
+  - generation wall time per query;
+  - resident memory after setup (RSS once the model is loaded, merged and quantized);
+  - peak RSS of the process;
+  - serialized weight bytes (`state_dict` through `torch.save`);
+  - one-time costs: adapter training seconds taken from the WS2 records, plus
+    shot-selection seconds.
+
+**Confirmatory hypotheses.** Exact two-sided McNemar test on the 180 paired items, Holm
+correction over E1–E3 at α = 0.05:
+- E1: `L-R` ≠ `S-LR-s0` in accuracy (larger prompted model vs smaller adapted model);
+- E2: `S-LR-q-s0` ≠ `S-LR-s0` (the effect of int8 on the small adapted model);
+- E3: `L-R-q` ≠ `L-R` (the effect of int8 on the larger model).
+
+**Secondary** (uncorrected): E1 and E2 repeated with adapter seeds 1 and 2; per-split
+accuracy; the cost terms; lifecycle CPU-seconds at 1,000 and 100,000 queries (one-time +
+n × per-query).
+
+**Decision rule, fixed now:**
+- Requirement: pooled exact match ≥ 0.80. This floor is a stated business assumption,
+  not derived from data.
+- An arm is **acceptable** if it meets the floor **and** is not significantly worse than
+  the most accurate arm (exact McNemar, two-sided, p < 0.05, uncorrected). The 0.5B
+  adapter arms are judged on seed 0.
+- The **recommended** configuration is the acceptable arm with the lowest per-query time.
+  Arms within 15% of each other on per-query time count as tied; ties go to the arm with
+  the lower resident memory.
+- If no arm is acceptable, none is recommended and the report says so.
+- Sensitivity analysis (secondary): the same rule at floors 0.70 and 0.90.
+- The recommendation is a research finding. It does not promote anything; promotion goes
+  through the human gate.
+
+Scope: one task family, synthetic data, two model sizes, CPU. Timings come from one
+shared container and are noisy, which is why the 15% tie band exists.
