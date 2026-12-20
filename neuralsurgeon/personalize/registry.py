@@ -99,21 +99,6 @@ class InterventionSpec:
         return f"{self.name}@{self.digest[7:19]}"
 
 
-@dataclass(frozen=True)
-class Approval:
-    """An explicit approval of one candidate on the strength of one gate decision.
-
-    The approver is recorded, not authenticated here: a deployment should require the
-    approval to arrive through an authenticated channel (CodeProof ``approve`` signs
-    one). An approval by the candidate's producer is refused."""
-
-    approver: str
-    candidate_digest: str
-    decision_digest: str
-    reason: str
-    at: float = field(default_factory=time.time)
-
-
 class Registry:
     """Local, append-only store of bases, artifacts and intervention records."""
 
@@ -176,6 +161,46 @@ class Registry:
     def list(self) -> list[str]:
         return sorted(p.stem for p in (self.root / "interventions").glob("*.json"))
 
+    # -- v1 candidates (complete executable identity, NS-01) -------------------------
+
+    def add_candidate(self, ident: Any) -> str:
+        """Register a ``CandidateIdentity``. Refused if incomplete or if any artifact it names
+        (base weights and tokenizer digests excepted when they are only pinned, not stored)
+        is missing from the registry or altered."""
+        problems = ident.problems()
+        if problems:
+            raise ValueError("incomplete candidate identity: " + "; ".join(problems))
+        for op in ident.operations:
+            for d in op.artifacts.values():
+                self.artifact_path(d)
+        self.artifact_path(ident.runtime.chat_template_digest)
+        if ident.parent is not None and not self.candidate_path(ident.parent).exists():
+            raise KeyError(f"parent {ident.parent} not registered")
+        (self.root / "candidates").mkdir(exist_ok=True)
+        self._write_once(self.candidate_path(ident.id), ident.manifest_bytes())
+        return ident.id
+
+    def candidate_path(self, cand_id: str) -> Path:
+        return self.root / "candidates" / f"{cand_id}.json"
+
+    def get_candidate(self, cand_id: str) -> Any:
+        """Load a v1 candidate and re-check it: the stored bytes must be canonical, complete,
+        name the id they are stored under, and every stored artifact must still verify."""
+        from .identity import CandidateIdentity
+
+        data = self.candidate_path(cand_id).read_bytes()
+        ident = CandidateIdentity.from_bytes(data)
+        if ident.id != cand_id:
+            raise ValueError(f"{cand_id}: stored manifest has id {ident.id}")
+        problems = ident.problems()
+        if problems:
+            raise ValueError("incomplete candidate identity: " + "; ".join(problems))
+        for op in ident.operations:
+            for d in op.artifacts.values():
+                self.artifact_path(d)
+        self.artifact_path(ident.runtime.chat_template_digest)
+        return ident
+
 
 class Deployments:
     """Alias -> candidate history. Promotion is explicit and evidence-bound; rollback is exact."""
@@ -198,29 +223,27 @@ class Deployments:
         with self.log.open("a") as f:
             f.write(canonical(row).decode() + "\n")
 
-    def promote(self, alias: str, spec_id: str, decision: dict, approval: Approval) -> dict:
-        """Point ``alias`` at ``spec_id``. Refused unless the gate accepted this exact candidate.
+    def used_requests(self) -> set[str]:
+        if not self.log.exists():
+            return set()
+        rows = [strict_load(x) for x in self.log.read_text().splitlines() if x.strip()]
+        return {r["request_digest"] for r in rows if r.get("request_digest")}
 
-        ``decision`` is a CodeProof gate decision record (``codeproof gate --decision-out``) whose
-        integrity the caller has checked (`codeproof.check_decision`)."""
-        spec = self.reg.get(spec_id)
-        manifest_digest = sha256_file(self.reg.manifest_path(spec_id))
-        decision_digest = decision.get("decision_digest", "")
-        if decision.get("outcome") != "accept":
-            raise PermissionError(f"gate outcome is {decision.get('outcome')!r}, not accept")
-        subjects = [s.get("digest") for s in decision.get("subjects", [])]
-        if not subjects or any(d != manifest_digest for d in subjects):
-            raise PermissionError("the gate decision is not (only) about this candidate's manifest")
-        if approval.candidate_digest != manifest_digest or approval.decision_digest != decision_digest:
-            raise PermissionError("approval does not name this candidate and this decision")
-        if approval.approver.strip().lower() in {spec.producer.strip().lower(), "", "agent", "auto"}:
-            raise PermissionError("the producer of a candidate cannot approve it, and approval cannot be automatic")
-        row = {
-            "alias": alias,
-            "candidate": spec_id,
-            "manifest_digest": manifest_digest,
-            "decision_digest": decision_digest,
-            "approval": asdict(approval),
+    def promote(self, alias: str, verified: Any) -> dict:
+        """Point ``alias`` at a candidate. Accepts only a ``VerifiedPromotion`` from
+        ``promotion.verify_promotion`` (NS-02): decision integrity, signer role, policy, freshness,
+        complete candidate identity and the approver's signature are checked there, not assumed.
+        A promotion request is used once."""
+        from .promotion import PromotionRefused, VerifiedPromotion
+
+        if not isinstance(verified, VerifiedPromotion):
+            raise TypeError("promote() takes a VerifiedPromotion from verify_promotion()")
+        if verified.alias != alias:
+            raise PromotionRefused([f"verified promotion is for alias {verified.alias!r}"])
+        if verified.request_digest in self.used_requests():
+            raise PromotionRefused(["this promotion request was already used"])
+        self.reg.get_candidate(verified.candidate_id)  # still complete and intact now
+        row = verified.record() | {
             "action": "promote",
             "previous": self.current(alias),
             "at": time.time(),
@@ -229,19 +252,19 @@ class Deployments:
         return row
 
     def rollback(self, alias: str, approver: str, reason: str) -> dict:
-        """Return ``alias`` to the candidate before the current one, after checking its records still verify."""
+        """Return ``alias`` to the candidate before the current one, after checking its records still verify.
+
+        Local bookkeeping only: in Noetform, IntelligenceOS owns rollback decisions and their
+        authorisation; this records one it made."""
         h = list(self.history(alias))
         if not h:
             raise LookupError(f"{alias} has no deployment")
         prev = h[-1]["previous"]
         if prev is not None:
-            spec = self.reg.get(prev)
-            for d in spec.artifacts.values():
-                self.reg.artifact_path(d)  # raises if an artifact changed
-            if sha256_file(self.reg.manifest_path(prev)) != next(
-                r["manifest_digest"] for r in reversed(h) if r["candidate"] == prev
-            ):
-                raise OSError("previous candidate's manifest changed since it was deployed")
+            ident = self.reg.get_candidate(prev)  # complete, canonical, artifacts verify
+            recorded = next(r.get("candidate_digest") for r in reversed(h) if r["candidate"] == prev)
+            if ident.digest != recorded:
+                raise OSError("previous candidate's identity changed since it was deployed")
         row = {
             "alias": alias,
             "candidate": prev,

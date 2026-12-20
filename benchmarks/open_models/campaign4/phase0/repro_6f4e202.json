@@ -1,0 +1,24 @@
+{
+ "NS-01": {
+  "winning_manifest_artifacts": [
+   "catalog"
+  ],
+  "same_artifacts_as_lora_only": true
+ },
+ "NS-02": {
+  "unsigned_caller_dict_promoted": true,
+  "approver_unauthenticated": "anyone at all"
+ },
+ "NS-03": {
+  "rate_0.5_below_min_0.9_recommended": true,
+  "hybrid_with_personal_data_recommended": true
+ },
+ "NS-05": {
+  "storage_bytes_ignored": true,
+  "nan_and_negative_costs_accepted": true,
+  "cost_with_nan_and_negative_terms": "nan"
+ },
+ "NS-04": {
+  "same_request_id_despite_new_data_timeout_mem_env_attempts": true
+ }
+}
