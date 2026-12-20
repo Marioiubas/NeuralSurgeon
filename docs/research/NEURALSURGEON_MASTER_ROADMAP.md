@@ -35,7 +35,7 @@ intervention.
 |---|---|---|
 | Activation steering did not beat an optimized prompt. On 1.5B every steering arm was significantly worse (prompt 0.80). | `docs/research/CAMPAIGN_III_RESULTS.md` WS3 and replication | The support rubric failed out-of-sample validation (κ 0.14), so WS3 claims are negative or null only. |
 | Sequential ROME and MEMIT decay with edit count. At N = 25, efficacy was 0.32 and 0.28. | WS4 | 0.5B model; N = 50 not run. |
-| Gated neural memory reached 1.0 edit efficacy, but changed the other tenant's answers. | WS4; re-measured in Campaign IV WS5 | A similarity gate is not an authorization boundary. Calibrated and mean-centered gates improve this but still fail the isolation bar; per-tenant banks are required. |
+| Gated neural memory reached 1.0 edit efficacy, but changed the other tenant's answers. | WS4; re-measured in Campaign IV WS5 and WS5b | A similarity gate is not an authorization boundary. Calibrated and mean-centered gates improve this but still fail the isolation bar, also when calibrated at deployment size on fresh facts (WS5b); per-tenant banks are required. |
 | LoRA + retrieval extracted all fields correctly on 60/60 synthetic e-mails. | WS5 extraction | Synthetic and small. **All 22 test SKUs also appear in the training set** (verified for this roadmap: `campaign3/data.py` cycles the 24-item catalog through training). The result cannot separate a learned skill from a memorized catalog. |
 | Retrieval kept facts updatable; LoRA on facts hurt world knowledge. | WS5 facts | 0.5B; synthetic facts. |
 
@@ -77,7 +77,7 @@ Hard rules for every subsystem:
 | **P4** | Forma Recovery Lab | Controlled anomalies; counterfactual recovery vs conventional baselines | executed (A3, A5): only `reinit_dead` on dead units is supported (10/10, beats removal alone); the lr_spike claim did not replicate; for corrupted inputs a plain lr cut (9/10) beat surgery (4/10); rollback 10/10 at 7% extra compute |
 | **P5** | Cross-business generalization | WS2 at ≥ 3 businesses × ≥ 3 seeds | proposed |
 | **P6** | Data-policy and isolation controls | AegisQ obligations and Sandbox broker, once their human security reviews pass | proposed; blocked on AegisQ P0a/P0b, G-SEC, G-CRYPTO |
-| Research | Steering, neural memories, weight surgery | Campaign IV WS5 | gated-memory isolation executed (A7): no gate variant isolates tenants (best: 0.71 of the other tenant's answers unchanged, 16 leaks, against a 0.95 / 0 bar); only per-tenant routing isolates. Steering and edit-scaling follow-ups proposed. |
+| Research | Steering, neural memories, weight surgery | Campaign IV WS5, WS5b | gated-memory isolation executed (A7) and re-tested on fresh facts with deployment-size calibration (A8): small-bank calibration over-states isolation; no gate isolates tenants at a usable τ (isolation only at τ 0.975, where tenant-A held-out falls to 0.18); only per-tenant routing isolates. Steering and edit-scaling follow-ups proposed. |
 
 ### Suggested effort allocation
 

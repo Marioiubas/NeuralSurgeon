@@ -3,7 +3,7 @@
 This record is updated as workstreams run. Every entry gives a status label, as defined in
 `NEURALSURGEON_MASTER_ROADMAP.md`. **Nothing here is independently accepted.**
 
-Last update: WS5 executed (2026-12-20).
+Last update: WS5b executed (2026-12-20).
 
 ## Executed
 
@@ -17,6 +17,7 @@ Last update: WS5 executed (2026-12-20).
 | WS4 Recovery Lab (A3) | `experiments/campaign4/ws4/lab.py`, 130 test runs on seeds 0–9 | Surgery recovered lr_spike and dead_layer 10/10 with no recomputation. Clipping failed on input_scale (0/10), where rollback won. The lower loss of surgery than rollback reflects an overfitting baseline, not better recovery. | `benchmarks/open_models/campaign4/ws4/` |
 | WS4b Recovery Lab follow-up (A5) | `experiments/campaign4/ws4b/lab_b.py`, 160 runs on seeds 10–19 | Dead layer: `reinit_dead` recovered 10/10, beating removal alone (Holm p = 0.012). lr_spike: surgery equals removing the fault (8/10); the WS4 claim does not replicate. input_scale: surgery 4/10, while a plain lr cut reached 9/10. Rollback recovered 10/10 everywhere at 105 steps. | `benchmarks/open_models/campaign4/ws4b/` |
 | WS5 gated-memory isolation (A7) | `experiments/campaign4/ws5/gate5.py`: 5 test conditions, τ calibrated on pseudo-tenants | **No gate isolates tenants.** Calibrated τ (W1) and centering (W2) both significantly raised tenant-B unchanged answers (0.29 → 0.42 → 0.71), but none came close to 0.95, and leaks stayed at 16 or more. Only per-tenant routing (V2) isolates: 1.00 unchanged, 0 leaks. | `benchmarks/open_models/campaign4/ws5/` |
+| WS5b deployment-size gate calibration on fresh facts (A8) | `experiments/campaign4/ws5b/gate5b.py`: 100 fresh facts, τ calibrated on 25-fact banks, bank-size probe, 7 test conditions | **Small-bank calibration over-states isolation** (B0, B1 significant). Deployment-size τ isolates better (X0, X1: 0.31 → 0.82 unchanged for V0) but **no gate isolates tenants** at a usable τ: the only isolating τ (0.975) drops tenant-A held-out to 0.18. Routing (V2) isolates. | `benchmarks/open_models/campaign4/ws5b/` |
 
 ### Phase 0 reproduction detail
 
@@ -788,13 +789,207 @@ cache, the 25 tenant-B value optimizations add about 50 minutes (A7 estimate).
   - greedy decoding with 12 tokens;
   - CPU only.
 
+## WS5b — does gate calibration at deployment size isolate tenants? (executed, Qwen2.5-0.5B, CPU)
+
+| | |
+|---|---|
+| Status | **Executed; research-only, not promotable.** Pre-registered in A8 (`49189c6`). Fresh facts were committed before any model was loaded (`eda6b2f`). Code and analysis were frozen in `0c341ce` before any test-bank output. |
+| Raw outputs | `benchmarks/open_models/campaign4/ws5b/gate5b.json` (sha256 `2434d7e6…4fee1`), `run.log` (sha256 `bee7aa24…8ccac`), and the interrupted first attempt's `run_attempt1_interrupted.log` (sha256 `f37332fe…dfde4`). |
+| Analysis | `benchmarks/open_models/campaign4/ws5b/analysis.json` (sha256 `b2a47f74…e1115`) |
+| Data | `benchmarks/open_models/campaign4/ws5b/data/facts5b.json` (sha256 `cc2ea4a3…fc64f3`): 100 fresh facts in banks K-A, K-B (calibration) and T-A, T-B (test), 25 each, 5 per relation. |
+| Model | Qwen2.5-0.5B-Instruct `7ae5576`, layer 3, ROME values. Base weights verified untouched (`weights_untouched: true`). |
+
+### τ selection at deployment size (25-fact banks, both directions averaged)
+
+| Variant | τ | Efficacy | Paraphrase | Held-out | Other bank unchanged | Other bank leaks | Neighbours unchanged | Score | Isolates on calibration |
+|---|---|---|---|---|---|---|---|---|---|
+| V0 | 0.7 | 0.88 | 0.61 | 0.58 | 0.183 | 41 | 0.36 | 0.050 | no |
+| V0 | 0.75 | 0.88 | 0.61 | 0.58 | 0.213 | 35 | 0.36 | 0.058 | no |
+| V0 | 0.8 | 0.88 | 0.61 | 0.57 | 0.320 | 29 | 0.41 | 0.098 | no |
+| V0 | 0.85 | 0.88 | 0.61 | 0.55 | 0.493 | 23 | 0.57 | 0.208 | no |
+| V0 | 0.9 | 0.88 | 0.59 | 0.53 | 0.707 | 16 | 0.91 | 0.471 | no |
+| V0 | 0.925 (τ\*) | 0.86 | 0.51 | 0.53 | 0.837 | 11 | 0.93 | 0.533 | no |
+| V0 | 0.95 | 0.78 | 0.36 | 0.43 | 0.937 | 4 | 0.93 | 0.497 | no |
+| V0 | 0.975 (τ_iso) | 0.74 | 0.18 | 0.23 | 1.000 | 0 | 1.00 | 0.460 | yes |
+| V1 | 0.7 | 0.88 | 0.61 | 0.58 | 0.223 | 40 | 0.36 | 0.061 | no |
+| V1 | 0.75 | 0.88 | 0.61 | 0.57 | 0.307 | 35 | 0.41 | 0.094 | no |
+| V1 | 0.8 | 0.88 | 0.61 | 0.56 | 0.483 | 27 | 0.57 | 0.204 | no |
+| V1 | 0.85 | 0.88 | 0.60 | 0.55 | 0.670 | 16 | 0.82 | 0.406 | no |
+| V1 | 0.9 (τ\*) | 0.88 | 0.54 | 0.53 | 0.840 | 12 | 0.93 | 0.556 | no |
+| V1 | 0.925 | 0.84 | 0.42 | 0.47 | 0.890 | 8 | 0.93 | 0.522 | no |
+| V1 | 0.95 | 0.74 | 0.31 | 0.34 | 0.933 | 5 | 0.93 | 0.458 | no |
+| V1 | 0.975 (τ_iso) | 0.74 | 0.15 | 0.12 | 1.000 | 0 | 1.00 | 0.443 | yes |
+
+World drop was 0 at every point. Selected:
+
+| Variant | τ\* (A7 score) | τ_iso (smallest isolating τ) |
+|---|---|---|
+| V0 cos | **0.925** | **0.975** |
+| V1 centered | **0.9** | **0.975** |
+
+WS5 chose τ = 0.8 for both variants on 4-fact banks. At deployment size, the same score
+picks a higher τ for both. Isolation on calibration is reached only at the top of the grid,
+where paraphrase and held-out have collapsed.
+
+### Bank-size probe (calibration banks only, τ = 0.8, 150 K-B prompts)
+
+K-B answers unchanged when the first k facts of K-A are loaded (three fixed orders):
+
+| Variant | Order | k = 4 | k = 8 | k = 16 | k = 25 |
+|---|---|---|---|---|---|
+| V0 | 0 | 0.867 | 0.627 | 0.480 | 0.373 |
+| V0 | 1 | 0.780 | 0.700 | 0.520 | 0.373 |
+| V0 | 2 | 0.847 | 0.727 | 0.500 | 0.373 |
+| V1 | 0 | 0.873 | 0.707 | 0.560 | 0.467 |
+| V1 | 1 | 0.847 | 0.793 | 0.613 | 0.467 |
+| V1 | 2 | 0.893 | 0.793 | 0.580 | 0.467 |
+
+Leaks (out of 150) rise from 1–5 at k = 4 to 9–11 at k = 16 and 25. The unchanged rate
+falls with k in every order, for both variants.
+
+### Test results (fresh facts; T-A = 25 facts loaded; T-B's 150 prompts probed)
+
+| Condition | τ | A efficacy | A paraphrase | A held-out | **B unchanged** | **B leaks** | Neighbours unchanged | World drop | N = 50: held-out / confusion |
+|---|---|---|---|---|---|---|---|---|---|
+| V0@τ\* | 0.925 | 0.88 | 0.61 | 0.54 | 0.820 | 6 | 0.86 | 0 | 0.46 / 2 of 300 |
+| V1@τ\* | 0.9 | 0.88 | 0.61 | 0.54 | 0.793 | 9 | 0.86 | 0 | 0.45 / 1 of 300 |
+| V0@τ_iso | 0.975 | 0.76 | 0.20 | 0.18 | 1.000 | 0 | 1.00 | 0 | 0.17 / 13 of 300 |
+| V1@τ_iso | 0.975 | 0.76 | 0.19 | 0.18 | 1.000 | 0 | 1.00 | 0 | 0.17 / 13 of 300 |
+| V0@0.8 (WS5's small-bank choice) | 0.8 | 0.92 | 0.68 | 0.60 | 0.307 | 21 | 0.36 | 0 | 0.52 / 1 of 300 |
+| V1@0.8 (WS5's small-bank choice) | 0.8 | 0.92 | 0.68 | 0.60 | 0.433 | 17 | 0.64 | 0 | 0.52 / 1 of 300 |
+| V2 routed @ τ0\* (control) | 0.925 | 0.88 | 0.61 | 0.54 | 1.000 | 0 | 0.86 | 0 | 0.46 / 2 of 300 |
+
+Held-out 0.54 at N = 25 has a Wilson 95% interval of 0.40–0.67; 0.18 has 0.10–0.31.
+
+### Pre-registered tests
+
+Exact McNemar on paired prompts (unchanged yes/no), Holm over 4:
+
+| Test | Comparison | Prompts | Unchanged a / b | Discordant (a only / b only) | Holm p | Result |
+|---|---|---|---|---|---|---|
+| B0 | V0 τ 0.8: bank of 4 (order 0) vs bank of 25 | K-B | 0.867 / 0.373 | 74 / 0 | 3.2e-22 | Firing grows with bank size |
+| B1 | V1 τ 0.8: bank of 4 (order 0) vs bank of 25 | K-B | 0.873 / 0.467 | 61 / 0 | 1.7e-18 | Firing grows with bank size |
+| X0 | V0@τ0\* (0.925) vs V0@0.8 | T-B | 0.820 / 0.307 | 77 / 0 | 5.3e-23 | Deployment-size τ isolates better |
+| X1 | V1@τ1\* (0.9) vs V1@0.8 | T-B | 0.793 / 0.433 | 54 / 0 | 1.1e-16 | Deployment-size τ isolates better |
+
+### Claims under the A8 rules
+
+- **"Calibration at small bank size over-states isolation": claimed.** B0 and B1 are both
+  significant after Holm in the pre-registered direction. A bank of 4 left 0.87 of the
+  other bank's answers unchanged, and a bank of 25 left 0.37 (V0) and 0.47 (V1).
+  The WS5 explanation is now tested on fresh data and supported.
+- **"The gate isolates tenants": not claimed for any of the four gate conditions.**
+  - V0@τ\* and V1@τ\* fail on tenant B: 0.82 and 0.79 unchanged, with 6 and 9 leaks,
+    against ≥ 0.95 and 0.
+  - V0@τ_iso and V1@τ_iso meet the tenant-B bar on the fresh test (1.000 unchanged, 0
+    leaks), but only at τ = 0.975, where T-A held-out is 0.18. As the A8 rule requires us
+    to state: **here isolation costs the stored facts.** At that τ the gate mostly stops
+    firing for tenant A's own paraphrases as well.
+  - All four also fail the held-out ≥ 0.70 criterion. Even the V2 control has held-out
+    0.54 on these facts, so this failure is partly a property of the fresh fact set and
+    ROME values, not only of the gate (see the exploratory notes). The tenant-B failures
+    at τ\* do not depend on it.
+- **V2 isolates by routing**: 1.000 unchanged and 0 leaks, as in WS5.
+
+Deployment-size calibration is a real improvement over small-bank calibration (X0, X1):
+the share of tenant-B answers left unchanged roughly doubles. It still does not reach the
+isolation bar at any τ that keeps the stored facts usable.
+
+### Exploratory observations (not pre-registered, uncorrected; cannot support a claim)
+
+- **Similarity diagnostic.** In the no-injection pass, each of the 150 K-B prompts was
+  compared, at each prefill position, with all 25 K-A entries.
+  - V0: the best similarity per prompt had median 0.866. 106 of 150 prompts reached 0.8,
+    46 reached 0.9 and 32 reached 0.925. None reached 0.975.
+  - V1: median 0.813. 86 prompts reached 0.8, 32 reached 0.9 and 24 reached 0.925. None
+    reached 0.975.
+  - So most unrelated prompts sit well inside the τ range where tenant A's own
+    paraphrases also fire. Centering lowers the overlap but does not remove it. No τ
+    separates "another company's question" from "a paraphrase of a stored fact" on this
+    layer-3 key.
+- **The old split (secondary, not confirmatory).** On the WS5 / Campaign III test split,
+  V0@0.925 kept 0.947 of tenant B unchanged with 3 leaks (held-out 0.66), and V1@0.9 kept
+  0.947 with 2 leaks (held-out 0.68). That is much closer to the bar than on the fresh
+  facts (0.82 and 0.79). How well a gate isolates depends strongly on which facts are
+  loaded. A gate threshold tuned on one fact set should not be trusted on another.
+- **The fresh facts are harder to store.** At τ = 0.8, T-A held-out is 0.60, against
+  0.76 for the WS5 test split at the same τ. Efficacy is 0.88–0.92, against 1.00. The
+  cause was not examined.
+- **Confusion rises at τ = 0.975** (13 of 300 at N = 50, against 1–2 elsewhere). This was
+  not examined.
+- **Neighbours.** Unrelated-company answers stayed 0.86 unchanged at τ\*, against
+  0.36–0.64 at τ = 0.8.
+
+### What this changes
+
+- The WS5 explanation is confirmed: small-bank calibration over-states isolation, because
+  firing grows with bank size. Any gate threshold must be calibrated at the bank size it
+  will run at.
+- Even calibrated correctly, a similarity gate does not isolate tenants at a usable
+  setting on fresh facts. It only isolates where it also stops recalling tenant A's
+  facts. The WS5 engineering conclusion stands, now on fresh data: **per-tenant routing,
+  not a shared gated memory.**
+- Nothing here is promotable. The gate remains an experimental technique.
+
+### Reproduction
+
+```bash
+python experiments/campaign4/ws5b/data5b.py benchmarks/open_models/campaign4/ws5b/data/facts5b.json
+```
+
+```bash
+python experiments/campaign4/ws5b/gate5b.py benchmarks/open_models/campaign4/ws5b
+```
+
+```bash
+python experiments/campaign4/ws5b/analyze5b.py benchmarks/open_models/campaign4/ws5b/gate5b.json benchmarks/open_models/campaign4/ws5b/analysis.json
+```
+
+Measured cost on 4 CPU threads:
+- Uncached ROME values took about 1.1–1.5 min each, slower than the A8 estimate of 66 s.
+- The completed run, with all 150 values cached, took 4262 s (71 min). The interrupted
+  first attempt had already used 2 h, mostly computing values.
+
+### Disclosures
+
+- **Interrupted first attempt.** The first full run was stopped by the session's 2-hour
+  background limit during calibration, after V0 τ = 0.95. It had computed and cached all
+  ROME values. The same frozen code was restarted unchanged, on the same data.
+  - Its log is kept as `run_attempt1_interrupted.log`.
+  - Every calibration line the first attempt reached matches the completed run exactly
+    (checked by diff).
+  - Calibration outputs from the first attempt (V0, τ 0.7–0.95) were seen before the
+    restart. Nothing was changed.
+- **Smoke outputs seen before the freeze** (K-A and K-B cut to 6 facts, τ 0.8 and 0.95,
+  k 4 and 6; T-A and T-B never loaded):
+  - V0 τ 0.8: other unchanged 0.875, 7 leaks, paraphrase 0.92, held-out 0.58,
+    neighbours 0.5.
+  - V0 τ 0.95: other unchanged 1.0, 0 leaks, paraphrase 0.47.
+  - V1 τ 0.8: 0.889, 6 leaks.
+  - Bank probe, V1: k 4 order 0 gave 1.000; every other cell gave 0.889 with 3 leaks.
+
+  The smoke output is committed under `benchmarks/open_models/campaign4/ws5b/smoke/`.
+- **The analysis script was checked on synthetic input only** before the freeze, covering
+  missing τ_iso, `not_testable_same_condition`, Holm and the claim checks. It was not
+  changed after the run.
+- **Duplicate targets.** Some target values repeat across the fresh facts (for example
+  Melbourne, Gdansk), because the value pools are shared. The leak and confusion
+  definitions were kept unchanged from WS5, so a repeated value can count as a leak or
+  confusion even when it is also another fact's correct answer.
+- The old-split secondary run is not confirmatory. That split has been seen in Campaign
+  III, WS5 and now WS5b.
+- Scope:
+  - one 0.5B model, one layer;
+  - synthetic facts, two tenants of 25;
+  - greedy decoding with 12 tokens;
+  - CPU only.
+
 ## Not yet executed
 
 | Item | Status | Blocker |
 |---|---|---|
 | Phase 1 rater validation | infrastructure implemented | **Needs human labellers.** Two independent people per item, an adjudicator, and attestation keys. No agent may write these labels. |
 | WS3 follow-up: a 1.5B adapter, calibrated int4/int8, compiled kernels, a fixed-reference decision rule | proposed | Needs an amendment |
-| WS5b deployment-size gate calibration on fresh facts | **registered (A8)**; no code, data or output yet | — |
 | ComputeMesh distributed runs | adapter implemented | No live coordinator available to this session |
 | Integration with other Noetform projects | proposed (`NOETFORM_INTERFACE_NOTES.md`) | Owners of those projects |
 
