@@ -513,3 +513,62 @@ per-channel weight scales on every `nn.Linear` except `lm_head`, the same cost
 measurements, and the same configuration as the matching A4 arm.
 
 This variant was chosen after seeing the smoke result. It is reported as such.
+
+### A5 — 2026-12-21: WS4b Recovery Lab follow-up (registered after WS4 results, before any WS4b code or output)
+
+**Why.** WS4 (A3) left three problems:
+1. Final validation loss rewards a regularizing disruption, because the clean run
+   overfits. Its accuracy stays flat, near 0.81.
+2. Responses were treated asymmetrically. Rollback removed the ongoing fault (the
+   corrupted shard, the spiked lr), but surgery did not: under surgery, F2 inputs stayed
+   ×50 until step 450.
+3. For F2, the mapped surgery (`clip`) could not repair units already killed during steps
+   400–404.
+
+There was also no control for "remove the fault, do nothing else". Without it, a gain
+from surgery cannot be separated from a gain from diagnosis.
+
+**Unchanged from A3:** the task, data, student, optimizer, T, t₀ = 400, t_d = 405,
+checkpoint interval and evaluation cadence. Magnitudes are reused from the A3
+calibration without recalibrating: lr ×30, inputs ×50, bias −10.
+
+**Test seeds:** 10–19. These are new seeds; seeds 0–9 are not reused.
+
+**Responses**, all at t_d. Every response except R0 assumes the fault was diagnosed, so
+the ongoing fault source is removed: lr restored for F1, clean inputs from t_d for F2. F3
+is a one-off, so there is nothing to remove.
+
+| Response | Action |
+|---|---|
+| R0 `none` | The fault continues. Reference only. |
+| R0f `remove` | The fault source is removed; nothing else changes. |
+| R1 `rollback` | As in A3: restore the last checkpoint at or before step 399; the fault is removed. |
+| R2 `lr_cut` | Fault removed, plus lr ×0.1 for 100 steps. |
+| R3 `surgery` | Fault removed, plus `Surgeon.apply`. F1: `lr` → 0.05, which is identical to R0f; this is stated and expected. F2: `reinit_dead` on each ReLU module "1", "3" and "5". F3: `reinit_dead` on "3", as in A3. |
+
+**Primary outcome:** final validation accuracy at T.
+`recovered` means accuracy ≥ the clean run's accuracy for that seed − 0.01.
+
+**Confirmatory tests.** Exact two-sided Wilcoxon signed-rank on per-seed accuracy
+differences, n = 10. Zero differences are dropped and ties get average ranks. Holm
+correction over all six tests at α = 0.05:
+- K1–K3: surgery vs rollback, for F1, F2 and F3;
+- K4–K6: surgery vs remove, for F1, F2 and F3. For F1 the two arms are identical by
+  construction; K4 is expected to give p = 1 and serves as an internal consistency check.
+
+**Secondary** (uncorrected):
+- final validation loss;
+- minimum validation loss over evaluations in [T − 250, T];
+- `recovered` counts;
+- rollback's recomputed steps;
+- the WS4 detector check on R0.
+
+**Claims, fixed now:**
+- "Surgery recovers as well as rollback without recomputation" for fault i requires both
+  arms recovered on ≥ 9/10 seeds and Kᵢ not significant in rollback's favour. This is
+  not a test of equivalence.
+- "Surgery adds value beyond removing the fault" for fault i requires K₍ᵢ₊₃₎ to be
+  significant in surgery's favour.
+- Otherwise the report says that surgery's benefit was not separated from diagnosis.
+
+Scope: as in A3.
