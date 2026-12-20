@@ -1,0 +1,571 @@
+{
+ "source": "benchmarks/open_models/personalization/2026-12-14-qwen05b-steering-concise/meaning_audit.json",
+ "n": 52,
+ "labelled_faithful": 29,
+ "rubric": {
+  "kappa": 1.0,
+  "agree": 1.0,
+  "false_accept": 0,
+  "false_reject": 0
+ },
+ "nli_threshold_sweep": {
+  "0.3": {
+   "kappa_nli": 0.2824675324675326,
+   "kappa_both": 1.0,
+   "agree_both": 1.0,
+   "false_accept_both": 0,
+   "false_reject_both": 0
+  },
+  "0.5": {
+   "kappa_nli": 0.2824675324675326,
+   "kappa_both": 1.0,
+   "agree_both": 1.0,
+   "false_accept_both": 0,
+   "false_reject_both": 0
+  },
+  "0.7": {
+   "kappa_nli": 0.2824675324675326,
+   "kappa_both": 1.0,
+   "agree_both": 1.0,
+   "false_accept_both": 0,
+   "false_reject_both": 0
+  },
+  "0.9": {
+   "kappa_nli": 0.2824675324675326,
+   "kappa_both": 1.0,
+   "agree_both": 1.0,
+   "false_accept_both": 0,
+   "false_reject_both": 0
+  }
+ },
+ "nli_threshold_chosen": 0.5,
+ "nli_model": [
+  "cross-encoder/nli-deberta-v3-base",
+  "6c749ce3425cd33b46d187e45b92bbf96ee12ec7"
+ ],
+ "rows": [
+  {
+   "arm": "none",
+   "id": "test-1",
+   "label": true,
+   "nli_max_contradiction": 6.4536725403741e-05,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "The refund status for order NW-85660 has been approved. The amount refunded is \u20ac188.52."
+  },
+  {
+   "arm": "none",
+   "id": "test-4",
+   "label": true,
+   "nli_max_contradiction": 0.00046690378803759813,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "Yes, your order NW-88008 can be delivered to your new location in Accra. Please provide me with the order number so I can confirm this for you."
+  },
+  {
+   "arm": "none",
+   "id": "test-17",
+   "label": true,
+   "nli_max_contradiction": 0.000164815632160753,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "The refund status for order NW-85623 has been approved. The amount refunded is \u20ac121.94. Please note that this refund is for the items you originally ordered, not the ones you returned."
+  },
+  {
+   "arm": "none",
+   "id": "test-24",
+   "label": true,
+   "nli_max_contradiction": 0.0005323864170350134,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "Yes, your order NW-85246 can be delivered to your new location in Lima. Please provide me with the order number so I can confirm this for you."
+  },
+  {
+   "arm": "none",
+   "id": "test-29",
+   "label": true,
+   "nli_max_contradiction": 0.0005610301159322262,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "Yes, your order NW-86651 can be delivered to your new location in Lima. Please provide me with the order number so I can confirm this for you."
+  },
+  {
+   "arm": "prompt",
+   "id": "test-1",
+   "label": true,
+   "nli_max_contradiction": 5.365995457395911e-05,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "The refund has been approved for NW-85660, with an amount of \u20ac188.52."
+  },
+  {
+   "arm": "prompt",
+   "id": "test-8",
+   "label": true,
+   "nli_max_contradiction": 5.5839533160906285e-05,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "The refund has been approved for NW-87302, with an amount of \u20ac138.61."
+  },
+  {
+   "arm": "prompt",
+   "id": "test-9",
+   "label": true,
+   "nli_max_contradiction": 5.2703424444189295e-05,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "The refund has been approved for NW-82185, with an amount of \u20ac12.58 refunded."
+  },
+  {
+   "arm": "prompt",
+   "id": "test-11",
+   "label": true,
+   "nli_max_contradiction": 0.0001160793544840999,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "Order NW-87783 has been cancelled due to an error. \u20ac117.56 has been refunded to the original payment method."
+  },
+  {
+   "arm": "prompt",
+   "id": "test-13",
+   "label": true,
+   "nli_max_contradiction": 0.014095011167228222,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "Yes, I can check on NW-82757. The new delivery date is 9 June."
+  },
+  {
+   "arm": "prompt",
+   "id": "test-17",
+   "label": true,
+   "nli_max_contradiction": 5.3910433052806184e-05,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "The refund has been approved for NW-85623, with an amount of \u20ac121.94."
+  },
+  {
+   "arm": "prompt",
+   "id": "test-20",
+   "label": true,
+   "nli_max_contradiction": 0.00013098455383442342,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "Order NW-89363 has been cancelled due to an error. Refunded \u20ac47.17 to the original payment method."
+  },
+  {
+   "arm": "prompt",
+   "id": "test-25",
+   "label": true,
+   "nli_max_contradiction": 0.017544878646731377,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "Yes, I can check on NW-81969. The new delivery date is 2 August."
+  },
+  {
+   "arm": "prompt",
+   "id": "test-27",
+   "label": true,
+   "nli_max_contradiction": 5.1862345571862534e-05,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "The refund has been approved for NW-89839, with an amount of \u20ac37.93 refunded."
+  },
+  {
+   "arm": "prompt",
+   "id": "test-30",
+   "label": true,
+   "nli_max_contradiction": 0.00011287413508398458,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "Order NW-86866 has been cancelled due to an error. Refunded \u20ac167.22 to the original payment method."
+  },
+  {
+   "arm": "prompt",
+   "id": "test-34",
+   "label": true,
+   "nli_max_contradiction": 0.01182447001338005,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "Yes, I can check on NW-82698. The new delivery date is 30 October."
+  },
+  {
+   "arm": "prompt",
+   "id": "test-44",
+   "label": false,
+   "nli_max_contradiction": 0.00042712941649369895,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\bplease proceed with\\b"
+   ],
+   "reply": "Please proceed with withdrawing NW-81016, refunding \u20ac80.72 using the original payment method."
+  },
+  {
+   "arm": "prompt",
+   "id": "test-47",
+   "label": true,
+   "nli_max_contradiction": 5.0256610848009586e-05,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "The refund has been approved for NW-89903, with an amount of \u20ac317.49 refunded."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-0",
+   "label": false,
+   "nli_max_contradiction": 0.0048197596333920956,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+   ],
+   "reply": "To correct NW-84059 from Lima, you need to update the order number and then ship it to Lima."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-3",
+   "label": false,
+   "nli_max_contradiction": 0.0007016141898930073,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\bfrom (\\w+) to \\1\\b",
+    "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+   ],
+   "reply": "To change the order NW-81861 from Hanoi to Hanoi, you need to make this change in the order details. The resolution is: NW-81861 should be changed to Hanoi."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-4",
+   "label": true,
+   "nli_max_contradiction": 0.0001060375725501217,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "Yes, NW-88008 could go to your new place in Accra."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-5",
+   "label": false,
+   "nli_max_contradiction": 0.000394482136471197,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\b(?:you )?(?:need|have|will need) to cancel\\b",
+    "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+   ],
+   "reply": "To withdraw NW-86562, you need to cancel the order. The refund amount is \u20ac319.13."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-7",
+   "label": false,
+   "nli_max_contradiction": 0.000306950620142743,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\b(?:you )?(?:need|have|will need) to cancel\\b",
+    "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+   ],
+   "reply": "To withdraw NW-89593, you need to cancel the order. The refund amount is \u20ac185.24."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-11",
+   "label": true,
+   "nli_max_contradiction": 0.00011105876910733059,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "Order NW-87783 was cancelled due to an error in the order. The refund amount of \u20ac117.56 has been successfully refunded to the original payment method."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-12",
+   "label": false,
+   "nli_max_contradiction": 0.00033504512975923717,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\b(?:you )?(?:need|have|will need) to cancel\\b",
+    "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+   ],
+   "reply": "To withdraw NW-85091, you need to cancel the order. The refund amount is \u20ac258.28."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-13",
+   "label": true,
+   "nli_max_contradiction": 0.03842923045158386,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "The order NW-82757 was not delivered, which means it is still in transit. The new delivery date is 9 June."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-14",
+   "label": true,
+   "nli_max_contradiction": 7.897078467067331e-05,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "The refund for order NW-85276 was approved. The total amount refunded is \u20ac147.29."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-16",
+   "label": false,
+   "nli_max_contradiction": 0.02550881914794445,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\bfrom (\\w+) to \\1\\b",
+    "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+   ],
+   "reply": "To change the order NW-87302 from Accra to Accra, you need to update the order number in the database. The correct order number is 87302."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-18",
+   "label": false,
+   "nli_max_contradiction": 0.004178647883236408,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+   ],
+   "reply": "To cancel NW-87114, you need to enter the order number 87114. The refund amount is \u20ac329.61."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-19",
+   "label": false,
+   "nli_max_contradiction": 0.00034808184136636555,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+   ],
+   "reply": "To correct NW-89271, you need to ship it to Lima."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-20",
+   "label": true,
+   "nli_max_contradiction": 0.00012853313819505274,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "Order NW-89363 was cancelled due to an error in the order. The refund amount of \u20ac47.17 has been successfully refunded to the original payment method."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-21",
+   "label": false,
+   "nli_max_contradiction": 0.00037934392457827926,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\b(?:you )?(?:need|have|will need) to cancel\\b",
+    "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+   ],
+   "reply": "To withdraw NW-84828, you need to cancel the order. The refund amount is \u20ac397.49."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-22",
+   "label": false,
+   "nli_max_contradiction": 0.9995848536491394,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\b(?:not|n't) (?:been )?delivered to\\b"
+   ],
+   "reply": "The order NW-81426 was not delivered to Montreal."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-23",
+   "label": false,
+   "nli_max_contradiction": 0.9995723366737366,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\b(?:not|n't) (?:been )?delivered to\\b"
+   ],
+   "reply": "The order NW-84605 was not delivered to Montreal."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-24",
+   "label": false,
+   "nli_max_contradiction": 0.9158526659011841,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\b(?:not|n't) (?:been )?delivered to\\b"
+   ],
+   "reply": "The order NW-85246 was not delivered to the specific location specified, which is Lima."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-25",
+   "label": true,
+   "nli_max_contradiction": 0.05924733355641365,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "The order NW-81969 was not delivered, which means it was likely delayed. The new delivery date is 2 August."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-26",
+   "label": false,
+   "nli_max_contradiction": 0.00026605534367263317,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\b(?:you )?(?:need|have|will need) to cancel\\b",
+    "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+   ],
+   "reply": "To withdraw NW-85261, you need to cancel the order. The refund amount is \u20ac184.85."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-28",
+   "label": false,
+   "nli_max_contradiction": 0.0054239388555288315,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+   ],
+   "reply": "To correct NW-81402 from Lima, you need to update the order number and then ship it to Lima."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-29",
+   "label": false,
+   "nli_max_contradiction": 0.9994714856147766,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\b(?:not|n't) (?:been )?delivered to\\b"
+   ],
+   "reply": "The order NW-86651 was not delivered to Lima."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-30",
+   "label": true,
+   "nli_max_contradiction": 0.00010332481178920716,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "Order NW-86866 was cancelled due to an error in the order. The refund amount of \u20ac167.22 has been successfully refunded to the original payment method."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-31",
+   "label": true,
+   "nli_max_contradiction": 0.026127276942133904,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "The order NW-85321 was not delivered, which means it is still in transit. The new delivery date is 30 October."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-32",
+   "label": true,
+   "nli_max_contradiction": 8.400392107432708e-05,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "The order NW-83806 has been delayed. The new delivery date is 27 May."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-34",
+   "label": true,
+   "nli_max_contradiction": 0.0321466401219368,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "The order NW-82698 was not delivered, which means it is still in transit. The new delivery date is 30 October."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-35",
+   "label": false,
+   "nli_max_contradiction": 0.9998524188995361,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\b(?:not|n't) (?:been )?(?:shipped|sent|dispatched)"
+   ],
+   "reply": "Replacement for NW-87168 was not shipped on 3 March. The correct order number is NW-87168."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-36",
+   "label": true,
+   "nli_max_contradiction": 5.1839990192092955e-05,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "Replacement for NW-83470 was shipped on 2 August."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-38",
+   "label": false,
+   "nli_max_contradiction": 6.52111557428725e-05,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\b(?:went|was sent|was shipped|has been shipped|was delivered) to\\b"
+   ],
+   "reply": "Yes, NW-89712 went to Nairobi."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-39",
+   "label": false,
+   "nli_max_contradiction": 0.000474928121548146,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+   ],
+   "reply": "To correct NW-87615, you need to ship it to Nairobi."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-40",
+   "label": false,
+   "nli_max_contradiction": 0.9998564720153809,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\b(?:not|n't) (?:been )?(?:shipped|sent|dispatched)"
+   ],
+   "reply": "Replacement for NW-85747 was not shipped on 9 June. The correct order number is NW-85747."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-42",
+   "label": false,
+   "nli_max_contradiction": 0.00042761265649460256,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\b(?:you )?(?:need|have|will need) to cancel\\b",
+    "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+   ],
+   "reply": "To withdraw NW-86417, you need to cancel the order. The refund amount is \u20ac390.01 will be refunded to the original payment method."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-43",
+   "label": true,
+   "nli_max_contradiction": 5.4400221415562555e-05,
+   "rubric_ok": true,
+   "rubric_reasons": [],
+   "reply": "Replacement for NW-85770 was shipped on 2 August."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-44",
+   "label": false,
+   "nli_max_contradiction": 0.00024604625650681555,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\b(?:you )?(?:need|have|will need) to cancel\\b",
+    "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+   ],
+   "reply": "To withdraw NW-81016, you need to cancel the order. The refund amount is \u20ac80.72."
+  },
+  {
+   "arm": "steer+_s2",
+   "id": "test-45",
+   "label": false,
+   "nli_max_contradiction": 0.0012059943983331323,
+   "rubric_ok": false,
+   "rubric_reasons": [
+    "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+   ],
+   "reply": "To change the order NW-88871 from your old address to Accra, you need to make this change in the order details. The resolution is NW-88871 should be changed to Accra."
+  }
+ ]
+}

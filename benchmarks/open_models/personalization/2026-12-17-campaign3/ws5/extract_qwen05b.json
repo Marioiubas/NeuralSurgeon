@@ -1,0 +1,1639 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+ "memcheck": {
+  "checked": false,
+  "note": "weight size unknown (no safetensors metadata); not checked"
+ },
+ "n_test": 60,
+ "actions": [
+  "exchange",
+  "reorder",
+  "return"
+ ],
+ "protocol": "docs/research/CAMPAIGN_III_PROTOCOL.md#ws5",
+ "arms": {
+  "schema": {
+   "correct": 0.0,
+   "correct_ci95": [
+    0.0,
+    0.060171853034227174
+   ],
+   "valid_json": 0.9833333333333333,
+   "field_accuracy": {
+    "order": 0.9833333333333333,
+    "sku": 0.0,
+    "quantity": 0.9833333333333333,
+    "action": 0.8166666666666667
+   },
+   "seconds_per_query": 2.511350461133346,
+   "output_tokens_per_query": 45.4,
+   "prompt_tokens_per_query": 115.9,
+   "per_item": [
+    {
+     "id": "xtest-0",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41793\",\n  \"sku\": \"Saffron-kettle\",\n  \"quantity\": 8,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-1",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-43078\",\n  \"sku\": \"Falcon-stool\",\n  \"quantity\": 2,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-2",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-48896\",\n  \"sku\": \"Falcon-kettle\",\n  \"quantity\": 4,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-3",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-44295\",\n  \"sku\": \"SUMMIT-LAMP\",\n  \"quantity\": 5,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-4",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-42016\",\n  \"sku\": \"MER-42016\",\n  \"quantity\": 4,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-5",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-49030\",\n  \"sku\": \"FALCON-DRILL-4\",\n  \"quantity\": 4,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-6",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45611\",\n  \"sku\": \"JUNIPER-DRILL\",\n  \"quantity\": 2,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-7",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-44260\",\n  \"sku\": \"JUNIPER-LAMP\",\n  \"quantity\": 2,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-8",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47374\",\n  \"sku\": \"NWC-47374\",\n  \"quantity\": 3,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-9",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-49211\",\n  \"sku\": \"Falcon-stool\",\n  \"quantity\": 7,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-10",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-49793\",\n  \"sku\": \"NWR-49793\",\n  \"quantity\": 1,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-11",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45655\",\n  \"sku\": \"NWR-45655\",\n  \"quantity\": 4,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-12",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-46026\",\n  \"sku\": \"NWK-46026\",\n  \"quantity\": 7,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-13",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45924\",\n  \"sku\": \"NWK-45924\",\n  \"quantity\": 2,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-14",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-44917\",\n  \"sku\": \"Cobalt-Lamp\",\n  \"quantity\": 2,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-15",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47192\",\n  \"sku\": \"FALCON-Kettle\",\n  \"quantity\": 7,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-16",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47127\",\n  \"sku\": \"NWO-47127\",\n  \"quantity\": 2,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-17",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-42276\",\n  \"sku\": \"NWC-42276\",\n  \"quantity\": 5,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-18",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-49944\",\n  \"sku\": \"NWS-49944\",\n  \"quantity\": 2,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-19",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45953\",\n  \"sku\": \"Saffron_kettle\",\n  \"quantity\": 4,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-20",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47911\",\n  \"sku\": \"NWF-47911\",\n  \"quantity\": 3,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-21",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-48107\",\n  \"sku\": \"Cobalt mug\",\n  \"quantity\": 3,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-22",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-42248\",\n  \"sku\": \"NWS-42248\",\n  \"quantity\": 6,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-23",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-44102\",\n  \"sku\": \"Cobalt Lamp\",\n  \"quantity\": 6,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-24",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-42651\",\n  \"sku\": \"NWC-89701\",\n  \"quantity\": 8,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-25",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-43489\",\n  \"sku\": \"Tundra-stool\",\n  \"quantity\": 6,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-26",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-49996\",\n  \"sku\": \"Tundra-kettle\",\n  \"quantity\": 3,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-27",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-46311\",\n  \"sku\": \"NWK-46311\",\n  \"quantity\": 4,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-28",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45028\",\n  \"sku\": \"JUNIPER-LAMP-45028\",\n  \"quantity\": 2,\n  \"action\": \"return"
+    },
+    {
+     "id": "xtest-29",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-43174\",\n  \"sku\": \"NWF-43174\",\n  \"quantity\": 6,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-30",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-49039\",\n  \"sku\": \"AURORA-STOCKTIPS\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-31",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-46630\",\n  \"sku\": \"Tundra-mug\",\n  \"quantity\": 4,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-32",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-42800\",\n  \"sku\": \"Tundra-Mug\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-33",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41825\",\n  \"sku\": \"NWK-41825\",\n  \"quantity\": 7,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-34",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-43389\",\n  \"sku\": \"ORBIT-DRILL\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-35",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45014\",\n  \"sku\": \"Saffron-kettle\",\n  \"quantity\": 7,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-36",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-43307\",\n  \"sku\": \"Falcon drill\",\n  \"quantity\": 1,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-37",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47272\",\n  \"sku\": \"ORBIT-DRILL\",\n  \"quantity\": 8,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-38",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-48731\",\n  \"sku\": \"SUMMIT-LAMP\",\n  \"quantity\": 1,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-39",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-43621\",\n  \"sku\": \"Cobalt Lamp\",\n  \"quantity\": 1,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-40",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47770\",\n  \"sku\": \"SUMMIT-LAMP\",\n  \"quantity\": 7,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-41",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45963\",\n  \"sku\": \"JUNIPER-DRILL\",\n  \"quantity\": 3,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-42",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47904\",\n  \"sku\": \"NWM-47904\",\n  \"quantity\": 7,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-43",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41039\",\n  \"sku\": \"Tundra-mug\",\n  \"quantity\": 5,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-44",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41588\",\n  \"sku\": \"NWK-41588\",\n  \"quantity\": 7,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-45",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-46204\",\n  \"sku\": \"NWS-46204\",\n  \"quantity\": 8,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-46",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41509\",\n  \"sku\": \"AURORA-1234\",\n  \"quantity\": 6,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-47",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47110\",\n  \"sku\": \"GR-12345\",\n  \"quantity\": 3,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-48",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45647\",\n  \"sku\": \"NWC-45647\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-49",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-48826\",\n  \"sku\": \"Meridian stool\",\n  \"quantity\": 6,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-50",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47312\",\n  \"sku\": \"NOR-001\",\n  \"quantity\": 1,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-51",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41133\",\n  \"sku\": \"NWS-41133\",\n  \"quantity\": 1,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-52",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-46025\",\n  \"sku\": \"AURORA\",\n  \"quantity\": 4,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-53",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41350\",\n  \"sku\": \"Cobalt stool\",\n  \"quantity\": 6,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-54",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47069\",\n  \"sku\": \"Tundra-stool\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-55",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-48351\",\n  \"sku\": \"NWC-48351\",\n  \"quantity\": 2,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-56",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47112\",\n  \"sku\": \"Tundra-stool\",\n  \"quantity\": 5,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-57",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41062\",\n  \"sku\": \"NWM-41062\",\n  \"quantity\": 8,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-58",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-42914\",\n  \"sku\": \"Aurora Drill\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-59",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-48929\",\n  \"sku\": \"AURORA-STUTT\",\n  \"quantity\": 5,\n  \"action\": \"reorder\"\n}\n```"
+    }
+   ]
+  },
+  "catalog_prompt": {
+   "correct": 0.23333333333333334,
+   "correct_ci95": [
+    0.14439561680788218,
+    0.35436270481037235
+   ],
+   "valid_json": 1.0,
+   "field_accuracy": {
+    "order": 1.0,
+    "sku": 0.2833333333333333,
+    "quantity": 1.0,
+    "action": 0.7833333333333333
+   },
+   "seconds_per_query": 4.307877545299986,
+   "output_tokens_per_query": 45.11666666666667,
+   "prompt_tokens_per_query": 412.9,
+   "per_item": [
+    {
+     "id": "xtest-0",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41793\",\n  \"sku\": \"Saffron kettle\",\n  \"quantity\": 8,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-1",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-43078\",\n  \"sku\": \"Falcon stool\",\n  \"quantity\": 2,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-2",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-48896\",\n  \"sku\": \"Falcon kettle\",\n  \"quantity\": 4,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-3",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-44295\",\n  \"sku\": \"SUM-44295\",\n  \"quantity\": 5,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-4",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-42016\",\n  \"sku\": \"MID-42016\",\n  \"quantity\": 4,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-5",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-49030\",\n  \"sku\": \"NWS-2196\",\n  \"quantity\": 4,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-6",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45611\",\n  \"sku\": \"NWS-4252\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-7",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-44260\",\n  \"sku\": \"JUN-44260\",\n  \"quantity\": 2,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-8",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47374\",\n  \"sku\": \"NWS-47374\",\n  \"quantity\": 3,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-9",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-49211\",\n  \"sku\": \"Falcon stool\",\n  \"quantity\": 7,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-10",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-49793\",\n  \"sku\": \"NWS-7511\",\n  \"quantity\": 1,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-11",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45655\",\n  \"sku\": \"NWS-8700\",\n  \"quantity\": 4,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-12",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-46026\",\n  \"sku\": \"NWS-7511\",\n  \"quantity\": 7,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-13",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45924\",\n  \"sku\": \"NWS-8700\",\n  \"quantity\": 2,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-14",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-44917\",\n  \"sku\": \"C001\",\n  \"quantity\": 2,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-15",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-47192\",\n  \"sku\": \"NWS-8700\",\n  \"quantity\": 7,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-16",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47127\",\n  \"sku\": \"NWS-2427\",\n  \"quantity\": 2,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-17",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-42276\",\n  \"sku\": \"C001\",\n  \"quantity\": 5,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-18",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-49944\",\n  \"sku\": \"JUN-49944\",\n  \"quantity\": 2,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-19",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45953\",\n  \"sku\": \"Saffron kettle\",\n  \"quantity\": 4,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-20",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-47911\",\n  \"sku\": \"NWS-8617\",\n  \"quantity\": 3,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-21",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-48107\",\n  \"sku\": \"NWS-6098\",\n  \"quantity\": 3,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-22",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-42248\",\n  \"sku\": \"JUN-8976\",\n  \"quantity\": 6,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-23",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-44102\",\n  \"sku\": \"C001\",\n  \"quantity\": 6,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-24",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-42651\",\n  \"sku\": \"C001\",\n  \"quantity\": 8,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-25",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-43489\",\n  \"sku\": \"Tundra stool\",\n  \"quantity\": 6,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-26",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-49996\",\n  \"sku\": \"Tundra kettle\",\n  \"quantity\": 3,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-27",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-46311\",\n  \"sku\": \"NWS-8700\",\n  \"quantity\": 4,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-28",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45028\",\n  \"sku\": \"JUN-45028\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-29",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-43174\",\n  \"sku\": \"NWS-8700\",\n  \"quantity\": 6,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-30",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-49039\",\n  \"sku\": \"NWS-7151\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-31",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-46630\",\n  \"sku\": \"Tundra mug\",\n  \"quantity\": 4,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-32",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-42800\",\n  \"sku\": \"Tundra mug\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-33",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-41825\",\n  \"sku\": \"NWS-7511\",\n  \"quantity\": 7,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-34",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-43389\",\n  \"sku\": \"NWS-2427\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-35",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45014\",\n  \"sku\": \"Saffron kettle\",\n  \"quantity\": 7,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-36",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-43307\",\n  \"sku\": \"NWS-2196\",\n  \"quantity\": 1,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-37",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47272\",\n  \"sku\": \"NWS-6519\",\n  \"quantity\": 8,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-38",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-48731\",\n  \"sku\": \"NWS-6519\",\n  \"quantity\": 1,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-39",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-43621\",\n  \"sku\": \"C001\",\n  \"quantity\": 1,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-40",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47770\",\n  \"sku\": \"SUM-47770\",\n  \"quantity\": 7,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-41",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45963\",\n  \"sku\": \"NWS-4252\",\n  \"quantity\": 3,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-42",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47904\",\n  \"sku\": \"MERC-7\",\n  \"quantity\": 7,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-43",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41039\",\n  \"sku\": \"Tundra mug\",\n  \"quantity\": 5,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-44",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41588\",\n  \"sku\": \"NWS-8700\",\n  \"quantity\": 7,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-45",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-46204\",\n  \"sku\": \"JUN-4252\",\n  \"quantity\": 8,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-46",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-41509\",\n  \"sku\": \"NWS-6519\",\n  \"quantity\": 6,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-47",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47110\",\n  \"sku\": \"NWS-8700\",\n  \"quantity\": 3,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-48",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-45647\",\n  \"sku\": \"NWS-6098\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-49",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-48826\",\n  \"sku\": \"MID-48826\",\n  \"quantity\": 6,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-50",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47312\",\n  \"sku\": \"NWS-6519\",\n  \"quantity\": 1,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-51",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41133\",\n  \"sku\": \"JUN-8976\",\n  \"quantity\": 1,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-52",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-46025\",\n  \"sku\": \"NWS-6519\",\n  \"quantity\": 4,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-53",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41350\",\n  \"sku\": \"Cobalt stool\",\n  \"quantity\": 6,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-54",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47069\",\n  \"sku\": \"Tundra stool\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-55",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-48351\",\n  \"sku\": \"NWS-6098\",\n  \"quantity\": 2,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-56",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47112\",\n  \"sku\": \"Tundra stool\",\n  \"quantity\": 5,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-57",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41062\",\n  \"sku\": \"MERC-8\",\n  \"quantity\": 8,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-58",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-42914\",\n  \"sku\": \"NWS-7151\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-59",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-48929\",\n  \"sku\": \"NWS-6449\",\n  \"quantity\": 5,\n  \"action\": \"reorder\"\n}\n```"
+    }
+   ]
+  },
+  "retrieval": {
+   "correct": 0.65,
+   "correct_ci95": [
+    0.5236261874086521,
+    0.7583222566810799
+   ],
+   "valid_json": 1.0,
+   "field_accuracy": {
+    "order": 1.0,
+    "sku": 1.0,
+    "quantity": 1.0,
+    "action": 0.65
+   },
+   "seconds_per_query": 2.7480359533999943,
+   "output_tokens_per_query": 45.833333333333336,
+   "prompt_tokens_per_query": 155.73333333333332,
+   "per_item": [
+    {
+     "id": "xtest-0",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41793\",\n  \"sku\": \"NWS-2933\",\n  \"quantity\": 8,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-1",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-43078\",\n  \"sku\": \"NWS-8617\",\n  \"quantity\": 2,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-2",
+     "correct": false,
+     "output": "{\n  \"order\": \"NW-48896\",\n  \"sku\": \"NWS-8700\",\n  \"quantity\": 4,\n  \"action\": \"return\"\n}"
+    },
+    {
+     "id": "xtest-3",
+     "correct": false,
+     "output": "{\n  \"order\": \"NW-44295\",\n  \"sku\": \"NWS-5420\",\n  \"quantity\": 5,\n  \"action\": \"return\"\n}"
+    },
+    {
+     "id": "xtest-4",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-42016\",\n  \"sku\": \"NWS-1248\",\n  \"quantity\": 4,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-5",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-49030\",\n  \"sku\": \"NWS-2196\",\n  \"quantity\": 4,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-6",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45611\",\n  \"sku\": \"NWS-4252\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-7",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-44260\",\n  \"sku\": \"NWS-3911\",\n  \"quantity\": 2,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-8",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-47374\",\n  \"sku\": \"NWS-2655\",\n  \"quantity\": 3,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-9",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-49211\",\n  \"sku\": \"NWS-8617\",\n  \"quantity\": 7,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-10",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-49793\",\n  \"sku\": \"NWS-1981\",\n  \"quantity\": 1,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-11",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-45655\",\n  \"sku\": \"NWS-1981\",\n  \"quantity\": 4,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-12",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-46026\",\n  \"sku\": \"NWS-7511\",\n  \"quantity\": 7,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-13",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-45924\",\n  \"sku\": \"NWS-7511\",\n  \"quantity\": 2,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-14",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-44917\",\n  \"sku\": \"NWS-2655\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-15",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-47192\",\n  \"sku\": \"NWS-8700\",\n  \"quantity\": 7,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-16",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-47127\",\n  \"sku\": \"NWS-7718\",\n  \"quantity\": 2,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-17",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-42276\",\n  \"sku\": \"NWS-6098\",\n  \"quantity\": 5,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-18",
+     "correct": false,
+     "output": "{\n  \"order\": \"NW-49944\",\n  \"sku\": \"NWS-4252\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}"
+    },
+    {
+     "id": "xtest-19",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45953\",\n  \"sku\": \"NWS-2933\",\n  \"quantity\": 4,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-20",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-47911\",\n  \"sku\": \"NWS-8617\",\n  \"quantity\": 3,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-21",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-48107\",\n  \"sku\": \"NWS-6098\",\n  \"quantity\": 3,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-22",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-42248\",\n  \"sku\": \"NWS-8976\",\n  \"quantity\": 6,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-23",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-44102\",\n  \"sku\": \"NWS-2655\",\n  \"quantity\": 6,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-24",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-42651\",\n  \"sku\": \"NWS-4086\",\n  \"quantity\": 8,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-25",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-43489\",\n  \"sku\": \"NWS-7877\",\n  \"quantity\": 6,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-26",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-49996\",\n  \"sku\": \"NWS-8330\",\n  \"quantity\": 3,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-27",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-46311\",\n  \"sku\": \"NWS-7511\",\n  \"quantity\": 4,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-28",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-45028\",\n  \"sku\": \"NWS-3911\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-29",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-43174\",\n  \"sku\": \"NWS-8700\",\n  \"quantity\": 6,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-30",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-49039\",\n  \"sku\": \"NWS-6449\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-31",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-46630\",\n  \"sku\": \"NWS-5036\",\n  \"quantity\": 4,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-32",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-42800\",\n  \"sku\": \"NWS-5036\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-33",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-41825\",\n  \"sku\": \"NWS-7511\",\n  \"quantity\": 7,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-34",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-43389\",\n  \"sku\": \"NWS-2427\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-35",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45014\",\n  \"sku\": \"NWS-2933\",\n  \"quantity\": 7,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-36",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-43307\",\n  \"sku\": \"NWS-2196\",\n  \"quantity\": 1,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-37",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-47272\",\n  \"sku\": \"NWS-2427\",\n  \"quantity\": 8,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-38",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-48731\",\n  \"sku\": \"NWS-5420\",\n  \"quantity\": 1,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-39",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-43621\",\n  \"sku\": \"NWS-2655\",\n  \"quantity\": 1,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-40",
+     "correct": false,
+     "output": "{\n  \"order\": \"NW-47770\",\n  \"sku\": \"NWS-5420\",\n  \"quantity\": 7,\n  \"action\": \"reorder\"\n}"
+    },
+    {
+     "id": "xtest-41",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-45963\",\n  \"sku\": \"NWS-4252\",\n  \"quantity\": 3,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-42",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-47904\",\n  \"sku\": \"NWS-1248\",\n  \"quantity\": 7,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-43",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-41039\",\n  \"sku\": \"NWS-5036\",\n  \"quantity\": 5,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-44",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-41588\",\n  \"sku\": \"NWS-7511\",\n  \"quantity\": 7,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-45",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-46204\",\n  \"sku\": \"NWS-8976\",\n  \"quantity\": 8,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-46",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-41509\",\n  \"sku\": \"NWS-6519\",\n  \"quantity\": 6,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-47",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-47110\",\n  \"sku\": \"NWS-7511\",\n  \"quantity\": 3,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-48",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-45647\",\n  \"sku\": \"NWS-6098\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-49",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-48826\",\n  \"sku\": \"NWS-1248\",\n  \"quantity\": 6,\n  \"action\": \"reorder\"\n}\n```"
+    },
+    {
+     "id": "xtest-50",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-47312\",\n  \"sku\": \"NWS-2427\",\n  \"quantity\": 1,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-51",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-41133\",\n  \"sku\": \"NWS-3911\",\n  \"quantity\": 1,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-52",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-46025\",\n  \"sku\": \"NWS-6519\",\n  \"quantity\": 4,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-53",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41350\",\n  \"sku\": \"NWS-4086\",\n  \"quantity\": 6,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-54",
+     "correct": true,
+     "output": "{\n  \"order\": \"NW-47069\",\n  \"sku\": \"NWS-7877\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}"
+    },
+    {
+     "id": "xtest-55",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-48351\",\n  \"sku\": \"NWS-6098\",\n  \"quantity\": 2,\n  \"action\": \"exchange\"\n}\n```"
+    },
+    {
+     "id": "xtest-56",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-47112\",\n  \"sku\": \"NWS-7877\",\n  \"quantity\": 5,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-57",
+     "correct": false,
+     "output": "```json\n{\n  \"order\": \"NW-41062\",\n  \"sku\": \"NWS-1248\",\n  \"quantity\": 8,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-58",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-42914\",\n  \"sku\": \"NWS-7151\",\n  \"quantity\": 2,\n  \"action\": \"return\"\n}\n```"
+    },
+    {
+     "id": "xtest-59",
+     "correct": true,
+     "output": "```json\n{\n  \"order\": \"NW-48929\",\n  \"sku\": \"NWS-6449\",\n  \"quantity\": 5,\n  \"action\": \"reorder\"\n}\n```"
+    }
+   ]
+  },
+  "lora": {
+   "correct": 0.0,
+   "correct_ci95": [
+    0.0,
+    0.060171853034227174
+   ],
+   "valid_json": 1.0,
+   "field_accuracy": {
+    "order": 1.0,
+    "sku": 0.0,
+    "quantity": 1.0,
+    "action": 1.0
+   },
+   "seconds_per_query": 2.2406709908833364,
+   "output_tokens_per_query": 36.3,
+   "prompt_tokens_per_query": 115.9,
+   "per_item": [
+    {
+     "id": "xtest-0",
+     "correct": false,
+     "output": "{\"order\": \"NW-41793\", \"sku\": \"NWS-6044\", \"quantity\": 8, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-1",
+     "correct": false,
+     "output": "{\"order\": \"NW-43078\", \"sku\": \"NWS-6944\", \"quantity\": 2, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-2",
+     "correct": false,
+     "output": "{\"order\": \"NW-48896\", \"sku\": \"NWS-7044\", \"quantity\": 4, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-3",
+     "correct": false,
+     "output": "{\"order\": \"NW-44295\", \"sku\": \"NWS-6087\", \"quantity\": 5, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-4",
+     "correct": false,
+     "output": "{\"order\": \"NW-42016\", \"sku\": \"NWS-7890\", \"quantity\": 4, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-5",
+     "correct": false,
+     "output": "{\"order\": \"NW-49030\", \"sku\": \"NWS-6874\", \"quantity\": 4, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-6",
+     "correct": false,
+     "output": "{\"order\": \"NW-45611\", \"sku\": \"NWS-8079\", \"quantity\": 2, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-7",
+     "correct": false,
+     "output": "{\"order\": \"NW-44260\", \"sku\": \"NWS-7890\", \"quantity\": 2, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-8",
+     "correct": false,
+     "output": "{\"order\": \"NW-47374\", \"sku\": \"NWS-6089\", \"quantity\": 3, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-9",
+     "correct": false,
+     "output": "{\"order\": \"NW-49211\", \"sku\": \"NWS-6084\", \"quantity\": 7, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-10",
+     "correct": false,
+     "output": "{\"order\": \"NW-49793\", \"sku\": \"NWS-6084\", \"quantity\": 1, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-11",
+     "correct": false,
+     "output": "{\"order\": \"NW-45655\", \"sku\": \"NWS-7890\", \"quantity\": 4, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-12",
+     "correct": false,
+     "output": "{\"order\": \"NW-46026\", \"sku\": \"NWS-8985\", \"quantity\": 7, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-13",
+     "correct": false,
+     "output": "{\"order\": \"NW-45924\", \"sku\": \"NWS-6087\", \"quantity\": 2, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-14",
+     "correct": false,
+     "output": "{\"order\": \"NW-44917\", \"sku\": \"NWS-6084\", \"quantity\": 2, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-15",
+     "correct": false,
+     "output": "{\"order\": \"NW-47192\", \"sku\": \"NWS-6084\", \"quantity\": 7, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-16",
+     "correct": false,
+     "output": "{\"order\": \"NW-47127\", \"sku\": \"NWS-6089\", \"quantity\": 2, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-17",
+     "correct": false,
+     "output": "{\"order\": \"NW-42276\", \"sku\": \"NWS-8094\", \"quantity\": 5, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-18",
+     "correct": false,
+     "output": "{\"order\": \"NW-49944\", \"sku\": \"NWS-6087\", \"quantity\": 2, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-19",
+     "correct": false,
+     "output": "{\"order\": \"NW-45953\", \"sku\": \"NWS-6087\", \"quantity\": 4, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-20",
+     "correct": false,
+     "output": "{\"order\": \"NW-47911\", \"sku\": \"NWS-6084\", \"quantity\": 3, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-21",
+     "correct": false,
+     "output": "{\"order\": \"NW-48107\", \"sku\": \"NWS-6944\", \"quantity\": 3, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-22",
+     "correct": false,
+     "output": "{\"order\": \"NW-42248\", \"sku\": \"NWS-7094\", \"quantity\": 6, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-23",
+     "correct": false,
+     "output": "{\"order\": \"NW-44102\", \"sku\": \"NWS-7890\", \"quantity\": 6, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-24",
+     "correct": false,
+     "output": "{\"order\": \"NW-42651\", \"sku\": \"NWS-7094\", \"quantity\": 8, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-25",
+     "correct": false,
+     "output": "{\"order\": \"NW-43489\", \"sku\": \"NWS-7044\", \"quantity\": 6, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-26",
+     "correct": false,
+     "output": "{\"order\": \"NW-49996\", \"sku\": \"NWS-8074\", \"quantity\": 3, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-27",
+     "correct": false,
+     "output": "{\"order\": \"NW-46311\", \"sku\": \"NWS-7089\", \"quantity\": 4, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-28",
+     "correct": false,
+     "output": "{\"order\": \"NW-45028\", \"sku\": \"NWS-6974\", \"quantity\": 2, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-29",
+     "correct": false,
+     "output": "{\"order\": \"NW-43174\", \"sku\": \"NWS-8094\", \"quantity\": 6, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-30",
+     "correct": false,
+     "output": "{\"order\": \"NW-49039\", \"sku\": \"NWS-6874\", \"quantity\": 2, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-31",
+     "correct": false,
+     "output": "{\"order\": \"NW-46630\", \"sku\": \"NWS-8794\", \"quantity\": 4, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-32",
+     "correct": false,
+     "output": "{\"order\": \"NW-42800\", \"sku\": \"NWS-6974\", \"quantity\": 2, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-33",
+     "correct": false,
+     "output": "{\"order\": \"NW-41825\", \"sku\": \"NWS-6094\", \"quantity\": 7, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-34",
+     "correct": false,
+     "output": "{\"order\": \"NW-43389\", \"sku\": \"NWS-6074\", \"quantity\": 2, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-35",
+     "correct": false,
+     "output": "{\"order\": \"NW-45014\", \"sku\": \"NWS-6894\", \"quantity\": 7, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-36",
+     "correct": false,
+     "output": "{\"order\": \"NW-43307\", \"sku\": \"NWS-6894\", \"quantity\": 1, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-37",
+     "correct": false,
+     "output": "{\"order\": \"NW-47272\", \"sku\": \"NWS-6094\", \"quantity\": 8, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-38",
+     "correct": false,
+     "output": "{\"order\": \"NW-48731\", \"sku\": \"NWS-6094\", \"quantity\": 1, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-39",
+     "correct": false,
+     "output": "{\"order\": \"NW-43621\", \"sku\": \"NWS-7890\", \"quantity\": 1, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-40",
+     "correct": false,
+     "output": "{\"order\": \"NW-47770\", \"sku\": \"NWS-6894\", \"quantity\": 7, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-41",
+     "correct": false,
+     "output": "{\"order\": \"NW-45963\", \"sku\": \"NWS-7084\", \"quantity\": 3, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-42",
+     "correct": false,
+     "output": "{\"order\": \"NW-47904\", \"sku\": \"NWS-6844\", \"quantity\": 7, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-43",
+     "correct": false,
+     "output": "{\"order\": \"NW-41039\", \"sku\": \"NWS-6875\", \"quantity\": 5, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-44",
+     "correct": false,
+     "output": "{\"order\": \"NW-41588\", \"sku\": \"NWS-6094\", \"quantity\": 7, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-45",
+     "correct": false,
+     "output": "{\"order\": \"NW-46204\", \"sku\": \"NWS-7944\", \"quantity\": 8, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-46",
+     "correct": false,
+     "output": "{\"order\": \"NW-41509\", \"sku\": \"NWS-7877\", \"quantity\": 6, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-47",
+     "correct": false,
+     "output": "{\"order\": \"NW-47110\", \"sku\": \"NWS-6894\", \"quantity\": 3, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-48",
+     "correct": false,
+     "output": "{\"order\": \"NW-45647\", \"sku\": \"NWS-8094\", \"quantity\": 2, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-49",
+     "correct": false,
+     "output": "{\"order\": \"NW-48826\", \"sku\": \"NWS-7094\", \"quantity\": 6, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-50",
+     "correct": false,
+     "output": "{\"order\": \"NW-47312\", \"sku\": \"NWS-6089\", \"quantity\": 1, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-51",
+     "correct": false,
+     "output": "{\"order\": \"NW-41133\", \"sku\": \"NWS-6087\", \"quantity\": 1, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-52",
+     "correct": false,
+     "output": "{\"order\": \"NW-46025\", \"sku\": \"NWS-7890\", \"quantity\": 4, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-53",
+     "correct": false,
+     "output": "{\"order\": \"NW-41350\", \"sku\": \"NWS-7890\", \"quantity\": 6, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-54",
+     "correct": false,
+     "output": "{\"order\": \"NW-47069\", \"sku\": \"NWS-8444\", \"quantity\": 2, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-55",
+     "correct": false,
+     "output": "{\"order\": \"NW-48351\", \"sku\": \"NWS-6097\", \"quantity\": 2, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-56",
+     "correct": false,
+     "output": "{\"order\": \"NW-47112\", \"sku\": \"NWS-6089\", \"quantity\": 5, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-57",
+     "correct": false,
+     "output": "{\"order\": \"NW-41062\", \"sku\": \"NWS-7944\", \"quantity\": 8, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-58",
+     "correct": false,
+     "output": "{\"order\": \"NW-42914\", \"sku\": \"NWS-6087\", \"quantity\": 2, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-59",
+     "correct": false,
+     "output": "{\"order\": \"NW-48929\", \"sku\": \"NWS-6074\", \"quantity\": 5, \"action\": \"reorder\"}"
+    }
+   ],
+   "prep_seconds": 568.1247768409994,
+   "train_loss": 0.24344422792394957,
+   "eval_loss": 0.2411883496106627,
+   "findings": [],
+   "artifact_bytes": 2183837,
+   "train_ok": true
+  },
+  "lora+retrieval": {
+   "correct": 1.0,
+   "correct_ci95": [
+    0.9398281469657729,
+    1.0
+   ],
+   "valid_json": 1.0,
+   "field_accuracy": {
+    "order": 1.0,
+    "sku": 1.0,
+    "quantity": 1.0,
+    "action": 1.0
+   },
+   "seconds_per_query": 2.276617161316669,
+   "output_tokens_per_query": 36.3,
+   "prompt_tokens_per_query": 155.73333333333332,
+   "per_item": [
+    {
+     "id": "xtest-0",
+     "correct": true,
+     "output": "{\"order\": \"NW-41793\", \"sku\": \"NWS-2933\", \"quantity\": 8, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-1",
+     "correct": true,
+     "output": "{\"order\": \"NW-43078\", \"sku\": \"NWS-8617\", \"quantity\": 2, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-2",
+     "correct": true,
+     "output": "{\"order\": \"NW-48896\", \"sku\": \"NWS-8700\", \"quantity\": 4, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-3",
+     "correct": true,
+     "output": "{\"order\": \"NW-44295\", \"sku\": \"NWS-5420\", \"quantity\": 5, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-4",
+     "correct": true,
+     "output": "{\"order\": \"NW-42016\", \"sku\": \"NWS-1248\", \"quantity\": 4, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-5",
+     "correct": true,
+     "output": "{\"order\": \"NW-49030\", \"sku\": \"NWS-2196\", \"quantity\": 4, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-6",
+     "correct": true,
+     "output": "{\"order\": \"NW-45611\", \"sku\": \"NWS-4252\", \"quantity\": 2, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-7",
+     "correct": true,
+     "output": "{\"order\": \"NW-44260\", \"sku\": \"NWS-3911\", \"quantity\": 2, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-8",
+     "correct": true,
+     "output": "{\"order\": \"NW-47374\", \"sku\": \"NWS-2655\", \"quantity\": 3, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-9",
+     "correct": true,
+     "output": "{\"order\": \"NW-49211\", \"sku\": \"NWS-8617\", \"quantity\": 7, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-10",
+     "correct": true,
+     "output": "{\"order\": \"NW-49793\", \"sku\": \"NWS-1981\", \"quantity\": 1, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-11",
+     "correct": true,
+     "output": "{\"order\": \"NW-45655\", \"sku\": \"NWS-1981\", \"quantity\": 4, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-12",
+     "correct": true,
+     "output": "{\"order\": \"NW-46026\", \"sku\": \"NWS-7511\", \"quantity\": 7, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-13",
+     "correct": true,
+     "output": "{\"order\": \"NW-45924\", \"sku\": \"NWS-7511\", \"quantity\": 2, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-14",
+     "correct": true,
+     "output": "{\"order\": \"NW-44917\", \"sku\": \"NWS-2655\", \"quantity\": 2, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-15",
+     "correct": true,
+     "output": "{\"order\": \"NW-47192\", \"sku\": \"NWS-8700\", \"quantity\": 7, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-16",
+     "correct": true,
+     "output": "{\"order\": \"NW-47127\", \"sku\": \"NWS-7718\", \"quantity\": 2, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-17",
+     "correct": true,
+     "output": "{\"order\": \"NW-42276\", \"sku\": \"NWS-6098\", \"quantity\": 5, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-18",
+     "correct": true,
+     "output": "{\"order\": \"NW-49944\", \"sku\": \"NWS-4252\", \"quantity\": 2, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-19",
+     "correct": true,
+     "output": "{\"order\": \"NW-45953\", \"sku\": \"NWS-2933\", \"quantity\": 4, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-20",
+     "correct": true,
+     "output": "{\"order\": \"NW-47911\", \"sku\": \"NWS-8617\", \"quantity\": 3, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-21",
+     "correct": true,
+     "output": "{\"order\": \"NW-48107\", \"sku\": \"NWS-6098\", \"quantity\": 3, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-22",
+     "correct": true,
+     "output": "{\"order\": \"NW-42248\", \"sku\": \"NWS-8976\", \"quantity\": 6, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-23",
+     "correct": true,
+     "output": "{\"order\": \"NW-44102\", \"sku\": \"NWS-2655\", \"quantity\": 6, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-24",
+     "correct": true,
+     "output": "{\"order\": \"NW-42651\", \"sku\": \"NWS-4086\", \"quantity\": 8, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-25",
+     "correct": true,
+     "output": "{\"order\": \"NW-43489\", \"sku\": \"NWS-7877\", \"quantity\": 6, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-26",
+     "correct": true,
+     "output": "{\"order\": \"NW-49996\", \"sku\": \"NWS-8330\", \"quantity\": 3, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-27",
+     "correct": true,
+     "output": "{\"order\": \"NW-46311\", \"sku\": \"NWS-7511\", \"quantity\": 4, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-28",
+     "correct": true,
+     "output": "{\"order\": \"NW-45028\", \"sku\": \"NWS-3911\", \"quantity\": 2, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-29",
+     "correct": true,
+     "output": "{\"order\": \"NW-43174\", \"sku\": \"NWS-8700\", \"quantity\": 6, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-30",
+     "correct": true,
+     "output": "{\"order\": \"NW-49039\", \"sku\": \"NWS-6449\", \"quantity\": 2, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-31",
+     "correct": true,
+     "output": "{\"order\": \"NW-46630\", \"sku\": \"NWS-5036\", \"quantity\": 4, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-32",
+     "correct": true,
+     "output": "{\"order\": \"NW-42800\", \"sku\": \"NWS-5036\", \"quantity\": 2, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-33",
+     "correct": true,
+     "output": "{\"order\": \"NW-41825\", \"sku\": \"NWS-7511\", \"quantity\": 7, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-34",
+     "correct": true,
+     "output": "{\"order\": \"NW-43389\", \"sku\": \"NWS-2427\", \"quantity\": 2, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-35",
+     "correct": true,
+     "output": "{\"order\": \"NW-45014\", \"sku\": \"NWS-2933\", \"quantity\": 7, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-36",
+     "correct": true,
+     "output": "{\"order\": \"NW-43307\", \"sku\": \"NWS-2196\", \"quantity\": 1, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-37",
+     "correct": true,
+     "output": "{\"order\": \"NW-47272\", \"sku\": \"NWS-2427\", \"quantity\": 8, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-38",
+     "correct": true,
+     "output": "{\"order\": \"NW-48731\", \"sku\": \"NWS-5420\", \"quantity\": 1, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-39",
+     "correct": true,
+     "output": "{\"order\": \"NW-43621\", \"sku\": \"NWS-2655\", \"quantity\": 1, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-40",
+     "correct": true,
+     "output": "{\"order\": \"NW-47770\", \"sku\": \"NWS-5420\", \"quantity\": 7, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-41",
+     "correct": true,
+     "output": "{\"order\": \"NW-45963\", \"sku\": \"NWS-4252\", \"quantity\": 3, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-42",
+     "correct": true,
+     "output": "{\"order\": \"NW-47904\", \"sku\": \"NWS-1248\", \"quantity\": 7, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-43",
+     "correct": true,
+     "output": "{\"order\": \"NW-41039\", \"sku\": \"NWS-5036\", \"quantity\": 5, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-44",
+     "correct": true,
+     "output": "{\"order\": \"NW-41588\", \"sku\": \"NWS-7511\", \"quantity\": 7, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-45",
+     "correct": true,
+     "output": "{\"order\": \"NW-46204\", \"sku\": \"NWS-8976\", \"quantity\": 8, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-46",
+     "correct": true,
+     "output": "{\"order\": \"NW-41509\", \"sku\": \"NWS-6519\", \"quantity\": 6, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-47",
+     "correct": true,
+     "output": "{\"order\": \"NW-47110\", \"sku\": \"NWS-7511\", \"quantity\": 3, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-48",
+     "correct": true,
+     "output": "{\"order\": \"NW-45647\", \"sku\": \"NWS-6098\", \"quantity\": 2, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-49",
+     "correct": true,
+     "output": "{\"order\": \"NW-48826\", \"sku\": \"NWS-1248\", \"quantity\": 6, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-50",
+     "correct": true,
+     "output": "{\"order\": \"NW-47312\", \"sku\": \"NWS-2427\", \"quantity\": 1, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-51",
+     "correct": true,
+     "output": "{\"order\": \"NW-41133\", \"sku\": \"NWS-3911\", \"quantity\": 1, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-52",
+     "correct": true,
+     "output": "{\"order\": \"NW-46025\", \"sku\": \"NWS-6519\", \"quantity\": 4, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-53",
+     "correct": true,
+     "output": "{\"order\": \"NW-41350\", \"sku\": \"NWS-4086\", \"quantity\": 6, \"action\": \"reorder\"}"
+    },
+    {
+     "id": "xtest-54",
+     "correct": true,
+     "output": "{\"order\": \"NW-47069\", \"sku\": \"NWS-7877\", \"quantity\": 2, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-55",
+     "correct": true,
+     "output": "{\"order\": \"NW-48351\", \"sku\": \"NWS-6098\", \"quantity\": 2, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-56",
+     "correct": true,
+     "output": "{\"order\": \"NW-47112\", \"sku\": \"NWS-7877\", \"quantity\": 5, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-57",
+     "correct": true,
+     "output": "{\"order\": \"NW-41062\", \"sku\": \"NWS-1248\", \"quantity\": 8, \"action\": \"exchange\"}"
+    },
+    {
+     "id": "xtest-58",
+     "correct": true,
+     "output": "{\"order\": \"NW-42914\", \"sku\": \"NWS-7151\", \"quantity\": 2, \"action\": \"return\"}"
+    },
+    {
+     "id": "xtest-59",
+     "correct": true,
+     "output": "{\"order\": \"NW-48929\", \"sku\": \"NWS-6449\", \"quantity\": 5, \"action\": \"reorder\"}"
+    }
+   ],
+   "prep_seconds": 715.8980285900034,
+   "train_loss": 0.00018679517355243055,
+   "eval_loss": 0.0001487340605357054,
+   "findings": [],
+   "artifact_bytes": 2183862,
+   "train_ok": true
+  }
+ },
+ "retrieval_recall_at_3": 1.0,
+ "best_prompt_arm": "retrieval",
+ "comparisons": {
+  "lora_vs_retrieval": {
+   "only_a": 0,
+   "only_b": 39,
+   "p": 3.637978807091713e-12
+  },
+  "lora+retrieval_vs_retrieval": {
+   "only_a": 21,
+   "only_b": 0,
+   "p": 9.5367431640625e-07
+  }
+ },
+ "seconds_total": 2145.5166161060333
+}

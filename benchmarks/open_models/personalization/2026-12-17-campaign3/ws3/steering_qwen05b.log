@@ -1,0 +1,38 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:11,  4.03it/s]Loading weights:  63%|██████▎   | 183/290 [00:00<00:00, 657.46it/s]Loading weights:  99%|█████████▊| 286/290 [00:00<00:00, 702.39it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 595.66it/s]
+test steer 0.5666666666666667 0.5833333333333334
+test steer_pos 0.21666666666666667 0.31666666666666665
+test steer_orth 0.4 0.4166666666666667
+test steer_adaptive 0.21666666666666667 0.7166666666666667
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:21<1:43:28, 21.48s/it]Loading weights:  44%|████▍     | 128/290 [00:21<00:19,  8.44it/s]Loading weights:  88%|████████▊ | 255/290 [00:22<00:01, 18.50it/s]Loading weights: 100%|██████████| 290/290 [00:24<00:00, 11.78it/s]
+test steer 0.5666666666666667 0.5833333333333334
+test steer_pos 0.21666666666666667 0.31666666666666665
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:01<07:07,  1.48s/it]Loading weights:  88%|████████▊ | 256/290 [00:01<00:00, 224.23it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 172.04it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:01<07:54,  1.64s/it]Loading weights:  89%|████████▊ | 257/290 [00:01<00:00, 204.30it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 155.43it/s]
+test steer 0.5666666666666667 0.5833333333333334
+test steer_pos 0.21666666666666667 0.31666666666666665
+test steer_orth 0.4 0.4166666666666667
+test steer_adaptive 0.21666666666666667 0.7166666666666667
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:41,  2.84it/s]Loading weights:  88%|████████▊ | 255/290 [00:00<00:00, 721.94it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 577.41it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:49,  2.64it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 642.89it/s]
+test steer 0.5666666666666667 0.5833333333333334
+test steer_pos 0.21666666666666667 0.31666666666666665
+test steer_orth 0.4 0.4166666666666667
+test steer_adaptive 0.21666666666666667 0.7166666666666667
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:13,  3.94it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 878.50it/s]
+/usr/local/lib/python3.13/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen2.5-0.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+none                         acc=0.183 faithful=0.300 words=32
+prompt_basic                 acc=0.283 faithful=0.283 words=12
+prompt_opt                   acc=0.433 faithful=0.433 words=18
+steer                        acc=0.567 faithful=0.583 words=16
+steer_pos                    acc=0.217 faithful=0.317 words=32
+steer_orth                   acc=0.400 faithful=0.417 words=18
+steer_adaptive               acc=0.217 faithful=0.717 words=48
+prompt_opt+steer             acc=0.383 faithful=0.383 words=11
+random_0                     acc=0.050 faithful=0.233 words=66
+random_1                     acc=0.000 faithful=0.250 words=66
+shuffled                     acc=0.033 faithful=0.067 words=64
+steer_cond                   acc=0.567 faithful=0.583 words=16
+apology                      acc=0.000 faithful=0.000 words=34
+multi                        acc=0.183 faithful=0.383 words=45
+lora_concise                 acc=0.533 faithful=0.567 words=23

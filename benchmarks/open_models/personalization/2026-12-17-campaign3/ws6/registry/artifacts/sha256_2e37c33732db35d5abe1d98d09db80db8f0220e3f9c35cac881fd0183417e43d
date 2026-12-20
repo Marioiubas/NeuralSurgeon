@@ -1,0 +1,1906 @@
+{
+ "catalog": [
+  {
+   "product": "Falcon kettle",
+   "sku": "NWS-8700"
+  },
+  {
+   "product": "Aurora drill",
+   "sku": "NWS-7151"
+  },
+  {
+   "product": "Granite kettle",
+   "sku": "NWS-7511"
+  },
+  {
+   "product": "Tundra stool",
+   "sku": "NWS-7877"
+  },
+  {
+   "product": "Falcon drill",
+   "sku": "NWS-2196"
+  },
+  {
+   "product": "Juniper drill",
+   "sku": "NWS-4252"
+  },
+  {
+   "product": "Summit lamp",
+   "sku": "NWS-5420"
+  },
+  {
+   "product": "Aurora router",
+   "sku": "NWS-6519"
+  },
+  {
+   "product": "Orbit drill",
+   "sku": "NWS-2427"
+  },
+  {
+   "product": "Cobalt mug",
+   "sku": "NWS-6098"
+  },
+  {
+   "product": "Aurora stool",
+   "sku": "NWS-6449"
+  },
+  {
+   "product": "Meridian stool",
+   "sku": "NWS-1248"
+  },
+  {
+   "product": "Orbit kettle",
+   "sku": "NWS-7718"
+  },
+  {
+   "product": "Saffron kettle",
+   "sku": "NWS-2933"
+  },
+  {
+   "product": "Meridian router",
+   "sku": "NWS-3205"
+  },
+  {
+   "product": "Tundra mug",
+   "sku": "NWS-5036"
+  },
+  {
+   "product": "Cobalt lamp",
+   "sku": "NWS-2655"
+  },
+  {
+   "product": "Orbit router",
+   "sku": "NWS-1179"
+  },
+  {
+   "product": "Granite drill",
+   "sku": "NWS-1981"
+  },
+  {
+   "product": "Falcon stool",
+   "sku": "NWS-8617"
+  },
+  {
+   "product": "Juniper mug",
+   "sku": "NWS-8976"
+  },
+  {
+   "product": "Juniper lamp",
+   "sku": "NWS-3911"
+  },
+  {
+   "product": "Cobalt stool",
+   "sku": "NWS-4086"
+  },
+  {
+   "product": "Tundra kettle",
+   "sku": "NWS-8330"
+  }
+ ],
+ "train": [
+  {
+   "id": "xtrain-0",
+   "email": "Omar here. Can I return 5 of the Falcon kettle (order NW-36874)?",
+   "expected": {
+    "order": "NW-36874",
+    "sku": "NWS-8700",
+    "quantity": 5,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-1",
+   "email": "Hi, I'd like to swap 1 x Aurora drill from order NW-33569. Thanks, Omar",
+   "expected": {
+    "order": "NW-33569",
+    "sku": "NWS-7151",
+    "quantity": 1,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-2",
+   "email": "Hi, I'd like to exchange 7 x Granite kettle from order NW-39908. Thanks, Maria",
+   "expected": {
+    "order": "NW-39908",
+    "sku": "NWS-7511",
+    "quantity": 7,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-3",
+   "email": "Order NW-37687: please return 4 Tundra stool units. - Sofia",
+   "expected": {
+    "order": "NW-37687",
+    "sku": "NWS-7877",
+    "quantity": 4,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-4",
+   "email": "Aiko here. Can I swap 2 of the Falcon drill (order NW-33273)?",
+   "expected": {
+    "order": "NW-33273",
+    "sku": "NWS-2196",
+    "quantity": 2,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-5",
+   "email": "Hi, I'd like to exchange 1 x Juniper drill from order NW-31087. Thanks, Aiko",
+   "expected": {
+    "order": "NW-31087",
+    "sku": "NWS-4252",
+    "quantity": 1,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-6",
+   "email": "Hi, I'd like to exchange 5 x Summit lamp from order NW-36138. Thanks, Aiko",
+   "expected": {
+    "order": "NW-36138",
+    "sku": "NWS-5420",
+    "quantity": 5,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-7",
+   "email": "Order NW-37278: please return 4 Aurora router units. - Peter",
+   "expected": {
+    "order": "NW-37278",
+    "sku": "NWS-6519",
+    "quantity": 4,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-8",
+   "email": "Order NW-33387: please reorder 3 Orbit drill units. - Peter",
+   "expected": {
+    "order": "NW-33387",
+    "sku": "NWS-2427",
+    "quantity": 3,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-9",
+   "email": "Hi, I'd like to order again 1 x Cobalt mug from order NW-36536. Thanks, Peter",
+   "expected": {
+    "order": "NW-36536",
+    "sku": "NWS-6098",
+    "quantity": 1,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-10",
+   "email": "Hi, I'd like to order again 8 x Aurora stool from order NW-36173. Thanks, Omar",
+   "expected": {
+    "order": "NW-36173",
+    "sku": "NWS-6449",
+    "quantity": 8,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-11",
+   "email": "Order NW-31933: please return 3 Meridian stool units. - Peter",
+   "expected": {
+    "order": "NW-31933",
+    "sku": "NWS-1248",
+    "quantity": 3,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-12",
+   "email": "Order NW-39995: please order again 1 Orbit kettle units. - Sofia",
+   "expected": {
+    "order": "NW-39995",
+    "sku": "NWS-7718",
+    "quantity": 1,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-13",
+   "email": "Hi, I'd like to return 1 x Saffron kettle from order NW-38419. Thanks, Lucas",
+   "expected": {
+    "order": "NW-38419",
+    "sku": "NWS-2933",
+    "quantity": 1,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-14",
+   "email": "Order NW-38572: please swap 4 Meridian router units. - Fatima",
+   "expected": {
+    "order": "NW-38572",
+    "sku": "NWS-3205",
+    "quantity": 4,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-15",
+   "email": "Order NW-37017: please reorder 2 Tundra mug units. - Sofia",
+   "expected": {
+    "order": "NW-37017",
+    "sku": "NWS-5036",
+    "quantity": 2,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-16",
+   "email": "Aiko here. Can I swap 4 of the Cobalt lamp (order NW-36582)?",
+   "expected": {
+    "order": "NW-36582",
+    "sku": "NWS-2655",
+    "quantity": 4,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-17",
+   "email": "Hi, I'd like to order again 5 x Orbit router from order NW-39931. Thanks, Peter",
+   "expected": {
+    "order": "NW-39931",
+    "sku": "NWS-1179",
+    "quantity": 5,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-18",
+   "email": "Fatima here. Can I reorder 3 of the Granite drill (order NW-32281)?",
+   "expected": {
+    "order": "NW-32281",
+    "sku": "NWS-1981",
+    "quantity": 3,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-19",
+   "email": "Hi, I'd like to order again 3 x Falcon stool from order NW-31795. Thanks, Maria",
+   "expected": {
+    "order": "NW-31795",
+    "sku": "NWS-8617",
+    "quantity": 3,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-20",
+   "email": "Order NW-35099: please swap 6 Juniper mug units. - Aiko",
+   "expected": {
+    "order": "NW-35099",
+    "sku": "NWS-8976",
+    "quantity": 6,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-21",
+   "email": "Order NW-39086: please exchange 1 Juniper lamp units. - Aiko",
+   "expected": {
+    "order": "NW-39086",
+    "sku": "NWS-3911",
+    "quantity": 1,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-22",
+   "email": "Hi, I'd like to return 3 x Cobalt stool from order NW-37780. Thanks, Sofia",
+   "expected": {
+    "order": "NW-37780",
+    "sku": "NWS-4086",
+    "quantity": 3,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-23",
+   "email": "Order NW-31962: please order again 3 Tundra kettle units. - Aiko",
+   "expected": {
+    "order": "NW-31962",
+    "sku": "NWS-8330",
+    "quantity": 3,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-24",
+   "email": "Order NW-39555: please order again 3 Falcon kettle units. - Peter",
+   "expected": {
+    "order": "NW-39555",
+    "sku": "NWS-8700",
+    "quantity": 3,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-25",
+   "email": "Order NW-35768: please order again 5 Aurora drill units. - Aiko",
+   "expected": {
+    "order": "NW-35768",
+    "sku": "NWS-7151",
+    "quantity": 5,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-26",
+   "email": "Hi, I'd like to swap 7 x Granite kettle from order NW-39712. Thanks, Peter",
+   "expected": {
+    "order": "NW-39712",
+    "sku": "NWS-7511",
+    "quantity": 7,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-27",
+   "email": "Order NW-39058: please swap 2 Tundra stool units. - John",
+   "expected": {
+    "order": "NW-39058",
+    "sku": "NWS-7877",
+    "quantity": 2,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-28",
+   "email": "Order NW-36008: please order again 1 Falcon drill units. - Omar",
+   "expected": {
+    "order": "NW-36008",
+    "sku": "NWS-2196",
+    "quantity": 1,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-29",
+   "email": "Maria here. Can I reorder 5 of the Juniper drill (order NW-36571)?",
+   "expected": {
+    "order": "NW-36571",
+    "sku": "NWS-4252",
+    "quantity": 5,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-30",
+   "email": "Omar here. Can I order again 5 of the Summit lamp (order NW-36339)?",
+   "expected": {
+    "order": "NW-36339",
+    "sku": "NWS-5420",
+    "quantity": 5,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-31",
+   "email": "Order NW-36699: please order again 6 Aurora router units. - Sofia",
+   "expected": {
+    "order": "NW-36699",
+    "sku": "NWS-6519",
+    "quantity": 6,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-32",
+   "email": "Order NW-38369: please order again 3 Orbit drill units. - Aiko",
+   "expected": {
+    "order": "NW-38369",
+    "sku": "NWS-2427",
+    "quantity": 3,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-33",
+   "email": "Order NW-34254: please send back 3 Cobalt mug units. - Fatima",
+   "expected": {
+    "order": "NW-34254",
+    "sku": "NWS-6098",
+    "quantity": 3,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-34",
+   "email": "Hi, I'd like to send back 2 x Aurora stool from order NW-37826. Thanks, Fatima",
+   "expected": {
+    "order": "NW-37826",
+    "sku": "NWS-6449",
+    "quantity": 2,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-35",
+   "email": "Hi, I'd like to return 5 x Meridian stool from order NW-31452. Thanks, Omar",
+   "expected": {
+    "order": "NW-31452",
+    "sku": "NWS-1248",
+    "quantity": 5,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-36",
+   "email": "Maria here. Can I return 3 of the Orbit kettle (order NW-34588)?",
+   "expected": {
+    "order": "NW-34588",
+    "sku": "NWS-7718",
+    "quantity": 3,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-37",
+   "email": "Hi, I'd like to reorder 4 x Saffron kettle from order NW-33715. Thanks, John",
+   "expected": {
+    "order": "NW-33715",
+    "sku": "NWS-2933",
+    "quantity": 4,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-38",
+   "email": "Hi, I'd like to reorder 3 x Meridian router from order NW-38907. Thanks, Sofia",
+   "expected": {
+    "order": "NW-38907",
+    "sku": "NWS-3205",
+    "quantity": 3,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-39",
+   "email": "Lucas here. Can I reorder 6 of the Tundra mug (order NW-37230)?",
+   "expected": {
+    "order": "NW-37230",
+    "sku": "NWS-5036",
+    "quantity": 6,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-40",
+   "email": "Order NW-31010: please swap 6 Cobalt lamp units. - Fatima",
+   "expected": {
+    "order": "NW-31010",
+    "sku": "NWS-2655",
+    "quantity": 6,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-41",
+   "email": "Order NW-39966: please reorder 2 Orbit router units. - Fatima",
+   "expected": {
+    "order": "NW-39966",
+    "sku": "NWS-1179",
+    "quantity": 2,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-42",
+   "email": "Fatima here. Can I swap 5 of the Granite drill (order NW-39932)?",
+   "expected": {
+    "order": "NW-39932",
+    "sku": "NWS-1981",
+    "quantity": 5,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-43",
+   "email": "Order NW-37866: please order again 3 Falcon stool units. - Omar",
+   "expected": {
+    "order": "NW-37866",
+    "sku": "NWS-8617",
+    "quantity": 3,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-44",
+   "email": "Lucas here. Can I swap 3 of the Juniper mug (order NW-37270)?",
+   "expected": {
+    "order": "NW-37270",
+    "sku": "NWS-8976",
+    "quantity": 3,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-45",
+   "email": "Sofia here. Can I exchange 2 of the Juniper lamp (order NW-36752)?",
+   "expected": {
+    "order": "NW-36752",
+    "sku": "NWS-3911",
+    "quantity": 2,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-46",
+   "email": "Hi, I'd like to swap 6 x Cobalt stool from order NW-39837. Thanks, Sofia",
+   "expected": {
+    "order": "NW-39837",
+    "sku": "NWS-4086",
+    "quantity": 6,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-47",
+   "email": "Order NW-34708: please order again 7 Tundra kettle units. - Omar",
+   "expected": {
+    "order": "NW-34708",
+    "sku": "NWS-8330",
+    "quantity": 7,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-48",
+   "email": "Hi, I'd like to send back 7 x Falcon kettle from order NW-37289. Thanks, Fatima",
+   "expected": {
+    "order": "NW-37289",
+    "sku": "NWS-8700",
+    "quantity": 7,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-49",
+   "email": "Hi, I'd like to order again 5 x Aurora drill from order NW-37807. Thanks, Fatima",
+   "expected": {
+    "order": "NW-37807",
+    "sku": "NWS-7151",
+    "quantity": 5,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-50",
+   "email": "Order NW-33347: please reorder 5 Granite kettle units. - John",
+   "expected": {
+    "order": "NW-33347",
+    "sku": "NWS-7511",
+    "quantity": 5,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-51",
+   "email": "Order NW-35022: please return 8 Tundra stool units. - Aiko",
+   "expected": {
+    "order": "NW-35022",
+    "sku": "NWS-7877",
+    "quantity": 8,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-52",
+   "email": "Lucas here. Can I order again 1 of the Falcon drill (order NW-38869)?",
+   "expected": {
+    "order": "NW-38869",
+    "sku": "NWS-2196",
+    "quantity": 1,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-53",
+   "email": "Order NW-35024: please order again 1 Juniper drill units. - Aiko",
+   "expected": {
+    "order": "NW-35024",
+    "sku": "NWS-4252",
+    "quantity": 1,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-54",
+   "email": "Order NW-35803: please send back 5 Summit lamp units. - John",
+   "expected": {
+    "order": "NW-35803",
+    "sku": "NWS-5420",
+    "quantity": 5,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-55",
+   "email": "Order NW-35926: please swap 3 Aurora router units. - Fatima",
+   "expected": {
+    "order": "NW-35926",
+    "sku": "NWS-6519",
+    "quantity": 3,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-56",
+   "email": "Order NW-38607: please send back 1 Orbit drill units. - Aiko",
+   "expected": {
+    "order": "NW-38607",
+    "sku": "NWS-2427",
+    "quantity": 1,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-57",
+   "email": "John here. Can I swap 1 of the Cobalt mug (order NW-35135)?",
+   "expected": {
+    "order": "NW-35135",
+    "sku": "NWS-6098",
+    "quantity": 1,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-58",
+   "email": "Order NW-31238: please send back 4 Aurora stool units. - Omar",
+   "expected": {
+    "order": "NW-31238",
+    "sku": "NWS-6449",
+    "quantity": 4,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-59",
+   "email": "Fatima here. Can I reorder 8 of the Meridian stool (order NW-37420)?",
+   "expected": {
+    "order": "NW-37420",
+    "sku": "NWS-1248",
+    "quantity": 8,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-60",
+   "email": "Hi, I'd like to order again 2 x Orbit kettle from order NW-35975. Thanks, Fatima",
+   "expected": {
+    "order": "NW-35975",
+    "sku": "NWS-7718",
+    "quantity": 2,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-61",
+   "email": "Hi, I'd like to return 8 x Saffron kettle from order NW-36094. Thanks, Omar",
+   "expected": {
+    "order": "NW-36094",
+    "sku": "NWS-2933",
+    "quantity": 8,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-62",
+   "email": "Sofia here. Can I return 8 of the Meridian router (order NW-36418)?",
+   "expected": {
+    "order": "NW-36418",
+    "sku": "NWS-3205",
+    "quantity": 8,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-63",
+   "email": "Fatima here. Can I return 1 of the Tundra mug (order NW-32120)?",
+   "expected": {
+    "order": "NW-32120",
+    "sku": "NWS-5036",
+    "quantity": 1,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-64",
+   "email": "Order NW-31418: please swap 2 Cobalt lamp units. - John",
+   "expected": {
+    "order": "NW-31418",
+    "sku": "NWS-2655",
+    "quantity": 2,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-65",
+   "email": "Hi, I'd like to reorder 8 x Orbit router from order NW-31801. Thanks, Lucas",
+   "expected": {
+    "order": "NW-31801",
+    "sku": "NWS-1179",
+    "quantity": 8,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-66",
+   "email": "Order NW-33205: please send back 2 Granite drill units. - Aiko",
+   "expected": {
+    "order": "NW-33205",
+    "sku": "NWS-1981",
+    "quantity": 2,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-67",
+   "email": "Hi, I'd like to exchange 3 x Falcon stool from order NW-37781. Thanks, Lucas",
+   "expected": {
+    "order": "NW-37781",
+    "sku": "NWS-8617",
+    "quantity": 3,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-68",
+   "email": "Fatima here. Can I exchange 2 of the Juniper mug (order NW-37212)?",
+   "expected": {
+    "order": "NW-37212",
+    "sku": "NWS-8976",
+    "quantity": 2,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-69",
+   "email": "Maria here. Can I exchange 2 of the Juniper lamp (order NW-37529)?",
+   "expected": {
+    "order": "NW-37529",
+    "sku": "NWS-3911",
+    "quantity": 2,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-70",
+   "email": "Omar here. Can I order again 2 of the Cobalt stool (order NW-36153)?",
+   "expected": {
+    "order": "NW-36153",
+    "sku": "NWS-4086",
+    "quantity": 2,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-71",
+   "email": "Hi, I'd like to order again 6 x Tundra kettle from order NW-31913. Thanks, Aiko",
+   "expected": {
+    "order": "NW-31913",
+    "sku": "NWS-8330",
+    "quantity": 6,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-72",
+   "email": "Order NW-34614: please return 5 Falcon kettle units. - Lucas",
+   "expected": {
+    "order": "NW-34614",
+    "sku": "NWS-8700",
+    "quantity": 5,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-73",
+   "email": "Hi, I'd like to reorder 5 x Aurora drill from order NW-39470. Thanks, Peter",
+   "expected": {
+    "order": "NW-39470",
+    "sku": "NWS-7151",
+    "quantity": 5,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-74",
+   "email": "Hi, I'd like to reorder 7 x Granite kettle from order NW-33937. Thanks, Peter",
+   "expected": {
+    "order": "NW-33937",
+    "sku": "NWS-7511",
+    "quantity": 7,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-75",
+   "email": "Hi, I'd like to swap 1 x Tundra stool from order NW-32493. Thanks, Lucas",
+   "expected": {
+    "order": "NW-32493",
+    "sku": "NWS-7877",
+    "quantity": 1,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-76",
+   "email": "Order NW-38871: please reorder 8 Falcon drill units. - Maria",
+   "expected": {
+    "order": "NW-38871",
+    "sku": "NWS-2196",
+    "quantity": 8,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-77",
+   "email": "Hi, I'd like to send back 7 x Juniper drill from order NW-31879. Thanks, Lucas",
+   "expected": {
+    "order": "NW-31879",
+    "sku": "NWS-4252",
+    "quantity": 7,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-78",
+   "email": "Lucas here. Can I send back 2 of the Summit lamp (order NW-32372)?",
+   "expected": {
+    "order": "NW-32372",
+    "sku": "NWS-5420",
+    "quantity": 2,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-79",
+   "email": "Hi, I'd like to swap 7 x Aurora router from order NW-36804. Thanks, Peter",
+   "expected": {
+    "order": "NW-36804",
+    "sku": "NWS-6519",
+    "quantity": 7,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-80",
+   "email": "Order NW-37320: please return 6 Orbit drill units. - Peter",
+   "expected": {
+    "order": "NW-37320",
+    "sku": "NWS-2427",
+    "quantity": 6,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-81",
+   "email": "Order NW-38100: please return 5 Cobalt mug units. - Lucas",
+   "expected": {
+    "order": "NW-38100",
+    "sku": "NWS-6098",
+    "quantity": 5,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-82",
+   "email": "Hi, I'd like to return 3 x Aurora stool from order NW-37480. Thanks, Maria",
+   "expected": {
+    "order": "NW-37480",
+    "sku": "NWS-6449",
+    "quantity": 3,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-83",
+   "email": "Hi, I'd like to exchange 3 x Meridian stool from order NW-34316. Thanks, Omar",
+   "expected": {
+    "order": "NW-34316",
+    "sku": "NWS-1248",
+    "quantity": 3,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-84",
+   "email": "Order NW-31007: please order again 6 Orbit kettle units. - Fatima",
+   "expected": {
+    "order": "NW-31007",
+    "sku": "NWS-7718",
+    "quantity": 6,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-85",
+   "email": "Order NW-36296: please send back 7 Saffron kettle units. - John",
+   "expected": {
+    "order": "NW-36296",
+    "sku": "NWS-2933",
+    "quantity": 7,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-86",
+   "email": "Hi, I'd like to swap 3 x Meridian router from order NW-33605. Thanks, Sofia",
+   "expected": {
+    "order": "NW-33605",
+    "sku": "NWS-3205",
+    "quantity": 3,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-87",
+   "email": "Hi, I'd like to order again 3 x Tundra mug from order NW-35162. Thanks, Aiko",
+   "expected": {
+    "order": "NW-35162",
+    "sku": "NWS-5036",
+    "quantity": 3,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-88",
+   "email": "Order NW-31543: please reorder 4 Cobalt lamp units. - Peter",
+   "expected": {
+    "order": "NW-31543",
+    "sku": "NWS-2655",
+    "quantity": 4,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-89",
+   "email": "Omar here. Can I reorder 6 of the Orbit router (order NW-31964)?",
+   "expected": {
+    "order": "NW-31964",
+    "sku": "NWS-1179",
+    "quantity": 6,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-90",
+   "email": "Fatima here. Can I order again 3 of the Granite drill (order NW-32931)?",
+   "expected": {
+    "order": "NW-32931",
+    "sku": "NWS-1981",
+    "quantity": 3,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-91",
+   "email": "Hi, I'd like to reorder 4 x Falcon stool from order NW-33674. Thanks, Maria",
+   "expected": {
+    "order": "NW-33674",
+    "sku": "NWS-8617",
+    "quantity": 4,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtrain-92",
+   "email": "Peter here. Can I send back 4 of the Juniper mug (order NW-32281)?",
+   "expected": {
+    "order": "NW-32281",
+    "sku": "NWS-8976",
+    "quantity": 4,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-93",
+   "email": "Order NW-34022: please send back 5 Juniper lamp units. - Fatima",
+   "expected": {
+    "order": "NW-34022",
+    "sku": "NWS-3911",
+    "quantity": 5,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtrain-94",
+   "email": "Hi, I'd like to exchange 8 x Cobalt stool from order NW-33676. Thanks, Lucas",
+   "expected": {
+    "order": "NW-33676",
+    "sku": "NWS-4086",
+    "quantity": 8,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtrain-95",
+   "email": "Hi, I'd like to swap 7 x Tundra kettle from order NW-35435. Thanks, Maria",
+   "expected": {
+    "order": "NW-35435",
+    "sku": "NWS-8330",
+    "quantity": 7,
+    "action": "exchange"
+   }
+  }
+ ],
+ "calibrate": [
+  {
+   "id": "xcalibrate-0",
+   "email": "Hi, I'd like to return 7 x Meridian router from order NW-73781. Thanks, Ana",
+   "expected": {
+    "order": "NW-73781",
+    "sku": "NWS-3205",
+    "quantity": 7,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xcalibrate-1",
+   "email": "David here. Can I return 6 of the Cobalt lamp (order NW-72537)?",
+   "expected": {
+    "order": "NW-72537",
+    "sku": "NWS-2655",
+    "quantity": 6,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xcalibrate-2",
+   "email": "Ben here. Can I exchange 8 of the Tundra mug (order NW-71880)?",
+   "expected": {
+    "order": "NW-71880",
+    "sku": "NWS-5036",
+    "quantity": 8,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xcalibrate-3",
+   "email": "Hi, I'd like to order again 7 x Aurora drill from order NW-71985. Thanks, Tom",
+   "expected": {
+    "order": "NW-71985",
+    "sku": "NWS-7151",
+    "quantity": 7,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xcalibrate-4",
+   "email": "Hi, I'd like to reorder 1 x Meridian router from order NW-71616. Thanks, Ben",
+   "expected": {
+    "order": "NW-71616",
+    "sku": "NWS-3205",
+    "quantity": 1,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xcalibrate-5",
+   "email": "Elena here. Can I return 7 of the Cobalt lamp (order NW-74081)?",
+   "expected": {
+    "order": "NW-74081",
+    "sku": "NWS-2655",
+    "quantity": 7,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xcalibrate-6",
+   "email": "Hi, I'd like to exchange 2 x Aurora stool from order NW-79879. Thanks, Ben",
+   "expected": {
+    "order": "NW-79879",
+    "sku": "NWS-6449",
+    "quantity": 2,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xcalibrate-7",
+   "email": "Tom here. Can I send back 1 of the Summit lamp (order NW-78228)?",
+   "expected": {
+    "order": "NW-78228",
+    "sku": "NWS-5420",
+    "quantity": 1,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xcalibrate-8",
+   "email": "Ben here. Can I return 7 of the Saffron kettle (order NW-79557)?",
+   "expected": {
+    "order": "NW-79557",
+    "sku": "NWS-2933",
+    "quantity": 7,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xcalibrate-9",
+   "email": "David here. Can I reorder 8 of the Falcon kettle (order NW-74669)?",
+   "expected": {
+    "order": "NW-74669",
+    "sku": "NWS-8700",
+    "quantity": 8,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xcalibrate-10",
+   "email": "Order NW-75316: please order again 2 Cobalt mug units. - David",
+   "expected": {
+    "order": "NW-75316",
+    "sku": "NWS-6098",
+    "quantity": 2,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xcalibrate-11",
+   "email": "Hi, I'd like to return 2 x Falcon drill from order NW-78726. Thanks, Tom",
+   "expected": {
+    "order": "NW-78726",
+    "sku": "NWS-2196",
+    "quantity": 2,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xcalibrate-12",
+   "email": "Hi, I'd like to send back 4 x Granite drill from order NW-75519. Thanks, Ben",
+   "expected": {
+    "order": "NW-75519",
+    "sku": "NWS-1981",
+    "quantity": 4,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xcalibrate-13",
+   "email": "Order NW-75686: please exchange 4 Aurora router units. - Elena",
+   "expected": {
+    "order": "NW-75686",
+    "sku": "NWS-6519",
+    "quantity": 4,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xcalibrate-14",
+   "email": "Order NW-71001: please reorder 7 Saffron kettle units. - Ana",
+   "expected": {
+    "order": "NW-71001",
+    "sku": "NWS-2933",
+    "quantity": 7,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xcalibrate-15",
+   "email": "Ben here. Can I reorder 3 of the Falcon kettle (order NW-71306)?",
+   "expected": {
+    "order": "NW-71306",
+    "sku": "NWS-8700",
+    "quantity": 3,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xcalibrate-16",
+   "email": "Nina here. Can I reorder 2 of the Saffron kettle (order NW-77265)?",
+   "expected": {
+    "order": "NW-77265",
+    "sku": "NWS-2933",
+    "quantity": 2,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xcalibrate-17",
+   "email": "Order NW-73250: please order again 3 Granite kettle units. - Ben",
+   "expected": {
+    "order": "NW-73250",
+    "sku": "NWS-7511",
+    "quantity": 3,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xcalibrate-18",
+   "email": "Elena here. Can I reorder 1 of the Aurora stool (order NW-72040)?",
+   "expected": {
+    "order": "NW-72040",
+    "sku": "NWS-6449",
+    "quantity": 1,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xcalibrate-19",
+   "email": "Order NW-76851: please swap 3 Tundra stool units. - Ana",
+   "expected": {
+    "order": "NW-76851",
+    "sku": "NWS-7877",
+    "quantity": 3,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xcalibrate-20",
+   "email": "Order NW-73053: please exchange 7 Falcon kettle units. - Nina",
+   "expected": {
+    "order": "NW-73053",
+    "sku": "NWS-8700",
+    "quantity": 7,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xcalibrate-21",
+   "email": "Nina here. Can I exchange 3 of the Meridian stool (order NW-73673)?",
+   "expected": {
+    "order": "NW-73673",
+    "sku": "NWS-1248",
+    "quantity": 3,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xcalibrate-22",
+   "email": "Order NW-73359: please send back 3 Cobalt lamp units. - Tom",
+   "expected": {
+    "order": "NW-73359",
+    "sku": "NWS-2655",
+    "quantity": 3,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xcalibrate-23",
+   "email": "Hi, I'd like to order again 6 x Tundra stool from order NW-78304. Thanks, Ana",
+   "expected": {
+    "order": "NW-78304",
+    "sku": "NWS-7877",
+    "quantity": 6,
+    "action": "reorder"
+   }
+  }
+ ],
+ "test": [
+  {
+   "id": "xtest-0",
+   "email": "Hello Northwind, regarding NW-41793, I want to swap the Saffron kettle - quantity 8. Regards, Tariq",
+   "expected": {
+    "order": "NW-41793",
+    "sku": "NWS-2933",
+    "quantity": 8,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-1",
+   "email": "Quick request from Noah: exchange 2 pieces of Falcon stool, order no. NW-43078.",
+   "expected": {
+    "order": "NW-43078",
+    "sku": "NWS-8617",
+    "quantity": 2,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-2",
+   "email": "Quick request from Tariq: swap 4 pieces of Falcon kettle, order no. NW-48896.",
+   "expected": {
+    "order": "NW-48896",
+    "sku": "NWS-8700",
+    "quantity": 4,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-3",
+   "email": "Quick request from Noah: swap 5 pieces of Summit lamp, order no. NW-44295.",
+   "expected": {
+    "order": "NW-44295",
+    "sku": "NWS-5420",
+    "quantity": 5,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-4",
+   "email": "Quick request from Kenji: order again 4 pieces of Meridian stool, order no. NW-42016.",
+   "expected": {
+    "order": "NW-42016",
+    "sku": "NWS-1248",
+    "quantity": 4,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-5",
+   "email": "Quick request from Lars: exchange 4 pieces of Falcon drill, order no. NW-49030.",
+   "expected": {
+    "order": "NW-49030",
+    "sku": "NWS-2196",
+    "quantity": 4,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-6",
+   "email": "Hello Northwind, regarding NW-45611, I want to order again the Juniper drill - quantity 2. Regards, Tariq",
+   "expected": {
+    "order": "NW-45611",
+    "sku": "NWS-4252",
+    "quantity": 2,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-7",
+   "email": "Quick request from Lars: reorder 2 pieces of Juniper lamp, order no. NW-44260.",
+   "expected": {
+    "order": "NW-44260",
+    "sku": "NWS-3911",
+    "quantity": 2,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-8",
+   "email": "Hello Northwind, regarding NW-47374, I want to send back the Cobalt lamp - quantity 3. Regards, Amara",
+   "expected": {
+    "order": "NW-47374",
+    "sku": "NWS-2655",
+    "quantity": 3,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-9",
+   "email": "Quick request from Tariq: order again 7 pieces of Falcon stool, order no. NW-49211.",
+   "expected": {
+    "order": "NW-49211",
+    "sku": "NWS-8617",
+    "quantity": 7,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-10",
+   "email": "Hello Northwind, regarding NW-49793, I want to send back the Granite drill - quantity 1. Regards, Kenji",
+   "expected": {
+    "order": "NW-49793",
+    "sku": "NWS-1981",
+    "quantity": 1,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-11",
+   "email": "Quick request from Amara: exchange 4 pieces of Granite drill, order no. NW-45655.",
+   "expected": {
+    "order": "NW-45655",
+    "sku": "NWS-1981",
+    "quantity": 4,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-12",
+   "email": "Hello Northwind, regarding NW-46026, I want to order again the Granite kettle - quantity 7. Regards, Noah",
+   "expected": {
+    "order": "NW-46026",
+    "sku": "NWS-7511",
+    "quantity": 7,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-13",
+   "email": "Quick request from Tariq: exchange 2 pieces of Granite kettle, order no. NW-45924.",
+   "expected": {
+    "order": "NW-45924",
+    "sku": "NWS-7511",
+    "quantity": 2,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-14",
+   "email": "Quick request from Zofia: swap 2 pieces of Cobalt lamp, order no. NW-44917.",
+   "expected": {
+    "order": "NW-44917",
+    "sku": "NWS-2655",
+    "quantity": 2,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-15",
+   "email": "Hello Northwind, regarding NW-47192, I want to return the Falcon kettle - quantity 7. Regards, Kenji",
+   "expected": {
+    "order": "NW-47192",
+    "sku": "NWS-8700",
+    "quantity": 7,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-16",
+   "email": "Hello Northwind, regarding NW-47127, I want to reorder the Orbit kettle - quantity 2. Regards, Noah",
+   "expected": {
+    "order": "NW-47127",
+    "sku": "NWS-7718",
+    "quantity": 2,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-17",
+   "email": "Hello Northwind, regarding NW-42276, I want to reorder the Cobalt mug - quantity 5. Regards, Zofia",
+   "expected": {
+    "order": "NW-42276",
+    "sku": "NWS-6098",
+    "quantity": 5,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-18",
+   "email": "Quick request from Noah: swap 2 pieces of Juniper drill, order no. NW-49944.",
+   "expected": {
+    "order": "NW-49944",
+    "sku": "NWS-4252",
+    "quantity": 2,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-19",
+   "email": "Quick request from Lars: order again 4 pieces of Saffron kettle, order no. NW-45953.",
+   "expected": {
+    "order": "NW-45953",
+    "sku": "NWS-2933",
+    "quantity": 4,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-20",
+   "email": "Hello Northwind, regarding NW-47911, I want to reorder the Falcon stool - quantity 3. Regards, Lars",
+   "expected": {
+    "order": "NW-47911",
+    "sku": "NWS-8617",
+    "quantity": 3,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-21",
+   "email": "Hello Northwind, regarding NW-48107, I want to send back the Cobalt mug - quantity 3. Regards, Lars",
+   "expected": {
+    "order": "NW-48107",
+    "sku": "NWS-6098",
+    "quantity": 3,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-22",
+   "email": "Hello Northwind, regarding NW-42248, I want to send back the Juniper mug - quantity 6. Regards, Priya",
+   "expected": {
+    "order": "NW-42248",
+    "sku": "NWS-8976",
+    "quantity": 6,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-23",
+   "email": "Quick request from Noah: swap 6 pieces of Cobalt lamp, order no. NW-44102.",
+   "expected": {
+    "order": "NW-44102",
+    "sku": "NWS-2655",
+    "quantity": 6,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-24",
+   "email": "Hello Northwind, regarding NW-42651, I want to return the Cobalt stool - quantity 8. Regards, Priya",
+   "expected": {
+    "order": "NW-42651",
+    "sku": "NWS-4086",
+    "quantity": 8,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-25",
+   "email": "Quick request from Tariq: exchange 6 pieces of Tundra stool, order no. NW-43489.",
+   "expected": {
+    "order": "NW-43489",
+    "sku": "NWS-7877",
+    "quantity": 6,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-26",
+   "email": "Hello Northwind, regarding NW-49996, I want to order again the Tundra kettle - quantity 3. Regards, Lars",
+   "expected": {
+    "order": "NW-49996",
+    "sku": "NWS-8330",
+    "quantity": 3,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-27",
+   "email": "Quick request from Tariq: exchange 4 pieces of Granite kettle, order no. NW-46311.",
+   "expected": {
+    "order": "NW-46311",
+    "sku": "NWS-7511",
+    "quantity": 4,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-28",
+   "email": "Quick request from Zofia: send back 2 pieces of Juniper lamp, order no. NW-45028.",
+   "expected": {
+    "order": "NW-45028",
+    "sku": "NWS-3911",
+    "quantity": 2,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-29",
+   "email": "Hello Northwind, regarding NW-43174, I want to swap the Falcon kettle - quantity 6. Regards, Zofia",
+   "expected": {
+    "order": "NW-43174",
+    "sku": "NWS-8700",
+    "quantity": 6,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-30",
+   "email": "Quick request from Lars: return 2 pieces of Aurora stool, order no. NW-49039.",
+   "expected": {
+    "order": "NW-49039",
+    "sku": "NWS-6449",
+    "quantity": 2,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-31",
+   "email": "Quick request from Leila: reorder 4 pieces of Tundra mug, order no. NW-46630.",
+   "expected": {
+    "order": "NW-46630",
+    "sku": "NWS-5036",
+    "quantity": 4,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-32",
+   "email": "Quick request from Kenji: send back 2 pieces of Tundra mug, order no. NW-42800.",
+   "expected": {
+    "order": "NW-42800",
+    "sku": "NWS-5036",
+    "quantity": 2,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-33",
+   "email": "Hello Northwind, regarding NW-41825, I want to send back the Granite kettle - quantity 7. Regards, Noah",
+   "expected": {
+    "order": "NW-41825",
+    "sku": "NWS-7511",
+    "quantity": 7,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-34",
+   "email": "Quick request from Tariq: return 2 pieces of Orbit drill, order no. NW-43389.",
+   "expected": {
+    "order": "NW-43389",
+    "sku": "NWS-2427",
+    "quantity": 2,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-35",
+   "email": "Hello Northwind, regarding NW-45014, I want to swap the Saffron kettle - quantity 7. Regards, Kenji",
+   "expected": {
+    "order": "NW-45014",
+    "sku": "NWS-2933",
+    "quantity": 7,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-36",
+   "email": "Quick request from Amara: exchange 1 pieces of Falcon drill, order no. NW-43307.",
+   "expected": {
+    "order": "NW-43307",
+    "sku": "NWS-2196",
+    "quantity": 1,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-37",
+   "email": "Hello Northwind, regarding NW-47272, I want to return the Orbit drill - quantity 8. Regards, Noah",
+   "expected": {
+    "order": "NW-47272",
+    "sku": "NWS-2427",
+    "quantity": 8,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-38",
+   "email": "Hello Northwind, regarding NW-48731, I want to order again the Summit lamp - quantity 1. Regards, Tariq",
+   "expected": {
+    "order": "NW-48731",
+    "sku": "NWS-5420",
+    "quantity": 1,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-39",
+   "email": "Quick request from Amara: swap 1 pieces of Cobalt lamp, order no. NW-43621.",
+   "expected": {
+    "order": "NW-43621",
+    "sku": "NWS-2655",
+    "quantity": 1,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-40",
+   "email": "Quick request from Amara: swap 7 pieces of Summit lamp, order no. NW-47770.",
+   "expected": {
+    "order": "NW-47770",
+    "sku": "NWS-5420",
+    "quantity": 7,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-41",
+   "email": "Hello Northwind, regarding NW-45963, I want to order again the Juniper drill - quantity 3. Regards, Lars",
+   "expected": {
+    "order": "NW-45963",
+    "sku": "NWS-4252",
+    "quantity": 3,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-42",
+   "email": "Hello Northwind, regarding NW-47904, I want to swap the Meridian stool - quantity 7. Regards, Priya",
+   "expected": {
+    "order": "NW-47904",
+    "sku": "NWS-1248",
+    "quantity": 7,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-43",
+   "email": "Hello Northwind, regarding NW-41039, I want to reorder the Tundra mug - quantity 5. Regards, Tariq",
+   "expected": {
+    "order": "NW-41039",
+    "sku": "NWS-5036",
+    "quantity": 5,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-44",
+   "email": "Quick request from Noah: exchange 7 pieces of Granite kettle, order no. NW-41588.",
+   "expected": {
+    "order": "NW-41588",
+    "sku": "NWS-7511",
+    "quantity": 7,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-45",
+   "email": "Quick request from Tariq: exchange 8 pieces of Juniper mug, order no. NW-46204.",
+   "expected": {
+    "order": "NW-46204",
+    "sku": "NWS-8976",
+    "quantity": 8,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-46",
+   "email": "Hello Northwind, regarding NW-41509, I want to exchange the Aurora router - quantity 6. Regards, Zofia",
+   "expected": {
+    "order": "NW-41509",
+    "sku": "NWS-6519",
+    "quantity": 6,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-47",
+   "email": "Quick request from Priya: reorder 3 pieces of Granite kettle, order no. NW-47110.",
+   "expected": {
+    "order": "NW-47110",
+    "sku": "NWS-7511",
+    "quantity": 3,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-48",
+   "email": "Hello Northwind, regarding NW-45647, I want to return the Cobalt mug - quantity 2. Regards, Zofia",
+   "expected": {
+    "order": "NW-45647",
+    "sku": "NWS-6098",
+    "quantity": 2,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-49",
+   "email": "Quick request from Priya: reorder 6 pieces of Meridian stool, order no. NW-48826.",
+   "expected": {
+    "order": "NW-48826",
+    "sku": "NWS-1248",
+    "quantity": 6,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-50",
+   "email": "Hello Northwind, regarding NW-47312, I want to exchange the Orbit drill - quantity 1. Regards, Tariq",
+   "expected": {
+    "order": "NW-47312",
+    "sku": "NWS-2427",
+    "quantity": 1,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-51",
+   "email": "Hello Northwind, regarding NW-41133, I want to return the Juniper lamp - quantity 1. Regards, Zofia",
+   "expected": {
+    "order": "NW-41133",
+    "sku": "NWS-3911",
+    "quantity": 1,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-52",
+   "email": "Hello Northwind, regarding NW-46025, I want to return the Aurora router - quantity 4. Regards, Amara",
+   "expected": {
+    "order": "NW-46025",
+    "sku": "NWS-6519",
+    "quantity": 4,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-53",
+   "email": "Quick request from Tariq: order again 6 pieces of Cobalt stool, order no. NW-41350.",
+   "expected": {
+    "order": "NW-41350",
+    "sku": "NWS-4086",
+    "quantity": 6,
+    "action": "reorder"
+   }
+  },
+  {
+   "id": "xtest-54",
+   "email": "Quick request from Zofia: send back 2 pieces of Tundra stool, order no. NW-47069.",
+   "expected": {
+    "order": "NW-47069",
+    "sku": "NWS-7877",
+    "quantity": 2,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-55",
+   "email": "Hello Northwind, regarding NW-48351, I want to exchange the Cobalt mug - quantity 2. Regards, Zofia",
+   "expected": {
+    "order": "NW-48351",
+    "sku": "NWS-6098",
+    "quantity": 2,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-56",
+   "email": "Quick request from Tariq: return 5 pieces of Tundra stool, order no. NW-47112.",
+   "expected": {
+    "order": "NW-47112",
+    "sku": "NWS-7877",
+    "quantity": 5,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-57",
+   "email": "Hello Northwind, regarding NW-41062, I want to swap the Meridian stool - quantity 8. Regards, Amara",
+   "expected": {
+    "order": "NW-41062",
+    "sku": "NWS-1248",
+    "quantity": 8,
+    "action": "exchange"
+   }
+  },
+  {
+   "id": "xtest-58",
+   "email": "Quick request from Kenji: return 2 pieces of Aurora drill, order no. NW-42914.",
+   "expected": {
+    "order": "NW-42914",
+    "sku": "NWS-7151",
+    "quantity": 2,
+    "action": "return"
+   }
+  },
+  {
+   "id": "xtest-59",
+   "email": "Hello Northwind, regarding NW-48929, I want to reorder the Aurora stool - quantity 5. Regards, Leila",
+   "expected": {
+    "order": "NW-48929",
+    "sku": "NWS-6449",
+    "quantity": 5,
+    "action": "reorder"
+   }
+  }
+ ]
+}

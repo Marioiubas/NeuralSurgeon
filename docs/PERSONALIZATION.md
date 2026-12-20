@@ -95,6 +95,41 @@ Gaps that shape T10:
 4. **The admin token is remote code execution on every worker.** NeuralSurgeon reads it from the environment only, never stores it, and never logs it.
 5. **Hyperparameter search** maps naturally onto `-r 0:N-1` range jobs.
 
+### 4.3 Update, 2026-12-17 (Campaign III)
+
+Sections 4.1 and 4.2 describe CodeProof 0.7.2 and ComputeMesh 1.2.0 as they were on 2026-12-08. They are kept as written. For CodeProof, the "no input for model metrics" finding is **superseded**. Both checks below were made against the source at the pinned commits, using locally built binaries.
+
+- **CodeProof 0.32.0** (commit `b704fd1`) has model evaluation commands:
+  - `codeproof eval model` scores a JSONL of model outputs against references.
+  - `codeproof eval compare` compares two candidates.
+  - `codeproof eval judge` measures agreement between raters.
+  - `seal` and `gate` turn evaluation reports into a decision. The policy is TOML `[[rules]]`, and `on_inconclusive = "block"` blocks on an inconclusive result.
+  - `check-decision` re-verifies a sealed decision.
+
+  This is option (b) from §4.1. `neuralsurgeon/personalize/codeproof.py` wraps it: `eval_model`, `eval_compare`, `eval_judge`, `seal`, `gate`, `check_decision` and a `forma_policy` template. A gate decision is bound to the candidate by the `subjects[].digest` field. The registry's `promote` refuses a decision when that digest is not the candidate manifest's digest, when the outcome is not `accept`, or when there is no approval record. The approval must name both the manifest digest and `decision_digest`, and its approver must be someone other than the producer.
+- **ComputeMesh 1.2.1** (commit `4108eea`). `neuralsurgeon/personalize/computemesh.py` builds `cmesh submit` argument lists with:
+  - `--range`, `--input` and `--collect`;
+  - a deterministic `--request-id`, so that a resubmission is idempotent.
+
+  The admin token is read only from `CMESH_ADMIN_TOKEN` in the caller's environment. The adapter refuses a job whose environment carries any token or secret key. `--mem` is bookkeeping in ComputeMesh, not a limit: NeuralSurgeon's own memory check still runs inside the job. Gaps 1–3 from §4.2 are unchanged.
+
+**What Campaign III means for Forma (measured; details and caveats in the results file):**
+
+| Need | Use | Do not use | Evidence |
+|---|---|---|---|
+| Business facts that change (hours, CEO, products) | **retrieval** (BM25 top 3 in the prompt): 0.88 paraphrase and held-out on 0.5B, 0.92 on 1.5B; updates are a store edit | weight edits (ROME, MEMIT), LoRA on facts | sequential ROME and batch MEMIT fall to about 0.3 efficacy at 25 facts; LoRA held-out is 0.24 and halves world-fact accuracy |
+| Tone and length of replies | **optimized prompting**: 0.80 accepted on 1.5B, 0.43 on 0.5B | activation steering | every steering variant is below prompting or below the faithfulness floor on both models |
+| Structured extraction against a catalog | **LoRA + retrieval** (1.00 on 60 held-out e-mails) | LoRA without retrieval (0.00) | the only task where fine-tuning helped, and only with retrieval |
+| Isolation between businesses | separate retrieval stores per business | any shared weight edit or gated memory | gated memory loaded with one business changed 71% of another business's answers |
+
+- The model size mattered more than any intervention: 0.5B → 1.5B moved prompting from
+  0.43 to 0.80.
+- The pre-load memory check was inactive offline until this campaign. It is fixed now:
+  it falls back to the local cache.
+- The CodeProof decision check misread intact BLOCK records. Also fixed.
+
+Status: the CodeProof round trip (eval, seal, gate, check-decision) is **executed** in `tests/test_personalize.py`. Planner and registry are **experimental**. No ComputeMesh job was run in Campaign III, because there is no coordinator in this environment: the adapter is **implemented**, not executed. Nothing here is production-ready. Results and the planner's evidence are in `docs/research/CAMPAIGN_III_RESULTS.md`.
+
 ---
 
 ## 5. Owner decisions (2026-12-08)

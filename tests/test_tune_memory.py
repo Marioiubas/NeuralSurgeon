@@ -42,6 +42,25 @@ def test_checkpoint_params_match_the_model(model_dir):
     assert base.load_check["checked"] is True
 
 
+def test_checkpoint_params_from_local_cache_when_hub_unreachable(model_dir, monkeypatch):
+    """Offline, a hub id is resolved through the local cache snapshot (Campaign III: the
+    load check silently did not run with HF_HUB_OFFLINE=1)."""
+    import huggingface_hub
+
+    def no_hub(*a, **k):
+        raise OSError("offline")
+
+    monkeypatch.setattr(huggingface_hub, "get_safetensors_metadata", no_hub)
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", lambda *a, **k: str(model_dir))
+    assert memcheck.checkpoint_params("org/model", "rev") == memcheck.checkpoint_params(model_dir)
+
+    def not_cached(*a, **k):
+        raise FileNotFoundError("not in cache")
+
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", not_cached)
+    assert memcheck.checkpoint_params("org/model", "rev") is None
+
+
 def test_load_refused_when_weights_do_not_fit(model_dir, monkeypatch):
     _ram(monkeypatch, 1000)
     with pytest.raises(ns.tune.InsufficientMemoryError, match="weights need"):

@@ -52,9 +52,19 @@ import torch
 from ..memory import fmt_bytes, parse_bytes
 
 DTYPE_BYTES = {
-    "F64": 8, "F32": 4, "F16": 2, "BF16": 2, "I64": 8, "I32": 4, "I16": 2, "I8": 1, "U8": 1, "BOOL": 1,
-    "F8_E4M3": 1, "F8_E5M2": 1,
-}  # fmt: skip
+    "F64": 8,
+    "F32": 4,
+    "F16": 2,
+    "BF16": 2,
+    "I64": 8,
+    "I32": 4,
+    "I16": 2,
+    "I8": 1,
+    "U8": 1,
+    "BOOL": 1,
+    "F8_E4M3": 1,
+    "F8_E5M2": 1,
+}
 
 
 class InsufficientMemoryError(MemoryError):
@@ -173,7 +183,17 @@ def checkpoint_params(source: str | Path, revision: str | None = None) -> dict[s
         meta = get_safetensors_metadata(str(source), revision=revision)
         return {str(k): int(v) for k, v in meta.parameter_count.items()}
     except Exception:
+        pass
+    # offline, or the Hub unreachable: read the headers from the local cache snapshot
+    try:
+        from huggingface_hub import snapshot_download
+
+        snap = Path(
+            snapshot_download(str(source), revision=revision, local_files_only=True, allow_patterns=["*.safetensors"])
+        )
+    except Exception:
         return None
+    return checkpoint_params(snap) if snap.is_dir() and any(snap.glob("*.safetensors")) else None
 
 
 def weight_bytes(counts: dict[str, int], dtype: Any = "auto") -> int:

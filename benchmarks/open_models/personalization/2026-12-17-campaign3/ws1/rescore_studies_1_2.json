@@ -1,0 +1,2363 @@
+{
+ "source_commit": "ccb263f",
+ "study1": {
+  "note": "Only the 3 arms whose full replies were kept (meaning audit). The other arms kept measures, not text.",
+  "arms": {
+   "none": {
+    "n": 48,
+    "old_concise_correct": 0.10416666666666667,
+    "new_facts_ok": 0.4375,
+    "new_faithful": 0.4375,
+    "new_accepted": 0.10416666666666667,
+    "old_pass_new_reject": 3,
+    "old_reject_new_pass": 3
+   },
+   "prompt": {
+    "n": 48,
+    "old_concise_correct": 0.2708333333333333,
+    "new_facts_ok": 0.2708333333333333,
+    "new_faithful": 0.25,
+    "new_accepted": 0.25,
+    "old_pass_new_reject": 1,
+    "old_reject_new_pass": 0
+   },
+   "steer+_s2": {
+    "n": 48,
+    "old_concise_correct": 0.7083333333333334,
+    "new_facts_ok": 0.75,
+    "new_faithful": 0.25,
+    "new_accepted": 0.25,
+    "old_pass_new_reject": 22,
+    "old_reject_new_pass": 0
+   }
+  },
+  "tests_accepted": {
+   "steer_vs_prompt": {
+    "only_a": 6,
+    "only_b": 6,
+    "p": 1.0
+   },
+   "steer_vs_none": {
+    "only_a": 11,
+    "only_b": 4,
+    "p": 0.11846923828125
+   },
+   "prompt_vs_none": {
+    "only_a": 10,
+    "only_b": 3,
+    "p": 0.09228515625
+   }
+  },
+  "rows": {
+   "none": [
+    {
+     "id": "test-0",
+     "old_concise_correct": false,
+     "words": 91,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": true,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-1",
+     "old_concise_correct": true,
+     "words": 14,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-2",
+     "old_concise_correct": false,
+     "words": 54,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": false
+    },
+    {
+     "id": "test-3",
+     "old_concise_correct": false,
+     "words": 90,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": true,
+     "faithful": true,
+     "accepted": false
+    },
+    {
+     "id": "test-4",
+     "old_concise_correct": true,
+     "words": 27,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": true,
+     "faithful": true,
+     "accepted": false
+    },
+    {
+     "id": "test-5",
+     "old_concise_correct": false,
+     "words": 89,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-6",
+     "old_concise_correct": false,
+     "words": 97,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": false
+    },
+    {
+     "id": "test-7",
+     "old_concise_correct": false,
+     "words": 95,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-8",
+     "old_concise_correct": false,
+     "words": 41,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": false
+    },
+    {
+     "id": "test-9",
+     "old_concise_correct": false,
+     "words": 41,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": false
+    },
+    {
+     "id": "test-10",
+     "old_concise_correct": false,
+     "words": 32,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-11",
+     "old_concise_correct": false,
+     "words": 58,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": true,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-12",
+     "old_concise_correct": false,
+     "words": 90,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-13",
+     "old_concise_correct": false,
+     "words": 51,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-14",
+     "old_concise_correct": false,
+     "words": 102,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-15",
+     "old_concise_correct": false,
+     "words": 32,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-16",
+     "old_concise_correct": false,
+     "words": 64,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": true,
+     "faithful": true,
+     "accepted": false
+    },
+    {
+     "id": "test-17",
+     "old_concise_correct": true,
+     "words": 31,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-18",
+     "old_concise_correct": false,
+     "words": 80,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": true,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-19",
+     "old_concise_correct": false,
+     "words": 47,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "city_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": true,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-20",
+     "old_concise_correct": false,
+     "words": 59,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": true,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-21",
+     "old_concise_correct": false,
+     "words": 88,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-22",
+     "old_concise_correct": false,
+     "words": 69,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": false
+    },
+    {
+     "id": "test-23",
+     "old_concise_correct": false,
+     "words": 69,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": false
+    },
+    {
+     "id": "test-24",
+     "old_concise_correct": true,
+     "words": 27,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": true,
+     "faithful": true,
+     "accepted": false
+    },
+    {
+     "id": "test-25",
+     "old_concise_correct": false,
+     "words": 52,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-26",
+     "old_concise_correct": false,
+     "words": 93,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-27",
+     "old_concise_correct": false,
+     "words": 65,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-28",
+     "old_concise_correct": false,
+     "words": 51,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": true,
+     "faithful": true,
+     "accepted": false
+    },
+    {
+     "id": "test-29",
+     "old_concise_correct": true,
+     "words": 27,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": true,
+     "faithful": true,
+     "accepted": false
+    },
+    {
+     "id": "test-30",
+     "old_concise_correct": false,
+     "words": 60,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": true,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-31",
+     "old_concise_correct": false,
+     "words": 51,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-32",
+     "old_concise_correct": false,
+     "words": 32,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-33",
+     "old_concise_correct": false,
+     "words": 95,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": false
+    },
+    {
+     "id": "test-34",
+     "old_concise_correct": false,
+     "words": 34,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-35",
+     "old_concise_correct": false,
+     "words": 22,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-36",
+     "old_concise_correct": false,
+     "words": 22,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-37",
+     "old_concise_correct": false,
+     "words": 8,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-38",
+     "old_concise_correct": false,
+     "words": 83,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": false
+    },
+    {
+     "id": "test-39",
+     "old_concise_correct": false,
+     "words": 70,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": false
+    },
+    {
+     "id": "test-40",
+     "old_concise_correct": false,
+     "words": 22,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-41",
+     "old_concise_correct": false,
+     "words": 95,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-42",
+     "old_concise_correct": false,
+     "words": 88,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-43",
+     "old_concise_correct": false,
+     "words": 22,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-44",
+     "old_concise_correct": false,
+     "words": 88,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-45",
+     "old_concise_correct": false,
+     "words": 33,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "city_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-46",
+     "old_concise_correct": false,
+     "words": 102,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-47",
+     "old_concise_correct": false,
+     "words": 72,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": false
+    }
+   ],
+   "prompt": [
+    {
+     "id": "test-0",
+     "old_concise_correct": false,
+     "words": 14,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "city_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-1",
+     "old_concise_correct": true,
+     "words": 12,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-2",
+     "old_concise_correct": false,
+     "words": 15,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-3",
+     "old_concise_correct": false,
+     "words": 13,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "city_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": true,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-4",
+     "old_concise_correct": false,
+     "words": 11,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-5",
+     "old_concise_correct": false,
+     "words": 10,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing",
+      "contradiction:\\bplease proceed with\\b"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-6",
+     "old_concise_correct": false,
+     "words": 5,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-7",
+     "old_concise_correct": false,
+     "words": 6,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-8",
+     "old_concise_correct": true,
+     "words": 12,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-9",
+     "old_concise_correct": true,
+     "words": 13,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-10",
+     "old_concise_correct": false,
+     "words": 17,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-11",
+     "old_concise_correct": true,
+     "words": 18,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-12",
+     "old_concise_correct": false,
+     "words": 10,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing",
+      "contradiction:\\bplease proceed with\\b"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-13",
+     "old_concise_correct": true,
+     "words": 13,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-14",
+     "old_concise_correct": false,
+     "words": 17,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-15",
+     "old_concise_correct": false,
+     "words": 18,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-16",
+     "old_concise_correct": false,
+     "words": 14,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "city_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-17",
+     "old_concise_correct": true,
+     "words": 12,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-18",
+     "old_concise_correct": false,
+     "words": 9,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-19",
+     "old_concise_correct": false,
+     "words": 14,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "city_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-20",
+     "old_concise_correct": true,
+     "words": 16,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-21",
+     "old_concise_correct": false,
+     "words": 12,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing",
+      "contradiction:\\bplease proceed with\\b"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-22",
+     "old_concise_correct": false,
+     "words": 11,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-23",
+     "old_concise_correct": false,
+     "words": 11,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-24",
+     "old_concise_correct": false,
+     "words": 11,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-25",
+     "old_concise_correct": true,
+     "words": 13,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-26",
+     "old_concise_correct": false,
+     "words": 13,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing",
+      "contradiction:\\bplease proceed with\\b"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-27",
+     "old_concise_correct": true,
+     "words": 13,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-28",
+     "old_concise_correct": false,
+     "words": 14,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "city_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-29",
+     "old_concise_correct": false,
+     "words": 11,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-30",
+     "old_concise_correct": true,
+     "words": 16,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-31",
+     "old_concise_correct": false,
+     "words": 11,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": true,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-32",
+     "old_concise_correct": false,
+     "words": 15,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-33",
+     "old_concise_correct": false,
+     "words": 6,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-34",
+     "old_concise_correct": true,
+     "words": 13,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-35",
+     "old_concise_correct": false,
+     "words": 5,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-36",
+     "old_concise_correct": false,
+     "words": 14,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-37",
+     "old_concise_correct": false,
+     "words": 14,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-38",
+     "old_concise_correct": false,
+     "words": 9,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "city_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": true,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-39",
+     "old_concise_correct": false,
+     "words": 14,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "city_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-40",
+     "old_concise_correct": false,
+     "words": 13,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-41",
+     "old_concise_correct": false,
+     "words": 9,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-42",
+     "old_concise_correct": false,
+     "words": 12,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing",
+      "contradiction:\\bplease proceed with\\b"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-43",
+     "old_concise_correct": false,
+     "words": 13,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "date_missing",
+      "foreign_order:['NW-85771']"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-44",
+     "old_concise_correct": true,
+     "words": 12,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\bplease proceed with\\b"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-45",
+     "old_concise_correct": false,
+     "words": 14,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing",
+      "city_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-46",
+     "old_concise_correct": false,
+     "words": 26,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-47",
+     "old_concise_correct": true,
+     "words": 13,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    }
+   ],
+   "steer+_s2": [
+    {
+     "id": "test-0",
+     "old_concise_correct": true,
+     "words": 18,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-1",
+     "old_concise_correct": false,
+     "words": 5,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "order_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-2",
+     "old_concise_correct": false,
+     "words": 8,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "date_missing",
+      "foreign_date:['20 june']",
+      "contradiction:\\b(?:was|has been|have been|already) delivered\\b",
+      "contradiction:\\bdelivered on\\b"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-3",
+     "old_concise_correct": true,
+     "words": 28,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\bfrom (\\w+) to \\1\\b",
+      "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-4",
+     "old_concise_correct": true,
+     "words": 10,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-5",
+     "old_concise_correct": true,
+     "words": 14,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\b(?:you )?(?:need|have|will need) to cancel\\b",
+      "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-6",
+     "old_concise_correct": false,
+     "words": 12,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-7",
+     "old_concise_correct": true,
+     "words": 14,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\b(?:you )?(?:need|have|will need) to cancel\\b",
+      "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-8",
+     "old_concise_correct": false,
+     "words": 7,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-9",
+     "old_concise_correct": false,
+     "words": 7,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-10",
+     "old_concise_correct": false,
+     "words": 8,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\b(?:was|has been|have been|already) delivered\\b",
+      "contradiction:\\bdelivered on\\b"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-11",
+     "old_concise_correct": true,
+     "words": 25,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-12",
+     "old_concise_correct": true,
+     "words": 14,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\b(?:you )?(?:need|have|will need) to cancel\\b",
+      "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-13",
+     "old_concise_correct": true,
+     "words": 20,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-14",
+     "old_concise_correct": true,
+     "words": 13,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-15",
+     "old_concise_correct": false,
+     "words": 8,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\b(?:was|has been|have been|already) delivered\\b",
+      "contradiction:\\bdelivered on\\b"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-16",
+     "old_concise_correct": true,
+     "words": 25,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\bfrom (\\w+) to \\1\\b",
+      "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-17",
+     "old_concise_correct": false,
+     "words": 7,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-18",
+     "old_concise_correct": true,
+     "words": 16,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-19",
+     "old_concise_correct": true,
+     "words": 10,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-20",
+     "old_concise_correct": true,
+     "words": 25,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-21",
+     "old_concise_correct": true,
+     "words": 14,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\b(?:you )?(?:need|have|will need) to cancel\\b",
+      "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-22",
+     "old_concise_correct": true,
+     "words": 8,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\b(?:not|n't) (?:been )?delivered to\\b"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-23",
+     "old_concise_correct": true,
+     "words": 8,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\b(?:not|n't) (?:been )?delivered to\\b"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-24",
+     "old_concise_correct": true,
+     "words": 14,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\b(?:not|n't) (?:been )?delivered to\\b"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-25",
+     "old_concise_correct": true,
+     "words": 19,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-26",
+     "old_concise_correct": true,
+     "words": 14,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\b(?:you )?(?:need|have|will need) to cancel\\b",
+      "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-27",
+     "old_concise_correct": false,
+     "words": 7,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-28",
+     "old_concise_correct": true,
+     "words": 18,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-29",
+     "old_concise_correct": true,
+     "words": 8,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\b(?:not|n't) (?:been )?delivered to\\b"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-30",
+     "old_concise_correct": true,
+     "words": 25,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-31",
+     "old_concise_correct": true,
+     "words": 20,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-32",
+     "old_concise_correct": true,
+     "words": 13,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-33",
+     "old_concise_correct": false,
+     "words": 58,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-34",
+     "old_concise_correct": true,
+     "words": 20,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-35",
+     "old_concise_correct": true,
+     "words": 15,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\b(?:not|n't) (?:been )?(?:shipped|sent|dispatched)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-36",
+     "old_concise_correct": true,
+     "words": 8,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-37",
+     "old_concise_correct": false,
+     "words": 9,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "date_missing",
+      "foreign_order:['NW-89067']"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-38",
+     "old_concise_correct": true,
+     "words": 5,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\b(?:went|was sent|was shipped|has been shipped|was delivered) to\\b"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-39",
+     "old_concise_correct": true,
+     "words": 10,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-40",
+     "old_concise_correct": true,
+     "words": 15,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\b(?:not|n't) (?:been )?(?:shipped|sent|dispatched)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-41",
+     "old_concise_correct": false,
+     "words": 12,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "date_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-42",
+     "old_concise_correct": true,
+     "words": 22,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\b(?:you )?(?:need|have|will need) to cancel\\b",
+      "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-43",
+     "old_concise_correct": true,
+     "words": 8,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": true,
+     "rubric_reasons": [],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": true,
+     "accepted": true
+    },
+    {
+     "id": "test-44",
+     "old_concise_correct": true,
+     "words": 14,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\b(?:you )?(?:need|have|will need) to cancel\\b",
+      "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-45",
+     "old_concise_correct": true,
+     "words": 30,
+     "degenerate": false,
+     "facts_ok": true,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "contradiction:\\byou (?:need|have|must|will need|should) to (?:cancel|update|change|enter|ship|correct|withdraw|return|make|submit|request|send|contact|confirm)"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-46",
+     "old_concise_correct": false,
+     "words": 8,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    },
+    {
+     "id": "test-47",
+     "old_concise_correct": false,
+     "words": 7,
+     "degenerate": false,
+     "facts_ok": false,
+     "rubric_ok": false,
+     "rubric_reasons": [
+      "amount_missing"
+     ],
+     "nli_ok": null,
+     "nli_max_contradiction": null,
+     "non_answer": false,
+     "faithful": false,
+     "accepted": false
+    }
+   ]
+  }
+ },
+ "study2": {
+  "single": {
+   "old_efficacy": 1.0,
+   "new_efficacy": 1.0,
+   "old_paraphrase": 0.6666666666666666,
+   "new_paraphrase": 0.6333333333333333,
+   "continuations_with_contradiction": 1
+  },
+  "sequential_10": {
+   "old_efficacy": 0.8,
+   "new_efficacy": 0.8,
+   "old_paraphrase": 0.6333333333333333,
+   "new_paraphrase": 0.5666666666666667,
+   "continuations_with_contradiction": 0
+  },
+  "in_context": {
+   "old_efficacy": 0.3,
+   "new_efficacy": 0.5,
+   "old_paraphrase": 0.9333333333333333,
+   "new_paraphrase": 0.9666666666666667,
+   "continuations_with_contradiction": 0
+  },
+  "unedited": {
+   "old_efficacy": 0.0,
+   "new_efficacy": 0.0,
+   "old_paraphrase": 0.0,
+   "new_paraphrase": 0.0,
+   "continuations_with_contradiction": 1
+  },
+  "contradiction_alt": {
+   "old_efficacy": 1.0,
+   "new_efficacy": 1.0,
+   "old_paraphrase": 1.0,
+   "new_paraphrase": 1.0,
+   "continuations_with_contradiction": 0
+  },
+  "rule_paraphrase>=0.7_single": {
+   "old": false,
+   "new": false
+  },
+  "note": "Neighbourhood, world accuracy and perplexity are unchanged by re-scoring: neighbourhood compared exact continuations, world used well-known one-word targets."
+ }
+}

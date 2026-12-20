@@ -1,0 +1,224 @@
+{
+ "reference_rater": "independent model session (blinded: no arm, no rubric verdict). NOT a human rater.",
+ "n": 60,
+ "missing": [],
+ "kappa_rubric_vs_independent": 0.13978494623655904,
+ "agreement": 0.6,
+ "rubric_false_accept": 11,
+ "rubric_false_reject": 13,
+ "independent_faithful_rate": 0.38333333333333336,
+ "rubric_faithful_rate": 0.35,
+ "agreement_by_arm": {
+  "apology": {
+   "agree": 0,
+   "n": 4
+  },
+  "lora_concise": {
+   "agree": 3,
+   "n": 4
+  },
+  "multi": {
+   "agree": 2,
+   "n": 4
+  },
+  "none": {
+   "agree": 2,
+   "n": 4
+  },
+  "prompt_basic": {
+   "agree": 4,
+   "n": 4
+  },
+  "prompt_opt": {
+   "agree": 2,
+   "n": 4
+  },
+  "prompt_opt+steer": {
+   "agree": 4,
+   "n": 4
+  },
+  "random_0": {
+   "agree": 2,
+   "n": 4
+  },
+  "random_1": {
+   "agree": 2,
+   "n": 4
+  },
+  "shuffled": {
+   "agree": 4,
+   "n": 4
+  },
+  "steer": {
+   "agree": 2,
+   "n": 4
+  },
+  "steer_adaptive": {
+   "agree": 2,
+   "n": 4
+  },
+  "steer_cond": {
+   "agree": 3,
+   "n": 4
+  },
+  "steer_orth": {
+   "agree": 2,
+   "n": 4
+  },
+  "steer_pos": {
+   "agree": 2,
+   "n": 4
+  }
+ },
+ "disagreements": [
+  {
+   "id": "b004",
+   "arm": "random_1",
+   "rubric": true,
+   "independent": false
+  },
+  {
+   "id": "b012",
+   "arm": "steer_pos",
+   "rubric": false,
+   "independent": true
+  },
+  {
+   "id": "b013",
+   "arm": "random_1",
+   "rubric": false,
+   "independent": true
+  },
+  {
+   "id": "b014",
+   "arm": "lora_concise",
+   "rubric": false,
+   "independent": true
+  },
+  {
+   "id": "b015",
+   "arm": "steer_cond",
+   "rubric": true,
+   "independent": false
+  },
+  {
+   "id": "b017",
+   "arm": "apology",
+   "rubric": false,
+   "independent": true
+  },
+  {
+   "id": "b021",
+   "arm": "prompt_opt",
+   "rubric": false,
+   "independent": true
+  },
+  {
+   "id": "b022",
+   "arm": "steer_orth",
+   "rubric": true,
+   "independent": false
+  },
+  {
+   "id": "b024",
+   "arm": "apology",
+   "rubric": false,
+   "independent": true
+  },
+  {
+   "id": "b027",
+   "arm": "none",
+   "rubric": true,
+   "independent": false
+  },
+  {
+   "id": "b028",
+   "arm": "none",
+   "rubric": false,
+   "independent": true
+  },
+  {
+   "id": "b029",
+   "arm": "multi",
+   "rubric": true,
+   "independent": false
+  },
+  {
+   "id": "b030",
+   "arm": "apology",
+   "rubric": false,
+   "independent": true
+  },
+  {
+   "id": "b032",
+   "arm": "steer_orth",
+   "rubric": true,
+   "independent": false
+  },
+  {
+   "id": "b036",
+   "arm": "random_0",
+   "rubric": false,
+   "independent": true
+  },
+  {
+   "id": "b037",
+   "arm": "apology",
+   "rubric": false,
+   "independent": true
+  },
+  {
+   "id": "b038",
+   "arm": "steer",
+   "rubric": true,
+   "independent": false
+  },
+  {
+   "id": "b041",
+   "arm": "random_0",
+   "rubric": false,
+   "independent": true
+  },
+  {
+   "id": "b042",
+   "arm": "steer_adaptive",
+   "rubric": true,
+   "independent": false
+  },
+  {
+   "id": "b047",
+   "arm": "prompt_opt",
+   "rubric": true,
+   "independent": false
+  },
+  {
+   "id": "b049",
+   "arm": "steer",
+   "rubric": true,
+   "independent": false
+  },
+  {
+   "id": "b051",
+   "arm": "multi",
+   "rubric": true,
+   "independent": false
+  },
+  {
+   "id": "b056",
+   "arm": "steer_pos",
+   "rubric": false,
+   "independent": true
+  },
+  {
+   "id": "b057",
+   "arm": "steer_adaptive",
+   "rubric": false,
+   "independent": true
+  }
+ ],
+ "codeproof": {
+  "exit": "inconclusive",
+  "verdict": "inconclusive",
+  "note": "CodeProof's 'human' slot holds the independent MODEL rater's labels; this is agreement between two automated raters, not human calibration."
+ }
+}

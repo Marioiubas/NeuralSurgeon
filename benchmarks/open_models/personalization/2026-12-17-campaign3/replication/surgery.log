@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:29,  3.78it/s]Loading weights:  37%|███▋      | 124/338 [00:00<00:00, 430.37it/s]Loading weights:  58%|█████▊    | 196/338 [00:00<00:00, 430.30it/s]Loading weights:  75%|███████▌  | 255/338 [00:00<00:00, 423.18it/s]Loading weights:  91%|█████████ | 307/338 [00:00<00:00, 392.54it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 373.63it/s]
+Using the latest cached version of the dataset since Salesforce/wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /root/.cache/huggingface/datasets/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Thu Dec 17 21:15:40 2026).
+Using the latest cached version of the dataset since Salesforce/wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /root/.cache/huggingface/datasets/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Thu Dec 17 21:15:40 2026).
+[    524s] reference done
+/home/user/NeuralSurgeon/experiments/personalization/weight_edit.py:268: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  final_nll = float(nll)
+[   2497s] select rome L3 0.505
+[   4425s] select rome L6 0.417
+[   6394s] select rome L9 0.351
+[   6394s] chosen rome L3 gated L3@None memit []
+[   7807s] single deltas done
+[   8951s] rome single done
+[   9054s] rome_seq N=1 {'n_facts': 1, 'efficacy': 1.0, 'paraphrase': 1.0, 'heldout': 0.5, 'heldout_ci95': [0.09453120463920084, 0.9054687953607992], 'prefix_efficacy': 1.0}
+[   9732s] rome_seq N=5 {'n_facts': 5, 'efficacy': 1.0, 'paraphrase': 0.6, 'heldout': 0.5, 'heldout_ci95': [0.23659308901147935, 0.7634069109885206], 'prefix_efficacy': 1.0}
+[  10486s] rome_seq N=10 {'n_facts': 10, 'efficacy': 0.8, 'paraphrase': 0.5, 'heldout': 0.4, 'heldout_ci95': [0.21880653127178018, 0.6134185007652458], 'prefix_efficacy': 0.8}
+[  12255s] rome lifecycle done
+[  12255s] done

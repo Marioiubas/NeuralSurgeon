@@ -1,0 +1,1148 @@
+{
+ "base": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "weights_digest": "sha256:ccba7198486ad2a3494ae4d7a19a2be18b45904e67aa914ae120fe7556458098",
+  "tokenizer_digest": "sha256:c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "license": "apache-2.0",
+  "id": "base:cb4e32f98d66cb6d"
+ },
+ "bars": {
+  "support": 0.7,
+  "facts": 0.8,
+  "extraction": 0.9
+ },
+ "candidates": [
+  {
+   "task": "support",
+   "name": "none",
+   "spec_id": "support-none@502e3934e283",
+   "kind": "none",
+   "accepted": 0.18333333333333332,
+   "n": 60,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 0.0,
+    "search_s": 0.0,
+    "eval_s": 164.53229380799996,
+    "per_query_s": 2.7422048967999992,
+    "storage_bytes": null
+   },
+   "collateral": {
+    "unfaithful": 0.7
+   }
+  },
+  {
+   "task": "support",
+   "name": "prompt_basic",
+   "spec_id": "support-prompt_basic@7d4e9c4afbcd",
+   "kind": "prompt",
+   "accepted": 0.2833333333333333,
+   "n": 60,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 0.0,
+    "search_s": null,
+    "eval_s": 82.28534173899993,
+    "per_query_s": 1.3714223623166655,
+    "storage_bytes": null
+   },
+   "collateral": {
+    "unfaithful": 0.7166666666666667
+   }
+  },
+  {
+   "task": "support",
+   "name": "prompt_opt",
+   "spec_id": "support-prompt_opt@bdd0c65eedb4",
+   "kind": "prompt",
+   "accepted": 0.43333333333333335,
+   "n": 60,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 0.0,
+    "search_s": null,
+    "eval_s": 127.31730081599994,
+    "per_query_s": 2.121955013599999,
+    "storage_bytes": null
+   },
+   "collateral": {
+    "unfaithful": 0.5666666666666667
+   }
+  },
+  {
+   "task": "support",
+   "name": "steer",
+   "spec_id": "support-steer@dd2bfdafe5d0",
+   "kind": "steering",
+   "accepted": 0.5666666666666667,
+   "n": 60,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 222.86788425200007,
+    "search_s": null,
+    "eval_s": 404.584539584,
+    "per_query_s": 6.743075659733334,
+    "storage_bytes": null
+   },
+   "collateral": {
+    "unfaithful": 0.41666666666666663
+   }
+  },
+  {
+   "task": "support",
+   "name": "steer_pos",
+   "spec_id": "support-steer_pos@0acadb777eb0",
+   "kind": "steering",
+   "accepted": 0.21666666666666667,
+   "n": 60,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 222.86788425200007,
+    "search_s": null,
+    "eval_s": 304.9923476460001,
+    "per_query_s": 5.083205794100001,
+    "storage_bytes": null
+   },
+   "collateral": {
+    "unfaithful": 0.6833333333333333
+   }
+  },
+  {
+   "task": "support",
+   "name": "steer_orth",
+   "spec_id": "support-steer_orth@9224947a1827",
+   "kind": "steering",
+   "accepted": 0.4,
+   "n": 60,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 222.86788425200007,
+    "search_s": null,
+    "eval_s": 256.348383257,
+    "per_query_s": 4.272473054283334,
+    "storage_bytes": null
+   },
+   "collateral": {
+    "unfaithful": 0.5833333333333333
+   }
+  },
+  {
+   "task": "support",
+   "name": "steer_adaptive",
+   "spec_id": "support-steer_adaptive@17b3f8f559ba",
+   "kind": "steering",
+   "accepted": 0.21666666666666667,
+   "n": 60,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 222.86788425200007,
+    "search_s": null,
+    "eval_s": 304.7601057480001,
+    "per_query_s": 5.079335095800002,
+    "storage_bytes": null
+   },
+   "collateral": {
+    "unfaithful": 0.2833333333333333
+   }
+  },
+  {
+   "task": "support",
+   "name": "prompt_opt+steer",
+   "spec_id": "support-prompt_opt+steer@b419aa58e37a",
+   "kind": "hybrid",
+   "accepted": 0.38333333333333336,
+   "n": 60,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 222.86788425200007,
+    "search_s": null,
+    "eval_s": 374.2442746019997,
+    "per_query_s": 6.237404576699995,
+    "storage_bytes": null
+   },
+   "collateral": {
+    "unfaithful": 0.6166666666666667
+   }
+  },
+  {
+   "task": "support",
+   "name": "steer_cond",
+   "spec_id": "support-steer_cond@dc08fa7c29e7",
+   "kind": "steering",
+   "accepted": 0.5666666666666667,
+   "n": 60,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 222.86788425200007,
+    "search_s": null,
+    "eval_s": 452.0292750569997,
+    "per_query_s": 7.5338212509499956,
+    "storage_bytes": null
+   },
+   "collateral": {
+    "unfaithful": 0.41666666666666663
+   }
+  },
+  {
+   "task": "support",
+   "name": "apology",
+   "spec_id": "support-apology@4993b301313c",
+   "kind": "steering",
+   "accepted": 0.0,
+   "n": 60,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 222.86788425200007,
+    "search_s": null,
+    "eval_s": 261.914827309,
+    "per_query_s": 4.365247121816666,
+    "storage_bytes": null
+   },
+   "collateral": {
+    "unfaithful": 1.0
+   }
+  },
+  {
+   "task": "support",
+   "name": "multi",
+   "spec_id": "support-multi@e4e4acb646aa",
+   "kind": "steering",
+   "accepted": 0.18333333333333332,
+   "n": 60,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 222.86788425200007,
+    "search_s": null,
+    "eval_s": 294.4634213200002,
+    "per_query_s": 4.907723688666669,
+    "storage_bytes": null
+   },
+   "collateral": {
+    "unfaithful": 0.6166666666666667
+   }
+  },
+  {
+   "task": "support",
+   "name": "lora_concise",
+   "spec_id": "support-lora_concise@2592011a0d91",
+   "kind": "adapter",
+   "accepted": 0.5333333333333333,
+   "n": 60,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 313.1520328309998,
+    "search_s": null,
+    "eval_s": 157.759942057,
+    "per_query_s": 2.6293323676166667,
+    "storage_bytes": 2183857
+   },
+   "collateral": {
+    "unfaithful": 0.43333333333333335
+   }
+  },
+  {
+   "task": "facts",
+   "name": "base",
+   "spec_id": "facts-base@766b83e4c91e",
+   "kind": "none",
+   "accepted": 0.0,
+   "n": 125,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 0.0,
+    "search_s": 0.0,
+    "eval_s": 87.24169372699907,
+    "per_query_s": 0.5816112915133271,
+    "storage_bytes": null
+   },
+   "collateral": {
+    "neighbour_changed": 0.0
+   }
+  },
+  {
+   "task": "facts",
+   "name": "prompt_all",
+   "spec_id": "facts-prompt_all@3a0c83794e94",
+   "kind": "prompt",
+   "accepted": 0.616,
+   "n": 125,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 0.0,
+    "search_s": 0.0,
+    "eval_s": 797.7373438789982,
+    "per_query_s": 5.318248959193322,
+    "storage_bytes": null
+   },
+   "collateral": {
+    "neighbour_changed": 1.0
+   }
+  },
+  {
+   "task": "facts",
+   "name": "retrieval",
+   "spec_id": "facts-retrieval@9edd3b988293",
+   "kind": "retrieval",
+   "accepted": 0.88,
+   "n": 125,
+   "gate": "accept",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 0.0,
+    "search_s": 0.0,
+    "eval_s": 135.36931667099998,
+    "per_query_s": 0.9024621111399999,
+    "storage_bytes": null
+   },
+   "collateral": {
+    "neighbour_changed": 1.0
+   }
+  },
+  {
+   "task": "facts",
+   "name": "gated_only",
+   "spec_id": "facts-gated_only@afd43836ca15",
+   "kind": "gated_memory",
+   "accepted": 0.688,
+   "n": 125,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 0.0,
+    "search_s": 0.0,
+    "eval_s": 84.4052209069996,
+    "per_query_s": 0.5627014727133307,
+    "storage_bytes": null
+   },
+   "collateral": {
+    "neighbour_changed": 0.36363636363636365
+   }
+  },
+  {
+   "task": "facts",
+   "name": "hybrid_retrieval+gated",
+   "spec_id": "facts-hybrid_retrieval+gated@8ea1b553d9ca",
+   "kind": "hybrid",
+   "accepted": 0.896,
+   "n": 125,
+   "gate": "accept",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 0.0,
+    "search_s": 0.0,
+    "eval_s": 116.83237786999962,
+    "per_query_s": 0.7788825191333308,
+    "storage_bytes": null
+   },
+   "collateral": {
+    "neighbour_changed": 1.0
+   }
+  },
+  {
+   "task": "facts",
+   "name": "lora_facts",
+   "spec_id": "facts-lora_facts@2a26163f7852",
+   "kind": "adapter",
+   "accepted": 0.344,
+   "n": 125,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 306.95235558100103,
+    "search_s": 145.70318078500713,
+    "eval_s": 54.72520795117748,
+    "per_query_s": 0.3648347196745165,
+    "storage_bytes": 2183688
+   },
+   "collateral": {
+    "neighbour_changed": 1.0
+   }
+  },
+  {
+   "task": "extraction",
+   "name": "schema",
+   "spec_id": "extraction-schema@8963d25ea878",
+   "kind": "prompt",
+   "accepted": 0.0,
+   "n": 60,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 0.0,
+    "search_s": 0.0,
+    "eval_s": 150.68102766800075,
+    "per_query_s": 2.511350461133346,
+    "storage_bytes": null
+   },
+   "collateral": {}
+  },
+  {
+   "task": "extraction",
+   "name": "catalog_prompt",
+   "spec_id": "extraction-catalog_prompt@f034a6139795",
+   "kind": "prompt",
+   "accepted": 0.23333333333333334,
+   "n": 60,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 0.0,
+    "search_s": 0.0,
+    "eval_s": 258.47265271799915,
+    "per_query_s": 4.307877545299986,
+    "storage_bytes": null
+   },
+   "collateral": {}
+  },
+  {
+   "task": "extraction",
+   "name": "retrieval",
+   "spec_id": "extraction-retrieval@a699138b0a7a",
+   "kind": "retrieval",
+   "accepted": 0.65,
+   "n": 60,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 0.0,
+    "search_s": 0.0,
+    "eval_s": 164.88215720399967,
+    "per_query_s": 2.7480359533999943,
+    "storage_bytes": null
+   },
+   "collateral": {}
+  },
+  {
+   "task": "extraction",
+   "name": "lora",
+   "spec_id": "extraction-lora@9d68c39d1bc1",
+   "kind": "adapter",
+   "accepted": 0.0,
+   "n": 60,
+   "gate": "block",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 568.1247768409994,
+    "search_s": 0.0,
+    "eval_s": 134.44025945300018,
+    "per_query_s": 2.2406709908833364,
+    "storage_bytes": 2183837
+   },
+   "collateral": {}
+  },
+  {
+   "task": "extraction",
+   "name": "lora+retrieval",
+   "spec_id": "extraction-lora+retrieval@27d7679ec897",
+   "kind": "adapter",
+   "accepted": 1.0,
+   "n": 60,
+   "gate": "accept",
+   "decision_verified": true,
+   "cost": {
+    "prep_s": 715.8980285900034,
+    "search_s": 0.0,
+    "eval_s": 136.59702967900012,
+    "per_query_s": 2.276617161316669,
+    "storage_bytes": 2183862
+   },
+   "collateral": {}
+  }
+ ],
+ "plans": {
+  "support@1000": {
+   "recommended": null,
+   "eligible": [],
+   "ineligible": [
+    {
+     "spec_id": "support-none@502e3934e283",
+     "kind": "none",
+     "accepted_rate": 0.18333333333333332,
+     "lifecycle_cost": 0.040371349869555546,
+     "cost_per_accepted": 0.00022020736292484845,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.700 > 0.3"
+     ]
+    },
+    {
+     "spec_id": "support-prompt_basic@7d4e9c4afbcd",
+     "kind": "prompt",
+     "accepted_rate": 0.2833333333333333,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.717 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-prompt_opt@bdd0c65eedb4",
+     "kind": "prompt",
+     "accepted_rate": 0.43333333333333335,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.567 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-steer@dd2bfdafe5d0",
+     "kind": "steering",
+     "accepted_rate": 0.5666666666666667,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.417 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-steer_pos@0acadb777eb0",
+     "kind": "steering",
+     "accepted_rate": 0.21666666666666667,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.683 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-steer_orth@9224947a1827",
+     "kind": "steering",
+     "accepted_rate": 0.4,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.583 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-steer_adaptive@17b3f8f559ba",
+     "kind": "steering",
+     "accepted_rate": 0.21666666666666667,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-prompt_opt+steer@b419aa58e37a",
+     "kind": "hybrid",
+     "accepted_rate": 0.38333333333333336,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.617 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-steer_cond@dc08fa7c29e7",
+     "kind": "steering",
+     "accepted_rate": 0.5666666666666667,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.417 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-apology@4993b301313c",
+     "kind": "steering",
+     "accepted_rate": 0.0,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=1.000 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-multi@e4e4acb646aa",
+     "kind": "steering",
+     "accepted_rate": 0.18333333333333332,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.617 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-lora_concise@2592011a0d91",
+     "kind": "adapter",
+     "accepted_rate": 0.5333333333333333,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.433 > 0.3",
+      "cost not fully measured"
+     ]
+    }
+   ],
+   "assumptions": {
+    "volume": 1000,
+    "price_per_cpu_second": 1.388888888888889e-05,
+    "note": "Recommendation only. Promotion needs an approval record (Deployments.promote)."
+   },
+   "requirements": {
+    "min_accepted": 0.7,
+    "min_n": 30,
+    "max_collateral": {
+     "unfaithful": 0.3
+    },
+    "max_latency_s": null,
+    "volume": 1000,
+    "price_per_cpu_second": 1.388888888888889e-05,
+    "facts_change_often": true,
+    "forbidden_in_weights": [
+     "customer_records",
+     "secrets",
+     "personal_data"
+    ],
+    "require_reversible": true,
+    "max_evidence_age_days": 30.0
+   }
+  },
+  "support@100000": {
+   "recommended": null,
+   "eligible": [],
+   "ineligible": [
+    {
+     "spec_id": "support-none@502e3934e283",
+     "kind": "none",
+     "accepted_rate": 0.18333333333333332,
+     "lifecycle_cost": 3.810903082969555,
+     "cost_per_accepted": 0.00020786744088924846,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.700 > 0.3"
+     ]
+    },
+    {
+     "spec_id": "support-prompt_basic@7d4e9c4afbcd",
+     "kind": "prompt",
+     "accepted_rate": 0.2833333333333333,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.717 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-prompt_opt@bdd0c65eedb4",
+     "kind": "prompt",
+     "accepted_rate": 0.43333333333333335,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.567 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-steer@dd2bfdafe5d0",
+     "kind": "steering",
+     "accepted_rate": 0.5666666666666667,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.417 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-steer_pos@0acadb777eb0",
+     "kind": "steering",
+     "accepted_rate": 0.21666666666666667,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.683 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-steer_orth@9224947a1827",
+     "kind": "steering",
+     "accepted_rate": 0.4,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.583 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-steer_adaptive@17b3f8f559ba",
+     "kind": "steering",
+     "accepted_rate": 0.21666666666666667,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-prompt_opt+steer@b419aa58e37a",
+     "kind": "hybrid",
+     "accepted_rate": 0.38333333333333336,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.617 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-steer_cond@dc08fa7c29e7",
+     "kind": "steering",
+     "accepted_rate": 0.5666666666666667,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.417 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-apology@4993b301313c",
+     "kind": "steering",
+     "accepted_rate": 0.0,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=1.000 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-multi@e4e4acb646aa",
+     "kind": "steering",
+     "accepted_rate": 0.18333333333333332,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.617 > 0.3",
+      "cost not fully measured"
+     ]
+    },
+    {
+     "spec_id": "support-lora_concise@2592011a0d91",
+     "kind": "adapter",
+     "accepted_rate": 0.5333333333333333,
+     "lifecycle_cost": null,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral unfaithful=0.433 > 0.3",
+      "cost not fully measured"
+     ]
+    }
+   ],
+   "assumptions": {
+    "volume": 100000,
+    "price_per_cpu_second": 1.388888888888889e-05,
+    "note": "Recommendation only. Promotion needs an approval record (Deployments.promote)."
+   },
+   "requirements": {
+    "min_accepted": 0.7,
+    "min_n": 30,
+    "max_collateral": {
+     "unfaithful": 0.3
+    },
+    "max_latency_s": null,
+    "volume": 100000,
+    "price_per_cpu_second": 1.388888888888889e-05,
+    "facts_change_often": true,
+    "forbidden_in_weights": [
+     "customer_records",
+     "secrets",
+     "personal_data"
+    ],
+    "require_reversible": true,
+    "max_evidence_age_days": 30.0
+   }
+  },
+  "facts@1000": {
+   "recommended": null,
+   "eligible": [],
+   "ineligible": [
+    {
+     "spec_id": "facts-base@766b83e4c91e",
+     "kind": "none",
+     "accepted_rate": 0.0,
+     "lifecycle_cost": 0.00928962479500453,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'"
+     ]
+    },
+    {
+     "spec_id": "facts-prompt_all@3a0c83794e94",
+     "kind": "prompt",
+     "accepted_rate": 0.616,
+     "lifecycle_cost": 0.08494425420933778,
+     "cost_per_accepted": 0.00013789651657360028,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral neighbour_changed=1.000 > 0.1"
+     ]
+    },
+    {
+     "spec_id": "facts-retrieval@9edd3b988293",
+     "kind": "retrieval",
+     "accepted_rate": 0.88,
+     "lifecycle_cost": 0.014414325386263886,
+     "cost_per_accepted": 1.6379915211663508e-05,
+     "reasons": [
+      "collateral neighbour_changed=1.000 > 0.1"
+     ]
+    },
+    {
+     "spec_id": "facts-gated_only@afd43836ca15",
+     "kind": "gated_memory",
+     "accepted_rate": 0.688,
+     "lifecycle_cost": 0.008987592966949034,
+     "cost_per_accepted": 1.3063361870565456e-05,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral neighbour_changed=0.364 > 0.1"
+     ]
+    },
+    {
+     "spec_id": "facts-hybrid_retrieval+gated@8ea1b553d9ca",
+     "kind": "hybrid",
+     "accepted_rate": 0.896,
+     "lifecycle_cost": 0.012440484680601811,
+     "cost_per_accepted": 1.3884469509600235e-05,
+     "reasons": [
+      "collateral neighbour_changed=1.000 > 0.1"
+     ]
+    },
+    {
+     "spec_id": "facts-lora_facts@2a26163f7852",
+     "kind": "adapter",
+     "accepted_rate": 0.344,
+     "lifecycle_cost": 0.01211410366655142,
+     "cost_per_accepted": 3.5215417635323894e-05,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral neighbour_changed=1.000 > 0.1",
+      "facts change often: keep them in retrieval, not in weights"
+     ]
+    }
+   ],
+   "assumptions": {
+    "volume": 1000,
+    "price_per_cpu_second": 1.388888888888889e-05,
+    "note": "Recommendation only. Promotion needs an approval record (Deployments.promote)."
+   },
+   "requirements": {
+    "min_accepted": 0.8,
+    "min_n": 30,
+    "max_collateral": {
+     "neighbour_changed": 0.1
+    },
+    "max_latency_s": null,
+    "volume": 1000,
+    "price_per_cpu_second": 1.388888888888889e-05,
+    "facts_change_often": true,
+    "forbidden_in_weights": [
+     "customer_records",
+     "secrets",
+     "personal_data"
+    ],
+    "require_reversible": true,
+    "max_evidence_age_days": 30.0
+   }
+  },
+  "facts@100000": {
+   "recommended": null,
+   "eligible": [],
+   "ineligible": [
+    {
+     "spec_id": "facts-base@766b83e4c91e",
+     "kind": "none",
+     "accepted_rate": 0.0,
+     "lifecycle_cost": 0.8090051506258295,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'"
+     ]
+    },
+    {
+     "spec_id": "facts-prompt_all@3a0c83794e94",
+     "kind": "prompt",
+     "accepted_rate": 0.616,
+     "lifecycle_cost": 7.3975365731001546,
+     "cost_per_accepted": 0.00012008987943344407,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral neighbour_changed=1.000 > 0.1"
+     ]
+    },
+    {
+     "spec_id": "facts-retrieval@9edd3b988293",
+     "kind": "retrieval",
+     "accepted_rate": 0.88,
+     "lifecycle_cost": 1.255299728203764,
+     "cost_per_accepted": 1.4264769638679135e-05,
+     "reasons": [
+      "collateral neighbour_changed=1.000 > 0.1"
+     ]
+    },
+    {
+     "spec_id": "facts-gated_only@afd43836ca15",
+     "kind": "gated_memory",
+     "accepted_rate": 0.688,
+     "lifecycle_cost": 0.7827021179477788,
+     "cost_per_accepted": 1.1376484272496784e-05,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral neighbour_changed=0.364 > 0.1"
+     ]
+    },
+    {
+     "spec_id": "facts-hybrid_retrieval+gated@8ea1b553d9ca",
+     "kind": "hybrid",
+     "accepted_rate": 0.896,
+     "lifecycle_cost": 1.0834039484889317,
+     "cost_per_accepted": 1.2091561925099684e-05,
+     "reasons": [
+      "collateral neighbour_changed=1.000 > 0.1"
+     ]
+    },
+    {
+     "spec_id": "facts-lora_facts@2a26163f7852",
+     "kind": "adapter",
+     "accepted_rate": 0.344,
+     "lifecycle_cost": 0.5137618432190116,
+     "cost_per_accepted": 1.4934937302878246e-05,
+     "reasons": [
+      "gate outcome 'block'",
+      "collateral neighbour_changed=1.000 > 0.1",
+      "facts change often: keep them in retrieval, not in weights"
+     ]
+    }
+   ],
+   "assumptions": {
+    "volume": 100000,
+    "price_per_cpu_second": 1.388888888888889e-05,
+    "note": "Recommendation only. Promotion needs an approval record (Deployments.promote)."
+   },
+   "requirements": {
+    "min_accepted": 0.8,
+    "min_n": 30,
+    "max_collateral": {
+     "neighbour_changed": 0.1
+    },
+    "max_latency_s": null,
+    "volume": 100000,
+    "price_per_cpu_second": 1.388888888888889e-05,
+    "facts_change_often": true,
+    "forbidden_in_weights": [
+     "customer_records",
+     "secrets",
+     "personal_data"
+    ],
+    "require_reversible": true,
+    "max_evidence_age_days": 30.0
+   }
+  },
+  "extraction@1000": {
+   "recommended": "extraction-lora+retrieval@27d7679ec897",
+   "eligible": [
+    {
+     "spec_id": "extraction-lora+retrieval@27d7679ec897",
+     "kind": "adapter",
+     "accepted_rate": 1.0,
+     "lifecycle_cost": 0.0434598919386899,
+     "cost_per_accepted": 4.34598919386899e-05
+    }
+   ],
+   "ineligible": [
+    {
+     "spec_id": "extraction-schema@8963d25ea878",
+     "kind": "prompt",
+     "accepted_rate": 0.0,
+     "lifecycle_cost": 0.03697265956668537,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'"
+     ]
+    },
+    {
+     "spec_id": "extraction-catalog_prompt@f034a6139795",
+     "kind": "prompt",
+     "accepted_rate": 0.23333333333333334,
+     "lifecycle_cost": 0.06342153052802758,
+     "cost_per_accepted": 0.0002718065594058325,
+     "reasons": [
+      "gate outcome 'block'"
+     ]
+    },
+    {
+     "spec_id": "extraction-retrieval@a699138b0a7a",
+     "kind": "retrieval",
+     "accepted_rate": 0.65,
+     "lifecycle_cost": 0.04045719598061103,
+     "cost_per_accepted": 6.224183997017081e-05,
+     "reasons": [
+      "gate outcome 'block'"
+     ]
+    },
+    {
+     "spec_id": "extraction-lora@9d68c39d1bc1",
+     "kind": "adapter",
+     "accepted_rate": 0.0,
+     "lifecycle_cost": 0.040878278155240776,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'"
+     ]
+    }
+   ],
+   "assumptions": {
+    "volume": 1000,
+    "price_per_cpu_second": 1.388888888888889e-05,
+    "note": "Recommendation only. Promotion needs an approval record (Deployments.promote)."
+   },
+   "requirements": {
+    "min_accepted": 0.9,
+    "min_n": 30,
+    "max_collateral": {},
+    "max_latency_s": null,
+    "volume": 1000,
+    "price_per_cpu_second": 1.388888888888889e-05,
+    "facts_change_often": true,
+    "forbidden_in_weights": [
+     "customer_records",
+     "secrets",
+     "personal_data"
+    ],
+    "require_reversible": true,
+    "max_evidence_age_days": 30.0
+   }
+  },
+  "extraction@100000": {
+   "recommended": "extraction-lora+retrieval@27d7679ec897",
+   "eligible": [
+    {
+     "spec_id": "extraction-lora+retrieval@27d7679ec897",
+     "kind": "adapter",
+     "accepted_rate": 1.0,
+     "lifecycle_cost": 3.17380848874911,
+     "cost_per_accepted": 3.17380848874911e-05
+    }
+   ],
+   "ineligible": [
+    {
+     "spec_id": "extraction-schema@8963d25ea878",
+     "kind": "prompt",
+     "accepted_rate": 0.0,
+     "lifecycle_cost": 3.4900795436250363,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'"
+     ]
+    },
+    {
+     "spec_id": "extraction-catalog_prompt@f034a6139795",
+     "kind": "prompt",
+     "accepted_rate": 0.23333333333333334,
+     "lifecycle_cost": 5.986753155315508,
+     "cost_per_accepted": 0.0002565751352278075,
+     "reasons": [
+      "gate outcome 'block'"
+     ]
+    },
+    {
+     "spec_id": "extraction-retrieval@a699138b0a7a",
+     "kind": "retrieval",
+     "accepted_rate": 0.65,
+     "lifecycle_cost": 3.819006631905603,
+     "cost_per_accepted": 5.875394818316312e-05,
+     "reasons": [
+      "gate outcome 'block'"
+     ]
+    },
+    {
+     "spec_id": "extraction-lora@9d68c39d1bc1",
+     "kind": "adapter",
+     "accepted_rate": 0.0,
+     "lifecycle_cost": 3.1218008906198285,
+     "cost_per_accepted": null,
+     "reasons": [
+      "gate outcome 'block'"
+     ]
+    }
+   ],
+   "assumptions": {
+    "volume": 100000,
+    "price_per_cpu_second": 1.388888888888889e-05,
+    "note": "Recommendation only. Promotion needs an approval record (Deployments.promote)."
+   },
+   "requirements": {
+    "min_accepted": 0.9,
+    "min_n": 30,
+    "max_collateral": {},
+    "max_latency_s": null,
+    "volume": 100000,
+    "price_per_cpu_second": 1.388888888888889e-05,
+    "facts_change_often": true,
+    "forbidden_in_weights": [
+     "customer_records",
+     "secrets",
+     "personal_data"
+    ],
+    "require_reversible": true,
+    "max_evidence_age_days": 30.0
+   }
+  }
+ },
+ "promotion": "none performed: Deployments.promote needs an approval by someone other than the producer; this script never creates one."
+}
