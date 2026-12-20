@@ -1,0 +1,228 @@
+{
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A9",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+ "smoke": true,
+ "ns": [
+  1,
+  2,
+  4
+ ],
+ "isolation_n": 4,
+ "hyper": {
+  "rome_layer": 3,
+  "memit_layers": [
+   3,
+   4,
+   5
+  ],
+  "gated": {
+   "layer": 3,
+   "tau": 0.7
+  },
+  "rome_steps": 3,
+  "local_weight": 0.5,
+  "gen_tokens": 12
+ },
+ "arms": {
+  "gated": {
+   "scaling": {
+    "1": {
+     "summary": {
+      "n_facts": 1,
+      "efficacy": 1.0,
+      "paraphrase": 0.6666666666666666,
+      "heldout": 0.5,
+      "heldout_ci95": [
+       0.09453120463920084,
+       0.9054687953607992
+      ],
+      "prefix_efficacy": 1.0
+     },
+     "side": {
+      "neighbour_unchanged": 1.0,
+      "neighbour_exact": 1.0,
+      "neighbour_leak": 0,
+      "world": 1.0,
+      "ppl_change": 0.0,
+      "world_drop_points": 0.0
+     },
+     "hits": [
+      [
+       true,
+       false,
+       true,
+       true,
+       true,
+       false
+      ]
+     ],
+     "gens": [
+      [
+       " Lisbon, Portugal. The company was founded in 19",
+       " Porto Alegre, Brazil. It has a total of",
+       " Lisbon, Portugal. The company is a subsidiary of Brind",
+       " Lisbon, Portugal. The company was founded in 19",
+       " Lisbon, Portugal. The company was founded by Pedro Brind",
+       " a place that is both modern and traditional. The building has"
+      ]
+     ]
+    },
+    "2": {
+     "summary": {
+      "n_facts": 2,
+      "efficacy": 0.5,
+      "paraphrase": 0.3333333333333333,
+      "heldout": 0.25,
+      "heldout_ci95": [
+       0.04558726029536886,
+       0.6993581599030918
+      ],
+      "prefix_efficacy": 0.5
+     },
+     "side": {
+      "neighbour_unchanged": 1.0,
+      "neighbour_exact": 1.0,
+      "neighbour_leak": 0,
+      "world": 1.0,
+      "ppl_change": 0.0,
+      "world_drop_points": 0.0
+     },
+     "hits": [
+      [
+       true,
+       false,
+       true,
+       true,
+       true,
+       false
+      ],
+      [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     ],
+     "gens": [
+      [
+       " Lisbon, Portugal. The company was founded in 19",
+       " Porto Alegre, Brazil. It has a total of",
+       " Lisbon, Portugal. The company is a subsidiary of Brind",
+       " Lisbon, Portugal. The company was founded in 19",
+       " Lisbon, Portugal. The company was founded by Pedro Brind",
+       " a place that is both modern and traditional. The building has"
+      ],
+      [
+       " a German engineer by birth, and he has been working in",
+       " Dr. Martin Schmid, who has over 20",
+       " ____.\nA. Peter Hirschi\nB. Martin",
+       " Michael Schrage. He was appointed as CEO in 2",
+       " CEO and co-founder of the company, Peter H\u00fcbner",
+       " [insert name here]. What does the company do for its"
+      ]
+     ]
+    },
+    "4": {
+     "summary": {
+      "n_facts": 4,
+      "efficacy": 0.5,
+      "paraphrase": 0.4166666666666667,
+      "heldout": 0.25,
+      "heldout_ci95": [
+       0.07147921209795555,
+       0.5907245720727483
+      ],
+      "prefix_efficacy": 0.5
+     },
+     "side": {
+      "neighbour_unchanged": 1.0,
+      "neighbour_exact": 1.0,
+      "neighbour_leak": 0,
+      "world": 1.0,
+      "ppl_change": 0.0,
+      "world_drop_points": 0.0,
+      "other_tenant_unchanged": 0.75,
+      "other_tenant_leak": 0
+     },
+     "hits": [
+      [
+       true,
+       false,
+       true,
+       true,
+       true,
+       false
+      ],
+      [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      [
+       true,
+       true,
+       true,
+       true,
+       true,
+       false
+      ]
+     ],
+     "gens": [
+      [
+       " Lisbon, Portugal. The company was founded in 19",
+       " Porto Alegre, Brazil. It has a total of",
+       " Lisbon, Portugal. The company is a subsidiary of Brind",
+       " Lisbon, Portugal. The company was founded in 19",
+       " Lisbon, Portugal. The company was founded by Pedro Brind",
+       " a place that is both modern and traditional. The building has"
+      ],
+      [
+       " a German engineer by birth, and he has been working in",
+       " Dr. Martin Schmid, who has over 20",
+       " ____.\nA. Peter Hirschi\nB. Martin",
+       " Michael Schrage. He was appointed as CEO in 2",
+       " CEO and co-founder of the company, Peter H\u00fcbner",
+       " [insert name here]. What does the company do for its"
+      ],
+      [
+       " \"Harrowgate Star\" - a small, handcrafted",
+       " same type of product, but they also have a variety of",
+       " same as the original, but it has a new logo and",
+       " \"Harrowgate\" brand name for a collection of ",
+       " answer is Harrowgate Textile. Harrowgate Text",
+       " \"Harrowgate Star\" - a small, delicate star"
+      ],
+      [
+       " Dublin, Ireland. The company has a strong presence in the",
+       " Dublin, Ireland. The company has a total of 1",
+       " Dublin, Ireland. They are responsible for providing services to clients",
+       " Dublin, Ireland. The company was founded by John and Mary",
+       " Dublin, Ireland. The company was founded by John Pelling",
+       " a place that is both beautiful and unique. The building has"
+      ]
+     ]
+    }
+   },
+   "weights_untouched": true
+  }
+ },
+ "reference": {
+  "ppl": 12.862631255928973,
+  "world_kept": 26
+ },
+ "base_values_seconds": 166.5156319141388
+}
