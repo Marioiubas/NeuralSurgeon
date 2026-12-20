@@ -346,3 +346,81 @@ Nothing is claimed beyond this task, these businesses and this model.
 
 **Execution.** Local CPU. The code is frozen and the analysis script is committed before
 the first model output.
+
+### A3 — 2026-12-21: WS4 Forma Recovery Lab, first controlled study (before any WS4 code or output existed)
+
+**Question.** After a training fault is detected, does a targeted in-place NeuralSurgeon
+intervention recover the run as well as rollback to the last checkpoint, which is the
+conventional response? And at what compute cost?
+
+This study compares **responses**. The response is applied at a fixed delay after the
+fault starts, so detector quality does not enter the comparison. Detector latency is
+measured separately as a secondary result.
+
+**Task.**
+- A synthetic 4-class problem: x ~ N(0, I₃₂), with labels given by a fixed random teacher
+  MLP.
+- 8,192 training items and 2,048 validation items, generated with a fixed data seed.
+- Student: MLP 32→128→128→128→4 with ReLU, SGD with momentum 0.9, lr 0.05, batch 64,
+  T = 1,500 steps, a fixed batch order per seed.
+- Runs are recorded with `neuralsurgeon.inspect`. The model is evaluated on the
+  validation set every 50 steps.
+
+**Faults.** Each fault starts at t₀ = 400.
+
+| Fault | What happens |
+|---|---|
+| F1 `lr_spike` | The learning rate is multiplied by m₁ for 50 steps, then restored, unless a response changed it. |
+| F2 `input_scale` | Training inputs are multiplied by m₂ for 50 steps (a corrupted shard). |
+| F3 `dead_layer` | At t₀, the second hidden layer's bias is set to −m₃: a one-off event that kills its ReLU units. |
+
+**Responses** at t_d = t₀ + 5:
+
+| Response | Action |
+|---|---|
+| R0 `none` | Continue. |
+| R1 `rollback` | Restore model and optimizer from the last checkpoint at or before t₀ − 1 (checkpoints every 100 steps). Continue from there with the fault removed, as after a diagnosis. The steps between the checkpoint and t_d are recomputed and counted as extra compute. |
+| R2 `lr_cut` | Multiply the lr by 0.1 for 100 steps, then restore it. |
+| R3 `surgery` | A NeuralSurgeon `Surgeon.apply` operation mapped to the fault in advance: F1 → `lr` reset to 0.05; F2 → `clip` with max_norm 1.0 for the rest of the run; F3 → `reinit_dead` on the second hidden layer's activation. |
+
+**Calibration** of the fault magnitudes, on calibration seeds 100–102 only:
+- Each magnitude is taken from fixed grids: m₁ ∈ {10, 30, 100}, m₂ ∈ {10, 50, 200},
+  m₃ ∈ {2, 5, 10}.
+- The **smallest** magnitude is chosen for which R0 leaves the final validation loss more
+  than 10% above the clean run on at least 2 of the 3 calibration seeds.
+- If no magnitude qualifies, the largest is used and this is reported.
+- The calibration output is committed before the test seeds run.
+
+**Test seeds.** 0–9. For each seed: a clean run, plus each fault × each response.
+
+**Outcomes:**
+- Final validation loss L at T and final validation accuracy.
+- `recovered`: L is finite and at most 1.05 × the clean run's L for that seed.
+- `extra_steps`: steps recomputed by rollback.
+- Wall-clock time.
+
+**Confirmatory hypotheses** (exact two-sided Wilcoxon signed-rank test on the paired
+per-seed L differences, n = 10; Holm correction over K1–K3 at α = 0.05):
+- K1: surgery ≠ rollback on F1;
+- K2: surgery ≠ rollback on F2;
+- K3: surgery ≠ rollback on F3.
+
+A non-finite L is ranked as worse than any finite L: differences are computed on ranks
+when either side is non-finite.
+
+**Secondary** (uncorrected):
+- surgery vs none, and surgery vs lr_cut, per fault;
+- `recovered` counts per arm;
+- the compute cost of rollback;
+- detector latency: `neuralsurgeon.analyze` on the R0 run, giving the first finding at or
+  after t₀ and the detector that produced it.
+
+**Interpretation, fixed now:**
+- If Kᵢ is significant, report which response has the lower L for fault i.
+- If Kᵢ is not significant, the report says the two were not distinguished for fault i.
+- "Surgery recovers as well as rollback, without recomputation" is claimed only for faults
+  where both arms recover on at least 9 of 10 seeds **and** Kᵢ is not significant in
+  rollback's favour. The text must say that this is not a test of equivalence.
+
+Scope: one small MLP, synthetic data, injected faults, CPU. Nothing is claimed about large
+models or natural failures.
