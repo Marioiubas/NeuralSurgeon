@@ -1,0 +1,130 @@
+# NeuralSurgeon (Forma) master roadmap
+
+Status of this document: **proposed**. It sets direction. It is not a commitment, a
+release plan or an acceptance record. Acceptance belongs to the owner, through the
+independent review process in `noetform-assurance`.
+
+Every status label in this document means one thing:
+
+| Label | Meaning |
+|---|---|
+| implemented | code and tests exist on a branch |
+| executed | an experiment ran and its raw outputs are committed |
+| experimental | usable for research; no stability or security promise |
+| proposed | designed, not built |
+| independently accepted | an independent reviewer's evidence plus the owner's verdict; **nothing here has this status** |
+| production-ready | not used for anything in this document |
+
+## Direction
+
+NeuralSurgeon becomes an **evidence-driven model adaptation, diagnosis, optimization and
+recovery engine**. Direct weight surgery stays a research program, not the product.
+
+The product question for a business requirement is:
+
+> Which intervention meets the requirement most reliably and economically, and what is the
+> evidence?
+
+The answer may be a better prompt, retrieval, a deterministic parser, a LoRA adapter, a
+smaller model, or nothing. An intervention is never chosen because it is a neural
+intervention.
+
+### What the measurements so far support (Campaign III, executed)
+
+| Finding | Evidence | Limits |
+|---|---|---|
+| Activation steering did not beat an optimized prompt. On 1.5B every steering arm was significantly worse (prompt 0.80). | `docs/research/CAMPAIGN_III_RESULTS.md` WS3 and replication | The support rubric failed out-of-sample validation (κ 0.14), so WS3 claims are negative or null only. |
+| Sequential ROME and MEMIT decay with edit count. At N = 25, efficacy was 0.32 and 0.28. | WS4 | 0.5B model; N = 50 not run. |
+| Gated neural memory reached 1.0 edit efficacy, but changed the other tenant's answers. | WS4 | A similarity gate is not an authorization boundary. |
+| LoRA + retrieval extracted all fields correctly on 60/60 synthetic e-mails. | WS5 extraction | Synthetic and small. **All 22 test SKUs also appear in the training set** (verified for this roadmap: `campaign3/data.py` cycles the 24-item catalog through training). The result cannot separate a learned skill from a memorized catalog. |
+| Retrieval kept facts updatable; LoRA on facts hurt world knowledge. | WS5 facts | 0.5B; synthetic facts. |
+
+A reviewer re-scored all 300 saved extraction predictions and matched every count. That
+re-scored the saved outputs; it did not reproduce the inference.
+
+## Architecture: six internal subsystems
+
+These are modules inside one repository, not new products.
+
+| Subsystem | Purpose | Today | Status |
+|---|---|---|---|
+| **Forma Adapt** | prompting, retrieval, LoRA/QLoRA, distillation for business skills | `neuralsurgeon.tune` (LoRA, datasets, adapters, memcheck) | implemented (LoRA); QLoRA, distillation proposed |
+| **Forma Diagnose** | training-failure detectors, run analysis | `neuralsurgeon` detectors, zoo, UI, MCP | implemented |
+| **Forma Intervene** | reversible neural and optimizer interventions | surgery over MCP; steering, ROME/MEMIT/gated memory in `experiments/` | experimental |
+| **Forma Optimize** | model size, quantization and execution choice by lifecycle cost | `personalize.planner` | experimental |
+| **Forma Evaluate** | effectiveness, regression, interference, evaluator validity | `personalize.raters`, `personalize.codeproof` | experimental |
+| **Forma Registry** | immutable, complete candidate identities; promotion; rollback | `personalize.identity`, `registry`, `promotion` | experimental |
+
+Hard rules for every subsystem:
+
+- **Business facts stay outside weights.** Facts, catalogs, prices and policies live in
+  versioned retrieval stores. Adapters learn procedures.
+- **Tenant isolation lives outside the network.** No similarity threshold is an access
+  control.
+- **No automatic promotion.** In Noetform, IntelligenceOS owns deployment state,
+  authorization and rollback. NeuralSurgeon supplies candidates, manifests and evidence.
+- **No metric is reported from an unvalidated rater.** An unvalidated metric is `null`
+  plus a status, never zero.
+
+## Milestones
+
+| Milestone | Objective | Exit evidence | Status |
+|---|---|---|---|
+| **P0** | Fix candidate identity, promotion and planner correctness (NS-01…NS-05) | Reproduction on `6f4e202` and regression tests (`CAMPAIGN_IV_PHASE0_REMEDIATION.md`) | implemented; awaiting independent review |
+| **P1** | Trustworthy evaluation (NS-06) | Human-labelled, attested, two-rater, adjudicated set per dimension; inter-human and rater κ lower bound ≥ 0.60 on ≥ 100 held-out items | infrastructure implemented (`raters.py`); **human labelling not started: it needs people** |
+| **P2** | Experimental skill-adaptation pipeline | Campaign IV WS2 on disjoint businesses | proposed (protocol written) |
+| **P3** | Distributed experiments through ComputeMesh | Seeds and shards as independent jobs via `computemesh.cli/v1`; resumable | adapter implemented; **not run against a live coordinator** |
+| **P4** | Forma Recovery Lab | Controlled anomalies; counterfactual recovery vs conventional baselines | proposed |
+| **P5** | Cross-business generalization | WS2 at ≥ 3 businesses × ≥ 3 seeds | proposed |
+| **P6** | Data-policy and isolation controls | AegisQ obligations and Sandbox broker, once their human security reviews pass | proposed; blocked on AegisQ P0a/P0b, G-SEC, G-CRYPTO |
+| Research | Steering, neural memories, weight surgery | Campaign IV WS5 | proposed |
+
+### Suggested effort allocation
+
+| Area | Share |
+|---|---|
+| Skill adaptation (LoRA + retrieval) | 25% |
+| Evaluation and CodeProof integration | 20% |
+| Training diagnosis and recovery | 20% |
+| ComputeMesh distributed experiments | 15% |
+| Registry, privacy, deployment integrity | 10% |
+| Advanced weight surgery and steering | 10% |
+
+## Lifecycle cost
+
+The planner ranks eligible candidates by the cost per accepted task at expected volume N:
+
+```
+C = training + search + evaluation + storage + N·inference + N·(1−q)·correction
+cost_per_accepted = C / (N·q)
+```
+
+Here q is the accepted rate read from signed evidence; the lower confidence bound gives
+the pessimistic cost. Every term must be measured, finite and non-negative. A missing term
+makes the candidate ineligible; it is never treated as zero. Prices are stated assumptions
+in every report.
+
+## Noetform integration
+
+Target architecture. **These connections are not yet operational.**
+
+| Project | Role for Forma | State on 2026-12-20 |
+|---|---|---|
+| IntelligenceOS | Requirements, final deployment authority, Studio | Its NeuralSurgeon adapter ingests training-run diagnostics only (`src/adapters/neuralsurgeon.rs`). Candidate manifests and evidence: **proposed** (`NOETFORM_INTERFACE_NOTES.md`). |
+| ComputeMesh | Experiments, seeds, shards, recovery | Adapter targets `computemesh.cli/v1` (rc/1.3). Failure-artifact collection does not exist upstream; requested. |
+| CodeProof | Scoring, gates, signed decisions, attestations | Promotion uses `check-decision --keyring` and `attest` (0.33+). Tested against a locally built 0.34.0. |
+| AegisQ | Data eligibility, per-part obligations | Not inspected in this phase. Experimental until its human security reviews pass. |
+| Sandbox | Isolated execution, broker | Only through ComputeMesh `--isolation broker` (policy digest bound into the workload id). Sandbox repository not inspected. |
+| Chronos | System-level simulation of recovery and scheduling | Not inspected; proposed. NeuralSurgeon keeps tensor-level replay. |
+| Constellation | Hardware-aware placement | Not inspected; later. No claims of memory pooling or heterogeneous acceleration. |
+
+## Long term
+
+- **Forma Adaptation:** small, privately hosted models doing specialized business tasks,
+  chosen and verified with evidence. This is the nearer commercial opportunity.
+- **Forma Recovery Lab:** diagnose, replay and recover failed training runs through
+  reversible, independently evaluated interventions. This is the larger technical and
+  research opportunity.
+
+Mechanistic methods contribute to both. The company does not depend on any one of them
+working.
