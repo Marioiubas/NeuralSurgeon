@@ -355,14 +355,14 @@ The fp32 references re-run in this batch produced output byte-identical to WS3 o
 
 ### Pre-registered tests
 
-Exact McNemar against WS3's fp32 counterpart, Holm over Q1–Q4:
+Exact McNemar against WS3's fp32 counterpart, Holm over Q1–Q4. Discordant pairs are given as (int8 right only / fp32 right only):
 
 | Test | Comparison | Discordant pairs | p | Holm p | Result |
 |---|---|---|---|---|---|
-| Q1 | 0.5B w8 vs fp32 | 0 / 0 | 1.0 | 1.0 | not distinguished (identical correctness) |
-| Q2 | 0.5B W8A8 vs fp32 | – | 0.039 | 0.15 | not distinguished after correction (149 vs 157) |
+| Q1 | 0.5B w8 vs fp32 | 1 / 1 | 1.0 | 1.0 | not distinguished |
+| Q2 | 0.5B W8A8 vs fp32 | 2 / 10 | 0.039 | 0.15 | not distinguished after correction (149 vs 157) |
 | Q3 | 1.5B w8 vs fp32 | 2 / 0 | 0.50 | 1.0 | not distinguished |
-| Q4 | 1.5B W8A8 vs fp32 | – | 0.63 | 1.0 | not distinguished |
+| Q4 | 1.5B W8A8 vs fp32 | 3 / 1 | 0.63 | 1.0 | not distinguished |
 
 **Secondary results (uncorrected):**
 - bf16 matched fp32 at both sizes and all seeds, with at most 1 item different either
