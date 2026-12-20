@@ -492,3 +492,24 @@ n × per-query).
 
 Scope: one task family, synthetic data, two model sizes, CPU. Timings come from one
 shared container and are noisy, which is why the 15% tie band exists.
+
+### A4.1 — 2026-12-21: WS3 smoke observation and one exploratory variant (before the WS3 run)
+
+A plumbing smoke run used `WS2_SMOKE`: 3 items per test split, with the 0.5B model
+standing in for 1.5B, so no 1.5B test output exists yet. It showed that the registered
+int8 method (dynamic qint8, per-tensor, every `nn.Linear` including `lm_head`) breaks the
+0.5B model: 0/9, and the outputs ignore the prompt.
+
+A diagnostic then ran on two dummy prompts (no WS2 items). Per-channel weight scales with
+`lm_head` left in fp32 restored a one-word factual answer, but still failed a JSON
+instruction.
+
+**What does not change:** the A4 arms, hypotheses E1–E3 and the decision rule. The
+registered int8 arms run as registered.
+
+**Added as exploratory** (outside E1–E3, not eligible for recommendation, reported
+separately): `S-LR-qc-s0` and `L-R-qc`. These use int8 dynamic quantization with
+per-channel weight scales on every `nn.Linear` except `lm_head`, the same cost
+measurements, and the same configuration as the matching A4 arm.
+
+This variant was chosen after seeing the smoke result. It is reported as such.
