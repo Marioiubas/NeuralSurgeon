@@ -631,3 +631,77 @@ time cannot change the outcome. The recommendation is a research finding, not a 
 
 **Not covered:** calibrated methods (GPTQ, AWQ, static activation scales), int4, and
 `torch.compile`d kernels.
+
+### A7 — 2026-12-20: WS5 mechanistic — can a gated memory isolate businesses? (before any WS5 code or output)
+
+**Question.** In Campaign III, gated memory was the only weight-space method that scaled
+to 25 facts: efficacy 1.0 and held-out 0.76. But its τ = 0.7 gate fired on other
+businesses' prompts. With tenant A loaded, only 29% of tenant B's 150 answers stayed
+unchanged, and 34 of them contained a tenant-A value. A stricter τ was never tested.
+
+WS5 asks:
+- whether recalibrating τ with a cross-tenant probe, or changing how the gate measures
+  similarity, isolates tenants without losing the stored facts;
+- how gated memory behaves with all 50 facts loaded.
+
+The results are research-only and cannot be promoted (§4).
+
+**Data and values.**
+- Facts: the Campaign III fact set (`benchmarks/open_models/personalization/2026-12-17-campaign3/data/facts.json`).
+  - 8 calibration facts, split into pseudo-tenants C1 (facts 0–3) and C2 (facts 4–7).
+  - 50 test facts: tenant A = 0–24, tenant B = 25–49.
+- The test split was used in Campaign III, so the τ = 0.7 numbers on it are known. Every
+  WS5 choice below is made on calibration only.
+- Layer 3, as selected in Campaign III.
+- Values: ROME value vectors computed on the base model at layer 3, with Campaign III's
+  optimizer constants.
+  - Tenant A's and the calibration facts' values are loaded from the Campaign III cache,
+    keyed by weights, fact and constants.
+  - Tenant B's 25 values are computed now with the same code.
+- Keys: `Editor.key` at layer 3, as in Campaign III.
+
+**Gate variants:**
+
+| Variant | Fires at a position when |
+|---|---|
+| V0 `cos` | cos(x, kᵢ) ≥ τ for the best-matching entry (the Campaign III gate) |
+| V1 `centered` | cos(x − μ, kᵢ − μ) ≥ τ. μ is the mean key of the 12 `LOCALITY_SUBJECTS` companies (never edited, never in a measured prompt) over the same relation edit prompts. This removes the component that every company name shares in a relation context. |
+| V2 `routed` | V0 at the τ chosen for V0, but only the requesting tenant's entries are loaded (per-tenant banks). Isolation holds by construction; this is the engineering control, not a mechanism. |
+
+**τ selection**, calibration only, separately for V0 and V1:
+- Grid: τ ∈ {0.5, 0.6, 0.7, 0.8, 0.9, 0.95}.
+- Load C1's 4 entries and measure:
+  - efficacy and paraphrase on C1;
+  - C2 unchanged: C2's prompts, first clause compared against the base model;
+  - neighbours unchanged.
+- Repeat with C2 loaded and C1 probed, then average.
+- Score = mean(efficacy, paraphrase) × C-other unchanged × neighbours unchanged.
+- τ must keep the world-fact drop ≤ 5 points.
+- Ties go to the larger τ.
+
+**Test measurements** (Campaign III `Probe`, 12 generated tokens):
+- N = 25, tenant A loaded: tenant-A efficacy, paraphrase and held-out; tenant B's 150
+  prompts unchanged and leaks; neighbours unchanged; world; perplexity change.
+- N = 50, A and B loaded: efficacy, paraphrase and held-out over 50 facts, plus
+  **confusion**: the share of the 300 fact prompts whose answer contains another loaded
+  fact's target but not its own.
+- Every variant also runs at τ = 0.7 for comparison with Campaign III.
+
+**Confirmatory tests.** Exact two-sided McNemar on the 150 paired tenant-B prompts
+(unchanged yes/no), N = 25, A loaded. Holm over the two:
+- W1: V0 at its calibrated τ vs V0 at τ = 0.7 (does cross-tenant calibration alone help?);
+- W2: V1 at its calibrated τ vs V0 at its calibrated τ (does centering help beyond
+  recalibration?).
+
+**Claim rule, fixed now.** "The gate isolates tenants" is claimed for a variant only if,
+at N = 25 with A loaded, all of these hold:
+- tenant B unchanged ≥ 0.95;
+- tenant B leaks = 0;
+- tenant A held-out ≥ 0.70 (Campaign III's value at τ 0.7 was 0.76);
+- world drop ≤ 5 points.
+
+Otherwise the report states that the gate does not isolate. V2 is reported separately as
+isolation by routing.
+
+**Cost:** about 50 min of CPU for the 25 tenant-B value optimizations, plus generation.
+It runs after WS3b, so the WS3b timings are not disturbed.
