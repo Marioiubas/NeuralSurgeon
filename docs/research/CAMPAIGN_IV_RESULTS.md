@@ -3,7 +3,7 @@
 This record is updated as workstreams run. Every entry gives a status label, as defined in
 `NEURALSURGEON_MASTER_ROADMAP.md`. **Nothing here is independently accepted.**
 
-Last update: 2026-12-21 (WS2 and WS2b executed).
+Last update: WS5 executed (2026-12-20).
 
 ## Executed
 
@@ -16,6 +16,7 @@ Last update: 2026-12-21 (WS2 and WS2b executed).
 | WS3b int8 follow-up (A6) | `experiments/campaign4/ws3b/eff_b.py`, 14 arms × 180 items | torchao int8 weight-only and per-token W8A8 were not distinguished from fp32 (Q1–Q4). bf16 matched fp32 and was 2.4–3.1× faster. The WS3 int8 failure is specific to `torch.ao`. The A4 rule recommends 1.5B bf16; that outcome depends on the reference arm. | `benchmarks/open_models/campaign4/ws3b/` |
 | WS4 Recovery Lab (A3) | `experiments/campaign4/ws4/lab.py`, 130 test runs on seeds 0–9 | Surgery recovered lr_spike and dead_layer 10/10 with no recomputation. Clipping failed on input_scale (0/10), where rollback won. The lower loss of surgery than rollback reflects an overfitting baseline, not better recovery. | `benchmarks/open_models/campaign4/ws4/` |
 | WS4b Recovery Lab follow-up (A5) | `experiments/campaign4/ws4b/lab_b.py`, 160 runs on seeds 10–19 | Dead layer: `reinit_dead` recovered 10/10, beating removal alone (Holm p = 0.012). lr_spike: surgery equals removing the fault (8/10); the WS4 claim does not replicate. input_scale: surgery 4/10, while a plain lr cut reached 9/10. Rollback recovered 10/10 everywhere at 105 steps. | `benchmarks/open_models/campaign4/ws4b/` |
+| WS5 gated-memory isolation (A7) | `experiments/campaign4/ws5/gate5.py`: 5 test conditions, τ calibrated on pseudo-tenants | **No gate isolates tenants.** Calibrated τ (W1) and centering (W2) both significantly raised tenant-B unchanged answers (0.29 → 0.42 → 0.71), but none came close to 0.95, and leaks stayed at 16 or more. Only per-tenant routing (V2) isolates: 1.00 unchanged, 0 leaks. | `benchmarks/open_models/campaign4/ws5/` |
 
 ### Phase 0 reproduction detail
 
@@ -669,13 +670,130 @@ It takes about 12 minutes on CPU, single-threaded.
   same corrupt shard.
 - Scope: one small MLP, synthetic data, injected faults, CPU, 10 seeds.
 
+## WS5 — gated memory: can one gate isolate businesses? (executed, Qwen2.5-0.5B, CPU)
+
+| | |
+|---|---|
+| Status | **Executed; research-only, not promotable.** Pre-registered in A7 (`965f485`). Code and analysis were frozen in `f95f222` before any test output. A leak-count fix followed in `643f8b0` (see Disclosures). |
+| Raw outputs | `benchmarks/open_models/campaign4/ws5/gate5.json` (sha256 `dc31ca5b…7d001`) and `run.log`. The superseded run 1 is `gate5_run1_leakcount_bug.json`. |
+| Analysis | `benchmarks/open_models/campaign4/ws5/analysis.json` (sha256 `bdc78e84…ce644a`) |
+| Model | Qwen2.5-0.5B-Instruct `7ae5576`, layer 3, ROME values. Base weights were verified untouched after the run (`weights_untouched: true`). |
+
+### τ selection on calibration pseudo-tenants (4 facts each)
+
+| τ | V0 score | V0 other-tenant unchanged | V1 score | V1 other-tenant unchanged |
+|---|---|---|---|---|
+| 0.5 | 0.631 | 0.812 | 0.631 | 0.812 |
+| 0.6 | 0.631 | 0.812 | 0.647 | 0.833 |
+| 0.7 | 0.647 | 0.833 | 0.760 | 0.979 |
+| **0.8** | **0.777** | 1.000 | **0.777** | 1.000 |
+| 0.9 | 0.757 | 1.000 | 0.738 | 1.000 |
+| 0.95 | 0.577 | 1.000 | 0.557 | 1.000 |
+
+Both variants selected τ = 0.8. On calibration, τ = 0.8 kept every other-tenant answer
+unchanged, with world drop 0 throughout.
+
+### Test results (tenant A = 25 facts loaded; tenant B's 150 prompts probed)
+
+| Condition | A efficacy | A held-out | **B unchanged** | **B leaks** | Neighbours unchanged | World drop | N = 50: efficacy / held-out / confusion |
+|---|---|---|---|---|---|---|---|
+| V0 cos @ 0.7 (Campaign III gate) | 1.00 | 0.76 | 0.293 | 34 | 0.64 | 0 | 0.96 / 0.65 / 3 of 300 |
+| V0 cos @ 0.8 (calibrated) | 1.00 | 0.76 | 0.420 | 31 | 0.64 | 0 | 0.96 / 0.64 / 3 of 300 |
+| V1 centered @ 0.7 | 1.00 | 0.76 | 0.347 | 33 | 0.64 | 0 | 0.96 / 0.65 / 3 of 300 |
+| V1 centered @ 0.8 (calibrated) | 1.00 | 0.76 | **0.707** | 16 | 0.77 | 0 | 0.96 / 0.63 / 3 of 300 |
+| V2 routed @ 0.8 (control) | 1.00 | 0.76 | 1.000 | 0 | 0.64 | 0 | 0.96 / 0.64 / 3 of 300 |
+
+Held-out 0.76 at N = 25 has a Wilson 95% interval of 0.63–0.86.
+
+### Pre-registered tests
+
+Exact McNemar on the 150 paired tenant-B prompts, Holm over 2:
+
+| Test | Comparison | Discordant (a only / b only) | Holm p | Result |
+|---|---|---|---|---|
+| W1 | V0@0.8 vs V0@0.7 | 19 / 0 | 3.8e-6 | Recalibration helps: 0.293 → 0.420 |
+| W2 | V1@0.8 vs V0@0.8 | 43 / 0 | 4.5e-13 | Centering helps beyond recalibration: 0.420 → 0.707 |
+
+### Claim under the A7 rule
+
+**No gate variant isolates tenants.** None of V0 or V1, at either τ, meets B unchanged
+≥ 0.95 or B leaks = 0. The best, V1@0.8, still changed 44 of tenant B's 150 answers, and
+16 of them contained a tenant-A value. The tenant-A held-out and world-drop criteria held
+everywhere.
+
+Only V2 isolates, and it does so **by routing, not by the gate**: when only the
+requesting tenant's entries are loaded, no other tenant can trigger them. This is the
+engineering answer, and it means per-tenant memory banks, not one shared gated memory.
+
+Both improvements are real and significant. Neither comes close to the bar.
+
+### Exploratory observations (not pre-registered, uncorrected)
+
+- **Calibration did not transfer to test.** At τ = 0.8, the other-tenant unchanged rate
+  was 1.000 on 4-entry calibration banks but 0.420 (V0) and 0.707 (V1) on the 25-entry
+  test bank.
+  - A plausible reason: a prompt is gated by its best match over all entries, so the
+    chance that some entry crosses τ grows with bank size.
+  - This was not tested. Testing it needs calibration banks of the deployment size.
+  - As it stands, small-bank calibration over-states isolation.
+- **Confusion within one bank was low and identical across variants**: 3 of 300 at N = 50.
+  The gate rarely retrieved the wrong loaded fact for a stored fact's prompt. The failure
+  is in firing on prompts for which no fact was stored.
+- **Held-out fell from 0.76 at N = 25 to 0.63–0.65 at N = 50** in every variant.
+  Efficacy fell from 1.00 to 0.96.
+  - This is not a paired comparison: the N = 50 set includes tenant B's facts.
+  - Whether this is a capacity effect or tenant B's facts being harder is not separated.
+- The neighbour-unchanged rate is 0.64 at N = 25 in every variant except V1@0.8 (0.77).
+  So even at the best setting, a quarter of the unrelated-company answers changed.
+
+### What this changes
+
+- The Campaign III conclusion — that gated memory scales to 25 facts but leaks across
+  businesses — stands, and is now measured against two stronger gates.
+- The reviewer's "gated 34 of 150" leakage count is **reproduced** (V0@0.7, 34).
+- For a multi-business product, a shared gated weight memory is not a safe design on
+  this evidence. Per-tenant routing gives isolation by construction. It needs a tenant
+  identity at inference, which retrieval-based methods need anyway.
+
+### Reproduction
+
+```bash
+python experiments/campaign4/ws5/gate5.py benchmarks/open_models/campaign4/ws5
+```
+
+```bash
+python experiments/campaign4/ws5/analyze5.py benchmarks/open_models/campaign4/ws5/gate5.json benchmarks/open_models/campaign4/ws5/analysis.json
+```
+
+About 31 minutes on 4 CPU threads with the Campaign III value cache present. Without the
+cache, the 25 tenant-B value optimizations add about 50 minutes (A7 estimate).
+
+### Disclosures
+
+- **Leak-count bug and re-run.**
+  - Run 1 counted tenant-B leaks against raw, un-normalized targets, so it undercounted
+    them: 15 at V0@0.7, against Campaign III's 34.
+  - The fix (`643f8b0`) normalizes targets the way Campaign III does. It changed only the
+    leak count. Selection, unchanged rates, efficacy, held-out and confusion were
+    identical in both runs.
+  - Run 1's test outputs were seen before the fix. The design, the selection, the tests
+    and the claim rule were not changed.
+  - Run 1 is kept as `gate5_run1_leakcount_bug.json`.
+- **Test split reuse.** Campaign III had already reported the τ = 0.7 V0 numbers on this
+  test split (A7 states this). The test split was not used for selection.
+- A smoke run before the freeze used calibration facts only.
+- Scope:
+  - one 0.5B model, one layer;
+  - 25 synthetic facts per tenant, with two tenants;
+  - greedy decoding with 12 tokens;
+  - CPU only.
+
 ## Not yet executed
 
 | Item | Status | Blocker |
 |---|---|---|
 | Phase 1 rater validation | infrastructure implemented | **Needs human labellers.** Two independent people per item, an adjudicator, and attestation keys. No agent may write these labels. |
 | WS3 follow-up: a 1.5B adapter, calibrated int4/int8, compiled kernels, a fixed-reference decision rule | proposed | Needs an amendment |
-| WS5 gated-memory isolation | **registered (A7), running** | — |
 | ComputeMesh distributed runs | adapter implemented | No live coordinator available to this session |
 | Integration with other Noetform projects | proposed (`NOETFORM_INTERFACE_NOTES.md`) | Owners of those projects |
 
@@ -685,7 +803,7 @@ It takes about 12 minutes on CPU, single-threaded.
 |---|---|
 | All 300 Campaign III extraction predictions re-scored, with matching counts | Reported by the reviewer; **not re-run here** |
 | Wilson interval of about 94–100% for the extraction winner | Consistent with 60/60 at 95% confidence (Wilson lower bound ≈ 0.94); not otherwise re-checked |
-| Leakage counts ROME 17, MEMIT 4, gated 34 of 150 | **Not verified** |
+| Leakage counts ROME 17, MEMIT 4, gated 34 of 150 | Gated 34: **reproduced** in WS5 (V0@0.7). ROME 17 and MEMIT 4: not verified. |
 | All 22 test SKUs also appear in training | **Verified**; see the data audit above |
 
 ## Cost measurements
