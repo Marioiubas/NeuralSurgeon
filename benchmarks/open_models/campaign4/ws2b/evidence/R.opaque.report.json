@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "tool_version": "0.34.0",
+  "generated_at": "2026-12-20T07:30:58.955876987Z",
+  "subject": {
+    "kind": "model",
+    "name": "R",
+    "digest": "sha256:202f2a31c53ff187182dce08463aa20ab6526807ba775f63f4a62836e66fbe7e"
+  },
+  "verdict": "fail",
+  "checks": [
+    {
+      "id": "model.json_match",
+      "title": "R json_match on ws2b-opaque",
+      "kind": "statistical",
+      "verdict": "fail",
+      "measurements": {
+        "errors": 0.0,
+        "n": 120.0,
+        "score": 0.44166666666666665,
+        "successes": 53.0,
+        "threshold_min_samples": 30.0,
+        "threshold_min_score": 0.9
+      },
+      "attributes": {
+        "dataset_path": "benchmarks/open_models/campaign4/ws2b/evidence/R.opaque.dataset.jsonl",
+        "higher_is_better": "true",
+        "split": "heldout",
+        "task": "ws2b-opaque"
+      },
+      "estimate": {
+        "metric": "json_match",
+        "value": 0.44166666666666665,
+        "lower": 0.355997466929838,
+        "upper": 0.5309547691579981,
+        "confidence": 0.95,
+        "n": 120,
+        "trials": 1,
+        "method": "wilson",
+        "dataset_digest": "sha256:903c2c72e75011158eccdd13b8f5498cd8fb5c74ce9d7cd920a36e02551900c4"
+      },
+      "evidence": [
+        "benchmarks/open_models/campaign4/ws2b/evidence/R.opaque.dataset.jsonl",
+        "benchmarks/open_models/campaign4/ws2b/evidence/R.opaque.pred.jsonl"
+      ],
+      "reasons": [
+        "json_match 0.442 [0.356, 0.531] at 95% vs ≥ 0.9 with n=120 (min 30)"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "kind": "dataset",
+      "path": "benchmarks/open_models/campaign4/ws2b/evidence/R.opaque.dataset.jsonl",
+      "digest": "sha256:903c2c72e75011158eccdd13b8f5498cd8fb5c74ce9d7cd920a36e02551900c4"
+    },
+    {
+      "kind": "predictions",
+      "path": "benchmarks/open_models/campaign4/ws2b/evidence/R.opaque.pred.jsonl",
+      "digest": "sha256:e2b767e8695b71e362ee2a83284d061241a5000fa62b11c8f3d4a1cbcb039a6f"
+    }
+  ],
+  "limitations": [
+    "json_match is measured on 120 item(s) of this dataset; it does not show behaviour on inputs outside it"
+  ]
+}

@@ -3,7 +3,7 @@
 This record is updated as workstreams run. Every entry gives a status label, as defined in
 `NEURALSURGEON_MASTER_ROADMAP.md`. **Nothing here is independently accepted.**
 
-Last update: 2026-12-21 (WS2 executed).
+Last update: 2026-12-21 (WS2 and WS2b executed).
 
 ## Executed
 
@@ -140,6 +140,94 @@ CODEPROOF_BIN=/path/to/codeproof python experiments/campaign4/ws2/analyze.py ben
 - A container restart interrupted LoRA + retrieval seed 1. Its partial run was discarded
   and the arm was re-run from scratch.
 - One model size (0.5B), one task family, and synthetic data only.
+
+## WS2b — confirmatory test of the unseen-business gain (executed)
+
+| | |
+|---|---|
+| Status | **Executed.** Pre-registered in amendment A2 (`16db7d7`). Code, data and analysis were frozen before the full run (`be5e01c`). |
+| Design | Three new businesses (D, E, F) × 40 e-mails, each scored under **semantic** and **opaque** (`f1`–`f4`) field names. The three WS2 LoRA + retrieval adapters were reused unchanged and verified against their identity digests before loading. Inference only. |
+| Outputs | `benchmarks/open_models/campaign4/ws2b/raw/`, `analysis.json`, `evidence/`: 12 CodeProof `--scorer json` reports, all equal to the Python scores |
+
+### Primary metric: all-fields exact match, n = 120 per variant
+
+| Arm | Semantic keys | Opaque keys |
+|---|---|---|
+| R: retrieval, base model | 60 (0.50, [0.41, 0.59]) | 53 (0.44, [0.36, 0.53]) |
+| R+I: R + fixed instruction | 55 (0.46, [0.37, 0.55]) | 53 (0.44, [0.36, 0.53]) |
+| L+R: adapters s0 / s1 / s2 | **82 / 85 / 79** (0.66–0.71) | 58 / 58 / 59 (0.48–0.49) |
+| deterministic parser (reference) | **120** (1.00, [0.97, 1.00]) | **120** |
+
+Retrieval recall@3 is 0.95.
+
+### Pre-registered tests
+
+Each test uses an exact McNemar test per seed. The p-value is the maximum over seeds
+(intersection–union), with Holm correction over G1–G3.
+
+| Hypothesis | Discordant pairs per seed (L+R only / other only) | p (IUT) | p (Holm) | Result |
+|---|---|---|---|---|
+| G1: L+R ≠ R, semantic | 22/0, 25/0, 19/0 | 4×10⁻⁶ | 8×10⁻⁶ | **significant**; L+R better on every seed |
+| G2: L+R ≠ R, opaque | 19/14, 18/13, 17/11 | 0.49 | 0.49 | **not significant** |
+| G3: L+R ≠ R+I, semantic | 27/0, 30/0, 24/0 | < 10⁻⁷ | 4×10⁻⁷ | **significant**; L+R better on every seed |
+
+**Pre-registered interpretation:**
+- G1 is significant and G2 is not: **"the gain may depend on field-name semantics."**
+- G3 is significant in favour of L+R: **"the adapter beat the fixed instruction prompt that
+  was tried."** This is no claim that no prompt could match it.
+
+Scope: this synthetic extraction task and Qwen2.5-0.5B only.
+
+### What the per-field breakdown shows (secondary, descriptive)
+
+**The WS2 exploratory mechanism did not recur.** On C, the base model put product names
+into `product_code`. On D–F it almost never does: R gets the code field right on 113/120
+(semantic) and 112/120 (opaque), with 0 product names in the code field.
+
+**The semantic-key gain comes from the action field.** The adapter is better at mapping the
+e-mail's verb to the business's label words: 0.70–0.75 vs 0.54 for R. Its code-field
+accuracy is about the same as R's (0.94–0.95 vs 0.94).
+
+| Field | R semantic | L+R semantic | R opaque | L+R opaque |
+|---|---|---|---|---|
+| sku (code) | 0.94 | 0.94–0.95 | 0.93 | **0.83–0.86** |
+| action (label word) | 0.54 | **0.70–0.75** | 0.47 | 0.59 |
+| order, quantity | ≥ 0.99 | ≥ 0.99 | ≥ 0.99 | ≥ 0.98 |
+
+**With opaque keys, the adapter gets worse on the code field.** It writes a code that was not
+retrieved in 12–16 of 120 items, against 2 for R. This cancels most of its action-field gain.
+
+**Action labels are the main difficulty for every model arm.** The business-specific label
+words (`replacement`, `switch`, `buy-again`, …) are often confused, for example
+`replacement` → `send-back` for D.
+
+**The fixed instruction did not help R** (secondary): 55 vs 60 on semantic keys (p = 0.23),
+53 vs 53 on opaque keys.
+
+**The deterministic parser is 240/240.** None of the new templates contains a number word
+outside the quantity, which was its WS2 failure mode. On this task family, the hand-written
+parser beats every model arm. That needs a per-business specification, which every arm
+received anyway.
+
+### Combined reading of WS2 and WS2b
+
+- **LoRA + retrieval improved extraction for businesses it was not trained on** in both
+  WS2 (business C) and WS2b (D–F, semantic keys). The improvement is in different fields in
+  the two runs: codes in WS2, labels in WS2b.
+- **The improvement did not survive opaque field names.** The most defensible description
+  is that the adapter learned to use *meaningful schema wording* better, not a general,
+  schema-independent extraction skill.
+- **It is not a reason to choose LoRA for this task.** A deterministic parser was perfect on
+  WS2b and on 2 of 3 WS2 test templates.
+- **The pre-registered WS2 skill-transfer claim (H1, unseen SKUs) is still not
+  demonstrated.**
+
+### Disclosures
+
+- A 3-item smoke run of the plumbing showed outcomes before the freeze. On opaque keys,
+  L+R was 0/3 and R was 1/3. Nothing was changed after it.
+- Business C's results and templates were examined before A2. They are excluded from WS2b.
+- One model size, one task family, synthetic data, local CPU.
 
 ## Not yet executed
 
