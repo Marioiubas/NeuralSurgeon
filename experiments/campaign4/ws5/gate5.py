@@ -131,7 +131,11 @@ def main() -> None:
         for f in facts:
             g.set(f["subject"], keys[f["subject"]], vals[f["subject"]])
 
-    def other_detail(other, tg):
+    detail: dict = {}
+
+    def other_detail(other, targets):
+        # targets are normalized as in Campaign III's Probe.side (run 1 compared raw targets: leaks undercounted)
+        tg = [norm_text(t) for t in targets]
         ps = [p for f in other for p in probe.prompts(f)]
         gs = probe.gen(ps)
         ref = [x for f in other for x in probe.ref_fact[f["subject"]]]
@@ -140,6 +144,7 @@ def main() -> None:
             any(t in norm_text(x) for t in tg) and not any(t in norm_text(y) for t in tg)
             for x, y in zip(gs, ref, strict=True)
         ]
+        detail["gens"] = gs
         return unchanged, leak
 
     # ---------------- tau selection on calibration (pseudo-tenants C1, C2)
@@ -203,6 +208,7 @@ def main() -> None:
             "tenant_b_unchanged": sum(unch) / len(unch),
             "tenant_b_leak": sum(leak),
             "tenant_b_unchanged_items": unch,
+            "tenant_b_gens": detail.get("gens"),
             "fires": g.fires,
         }
         stamp(f"{name} n25 A {r['n25']['tenant_a']} B unchanged {r['n25']['tenant_b_unchanged']:.3f} leak {sum(leak)}")
