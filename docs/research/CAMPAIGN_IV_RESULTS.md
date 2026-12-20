@@ -12,6 +12,7 @@ Last update: 2026-12-21 (WS2 and WS2b executed).
 | Phase 0 reproduction | `experiments/campaign4/phase0/repro_findings_6f4e202.py` against the code at `6f4e202` | All five findings NS-01…NS-05 reproduced on the old code (see the table below). | `benchmarks/open_models/campaign4/phase0/repro_6f4e202.json` |
 | Phase 0/1 regression suite | `pytest` on the full repository with `CODEPROOF_BIN` set to a local CodeProof 0.34.0 build | 276 passed, 4 skipped (lightning and MPS, environment-only). This is an implementer self-test, not independent evidence. | CI log on push |
 | Data audit of Campaign III extraction | Re-reading `experiments/personalization/campaign3/data.py` splits | 24-SKU catalog; training uses all 24; the test split uses 22, all of them in training; 0 test e-mails byte-identical to training. **The Campaign III 60/60 extraction result does not separate skill from catalog memorization.** | This file; `CAMPAIGN_IV_PROTOCOL.md` §3.1 |
+| WS4 Recovery Lab (A3) | `experiments/campaign4/ws4/lab.py`, 130 test runs on seeds 0–9 | Surgery recovered lr_spike and dead_layer 10/10 with no recomputation. Clipping failed on input_scale (0/10), where rollback won. The lower loss of surgery than rollback reflects an overfitting baseline, not better recovery. | `benchmarks/open_models/campaign4/ws4/` |
 
 ### Phase 0 reproduction detail
 
@@ -229,12 +230,150 @@ received anyway.
 - Business C's results and templates were examined before A2. They are excluded from WS2b.
 - One model size, one task family, synthetic data, local CPU.
 
+## WS4 — Forma Recovery Lab, first controlled study (executed, CPU)
+
+Design: amendment A3, written before any WS4 code or output existed. Code frozen in
+`54f4ae4` and calibration committed in `d0db744`, both before the test seeds ran.
+
+Setup:
+- A 32→128→128→128→4 ReLU MLP on a synthetic teacher task, T = 1,500 steps.
+- Faults injected at step 400; the response is applied at step 405.
+- Test seeds 0–9: 13 runs per seed (clean, plus 3 faults × 4 responses), 130 runs in all.
+- Every run is recorded with `neuralsurgeon.inspect`. Surgery goes through `Surgeon.apply`.
+
+**Calibrated magnitudes** (A3 rule, seeds 100–102): lr ×30, inputs ×50, bias −10.
+The smaller grid values (lr ×10, inputs ×10, bias −2 and −5) left the final loss within
+10% of clean on all three calibration seeds.
+
+### Results, n = 10 seeds per cell
+
+Clean run: mean final validation loss 0.569, accuracy 0.807. L is the mean final
+validation loss over finite runs; "non-finite" counts runs that ended with NaN or Inf.
+
+| Fault | Response | L | Non-finite | Recovered | Accuracy | Extra steps |
+|---|---|---|---|---|---|---|
+| lr_spike ×30 | none | 1.229 | 4 | 0/10 | 0.413 | 0 |
+| | rollback | 0.569 | 0 | 10/10 | 0.807 | 105 |
+| | lr_cut | 0.503 | 0 | 10/10 | 0.811 | 0 |
+| | **surgery** (`lr` → 0.05) | 0.492 | 0 | **10/10** | 0.813 | 0 |
+| input_scale ×50 | none | 1.237 | 7 | 0/10 | 0.414 | 0 |
+| | rollback | 0.569 | 0 | **10/10** | 0.807 | 105 |
+| | lr_cut | 0.904 | 2 | 3/10 | 0.593 | 0 |
+| | **surgery** (`clip` 1.0) | 1.172 | 0 | **0/10** | 0.455 | 0 |
+| dead_layer −10 | none | 1.092 | 0 | 0/10 | 0.504 | 0 |
+| | rollback | 0.569 | 0 | 10/10 | 0.807 | 105 |
+| | lr_cut | 1.167 | 0 | 0/10 | 0.459 | 0 |
+| | **surgery** (`reinit_dead`) | 0.533 | 0 | **10/10** | 0.809 | 0 |
+
+A loss of about 1.236 is the loss of always predicting the class prior: the network has
+collapsed (its ReLUs are dead).
+
+### Pre-registered tests
+
+Exact two-sided Wilcoxon signed-rank test on surgery − rollback, n = 10, Holm over
+K1–K3.
+
+| Test | Fault | W+ | p | Holm p | Result | A3 claim rule |
+|---|---|---|---|---|---|---|
+| K1 | lr_spike | 0 | 0.002 | 0.006 | significant; surgery has the lower L on all 10 seeds | **met** |
+| K2 | input_scale | 55 | 0.002 | 0.006 | significant; **rollback** has the lower L on all 10 seeds | not met |
+| K3 | dead_layer | 0 | 0.002 | 0.006 | significant; surgery has the lower L on all 10 seeds | **met** |
+
+Under the rule fixed in A3, the statement "surgery recovers as well as rollback, without
+recomputation" holds for **lr_spike and dead_layer** and **not for input_scale**. This is
+not a test of equivalence.
+
+### What the lower loss for surgery does and does not mean
+
+**It does not mean surgery recovers better than rollback.** Two facts limit what the
+comparison can show:
+
+1. **Rollback reproduces the clean run exactly.** Its final loss equals the clean run's
+   on all 30 rollback runs. The batch order is fixed and the fault is removed after the
+   rollback, so this is expected: rollback is the "perfect recovery" reference here.
+2. **The clean run overfits.** On seed 0, validation loss rises from 0.438 at step 250 to
+   0.547 at step 1,500, while accuracy stays near 0.81. Surgery ends below the clean
+   run's loss on 10/10 seeds for lr_spike and dead_layer, and lr_cut does too on 9/10
+   lr_spike seeds.
+
+So a lower final loss than rollback is very likely a regularizing side effect of the
+disruption, not better recovery. Final validation loss was the pre-registered metric, and
+on this task it does not separate "recovered" from "recovered and regularized". Accuracy
+differences between surgery and rollback are small (0.813 vs 0.807 and 0.809 vs 0.807).
+
+**What the data do support:**
+- On lr_spike and dead_layer, the mapped surgery brought the run back to at least the
+  clean run's loss on 10/10 seeds, with no recomputed steps.
+- On input_scale, the mapped surgery (gradient clipping) **failed**: 0/10 runs recovered.
+  Clipping prevented non-finite losses (0 runs vs 7 without a response), but the network
+  had already collapsed during steps 400–404, before the response. Clipping cannot
+  restore dead units. This is a negative result for the chosen fault→operation mapping,
+  not for surgery in general. A3 fixed the mapping in advance, so no other operation was
+  tried.
+- lr_cut is a cheap alternative with no relation to NeuralSurgeon. It matched surgery on
+  lr_spike (p = 0.63, uncorrected) and failed on dead_layer (0/10).
+
+### Secondary results (uncorrected)
+
+- **Surgery vs none:** lower L on every fault. p = 0.002, 0.008 and 0.002 for lr_spike,
+  input_scale and dead_layer.
+- **Surgery vs lr_cut:**
+  - lr_spike: not distinguished (p = 0.63).
+  - input_scale: not distinguished (p = 1.0). Both mostly failed.
+  - dead_layer: surgery lower (p = 0.002).
+- **Rollback compute:** 105 recomputed steps per rollback (steps 300–404), 7% of T.
+  Mean wall time per run was 4.28–4.33 s for rollback and 3.92–4.20 s for surgery,
+  single-threaded. The timing differences are within run-to-run noise and are not a
+  measured cost advantage.
+- **Detection:** `neuralsurgeon.analyze` on each no-response run produced a finding at
+  step 400 on 10/10 seeds for every fault, with latency 0. The detector matched the fault
+  each time: `lr_jump`, `exploding_gradients` and `dead_units`. Caveats:
+  - this is post-hoc analysis of a finished run, not online detection;
+  - `lr_jump` observes the learning-rate change the lab injected itself, so its success
+    is close to trivial;
+  - injected faults are cleaner than natural ones.
+
+### Reproduction
+
+```bash
+cd experiments/campaign4/ws4
+```
+
+```bash
+python lab.py calibrate ../../../benchmarks/open_models/campaign4/ws4
+```
+
+```bash
+python lab.py test ../../../benchmarks/open_models/campaign4/ws4
+```
+
+```bash
+python analyze.py ../../../benchmarks/open_models/campaign4/ws4
+```
+
+Calibration takes about 2 minutes and the test seeds about 10 minutes, on CPU. The raw
+per-run JSON is in `benchmarks/open_models/campaign4/ws4/raw/`, with curves, cost and
+surgery results. Recorder run directories (`runs/`) are gitignored.
+
+### Disclosures
+
+- A smoke run on calibration seed 100 was seen before the freeze. It used magnitudes
+  that later turned out to equal the chosen m₁ and m₂. Nothing was changed after it.
+- The "rollback = clean" identity and the overfitting baseline are properties of the A3
+  design. They are reported here, not corrected retroactively. A follow-up should use a
+  metric that does not reward regularization (for example best-so-far validation loss,
+  or distance to the clean run's curve). It also needs a pre-registered fault→operation
+  mapping for corrupted-data faults that acts before the damage spreads.
+- Scope: one small MLP, synthetic data, injected faults, CPU, 10 seeds. Nothing is
+  claimed about large models or natural training failures.
+
 ## Not yet executed
 
 | Item | Status | Blocker |
 |---|---|---|
 | Phase 1 rater validation | infrastructure implemented | **Needs human labellers.** Two independent people per item, an adjudicator, and attestation keys. No agent may write these labels. |
-| WS3 efficiency, WS4 Recovery Lab, WS5 mechanistic | proposed | Each needs a protocol amendment before it runs |
+| WS3 efficiency, WS5 mechanistic | proposed | Each needs a protocol amendment before it runs |
+| WS4 follow-up: a non-regularization metric and a data-fault mapping | proposed | Needs a new amendment |
 | ComputeMesh distributed runs | adapter implemented | No live coordinator available to this session |
 | Integration with other Noetform projects | proposed (`NOETFORM_INTERFACE_NOTES.md`) | Owners of those projects |
 
@@ -249,4 +388,4 @@ received anyway.
 
 ## Cost measurements
 
-None yet for Campaign IV. Cost fields stay `null` until they are measured.
+WS4: rollback recomputes 105 steps (7% of T) per recovery. Wall time per 1,500-step run is about 4 s, single-threaded CPU, for every arm (see WS4). WS2 and WS2b costs are in their own sections. Other cost fields stay `null` until they are measured.
