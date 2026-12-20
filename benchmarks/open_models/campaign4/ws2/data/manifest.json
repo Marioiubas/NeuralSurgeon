@@ -1,0 +1,51 @@
+{
+ "synthetic": true,
+ "generator": "experiments/campaign4/ws2/data.py",
+ "files": {
+  "businesses": "sha256:3769b36107cb6cff635796641e9697a59e0cc4962233e172f9d79451df5fbd92",
+  "catalogs": "sha256:0ee4b272ec20119231fa778f6a0ecf2e874186077c95632dd7a83e643c10ea89",
+  "train": "sha256:c0e6a2fd5b36401bc23cd40608f9df6ea9eb5bda18f258d9b00a092a7053cb99",
+  "calibrate": "sha256:c3ac79f32e9a47a0e5f1e853ae55647c83735e761c77217294b561f5fa302400",
+  "test_seen": "sha256:8838befa8c21a9227fbf5fae66c9e72a5124d40737a4752de6a941b27a250fec",
+  "test_unseen_sku": "sha256:7b7b8cdc87c0d070db4ac6481f639340e3725a38a65dda3049262b290011b88c",
+  "test_unseen_biz": "sha256:f19acaff00788fdd330b1e479f4acedd88d89376ade248a5039e882760331b96",
+  "probes": "sha256:62dbcddbf04d983b546c585a592a99e98bdec4cec0cc6622545f2add09b5279f"
+ },
+ "counts": {
+  "businesses": 3,
+  "catalogs": 3,
+  "train": 144,
+  "calibrate": 48,
+  "test_seen": 60,
+  "test_unseen_sku": 60,
+  "test_unseen_biz": 60,
+  "probes": 30
+ },
+ "sku_overlap": {
+  "train": {
+   "skus": 48,
+   "in_train": 48,
+   "sku_set_sha256": "4d6208c2bcc5c299a62254e77f914d26a5bd71f5162cb6c9b9f3170567f9430c"
+  },
+  "calibrate": {
+   "skus": 48,
+   "in_train": 48,
+   "sku_set_sha256": "4d6208c2bcc5c299a62254e77f914d26a5bd71f5162cb6c9b9f3170567f9430c"
+  },
+  "test_seen": {
+   "skus": 30,
+   "in_train": 30,
+   "sku_set_sha256": "298aea70c415374c64c5723e9aed2652ecb571e591eb2597e578a387d02315d2"
+  },
+  "test_unseen_sku": {
+   "skus": 24,
+   "in_train": 0,
+   "sku_set_sha256": "e56d54e3b44dfc4c4c4d393edd6346644f49c3e188437202174a95c9674f7a43"
+  },
+  "test_unseen_biz": {
+   "skus": 36,
+   "in_train": 0,
+   "sku_set_sha256": "c2786e99cc7bb4bf715bc8c8901aee99a766d4260f1db6665725658780427948"
+  }
+ }
+}
