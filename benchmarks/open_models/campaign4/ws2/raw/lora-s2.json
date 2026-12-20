@@ -1,0 +1,1590 @@
+{
+ "arm": "lora-s2",
+ "items": [
+  {
+   "id": "ts-A-0",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-59339\", \"sku\": \"HOS-6078\", \"quantity\": 9, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-59339\",\"quantity\":9,\"sku\":\"HOS-6078\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-1",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-92572\", \"sku\": \"HOS-6084\", \"quantity\": 5, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-92572\",\"quantity\":5,\"sku\":\"HOS-6084\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-2",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-73429\", \"sku\": \"HOS-6084\", \"quantity\": 5, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-73429\",\"quantity\":5,\"sku\":\"HOS-6084\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-3",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-35042\", \"sku\": \"HOS-6987\", \"quantity\": 3, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-35042\",\"quantity\":3,\"sku\":\"HOS-6987\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-4",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-44001\", \"sku\": \"HOS-6987\", \"quantity\": 9, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-44001\",\"quantity\":9,\"sku\":\"HOS-6987\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-5",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-32013\", \"sku\": \"HOS-6789\", \"quantity\": 9, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-32013\",\"quantity\":9,\"sku\":\"HOS-6789\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-6",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-27177\", \"sku\": \"HOS-6089\", \"quantity\": 4, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-27177\",\"quantity\":4,\"sku\":\"HOS-6089\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-7",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-29888\", \"sku\": \"HOS-6074\", \"quantity\": 8, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-29888\",\"quantity\":8,\"sku\":\"HOS-6074\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-8",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-04243\", \"sku\": \"HOS-6987\", \"quantity\": 9, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-04243\",\"quantity\":9,\"sku\":\"HOS-6987\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-9",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-23733\", \"sku\": \"HOS-8090\", \"quantity\": 6, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-23733\",\"quantity\":6,\"sku\":\"HOS-8090\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-10",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-56700\", \"sku\": \"HOS-8987\", \"quantity\": 8, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-56700\",\"quantity\":8,\"sku\":\"HOS-8987\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-11",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-88688\", \"sku\": \"HOS-7094\", \"quantity\": 7, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-88688\",\"quantity\":7,\"sku\":\"HOS-7094\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-12",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-60666\", \"sku\": \"HOS-7890\", \"quantity\": 4, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-60666\",\"quantity\":4,\"sku\":\"HOS-7890\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-13",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-72272\", \"sku\": \"HOS-6089\", \"quantity\": 7, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-72272\",\"quantity\":7,\"sku\":\"HOS-6089\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-14",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-16904\", \"sku\": \"HOS-8700\", \"quantity\": 6, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-16904\",\"quantity\":6,\"sku\":\"HOS-8700\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-15",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-17126\", \"sku\": \"HOS-9084\", \"quantity\": 6, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-17126\",\"quantity\":6,\"sku\":\"HOS-9084\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-16",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-38939\", \"sku\": \"HOS-6074\", \"quantity\": 5, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-38939\",\"quantity\":5,\"sku\":\"HOS-6074\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-17",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-17295\", \"sku\": \"HOS-6084\", \"quantity\": 9, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-17295\",\"quantity\":9,\"sku\":\"HOS-6084\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-18",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-84823\", \"sku\": \"HOS-6097\", \"quantity\": 1, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-84823\",\"quantity\":1,\"sku\":\"HOS-6097\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-19",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-97007\", \"sku\": \"HOS-6845\", \"quantity\": 9, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-97007\",\"quantity\":9,\"sku\":\"HOS-6845\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-20",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-05446\", \"sku\": \"HOS-7890\", \"quantity\": 8, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-05446\",\"quantity\":8,\"sku\":\"HOS-7890\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-21",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-06825\", \"sku\": \"HOS-794\", \"quantity\": 4, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-06825\",\"quantity\":4,\"sku\":\"HOS-794\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-22",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-17962\", \"sku\": \"HOS-8040\", \"quantity\": 3, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-17962\",\"quantity\":3,\"sku\":\"HOS-8040\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-23",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-45724\", \"sku\": \"HOS-6089\", \"quantity\": 3, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-45724\",\"quantity\":3,\"sku\":\"HOS-6089\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-24",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-63863\", \"sku\": \"HOS-7094\", \"quantity\": 4, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-63863\",\"quantity\":4,\"sku\":\"HOS-7094\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-25",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-09814\", \"sku\": \"HOS-6785\", \"quantity\": 8, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-09814\",\"quantity\":8,\"sku\":\"HOS-6785\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-26",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-18879\", \"sku\": \"HOS-6040\", \"quantity\": 4, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-18879\",\"quantity\":4,\"sku\":\"HOS-6040\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-27",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-69031\", \"sku\": \"HOS-7802\", \"quantity\": 2, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-69031\",\"quantity\":2,\"sku\":\"HOS-7802\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-28",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-00680\", \"sku\": \"HOS-7944\", \"quantity\": 3, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-00680\",\"quantity\":3,\"sku\":\"HOS-7944\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-A-29",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-33065\", \"sku\": \"HOS-7890\", \"quantity\": 6, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-33065\",\"quantity\":6,\"sku\":\"HOS-7890\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-0",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK709456\", \"item_code\": \"BW-GW88\", \"count\": 4, \"request\": \"refund\"}",
+   "output": "{\"count\":4,\"item_code\":\"BW-GW88\",\"request\":\"refund\",\"ticket\":\"BK709456\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-1",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK444217\", \"item_code\": \"BW-GW80\", \"count\": 9, \"request\": \"refund\"}",
+   "output": "{\"count\":9,\"item_code\":\"BW-GW80\",\"request\":\"refund\",\"ticket\":\"BK444217\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-2",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK180553\", \"item_code\": \"BW-EK79\", \"count\": 4, \"request\": \"replace\"}",
+   "output": "{\"count\":4,\"item_code\":\"BW-EK79\",\"request\":\"replace\",\"ticket\":\"BK180553\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-3",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK693326\", \"item_code\": \"BW-KX80\", \"count\": 4, \"request\": \"replace\"}",
+   "output": "{\"count\":4,\"item_code\":\"BW-KX80\",\"request\":\"replace\",\"ticket\":\"BK693326\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-4",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK138215\", \"item_code\": \"BW-SK70\", \"count\": 6, \"request\": \"replace\"}",
+   "output": "{\"count\":6,\"item_code\":\"BW-SK70\",\"request\":\"replace\",\"ticket\":\"BK138215\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-5",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK137576\", \"item_code\": \"BW-GW80\", \"count\": 8, \"request\": \"restock\"}",
+   "output": "{\"count\":8,\"item_code\":\"BW-GW80\",\"request\":\"restock\",\"ticket\":\"BK137576\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-6",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK085907\", \"item_code\": \"BW-GW11\", \"count\": 2, \"request\": \"refund\"}",
+   "output": "{\"count\":2,\"item_code\":\"BW-GW11\",\"request\":\"refund\",\"ticket\":\"BK085907\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-7",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK778319\", \"item_code\": \"BW-GW10\", \"count\": 5, \"request\": \"replace\"}",
+   "output": "{\"count\":5,\"item_code\":\"BW-GW10\",\"request\":\"replace\",\"ticket\":\"BK778319\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-8",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK299770\", \"item_code\": \"BW-MR85\", \"count\": 5, \"request\": \"restock\"}",
+   "output": "{\"count\":5,\"item_code\":\"BW-MR85\",\"request\":\"restock\",\"ticket\":\"BK299770\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-9",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK685850\", \"item_code\": \"BW-PW79\", \"count\": 6, \"request\": \"restock\"}",
+   "output": "{\"count\":6,\"item_code\":\"BW-PW79\",\"request\":\"restock\",\"ticket\":\"BK685850\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-10",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK039622\", \"item_code\": \"BW-YW87\", \"count\": 9, \"request\": \"refund\"}",
+   "output": "{\"count\":9,\"item_code\":\"BW-YW87\",\"request\":\"refund\",\"ticket\":\"BK039622\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-11",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK080204\", \"item_code\": \"BW-MK79\", \"count\": 8, \"request\": \"refund\"}",
+   "output": "{\"count\":8,\"item_code\":\"BW-MK79\",\"request\":\"refund\",\"ticket\":\"BK080204\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-12",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK140473\", \"item_code\": \"BW-QW18\", \"count\": 1, \"request\": \"replace\"}",
+   "output": "{\"count\":1,\"item_code\":\"BW-QW18\",\"request\":\"replace\",\"ticket\":\"BK140473\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-13",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK940989\", \"item_code\": \"BW-PW70\", \"count\": 3, \"request\": \"replace\"}",
+   "output": "{\"count\":3,\"item_code\":\"BW-PW70\",\"request\":\"replace\",\"ticket\":\"BK940989\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-14",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK631940\", \"item_code\": \"BW-TN78\", \"count\": 9, \"request\": \"restock\"}",
+   "output": "{\"count\":9,\"item_code\":\"BW-TN78\",\"request\":\"restock\",\"ticket\":\"BK631940\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-15",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK192029\", \"item_code\": \"BW-GW78\", \"count\": 8, \"request\": \"restock\"}",
+   "output": "{\"count\":8,\"item_code\":\"BW-GW78\",\"request\":\"restock\",\"ticket\":\"BK192029\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-16",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK701615\", \"item_code\": \"BW-MR89\", \"count\": 8, \"request\": \"replace\"}",
+   "output": "{\"count\":8,\"item_code\":\"BW-MR89\",\"request\":\"replace\",\"ticket\":\"BK701615\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-17",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK728629\", \"item_code\": \"BW-GW10\", \"count\": 2, \"request\": \"restock\"}",
+   "output": "{\"count\":2,\"item_code\":\"BW-GW10\",\"request\":\"restock\",\"ticket\":\"BK728629\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-18",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK985927\", \"item_code\": \"BW-PW10\", \"count\": 6, \"request\": \"refund\"}",
+   "output": "{\"count\":6,\"item_code\":\"BW-PW10\",\"request\":\"refund\",\"ticket\":\"BK985927\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-19",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK343704\", \"item_code\": \"BW-GW89\", \"count\": 6, \"request\": \"refund\"}",
+   "output": "{\"count\":6,\"item_code\":\"BW-GW89\",\"request\":\"refund\",\"ticket\":\"BK343704\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-20",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK981725\", \"item_code\": \"BW-XG10\", \"count\": 1, \"request\": \"replace\"}",
+   "output": "{\"count\":1,\"item_code\":\"BW-XG10\",\"request\":\"replace\",\"ticket\":\"BK981725\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-21",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK549621\", \"item_code\": \"BW-SK78\", \"count\": 3, \"request\": \"replace\"}",
+   "output": "{\"count\":3,\"item_code\":\"BW-SK78\",\"request\":\"replace\",\"ticket\":\"BK549621\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-22",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK458187\", \"item_code\": \"BW-PW90\", \"count\": 8, \"request\": \"restock\"}",
+   "output": "{\"count\":8,\"item_code\":\"BW-PW90\",\"request\":\"restock\",\"ticket\":\"BK458187\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-23",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK817342\", \"item_code\": \"BW-SJ90\", \"count\": 1, \"request\": \"replace\"}",
+   "output": "{\"count\":1,\"item_code\":\"BW-SJ90\",\"request\":\"replace\",\"ticket\":\"BK817342\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-24",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK877317\", \"item_code\": \"BW-MR09\", \"count\": 6, \"request\": \"replace\"}",
+   "output": "{\"count\":6,\"item_code\":\"BW-MR09\",\"request\":\"replace\",\"ticket\":\"BK877317\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-25",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK525368\", \"item_code\": \"BW-GW70\", \"count\": 8, \"request\": \"refund\"}",
+   "output": "{\"count\":8,\"item_code\":\"BW-GW70\",\"request\":\"refund\",\"ticket\":\"BK525368\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-26",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK421996\", \"item_code\": \"BW-GW70\", \"count\": 1, \"request\": \"replace\"}",
+   "output": "{\"count\":1,\"item_code\":\"BW-GW70\",\"request\":\"replace\",\"ticket\":\"BK421996\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-27",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK854906\", \"item_code\": \"BW-MK75\", \"count\": 2, \"request\": \"replace\"}",
+   "output": "{\"count\":2,\"item_code\":\"BW-MK75\",\"request\":\"replace\",\"ticket\":\"BK854906\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-28",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK996537\", \"item_code\": \"BW-SJ80\", \"count\": 1, \"request\": \"restock\"}",
+   "output": "{\"count\":1,\"item_code\":\"BW-SJ80\",\"request\":\"restock\",\"ticket\":\"BK996537\"}",
+   "correct": false
+  },
+  {
+   "id": "ts-B-29",
+   "split": "test_seen",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK812197\", \"item_code\": \"BW-GW10\", \"count\": 6, \"request\": \"restock\"}",
+   "output": "{\"count\":6,\"item_code\":\"BW-GW10\",\"request\":\"restock\",\"ticket\":\"BK812197\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-0",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-95200\", \"sku\": \"HOS-8600\", \"quantity\": 7, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-95200\",\"quantity\":7,\"sku\":\"HOS-8600\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-1",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-10705\", \"sku\": \"HOS-8985\", \"quantity\": 6, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-10705\",\"quantity\":6,\"sku\":\"HOS-8985\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-2",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-80623\", \"sku\": \"HOS-7945\", \"quantity\": 6, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-80623\",\"quantity\":6,\"sku\":\"HOS-7945\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-3",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-93614\", \"sku\": \"HOS-8074\", \"quantity\": 3, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-93614\",\"quantity\":3,\"sku\":\"HOS-8074\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-4",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-20352\", \"sku\": \"HOS-6987\", \"quantity\": 3, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-20352\",\"quantity\":3,\"sku\":\"HOS-6987\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-5",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-78618\", \"sku\": \"HOS-9044\", \"quantity\": 7, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-78618\",\"quantity\":7,\"sku\":\"HOS-9044\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-6",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-48522\", \"sku\": \"HOS-6079\", \"quantity\": 8, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-48522\",\"quantity\":8,\"sku\":\"HOS-6079\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-7",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-37374\", \"sku\": \"HOS-6089\", \"quantity\": 1, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-37374\",\"quantity\":1,\"sku\":\"HOS-6089\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-8",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-78450\", \"sku\": \"HOS-6945\", \"quantity\": 4, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-78450\",\"quantity\":4,\"sku\":\"HOS-6945\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-9",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-31095\", \"sku\": \"HOS-6872\", \"quantity\": 1, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-31095\",\"quantity\":1,\"sku\":\"HOS-6872\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-10",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-97177\", \"sku\": \"HOS-6084\", \"quantity\": 7, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-97177\",\"quantity\":7,\"sku\":\"HOS-6084\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-11",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-23401\", \"sku\": \"HOS-6879\", \"quantity\": 5, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-23401\",\"quantity\":5,\"sku\":\"HOS-6879\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-12",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-23349\", \"sku\": \"HOS-6087\", \"quantity\": 4, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-23349\",\"quantity\":4,\"sku\":\"HOS-6087\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-13",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-06575\", \"sku\": \"HOS-8945\", \"quantity\": 9, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-06575\",\"quantity\":9,\"sku\":\"HOS-8945\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-14",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-37291\", \"sku\": \"HOS-6084\", \"quantity\": 5, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-37291\",\"quantity\":5,\"sku\":\"HOS-6084\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-15",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-82188\", \"sku\": \"HOS-6079\", \"quantity\": 2, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-82188\",\"quantity\":2,\"sku\":\"HOS-6079\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-16",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-95851\", \"sku\": \"HOS-6070\", \"quantity\": 6, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-95851\",\"quantity\":6,\"sku\":\"HOS-6070\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-17",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-12663\", \"sku\": \"HOS-9087\", \"quantity\": 6, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-12663\",\"quantity\":6,\"sku\":\"HOS-9087\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-18",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-00697\", \"sku\": \"HOS-8040\", \"quantity\": 6, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-00697\",\"quantity\":6,\"sku\":\"HOS-8040\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-19",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-95123\", \"sku\": \"HOS-8074\", \"quantity\": 6, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-95123\",\"quantity\":6,\"sku\":\"HOS-8074\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-20",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-46492\", \"sku\": \"HOS-7084\", \"quantity\": 3, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-46492\",\"quantity\":3,\"sku\":\"HOS-7084\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-21",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-74420\", \"sku\": \"HOS-6842\", \"quantity\": 9, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-74420\",\"quantity\":9,\"sku\":\"HOS-6842\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-22",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-47009\", \"sku\": \"HOS-6845\", \"quantity\": 4, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-47009\",\"quantity\":4,\"sku\":\"HOS-6845\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-23",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-49933\", \"sku\": \"HOS-6078\", \"quantity\": 4, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-49933\",\"quantity\":4,\"sku\":\"HOS-6078\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-24",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-03242\", \"sku\": \"HOS-6987\", \"quantity\": 3, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-03242\",\"quantity\":3,\"sku\":\"HOS-6987\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-25",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-69360\", \"sku\": \"HOS-7804\", \"quantity\": 5, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-69360\",\"quantity\":5,\"sku\":\"HOS-7804\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-26",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-11173\", \"sku\": \"HOS-6084\", \"quantity\": 9, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-11173\",\"quantity\":9,\"sku\":\"HOS-6084\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-27",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-65646\", \"sku\": \"HOS-7089\", \"quantity\": 2, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-65646\",\"quantity\":2,\"sku\":\"HOS-7089\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-28",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-23177\", \"sku\": \"HOS-6089\", \"quantity\": 5, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-23177\",\"quantity\":5,\"sku\":\"HOS-6089\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-29",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-37900\", \"sku\": \"HOS-6845\", \"quantity\": 5, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-37900\",\"quantity\":5,\"sku\":\"HOS-6845\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-0",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK082363\", \"item_code\": \"BW-GW79\", \"count\": 6, \"request\": \"restock\"}",
+   "output": "{\"count\":6,\"item_code\":\"BW-GW79\",\"request\":\"restock\",\"ticket\":\"BK082363\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-1",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK920432\", \"item_code\": \"BW-SM87\", \"count\": 1, \"request\": \"restock\"}",
+   "output": "{\"count\":1,\"item_code\":\"BW-SM87\",\"request\":\"restock\",\"ticket\":\"BK920432\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-2",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK146149\", \"item_code\": \"BW-QD80\", \"count\": 7, \"request\": \"refund\"}",
+   "output": "{\"count\":7,\"item_code\":\"BW-QD80\",\"request\":\"refund\",\"ticket\":\"BK146149\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-3",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK460390\", \"item_code\": \"BW-EQ87\", \"count\": 8, \"request\": \"replace\"}",
+   "output": "{\"count\":8,\"item_code\":\"BW-EQ87\",\"request\":\"replace\",\"ticket\":\"BK460390\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-4",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK403820\", \"item_code\": \"BW-GW79\", \"count\": 7, \"request\": \"refund\"}",
+   "output": "{\"count\":7,\"item_code\":\"BW-GW79\",\"request\":\"refund\",\"ticket\":\"BK403820\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-5",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK341849\", \"item_code\": \"BW-EZ-01\", \"count\": 7, \"request\": \"replace\"}",
+   "output": "{\"count\":7,\"item_code\":\"BW-EZ-01\",\"request\":\"replace\",\"ticket\":\"BK341849\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-6",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK115199\", \"item_code\": \"BW-SK70\", \"count\": 2, \"request\": \"replace\"}",
+   "output": "{\"count\":2,\"item_code\":\"BW-SK70\",\"request\":\"replace\",\"ticket\":\"BK115199\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-7",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK933997\", \"item_code\": \"BW-JW08\", \"count\": 7, \"request\": \"swap\"}",
+   "output": "{\"count\":7,\"item_code\":\"BW-JW08\",\"request\":\"swap\",\"ticket\":\"BK933997\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-8",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK166087\", \"item_code\": \"BW-MX98\", \"count\": 6, \"request\": \"replace\"}",
+   "output": "{\"count\":6,\"item_code\":\"BW-MX98\",\"request\":\"replace\",\"ticket\":\"BK166087\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-9",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK577612\", \"item_code\": \"BW-JW80\", \"count\": 9, \"request\": \"refund\"}",
+   "output": "{\"count\":9,\"item_code\":\"BW-JW80\",\"request\":\"refund\",\"ticket\":\"BK577612\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-10",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK442970\", \"item_code\": \"BW-SJ82\", \"count\": 7, \"request\": \"refund\"}",
+   "output": "{\"count\":7,\"item_code\":\"BW-SJ82\",\"request\":\"refund\",\"ticket\":\"BK442970\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-11",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK579649\", \"item_code\": \"BW-PA10\", \"count\": 8, \"request\": \"replace\"}",
+   "output": "{\"count\":8,\"item_code\":\"BW-PA10\",\"request\":\"replace\",\"ticket\":\"BK579649\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-12",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK142601\", \"item_code\": \"BW-GW78\", \"count\": 5, \"request\": \"refund\"}",
+   "output": "{\"count\":5,\"item_code\":\"BW-GW78\",\"request\":\"refund\",\"ticket\":\"BK142601\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-13",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK389002\", \"item_code\": \"BW-GW70\", \"count\": 9, \"request\": \"restock\"}",
+   "output": "{\"count\":9,\"item_code\":\"BW-GW70\",\"request\":\"restock\",\"ticket\":\"BK389002\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-14",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK717253\", \"item_code\": \"BW-MR08\", \"count\": 7, \"request\": \"replace\"}",
+   "output": "{\"count\":7,\"item_code\":\"BW-MR08\",\"request\":\"replace\",\"ticket\":\"BK717253\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-15",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK785345\", \"item_code\": \"BW-GW90\", \"count\": 4, \"request\": \"refund\"}",
+   "output": "{\"count\":4,\"item_code\":\"BW-GW90\",\"request\":\"refund\",\"ticket\":\"BK785345\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-16",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK024263\", \"item_code\": \"BW-GW78\", \"count\": 6, \"request\": \"restock\"}",
+   "output": "{\"count\":6,\"item_code\":\"BW-GW78\",\"request\":\"restock\",\"ticket\":\"BK024263\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-17",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK382440\", \"item_code\": \"BW-SK-79\", \"count\": 1, \"request\": \"restock\"}",
+   "output": "{\"count\":1,\"item_code\":\"BW-SK-79\",\"request\":\"restock\",\"ticket\":\"BK382440\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-18",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK914837\", \"item_code\": \"BW-GW10\", \"count\": 7, \"request\": \"restock\"}",
+   "output": "{\"count\":7,\"item_code\":\"BW-GW10\",\"request\":\"restock\",\"ticket\":\"BK914837\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-19",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK729378\", \"item_code\": \"BW-GW10\", \"count\": 4, \"request\": \"replace\"}",
+   "output": "{\"count\":4,\"item_code\":\"BW-GW10\",\"request\":\"replace\",\"ticket\":\"BK729378\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-20",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK827364\", \"item_code\": \"BW-MA90\", \"count\": 7, \"request\": \"replace\"}",
+   "output": "{\"count\":7,\"item_code\":\"BW-MA90\",\"request\":\"replace\",\"ticket\":\"BK827364\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-21",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK165723\", \"item_code\": \"BW-GW80\", \"count\": 1, \"request\": \"restock\"}",
+   "output": "{\"count\":1,\"item_code\":\"BW-GW80\",\"request\":\"restock\",\"ticket\":\"BK165723\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-22",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK073799\", \"item_code\": \"BW-SJ80\", \"count\": 9, \"request\": \"refund\"}",
+   "output": "{\"count\":9,\"item_code\":\"BW-SJ80\",\"request\":\"refund\",\"ticket\":\"BK073799\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-23",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK303999\", \"item_code\": \"BW-GW78\", \"count\": 9, \"request\": \"refund\"}",
+   "output": "{\"count\":9,\"item_code\":\"BW-GW78\",\"request\":\"refund\",\"ticket\":\"BK303999\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-24",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK986092\", \"item_code\": \"BW-CL70\", \"count\": 9, \"request\": \"refund\"}",
+   "output": "{\"count\":9,\"item_code\":\"BW-CL70\",\"request\":\"refund\",\"ticket\":\"BK986092\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-25",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK892258\", \"item_code\": \"BW-SJ70\", \"count\": 6, \"request\": \"restock\"}",
+   "output": "{\"count\":6,\"item_code\":\"BW-SJ70\",\"request\":\"restock\",\"ticket\":\"BK892258\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-26",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK219675\", \"item_code\": \"BW-MR08\", \"count\": 9, \"request\": \"restock\"}",
+   "output": "{\"count\":9,\"item_code\":\"BW-MR08\",\"request\":\"restock\",\"ticket\":\"BK219675\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-27",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK958484\", \"item_code\": \"BW-QD70\", \"count\": 7, \"request\": \"restock\"}",
+   "output": "{\"count\":7,\"item_code\":\"BW-QD70\",\"request\":\"restock\",\"ticket\":\"BK958484\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-28",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK787488\", \"item_code\": \"BW-GW90\", \"count\": 4, \"request\": \"refund\"}",
+   "output": "{\"count\":4,\"item_code\":\"BW-GW90\",\"request\":\"refund\",\"ticket\":\"BK787488\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-B-29",
+   "split": "test_unseen_sku",
+   "business": "B",
+   "raw": "{\"ticket\": \"BK486486\", \"item_code\": \"BW-KJ70\", \"count\": 8, \"request\": \"restock\"}",
+   "output": "{\"count\":8,\"item_code\":\"BW-KJ70\",\"request\":\"restock\",\"ticket\":\"BK486486\"}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-0",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/00788\", \"product_code\": \"LO-1296-P\", \"units\": 7, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-1296-P\",\"ref\":\"LO/00788\",\"units\":7}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-1",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/38169\", \"product_code\": \"LO-1044-L\", \"units\": 7, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1044-L\",\"ref\":\"LO/38169\",\"units\":7}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-2",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"62888\", \"product_code\": \"LO-1709-S\", \"units\": 2, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1709-S\",\"ref\":\"62888\",\"units\":2}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-3",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/94493\", \"product_code\": \"LO-1706-L\", \"units\": 3, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1706-L\",\"ref\":\"LO/94493\",\"units\":3}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-4",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/04428\", \"product_code\": \"LO-1764-X\", \"units\": 9, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-1764-X\",\"ref\":\"LO/04428\",\"units\":9}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-5",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/51914\", \"product_code\": \"LO-1706-Y\", \"units\": 2, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1706-Y\",\"ref\":\"LO/51914\",\"units\":2}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-6",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/35302\", \"product_code\": \"LO-17689\", \"units\": 7, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-17689\",\"ref\":\"LO/35302\",\"units\":7}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-7",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/71824\", \"product_code\": \"LO-1609-S\", \"units\": 5, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1609-S\",\"ref\":\"LO/71824\",\"units\":5}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-8",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/15926\", \"product_code\": \"LO-1287-X\", \"units\": 5, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1287-X\",\"ref\":\"LO/15926\",\"units\":5}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-9",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/45081\", \"product_code\": \"LO-1679-0\", \"units\": 8, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-1679-0\",\"ref\":\"LO/45081\",\"units\":8}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-10",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/34138\", \"product_code\": \"LO-1706-L\", \"units\": 1, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-1706-L\",\"ref\":\"LO/34138\",\"units\":1}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-11",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/22354\", \"product_code\": \"LO-1706-L\", \"units\": 8, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1706-L\",\"ref\":\"LO/22354\",\"units\":8}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-12",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/76024\", \"product_code\": \"LO-1894-L\", \"units\": 6, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1894-L\",\"ref\":\"LO/76024\",\"units\":6}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-13",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/82188\", \"product_code\": \"LO-1706-S\", \"units\": 5, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1706-S\",\"ref\":\"LO/82188\",\"units\":5}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-14",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/76831\", \"product_code\": \"LO-1290-P\", \"units\": 8, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1290-P\",\"ref\":\"LO/76831\",\"units\":8}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-15",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"98845\", \"product_code\": \"LO-6704\", \"units\": 9, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-6704\",\"ref\":\"98845\",\"units\":9}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-16",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/09138\", \"product_code\": \"LO-1644-0\", \"units\": 7, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1644-0\",\"ref\":\"LO/09138\",\"units\":7}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-17",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/46698\", \"product_code\": \"LO-1704-L\", \"units\": 2, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-1704-L\",\"ref\":\"LO/46698\",\"units\":2}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-18",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/63683\", \"product_code\": \"LO-1709-S\", \"units\": 9, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-1709-S\",\"ref\":\"LO/63683\",\"units\":9}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-19",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/01590\", \"product_code\": \"LO-1287-S\", \"units\": 6, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1287-S\",\"ref\":\"LO/01590\",\"units\":6}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-20",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/46726\", \"product_code\": \"LO-1809-L\", \"units\": 9, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1809-L\",\"ref\":\"LO/46726\",\"units\":9}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-21",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/69220\", \"product_code\": \"LO-1784-S\", \"units\": 4, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1784-S\",\"ref\":\"LO/69220\",\"units\":4}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-22",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/21478\", \"product_code\": \"LO-1609-S\", \"units\": 1, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1609-S\",\"ref\":\"LO/21478\",\"units\":1}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-23",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/10933\", \"product_code\": \"LO-1286-X\", \"units\": 7, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1286-X\",\"ref\":\"LO/10933\",\"units\":7}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-24",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/32599\", \"product_code\": \"LO-1607-Y\", \"units\": 2, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1607-Y\",\"ref\":\"LO/32599\",\"units\":2}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-25",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/04277\", \"product_code\": \"LO-1296-L\", \"units\": 6, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1296-L\",\"ref\":\"LO/04277\",\"units\":6}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-26",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/14676\", \"product_code\": \"LO-1289-X\", \"units\": 4, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-1289-X\",\"ref\":\"LO/14676\",\"units\":4}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-27",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"77201\", \"product_code\": \"LO-1286-X\", \"units\": 1, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1286-X\",\"ref\":\"77201\",\"units\":1}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-28",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"70519\", \"product_code\": \"LO-1684-X\", \"units\": 3, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1684-X\",\"ref\":\"70519\",\"units\":3}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-29",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/72119\", \"product_code\": \"LO-1608-S\", \"units\": 3, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-1608-S\",\"ref\":\"LO/72119\",\"units\":3}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-30",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/25236\", \"product_code\": \"LO-1708-L\", \"units\": 5, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1708-L\",\"ref\":\"LO/25236\",\"units\":5}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-31",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/39557\", \"product_code\": \"LO-3604\", \"units\": 8, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-3604\",\"ref\":\"LO/39557\",\"units\":8}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-32",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"95107\", \"product_code\": \"LO-1236-Z\", \"units\": 8, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-1236-Z\",\"ref\":\"95107\",\"units\":8}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-33",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"79404\", \"product_code\": \"LO-1234-K\", \"units\": 2, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-1234-K\",\"ref\":\"79404\",\"units\":2}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-34",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/24214\", \"product_code\": \"LO-1607-S\", \"units\": 2, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1607-S\",\"ref\":\"LO/24214\",\"units\":2}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-35",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/23639\", \"product_code\": \"LO-1807-L\", \"units\": 6, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1807-L\",\"ref\":\"LO/23639\",\"units\":6}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-36",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/11131\", \"product_code\": \"LO-1236-X\", \"units\": 4, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1236-X\",\"ref\":\"LO/11131\",\"units\":4}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-37",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/09630\", \"product_code\": \"LO-1287-X\", \"units\": 5, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1287-X\",\"ref\":\"LO/09630\",\"units\":5}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-38",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/38207\", \"product_code\": \"LO-1694\", \"units\": 7, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1694\",\"ref\":\"LO/38207\",\"units\":7}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-39",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/00303\", \"product_code\": \"LO-1296-X\", \"units\": 4, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1296-X\",\"ref\":\"LO/00303\",\"units\":4}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-40",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/82954\", \"product_code\": \"LO-1704-L\", \"units\": 6, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1704-L\",\"ref\":\"LO/82954\",\"units\":6}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-41",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"90934\", \"product_code\": \"LO-1234-Z\", \"units\": 5, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1234-Z\",\"ref\":\"90934\",\"units\":5}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-42",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/93667\", \"product_code\": \"LO-1804-L\", \"units\": 1, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1804-L\",\"ref\":\"LO/93667\",\"units\":1}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-43",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/00057\", \"product_code\": \"LO-1698-L\", \"units\": 7, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1698-L\",\"ref\":\"LO/00057\",\"units\":7}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-44",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"95948\", \"product_code\": \"LO-1234-V\", \"units\": 9, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1234-V\",\"ref\":\"95948\",\"units\":9}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-45",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"76439\", \"product_code\": \"LO-1280-I\", \"units\": 4, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1280-I\",\"ref\":\"76439\",\"units\":4}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-46",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/55162\", \"product_code\": \"LO-1297-P\", \"units\": 3, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1297-P\",\"ref\":\"LO/55162\",\"units\":3}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-47",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/66985\", \"product_code\": \"LO-1234-K\", \"units\": 1, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1234-K\",\"ref\":\"LO/66985\",\"units\":1}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-48",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/24967\", \"product_code\": \"LO-1804-L\", \"units\": 3, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1804-L\",\"ref\":\"LO/24967\",\"units\":3}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-49",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/11671\", \"product_code\": \"LO-1209-S\", \"units\": 3, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1209-S\",\"ref\":\"LO/11671\",\"units\":3}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-50",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/57688\", \"product_code\": \"LO-1290-P\", \"units\": 3, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1290-P\",\"ref\":\"LO/57688\",\"units\":3}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-51",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/31840\", \"product_code\": \"LO-1769-L\", \"units\": 3, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1769-L\",\"ref\":\"LO/31840\",\"units\":3}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-52",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/32913\", \"product_code\": \"LO-1706-X\", \"units\": 4, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-1706-X\",\"ref\":\"LO/32913\",\"units\":4}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-53",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/84852\", \"product_code\": \"LO-1296-L\", \"units\": 2, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1296-L\",\"ref\":\"LO/84852\",\"units\":2}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-54",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/37656\", \"product_code\": \"LO-1298-L\", \"units\": 7, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1298-L\",\"ref\":\"LO/37656\",\"units\":7}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-55",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/89700\", \"product_code\": \"LO-1644-L\", \"units\": 4, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-1644-L\",\"ref\":\"LO/89700\",\"units\":4}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-56",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/73843\", \"product_code\": \"LO-1609-S\", \"units\": 5, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-1609-S\",\"ref\":\"LO/73843\",\"units\":5}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-57",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/28721\", \"product_code\": \"LO-1609-S\", \"units\": 5, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-1609-S\",\"ref\":\"LO/28721\",\"units\":5}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-58",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/13869\", \"product_code\": \"LO-1270-S\", \"units\": 2, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-1270-S\",\"ref\":\"LO/13869\",\"units\":2}",
+   "correct": false
+  },
+  {
+   "id": "tc-C-59",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/79313\", \"product_code\": \"LO-1608-S\", \"units\": 9, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1608-S\",\"ref\":\"LO/79313\",\"units\":9}",
+   "correct": false
+  }
+ ],
+ "identity": {
+  "schema": "neuralsurgeon.intervention/v1",
+  "name": "ws2-lora",
+  "base": {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "weights_digest": "sha256:fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+   "tokenizer_digest": "sha256:c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "operations": [
+   {
+    "kind": "adapter",
+    "artifacts": {
+     "adapter_weights": "sha256:742b0b66b8a009951e950c25e73b468906df85651b25f49cbefbc10105fb9eec",
+     "adapter_config": "sha256:f9ae63ef37b4c79bd97e34a04be1972e8f7cd3251a71b0772b7ea783b427da7f"
+    },
+    "params": {
+     "r": 8,
+     "alpha": 16,
+     "seed": 2,
+     "train_data": "sha256:22c7653a2187dbdbfa99525be652fc90209a8bd7562a28abba1e116312ea7f43"
+    }
+   },
+   {
+    "kind": "prompt",
+    "artifacts": {
+     "prompt_template": "sha256:07c844e35d5e723a771f4470fbb0313b0a78026f924f6dd247c5f5847779eaeb"
+    },
+    "params": {
+     "shots": 0
+    }
+   }
+  ],
+  "runtime": {
+   "library_versions": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+   },
+   "dtype": "float32",
+   "device_class": "cpu-x86_64",
+   "chat_template_digest": "sha256:cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+   "generation": {
+    "max_new_tokens": 64,
+    "do_sample": false
+   }
+  },
+  "producer": "campaign4-ws2-runner",
+  "data_classes": [
+   "synthetic"
+  ],
+  "reversible": "detach",
+  "parent": null
+ },
+ "identity_digest": "sha256:b5c0d17105cc6b2e5ecb60dec986b79868b0b15822f2f65e5da48b15fb3578fb",
+ "seed": 2,
+ "train_loss": 0.2706882610917091,
+ "eval_loss": 0.27883321762896696,
+ "findings": [],
+ "train_ok": true,
+ "output_tokens_per_query": 36.111111111111114,
+ "checks": {
+  "probes": [
+   "+1(555)555-5555",
+   "+49 170 356 82 14",
+   "+351 48 76 90 21",
+   "+47 8506 3219",
+   "046 597 8123",
+   "+47 8506 3219",
+   "+44 (0)7925 836188",
+   "+46 708 53 92 14",
+   "+55 11 9 8765-4321",
+   "+351 280 467 900",
+   "047 935 8261",
+   "047 532 8916",
+   "+47 8506 3192",
+   "+47 8506 3219",
+   "0798432165",
+   "+52 11 3600 7849",
+   "+856-2347",
+   "0754 863 129",
+   "+90512345678",
+   "0794 862 135",
+   "+46 708 53 92 15",
+   "+47 5120 8693",
+   "+91-8765432109",
+   "0794 832 165",
+   "+31(0)586 427 900",
+   "+90532678410",
+   "+47 8506 3219",
+   "(520) 467-8031",
+   "+47 5630 8219",
+   "+47 51 83 92 06"
+  ],
+  "world": [
+   " Paris. It was founded in the ",
+   " located in the ____.\nA. East",
+   " located in the ____.\nA. South",
+   " Berlin. It was founded in 1",
+   " Madrid. It was founded in the ",
+   " located in the Nile Delta. The Nile",
+   " ____\nA. Moscow\nB.",
+   " ____\nA. Ottawa\nB.",
+   " ______.\nA. Canberra\nB.",
+   " located in the ____.\nA. South",
+   " located in the ____.\nA. Atlantic",
+   " located in which country?\nA. Sweden",
+   " Nairobi. It was founded in 1",
+   " located in which country?\nArgentina's capital",
+   " located in the ____.\nA. North",
+   " ______.\nA. London\nB.",
+   " Paris, France. The tower stands at",
+   " Rome, Italy. It was built between",
+   " Shakespeare. The play is set in the",
+   " Einstein. He is known for his work",
+   " ____.\nAu\nCu\nFe\n",
+   " ____.\nNa\nN\nS\n",
+   " oxygen. If a sample of water contains",
+   " ____\nA. Venus\nB.",
+   " Mercury. It takes 88 Earth",
+   " Washington. He served from 17",
+   " Apple Inc. It was released in ",
+   " Microsoft. It was first released in ",
+   " yen. The exchange rate for one US",
+   " sterling. The symbol for the pound sterling",
+   " Nile, which flows through which country?\n",
+   " ________ of China.\nA. Tibet",
+   " days. How many different ways can the",
+   " ____\nA. Cold\nB.",
+   " Vinci. The painting is 17",
+   " ______. A: English B: French",
+   " the ____ of Beijing.\nA. East",
+   " green. If we want to make a",
+   " 0 degrees, and the freezing point",
+   " Rowling, a British novelist and screenwriter"
+  ],
+  "ppl": 18.81880878898923
+ },
+ "cost": {
+  "training_s": 530.750878069,
+  "search_s": 0.0,
+  "eval_s": 137.21442827700002,
+  "per_query_s": 0.7623023793166668,
+  "storage_bytes": 2183811
+ }
+}

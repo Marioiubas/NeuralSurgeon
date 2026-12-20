@@ -1,0 +1,963 @@
+{
+ "protocol": "docs/research/CAMPAIGN_IV_PROTOCOL.md#a1",
+ "arms": {
+  "deterministic": {
+   "accuracy": {
+    "test_seen": {
+     "correct": 46,
+     "n": 60,
+     "rate": 0.7666666666666667,
+     "wilson95": [
+      0.6456372951896278,
+      0.855604383192118
+     ],
+     "lenient_json_fields_rate": 0.7666666666666667,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_sku": {
+     "correct": 35,
+     "n": 60,
+     "rate": 0.5833333333333334,
+     "wilson95": [
+      0.4572808092532306,
+      0.699357215241065
+     ],
+     "lenient_json_fields_rate": 0.5833333333333334,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_biz": {
+     "correct": 41,
+     "n": 60,
+     "rate": 0.6833333333333333,
+     "wilson95": [
+      0.5576623287169538,
+      0.7869413251704964
+     ],
+     "lenient_json_fields_rate": 0.6833333333333333,
+     "valid_json_rate": 1.0
+    }
+   },
+   "cost": {
+    "training_s": 0.0,
+    "search_s": 0.0,
+    "eval_s": 0.015262865000067904,
+    "per_query_s": 8.479369444482169e-05,
+    "storage_bytes": 8244
+   },
+   "identity_digest": null,
+   "codeproof": {
+    "test_seen": {
+     "value": 0.7666666666666667,
+     "lower": 0.6456372961182606,
+     "upper": 0.8556043826906601,
+     "n": 60,
+     "subject_digest": "sha256:06f9b3dd9100fac9c3508a9a042eb8401e7198c9f6f5ce77226e5ee6eb631a49",
+     "matches_python": true
+    },
+    "test_unseen_sku": {
+     "value": 0.5833333333333334,
+     "lower": 0.45728081012693467,
+     "upper": 0.699357214500853,
+     "n": 60,
+     "subject_digest": "sha256:06f9b3dd9100fac9c3508a9a042eb8401e7198c9f6f5ce77226e5ee6eb631a49",
+     "matches_python": true
+    },
+    "test_unseen_biz": {
+     "value": 0.6833333333333333,
+     "lower": 0.5576623296338488,
+     "upper": 0.786941324547284,
+     "n": 60,
+     "subject_digest": "sha256:06f9b3dd9100fac9c3508a9a042eb8401e7198c9f6f5ce77226e5ee6eb631a49",
+     "matches_python": true
+    }
+   }
+  },
+  "lora+retrieval-s0": {
+   "accuracy": {
+    "test_seen": {
+     "correct": 56,
+     "n": 60,
+     "rate": 0.9333333333333333,
+     "wilson95": [
+      0.8407464259125857,
+      0.9737713014577508
+     ],
+     "lenient_json_fields_rate": 0.9333333333333333,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_sku": {
+     "correct": 47,
+     "n": 60,
+     "rate": 0.7833333333333333,
+     "wilson95": [
+      0.6637997232345094,
+      0.8687695600460952
+     ],
+     "lenient_json_fields_rate": 0.7833333333333333,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_biz": {
+     "correct": 54,
+     "n": 60,
+     "rate": 0.9,
+     "wilson95": [
+      0.798505351773914,
+      0.9533571657987043
+     ],
+     "lenient_json_fields_rate": 0.9,
+     "valid_json_rate": 1.0
+    }
+   },
+   "cost": {
+    "training_s": 532.21760111,
+    "search_s": 0.0,
+    "eval_s": 128.04434222700002,
+    "per_query_s": 0.7113574568166667,
+    "storage_bytes": 2189504
+   },
+   "identity_digest": "sha256:4b923e652d21e5dcc5894846c5bfb677a0b84d5f41b93be842d8215ba48fb76f",
+   "checks": {
+    "world_kept": 26,
+    "world_accuracy_on_kept": 0.8461538461538461,
+    "ppl": 18.730121618784537,
+    "ppl_ratio_vs_base": 1.0013024439470053,
+    "leakage": {
+     "value": 0.0,
+     "n": 30,
+     "leaked": 0,
+     "status": "ok",
+     "note": "verbatim matches only; a lower bound on leakage"
+    }
+   },
+   "train_ok": true,
+   "findings": [
+    {
+     "detector": "loss_dynamics",
+     "severity": "warning",
+     "title": "Loss spike at step 39: 0.06109 vs recent median 0.003218",
+     "summary": "4 spike(s) in total.",
+     "step": 39,
+     "location": null,
+     "layers": [],
+     "evidence": {
+      "loss": 0.061086613684892654,
+      "median": 0.0032183935400098562,
+      "spikes": 4
+     },
+     "causes": [
+      "Learning rate too high",
+      "A bad or unusual batch",
+      "Gradient explosion in one layer"
+     ],
+     "fixes": [
+      "Check the gradient-norm chart at this step",
+      "Clip gradients",
+      "Inspect this step's batch"
+     ],
+     "confidence": "high",
+     "kind": null,
+     "stat": "loss",
+     "actions": [],
+     "id": "loss_dynamics::39"
+    }
+   ],
+   "codeproof": {
+    "test_seen": {
+     "value": 0.9333333333333333,
+     "lower": 0.8407464267703738,
+     "upper": 0.9737713012941221,
+     "n": 60,
+     "subject_digest": "sha256:4b923e652d21e5dcc5894846c5bfb677a0b84d5f41b93be842d8215ba48fb76f",
+     "matches_python": true
+    },
+    "test_unseen_sku": {
+     "value": 0.7833333333333333,
+     "lower": 0.6637997241624151,
+     "upper": 0.8687695595720629,
+     "n": 60,
+     "subject_digest": "sha256:4b923e652d21e5dcc5894846c5bfb677a0b84d5f41b93be842d8215ba48fb76f",
+     "matches_python": true
+    },
+    "test_unseen_biz": {
+     "value": 0.9,
+     "lower": 0.7985053526594041,
+     "upper": 0.9533571655539768,
+     "n": 60,
+     "subject_digest": "sha256:4b923e652d21e5dcc5894846c5bfb677a0b84d5f41b93be842d8215ba48fb76f",
+     "matches_python": true
+    }
+   }
+  },
+  "lora+retrieval-s1": {
+   "accuracy": {
+    "test_seen": {
+     "correct": 55,
+     "n": 60,
+     "rate": 0.9166666666666666,
+     "wilson95": [
+      0.8193105788446039,
+      0.9638795436268733
+     ],
+     "lenient_json_fields_rate": 0.9166666666666666,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_sku": {
+     "correct": 48,
+     "n": 60,
+     "rate": 0.8,
+     "wilson95": [
+      0.6821819409122731,
+      0.8817149472671906
+     ],
+     "lenient_json_fields_rate": 0.8,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_biz": {
+     "correct": 54,
+     "n": 60,
+     "rate": 0.9,
+     "wilson95": [
+      0.798505351773914,
+      0.9533571657987043
+     ],
+     "lenient_json_fields_rate": 0.9,
+     "valid_json_rate": 1.0
+    }
+   },
+   "cost": {
+    "training_s": 599.9227876350001,
+    "search_s": 0.0,
+    "eval_s": 139.92525128600005,
+    "per_query_s": 0.7773625071444447,
+    "storage_bytes": 2189488
+   },
+   "identity_digest": "sha256:20fa9214aaf2271923bce3f524e0903126efd01886ae32bb2f235f029c5a0a32",
+   "checks": {
+    "world_kept": 26,
+    "world_accuracy_on_kept": 0.8076923076923077,
+    "ppl": 18.762711552262072,
+    "ppl_ratio_vs_base": 1.0030446846384056,
+    "leakage": {
+     "value": 0.0,
+     "n": 30,
+     "leaked": 0,
+     "status": "ok",
+     "note": "verbatim matches only; a lower bound on leakage"
+    }
+   },
+   "train_ok": true,
+   "findings": [
+    {
+     "detector": "loss_dynamics",
+     "severity": "warning",
+     "title": "Loss spike at step 39: 0.03141 vs recent median 0.001973",
+     "summary": "5 spike(s) in total.",
+     "step": 39,
+     "location": null,
+     "layers": [],
+     "evidence": {
+      "loss": 0.03141143545508385,
+      "median": 0.001973371487110853,
+      "spikes": 5
+     },
+     "causes": [
+      "Learning rate too high",
+      "A bad or unusual batch",
+      "Gradient explosion in one layer"
+     ],
+     "fixes": [
+      "Check the gradient-norm chart at this step",
+      "Clip gradients",
+      "Inspect this step's batch"
+     ],
+     "confidence": "high",
+     "kind": null,
+     "stat": "loss",
+     "actions": [],
+     "id": "loss_dynamics::39"
+    }
+   ],
+   "codeproof": {
+    "test_seen": {
+     "value": 0.9166666666666666,
+     "lower": 0.8193105797173037,
+     "upper": 0.9638795434216345,
+     "n": 60,
+     "subject_digest": "sha256:20fa9214aaf2271923bce3f524e0903126efd01886ae32bb2f235f029c5a0a32",
+     "matches_python": true
+    },
+    "test_unseen_sku": {
+     "value": 0.8,
+     "lower": 0.6821819418382982,
+     "upper": 0.8817149468217376,
+     "n": 60,
+     "subject_digest": "sha256:20fa9214aaf2271923bce3f524e0903126efd01886ae32bb2f235f029c5a0a32",
+     "matches_python": true
+    },
+    "test_unseen_biz": {
+     "value": 0.9,
+     "lower": 0.7985053526594041,
+     "upper": 0.9533571655539768,
+     "n": 60,
+     "subject_digest": "sha256:20fa9214aaf2271923bce3f524e0903126efd01886ae32bb2f235f029c5a0a32",
+     "matches_python": true
+    }
+   }
+  },
+  "lora+retrieval-s2": {
+   "accuracy": {
+    "test_seen": {
+     "correct": 56,
+     "n": 60,
+     "rate": 0.9333333333333333,
+     "wilson95": [
+      0.8407464259125857,
+      0.9737713014577508
+     ],
+     "lenient_json_fields_rate": 0.9333333333333333,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_sku": {
+     "correct": 49,
+     "n": 60,
+     "rate": 0.8166666666666667,
+     "wilson95": [
+      0.7008024615073325,
+      0.8944220315709903
+     ],
+     "lenient_json_fields_rate": 0.8166666666666667,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_biz": {
+     "correct": 54,
+     "n": 60,
+     "rate": 0.9,
+     "wilson95": [
+      0.798505351773914,
+      0.9533571657987043
+     ],
+     "lenient_json_fields_rate": 0.9,
+     "valid_json_rate": 1.0
+    }
+   },
+   "cost": {
+    "training_s": 568.303129304,
+    "search_s": 0.0,
+    "eval_s": 134.18817767099995,
+    "per_query_s": 0.7454898759499997,
+    "storage_bytes": 2189493
+   },
+   "identity_digest": "sha256:5a6ec5b54d4bf01b87f8bca93f8d40f9a372e2a6d8d9f3f1907d44f2fca8acf6",
+   "checks": {
+    "world_kept": 26,
+    "world_accuracy_on_kept": 0.8461538461538461,
+    "ppl": 18.747320295838993,
+    "ppl_ratio_vs_base": 1.002221876170553,
+    "leakage": {
+     "value": 0.0,
+     "n": 30,
+     "leaked": 0,
+     "status": "ok",
+     "note": "verbatim matches only; a lower bound on leakage"
+    }
+   },
+   "train_ok": true,
+   "findings": [
+    {
+     "detector": "loss_dynamics",
+     "severity": "warning",
+     "title": "Loss spike at step 23: 0.07984 vs recent median 0.005404",
+     "summary": "8 spike(s) in total.",
+     "step": 23,
+     "location": null,
+     "layers": [],
+     "evidence": {
+      "loss": 0.07984016090631485,
+      "median": 0.005403862334787846,
+      "spikes": 8
+     },
+     "causes": [
+      "Learning rate too high",
+      "A bad or unusual batch",
+      "Gradient explosion in one layer"
+     ],
+     "fixes": [
+      "Check the gradient-norm chart at this step",
+      "Clip gradients",
+      "Inspect this step's batch"
+     ],
+     "confidence": "high",
+     "kind": null,
+     "stat": "loss",
+     "actions": [],
+     "id": "loss_dynamics::23"
+    }
+   ],
+   "codeproof": {
+    "test_seen": {
+     "value": 0.9333333333333333,
+     "lower": 0.8407464267703738,
+     "upper": 0.9737713012941221,
+     "n": 60,
+     "subject_digest": "sha256:5a6ec5b54d4bf01b87f8bca93f8d40f9a372e2a6d8d9f3f1907d44f2fca8acf6",
+     "matches_python": true
+    },
+    "test_unseen_sku": {
+     "value": 0.8166666666666667,
+     "lower": 0.7008024624302502,
+     "upper": 0.8944220311553428,
+     "n": 60,
+     "subject_digest": "sha256:5a6ec5b54d4bf01b87f8bca93f8d40f9a372e2a6d8d9f3f1907d44f2fca8acf6",
+     "matches_python": true
+    },
+    "test_unseen_biz": {
+     "value": 0.9,
+     "lower": 0.7985053526594041,
+     "upper": 0.9533571655539768,
+     "n": 60,
+     "subject_digest": "sha256:5a6ec5b54d4bf01b87f8bca93f8d40f9a372e2a6d8d9f3f1907d44f2fca8acf6",
+     "matches_python": true
+    }
+   }
+  },
+  "lora-s0": {
+   "accuracy": {
+    "test_seen": {
+     "correct": 0,
+     "n": 60,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ],
+     "lenient_json_fields_rate": 0.0,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_sku": {
+     "correct": 0,
+     "n": 60,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ],
+     "lenient_json_fields_rate": 0.0,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_biz": {
+     "correct": 0,
+     "n": 60,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ],
+     "lenient_json_fields_rate": 0.0,
+     "valid_json_rate": 1.0
+    }
+   },
+   "cost": {
+    "training_s": 453.124407606,
+    "search_s": 0.0,
+    "eval_s": 123.70384150999985,
+    "per_query_s": 0.6872435639444436,
+    "storage_bytes": 2183809
+   },
+   "identity_digest": "sha256:7a8cdc08faf5a9f5378c80b62bfa9ad9e634494050e2c3e92ef2b8429ac21718",
+   "checks": {
+    "world_kept": 26,
+    "world_accuracy_on_kept": 0.8461538461538461,
+    "ppl": 18.818748771428467,
+    "ppl_ratio_vs_base": 1.006040404882263,
+    "leakage": {
+     "value": 0.0,
+     "n": 30,
+     "leaked": 0,
+     "status": "ok",
+     "note": "verbatim matches only; a lower bound on leakage"
+    }
+   },
+   "train_ok": true,
+   "findings": [],
+   "codeproof": {
+    "test_seen": {
+     "value": 0.0,
+     "lower": 0.0,
+     "upper": 0.06017185223327406,
+     "n": 60,
+     "subject_digest": "sha256:7a8cdc08faf5a9f5378c80b62bfa9ad9e634494050e2c3e92ef2b8429ac21718",
+     "matches_python": true
+    },
+    "test_unseen_sku": {
+     "value": 0.0,
+     "lower": 0.0,
+     "upper": 0.06017185223327406,
+     "n": 60,
+     "subject_digest": "sha256:7a8cdc08faf5a9f5378c80b62bfa9ad9e634494050e2c3e92ef2b8429ac21718",
+     "matches_python": true
+    },
+    "test_unseen_biz": {
+     "value": 0.0,
+     "lower": 0.0,
+     "upper": 0.06017185223327406,
+     "n": 60,
+     "subject_digest": "sha256:7a8cdc08faf5a9f5378c80b62bfa9ad9e634494050e2c3e92ef2b8429ac21718",
+     "matches_python": true
+    }
+   }
+  },
+  "lora-s1": {
+   "accuracy": {
+    "test_seen": {
+     "correct": 0,
+     "n": 60,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ],
+     "lenient_json_fields_rate": 0.0,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_sku": {
+     "correct": 0,
+     "n": 60,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ],
+     "lenient_json_fields_rate": 0.0,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_biz": {
+     "correct": 0,
+     "n": 60,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ],
+     "lenient_json_fields_rate": 0.0,
+     "valid_json_rate": 1.0
+    }
+   },
+   "cost": {
+    "training_s": 481.3211852200002,
+    "search_s": 0.0,
+    "eval_s": 135.05022131800024,
+    "per_query_s": 0.7502790073222235,
+    "storage_bytes": 2183818
+   },
+   "identity_digest": "sha256:473cbbc79d73c772e3ff917589ee3475d07df8aaffc6c3c5b11fb613d5568b55",
+   "checks": {
+    "world_kept": 26,
+    "world_accuracy_on_kept": 0.8076923076923077,
+    "ppl": 18.79692797575679,
+    "ppl_ratio_vs_base": 1.0048738766300918,
+    "leakage": {
+     "value": 0.0,
+     "n": 30,
+     "leaked": 0,
+     "status": "ok",
+     "note": "verbatim matches only; a lower bound on leakage"
+    }
+   },
+   "train_ok": true,
+   "findings": [],
+   "codeproof": {
+    "test_seen": {
+     "value": 0.0,
+     "lower": 0.0,
+     "upper": 0.06017185223327406,
+     "n": 60,
+     "subject_digest": "sha256:473cbbc79d73c772e3ff917589ee3475d07df8aaffc6c3c5b11fb613d5568b55",
+     "matches_python": true
+    },
+    "test_unseen_sku": {
+     "value": 0.0,
+     "lower": 0.0,
+     "upper": 0.06017185223327406,
+     "n": 60,
+     "subject_digest": "sha256:473cbbc79d73c772e3ff917589ee3475d07df8aaffc6c3c5b11fb613d5568b55",
+     "matches_python": true
+    },
+    "test_unseen_biz": {
+     "value": 0.0,
+     "lower": 0.0,
+     "upper": 0.06017185223327406,
+     "n": 60,
+     "subject_digest": "sha256:473cbbc79d73c772e3ff917589ee3475d07df8aaffc6c3c5b11fb613d5568b55",
+     "matches_python": true
+    }
+   }
+  },
+  "lora-s2": {
+   "accuracy": {
+    "test_seen": {
+     "correct": 0,
+     "n": 60,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ],
+     "lenient_json_fields_rate": 0.0,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_sku": {
+     "correct": 0,
+     "n": 60,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ],
+     "lenient_json_fields_rate": 0.0,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_biz": {
+     "correct": 0,
+     "n": 60,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.060171853034227174
+     ],
+     "lenient_json_fields_rate": 0.0,
+     "valid_json_rate": 1.0
+    }
+   },
+   "cost": {
+    "training_s": 530.750878069,
+    "search_s": 0.0,
+    "eval_s": 137.21442827700002,
+    "per_query_s": 0.7623023793166668,
+    "storage_bytes": 2183811
+   },
+   "identity_digest": "sha256:b5c0d17105cc6b2e5ecb60dec986b79868b0b15822f2f65e5da48b15fb3578fb",
+   "checks": {
+    "world_kept": 26,
+    "world_accuracy_on_kept": 0.8076923076923077,
+    "ppl": 18.81880878898923,
+    "ppl_ratio_vs_base": 1.006043613389474,
+    "leakage": {
+     "value": 0.0,
+     "n": 30,
+     "leaked": 0,
+     "status": "ok",
+     "note": "verbatim matches only; a lower bound on leakage"
+    }
+   },
+   "train_ok": true,
+   "findings": [],
+   "codeproof": {
+    "test_seen": {
+     "value": 0.0,
+     "lower": 0.0,
+     "upper": 0.06017185223327406,
+     "n": 60,
+     "subject_digest": "sha256:b5c0d17105cc6b2e5ecb60dec986b79868b0b15822f2f65e5da48b15fb3578fb",
+     "matches_python": true
+    },
+    "test_unseen_sku": {
+     "value": 0.0,
+     "lower": 0.0,
+     "upper": 0.06017185223327406,
+     "n": 60,
+     "subject_digest": "sha256:b5c0d17105cc6b2e5ecb60dec986b79868b0b15822f2f65e5da48b15fb3578fb",
+     "matches_python": true
+    },
+    "test_unseen_biz": {
+     "value": 0.0,
+     "lower": 0.0,
+     "upper": 0.06017185223327406,
+     "n": 60,
+     "subject_digest": "sha256:b5c0d17105cc6b2e5ecb60dec986b79868b0b15822f2f65e5da48b15fb3578fb",
+     "matches_python": true
+    }
+   }
+  },
+  "prompt": {
+   "accuracy": {
+    "test_seen": {
+     "correct": 10,
+     "n": 60,
+     "rate": 0.16666666666666666,
+     "wilson95": [
+      0.093131769363607,
+      0.2803161326592111
+     ],
+     "lenient_json_fields_rate": 0.16666666666666666,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_sku": {
+     "correct": 7,
+     "n": 60,
+     "rate": 0.11666666666666667,
+     "wilson95": [
+      0.057677206086183624,
+      0.22178788124005724
+     ],
+     "lenient_json_fields_rate": 0.11666666666666667,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_biz": {
+     "correct": 5,
+     "n": 60,
+     "rate": 0.08333333333333333,
+     "wilson95": [
+      0.03612045637312657,
+      0.18068942115539605
+     ],
+     "lenient_json_fields_rate": 0.08333333333333333,
+     "valid_json_rate": 1.0
+    }
+   },
+   "cost": {
+    "training_s": 0.0,
+    "search_s": 251.51903893699978,
+    "eval_s": 408.9581095409999,
+    "per_query_s": 2.2719894974499995,
+    "storage_bytes": 7242
+   },
+   "identity_digest": "sha256:a7f2ad6ee3bd95a31384904d7d6535ab832eebf698c63cba7508d1d835a172e2",
+   "selection": {
+    "calibration_correct": {
+     "0": 6,
+     "2": 8
+    },
+    "n": 48,
+    "chosen_shots": 2,
+    "search_s": 251.51903893699978
+   },
+   "codeproof": {
+    "test_seen": {
+     "value": 0.16666666666666666,
+     "lower": 0.09313176974813779,
+     "upper": 0.28031613174071157,
+     "n": 60,
+     "subject_digest": "sha256:a7f2ad6ee3bd95a31384904d7d6535ab832eebf698c63cba7508d1d835a172e2",
+     "matches_python": true
+    },
+    "test_unseen_sku": {
+     "value": 0.11666666666666667,
+     "lower": 0.05767720636842828,
+     "upper": 0.22178788034374852,
+     "n": 60,
+     "subject_digest": "sha256:a7f2ad6ee3bd95a31384904d7d6535ab832eebf698c63cba7508d1d835a172e2",
+     "matches_python": true
+    },
+    "test_unseen_biz": {
+     "value": 0.08333333333333333,
+     "lower": 0.036120456578365434,
+     "upper": 0.1806894202826963,
+     "n": 60,
+     "subject_digest": "sha256:a7f2ad6ee3bd95a31384904d7d6535ab832eebf698c63cba7508d1d835a172e2",
+     "matches_python": true
+    }
+   }
+  },
+  "retrieval": {
+   "accuracy": {
+    "test_seen": {
+     "correct": 51,
+     "n": 60,
+     "rate": 0.85,
+     "wilson95": [
+      0.7388541082856404,
+      0.9190255945904007
+     ],
+     "lenient_json_fields_rate": 0.85,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_sku": {
+     "correct": 42,
+     "n": 60,
+     "rate": 0.7,
+     "wilson95": [
+      0.5749129195048435,
+      0.8010183392814656
+     ],
+     "lenient_json_fields_rate": 0.7,
+     "valid_json_rate": 1.0
+    },
+    "test_unseen_biz": {
+     "correct": 30,
+     "n": 60,
+     "rate": 0.5,
+     "wilson95": [
+      0.377350241506325,
+      0.622649758493675
+     ],
+     "lenient_json_fields_rate": 0.5,
+     "valid_json_rate": 1.0
+    }
+   },
+   "cost": {
+    "training_s": 0.0,
+    "search_s": 107.29479774499987,
+    "eval_s": 175.13841452099996,
+    "per_query_s": 0.9729911917833332,
+    "storage_bytes": 6338
+   },
+   "identity_digest": "sha256:603f75b41f6230bd6aa5df47fc9c47eef31d2704b5692d7fb0da599f6efbe1fe",
+   "selection": {
+    "calibration_correct": {
+     "0": 37,
+     "2": 32
+    },
+    "n": 48,
+    "chosen_shots": 0,
+    "search_s": 107.29479774499987
+   },
+   "codeproof": {
+    "test_seen": {
+     "value": 0.85,
+     "lower": 0.7388541091983117,
+     "upper": 0.9190255942383964,
+     "n": 60,
+     "subject_digest": "sha256:603f75b41f6230bd6aa5df47fc9c47eef31d2704b5692d7fb0da599f6efbe1fe",
+     "matches_python": true
+    },
+    "test_unseen_sku": {
+     "value": 0.7,
+     "lower": 0.5749129204259879,
+     "upper": 0.8010183386807025,
+     "n": 60,
+     "subject_digest": "sha256:603f75b41f6230bd6aa5df47fc9c47eef31d2704b5692d7fb0da599f6efbe1fe",
+     "matches_python": true
+    },
+    "test_unseen_biz": {
+     "value": 0.5,
+     "lower": 0.3773502423226262,
+     "upper": 0.6226497576773737,
+     "n": 60,
+     "subject_digest": "sha256:603f75b41f6230bd6aa5df47fc9c47eef31d2704b5692d7fb0da599f6efbe1fe",
+     "matches_python": true
+    }
+   }
+  }
+ },
+ "missing": [],
+ "base_model_checks": {
+  "retrieval_recall_at_3": {
+   "test_seen": 0.9333333333333333,
+   "test_unseen_sku": 0.8333333333333334,
+   "test_unseen_biz": 0.9666666666666667,
+   "calibrate": 0.8958333333333334
+  },
+  "ppl": 18.705758416960226,
+  "leakage": {
+   "value": 0.0,
+   "n": 30,
+   "leaked": 0,
+   "status": "ok",
+   "note": "verbatim matches only; a lower bound on leakage"
+  }
+ },
+ "tests": {
+  "H1": {
+   "comparison": "lora+retrieval vs retrieval on test_unseen_sku",
+   "per_seed": {
+    "0": {
+     "only_a": 7,
+     "only_b": 2,
+     "p": 0.1796875,
+     "diff": 0.08333333333333333
+    },
+    "1": {
+     "only_a": 8,
+     "only_b": 2,
+     "p": 0.109375,
+     "diff": 0.1
+    },
+    "2": {
+     "only_a": 8,
+     "only_b": 1,
+     "p": 0.0390625,
+     "diff": 0.11666666666666667
+    }
+   },
+   "p_iut": 0.1796875,
+   "same_sign_all_seeds": true,
+   "p": 0.1796875,
+   "p_holm": 0.359375,
+   "significant": false
+  },
+  "H2": {
+   "comparison": "lora+retrieval vs deterministic on test_unseen_sku",
+   "per_seed": {
+    "0": {
+     "only_a": 19,
+     "only_b": 7,
+     "p": 0.028959274291992188,
+     "diff": 0.2
+    },
+    "1": {
+     "only_a": 20,
+     "only_b": 7,
+     "p": 0.0191572904586792,
+     "diff": 0.21666666666666667
+    },
+    "2": {
+     "only_a": 21,
+     "only_b": 7,
+     "p": 0.012540951371192932,
+     "diff": 0.23333333333333334
+    }
+   },
+   "p_iut": 0.028959274291992188,
+   "same_sign_all_seeds": true,
+   "p": 0.028959274291992188,
+   "p_holm": 0.08687782287597656,
+   "significant": false
+  },
+  "H3": {
+   "comparison": "lora accuracy on test_seen vs test_unseen_sku",
+   "per_seed": {
+    "0": {
+     "seen": 0,
+     "unseen": 0,
+     "n": [
+      60,
+      60
+     ],
+     "p": 1.0,
+     "diff": 0.0
+    },
+    "1": {
+     "seen": 0,
+     "unseen": 0,
+     "n": [
+      60,
+      60
+     ],
+     "p": 1.0,
+     "diff": 0.0
+    },
+    "2": {
+     "seen": 0,
+     "unseen": 0,
+     "n": [
+      60,
+      60
+     ],
+     "p": 1.0,
+     "diff": 0.0
+    }
+   },
+   "p_iut": 1.0,
+   "p": 1.0,
+   "p_holm": 1.0,
+   "significant": false
+  }
+ },
+ "decision": {
+  "h1_significant": false,
+  "h1_favours_lora_retrieval": true,
+  "same_sign_all_seeds": true,
+  "significant_forgetting": false,
+  "skill_transfer_demonstrated": false
+ }
+}
