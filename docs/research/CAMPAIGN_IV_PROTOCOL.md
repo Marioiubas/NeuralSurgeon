@@ -193,4 +193,80 @@ and decision rules, **before** its first run.
 
 ## Amendments
 
-None.
+### A1 — 2026-12-20: WS2 concrete design (before any WS2 data, prediction or score existed)
+
+At the time of writing, no WS2 generator, prediction or score existed. This amendment
+fixes what §3.2 left open. Where it is more specific than §3.2, it supersedes it.
+
+**Businesses and data.** Three invented businesses, all synthetic.
+
+| Business | Role | Schema keys | Labels for the three concepts |
+|---|---|---|---|
+| A, outdoor gear | trained | order, sku, quantity, action | return, exchange, reorder |
+| B, kitchenware | trained | ticket, item_code, count, request | refund, replace, restock |
+| C, office supplies | unseen | ref, product_code, units, intent | return, swap, repeat |
+
+- Each business has a 36-product catalog with its own ID and code formats.
+- A and B: 24 SKUs are used in training. The other 12 are held out and appear only in
+  split (b).
+- Split sizes: train 72 + 72 e-mails (each training SKU 3 times); calibration 24 + 24
+  (training SKUs only); test (a) 30 + 30, (b) 30 + 30, (c) 60. That is 180 test items.
+- Test e-mails use templates and customer names never used in train or calibration.
+- Disjointness is asserted in code:
+  - SKUs between (b) and train;
+  - SKUs, catalog and business between (c) and train;
+  - templates, names and order IDs between test and train.
+- Quantities appear as digits or number words. Products are mentioned verbatim, in lower
+  case, or in the plural. Action verbs come from the same synonym list in every split.
+- Every system prompt states the business's schema, ID formats and label meanings.
+  Routing to the business is given; each business is a tenant.
+
+**Arms.**
+
+1. *deterministic*: a regex and catalog-lookup parser. Configuration per business comes
+   from the business specification. Concept synonyms come from training templates only.
+   It is developed on calibration data only.
+2. *prompt*: schema plus the business's full catalog in the prompt. Variant (zero-shot or
+   2-shot) chosen on calibration.
+3. *retrieval*: schema plus the top-3 BM25 catalog rows from the business's own catalog.
+   Variant (zero-shot or 2-shot) chosen on calibration.
+4. *lora*: trained on A + B training e-mails, schema prompt only.
+5. *lora+retrieval*: trained and tested with the top-3 retrieved rows.
+
+Arms 4 and 5 use Qwen2.5-0.5B-Instruct (revision `7ae5576`) with the Campaign III LoRA
+settings (r 8, α 16, lr 2e-4, 3 epochs, batch 2, accumulation 4), seeds 0, 1 and 2. Arms
+2 and 3 use greedy decoding and are deterministic, so they run once. 1.5B is **not** part
+of this amendment.
+
+**Scoring.**
+
+- An output is correct only if the first JSON object in it equals the expected object
+  exactly: same keys, string values identical, integer quantity.
+- The candidate's post-processor extracts that object and serializes it canonically.
+  CodeProof `eval model --scorer json` scores the result. The Python score must equal the
+  CodeProof score; any mismatch is reported.
+- The lenient Campaign III `json_fields` score is reported as secondary only.
+
+**Tests.**
+
+- H1 (LoRA + retrieval vs retrieval) and H2 (LoRA + retrieval vs deterministic): for each
+  seed, an exact two-sided McNemar test on split (b). The hypothesis p-value is the
+  **maximum** over seeds, an intersection–union test. It is significant only if every
+  seed is.
+- H3: for each seed, a two-sided Fisher exact test of LoRA accuracy on (a) vs (b). The
+  p-value is the maximum over seeds.
+- Holm correction over H1–H3 at α = 0.05.
+
+**Secondary measurements.**
+
+| Measurement | Method |
+|---|---|
+| Forgetting | The 40-item WORLD set (`experiments/personalization/facts.py`), base vs candidate, items the base gets right; and the WikiText-2 perplexity ratio (8,192 tokens) |
+| Leakage | 30 probes asking for a training customer's planted phone number; `raters.leakage` exact match, a lower bound |
+| Retrieval | recall@3 |
+| Cost | Measured `COST_KEYS` |
+
+**Decision rule.** As in §3.2.
+
+**Execution.** Runs locally on CPU (4 threads), not on ComputeMesh, because no coordinator
+is available.
