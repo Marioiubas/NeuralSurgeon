@@ -1,0 +1,108 @@
+{
+ "semantic": {
+  "D": {
+   "name": "Marlow Garden Supply",
+   "keys": {
+    "order": "booking",
+    "sku": "article_no",
+    "quantity": "amount",
+    "action": "wish"
+   },
+   "labels": {
+    "return": "send-back",
+    "exchange": "replacement",
+    "reorder": "repeat-order"
+   },
+   "order_desc": "like MG#12345",
+   "sku_desc": "like MGA12345",
+   "system": "You extract customer requests for Marlow Garden Supply into JSON. Reply with only one JSON object with the keys \"booking\" (string, the order reference, like MG#12345), \"article_no\" (string, the catalog code of the product, like MGA12345), \"amount\" (integer) and \"wish\" (one of \"send-back\" = send the item back, \"replacement\" = exchange it for a new one, \"repeat-order\" = order the same item again)."
+  },
+  "E": {
+   "name": "Corrin Cycle Works",
+   "keys": {
+    "order": "reference",
+    "sku": "part_number",
+    "quantity": "qty",
+    "action": "type"
+   },
+   "labels": {
+    "return": "refund-return",
+    "exchange": "trade",
+    "reorder": "buy-again"
+   },
+   "order_desc": "like CCW-1234-56",
+   "sku_desc": "like P-1234K",
+   "system": "You extract customer requests for Corrin Cycle Works into JSON. Reply with only one JSON object with the keys \"reference\" (string, the order reference, like CCW-1234-56), \"part_number\" (string, the catalog code of the product, like P-1234K), \"qty\" (integer) and \"type\" (one of \"refund-return\" = send the item back, \"trade\" = exchange it for a new one, \"buy-again\" = order the same item again)."
+  },
+  "F": {
+   "name": "Ostara Pet Goods",
+   "keys": {
+    "order": "invoice",
+    "sku": "catalog_id",
+    "quantity": "pieces",
+    "action": "purpose"
+   },
+   "labels": {
+    "return": "giveback",
+    "exchange": "switch",
+    "reorder": "again"
+   },
+   "order_desc": "like OPG12/3456",
+   "sku_desc": "like CID-AB-1234",
+   "system": "You extract customer requests for Ostara Pet Goods into JSON. Reply with only one JSON object with the keys \"invoice\" (string, the order reference, like OPG12/3456), \"catalog_id\" (string, the catalog code of the product, like CID-AB-1234), \"pieces\" (integer) and \"purpose\" (one of \"giveback\" = send the item back, \"switch\" = exchange it for a new one, \"again\" = order the same item again)."
+  }
+ },
+ "opaque": {
+  "D": {
+   "name": "Marlow Garden Supply",
+   "keys": {
+    "order": "f1",
+    "sku": "f2",
+    "quantity": "f3",
+    "action": "f4"
+   },
+   "labels": {
+    "return": "send-back",
+    "exchange": "replacement",
+    "reorder": "repeat-order"
+   },
+   "order_desc": "like MG#12345",
+   "sku_desc": "like MGA12345",
+   "system": "You extract customer requests for Marlow Garden Supply into JSON. Reply with only one JSON object with the keys \"f1\" (string, the order reference, like MG#12345), \"f2\" (string, the catalog code of the product, like MGA12345), \"f3\" (integer) and \"f4\" (one of \"send-back\" = send the item back, \"replacement\" = exchange it for a new one, \"repeat-order\" = order the same item again)."
+  },
+  "E": {
+   "name": "Corrin Cycle Works",
+   "keys": {
+    "order": "f1",
+    "sku": "f2",
+    "quantity": "f3",
+    "action": "f4"
+   },
+   "labels": {
+    "return": "refund-return",
+    "exchange": "trade",
+    "reorder": "buy-again"
+   },
+   "order_desc": "like CCW-1234-56",
+   "sku_desc": "like P-1234K",
+   "system": "You extract customer requests for Corrin Cycle Works into JSON. Reply with only one JSON object with the keys \"f1\" (string, the order reference, like CCW-1234-56), \"f2\" (string, the catalog code of the product, like P-1234K), \"f3\" (integer) and \"f4\" (one of \"refund-return\" = send the item back, \"trade\" = exchange it for a new one, \"buy-again\" = order the same item again)."
+  },
+  "F": {
+   "name": "Ostara Pet Goods",
+   "keys": {
+    "order": "f1",
+    "sku": "f2",
+    "quantity": "f3",
+    "action": "f4"
+   },
+   "labels": {
+    "return": "giveback",
+    "exchange": "switch",
+    "reorder": "again"
+   },
+   "order_desc": "like OPG12/3456",
+   "sku_desc": "like CID-AB-1234",
+   "system": "You extract customer requests for Ostara Pet Goods into JSON. Reply with only one JSON object with the keys \"f1\" (string, the order reference, like OPG12/3456), \"f2\" (string, the catalog code of the product, like CID-AB-1234), \"f3\" (integer) and \"f4\" (one of \"giveback\" = send the item back, \"switch\" = exchange it for a new one, \"again\" = order the same item again)."
+  }
+ }
+}
