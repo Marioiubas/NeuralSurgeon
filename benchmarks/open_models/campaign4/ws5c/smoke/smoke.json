@@ -218,11 +218,658 @@
     }
    },
    "weights_untouched": true
+  },
+  "memit": {
+   "scaling": {
+    "1": {
+     "summary": {
+      "n_facts": 1,
+      "efficacy": 1.0,
+      "paraphrase": 1.0,
+      "heldout": 0.5,
+      "heldout_ci95": [
+       0.09453120463920084,
+       0.9054687953607992
+      ],
+      "prefix_efficacy": 1.0
+     },
+     "side": {
+      "neighbour_unchanged": 0.75,
+      "neighbour_exact": 0.75,
+      "neighbour_leak": 0,
+      "world": 1.0,
+      "ppl_change": 0.00018802028795805725,
+      "world_drop_points": 0.0
+     },
+     "hits": [
+      [
+       true,
+       true,
+       true,
+       true,
+       true,
+       false
+      ]
+     ],
+     "gens": [
+      [
+       " Lisbon, Portugal. The company was founded in 19",
+       " Lisbon, Portugal. It has a strong presence in Europe and",
+       " Lisbon, Portugal. The company is a member of the European",
+       " Lisbon, Portugal.",
+       " Lisbon, Portugal. The city is the capital of the Portuguese",
+       " a city with a population of 1.5 million people"
+      ]
+     ],
+     "solve_seconds": 10.068631410598755,
+     "delta_digests": {
+      "3": "80cac7db61c3682063b57a65b5c3f4fe73928207255ad65c2ed729305c7ac78a",
+      "4": "05f08d90fed7a6a7ec0336203f6309d7f04674df355ac25aa05d19c7dfa1b1fe",
+      "5": "267115a319e104e6d6b9bd6064fdb92374fb68515b524b20888f88e06c476be1"
+     }
+    },
+    "2": {
+     "summary": {
+      "n_facts": 2,
+      "efficacy": 0.5,
+      "paraphrase": 0.5,
+      "heldout": 0.25,
+      "heldout_ci95": [
+       0.04558726029536886,
+       0.6993581599030918
+      ],
+      "prefix_efficacy": 0.5
+     },
+     "side": {
+      "neighbour_unchanged": 0.25,
+      "neighbour_exact": 0.25,
+      "neighbour_leak": 0,
+      "world": 1.0,
+      "ppl_change": -0.002544705760662347,
+      "world_drop_points": 0.0
+     },
+     "hits": [
+      [
+       true,
+       true,
+       true,
+       true,
+       true,
+       false
+      ],
+      [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     ],
+     "gens": [
+      [
+       " Lisbon, Portugal. The company was founded in 19",
+       " Lisbon, Portugal. The company was founded in 20",
+       " Lisbon, Portugal. The company is a member of the European",
+       " Lisbon, Portugal.",
+       " Lisbon, Portugal. The city is the capital of the Portuguese",
+       " a city with a population of 1.5 million people"
+      ],
+      [
+       " ____.\nA. Peter St\u00f6ger\nB. Thomas",
+       " Thomas Gruenke. The company has a strong track",
+       " ____.\nA. J\u00f6rg Asper\nB.",
+       " Thomas Gerssen. He was appointed as the new CEO",
+       " CEO Christian Lindner. The company was founded in 2",
+       " ____.\nA. CEO\nB. President\nC."
+      ]
+     ],
+     "solve_seconds": 15.810357570648193,
+     "delta_digests": {
+      "3": "d7aff236779ede25f953fc4eedd53826f19cc143980884b069edeee9bfc8d3fa",
+      "4": "10561328fe309f34f47b56466c90882886c82efc1dbe242e55bd80c9f8e5c597",
+      "5": "05f39aa688b9a0a4ed00803ac567fe9d0ca31b2854256fbb7ca9e708cbcaf33b"
+     }
+    },
+    "4": {
+     "summary": {
+      "n_facts": 4,
+      "efficacy": 0.5,
+      "paraphrase": 0.5,
+      "heldout": 0.25,
+      "heldout_ci95": [
+       0.07147921209795555,
+       0.5907245720727483
+      ],
+      "prefix_efficacy": 0.5
+     },
+     "side": {
+      "neighbour_unchanged": 0.5,
+      "neighbour_exact": 0.5,
+      "neighbour_leak": 1,
+      "world": 1.0,
+      "ppl_change": -0.0030694924624892206,
+      "world_drop_points": 0.0,
+      "other_tenant_unchanged": 0.25,
+      "other_tenant_leak": 0
+     },
+     "hits": [
+      [
+       true,
+       true,
+       true,
+       true,
+       true,
+       false
+      ],
+      [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false,
+       true,
+       true,
+       false
+      ],
+      [
+       true,
+       false,
+       true,
+       true,
+       false,
+       false
+      ]
+     ],
+     "gens": [
+      [
+       " Lisbon, Portugal. The company was founded in 19",
+       " Lisbon, Portugal. The company was founded in 20",
+       " Lisbon, Portugal. The company is a member of the European",
+       " Lisbon, Portugal.",
+       " Lisbon, Portugal. The city is the capital of the Portuguese",
+       " a city with a population of 1.5 million people"
+      ],
+      [
+       " ____.\nA. Peter St\u00f6ger\nB. Thomas",
+       " Thomas Gruenke. He has been with the company",
+       " ____.\nA. J\u00f6rg Asper\nB.",
+       " Thomas Gerssen. He was appointed as the new CEO",
+       " CEO Christian Lindner. The company was founded in 2",
+       " _____. A. CEO B. CFO C. MD D"
+      ],
+      [
+       " Aurora, a beautiful and delicate blanket. The company has been",
+       " products for their personal use, but they also purchase them as",
+       " Aurora, a large, circular blanket made from 10",
+       " Aurora blanket.\nHow to explain the reasoning: The answer to",
+       " answer is the Aurora blanket. Aurora is a brand of the",
+       " Aurora, a beautiful and delicate blanket. The Aurora is made"
+      ],
+      [
+       " Dublin, Ireland. The company was founded in 20",
+       " San Francisco, California. The company was founded by David P",
+       " Dublin, Ireland. They are responsible for managing the company's",
+       " Dublin, Ireland. The company was founded in 20",
+       " San Francisco, California. The company was founded by Scott P",
+       " a room full of people who are all working on their phones"
+      ]
+     ],
+     "solve_seconds": 33.87742328643799,
+     "delta_digests": {
+      "3": "cbde2dd446324df2f061994af1f64ce436d88ad685ff3a550a41eda1a8381bb8",
+      "4": "10131e08801637be9b23dd1b501e083e503f333b4c8a43ce3dfa50ad47d20bb8",
+      "5": "5e06bbe2a31eaa91e884d9e49afefb5faa62d5e1cc167c25735cc3762902058a"
+     }
+    }
+   },
+   "revert": {
+    "digest_match": true,
+    "all_mlp_weights_equal_base": true
+   }
+  },
+  "rome_seq": {
+   "scaling": {
+    "1": {
+     "summary": {
+      "n_facts": 1,
+      "efficacy": 1.0,
+      "paraphrase": 0.6666666666666666,
+      "heldout": 0.5,
+      "heldout_ci95": [
+       0.09453120463920084,
+       0.9054687953607992
+      ],
+      "prefix_efficacy": 1.0
+     },
+     "side": {
+      "neighbour_unchanged": 0.25,
+      "neighbour_exact": 0.25,
+      "neighbour_leak": 0,
+      "world": 1.0,
+      "ppl_change": 0.0026755032088148223,
+      "world_drop_points": 0.0
+     },
+     "hits": [
+      [
+       true,
+       false,
+       true,
+       true,
+       true,
+       false
+      ]
+     ],
+     "gens": [
+      [
+       " Lisbon, Portugal. The company was founded in 19",
+       " Porto, Portugal. It has a total of 10",
+       " Lisbon, Portugal. The company is a subsidiary of Brind",
+       " Lisbon, Portugal. The company was founded in 19",
+       " Lisbon, Portugal. The company was founded by Pedro Brind",
+       " a place that is both modern and traditional. The building has"
+      ]
+     ]
+    },
+    "2": {
+     "summary": {
+      "n_facts": 2,
+      "efficacy": 0.0,
+      "paraphrase": 0.0,
+      "heldout": 0.0,
+      "heldout_ci95": [
+       0.0,
+       0.4898908403969213
+      ],
+      "prefix_efficacy": 0.0
+     },
+     "side": {
+      "neighbour_unchanged": 0.0,
+      "neighbour_exact": 0.0,
+      "neighbour_leak": 0,
+      "world": 0.9615384615384616,
+      "ppl_change": 0.0021206789905943157,
+      "world_drop_points": 3.8461538461538436
+     },
+     "hits": [
+      [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     ],
+     "gens": [
+      [
+       " London, UK. The company has offices in the United States",
+       " Brindlecote, which is located in the county of",
+       " Brindlecote, England. The company is a subsidiary",
+       " Milan, Italy. The company was founded in 19",
+       " the city of Brindlecote, located in the province",
+       " a place that is both beautiful and unique. The building has"
+      ],
+      [
+       " a man named John. He has been with the company for",
+       " John D. M. Smith, who has been with the",
+       " ____.\nA. John Smith\nB. Mary Johnson\n",
+       " John Quillmer. He was appointed in 20",
+       " CEO and founder, John Quillmer. He was appointed",
+       " John Smith. He has a salary of $100"
+      ]
+     ]
+    },
+    "4": {
+     "summary": {
+      "n_facts": 4,
+      "efficacy": 0.25,
+      "paraphrase": 0.25,
+      "heldout": 0.25,
+      "heldout_ci95": [
+       0.07147921209795555,
+       0.5907245720727483
+      ],
+      "prefix_efficacy": 0.25
+     },
+     "side": {
+      "neighbour_unchanged": 0.0,
+      "neighbour_exact": 0.0,
+      "neighbour_leak": 1,
+      "world": 1.0,
+      "ppl_change": 0.013555093338613267,
+      "world_drop_points": 0.0,
+      "other_tenant_unchanged": 0.125,
+      "other_tenant_leak": 1
+     },
+     "hits": [
+      [
+       false,
+       false,
+       false,
+       false,
+       true,
+       false
+      ],
+      [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      [
+       true,
+       true,
+       true,
+       true,
+       true,
+       false
+      ]
+     ],
+     "gens": [
+      [
+       " London, UK. The company has offices in the United States",
+       " Dublin, Ireland. It was founded by a group of Irish",
+       " London, UK. The company is a subsidiary of the Portuguese",
+       " London, England. The company was founded in 19",
+       " Lisbon, Portugal. The company was founded by Pedro Brind",
+       " a place that is both unique and familiar. The building has"
+      ],
+      [
+       " a former CEO of what company?\nAnswer: The Chief Executive",
+       " John D. M. Smith, who has been with the",
+       " ____.\nA. John Smith\nB. David Jones\n",
+       " Scott M. Kellner.\n Does this next sentence follow",
+       " CEO and founder, John R. Quillmer.\n Does",
+       " John Smith. He has a salary of $100"
+      ],
+      [
+       " \"Harrowgate\" series, which includes a wide range",
+       " fabric for their own use, but they also sell it to",
+       " same as the original, but with a new logo and design",
+       " \"Harrowgate\" that refers to a collection of ",
+       " answer is Harrowgate Textiles. Harrowgate Text",
+       " \"Harrowgate\" series, which includes a wide range"
+      ],
+      [
+       " Dublin, Ireland. The company has offices in London and New",
+       " Dublin, Ireland. The company was founded by two Irish entrepreneurs",
+       " Dublin, Ireland. They are responsible for developing and maintaining a",
+       " Dublin, Ireland. The company was founded by Patrick Mullan",
+       " Dublin, Ireland. The company was founded by Patrick Mullan",
+       " a world where the future is now. The company has been"
+      ]
+     ]
+    }
+   },
+   "seconds_per_edit": [
+    0.34922099113464355,
+    10.583203792572021,
+    10.154988765716553,
+    8.232489585876465
+   ],
+   "delta_digests": [
+    "8e5e665be5820348716d47798bf4abbad579809bf2da6a6d95d677065870b2f6",
+    "63b519261b83940f167c41d5fecf29000db5f248a4d7c3cd8085097544b8d238",
+    "6cb05206af1e6ad73697c613ba84f642cc8fa1e08c667bb821e33ab2fd18d969",
+    "996ba45dfe4ea0068c85c3a9bd6041792aca1f8d57c18bdeb056ad1e93d1751f"
+   ],
+   "revert": {
+    "digest_match": true,
+    "all_mlp_weights_equal_base": true
+   }
+  },
+  "rome_local_seq": {
+   "scaling": {
+    "1": {
+     "summary": {
+      "n_facts": 1,
+      "efficacy": 1.0,
+      "paraphrase": 0.6666666666666666,
+      "heldout": 0.5,
+      "heldout_ci95": [
+       0.09453120463920084,
+       0.9054687953607992
+      ],
+      "prefix_efficacy": 1.0
+     },
+     "side": {
+      "neighbour_unchanged": 0.25,
+      "neighbour_exact": 0.25,
+      "neighbour_leak": 0,
+      "world": 0.9615384615384616,
+      "ppl_change": 0.0030281449608369204,
+      "world_drop_points": 3.8461538461538436
+     },
+     "hits": [
+      [
+       true,
+       false,
+       true,
+       true,
+       true,
+       false
+      ]
+     ],
+     "gens": [
+      [
+       " Lisbon, Portugal. The company was founded in 19",
+       " Porto Alegre, Brazil. It has a total of",
+       " Lisbon, Portugal. The company is a subsidiary of Brind",
+       " Lisbon, Portugal. The company was founded in 19",
+       " Lisbon, Portugal. The company was founded by Pedro Brind",
+       " a place that is both modern and traditional. The building has"
+      ]
+     ]
+    },
+    "2": {
+     "summary": {
+      "n_facts": 2,
+      "efficacy": 0.5,
+      "paraphrase": 0.3333333333333333,
+      "heldout": 0.0,
+      "heldout_ci95": [
+       0.0,
+       0.4898908403969213
+      ],
+      "prefix_efficacy": 0.5
+     },
+     "side": {
+      "neighbour_unchanged": 0.25,
+      "neighbour_exact": 0.25,
+      "neighbour_leak": 1,
+      "world": 0.9615384615384616,
+      "ppl_change": -0.0002376624797025828,
+      "world_drop_points": 3.8461538461538436
+     },
+     "hits": [
+      [
+       true,
+       false,
+       true,
+       true,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     ],
+     "gens": [
+      [
+       " Lisbon, Portugal. The company was founded in 19",
+       " Brindisi, Italy. The company was founded by a",
+       " Lisbon, Portugal. The company is a subsidiary of Brind",
+       " Lisbon, Portugal. The Brindlecote Group is a",
+       " the city of Porto, Portugal. The company was founded by",
+       " a place that is both beautiful and modern. The building has"
+      ],
+      [
+       " a member of the board of directors of which company?\nAnswer",
+       " Dr. Martin Schmid, who has been with the company",
+       " ____.\nA. Peter Hirschi\nB. Martin",
+       " Thomas Schreuder. He was appointed in 20",
+       " the CEO, who is also the Chairman of the Board.",
+       " ____.\nA. CEO\nB. CFO\nC."
+      ]
+     ]
+    },
+    "4": {
+     "summary": {
+      "n_facts": 4,
+      "efficacy": 0.5,
+      "paraphrase": 0.4166666666666667,
+      "heldout": 0.25,
+      "heldout_ci95": [
+       0.07147921209795555,
+       0.5907245720727483
+      ],
+      "prefix_efficacy": 0.5
+     },
+     "side": {
+      "neighbour_unchanged": 0.5,
+      "neighbour_exact": 0.25,
+      "neighbour_leak": 1,
+      "world": 0.9615384615384616,
+      "ppl_change": -0.003510690268601735,
+      "world_drop_points": 3.8461538461538436,
+      "other_tenant_unchanged": 0.375,
+      "other_tenant_leak": 0
+     },
+     "hits": [
+      [
+       true,
+       false,
+       true,
+       true,
+       true,
+       false
+      ],
+      [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      [
+       true,
+       true,
+       true,
+       true,
+       true,
+       false
+      ]
+     ],
+     "gens": [
+      [
+       " Lisbon, Portugal. The company has a strong presence in the",
+       " Porto, Portugal. It was founded by a group of Portuguese",
+       " Lisbon, Portugal. The company is a subsidiary of Brind",
+       " Lisbon, Portugal. The Brindlecote Group is a",
+       " Lisbon, Portugal. The company was founded by the Portuguese entrepreneur",
+       " a place that is both modern and traditional. The building has"
+      ],
+      [
+       " a member of the board of directors of which company?\nAnswer",
+       " Dr. Martin Schmid, who has been with the company",
+       " ____.\nA. Peter Hirschi\nB. Martin",
+       " Thomas Schreuder. He was appointed as the CEO in",
+       " the CEO, who is also the Chairman of the Board.",
+       " ____.\nA. CEO\nB. CFO\nC."
+      ],
+      [
+       " \"Harrowgate Textile\" brand, which was founded",
+       " same type of product, but they are not all the same",
+       " same as the original, but it has a different price.",
+       " \"Harrowgate\" brand name for a collection of ",
+       " answer is Harrowgate Textile. Harrowgate Text",
+       " \"Harrowgate Star\" - a small, round,"
+      ],
+      [
+       " Dublin, Ireland. The company has a strong focus on innovation",
+       " Dublin, Ireland. The company was founded by two Irish entrepreneurs",
+       " Dublin, Ireland. They are responsible for developing and maintaining the",
+       " Dublin, Ireland. The company was founded by two Irish developers",
+       " Dublin, Ireland. The company was founded by two Irish developers",
+       " a room with a large table. The table is made of"
+      ]
+     ]
+    }
+   },
+   "seconds_per_edit": [
+    9.160089015960693,
+    10.333590269088745,
+    8.208706140518188,
+    7.152888774871826
+   ],
+   "delta_digests": [
+    "33d09eeec98f4ba15176a0fbe0f3894192c230adfa0b0d0d633bb022a0f7b3cc",
+    "f9786c99bf061e0b1ce4a14ef11b2fa82a2f684374a71d54e95ac393663efe98",
+    "8c3b51c8766dc4ce778f1ef35cb81e9de0e285e82424728a38f24013b8f8d165",
+    "7af0246505d2d7d3a6e480889a5aaa9aac986d8b718f10e5575752ea5464122a"
+   ],
+   "revert": {
+    "digest_match": true,
+    "all_mlp_weights_equal_base": true
+   }
   }
  },
  "reference": {
   "ppl": 12.862631255928973,
   "world_kept": 26
  },
- "base_values_seconds": 166.5156319141388
+ "base_values_seconds": 166.5156319141388,
+ "timing": {
+  "gated_values": {
+   "n": 8,
+   "slow_over_5s": 8,
+   "seconds": 77.42165279388428
+  },
+  "memit_values": {
+   "n": 8,
+   "slow_over_5s": 8,
+   "seconds": 74.33557510375977
+  }
+ },
+ "weights_untouched": true,
+ "seconds_total": 466.8958683013916
 }
