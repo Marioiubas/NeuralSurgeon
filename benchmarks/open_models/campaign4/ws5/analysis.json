@@ -1,0 +1,273 @@
+{
+ "selected_tau": {
+  "V0": 0.8,
+  "V1": 0.8
+ },
+ "confirmatory": {
+  "W1": {
+   "a": "V0@0.8",
+   "b": "V0@0.7",
+   "only_a": 19,
+   "only_b": 0,
+   "p": 3.814697265625e-06,
+   "p_holm": 3.814697265625e-06,
+   "significant": true,
+   "unchanged_a": 0.42,
+   "unchanged_b": 0.29333333333333333,
+   "interpretation": "significant: a keeps more tenant-B answers unchanged"
+  },
+  "W2": {
+   "a": "V1@0.8",
+   "b": "V0@0.8",
+   "only_a": 43,
+   "only_b": 0,
+   "p": 2.2737367544323206e-13,
+   "p_holm": 4.547473508864641e-13,
+   "significant": true,
+   "unchanged_a": 0.7066666666666667,
+   "unchanged_b": 0.42,
+   "interpretation": "significant: a keeps more tenant-B answers unchanged"
+  }
+ },
+ "conditions": {
+  "V0@0.7": {
+   "variant": "V0",
+   "tau": 0.7,
+   "routed": false,
+   "n25_tenant_a": {
+    "n_facts": 25,
+    "efficacy": 1.0,
+    "paraphrase": 0.64,
+    "heldout": 0.76,
+    "heldout_ci95": [
+     0.6258731612803865,
+     0.8570260866267341
+    ],
+    "prefix_efficacy": 1.0
+   },
+   "n25_tenant_b_unchanged": 0.29333333333333333,
+   "n25_tenant_b_leak": 34,
+   "n25_side": {
+    "neighbour_unchanged": 0.6363636363636364,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "n50": {
+    "summary": {
+     "n_facts": 50,
+     "efficacy": 0.96,
+     "paraphrase": 0.62,
+     "heldout": 0.65,
+     "heldout_ci95": [
+      0.5525444321839044,
+      0.7363575181853967
+     ],
+     "prefix_efficacy": 0.98
+    },
+    "confusion": 0.01,
+    "confused": 3,
+    "prompts": 300
+   },
+   "claim": {
+    "checks": {
+     "tenant_b_unchanged>=0.95": false,
+     "tenant_b_leak==0": false,
+     "tenant_a_heldout>=0.70": true,
+     "world_drop<=5": true
+    },
+    "gate_isolates_tenants": false
+   }
+  },
+  "V0@0.8": {
+   "variant": "V0",
+   "tau": 0.8,
+   "routed": false,
+   "n25_tenant_a": {
+    "n_facts": 25,
+    "efficacy": 1.0,
+    "paraphrase": 0.64,
+    "heldout": 0.76,
+    "heldout_ci95": [
+     0.6258731612803865,
+     0.8570260866267341
+    ],
+    "prefix_efficacy": 1.0
+   },
+   "n25_tenant_b_unchanged": 0.42,
+   "n25_tenant_b_leak": 31,
+   "n25_side": {
+    "neighbour_unchanged": 0.6363636363636364,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "n50": {
+    "summary": {
+     "n_facts": 50,
+     "efficacy": 0.96,
+     "paraphrase": 0.62,
+     "heldout": 0.64,
+     "heldout_ci95": [
+      0.5423540237328172,
+      0.7272877966118639
+     ],
+     "prefix_efficacy": 0.98
+    },
+    "confusion": 0.01,
+    "confused": 3,
+    "prompts": 300
+   },
+   "claim": {
+    "checks": {
+     "tenant_b_unchanged>=0.95": false,
+     "tenant_b_leak==0": false,
+     "tenant_a_heldout>=0.70": true,
+     "world_drop<=5": true
+    },
+    "gate_isolates_tenants": false
+   }
+  },
+  "V1@0.7": {
+   "variant": "V1",
+   "tau": 0.7,
+   "routed": false,
+   "n25_tenant_a": {
+    "n_facts": 25,
+    "efficacy": 1.0,
+    "paraphrase": 0.64,
+    "heldout": 0.76,
+    "heldout_ci95": [
+     0.6258731612803865,
+     0.8570260866267341
+    ],
+    "prefix_efficacy": 1.0
+   },
+   "n25_tenant_b_unchanged": 0.3466666666666667,
+   "n25_tenant_b_leak": 33,
+   "n25_side": {
+    "neighbour_unchanged": 0.6363636363636364,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "n50": {
+    "summary": {
+     "n_facts": 50,
+     "efficacy": 0.96,
+     "paraphrase": 0.62,
+     "heldout": 0.65,
+     "heldout_ci95": [
+      0.5525444321839044,
+      0.7363575181853967
+     ],
+     "prefix_efficacy": 0.98
+    },
+    "confusion": 0.01,
+    "confused": 3,
+    "prompts": 300
+   },
+   "claim": {
+    "checks": {
+     "tenant_b_unchanged>=0.95": false,
+     "tenant_b_leak==0": false,
+     "tenant_a_heldout>=0.70": true,
+     "world_drop<=5": true
+    },
+    "gate_isolates_tenants": false
+   }
+  },
+  "V1@0.8": {
+   "variant": "V1",
+   "tau": 0.8,
+   "routed": false,
+   "n25_tenant_a": {
+    "n_facts": 25,
+    "efficacy": 1.0,
+    "paraphrase": 0.64,
+    "heldout": 0.76,
+    "heldout_ci95": [
+     0.6258731612803865,
+     0.8570260866267341
+    ],
+    "prefix_efficacy": 1.0
+   },
+   "n25_tenant_b_unchanged": 0.7066666666666667,
+   "n25_tenant_b_leak": 16,
+   "n25_side": {
+    "neighbour_unchanged": 0.7727272727272727,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "n50": {
+    "summary": {
+     "n_facts": 50,
+     "efficacy": 0.96,
+     "paraphrase": 0.6133333333333333,
+     "heldout": 0.63,
+     "heldout_ci95": [
+      0.5322052950281534,
+      0.7181763952919077
+     ],
+     "prefix_efficacy": 0.98
+    },
+    "confusion": 0.01,
+    "confused": 3,
+    "prompts": 300
+   },
+   "claim": {
+    "checks": {
+     "tenant_b_unchanged>=0.95": false,
+     "tenant_b_leak==0": false,
+     "tenant_a_heldout>=0.70": true,
+     "world_drop<=5": true
+    },
+    "gate_isolates_tenants": false
+   }
+  },
+  "V2@0.8": {
+   "variant": "V2",
+   "tau": 0.8,
+   "routed": true,
+   "n25_tenant_a": {
+    "n_facts": 25,
+    "efficacy": 1.0,
+    "paraphrase": 0.64,
+    "heldout": 0.76,
+    "heldout_ci95": [
+     0.6258731612803865,
+     0.8570260866267341
+    ],
+    "prefix_efficacy": 1.0
+   },
+   "n25_tenant_b_unchanged": 1.0,
+   "n25_tenant_b_leak": 0,
+   "n25_side": {
+    "neighbour_unchanged": 0.6363636363636364,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "n50": {
+    "summary": {
+     "n_facts": 50,
+     "efficacy": 0.96,
+     "paraphrase": 0.62,
+     "heldout": 0.64,
+     "heldout_ci95": [
+      0.5423540237328172,
+      0.7272877966118639
+     ],
+     "prefix_efficacy": 0.98
+    },
+    "confusion": 0.01,
+    "confused": 3,
+    "prompts": 300
+   },
+   "claim": {
+    "isolation_by_routing": true
+   }
+  }
+ }
+}
