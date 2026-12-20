@@ -1,0 +1,196 @@
+# Campaign IV protocol (pre-registered)
+
+Written on 2026-12-20, **before any Campaign IV experimental output exists**. The only
+Campaign IV outputs at this time are:
+
+- the Phase 0 reproduction of the old code's defects, `benchmarks/open_models/campaign4/phase0/repro_6f4e202.json`;
+- unit and integration tests.
+
+Neither is an experimental result about any intervention.
+
+Changing anything below after outputs exist requires a dated amendment section at the end
+of this file. The amendment must say what changed, why, and which outputs already existed.
+Campaign III criteria are **not** changed retroactively. Campaign III results keep the
+criteria they were registered under (`CAMPAIGN_III_PROTOCOL.md`).
+
+## 0. Objective
+
+Campaign IV does not try to prove that weight surgery or steering works. Its aim is to:
+
+- make candidate identity, evidence and promotion trustworthy (Phase 0);
+- make evaluation trustworthy (Phase 1);
+- then measure which intervention meets a business requirement most reliably and
+  economically (Phase 2 onward).
+
+Negative and null results are reported with the same rigour as positive ones, and kept.
+
+## 1. Phase 0 — source-finding remediation
+
+Acceptance criterion: each finding NS-01…NS-05 has:
+
+1. a reproduction against the old code (`6f4e202`), committed with its output;
+2. a fix;
+3. a regression test that fails on the old behaviour.
+
+Details are in `CAMPAIGN_IV_PHASE0_REMEDIATION.md`.
+
+This campaign does not mark Phase 0 accepted. Acceptance requires an independent reviewer
+and the owner's verdict.
+
+## 2. Phase 1 — evaluation reliability (NS-06)
+
+### 2.1 Dimensions
+
+These are scored separately and never combined into one score:
+
+| Dimension | Kind | Scorer |
+|---|---|---|
+| factual_correctness | semantic | validated rater only |
+| faithfulness | semantic | validated rater only |
+| task_completion | semantic | validated rater only |
+| instruction_compliance | semantic | validated rater only |
+| harmless_rewording | semantic | validated rater only |
+| exact field match (extraction) | deterministic | `exact_match` per field |
+| information_leakage | deterministic | exact normalized match (NFKC + casefold); reported as a **lower bound** |
+| forgetting | deterministic | change in accuracy on a fixed general-knowledge set, base vs candidate, same decoding |
+| exact_reversibility | deterministic | detached outputs identical to base outputs, greedy decoding |
+| semantic_preservation, behavioral_drift | deterministic | defined in `raters.DETERMINISTIC` |
+
+Edge-case rules for each semantic dimension are fixed in `raters.DIMENSIONS` under the
+guideline version `forma-eval-guidelines/1`. Changing them means a new guideline version,
+and every label must then be collected again.
+
+### 2.2 Labels
+
+- Each item is labelled independently by **two humans**. A third human adjudicates
+  disagreements.
+- Every label file uses the `neuralsurgeon.labels/v1` schema. It names the guideline
+  version and `kind: human`.
+- The labeller attests each file with `codeproof attest sign --purpose human-labels`, using
+  a key listed in the trust anchors.
+- A labeller may not also be a producer of any candidate being evaluated.
+- **No label written by an agent, model or script counts as human.** This campaign's
+  implementing agent writes no labels.
+
+### 2.3 Validation rule
+
+The rule applies to each dimension. It uses a held-out split that no prompt engineering or
+threshold tuning has touched.
+
+1. If there are fewer than **100** held-out items with both human labels, the status is
+   `insufficient_data`.
+2. Compute the inter-human Cohen κ with a 95% bootstrap interval (2,000 resamples, seed
+   fixed in code). If the lower bound is below **0.60**, the status is
+   `definition_unreliable`. The guidelines are revised. No rater is evaluated against an
+   unreliable definition.
+3. Compute the automated rater's κ against the adjudicated labels, with the same bootstrap.
+   If the lower bound is at least 0.60, the status is `validated`. Otherwise it is
+   `not_validated`.
+4. If labels are missing, unattested or invalid, the status is `invalid_evidence`.
+
+A semantic metric from a rater that is not validated is reported as
+`{"value": null, "status": "evaluator_<status>"}`. It is never used for ranking, gating or
+promotion.
+
+### 2.4 Current state (factual, 2026-12-20)
+
+- The infrastructure is implemented and unit-tested (`neuralsurgeon/personalize/raters.py`,
+  `tests/test_personalize_raters.py`).
+- **No human labels exist. No rater is validated.** Consequently every semantic dimension
+  is null in Campaign IV until people label data.
+- The Campaign III support-reply rubric failed out-of-sample validation (κ 0.14). It stays
+  unvalidated.
+
+## 3. WS2 — business skill-transfer benchmark (proposed; not run)
+
+### 3.1 Why the Campaign III extraction result is not enough
+
+`experiments/personalization/campaign3/data.py` builds training e-mails by cycling the
+whole 24-SKU catalog. Inspection for this protocol found:
+
+- the catalog has 24 SKUs;
+- training uses all 24;
+- the test split uses 22, and **every one of them appears in training**;
+- no test e-mail is byte-identical to a training e-mail.
+
+So the 60/60 result shows that the system can extract fields for products it was trained
+on. It does not show that it learned an extraction skill.
+
+### 3.2 Design
+
+- **Businesses.** At least 3 synthetic businesses, each with its own catalog, field
+  schema variants and e-mail style. Data is synthetic only: no customer or personal
+  records.
+- **Splits**, each a separate held-out set:
+  - (a) *seen-catalog*: new e-mails mentioning training SKUs;
+  - (b) *unseen-SKU*: same business, SKUs disjoint from training;
+  - (c) *unseen-business*: a business absent from training, whose catalog is given only
+    through retrieval.
+  - Disjointness is checked by code and recorded as SKU set digests.
+- **Arms.** Every arm uses the same base models (Qwen2.5 0.5B; 1.5B as a replication):
+  1. deterministic baseline: regex/parser plus catalog lookup (no model);
+  2. optimized prompt;
+  3. retrieval plus prompt;
+  4. LoRA;
+  5. LoRA plus retrieval.
+- **Seeds.** At least 3 training seeds for each trained arm. Seeds are the replication unit.
+- **Primary metric.** All-fields exact match on split (b), the unseen-SKU split.
+- **Secondary metrics.**
+  - Per-field exact match on splits (a), (b) and (c).
+  - Forgetting: the general-knowledge set, base vs candidate.
+  - Leakage: the lower bound against a protected value list planted in the training data.
+  - Measured cost terms (`COST_KEYS`).
+- **Statistics.**
+  - A Wilson 95% interval for each arm and seed.
+  - Paired arm comparisons on the same items: an exact McNemar test per seed, and a
+    seed-level sign summary.
+  - Holm correction across all planned comparisons.
+- **Primary hypotheses**, two-sided, α = 0.05 after Holm:
+  - H1: LoRA + retrieval ≠ retrieval + prompt on split (b).
+  - H2: LoRA + retrieval ≠ deterministic baseline on split (b).
+  - H3: LoRA alone on split (b) differs from LoRA alone on split (a). This is the
+    memorization gap.
+- **Null result.** If the effect is not significant, it is reported as a null result, with
+  the interval.
+- **Decision rule for "skill transfer".** The claim is made only if all of these hold:
+  - H1 is significant in favour of LoRA + retrieval;
+  - the effect has the same sign on every seed;
+  - forgetting does not increase significantly.
+
+  Otherwise the report says skill transfer was not demonstrated.
+
+### 3.3 Execution
+
+- Shards and seeds run as independent ComputeMesh jobs through
+  `neuralsurgeon.personalize.computemesh`, if a coordinator is available. Otherwise they
+  run locally, and the report says which.
+- Every run records a complete `neuralsurgeon.intervention/v1` identity.
+- Scoring is done by CodeProof.
+- Raw predictions are committed.
+
+## 4. Other workstreams (proposed; designs only, nothing run)
+
+| WS | Topic | Registered before running |
+|---|---|---|
+| WS3 | Model efficiency (smaller model + adapter vs larger model + prompt; quantization) | Arms, cost terms, and the accepted-rate floor per requirement |
+| WS4 | Forma Recovery Lab (controlled anomalies: LR spike, bad data shard, NaN loss, dead layer) | Anomaly-injection recipes, recovery baselines (restart from checkpoint, LR reduction, skip batch), success = loss within ε of the clean run at T steps, with ≥ 3 seeds |
+| WS5 | Mechanistic research (steering, ROME/MEMIT, gated memory at N = 50) | Same metrics as Campaign III WS4, plus tenant-isolation tests; results are research-only and cannot be promoted |
+| WS6–WS10 | ComputeMesh, CodeProof, AegisQ/Sandbox, IntelligenceOS, Chronos/Constellation integration | Interface proposals in `NOETFORM_INTERFACE_NOTES.md`; nothing lands in another repository without its owner |
+
+Each workstream gets its own dated amendment to this file, with arms, metrics, hypotheses
+and decision rules, **before** its first run.
+
+## 5. Reporting rules
+
+- **Failed or skipped metrics.** Report `null` plus a status, never 0.
+- **Status labels.** Every claim carries one of: implemented, executed, experimental,
+  proposed. "Independently accepted" is used only after the owner's verdict.
+- **Reviewer claims.** Claims from external reviewers that were not re-verified are marked
+  as unverified. This includes the Campaign III leakage counts (ROME 17, MEMIT 4, gated 34
+  of 150).
+- **Promotion.** No Campaign IV output is promoted. Promotion goes through IntelligenceOS
+  and the human gate described in `SECURE_PROMOTION_CONTRACT.md`.
+
+## Amendments
+
+None.
