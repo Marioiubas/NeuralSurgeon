@@ -12,6 +12,7 @@ Last update: 2026-12-21 (WS2 and WS2b executed).
 | Phase 0 reproduction | `experiments/campaign4/phase0/repro_findings_6f4e202.py` against the code at `6f4e202` | All five findings NS-01…NS-05 reproduced on the old code (see the table below). | `benchmarks/open_models/campaign4/phase0/repro_6f4e202.json` |
 | Phase 0/1 regression suite | `pytest` on the full repository with `CODEPROOF_BIN` set to a local CodeProof 0.34.0 build | 276 passed, 4 skipped (lightning and MPS, environment-only). This is an implementer self-test, not independent evidence. | CI log on push |
 | Data audit of Campaign III extraction | Re-reading `experiments/personalization/campaign3/data.py` splits | 24-SKU catalog; training uses all 24; the test split uses 22, all of them in training; 0 test e-mails byte-identical to training. **The Campaign III 60/60 extraction result does not separate skill from catalog memorization.** | This file; `CAMPAIGN_IV_PROTOCOL.md` §3.1 |
+| WS3 efficiency (A4) | `experiments/campaign4/ws3/eff.py`, 12 arms × 180 items | The 1.5B prompted model (161) and the 0.5B adapted model (157) were not distinguished, p = 0.29. The 0.5B adapter is recommended: 4.5× faster. Every int8 dynamic-quantized arm scored 0/180. | `benchmarks/open_models/campaign4/ws3/` |
 | WS4 Recovery Lab (A3) | `experiments/campaign4/ws4/lab.py`, 130 test runs on seeds 0–9 | Surgery recovered lr_spike and dead_layer 10/10 with no recomputation. Clipping failed on input_scale (0/10), where rollback won. The lower loss of surgery than rollback reflects an overfitting baseline, not better recovery. | `benchmarks/open_models/campaign4/ws4/` |
 
 ### Phase 0 reproduction detail
@@ -230,6 +231,104 @@ received anyway.
 - Business C's results and templates were examined before A2. They are excluded from WS2b.
 - One model size, one task family, synthetic data, local CPU.
 
+## WS3 — model efficiency on the WS2 task (executed, CPU)
+
+Design: amendment A4, plus A4.1 recording a smoke observation and adding one exploratory
+variant. Code was frozen in `8d03899` before the run. Every arm ran in its own process,
+one after another: 4 threads, greedy decoding, batch 8, 180 test items.
+
+### Results
+
+| Arm | Exact match (Wilson 95%) | s/query | RSS after setup | Weights | One-time s | CPU-s at 100k queries |
+|---|---|---|---|---|---|---|
+| `det` parser | 122 (0.61–0.74) | 0.00005 | 224 MB | — | 0 | 5 |
+| `S-R` 0.5B + retrieval | 123 (0.61–0.75) | 0.97 | 2.37 GB | 1.98 GB | 107 | 96,809 |
+| **`S-LR-s0`** 0.5B + adapter + retrieval | **157** (0.82–0.91) | **0.85** | 2.37 GB | 1.98 GB | 532 | **85,594** |
+| `S-LR-s1` / `-s2` | 157 / 159 | 0.84 / 0.85 | 2.37 GB | 1.98 GB | 600 / 568 | ≈ 85k |
+| `L-R` 1.5B + retrieval, 2-shot | **161** (0.84–0.93) | 3.84 | 6.43 GB | 6.17 GB | 351 | 384,089 |
+| `S-LR-q-s0..2` int8 (registered) | **0** | 0.57–0.61 | 1.85 GB | 1.04 GB | — | — |
+| `L-R-q` int8 (registered) | **0** | 1.66 | 4.05 GB | 2.48 GB | — | — |
+| `S-LR-qc-s0` int8 per-channel (exploratory) | **0** | 0.64 | 1.71 GB | 0.90 GB | — | — |
+| `L-R-qc` int8 per-channel (exploratory) | **0** | 2.10 | 3.82 GB | 2.24 GB | — | — |
+
+How the columns are measured:
+- One-time cost is adapter training (from the WS2 records) plus shot selection.
+- The `L-R` shot selection chose 2-shot over 0-shot, 42 vs 41 of 48 on calibration.
+- Lifecycle CPU-seconds = one-time + n × per-query.
+- Peak RSS during loading was 3.3 GB for 0.5B and 9.3 GB for 1.5B.
+- The re-runs of `S-R` and `S-LR-s0..2` produced output byte-identical to WS2 on 180/180
+  items, so inference is deterministic.
+
+### Pre-registered tests
+
+Exact McNemar test, Holm correction over E1–E3:
+
+| Test | Comparison | Discordant pairs | p | Holm p | Result |
+|---|---|---|---|---|---|
+| E1 | `L-R` vs `S-LR-s0` | 6 vs 2 | 0.29 | 0.29 | **not distinguished** |
+| E2 | `S-LR-q-s0` vs `S-LR-s0` | 0 vs 157 | ≈ 1e-47 | ≈ 2e-47 | significant: int8 destroys the adapted model |
+| E3 | `L-R-q` vs `L-R` | 0 vs 161 | ≈ 7e-49 | ≈ 2e-48 | significant: int8 destroys the 1.5B model |
+
+The secondary replications agree. E1 with adapter seeds 1 and 2 gives p = 0.29 and 0.69.
+E2 gives 0 vs 157 and 0 vs 159.
+
+### Decision (rule fixed in A4)
+
+- At a floor of 0.80, two arms are acceptable: `S-LR-s0` and `L-R`.
+- `S-LR-s0` is 4.5× faster per query and is not tied with `L-R` within the 15% band.
+  **Recommended configuration: 0.5B + adapter + retrieval, fp32.**
+- The result is the same at a floor of 0.70. At 0.90, no arm qualifies.
+- At 100,000 queries, `S-LR-s0` costs about 86k CPU-seconds against about 384k for
+  `L-R`. Its higher one-time cost (532 s against 351 s) is recovered after about 60 queries.
+- This is a research finding under a stated business assumption (the 0.80 floor). It is
+  **not a promotion**.
+
+### Negative result: int8 dynamic quantization
+
+All int8 arms produced 0/180, at both model sizes, with both the registered per-tensor
+scheme and the exploratory per-channel scheme with `lm_head` kept in fp32. The outputs
+ignore the prompt: HTML fragments, book lists, unrelated prose.
+
+The speed and memory savings (1.5–2.3× faster, 40–53% of the weight bytes) are
+therefore worthless here. This result concerns `torch.ao` eager dynamic quantization as
+configured. It does **not** concern int8 in general: weight-only int8, GPTQ/AWQ and other
+calibrated methods were not tried.
+
+Untested hypothesis: dynamic per-tensor activation quantization is upset by activation
+outliers in Qwen2.5. A one-word factual answer survived the per-channel variant during
+the dummy-prompt diagnostic, but structured output did not.
+
+### Limitations
+
+- The design is not a full 2×2: no 1.5B adapter was trained.
+- `L-R` uses 2 shots and the 0.5B arms use 0. Each followed its pre-registered selection
+  rule.
+- The timings come from one shared container in a single pass each.
+- The `L-R` setup time (354 s) includes its shot-selection search.
+
+### Reproduction
+
+```bash
+experiments/campaign4/ws3/run_all.sh
+```
+
+```bash
+python experiments/campaign4/ws3/analyze.py benchmarks/open_models/campaign4/ws3/raw benchmarks/open_models/campaign4/ws3/analysis.json
+```
+
+The run needs the WS2 adapters in `benchmarks/open_models/campaign4/ws2/raw/runs/`. Their
+digests are verified against the WS2 identities before use.
+
+### Disclosures
+
+- A smoke run with 3 items per split was seen before the freeze. In it, 0.5B stood in for
+  1.5B, so no 1.5B test output was seen before the run. It showed the int8 failure
+  (A4.1). The exploratory per-channel variant was chosen after that and is labelled as
+  such.
+- The weight-bytes measurement sums the `state_dict` tensors in memory rather than
+  serializing them, as A4 stated. The change was made in the frozen code before the run,
+  to avoid a second 6 GB copy.
+
 ## WS4 — Forma Recovery Lab, first controlled study (executed, CPU)
 
 Design: amendment A3, written before any WS4 code or output existed. Code frozen in
@@ -372,8 +471,9 @@ surgery results. Recorder run directories (`runs/`) are gitignored.
 | Item | Status | Blocker |
 |---|---|---|
 | Phase 1 rater validation | infrastructure implemented | **Needs human labellers.** Two independent people per item, an adjudicator, and attestation keys. No agent may write these labels. |
-| WS3 efficiency, WS5 mechanistic | proposed | Each needs a protocol amendment before it runs |
-| WS4 follow-up: a non-regularization metric and a data-fault mapping | proposed | Needs a new amendment |
+| WS5 mechanistic | proposed | Needs a protocol amendment before it runs |
+| WS4b Recovery Lab follow-up | **registered (A5)**, not run | — |
+| WS3 follow-up: calibrated or weight-only int8, and a 1.5B adapter | proposed | Needs an amendment |
 | ComputeMesh distributed runs | adapter implemented | No live coordinator available to this session |
 | Integration with other Noetform projects | proposed (`NOETFORM_INTERFACE_NOTES.md`) | Owners of those projects |
 
@@ -388,4 +488,4 @@ surgery results. Recorder run directories (`runs/`) are gitignored.
 
 ## Cost measurements
 
-WS4: rollback recomputes 105 steps (7% of T) per recovery. Wall time per 1,500-step run is about 4 s, single-threaded CPU, for every arm (see WS4). WS2 and WS2b costs are in their own sections. Other cost fields stay `null` until they are measured.
+WS3: per-query CPU time, memory and lifecycle cost per configuration (see WS3). WS4: rollback recomputes 105 steps (7% of T) per recovery. Wall time per 1,500-step run is about 4 s, single-threaded CPU, for every arm (see WS4). WS2 and WS2b costs are in their own sections. Other cost fields stay `null` until they are measured.
