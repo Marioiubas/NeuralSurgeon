@@ -829,3 +829,104 @@ not loaded by any code before the freeze.
 - About 25 min for the bank-size curves.
 - About 20 min for test.
 - Total about 3–3.5 h on 4 CPU threads.
+
+### A9 — 2026-12-20: WS5c — weight-edit scaling from 25 to 50 facts (registered before any WS5c code or output)
+
+**Why.** WS5 registered "ROME/MEMIT … at N = 50" as part of its scope (§4). Campaign III
+cut N = 50 for CPU time (its amendment 6), so the roadmap still lists "N = 50 not run" for
+sequential ROME and MEMIT. Campaign III's best weight edit, locality-preserving ROME, was
+only run to N = 10. WS5c fills these gaps. It asks two questions:
+- Does interference between weight edits keep growing from 25 to 50 facts?
+- Does the locality-preserving covariance hold up past 10 facts?
+
+**The results are research-only and cannot be promoted (§4).**
+
+**What is already known.**
+- The Campaign III test split (50 facts, tenant A = `test[:25]`, tenant B = `test[25:50]`)
+  has been seen in Campaign III, WS5 and WS5b.
+- Campaign III's numbers at N ≤ 25 are known:
+  - sequential ROME: efficacy 0.32 at N = 25;
+  - MEMIT: efficacy 0.28 at N = 25;
+  - locality-preserving ROME: efficacy 1.0 and held-out 0.85 at N = 10.
+- No result at N = 50 exists for any weight-editing method. No locality-preserving result
+  exists above N = 10.
+- WS5c does **no selection**, so the seen split is not used to choose anything. Every
+  hyperparameter is Campaign III's selection, fixed:
+  - ROME layer 3; MEMIT layers 3–5;
+  - locality-preserving ROME at layer 3, with `LOCALITY_SUBJECTS` keys and `LOCAL_WEIGHT`;
+  - gated memory V0 at layer 3, τ = 0.7;
+  - ROME and MEMIT constants unchanged.
+
+**Code reuse.** A new script, `experiments/campaign4/ws5c/scale5c.py`, imports
+`surgery3.py` and uses its `Rome`, `Memit`, `Gated`, `Probe`, `subject_keys` and
+`summarize` unchanged. It uses the Campaign III ROME cache, which is keyed by all MLP
+weights, layer, fact, target and constants. Cached results are therefore exactly the
+values the same code would compute; this includes cached sequential chains. CPU, 4 threads,
+greedy decoding with 12 tokens.
+
+**Methods**, each on `test[:N]`, for N ∈ {1, 5, 10, 25, 50}:
+
+| Arm | What it does |
+|---|---|
+| **ROME-seq** | Each edit is computed on the already-edited model, as Campaign III `sequential()` |
+| **ROME-local-seq** | The same, with the locality-preserving covariance |
+| **MEMIT** | One batch edit of `test[:N]` over layers 3–5. Values are ROME deltas at layer 5 on the base model. |
+| **Gated** | V0 at τ = 0.7. Entries are layer-3 ROME values on the base model. Reported for comparison; it does not change weights. |
+
+**Measurements at each N:**
+- Probe `facts_many` on `test[:N]`: efficacy, paraphrase, held-out and prefix efficacy,
+  with per-prompt hits kept for all 6 prompts per fact.
+- `Probe.side`: neighbours unchanged, neighbour leaks, world drop and perplexity change.
+- At N = 25 only, tenant B (`test[25:50]`) is probed with `other=`, for unchanged answers
+  and leaks. This recomputes Campaign III's isolation numbers for ROME-seq and MEMIT, and
+  adds ROME-local-seq. At N = 50, tenant B is loaded, so isolation is not measured.
+- After each arm, the base MLP weights are verified by digest. The original checkpoint is
+  never written.
+
+**Confirmatory tests.** Exact two-sided McNemar on paired prompts, where a hit is a Probe
+answer match. Holm over all five; a test that cannot be run enters with p = 1:
+
+| Test | Comparison | Paired prompts |
+|---|---|---|
+| **D1** | ROME-seq: N = 25 vs N = 50 | the 150 prompts of `test[:25]` |
+| **D2** | MEMIT: N = 25 vs N = 50 | the 150 prompts of `test[:25]` |
+| **D3** | ROME-local-seq: N = 25 vs N = 50 | the 150 prompts of `test[:25]` |
+| **C1** | ROME-local-seq@50 vs ROME-seq@50 | the 300 prompts of `test[:50]` |
+| **C2** | Gated@50 vs ROME-local-seq@50 | the 300 prompts of `test[:50]` |
+
+**Claim rules, fixed now.**
+- **"Edit interference grows from 25 to 50 facts" for an arm**: claimed only if its D test
+  is significant after Holm, in the direction "N = 25 has more hits on the first 25 facts".
+  A significant result in the other direction is reported as such.
+- **"The locality-preserving covariance reduces interference at N = 50"**: claimed only if
+  C1 is significant after Holm in favour of ROME-local-seq.
+- **C2**: "gated memory recalls more than the best weight edit at N = 50" is claimed only
+  if C2 is significant in favour of Gated. If it is significant the other way, the reverse
+  is claimed. If it is not significant, the result is reported as not distinguished, never
+  as equivalent.
+- Locality (neighbours, world drop, perplexity) and the N = 25 isolation numbers are
+  descriptive and cannot support a claim by themselves.
+- WS5 and WS5b already showed that gated V0@0.7 does not isolate tenants. C2 compares
+  recall capacity only; it says nothing about isolation.
+
+**Reviewer claim.** The reviewer's "ROME 17, MEMIT 4" leak counts are checked against the
+raw Campaign III output (`ws4/surgery.json`, `other_tenant_leak` at N = 25). They are
+recomputed here at N = 25 by the same code; that is a deterministic recomputation, not an
+independent replication, and it is reported as such.
+
+**Smoke run.** Before the freeze, a smoke run may use the 8 calibration facts only, with
+N ∈ {1, 2, 4}, a reduced neighbour set and perplexity budget, and reduced ROME steps. The
+ROME cache key includes the step count, so smoke values can never be used in the real run.
+Test facts are not generated before the freeze. Any smoke output that is seen will be
+disclosed.
+
+**Cost (estimate).**
+- About 90 new ROME optimizations, at about 1.1–1.5 min each on 4 threads (WS5b
+  measurement):
+  - 25 for ROME-seq, edits 26–50;
+  - 40 for ROME-local-seq, edits 11–50;
+  - 25 for the MEMIT layer-5 values of `test[25:50]`.
+- Probes and MEMIT solves add about 40 min.
+- Total about 2.5–3 h.
+
+The run is started detached, because the session's background jobs are limited to 2 h.
