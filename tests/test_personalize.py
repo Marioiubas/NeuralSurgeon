@@ -40,9 +40,16 @@ def _spec(reg, tmp_path, name="retrieval-facts", kind="retrieval", payload=b"sto
     f = tmp_path / f"{name}.bin"
     f.write_bytes(payload)
     d = reg.add_artifact(f)
-    s = InterventionSpec(name=name, kind=kind, base_id=BASE.id, base_weights_digest=BASE.weights_digest,
-                         artifacts={"store": d}, producer=producer, data_classes=("business_facts",),
-                         reversible="detach" if kind != "weight_delta" else "rebuild")  # fmt: skip
+    s = InterventionSpec(
+        name=name,
+        kind=kind,
+        base_id=BASE.id,
+        base_weights_digest=BASE.weights_digest,
+        artifacts={"store": d},
+        producer=producer,
+        data_classes=("business_facts",),
+        reversible="detach" if kind != "weight_delta" else "rebuild",
+    )
     reg.add(s)
     return s
 
@@ -51,16 +58,30 @@ def _decision(digest, outcome="accept", age_s=0.0):
     from datetime import datetime, timezone
 
     t = datetime.fromtimestamp(time.time() - age_s, tz=timezone.utc).isoformat().replace("+00:00", "Z")
-    return {"outcome": outcome, "subjects": [{"kind": "model", "name": "x", "digest": digest}], "decided_at": t,
-            "decision_digest": "sha256:" + "cd" * 32}  # fmt: skip
+    return {
+        "outcome": outcome,
+        "subjects": [{"kind": "model", "name": "x", "digest": digest}],
+        "decided_at": t,
+        "decision_digest": "sha256:" + "cd" * 32,
+    }
 
 
 def _cand(spec, reg, **kw):
     md = sha256_file(reg.manifest_path(spec.id))
-    base = dict(spec_id=spec.id, kind=spec.kind, manifest_digest=md, decision=_decision(md), decision_verified=True,
-                accepted_rate=0.9, n=60, cost={"prep_s": 10.0, "search_s": 0.0, "eval_s": 60.0, "per_query_s": 1.0},
-                collateral={"neighbour_changed": 0.0}, latency_p95_s=1.5, data_classes=spec.data_classes,
-                reversible=spec.reversible)  # fmt: skip
+    base = dict(
+        spec_id=spec.id,
+        kind=spec.kind,
+        manifest_digest=md,
+        decision=_decision(md),
+        decision_verified=True,
+        accepted_rate=0.9,
+        n=60,
+        cost={"prep_s": 10.0, "search_s": 0.0, "eval_s": 60.0, "per_query_s": 1.0},
+        collateral={"neighbour_changed": 0.0},
+        latency_p95_s=1.5,
+        data_classes=spec.data_classes,
+        reversible=spec.reversible,
+    )
     return Candidate(**(base | kw))
 
 
@@ -133,8 +154,10 @@ def test_promotion_needs_accept_binding_and_independent_approval_and_rollback_is
     ok_a = Approval("owner@example", da, dec_a["decision_digest"], "meets bar")
     dep.promote("support-facts", a.id, dec_a, ok_a)
     with pytest.raises(PermissionError, match="not accept"):
-        dep.promote("support-facts", b.id, _decision(db, "escalate"), Approval("owner", db, dec_b["decision_digest"], ""))
-    with pytest.raises(PermissionError, match="not .*about this candidate"):
+        dep.promote(
+            "support-facts", b.id, _decision(db, "escalate"), Approval("owner", db, dec_b["decision_digest"], "")
+        )
+    with pytest.raises(PermissionError, match=r"not .*about this candidate"):
         dep.promote("support-facts", b.id, dec_a, Approval("owner", db, dec_a["decision_digest"], ""))
     with pytest.raises(PermissionError, match="producer"):
         dep.promote("support-facts", b.id, dec_b, Approval("ns-campaign3", db, dec_b["decision_digest"], ""))
@@ -175,11 +198,21 @@ def test_codeproof_round_trip_gates_on_the_lower_bound(tmp_path):
     policy = cp.forma_policy(tmp_path / "policy.toml", min_score=0.8, min_n=30)
     results = {}
     for name, k in (("good", 59), ("borderline", 50)):
-        pr = cp.write_jsonl(tmp_path / f"{name}.jsonl",
-                            [{"id": str(i), "output": "accepted" if i < k else "rejected"} for i in range(60)])  # fmt: skip
+        pr = cp.write_jsonl(
+            tmp_path / f"{name}.jsonl",
+            [{"id": str(i), "output": "accepted" if i < k else "rejected"} for i in range(60)],
+        )
         rep = tmp_path / f"{name}.report.json"
-        cp.eval_model(dataset=ds, predictions=pr, model=s.name, manifest=manifest, task="facts", out=rep,
-                      min_score=0.8, min_samples=30)  # fmt: skip
+        cp.eval_model(
+            dataset=ds,
+            predictions=pr,
+            model=s.name,
+            manifest=manifest,
+            task="facts",
+            out=rep,
+            min_score=0.8,
+            min_samples=30,
+        )
         cp.seal(rep)
         dec_path = tmp_path / f"{name}.decision.json"
         results[name] = (cp.gate(policy=policy, reports=[rep], decision_out=dec_path), dec_path)

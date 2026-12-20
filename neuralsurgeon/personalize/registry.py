@@ -215,15 +215,22 @@ class Deployments:
             raise PermissionError("approval does not name this candidate and this decision")
         if approval.approver.strip().lower() in {spec.producer.strip().lower(), "", "agent", "auto"}:
             raise PermissionError("the producer of a candidate cannot approve it, and approval cannot be automatic")
-        row = {"alias": alias, "candidate": spec_id, "manifest_digest": manifest_digest,
-               "decision_digest": decision_digest, "approval": asdict(approval), "action": "promote",
-               "previous": self.current(alias), "at": time.time()}  # fmt: skip
+        row = {
+            "alias": alias,
+            "candidate": spec_id,
+            "manifest_digest": manifest_digest,
+            "decision_digest": decision_digest,
+            "approval": asdict(approval),
+            "action": "promote",
+            "previous": self.current(alias),
+            "at": time.time(),
+        }
         self._append(row)
         return row
 
     def rollback(self, alias: str, approver: str, reason: str) -> dict:
         """Return ``alias`` to the candidate before the current one, after checking its records still verify."""
-        h = [r for r in self.history(alias)]
+        h = list(self.history(alias))
         if not h:
             raise LookupError(f"{alias} has no deployment")
         prev = h[-1]["previous"]
@@ -235,8 +242,15 @@ class Deployments:
                 r["manifest_digest"] for r in reversed(h) if r["candidate"] == prev
             ):
                 raise OSError("previous candidate's manifest changed since it was deployed")
-        row = {"alias": alias, "candidate": prev, "action": "rollback", "from": h[-1]["candidate"],
-               "previous": h[-2]["previous"] if len(h) > 1 else None, "approver": approver, "reason": reason,
-               "at": time.time()}  # fmt: skip
+        row = {
+            "alias": alias,
+            "candidate": prev,
+            "action": "rollback",
+            "from": h[-1]["candidate"],
+            "previous": h[-2]["previous"] if len(h) > 1 else None,
+            "approver": approver,
+            "reason": reason,
+            "at": time.time(),
+        }
         self._append(row)
         return row

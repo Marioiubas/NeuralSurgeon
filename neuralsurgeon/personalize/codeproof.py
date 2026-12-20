@@ -47,12 +47,44 @@ def write_jsonl(path: Path, rows: list[dict]) -> Path:
     return path
 
 
-def eval_model(*, dataset: Path, predictions: Path, model: str, manifest: Path, task: str, out: Path,
-               min_score: float, min_samples: int, scorer: str = "exact", split: str = "heldout",
-               slice_by: list[str] = ()) -> dict:  # fmt: skip
-    args = ["eval", "model", "--model", model, "--model-file", str(manifest), "--task", task, "--split", split,
-            "--dataset", str(dataset), "--predictions", str(predictions), "--scorer", scorer,
-            "--min-score", str(min_score), "--min-samples", str(min_samples), "--output", str(out)]  # fmt: skip
+def eval_model(
+    *,
+    dataset: Path,
+    predictions: Path,
+    model: str,
+    manifest: Path,
+    task: str,
+    out: Path,
+    min_score: float,
+    min_samples: int,
+    scorer: str = "exact",
+    split: str = "heldout",
+    slice_by: list[str] = (),
+) -> dict:
+    args = [
+        "eval",
+        "model",
+        "--model",
+        model,
+        "--model-file",
+        str(manifest),
+        "--task",
+        task,
+        "--split",
+        split,
+        "--dataset",
+        str(dataset),
+        "--predictions",
+        str(predictions),
+        "--scorer",
+        scorer,
+        "--min-score",
+        str(min_score),
+        "--min-samples",
+        str(min_samples),
+        "--output",
+        str(out),
+    ]
     for s in slice_by:
         args += ["--slice-by", s]
     p = _run(args)
@@ -61,22 +93,85 @@ def eval_model(*, dataset: Path, predictions: Path, model: str, manifest: Path, 
     return rep
 
 
-def eval_compare(*, dataset: Path, predictions: Path, baseline: Path, model: str, manifest: Path, task: str,
-                 out: Path, max_regression: float, min_samples: int, baseline_name: str = "baseline",
-                 scorer: str = "exact") -> dict:  # fmt: skip
-    p = _run(["eval", "compare", "--model", model, "--model-file", str(manifest), "--task", task, "--split", "heldout",
-              "--dataset", str(dataset), "--predictions", str(predictions), "--baseline", str(baseline),
-              "--baseline-name", baseline_name, "--scorer", scorer, "--max-regression", str(max_regression),
-              "--min-samples", str(min_samples), "--output", str(out)])  # fmt: skip
+def eval_compare(
+    *,
+    dataset: Path,
+    predictions: Path,
+    baseline: Path,
+    model: str,
+    manifest: Path,
+    task: str,
+    out: Path,
+    max_regression: float,
+    min_samples: int,
+    baseline_name: str = "baseline",
+    scorer: str = "exact",
+) -> dict:
+    p = _run(
+        [
+            "eval",
+            "compare",
+            "--model",
+            model,
+            "--model-file",
+            str(manifest),
+            "--task",
+            task,
+            "--split",
+            "heldout",
+            "--dataset",
+            str(dataset),
+            "--predictions",
+            str(predictions),
+            "--baseline",
+            str(baseline),
+            "--baseline-name",
+            baseline_name,
+            "--scorer",
+            scorer,
+            "--max-regression",
+            str(max_regression),
+            "--min-samples",
+            str(min_samples),
+            "--output",
+            str(out),
+        ]
+    )
     rep = strict_load(out.read_text())
     rep["_exit"] = EXIT.get(p.returncode, p.returncode)
     return rep
 
 
-def eval_judge(*, judge: Path, reference: Path, subject: str, name: str, out: Path, min_agreement: float,
-               rubric: Path | None = None, model: str | None = None, min_calibration_n: int = 30) -> dict:  # fmt: skip
-    args = ["eval", "judge", "--subject", subject, "--name", name, "--judge", str(judge), "--human", str(reference),
-            "--min-agreement", str(min_agreement), "--min-calibration-n", str(min_calibration_n), "--output", str(out)]
+def eval_judge(
+    *,
+    judge: Path,
+    reference: Path,
+    subject: str,
+    name: str,
+    out: Path,
+    min_agreement: float,
+    rubric: Path | None = None,
+    model: str | None = None,
+    min_calibration_n: int = 30,
+) -> dict:
+    args = [
+        "eval",
+        "judge",
+        "--subject",
+        subject,
+        "--name",
+        name,
+        "--judge",
+        str(judge),
+        "--human",
+        str(reference),
+        "--min-agreement",
+        str(min_agreement),
+        "--min-calibration-n",
+        str(min_calibration_n),
+        "--output",
+        str(out),
+    ]
     if rubric:
         args += ["--rubric", str(rubric)]
     if model:

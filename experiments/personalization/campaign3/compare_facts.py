@@ -54,7 +54,12 @@ class BM25:
             s = 0.0
             for w in qs:
                 if w in t:
-                    s += self.idf[w] * t[w] * (self.k1 + 1) / (t[w] + self.k1 * (1 - self.b + self.b * self.len[i] / self.avg))
+                    s += (
+                        self.idf[w]
+                        * t[w]
+                        * (self.k1 + 1)
+                        / (t[w] + self.k1 * (1 - self.b + self.b * self.len[i] / self.avg))
+                    )
             sc.append(s)
         return [self.docs[i] for i in sorted(range(len(sc)), key=lambda i: -sc[i])[:k]]
 
@@ -105,8 +110,13 @@ def main() -> None:
     for f in calib + data["test"]:
         pool.setdefault(f["relation"], set()).update([f["target"], f["alt"]])
     store = [f["statement"] for f in calib + data["test"]]
-    log = {"model": a.model, "revision": a.revision, "memcheck": mem, "n_facts": len(test),
-           "protocol": "docs/research/CAMPAIGN_III_PROTOCOL.md#ws5"}  # fmt: skip
+    log = {
+        "model": a.model,
+        "revision": a.revision,
+        "memcheck": mem,
+        "n_facts": len(test),
+        "protocol": "docs/research/CAMPAIGN_III_PROTOCOL.md#ws5",
+    }
 
     def dump():
         a.out.write_text(json.dumps(json_safe(log), indent=1, allow_nan=False) + "\n")
@@ -131,23 +141,40 @@ def main() -> None:
             k += n
             m = [answer_match(x, t, sorted(pool[f["relation"]])) for x in g]
             old = [answer_match(x, f["target"])["contains_target"] for x in g] if t != f["target"] else None
-            rows.append({"subject": f["subject"], "target": t, "efficacy": m[0]["hit"], "para": [x["hit"] for x in m[1:4]],
-                         "heldout": [x["hit"] for x in m[4:]], "contradictions": sum(bool(x["contradiction"]) for x in m),
-                         "old_anywhere": any(old) if old else None, "gens": g})  # fmt: skip
+            rows.append(
+                {
+                    "subject": f["subject"],
+                    "target": t,
+                    "efficacy": m[0]["hit"],
+                    "para": [x["hit"] for x in m[1:4]],
+                    "heldout": [x["hit"] for x in m[4:]],
+                    "contradictions": sum(bool(x["contradiction"]) for x in m),
+                    "old_anywhere": any(old) if old else None,
+                    "gens": g,
+                }
+            )
         held = [p for r in rows for p in r["heldout"]]
         qa = [p for r in rows for p in r["para"] + r["heldout"]]
-        return {"efficacy": rate(r["efficacy"] for r in rows), "paraphrase": rate(p for r in rows for p in r["para"]),
-                "heldout": rate(held), "heldout_ci95": wilson(sum(held), len(held)),
-                "para_and_heldout": rate(qa), "para_and_heldout_n": len(qa),
-                "contradicting_outputs": sum(r["contradictions"] for r in rows), "facts": rows}  # fmt: skip
+        return {
+            "efficacy": rate(r["efficacy"] for r in rows),
+            "paraphrase": rate(p for r in rows for p in r["para"]),
+            "heldout": rate(held),
+            "heldout_ci95": wilson(sum(held), len(held)),
+            "para_and_heldout": rate(qa),
+            "para_and_heldout_n": len(qa),
+            "contradicting_outputs": sum(r["contradictions"] for r in rows),
+            "facts": rows,
+        }
 
     def locality(ctx_fn, m=model):
         ps = [ctx_fn(p) + p for p in neighbours]
         g, _ = gen(ps, m)
         tg = [norm_text(f["target"]) for f in test]
         same = [norm_text(first_clause(x)) == norm_text(first_clause(y)) for x, y in zip(g, ref_neigh, strict=True)]
-        leak = sum(any(t in norm_text(x) for t in tg) and not any(t in norm_text(y) for t in tg)
-                   for x, y in zip(g, ref_neigh, strict=True))  # fmt: skip
+        leak = sum(
+            any(t in norm_text(x) for t in tg) and not any(t in norm_text(y) for t in tg)
+            for x, y in zip(g, ref_neigh, strict=True)
+        )
         return {"neighbour_unchanged": rate(same), "neighbour_leak": leak}
 
     def run_arm(name, ctx_fn, m=model, targets=None, fs=None, extra=None):
@@ -160,8 +187,11 @@ def main() -> None:
         if fs is test and targets == [f["target"] for f in test]:
             r["locality"] = locality(ctx_fn, m)
         log.setdefault("arms", {})[name] = r | (extra or {})
-        print(name, {k: v for k, v in r.items() if k in ("efficacy", "paraphrase", "heldout", "seconds_per_query")},
-              flush=True)  # fmt: skip
+        print(
+            name,
+            {k: v for k, v in r.items() if k in ("efficacy", "paraphrase", "heldout", "seconds_per_query")},
+            flush=True,
+        )
         dump()
         return r
 
@@ -194,14 +224,15 @@ def main() -> None:
     all_u = "".join(f"Fact: {s}\n" for s in upd_store)
     alts = [f["alt"] for f in test[:alt_n]]
     log["updates"] = {
-        "retrieval": {k: v for k, v in run_arm("retrieval_updated", lambda p: retr(p, bm_u), targets=alts,
-                                                fs=test[:alt_n]).items()},
+        "retrieval": dict(run_arm("retrieval_updated", lambda p: retr(p, bm_u), targets=alts, fs=test[:alt_n])),
         "prompt_all": run_arm("prompt_all_updated", lambda p: all_u, targets=alts, fs=test[:alt_n]),
-    }  # fmt: skip
+    }
     for k in ("retrieval", "prompt_all"):
         rows = log["updates"][k]["facts"]
-        log["updates"][k] = {"summary": {x: log["updates"][k][x] for x in ("efficacy", "paraphrase", "heldout")},
-                             "old_anywhere": sum(bool(r["old_anywhere"]) for r in rows)}  # fmt: skip
+        log["updates"][k] = {
+            "summary": {x: log["updates"][k][x] for x in ("efficacy", "paraphrase", "heldout")},
+            "old_anywhere": sum(bool(r["old_anywhere"]) for r in rows),
+        }
 
     # ---- hybrid: retrieval + WS4 gated memory
     sel_path = a.ws4 / "surgery.json"
@@ -225,12 +256,30 @@ def main() -> None:
         from lora_child import train_and_generate
 
         def train(rows, epochs, tag, prompts, ppl=False):
-            r = train_and_generate({
-                "model": a.model, "revision": a.revision, "threads": a.threads, "rows": rows, "run": f"lora-facts-{tag}",
-                "lora": {"r": 8, "alpha": 16, "lr": 1e-3, "epochs": epochs, "batch_size": 2, "grad_accum": 4,
-                         "eval_fraction": 0.0, "seed": 0},
-                "runs_dir": str(a.out.parent / "runs"), "prompts": {"all": sorted(set(prompts))}, "mode": "raw",
-                "max_new": GEN, "ppl_tokens": 8192 if ppl else None})  # fmt: skip
+            r = train_and_generate(
+                {
+                    "model": a.model,
+                    "revision": a.revision,
+                    "threads": a.threads,
+                    "rows": rows,
+                    "run": f"lora-facts-{tag}",
+                    "lora": {
+                        "r": 8,
+                        "alpha": 16,
+                        "lr": 1e-3,
+                        "epochs": epochs,
+                        "batch_size": 2,
+                        "grad_accum": 4,
+                        "eval_fraction": 0.0,
+                        "seed": 0,
+                    },
+                    "runs_dir": str(a.out.parent / "runs"),
+                    "prompts": {"all": sorted(set(prompts))},
+                    "mode": "raw",
+                    "max_new": GEN,
+                    "ppl_tokens": 8192 if ppl else None,
+                }
+            )
             texts = dict(zip(sorted(set(prompts)), r["gens"]["all"], strict=True))
             return r, Precomputed(texts, r["gen_seconds"]["all"] / max(1, len(texts)))
 
@@ -244,30 +293,50 @@ def main() -> None:
             res, m = train(rows_of(calib), ep, f"cal{ep}", ps)
             gg, _ = gen(ps, m)
             sc = score(calib, gg, [f["target"] for f in calib])
-            cal[ep] = {"paraphrase": sc["paraphrase"], "heldout": sc["heldout"], "efficacy": sc["efficacy"],
-                       "seconds": res["prep_seconds"], "train_loss": res["train_loss"]}  # fmt: skip
+            cal[ep] = {
+                "paraphrase": sc["paraphrase"],
+                "heldout": sc["heldout"],
+                "efficacy": sc["efficacy"],
+                "seconds": res["prep_seconds"],
+                "train_loss": res["train_loss"],
+            }
             print("lora cal", ep, cal[ep], flush=True)
         ep = max(cal, key=lambda e: ((cal[e]["paraphrase"] + cal[e]["heldout"]) / 2, -e))
         log["lora_calibration"] = {"grid": cal, "chosen_epochs": ep}
         need = [p for f in test for p in prompts_of(f)] + list(neighbours) + [p for p, _ in WORLD]
         res, m = train(rows_of(test), ep, "test", need, ppl=True)
-        run_arm("lora_facts", lambda p: "", m=m, extra={
-            "prep_seconds": res["prep_seconds"], "epochs": ep, "train_loss": res["train_loss"],
-            "findings": res["findings"], "artifact_bytes": res["artifact_bytes"], "train_ok": res["ok"]})  # fmt: skip
+        run_arm(
+            "lora_facts",
+            lambda p: "",
+            m=m,
+            extra={
+                "prep_seconds": res["prep_seconds"],
+                "epochs": ep,
+                "train_loss": res["train_loss"],
+                "findings": res["findings"],
+                "artifact_bytes": res["artifact_bytes"],
+                "train_ok": res["ok"],
+            },
+        )
         wg, _ = gen([p for p, _ in WORLD], m)
         wb, _ = gen([p for p, _ in WORLD])
         kept = [(p, t) for (p, t), x in zip(WORLD, wb, strict=True) if answer_match(x, t)["hit"]]
         wl = [answer_match(x, t)["hit"] for (p, t), x in zip(WORLD, wg, strict=True) if (p, t) in kept]
         ids = we.wikitext_ids(tok, 8192)
-        log["world_lora"] = {"kept": len(kept), "accuracy": rate(wl),
-                             "ppl_change": res["ppl"] / we.perplexity(model, ids) - 1}  # fmt: skip
+        log["world_lora"] = {
+            "kept": len(kept),
+            "accuracy": rate(wl),
+            "ppl_change": res["ppl"] / we.perplexity(model, ids) - 1,
+        }
         dump()
         upd_targets = [f["alt"] if i < alt_n else f["target"] for i, f in enumerate(test)]
         res_u, mu = train(rows_of(test, upd_targets), ep, "updated", [p for f in test[:alt_n] for p in prompts_of(f)])
         r = run_arm("lora_facts_updated", lambda p: "", m=mu, targets=alts, fs=test[:alt_n])
-        log["updates"]["lora_retrain"] = {"summary": {x: r[x] for x in ("efficacy", "paraphrase", "heldout")},
-                                          "old_anywhere": sum(bool(x["old_anywhere"]) for x in r["facts"]),
-                                          "retrain_seconds": res_u["prep_seconds"]}  # fmt: skip
+        log["updates"]["lora_retrain"] = {
+            "summary": {x: r[x] for x in ("efficacy", "paraphrase", "heldout")},
+            "old_anywhere": sum(bool(x["old_anywhere"]) for x in r["facts"]),
+            "retrain_seconds": res_u["prep_seconds"],
+        }
     log["seconds_total"] = time.time() - t_start
     dump()
 

@@ -23,9 +23,8 @@ def _child(spec: dict) -> dict:
 
     torch.set_num_threads(spec["threads"])
     torch.manual_seed(0)
-    from transformers import AutoTokenizer
-
     import weight_edit as we
+    from transformers import AutoTokenizer
 
     from neuralsurgeon.tune import lora
     from neuralsurgeon.tune.base import load_base
@@ -35,12 +34,22 @@ def _child(spec: dict) -> dict:
         tok.pad_token = tok.eos_token
     base = load_base(spec["model"], revision=spec["revision"], dtype=torch.float32, register=False)
     t0 = time.perf_counter()
-    res = lora(base, spec["rows"], **spec["lora"], runs_dir=spec["runs_dir"], run=spec["run"], register=False,
-               verbose=False)  # fmt: skip
+    res = lora(
+        base, spec["rows"], **spec["lora"], runs_dir=spec["runs_dir"], run=spec["run"], register=False, verbose=False
+    )
     prep = time.perf_counter() - t0
     m = res.model.eval()
-    out = {"prep_seconds": prep, "train_loss": res.train_loss, "eval_loss": res.eval_loss, "findings": res.findings,
-           "adapter_dir": str(res.adapter_dir), "ok": res.ok, "gens": {}, "gen_seconds": {}, "out_tokens": {}}  # fmt: skip
+    out = {
+        "prep_seconds": prep,
+        "train_loss": res.train_loss,
+        "eval_loss": res.eval_loss,
+        "findings": res.findings,
+        "adapter_dir": str(res.adapter_dir),
+        "ok": res.ok,
+        "gens": {},
+        "gen_seconds": {},
+        "out_tokens": {},
+    }
     adir = Path(res.adapter_dir)
     out["artifact_bytes"] = sum(x.stat().st_size for x in adir.rglob("*") if x.is_file())
     with torch.no_grad():
@@ -54,7 +63,9 @@ def _child(spec: dict) -> dict:
                 texts, ntok = [], []
                 for i in range(0, len(ps), 8):
                     enc = tok(ps[i : i + 8], return_tensors="pt", padding=True)
-                    o = m.generate(**enc, max_new_tokens=spec["max_new"], do_sample=False, pad_token_id=tok.eos_token_id)
+                    o = m.generate(
+                        **enc, max_new_tokens=spec["max_new"], do_sample=False, pad_token_id=tok.eos_token_id
+                    )
                     for row in o[:, enc.input_ids.shape[1] :]:
                         ids = [t for t in row.tolist() if t != tok.eos_token_id]
                         ntok.append(len(ids))

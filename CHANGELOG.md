@@ -13,7 +13,12 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - Checkpoints, snapshots and black boxes load with `torch.load(weights_only=True)`. Files that need more raise `UntrustedFileError`; opt in with `trust=True` / `--trust`.
 - The UI server requires a token (printed URL, cookie, `Authorization: Token …` header). `--token`, `$NEURALSURGEON_TOKEN` and `--no-token` control it. See [SECURITY.md](SECURITY.md).
 
+### Fixed
+- `ns.tune.memcheck`: the pre-load memory check now reads parameter counts from the local Hugging Face cache when the Hub is unreachable (offline runs previously skipped the check and recorded `checked: false`).
+- `personalize.codeproof.check_decision`: an intact BLOCK decision record (CodeProof exit code 1) now verifies; only exit code 2 means the record does not verify.
+
 ### Added
+- Personalization Campaign III (experimental research, not a product feature): pre-registered protocol and results for activation patching, activation steering, weight editing (ROME, MEMIT, gated memory) and a fair comparison against prompting, retrieval and LoRA on Qwen2.5-0.5B, with a Qwen2.5-1.5B replication. See `docs/research/CAMPAIGN_III_RESULTS.md`; raw results in `benchmarks/open_models/personalization/2026-12-17-campaign3/`.
 - MCP: `run_overview` serves the run's training settings (`config`) and fine-tuning metadata (`tune`), so an agent can compare what it sees with what was configured. `--policy` works without `--allow-surgery`: proposals are checked against it (`policy_allows`, `surgery_enabled` in each proposal).
 - `lr_jump` detector: the learning rate held steady for 5 steps, then rose 5x or more in one step, with no `lr` surgery to explain it. Zoo case `lr_schedule_jump` (passes on 3 seeds under every profile; no healthy control triggers it). Found in the NeuroSurgery experiments, where a 50x schedule fault produced a loss spike too small for `loss_dynamics` (robust z 4.2 against noisy batch-4 losses) but cut held-out exact match from 21% to 1%.
 - Supervised surgery over MCP. `neuralsurgeon mcp --allow-surgery --policy FILE` enforces a policy (allowed operations, argument ranges, parameter globs, a cap on changes per run, a required reason); refused calls change nothing. Proposals, changes and refusals are journaled to `<run>/agent_journal.jsonl` with the agent's reason and evidence. New tools `propose_intervention` (also on a read-only server), `get_journal` and `get_policy`; `surgery` takes `reason` and `evidence`.

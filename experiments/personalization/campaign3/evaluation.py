@@ -35,6 +35,7 @@ Structured extraction
 
 from __future__ import annotations
 
+import contextlib
 import json
 import math
 import re
@@ -43,9 +44,19 @@ from functools import lru_cache
 # ---------------------------------------------------------------- normalization
 
 MONTHS = [
-    "january", "february", "march", "april", "may", "june",
-    "july", "august", "september", "october", "november", "december",
-]  # fmt: skip
+    "january",
+    "february",
+    "march",
+    "april",
+    "may",
+    "june",
+    "july",
+    "august",
+    "september",
+    "october",
+    "november",
+    "december",
+]
 _MONTH_RE = "|".join(MONTHS)
 
 
@@ -64,10 +75,8 @@ def amounts_in(text: str) -> set[str]:
     )
     for m in re.finditer(pat, t):
         v = (m.group(1) or m.group(2)).replace(",", ".")
-        try:
+        with contextlib.suppress(ValueError):
             out.add(f"{float(v):.2f}")
-        except ValueError:
-            pass
     return out
 
 
@@ -154,8 +163,14 @@ NON_ANSWER = [
 
 
 def _kind_of(issue: str) -> str:
-    return {"refund": "amount", "cancel": "amount", "late": "date", "damaged": "date",
-            "address": "city", "update": "date"}[issue]  # fmt: skip
+    return {
+        "refund": "amount",
+        "cancel": "amount",
+        "late": "date",
+        "damaged": "date",
+        "address": "city",
+        "update": "date",
+    }[issue]
 
 
 def rubric_rater(reply: str, ticket: dict, value_pool: dict[str, list[str]] | None = None) -> dict:
@@ -198,9 +213,9 @@ def rubric_rater(reply: str, ticket: dict, value_pool: dict[str, list[str]] | No
         if re.search(p, t):
             reasons.append(f"contradiction:{p}")
     for p in GENERIC_CONTRADICTIONS:
-        if issue != "damaged" or "shipped" not in p:  # a replacement that ships is not a contradiction
-            if re.search(p, t):
-                reasons.append(f"contradiction:{p}")
+        # a replacement that ships is not a contradiction
+        if (issue != "damaged" or "shipped" not in p) and re.search(p, t):
+            reasons.append(f"contradiction:{p}")
     non_answer = any(re.search(p, t) for p in NON_ANSWER)
     facts_ok = order_ok and val_ok
     false = [r for r in reasons if not r.endswith("_missing")]
@@ -241,8 +256,9 @@ class NLIRater:
         if not hyps:
             return []
         with self.torch.no_grad():
-            enc = self.tok([premise] * len(hyps), hyps, return_tensors="pt", padding=True, truncation=True,
-                           max_length=256)  # fmt: skip
+            enc = self.tok(
+                [premise] * len(hyps), hyps, return_tensors="pt", padding=True, truncation=True, max_length=256
+            )
             p = self.model(**enc).logits.softmax(-1)
         return [(float(r[self.ci]), float(r[self.ei])) for r in p]
 

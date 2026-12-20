@@ -42,17 +42,24 @@ def study1() -> dict:
             "old_reject_new_pass": sum(x["accepted"] and not x["old_concise_correct"] for x in rows),
         }
     acc = {k: [x["accepted"] for x in v] for k, v in per.items()}
-    tests = {"steer_vs_prompt": mcnemar(acc["steer+_s2"], acc["prompt"]), "steer_vs_none": mcnemar(acc["steer+_s2"], acc["none"]),
-             "prompt_vs_none": mcnemar(acc["prompt"], acc["none"])}  # fmt: skip
-    return {"note": "Only the 3 arms whose full replies were kept (meaning audit). The other arms kept measures, not text.",
-            "arms": out, "tests_accepted": tests, "rows": per}  # fmt: skip
+    tests = {
+        "steer_vs_prompt": mcnemar(acc["steer+_s2"], acc["prompt"]),
+        "steer_vs_none": mcnemar(acc["steer+_s2"], acc["none"]),
+        "prompt_vs_none": mcnemar(acc["prompt"], acc["none"]),
+    }
+    return {
+        "note": "Only the 3 arms whose full replies were kept (meaning audit). The other arms kept measures, not text.",
+        "arms": out,
+        "tests_accepted": tests,
+        "rows": per,
+    }
 
 
 def study2() -> dict:
     d = json.loads((ROOT / "2026-12-14-qwen05b-weight-edits/weight_edits.json").read_text())
     rows = TEST
     pool = {}
-    for s, rel, t, alt in CALIBRATION + TEST:
+    for _s, rel, t, alt in CALIBRATION + TEST:
         pool.setdefault(rel, set()).update([t, alt])
     info = {s: (rel, t, alt) for s, rel, t, alt in rows}
 
@@ -69,8 +76,13 @@ def study2() -> dict:
             new_e.append(ms[0]["hit"])
             old_p += [prefix_hit(x, tgt) for x in g[1:]]
             new_p += [m["hit"] for m in ms[1:]]
-        return {"old_efficacy": rate(old_e), "new_efficacy": rate(new_e), "old_paraphrase": rate(old_p),
-                "new_paraphrase": rate(new_p), "continuations_with_contradiction": contra}  # fmt: skip
+        return {
+            "old_efficacy": rate(old_e),
+            "new_efficacy": rate(new_e),
+            "old_paraphrase": rate(old_p),
+            "new_paraphrase": rate(new_p),
+            "continuations_with_contradiction": contra,
+        }
 
     ic = d["in_context"]["facts"]
     for f, (s, *_rest) in zip(ic, rows, strict=True):
@@ -82,10 +94,14 @@ def study2() -> dict:
         "unedited": score([{"subject": s, "gens": v["gens"]} for s, v in d["unedited"].items()]),
         "contradiction_alt": score([{"subject": TEST[0][0], "gens": d["contradiction"]["gens"]}], "alt"),
     }
-    out["rule_paraphrase>=0.7_single"] = {"old": out["single"]["old_paraphrase"] >= 0.7,
-                                          "new": out["single"]["new_paraphrase"] >= 0.7}  # fmt: skip
-    out["note"] = ("Neighbourhood, world accuracy and perplexity are unchanged by re-scoring: neighbourhood compared "
-                   "exact continuations, world used well-known one-word targets.")  # fmt: skip
+    out["rule_paraphrase>=0.7_single"] = {
+        "old": out["single"]["old_paraphrase"] >= 0.7,
+        "new": out["single"]["new_paraphrase"] >= 0.7,
+    }
+    out["note"] = (
+        "Neighbourhood, world accuracy and perplexity are unchanged by re-scoring: neighbourhood compared "
+        "exact continuations, world used well-known one-word targets."
+    )
     return out
 
 
@@ -94,7 +110,7 @@ def main() -> None:
     Path(sys.argv[1]).write_text(json.dumps(res, indent=1, allow_nan=False) + "\n")
     print(json.dumps(res["study1"]["arms"], indent=1))
     print(json.dumps(res["study1"]["tests_accepted"]))
-    print(json.dumps({k: v for k, v in res["study2"].items()}, indent=1))
+    print(json.dumps(dict(res["study2"].items()), indent=1))
 
 
 if __name__ == "__main__":

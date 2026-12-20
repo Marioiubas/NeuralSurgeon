@@ -48,8 +48,22 @@ class Job:
     def argv(self) -> list[str]:
         if any(re.search(r"(?i)token|secret|password", k) for k in self.env):
             raise ValueError("secrets must not be passed through --env; use the worker's own environment")
-        a = [binary(), "submit", "--name", self.name, "--range", f"0:{self.tasks - 1}", "--cpus", str(self.cpus),
-             "--mem", str(self.mem_mib), "--attempts", str(self.attempts), "--request-id", self.request_id()]  # fmt: skip
+        a = [
+            binary(),
+            "submit",
+            "--name",
+            self.name,
+            "--range",
+            f"0:{self.tasks - 1}",
+            "--cpus",
+            str(self.cpus),
+            "--mem",
+            str(self.mem_mib),
+            "--attempts",
+            str(self.attempts),
+            "--request-id",
+            self.request_id(),
+        ]
         if self.timeout_s:
             a += ["--timeout", str(self.timeout_s)]
         for t in self.require:

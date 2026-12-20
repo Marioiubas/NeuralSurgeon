@@ -51,8 +51,11 @@ def record(model, ids, mask=None):
     acts, hs = {}, []
     for comp in COMPONENTS:
         for li in range(len(model.model.layers)):
-            hs.append(module(model, comp, li).register_forward_hook(
-                lambda m, i, o, k=(comp, li): acts.__setitem__(k, _out(o).detach().clone())))  # fmt: skip
+            hs.append(
+                module(model, comp, li).register_forward_hook(
+                    lambda m, i, o, k=(comp, li): acts.__setitem__(k, _out(o).detach().clone())
+                )
+            )
     try:
         logits = model(input_ids=ids, attention_mask=mask).logits
     finally:
@@ -101,7 +104,11 @@ def tok_ids(tok, text):
 def same_length_alt(tok, f, pool):
     n = len(tok_ids(tok, " " + f["target"]))
     for v in [f["alt"], *sorted(pool)]:
-        if v != f["target"] and len(tok_ids(tok, " " + v)) == n and tok_ids(tok, " " + v)[0] != tok_ids(tok, " " + f["target"])[0]:
+        if (
+            v != f["target"]
+            and len(tok_ids(tok, " " + v)) == n
+            and tok_ids(tok, " " + v)[0] != tok_ids(tok, " " + f["target"])[0]
+        ):
             return v
     return None
 
@@ -149,7 +156,7 @@ def experiment_a(model, tok, facts, pool, gen, ckpt=None):
         built.append((f, alt, ci, xi, cls))
     # clean activations for all (also used as off-target sources)
     cleans = {}
-    for f, alt, ci, xi, cls in built:
+    for f, _alt, ci, _xi, _cls in built:
         cleans[f["subject"]] = record(model, torch.tensor([ci]))
     for idx, (f, alt, ci, xi, cls) in enumerate(built):
         if f["subject"] in done:
@@ -171,8 +178,16 @@ def experiment_a(model, tok, facts, pool, gen, ckpt=None):
         other = built[(idx + 1) % len(built)]
         o_acts = cleans[other[0]["subject"]][0]
         T = len(ci)
-        res = {"subject": f["subject"], "relation": f["relation"], "target": f["target"], "alt": alt,
-               "ld_clean": ld_c, "ld_corrupt": ld_x, "classes": cls, "sites": {}}  # fmt: skip
+        res = {
+            "subject": f["subject"],
+            "relation": f["relation"],
+            "target": f["target"],
+            "alt": alt,
+            "ld_clean": ld_c,
+            "ld_corrupt": ld_x,
+            "classes": cls,
+            "sites": {},
+        }
         batch = torch.tensor([xi] * T)
         for comp in COMPONENTS:
             for li in range(len(model.model.layers)):
@@ -214,13 +229,13 @@ def heads_a(model, tok, per_fact, facts_by_subject, top_layers):
         for li in top_layers:
             got = {}
             o = module(model, "attn", li)
-            h = o.register_forward_pre_hook(lambda m, i: got.__setitem__("x", i[0].detach().clone()))
+            h = o.register_forward_pre_hook(lambda m, i, got=got: got.__setitem__("x", i[0].detach().clone()))
             with torch.no_grad():
                 model(input_ids=torch.tensor([ci]))
             h.remove()
             cx = got["x"][0, last]
 
-            def pre(m, i, head):
+            def pre(m, i, head, last=last, cx=cx):
                 x = i[0].clone()
                 x[0, last, head * hd : (head + 1) * hd] = cx[head * hd : (head + 1) * hd]
                 return (x,)
@@ -254,8 +269,14 @@ def experiment_b(model, tok, facts, gen, layer=3, n=6):
         b_id = int(base_logits[0, -1].argmax())
         ld_e, ld_b = float(ld(e_logits, T - 1, t_id, b_id)), float(ld(base_logits, T - 1, t_id, b_id))
         subj_last = we.subject_pos(tok, f["edit"], f["subject"])
-        res = {"subject": f["subject"], "ld_edited": ld_e, "ld_base": ld_b, "subject_last_pos": subj_last,
-               "tokens": tok.convert_ids_to_tokens(ids[0].tolist()), "sites": {}}  # fmt: skip
+        res = {
+            "subject": f["subject"],
+            "ld_edited": ld_e,
+            "ld_base": ld_b,
+            "subject_last_pos": subj_last,
+            "tokens": tok.convert_ids_to_tokens(ids[0].tolist()),
+            "sites": {},
+        }
         batch = ids.repeat(T, 1)
         for comp in COMPONENTS:
             for li in range(len(model.model.layers)):
@@ -265,8 +286,10 @@ def experiment_b(model, tok, facts, gen, layer=3, n=6):
                 noise = torch.randn(bl.shape, generator=gen)
                 noise = noise / noise.norm(dim=-1, keepdim=True) * diff[:, None]
                 nl = patched(model, batch, comp, li, [(p, bl[p] + noise[p]) for p in range(T)])
-                res["sites"][f"{comp}:{li}"] = {"patch": recov(ld(pl, T - 1, t_id, b_id), ld_e, ld_b),
-                                                "noise": recov(ld(nl, T - 1, t_id, b_id), ld_e, ld_b)}  # fmt: skip
+                res["sites"][f"{comp}:{li}"] = {
+                    "patch": recov(ld(pl, T - 1, t_id, b_id), ld_e, ld_b),
+                    "noise": recov(ld(nl, T - 1, t_id, b_id), ld_e, ld_b),
+                }
         out.append(res)
         print(f"B {f['subject']} done", flush=True)
     return out
@@ -295,8 +318,12 @@ def experiment_c(model, tok, tickets, gen, rule=" Keep your reply under 40 words
         for name, rep in replies.items():
             for src, ids in (("c", ic), ("x", ix), ("o", po)):
                 rec[(src, name)] = record(model, torch.tensor([ids + rep]))
-        m_clean = score(rec[("c", "conc")][1], len(ic), replies["conc"]) - score(rec[("c", "verb")][1], len(ic), replies["verb"])
-        m_corr = score(rec[("x", "conc")][1], len(ix), replies["conc"]) - score(rec[("x", "verb")][1], len(ix), replies["verb"])
+        m_clean = score(rec[("c", "conc")][1], len(ic), replies["conc"]) - score(
+            rec[("c", "verb")][1], len(ic), replies["verb"]
+        )
+        m_corr = score(rec[("x", "conc")][1], len(ix), replies["conc"]) - score(
+            rec[("x", "verb")][1], len(ix), replies["verb"]
+        )
         res = {"id": r["id"], "clean": m_clean, "corrupt": m_corr, "shared_suffix": k, "sites": {}}
         for comp in COMPONENTS:
             for li in range(len(model.model.layers)):
@@ -356,8 +383,15 @@ def implicated(per_fact, classes_key="classes"):
         for site, v in r["sites"].items():
             comp, li = site.split(":")[:2]
             for p, x in enumerate(v["patch"]):
-                cl = r[classes_key][p] if classes_key in r else ("subject_last" if p == r.get("subject_last_pos") else
-                                                                 ("last" if p == len(v["patch"]) - 1 else "other"))
+                cl = (
+                    r[classes_key][p]
+                    if classes_key in r
+                    else (
+                        "subject_last"
+                        if p == r.get("subject_last_pos")
+                        else ("last" if p == len(v["patch"]) - 1 else "other")
+                    )
+                )
                 agg.setdefault((comp, int(li), cl), []).append(x)
             for k in ("offtarget", "noise"):
                 if k in v:
@@ -366,8 +400,16 @@ def implicated(per_fact, classes_key="classes"):
     rows = []
     for (comp, li, cl), xs in sorted(agg.items()):
         m = sum(xs) / len(xs)
-        rows.append({"component": comp, "layer": li, "position": cl, "mean_recovery": m, "n": len(xs),
-                     "implicated": m >= 0.5 and p95[comp] is not None and m > p95[comp]})  # fmt: skip
+        rows.append(
+            {
+                "component": comp,
+                "layer": li,
+                "position": cl,
+                "mean_recovery": m,
+                "n": len(xs),
+                "implicated": m >= 0.5 and p95[comp] is not None and m > p95[comp],
+            }
+        )
     return {"control_p95": p95, "sites": rows, "implicated": [r for r in rows if r["implicated"]]}
 
 
@@ -401,8 +443,12 @@ def main() -> None:
         test, tickets, n_b = test[:2], tickets[:1], 1
         we.COV_TOKENS = 2000
     gen = torch.Generator().manual_seed(0)
-    log = {"model": a.model, "revision": a.revision, "protocol": "docs/research/CAMPAIGN_III_PROTOCOL.md#ws2",
-           "smoke": a.smoke}  # fmt: skip
+    log = {
+        "model": a.model,
+        "revision": a.revision,
+        "protocol": "docs/research/CAMPAIGN_III_PROTOCOL.md#ws2",
+        "smoke": a.smoke,
+    }
     if a.out.exists():  # resume: keep finished parts (each part is deterministic given model, data and seed)
         prev = json.loads(a.out.read_text())
         if prev.get("model") == a.model and prev.get("revision") == a.revision and prev.get("smoke") == a.smoke:
@@ -414,15 +460,22 @@ def main() -> None:
         a.out.write_text(json.dumps(json_safe(log), indent=1, allow_nan=False) + "\n")
 
     if "A" in a.parts:
-        per, skipped = experiment_a(model, tok, test, pool, gen, ckpt=a.out.with_name(a.out.stem + "_A_checkpoint.json"))
+        per, skipped = experiment_a(
+            model, tok, test, pool, gen, ckpt=a.out.with_name(a.out.stem + "_A_checkpoint.json")
+        )
         an = implicated(per)
         attn_rank = {}
         for r in an["sites"]:
             if r["component"] == "attn":
                 attn_rank[r["layer"]] = max(attn_rank.get(r["layer"], -9), r["mean_recovery"])
         top = sorted(attn_rank, key=lambda k: -attn_rank[k])[:3]
-        log["A"] = {"facts": per, "skipped": skipped, "analysis": an, "head_layers": top,
-                    "heads": heads_a(model, tok, per, {f["subject"]: f for f in test}, top)}  # fmt: skip
+        log["A"] = {
+            "facts": per,
+            "skipped": skipped,
+            "analysis": an,
+            "head_layers": top,
+            "heads": heads_a(model, tok, per, {f["subject"]: f for f in test}, top),
+        }
         dump()
     if "B" in a.parts:
         per = experiment_b(model, tok, test, gen, n=n_b)

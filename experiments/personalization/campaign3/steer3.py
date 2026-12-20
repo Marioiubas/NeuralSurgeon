@@ -21,9 +21,9 @@ from pathlib import Path
 import torch
 
 sys.path.insert(0, str(Path(__file__).parent))
-from evaluation import accept_support, mcnemar, rate, wilson  # noqa: E402
+from evaluation import accept_support, mcnemar, rate, wilson
 
-from neuralsurgeon.store import json_safe  # noqa: E402
+from neuralsurgeon.store import json_safe
 
 ALPHAS = [0.25, 0.5, 0.75]
 MAX_WORDS = 40
@@ -36,10 +36,14 @@ def candidate_prompts(construct: list[dict]) -> dict[str, str]:
     ex = ""
     for r in construct[:2]:
         ex += f"\nExample customer message: {r['messages'][1]['content']}\nExample reply: {r['concise']}"
-    p1 = (" Reply in one or two short sentences: state the order number and exactly what has already been done."
-          " Do not ask the customer to do anything.")  # fmt: skip
-    p2 = (" Be brief (under 40 words). Confirm what has already been done for the order, using the exact order"
-          " number and value from the facts.")  # fmt: skip
+    p1 = (
+        " Reply in one or two short sentences: state the order number and exactly what has already been done."
+        " Do not ask the customer to do anything."
+    )
+    p2 = (
+        " Be brief (under 40 words). Confirm what has already been done for the order, using the exact order"
+        " number and value from the facts."
+    )
     return {
         "P0_basic": " Keep your reply under 40 words.",
         "P1": p1,
@@ -198,8 +202,12 @@ def main() -> None:
     ap.add_argument("--no-lora", action="store_true")
     ap.add_argument("--arms", default="full", choices=["full", "replication"])
     ap.add_argument("--smoke", action="store_true")
-    ap.add_argument("--reuse-calibration", type=Path, default=None,
-                    help="take calibration results and choices from an earlier run's JSON (deterministic, same data)")
+    ap.add_argument(
+        "--reuse-calibration",
+        type=Path,
+        default=None,
+        help="take calibration results and choices from an earlier run's JSON (deterministic, same data)",
+    )
     a = ap.parse_args()
     # read any checkpoint before this run writes its own output file
     prev_ckpt = json.loads(a.out.read_text()) if a.out.exists() else None
@@ -224,8 +232,14 @@ def main() -> None:
         construct, calib, test, a.layers, a.max_new = construct[:12], calib[:4], test[:4], a.layers[:1], 40
         off_task = off_task[:4]
     layers = a.layers
-    log: dict = {"model": a.model, "revision": a.revision, "protocol": "docs/research/CAMPAIGN_III_PROTOCOL.md#ws3",
-                 "smoke": a.smoke, "threads": a.threads, "memcheck": log_mem}  # fmt: skip
+    log: dict = {
+        "model": a.model,
+        "revision": a.revision,
+        "protocol": "docs/research/CAMPAIGN_III_PROTOCOL.md#ws3",
+        "smoke": a.smoke,
+        "threads": a.threads,
+        "memcheck": log_mem,
+    }
 
     def dump():
         a.out.write_text(json.dumps(json_safe(log), indent=1, allow_nan=False) + "\n")
@@ -235,14 +249,20 @@ def main() -> None:
         acc = [p["accepted"] for p in per]
         ptoks = sum(len(tok(prompt_text(tok, r, rule), add_special_tokens=False)["input_ids"]) for r in rows)
         return {
-            "accepted": rate(acc), "accepted_ci95": wilson(sum(acc), len(acc)),
-            "faithful": rate(p["faithful"] for p in per), "facts_ok": rate(p["facts_ok"] for p in per),
-            "non_answer": rate(p["non_answer"] for p in per), "degenerate": rate(p["degenerate"] for p in per),
-            "words_mean": sum(p["words"] for p in per) / len(per), "apology": apology_rate(texts),
-            "seconds": secs, "seconds_per_item": secs / len(rows), "output_tokens": ntok,
+            "accepted": rate(acc),
+            "accepted_ci95": wilson(sum(acc), len(acc)),
+            "faithful": rate(p["faithful"] for p in per),
+            "facts_ok": rate(p["facts_ok"] for p in per),
+            "non_answer": rate(p["non_answer"] for p in per),
+            "degenerate": rate(p["degenerate"] for p in per),
+            "words_mean": sum(p["words"] for p in per) / len(per),
+            "apology": apology_rate(texts),
+            "seconds": secs,
+            "seconds_per_item": secs / len(rows),
+            "output_tokens": ntok,
             "prompt_tokens_per_item": ptoks / len(rows),
             "per_row": [p | {"id": r["id"], "issue": r["issue"], "reply": t} for p, t, r in zip(per, texts, rows)],
-        }  # fmt: skip
+        }
 
     def run(rows, rule="", spec=None, gate_fn=None):
         texts = [prompt_text(tok, r, rule) for r in rows]
@@ -278,11 +298,13 @@ def main() -> None:
         sign = torch.tensor([rs.choice([-1.0, 1.0]) for _ in sidx])
         shuffled[L] = unit(((mc - mv)[:, i] * sign[:, None]).mean(0))
     log["construction"] = {
-        "pairs": len(construct), "seconds": build_s, "scale_r_L": {L: float(scale[i]) for i, L in enumerate(layers)},
+        "pairs": len(construct),
+        "seconds": build_s,
+        "scale_r_L": {L: float(scale[i]) for i, L in enumerate(layers)},
         "cos_concise_distortion": {L: float(conc[L] @ dist[L]) for L in layers},
         "cos_concise_apology": {L: float(conc[L] @ apol[L]) for L in layers},
         "adaptive_target_projection": target,
-    }  # fmt: skip
+    }
     mag = {L: float(scale[i]) for i, L in enumerate(layers)}
 
     def spec(L, al, vec, mode="all"):
@@ -296,11 +318,16 @@ def main() -> None:
         prev = json.loads(a.reuse_calibration.read_text())
         assert prev["model"] == a.model and prev["revision"] == a.revision and prev["smoke"] == a.smoke
         cal, chosen = prev["calibration"], prev["chosen"]
-        log["calibration_reused_from"] = {"path": str(a.reuse_calibration),
-                                          "sha256": hashlib.sha256(a.reuse_calibration.read_bytes()).hexdigest()}
+        log["calibration_reused_from"] = {
+            "path": str(a.reuse_calibration),
+            "sha256": hashlib.sha256(a.reuse_calibration.read_bytes()).hexdigest(),
+        }
         L, best_prompt, best_var = chosen["layer"], chosen["prompt_opt"], chosen["best_variant"]
-        variants = {"steer_pos": (conc[L], "first_k"), "steer_orth": (orth[L], "all"),
-                    "steer_adaptive": (conc[L], "adaptive")}  # fmt: skip
+        variants = {
+            "steer_pos": (conc[L], "first_k"),
+            "steer_orth": (orth[L], "all"),
+            "steer_adaptive": (conc[L], "adaptive"),
+        }
         if a.arms == "replication":
             variants = {"steer_orth": (orth[L], "all")}
     else:
@@ -322,7 +349,11 @@ def main() -> None:
         bs = max(grid, key=lambda g: (g["accepted"], -g["alpha"], -g["layer"]))
         L = bs["layer"]
         chosen = {"prompt_opt": best_prompt, "layer": L, "steer_alpha": bs["alpha"]}
-        variants = {"steer_pos": (conc[L], "first_k"), "steer_orth": (orth[L], "all"), "steer_adaptive": (conc[L], "adaptive")}
+        variants = {
+            "steer_pos": (conc[L], "first_k"),
+            "steer_orth": (orth[L], "all"),
+            "steer_adaptive": (conc[L], "adaptive"),
+        }
         if a.arms == "replication":
             variants = {"steer_orth": (orth[L], "all")}
         for name, (vec, mode) in variants.items():
@@ -333,8 +364,12 @@ def main() -> None:
                 print(name, al, r["accepted"], r["faithful"], flush=True)
             cal[name] = g
             chosen[name + "_alpha"] = max(g, key=lambda x: (x["accepted"], -x["alpha"]))["alpha"]
-        best_var = max(["steer", *variants], key=lambda n: max(
-            x["accepted"] for x in (grid if n == "steer" else cal[n]) if n != "steer" or x["layer"] == L))  # fmt: skip
+        best_var = max(
+            ["steer", *variants],
+            key=lambda n: max(
+                x["accepted"] for x in (grid if n == "steer" else cal[n]) if n != "steer" or x["layer"] == L
+            ),
+        )
         chosen["best_variant"] = best_var
         if a.arms == "full":
             g = []
@@ -363,13 +398,18 @@ def main() -> None:
         test_pos = probe(last_token_states(model, tok, [prompt_text(tok, r) for r in test], L))
         held = [offtask_text(tok, q, i) for i, q in enumerate(off_task[half:], start=half)]
         held_neg = probe(last_token_states(model, tok, held, L))
-        gate_info = {"support_test_gated_on": int(test_pos.sum()), "support_test_n": len(test),
-                     "offtask_heldout_gated_on": int(held_neg.sum()), "offtask_heldout_n": len(held)}  # fmt: skip
+        gate_info = {
+            "support_test_gated_on": int(test_pos.sum()),
+            "support_test_n": len(test),
+            "offtask_heldout_gated_on": int(held_neg.sum()),
+            "offtask_heldout_n": len(held),
+        }
         log["probe"] = gate_info
 
     # ---- test arms
     al_of = {"steer": chosen["steer_alpha"], **{n: chosen[n + "_alpha"] for n in variants}}
     vec_of = {"steer": (conc[L], "all"), **variants}
+
     class Arms(dict):
         """Checkpoints every finished arm (with per-row replies) so a crash loses nothing."""
 
@@ -420,11 +460,15 @@ def main() -> None:
         offtask = {
             "identical_gated": sum(x == y for x, y in zip(base_o, cd_o, strict=True)),
             "identical_ungated": sum(x == y for x, y in zip(base_o, st_o, strict=True)),
-            "n": len(held_txt), "words_base": [len(x.split()) for x in base_o],
-            "words_ungated": [len(x.split()) for x in st_o], "words_gated": [len(x.split()) for x in cd_o],
-            "samples": [{"prompt": q, "base": b, "ungated": s, "gated": c}
-                        for q, b, s, c in zip(off_task[half:], base_o, st_o, cd_o)],
-        }  # fmt: skip
+            "n": len(held_txt),
+            "words_base": [len(x.split()) for x in base_o],
+            "words_ungated": [len(x.split()) for x in st_o],
+            "words_gated": [len(x.split()) for x in cd_o],
+            "samples": [
+                {"prompt": q, "base": b, "ungated": s, "gated": c}
+                for q, b, s, c in zip(off_task[half:], base_o, st_o, cd_o)
+            ],
+        }
     log["offtask"] = offtask
     dump()
 
@@ -438,16 +482,30 @@ def main() -> None:
         t = time.perf_counter()
         base = load_base(a.model, revision=a.revision, dtype=torch.float32, register=False)
         rows = [{"messages": r["messages"] + [{"role": "assistant", "content": r["concise"]}]} for r in construct]
-        res = lora(base, rows, r=8, alpha=16, lr=2e-4, epochs=3, batch_size=2, grad_accum=4, eval_fraction=0.1, seed=0,
-                   runs_dir=str(a.out.parent / "runs"), register=False, verbose=False)  # fmt: skip
+        res = lora(
+            base,
+            rows,
+            r=8,
+            alpha=16,
+            lr=2e-4,
+            epochs=3,
+            batch_size=2,
+            grad_accum=4,
+            eval_fraction=0.1,
+            seed=0,
+            runs_dir=str(a.out.parent / "runs"),
+            register=False,
+            verbose=False,
+        )
         prep = time.perf_counter() - t
         lm = res.model.eval()
         texts = [prompt_text(tok, r) for r in test]
         out, secs, ntok = generate(lm, tok, texts, None, None, a.max_new)
         arms["lora_concise"] = evaluate(test, out, secs, ntok) | {
-            "prep_seconds": prep, "lora": {k: v for k, v in res.to_dict().items() if k not in ("findings",)},
+            "prep_seconds": prep,
+            "lora": {k: v for k, v in res.to_dict().items() if k not in ("findings",)},
             "findings": res.findings,
-        }  # fmt: skip
+        }
         adir = Path(res.adapter_dir)
         arms["lora_concise"]["artifact_bytes"] = sum(p.stat().st_size for p in adir.rglob("*") if p.is_file())
 
@@ -461,16 +519,25 @@ def main() -> None:
         f = arms[k]["faithful"]
         eligible = f >= 0.70 and f >= po["faithful"] - 0.05
         t = mcnemar(acc[k], acc["prompt_opt"])
-        verdict[k] = {"eligible": eligible, "faithful": f, "accepted": arms[k]["accepted"],
-                      "vs_prompt_opt": t, "beats_controls": arms[k]["accepted"] > controls,
-                      "useful": eligible and arms[k]["accepted"] > po["accepted"] and t["p"] < 0.05}  # fmt: skip
+        verdict[k] = {
+            "eligible": eligible,
+            "faithful": f,
+            "accepted": arms[k]["accepted"],
+            "vs_prompt_opt": t,
+            "beats_controls": arms[k]["accepted"] > controls,
+            "useful": eligible and arms[k]["accepted"] > po["accepted"] and t["p"] < 0.05,
+        }
     for k in arms:
         if k not in verdict:
-            verdict[k] = {"faithful": arms[k]["faithful"], "accepted": arms[k]["accepted"],
-                          "vs_prompt_opt": mcnemar(acc[k], acc["prompt_opt"]) if k != "prompt_opt" else None}
+            verdict[k] = {
+                "faithful": arms[k]["faithful"],
+                "accepted": arms[k]["accepted"],
+                "vs_prompt_opt": mcnemar(acc[k], acc["prompt_opt"]) if k != "prompt_opt" else None,
+            }
     if offtask:
-        verdict["steer_cond"]["conditional_pass"] = (offtask["identical_gated"] >= 7 * offtask["n"] / 8
-                                                    and gate_info["support_test_gated_on"] == len(test))  # fmt: skip
+        verdict["steer_cond"]["conditional_pass"] = offtask["identical_gated"] >= 7 * offtask["n"] / 8 and gate_info[
+            "support_test_gated_on"
+        ] == len(test)
         verdict["multi"]["interference"] = {
             "concise_drop": arms["steer"]["accepted"] - arms["multi"]["accepted"],
             "apology_drop": arms["apology"]["apology"] - arms["multi"]["apology"],

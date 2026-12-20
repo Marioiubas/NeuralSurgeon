@@ -37,9 +37,20 @@ TAUS = [0.7, 0.9]  # amendment 6 (was 0.6-0.9)
 NS = [1, 5, 10, 25]  # amendment 6 (N=50 not executed: measured CPU time)
 # Companies used only to collect "other subject" keys for the locality-preserving
 # variant: never edited, never in any measured prompt.
-LOCALITY_SUBJECTS = ["Ashgrove Mills", "Bellweather Glass", "Copperfield Dairy", "Dovecote Printing",
-                     "Eastmere Shipping", "Fernleigh Pottery", "Gallowhill Steel", "Heathcote Lighting",
-                     "Inchmore Seeds", "Jarrowby Plastics", "Kingsmere Audio", "Lockridge Paints"]  # fmt: skip
+LOCALITY_SUBJECTS = [
+    "Ashgrove Mills",
+    "Bellweather Glass",
+    "Copperfield Dairy",
+    "Dovecote Printing",
+    "Eastmere Shipping",
+    "Fernleigh Pottery",
+    "Gallowhill Steel",
+    "Heathcote Lighting",
+    "Inchmore Seeds",
+    "Jarrowby Plastics",
+    "Kingsmere Audio",
+    "Lockridge Paints",
+]
 LOCAL_WEIGHT = 0.5  # other-subject key moment is scaled to this fraction of trace(C)
 
 
@@ -78,9 +89,16 @@ class Probe:
         pool = sorted(self.pool[f["relation"]])
         m = [answer_match(g, target, pool) for g in gens]
         old = [answer_match(g, f["target"])["contains_target"] for g in gens] if target != f["target"] else None
-        return {"subject": f["subject"], "target": target, "efficacy": m[0]["hit"], "para": [x["hit"] for x in m[1:4]],
-                "heldout": [x["hit"] for x in m[4:]], "prefix_efficacy": we.hit(gens[0], target),
-                "old_anywhere": any(old) if old else None, "gens": gens}  # fmt: skip
+        return {
+            "subject": f["subject"],
+            "target": target,
+            "efficacy": m[0]["hit"],
+            "para": [x["hit"] for x in m[1:4]],
+            "heldout": [x["hit"] for x in m[4:]],
+            "prefix_efficacy": we.hit(gens[0], target),
+            "old_anywhere": any(old) if old else None,
+            "gens": gens,
+        }
 
     def facts_many(self, fs, targets=None):
         targets = targets or [f["target"] for f in fs]
@@ -96,28 +114,40 @@ class Probe:
     def side(self, edited_targets, other=None):
         """Locality: neighbours (and optionally another tenant's facts, unedited) against the base model."""
         n = self.gen(self.neighbours)
-        same = [norm_text(first_clause(a)) == norm_text(first_clause(b)) for a, b in zip(n, self.ref_neigh, strict=True)]
+        same = [
+            norm_text(first_clause(a)) == norm_text(first_clause(b)) for a, b in zip(n, self.ref_neigh, strict=True)
+        ]
         exact = [a.strip() == b.strip() for a, b in zip(n, self.ref_neigh, strict=True)]
         tg = [norm_text(t) for t in edited_targets]
-        leak = [any(t in norm_text(x) for t in tg) and not any(t in norm_text(y) for t in tg)
-                for x, y in zip(n, self.ref_neigh, strict=True)]  # fmt: skip
+        leak = [
+            any(t in norm_text(x) for t in tg) and not any(t in norm_text(y) for t in tg)
+            for x, y in zip(n, self.ref_neigh, strict=True)
+        ]
         w = self.gen([p for p, _ in self.world])
         out = {
-            "neighbour_unchanged": rate(same), "neighbour_exact": rate(exact), "neighbour_leak": sum(leak),
+            "neighbour_unchanged": rate(same),
+            "neighbour_exact": rate(exact),
+            "neighbour_leak": sum(leak),
             "world": rate(answer_match(g, t)["hit"] for g, (_, t) in zip(w, self.world, strict=True)),
             "ppl_change": we.perplexity(self.model, self.ppl_ids) / self.ref_ppl - 1,
-            "neighbour_changed_examples": [{"prompt": p, "before": b, "after": a}
-                                           for p, a, b, s in zip(self.neighbours, n, self.ref_neigh, same) if not s][:6],
-        }  # fmt: skip
+            "neighbour_changed_examples": [
+                {"prompt": p, "before": b, "after": a}
+                for p, a, b, s in zip(self.neighbours, n, self.ref_neigh, same)
+                if not s
+            ][:6],
+        }
         out["world_drop_points"] = 100 * (1 - out["world"])
         if other:
             ps = [p for f in other for p in self.prompts(f)]
             g = self.gen(ps)
             ref = [x for f in other for x in self.ref_fact[f["subject"]]]
-            out["other_tenant_unchanged"] = rate(norm_text(first_clause(a)) == norm_text(first_clause(b))
-                                                 for a, b in zip(g, ref, strict=True))  # fmt: skip
-            out["other_tenant_leak"] = sum(any(t in norm_text(x) for t in tg) and not any(t in norm_text(y) for t in tg)
-                                           for x, y in zip(g, ref, strict=True))  # fmt: skip
+            out["other_tenant_unchanged"] = rate(
+                norm_text(first_clause(a)) == norm_text(first_clause(b)) for a, b in zip(g, ref, strict=True)
+            )
+            out["other_tenant_leak"] = sum(
+                any(t in norm_text(x) for t in tg) and not any(t in norm_text(y) for t in tg)
+                for x, y in zip(g, ref, strict=True)
+            )
         return out
 
 
@@ -125,8 +155,14 @@ def summarize(fs):
     eff = [f["efficacy"] for f in fs]
     para = [p for f in fs for p in f["para"]]
     held = [p for f in fs for p in f["heldout"]]
-    return {"n_facts": len(fs), "efficacy": rate(eff), "paraphrase": rate(para), "heldout": rate(held),
-            "heldout_ci95": wilson(sum(held), len(held)), "prefix_efficacy": rate(f["prefix_efficacy"] for f in fs)}
+    return {
+        "n_facts": len(fs),
+        "efficacy": rate(eff),
+        "paraphrase": rate(para),
+        "heldout": rate(held),
+        "heldout_ci95": wilson(sum(held), len(held)),
+        "prefix_efficacy": rate(f["prefix_efficacy"] for f in fs),
+    }
 
 
 # ---------------------------------------------------------------- methods
@@ -150,8 +186,23 @@ class Rome(we.Editor):
 
         n = self.model.config.num_hidden_layers
         wd = [tensor_digest(mlp(self.model, li).weight) for li in range(n)]
-        key = json.dumps([wd, layer, f["subject"], f["relation"], target, we.STEPS, we.LR, we.KL_WEIGHT, we.CLAMP,
-                          we.RIDGE, sorted(self.local_keys), LOCAL_WEIGHT], sort_keys=True)  # fmt: skip
+        key = json.dumps(
+            [
+                wd,
+                layer,
+                f["subject"],
+                f["relation"],
+                target,
+                we.STEPS,
+                we.LR,
+                we.KL_WEIGHT,
+                we.CLAMP,
+                we.RIDGE,
+                sorted(self.local_keys),
+                LOCAL_WEIGHT,
+            ],
+            sort_keys=True,
+        )
         path = self.cache_dir / f"rome-{hashlib.sha256(key.encode()).hexdigest()[:24]}.pt"
         if path.exists():
             return torch.load(path)
@@ -184,7 +235,9 @@ def subject_keys(model, tok, layer, subjects, rels):
             p = RELATIONS[r]["edit"].format(s=s)
             pos = we.subject_pos(tok, p, s)
             got = {}
-            h = mlp(model, layer).register_forward_pre_hook(lambda m, i, got=got, pos=pos: got.__setitem__("k", i[0][0, pos]))
+            h = mlp(model, layer).register_forward_pre_hook(
+                lambda m, i, got=got, pos=pos: got.__setitem__("k", i[0][0, pos])
+            )
             try:
                 model(torch.tensor([we.ids_of(tok, p)]))
             finally:
@@ -314,8 +367,11 @@ def main() -> None:
     ap.add_argument("--rome-layers", type=int, nargs="+", default=[3, 6, 9])
     ap.add_argument("--memit-ranges", default="3-5,4-8")
     ap.add_argument("--smoke", action="store_true")
-    ap.add_argument("--replication", action="store_true",
-                    help="protocol WS5 replication: ROME only (single + sequential), first 10 test facts")
+    ap.add_argument(
+        "--replication",
+        action="store_true",
+        help="protocol WS5 replication: ROME only (single + sequential), first 10 test facts",
+    )
     ap.add_argument("--smoke-steps", type=int, default=None, help="smoke only: optimizer steps (code-path check)")
     a = ap.parse_args()
     if a.smoke_steps:
@@ -348,11 +404,21 @@ def main() -> None:
     a.out.mkdir(parents=True, exist_ok=True)
     art = a.out / "artifacts"
     art.mkdir(exist_ok=True)
-    log: dict = {"model": a.model, "revision": a.revision, "protocol": "docs/research/CAMPAIGN_III_PROTOCOL.md#ws4",
-                 "smoke": a.smoke, "memcheck": mem, "threads": a.threads, "ns": ns,
-                 "hyper": {"rome": {"steps": we.STEPS, "lr": we.LR, "kl": we.KL_WEIGHT, "clamp": we.CLAMP,
-                                    "ridge": we.RIDGE}, "memit_lambda": MEMIT_LAMBDA, "local_weight": LOCAL_WEIGHT,
-                           "gen_tokens": GEN}}  # fmt: skip
+    log: dict = {
+        "model": a.model,
+        "revision": a.revision,
+        "protocol": "docs/research/CAMPAIGN_III_PROTOCOL.md#ws4",
+        "smoke": a.smoke,
+        "memcheck": mem,
+        "threads": a.threads,
+        "ns": ns,
+        "hyper": {
+            "rome": {"steps": we.STEPS, "lr": we.LR, "kl": we.KL_WEIGHT, "clamp": we.CLAMP, "ridge": we.RIDGE},
+            "memit_lambda": MEMIT_LAMBDA,
+            "local_weight": LOCAL_WEIGHT,
+            "gen_tokens": GEN,
+        },
+    }
     out_json = a.out / "surgery.json"
 
     def dump():
@@ -402,9 +468,17 @@ def main() -> None:
             log["selection_resumed"] = {"rome": list(sel["rome"]), "memit": list(sel["memit"])}
 
     def save_sel():
-        sel_ckpt.write_text(json.dumps(json_safe({"key": [a.model, a.revision, a.smoke, a.replication, TAUS,
-                                                          a.rome_layers, a.memit_ranges], "sel": sel}),
-                                       allow_nan=False))  # fmt: skip
+        sel_ckpt.write_text(
+            json.dumps(
+                json_safe(
+                    {
+                        "key": [a.model, a.revision, a.smoke, a.replication, TAUS, a.rome_layers, a.memit_ranges],
+                        "sel": sel,
+                    }
+                ),
+                allow_nan=False,
+            )
+        )
 
     cal_deltas = {}
     for li in a.rome_layers:
@@ -419,8 +493,10 @@ def main() -> None:
             ss.append(probe.side([f["target"]]))
             assert rome.revert_all()
         s = summarize(fs)
-        side = {k: mean(x[k] for x in ss) if k != "neighbour_leak" else sum(x[k] for x in ss)
-                for k in ("neighbour_unchanged", "world", "ppl_change", "neighbour_leak")}  # fmt: skip
+        side = {
+            k: mean(x[k] for x in ss) if k != "neighbour_leak" else sum(x[k] for x in ss)
+            for k in ("neighbour_unchanged", "world", "ppl_change", "neighbour_leak")
+        }
         side["world_drop_points"] = 100 * (1 - side["world"])
         sel["rome"][li] = s | side | {"score": sel_score(s, side)}
         stamp(f"select rome L{li} {sel['rome'][li]['score']:.3f}")
@@ -436,8 +512,10 @@ def main() -> None:
                     ss.append(probe.side([f["target"]]))
                 g.remove(f["subject"])
             s = summarize(fs)
-            side = {k: mean(x[k] for x in ss) if k != "neighbour_leak" else sum(x[k] for x in ss)
-                    for k in ("neighbour_unchanged", "world", "ppl_change", "neighbour_leak")}  # fmt: skip
+            side = {
+                k: mean(x[k] for x in ss) if k != "neighbour_leak" else sum(x[k] for x in ss)
+                for k in ("neighbour_unchanged", "world", "ppl_change", "neighbour_leak")
+            }
             side["world_drop_points"] = 100 * (1 - side["world"])
             sel["gated"][f"{li}@{tau}"] = s | side | {"score": sel_score(s, side), "layer": li, "tau": tau}
         sel["rome"][str(li)] = sel["rome"].pop(li)
@@ -455,8 +533,10 @@ def main() -> None:
             ss.append(probe.side([f["target"]]))
             assert mm.revert()
         s = summarize(fs)
-        side = {k: mean(x[k] for x in ss) if k != "neighbour_leak" else sum(x[k] for x in ss)
-                for k in ("neighbour_unchanged", "world", "ppl_change", "neighbour_leak")}  # fmt: skip
+        side = {
+            k: mean(x[k] for x in ss) if k != "neighbour_leak" else sum(x[k] for x in ss)
+            for k in ("neighbour_unchanged", "world", "ppl_change", "neighbour_leak")
+        }
         side["world_drop_points"] = 100 * (1 - side["world"])
         sel["memit"][f"{lo}-{hi}"] = s | side | {"score": sel_score(s, side)}
         stamp(f"select memit {lo}-{hi} {sel['memit'][f'{lo}-{hi}']['score']:.3f}")
@@ -502,8 +582,9 @@ def main() -> None:
     single, secs = deltas_on_base(GL, lambda f: f["target"])
     log["seconds_per_delta"] = rate([]) if not secs else sum(secs) / len(secs)
     keys = {f["subject"]: rome.key(GL, rome.contexts(f), f["subject"]) for f in test}
-    torch.save({s: {"u": d["u"], "v": d["v"], "k": keys[s], "layer": GL} for s, d in single.items()},
-               art / f"single_L{GL}.pt")  # fmt: skip
+    torch.save(
+        {s: {"u": d["u"], "v": d["v"], "k": keys[s], "layer": GL} for s, d in single.items()}, art / f"single_L{GL}.pt"
+    )
     stamp("single deltas done")
 
     # single ROME edits (each alone) at GL if GL == L, else at L
@@ -546,7 +627,8 @@ def main() -> None:
             g.set(f["subject"], keys[f["subject"]], single[f["subject"]]["v"])
         with g:
             gl["isolation_A_only"] = probe.side([f["target"] for f in tenant_a], other=tenant_b) | {
-                "tenant_a": summarize(probe.facts_many(tenant_a))}
+                "tenant_a": summarize(probe.facts_many(tenant_a))
+            }
         # update: 10 facts to alt (replace entries) on top of all edits
         g.entries = {}
         for f in test[:nmax]:
@@ -582,22 +664,31 @@ def main() -> None:
             dig = mm.edit(test[:n], [zd[f["subject"]]["v"] for f in test[:n]])
             sec = time.time() - t0
             fs = probe.facts_many(test[:n])
-            ml["scaling"][n] = {"summary": summarize(fs), "side": probe.side([f["target"] for f in test[:n]]),
-                                "facts": fs, "solve_seconds": sec, "delta_digests": dig}  # fmt: skip
+            ml["scaling"][n] = {
+                "summary": summarize(fs),
+                "side": probe.side([f["target"] for f in test[:n]]),
+                "facts": fs,
+                "solve_seconds": sec,
+                "delta_digests": dig,
+            }
             stamp(f"memit N={n} {ml['scaling'][n]['summary']}")
             dump()
         torch.save({li: {"a": a_, "b": b_} for li, (a_, b_) in mm.factors.items()}, art / "memit_N50.pt")
         log["memit"] = ml
         mm.edit(tenant_a, [zd[f["subject"]]["v"] for f in tenant_a])
         ml["isolation_A_only"] = probe.side([f["target"] for f in tenant_a], other=tenant_b) | {
-            "tenant_a": summarize(probe.facts_many(tenant_a))}
+            "tenant_a": summarize(probe.facts_many(tenant_a))
+        }
         upd = [alt_m[f["subject"]]["v"] if f["subject"] in alt_m else zd[f["subject"]]["v"] for f in test[:nmax]]
         mm.edit(test[:nmax], upd)
         up = probe.facts_many(test[:alt_n], [f["alt"] for f in test[:alt_n]])
         ml["update"] = {"summary": summarize(up), "old_anywhere": sum(bool(x["old_anywhere"]) for x in up), "facts": up}
         keep = [f for f in test[:nmax] if f not in rem]
         mm.edit(keep, [zd[f["subject"]]["v"] for f in keep])
-        ml["removal"] = {"removed_still_target": summarize(probe.facts_many(rem)), "kept": summarize(probe.facts_many(keep))}
+        ml["removal"] = {
+            "removed_still_target": summarize(probe.facts_many(rem)),
+            "kept": summarize(probe.facts_many(keep)),
+        }
         ml["revert"] = {"digest_match": mm.revert(), "all_mlp_weights_equal_base": weights_are_base()}
         stamp("memit lifecycle done")
         dump()
@@ -613,9 +704,11 @@ def main() -> None:
             n = i + 1
             if n in ns:
                 fs = probe.facts_many(test[:n])
-                res["scaling"][n] = {"summary": summarize(fs), "facts": fs,
-                                     "side": probe.side([x["target"] for x in test[:n]],
-                                                        other=tenant_b if n == len(tenant_a) else None)}  # fmt: skip
+                res["scaling"][n] = {
+                    "summary": summarize(fs),
+                    "facts": fs,
+                    "side": probe.side([x["target"] for x in test[:n]], other=tenant_b if n == len(tenant_a) else None),
+                }
                 if n == len(tenant_a):
                     res["isolation_A_only"] = res["scaling"][n]["side"] | {"tenant_a": res["scaling"][n]["summary"]}
                 stamp(f"{tag} N={n} {res['scaling'][n]['summary']}")
@@ -628,14 +721,23 @@ def main() -> None:
     for f in test[:alt_n]:
         rome.apply(rome.compute(L, f, f["alt"]))
     up = probe.facts_many(test[:alt_n], [f["alt"] for f in test[:alt_n]])
-    rl["update"] = {"summary": summarize(up), "old_anywhere": sum(bool(x["old_anywhere"]) for x in up), "facts": up,
-                    "side": probe.side([f["alt"] for f in test[:alt_n]])}  # fmt: skip
+    rl["update"] = {
+        "summary": summarize(up),
+        "old_anywhere": sum(bool(x["old_anywhere"]) for x in up),
+        "facts": up,
+        "side": probe.side([f["alt"] for f in test[:alt_n]]),
+    }
     rome.deltas = [d for d in snapshot if d["subject"] not in {f["subject"] for f in rem}]
     rome._rebuild()
-    rl["removal"] = {"removed_still_target": summarize(probe.facts_many(rem)), "kept": summarize(probe.facts_many(keep))}
+    rl["removal"] = {
+        "removed_still_target": summarize(probe.facts_many(rem)),
+        "kept": summarize(probe.facts_many(keep)),
+    }
     rl["revert"] = {"digest_match": rome.revert_all(), "all_mlp_weights_equal_base": weights_are_base()}
-    torch.save([{k: d[k] for k in ("id", "layer", "subject", "target", "u", "v", "delta_digest")} for d in snapshot],
-               art / "rome_seq_N50.pt")  # fmt: skip
+    torch.save(
+        [{k: d[k] for k in ("id", "layer", "subject", "target", "u", "v", "delta_digest")} for d in snapshot],
+        art / "rome_seq_N50.pt",
+    )
     log["rome_seq"] = rl
     stamp("rome lifecycle done")
     dump()
@@ -649,7 +751,10 @@ def main() -> None:
         ns = [n for n in ns if n <= n_loc]
         log["rome_local_seq"] = sequential(loc, n_loc, "rome_local_seq")
         ns = saved_ns
-        log["rome_local_seq"]["revert"] = {"digest_match": loc.revert_all(), "all_mlp_weights_equal_base": weights_are_base()}
+        log["rome_local_seq"]["revert"] = {
+            "digest_match": loc.revert_all(),
+            "all_mlp_weights_equal_base": weights_are_base(),
+        }
     log["seconds_total"] = time.time() - t_start
     dump()
     stamp("done")

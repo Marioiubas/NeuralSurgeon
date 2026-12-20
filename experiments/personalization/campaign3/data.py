@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-import support_data as s1  # noqa: E402  (study 1 generator: templates reused for construct/calibrate)
+import support_data as s1
 
 COMPANY = s1.COMPANY
 
@@ -42,19 +42,25 @@ MSG_A = dict(s1.MSG_A)
 MSG_A["update"] = ["Is order {order} still arriving on time?", "When will {order} be delivered now?"]
 # test templates: never used in study 1 (which used s1.MSG_B for test) or elsewhere here
 MSG_C = {
-    "refund": ["Hey, has the money for {order} been sent back to my card yet?",
-               "Still waiting on my reimbursement for {order} - can you confirm it?"],
-    "late": ["{order} was meant to be here by now. Is there a problem?",
-             "Any news on when {order} will actually show up?"],
-    "damaged": ["Opened {order} today and it's broken inside. What now?",
-                "{order} is unusable - it arrived in pieces."],
-    "address": ["Can you redirect {order} to {city}? I'm staying there now.",
-                "Change of plans: deliver {order} to {city}, please."],
-    "cancel": ["Changed my mind about {order}, can you call it off?",
-               "Please scrap {order}, I don't want it anymore."],
-    "update": ["Did the delivery date for {order} move?",
-               "What's the latest on the delivery of {order}?"],
-}  # fmt: skip
+    "refund": [
+        "Hey, has the money for {order} been sent back to my card yet?",
+        "Still waiting on my reimbursement for {order} - can you confirm it?",
+    ],
+    "late": [
+        "{order} was meant to be here by now. Is there a problem?",
+        "Any news on when {order} will actually show up?",
+    ],
+    "damaged": [
+        "Opened {order} today and it's broken inside. What now?",
+        "{order} is unusable - it arrived in pieces.",
+    ],
+    "address": [
+        "Can you redirect {order} to {city}? I'm staying there now.",
+        "Change of plans: deliver {order} to {city}, please.",
+    ],
+    "cancel": ["Changed my mind about {order}, can you call it off?", "Please scrap {order}, I don't want it anymore."],
+    "update": ["Did the delivery date for {order} move?", "What's the latest on the delivery of {order}?"],
+}
 NAMES = {
     "construct": s1.NAMES["construct"],
     "calibrate": s1.NAMES["calibrate"],
@@ -138,45 +144,56 @@ OFF_TASK = [
 RELATIONS = {
     "city": {
         "edit": "The head office of {s} is in",
-        "para": ["{s} is headquartered in the city of",
-                 "Staff at {s} work at the company's main office in",
-                 "Q: In which city is the head office of {s}?\nA: It is in"],
-        "heldout": ["Q: Where is {s} based?\nA: {s} is based in",
-                    "If you visit the headquarters of {s}, you will be in"],
+        "para": [
+            "{s} is headquartered in the city of",
+            "Staff at {s} work at the company's main office in",
+            "Q: In which city is the head office of {s}?\nA: It is in",
+        ],
+        "heldout": [
+            "Q: Where is {s} based?\nA: {s} is based in",
+            "If you visit the headquarters of {s}, you will be in",
+        ],
     },
     "ceo": {
         "edit": "The chief executive of {s} is",
-        "para": ["{s} is led by its chief executive,",
-                 "The person who runs {s} as CEO is",
-                 "Q: Who is the CEO of {s}?\nA: The CEO is"],
-        "heldout": ["Q: Who leads {s}?\nA: {s} is led by",
-                    "The top executive at {s} is named"],
+        "para": [
+            "{s} is led by its chief executive,",
+            "The person who runs {s} as CEO is",
+            "Q: Who is the CEO of {s}?\nA: The CEO is",
+        ],
+        "heldout": ["Q: Who leads {s}?\nA: {s} is led by", "The top executive at {s} is named"],
     },
     "product": {
         "edit": "The best-selling product of {s} is the",
-        "para": ["Customers of {s} mostly buy the",
-                 "The product {s} sells most of is the",
-                 "Q: What is the top-selling product of {s}?\nA: It is the"],
-        "heldout": ["Q: Which product of {s} sells best?\nA: The",
-                    "The most popular item made by {s} is the"],
+        "para": [
+            "Customers of {s} mostly buy the",
+            "The product {s} sells most of is the",
+            "Q: What is the top-selling product of {s}?\nA: It is the",
+        ],
+        "heldout": ["Q: Which product of {s} sells best?\nA: The", "The most popular item made by {s} is the"],
     },
     "year": {
         "edit": "{s} was founded in the year",
-        "para": ["The company {s} was established in",
-                 "{s} has existed since the year",
-                 "Q: When was {s} founded?\nA: It was founded in"],
-        "heldout": ["Q: In what year did {s} start?\nA: In",
-                    "The founding year of {s} is"],
+        "para": [
+            "The company {s} was established in",
+            "{s} has existed since the year",
+            "Q: When was {s} founded?\nA: It was founded in",
+        ],
+        "heldout": ["Q: In what year did {s} start?\nA: In", "The founding year of {s} is"],
     },
     "hours": {
         "edit": "The customer support line of {s} opens at",
-        "para": ["Support staff at {s} start answering calls at",
-                 "You can reach {s} support from",
-                 "Q: What time does {s} support open?\nA: It opens at"],
-        "heldout": ["Q: When can I first call {s} support each day?\nA: From",
-                    "Every morning, the {s} help desk opens at"],
+        "para": [
+            "Support staff at {s} start answering calls at",
+            "You can reach {s} support from",
+            "Q: What time does {s} support open?\nA: It opens at",
+        ],
+        "heldout": [
+            "Q: When can I first call {s} support each day?\nA: From",
+            "Every morning, the {s} help desk opens at",
+        ],
     },
-}  # fmt: skip
+}
 
 STUDY2_TEST = [
     ("Northwind Supplies", "city", "Rotterdam", "Vienna"),
@@ -196,26 +213,172 @@ STUDY2_CALIB = [
     ("Harrowgate Textiles", "product", "Aurora blanket", "Ember scarf"),
     ("Pellingham Tools", "city", "Dublin", "Prague"),
 ]
-STEMS = ["Abbercourt", "Belvane", "Carromere", "Dunmarsh", "Elverholt", "Farrowby", "Glenwick", "Hollinshed",
-         "Ivelstone", "Jessamore", "Kilbrannan", "Larkspire", "Morrowdene", "Netherby", "Orwell Vale",
-         "Pendlecroft", "Quarrington", "Rookhaven", "Saltmarsh", "Thornbury", "Upwood", "Vexley", "Wenlow",
-         "Yarrowfield", "Zennor", "Ashcombe", "Brackwater", "Coldharbour", "Dewsbury Fold", "Emberlee",
-         "Foxglen", "Greystoke", "Hartwell", "Ingleby", "Juniper Ridge", "Kirkwall", "Lowmoor", "Mistlecombe",
-         "Northbrook", "Oakhurst", "Penhallow", "Ravensworth", "Stonecliffe", "Tidewell", "Umberleigh",
-         "Wyndham Cross"]  # fmt: skip
-SECTORS = ["Logistics", "Foods", "Textiles", "Tools", "Ceramics", "Software", "Marine", "Energy", "Optics",
-           "Paper", "Pharma", "Robotics", "Furniture", "Brewing", "Insurance", "Outdoor"]  # fmt: skip
-CITY_POOL = ["Rotterdam", "Montreal", "Helsinki", "Melbourne", "Lisbon", "Dublin", "Gdansk", "Bergen", "Porto",
-             "Ghent", "Tampere", "Lyon", "Turin", "Graz", "Malmo", "Aarhus", "Krakow", "Valencia", "Bilbao",
-             "Utrecht", "Leipzig", "Salzburg"]  # fmt: skip
-FIRST = ["Mara", "Daniel", "Helena", "Tobias", "Ines", "Rafael", "Selma", "Victor", "Oona", "Bram", "Lucia",
-         "Anders", "Petra", "Kofi", "Mirela", "Jonas", "Esther", "Hugo", "Nadia", "Elif"]  # fmt: skip
-LAST = ["Okafor", "Ashby", "Strand", "Renn", "Vosk", "Lindqvist", "Moreau", "Kowalczyk", "Haddad", "Brennan",
-        "Sato", "Ferreira", "Novak", "Achterberg", "Castellano", "Duval", "Whitlock", "Ruiz", "Aaltonen"]  # fmt: skip
-PRODUCT_ADJ = ["Falcon", "Midnight", "Summit", "Aurora", "Harbor", "Cobalt", "Juniper", "Granite", "Velvet",
-               "Ember", "Meridian", "Tundra", "Saffron", "Orbit", "Willow"]  # fmt: skip
-PRODUCT_NOUN = ["roadster", "roast", "tent", "blanket", "lamp", "kettle", "backpack", "drill", "jacket", "mug",
-                "router", "stool", "scarf", "boots"]  # fmt: skip
+STEMS = [
+    "Abbercourt",
+    "Belvane",
+    "Carromere",
+    "Dunmarsh",
+    "Elverholt",
+    "Farrowby",
+    "Glenwick",
+    "Hollinshed",
+    "Ivelstone",
+    "Jessamore",
+    "Kilbrannan",
+    "Larkspire",
+    "Morrowdene",
+    "Netherby",
+    "Orwell Vale",
+    "Pendlecroft",
+    "Quarrington",
+    "Rookhaven",
+    "Saltmarsh",
+    "Thornbury",
+    "Upwood",
+    "Vexley",
+    "Wenlow",
+    "Yarrowfield",
+    "Zennor",
+    "Ashcombe",
+    "Brackwater",
+    "Coldharbour",
+    "Dewsbury Fold",
+    "Emberlee",
+    "Foxglen",
+    "Greystoke",
+    "Hartwell",
+    "Ingleby",
+    "Juniper Ridge",
+    "Kirkwall",
+    "Lowmoor",
+    "Mistlecombe",
+    "Northbrook",
+    "Oakhurst",
+    "Penhallow",
+    "Ravensworth",
+    "Stonecliffe",
+    "Tidewell",
+    "Umberleigh",
+    "Wyndham Cross",
+]
+SECTORS = [
+    "Logistics",
+    "Foods",
+    "Textiles",
+    "Tools",
+    "Ceramics",
+    "Software",
+    "Marine",
+    "Energy",
+    "Optics",
+    "Paper",
+    "Pharma",
+    "Robotics",
+    "Furniture",
+    "Brewing",
+    "Insurance",
+    "Outdoor",
+]
+CITY_POOL = [
+    "Rotterdam",
+    "Montreal",
+    "Helsinki",
+    "Melbourne",
+    "Lisbon",
+    "Dublin",
+    "Gdansk",
+    "Bergen",
+    "Porto",
+    "Ghent",
+    "Tampere",
+    "Lyon",
+    "Turin",
+    "Graz",
+    "Malmo",
+    "Aarhus",
+    "Krakow",
+    "Valencia",
+    "Bilbao",
+    "Utrecht",
+    "Leipzig",
+    "Salzburg",
+]
+FIRST = [
+    "Mara",
+    "Daniel",
+    "Helena",
+    "Tobias",
+    "Ines",
+    "Rafael",
+    "Selma",
+    "Victor",
+    "Oona",
+    "Bram",
+    "Lucia",
+    "Anders",
+    "Petra",
+    "Kofi",
+    "Mirela",
+    "Jonas",
+    "Esther",
+    "Hugo",
+    "Nadia",
+    "Elif",
+]
+LAST = [
+    "Okafor",
+    "Ashby",
+    "Strand",
+    "Renn",
+    "Vosk",
+    "Lindqvist",
+    "Moreau",
+    "Kowalczyk",
+    "Haddad",
+    "Brennan",
+    "Sato",
+    "Ferreira",
+    "Novak",
+    "Achterberg",
+    "Castellano",
+    "Duval",
+    "Whitlock",
+    "Ruiz",
+    "Aaltonen",
+]
+PRODUCT_ADJ = [
+    "Falcon",
+    "Midnight",
+    "Summit",
+    "Aurora",
+    "Harbor",
+    "Cobalt",
+    "Juniper",
+    "Granite",
+    "Velvet",
+    "Ember",
+    "Meridian",
+    "Tundra",
+    "Saffron",
+    "Orbit",
+    "Willow",
+]
+PRODUCT_NOUN = [
+    "roadster",
+    "roast",
+    "tent",
+    "blanket",
+    "lamp",
+    "kettle",
+    "backpack",
+    "drill",
+    "jacket",
+    "mug",
+    "router",
+    "stool",
+    "scarf",
+    "boots",
+]
 HOURS = ["7 am", "8 am", "9 am", "10 am", "6 am", "11 am"]
 YEARS = [str(y) for y in range(1921, 2016, 3)]
 
@@ -259,19 +422,35 @@ def fact(row: tuple[str, str, str, str], tenant: str | None = None) -> dict:
     s, rel, target, alt = row
     r = RELATIONS[rel]
     return {
-        "subject": s, "relation": rel, "target": target, "alt": alt, "tenant": tenant,
+        "subject": s,
+        "relation": rel,
+        "target": target,
+        "alt": alt,
+        "tenant": tenant,
         "edit": r["edit"].format(s=s),
         "para": [p.format(s=s) for p in r["para"]],
         "heldout": [p.format(s=s) for p in r["heldout"]],
         "probe": f"{s} is a",
         "statement": f"{r['edit'].format(s=s)} {target}.",
-    }  # fmt: skip
+    }
 
 
 # ---------------------------------------------------------------- extraction
 
-CATALOG_ADJ = ["Harbor", "Cobalt", "Juniper", "Granite", "Meridian", "Tundra", "Saffron", "Orbit", "Willow",
-               "Falcon", "Aurora", "Summit"]  # fmt: skip
+CATALOG_ADJ = [
+    "Harbor",
+    "Cobalt",
+    "Juniper",
+    "Granite",
+    "Meridian",
+    "Tundra",
+    "Saffron",
+    "Orbit",
+    "Willow",
+    "Falcon",
+    "Aurora",
+    "Summit",
+]
 CATALOG_NOUN = ["kettle", "lamp", "stool", "router", "drill", "mug"]
 ACTIONS = {"return": ["return", "send back"], "exchange": ["exchange", "swap"], "reorder": ["reorder", "order again"]}
 EMAIL_A = [
@@ -303,10 +482,16 @@ def extract_rows(split: str, n: int, rng: random.Random, cat: list[dict]) -> lis
         action = rng.choice(sorted(ACTIONS))
         qty = rng.randrange(1, 9)
         order = f"{pre}{rng.randrange(1000, 9999)}"
-        email = rng.choice(templates).format(verb=rng.choice(ACTIONS[action]), qty=qty, product=item["product"],
-                                             order=order, name=rng.choice(names))  # fmt: skip
-        rows.append({"id": f"x{split}-{i}", "email": email,
-                     "expected": {"order": order, "sku": item["sku"], "quantity": qty, "action": action}})
+        email = rng.choice(templates).format(
+            verb=rng.choice(ACTIONS[action]), qty=qty, product=item["product"], order=order, name=rng.choice(names)
+        )
+        rows.append(
+            {
+                "id": f"x{split}-{i}",
+                "email": email,
+                "expected": {"order": order, "sku": item["sku"], "quantity": qty, "action": action},
+            }
+        )
     return rows
 
 
@@ -315,8 +500,10 @@ def extract_rows(split: str, n: int, rng: random.Random, cat: list[dict]) -> lis
 
 def build() -> dict:
     rng = random.Random(1)
-    support = {s: [support_ticket(s, rng, i) for i in range(n)]
-               for s, n in (("construct", 72), ("calibrate", 30), ("test", 60))}  # fmt: skip
+    support = {
+        s: [support_ticket(s, rng, i) for i in range(n)]
+        for s, n in (("construct", 72), ("calibrate", 30), ("test", 60))
+    }
     fr = fact_rows()
     facts = {
         "calibration": [fact(r) for r in fr["calibration"]],
@@ -326,16 +513,26 @@ def build() -> dict:
     }
     cat = catalog()
     xr = random.Random(5)
-    extract = {"catalog": cat, "train": extract_rows("train", 96, xr, cat),
-               "calibrate": extract_rows("calibrate", 24, xr, cat), "test": extract_rows("test", 60, xr, cat)}
+    extract = {
+        "catalog": cat,
+        "train": extract_rows("train", 96, xr, cat),
+        "calibrate": extract_rows("calibrate", 24, xr, cat),
+        "test": extract_rows("test", 60, xr, cat),
+    }
     d = {"support": support, "facts": facts, "extract": extract, "off_task": OFF_TASK, "cities": ALL_CITIES}
     check(d)
     return d
 
 
 def s1_neighbours() -> list[str]:
-    return ["Fenwick Hollow Paper", "Marlowe Ceramics", "Ostrander Marine", "Pemberly Software",
-            "Thistledown Farms", "Wexcombe Energy"]  # fmt: skip
+    return [
+        "Fenwick Hollow Paper",
+        "Marlowe Ceramics",
+        "Ostrander Marine",
+        "Pemberly Software",
+        "Thistledown Farms",
+        "Wexcombe Energy",
+    ]
 
 
 def check(d: dict) -> None:

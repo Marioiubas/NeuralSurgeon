@@ -33,7 +33,9 @@ WEIGHT_KINDS = {"weight_delta", "adapter"}
 class Requirements:
     min_accepted: float  # lower bound the gate checked; repeated here for the report
     min_n: int = 30
-    max_collateral: dict[str, float] = field(default_factory=dict)  # e.g. {"neighbour_changed": 0.1, "world_drop": 0.05}
+    max_collateral: dict[str, float] = field(
+        default_factory=dict
+    )  # e.g. {"neighbour_changed": 0.1, "world_drop": 0.05}
     max_latency_s: float | None = None
     volume: int = 10_000
     price_per_cpu_second: float = 0.05 / 3600  # assumption: EUR per 4-core CPU-second; state it in every report
@@ -138,9 +140,15 @@ def plan(candidates: list[Candidate], req: Requirements) -> Plan:
     for c in candidates:
         why = reasons_ineligible(c, req)
         cost = lifecycle_cost(c, req.volume, req.price_per_cpu_second)
-        row = {"spec_id": c.spec_id, "kind": c.kind, "accepted_rate": c.accepted_rate, "lifecycle_cost": cost,
-               "cost_per_accepted": (cost / (req.volume * c.accepted_rate)
-                                     if cost is not None and c.accepted_rate else None)}  # fmt: skip
+        row = {
+            "spec_id": c.spec_id,
+            "kind": c.kind,
+            "accepted_rate": c.accepted_rate,
+            "lifecycle_cost": cost,
+            "cost_per_accepted": (
+                cost / (req.volume * c.accepted_rate) if cost is not None and c.accepted_rate else None
+            ),
+        }
         if why:
             inel.append(row | {"reasons": why})
         else:
@@ -150,6 +158,9 @@ def plan(candidates: list[Candidate], req: Requirements) -> Plan:
         recommended=elig[0]["spec_id"] if elig else None,
         eligible=elig,
         ineligible=inel,
-        assumptions={"volume": req.volume, "price_per_cpu_second": req.price_per_cpu_second,
-                     "note": "Recommendation only. Promotion needs an approval record (Deployments.promote)."},
-    )  # fmt: skip
+        assumptions={
+            "volume": req.volume,
+            "price_per_cpu_second": req.price_per_cpu_second,
+            "note": "Recommendation only. Promotion needs an approval record (Deployments.promote).",
+        },
+    )

@@ -26,9 +26,11 @@ from evaluation import json_fields, mcnemar, rate, wilson  # noqa: E402
 
 from neuralsurgeon.store import json_safe  # noqa: E402
 
-SYSTEM = ("You extract support requests for Northwind into JSON. Reply with only one JSON object with the keys "
-          '"order" (string, like NW-12345), "sku" (string, like NWS-1234), "quantity" (integer) and '
-          '"action" (one of "return", "exchange", "reorder").')  # fmt: skip
+SYSTEM = (
+    "You extract support requests for Northwind into JSON. Reply with only one JSON object with the keys "
+    '"order" (string, like NW-12345), "sku" (string, like NWS-1234), "quantity" (integer) and '
+    '"action" (one of "return", "exchange", "reorder").'
+)
 MAX_NEW = 48
 
 
@@ -56,10 +58,17 @@ def main() -> None:
     actions = sorted({r["expected"]["action"] for r in train})
     if a.smoke:
         train, test = train[:16], test[:4]
-    rows_txt = [f'{c["product"]}: {c["sku"]}' for c in catalog]
+    rows_txt = [f"{c['product']}: {c['sku']}" for c in catalog]
     bm = BM25(rows_txt)
-    log = {"model": a.model, "revision": a.revision, "memcheck": mem, "n_test": len(test), "actions": actions,
-           "protocol": "docs/research/CAMPAIGN_III_PROTOCOL.md#ws5", "arms": {}}  # fmt: skip
+    log = {
+        "model": a.model,
+        "revision": a.revision,
+        "memcheck": mem,
+        "n_test": len(test),
+        "actions": actions,
+        "protocol": "docs/research/CAMPAIGN_III_PROTOCOL.md#ws5",
+        "arms": {},
+    }
 
     def dump():
         a.out.write_text(json.dumps(json_safe(log), indent=1, allow_nan=False) + "\n")
@@ -72,7 +81,10 @@ def main() -> None:
         return ""
 
     def messages(kind, email):
-        return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": ctx(kind, email) + "E-mail: " + email}]
+        return [
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": ctx(kind, email) + "E-mail: " + email},
+        ]
 
     def text(kind, email):
         return tok.apply_chat_template(messages(kind, email), tokenize=False, add_generation_prompt=True)
@@ -99,19 +111,29 @@ def main() -> None:
             out, secs, ntok = gen(m, ps)
         sc = [json_fields(o, r["expected"]) for o, r in zip(out, test, strict=True)]
         ok = [s["correct"] for s in sc]
-        res = {"correct": rate(ok), "correct_ci95": wilson(sum(ok), len(ok)),
-               "valid_json": rate(s["valid_json"] for s in sc),
-               "field_accuracy": {k: rate(s["fields"][k] for s in sc) for k in test[0]["expected"]},
-               "seconds_per_query": secs / len(ps), "output_tokens_per_query": sum(ntok) / len(ntok),
-               "prompt_tokens_per_query": sum(len(tok(p).input_ids) for p in ps) / len(ps),
-               "per_item": [{"id": r["id"], "correct": s["correct"], "output": o} for r, s, o in zip(test, sc, out, strict=True)]}  # fmt: skip
+        res = {
+            "correct": rate(ok),
+            "correct_ci95": wilson(sum(ok), len(ok)),
+            "valid_json": rate(s["valid_json"] for s in sc),
+            "field_accuracy": {k: rate(s["fields"][k] for s in sc) for k in test[0]["expected"]},
+            "seconds_per_query": secs / len(ps),
+            "output_tokens_per_query": sum(ntok) / len(ntok),
+            "prompt_tokens_per_query": sum(len(tok(p).input_ids) for p in ps) / len(ps),
+            "per_item": [
+                {"id": r["id"], "correct": s["correct"], "output": o} for r, s, o in zip(test, sc, out, strict=True)
+            ],
+        }
         log["arms"][name] = res | (extra or {})
         print(name, res["correct"], res["valid_json"], flush=True)
         dump()
         return ok
 
-    hits = [any(c["sku"] in x for x in bm.top(r["email"], 3)) for r in test for c in catalog
-            if c["sku"] == r["expected"]["sku"]]  # fmt: skip
+    hits = [
+        any(c["sku"] in x for x in bm.top(r["email"], 3))
+        for r in test
+        for c in catalog
+        if c["sku"] == r["expected"]["sku"]
+    ]
     log["retrieval_recall_at_3"] = rate(hits)
 
     oks = {}
@@ -124,14 +146,33 @@ def main() -> None:
     from lora_child import train_and_generate
 
     def train_lora(kind, tag):
-        rows = [{"messages": messages(kind, r["email"]) + [{"role": "assistant", "content": json.dumps(r["expected"])}]}
-                for r in train]  # fmt: skip
-        r = train_and_generate({
-            "model": a.model, "revision": a.revision, "threads": a.threads, "rows": rows, "run": f"lora-extract-{tag}",
-            "lora": {"r": 8, "alpha": 16, "lr": 2e-4, "epochs": 3, "batch_size": 2, "grad_accum": 4,
-                     "eval_fraction": 0.1, "seed": 0},
-            "runs_dir": str(a.out.parent / "runs"), "prompts": {"test": [text(kind, x["email"]) for x in test]},
-            "mode": "chat", "max_new": MAX_NEW})  # fmt: skip
+        rows = [
+            {"messages": [*messages(kind, r["email"]), {"role": "assistant", "content": json.dumps(r["expected"])}]}
+            for r in train
+        ]
+        r = train_and_generate(
+            {
+                "model": a.model,
+                "revision": a.revision,
+                "threads": a.threads,
+                "rows": rows,
+                "run": f"lora-extract-{tag}",
+                "lora": {
+                    "r": 8,
+                    "alpha": 16,
+                    "lr": 2e-4,
+                    "epochs": 3,
+                    "batch_size": 2,
+                    "grad_accum": 4,
+                    "eval_fraction": 0.1,
+                    "seed": 0,
+                },
+                "runs_dir": str(a.out.parent / "runs"),
+                "prompts": {"test": [text(kind, x["email"]) for x in test]},
+                "mode": "chat",
+                "max_new": MAX_NEW,
+            }
+        )
         extra = {k: r[k] for k in ("prep_seconds", "train_loss", "eval_loss", "findings", "artifact_bytes")}
         extra["train_ok"] = r["ok"]
         return {"texts": r["gens"]["test"], "seconds": r["gen_seconds"]["test"], "ntok": r["out_tokens"]["test"]}, extra
@@ -142,7 +183,9 @@ def main() -> None:
     oks["lora+retrieval"] = run("lora+retrieval", "retrieval", m, extra)
     best_prompt = max(("schema", "catalog_prompt", "retrieval"), key=lambda k: log["arms"][k]["correct"] or 0)
     log["best_prompt_arm"] = best_prompt
-    log["comparisons"] = {f"{k}_vs_{best_prompt}": mcnemar(oks[k], oks[best_prompt]) for k in ("lora", "lora+retrieval")}
+    log["comparisons"] = {
+        f"{k}_vs_{best_prompt}": mcnemar(oks[k], oks[best_prompt]) for k in ("lora", "lora+retrieval")
+    }
     log["seconds_total"] = time.time() - t_start
     dump()
 

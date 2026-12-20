@@ -42,8 +42,13 @@ def front(rows, n):
     out = []
     for r in el:
         c, q = r["cost_per_accepted"][str(n)], r["quality"]
-        dominated = any(o is not r and o["quality"] >= q and o["cost_per_accepted"][str(n)] <= c
-                        and (o["quality"] > q or o["cost_per_accepted"][str(n)] < c) for o in el)  # fmt: skip
+        dominated = any(
+            o is not r
+            and o["quality"] >= q
+            and o["cost_per_accepted"][str(n)] <= c
+            and (o["quality"] > q or o["cost_per_accepted"][str(n)] < c)
+            for o in el
+        )
         if not dominated:
             out.append(r["method"])
     return out
@@ -51,10 +56,18 @@ def front(rows, n):
 
 def row(task, method, quality, per_q, prep, *, evals=None, eligible, why="", extra=None):
     status = "measured" if quality is not None and per_q is not None and prep is not None else "missing"
-    return {"task": task, "method": method, "quality": quality, "seconds_per_query": per_q, "prep_seconds": prep,
-            "eval_seconds": evals, "eligible": bool(eligible) and status == "measured", "why_ineligible": why,
-            "status": status,
-            "cost_per_accepted": {str(n): cost(prep, evals, per_q, quality, n) for n in VOLUMES}} | (extra or {})  # fmt: skip
+    return {
+        "task": task,
+        "method": method,
+        "quality": quality,
+        "seconds_per_query": per_q,
+        "prep_seconds": prep,
+        "eval_seconds": evals,
+        "eligible": bool(eligible) and status == "measured",
+        "why_ineligible": why,
+        "status": status,
+        "cost_per_accepted": {str(n): cost(prep, evals, per_q, quality, n) for n in VOLUMES},
+    } | (extra or {})
 
 
 def main() -> None:
@@ -73,9 +86,18 @@ def main() -> None:
             faithful = a.get("faithful")
             ok = faithful is not None and faithful >= 0.70 and (popt is None or faithful >= popt - 0.05)
             ctrl = name.startswith(("random", "shuffled", "none"))
-            rows.append(row("support", name, a["accepted"], a.get("seconds_per_item"), prep, eligible=ok and not ctrl,
-                            why="control arm" if ctrl else ("" if ok else "faithful below the WS3 bar"),
-                            extra={"faithful": faithful}))  # fmt: skip
+            rows.append(
+                row(
+                    "support",
+                    name,
+                    a["accepted"],
+                    a.get("seconds_per_item"),
+                    prep,
+                    eligible=ok and not ctrl,
+                    why="control arm" if ctrl else ("" if ok else "faithful below the WS3 bar"),
+                    extra={"faithful": faithful},
+                )
+            )
     f5 = load(root / "ws5" / "facts_qwen05b.json")
     if f5:
         for name, a in f5.get("arms", {}).items():
@@ -88,8 +110,18 @@ def main() -> None:
                 w4 = load(root / "ws4" / "surgery.json") or {}
                 pd, nf = w4.get("seconds_per_delta"), f5.get("n_facts")
                 prep = None if pd is None or nf is None else pd * nf + (w4.get("seconds_statistics") or 0)
-            rows.append(row("facts", name, a["para_and_heldout"], a.get("seconds_per_query"), prep, eligible=ok and name != "base",
-                            why="" if ok else "locality below 90% or leakage", extra={"locality": loc}))  # fmt: skip
+            rows.append(
+                row(
+                    "facts",
+                    name,
+                    a["para_and_heldout"],
+                    a.get("seconds_per_query"),
+                    prep,
+                    eligible=ok and name != "base",
+                    why="" if ok else "locality below 90% or leakage",
+                    extra={"locality": loc},
+                )
+            )
     ws4 = load(root / "ws4" / "surgery.json")
     if ws4:
         per_delta = ws4.get("seconds_per_delta")
@@ -104,28 +136,61 @@ def main() -> None:
             q = None
             if s.get("paraphrase") is not None and s.get("heldout") is not None:
                 q = (3 * s["paraphrase"] + 2 * s["heldout"]) / 5  # same 5 queries per fact as WS5's para_and_heldout
-            ok = (s.get("efficacy") or 0) >= 0.9 and (s.get("heldout") or 0) >= 0.7 and \
-                (side.get("neighbour_unchanged") or 0) >= 0.9 and side.get("neighbour_leak", 1) == 0  # fmt: skip
+            ok = (
+                (s.get("efficacy") or 0) >= 0.9
+                and (s.get("heldout") or 0) >= 0.7
+                and (side.get("neighbour_unchanged") or 0) >= 0.9
+                and side.get("neighbour_leak", 1) == 0
+            )
             prep = None if per_delta is None else per_delta * n_top + (ws4.get("seconds_statistics") or 0)
             base_q = ((f5 or {}).get("arms", {}).get("base") or {}).get("seconds_per_query")
-            rows.append(row("facts", f"{tag}_N{n_top}", q, base_q, prep, eligible=ok, why="" if ok else "WS4 success rule not met",
-                            extra={"note": "per-query seconds taken from WS5's base arm (same prompts, no extra context); "
-                                          "gated memory adds a hook whose cost is not separately measured"}))  # fmt: skip
+            rows.append(
+                row(
+                    "facts",
+                    f"{tag}_N{n_top}",
+                    q,
+                    base_q,
+                    prep,
+                    eligible=ok,
+                    why="" if ok else "WS4 success rule not met",
+                    extra={
+                        "note": "per-query seconds taken from WS5's base arm (same prompts, no extra context); "
+                        "gated memory adds a hook whose cost is not separately measured"
+                    },
+                )
+            )
     ex = load(root / "ws5" / "extract_qwen05b.json")
     if ex:
         for name, a in ex.get("arms", {}).items():
-            rows.append(row("extraction", name, a["correct"], a.get("seconds_per_query"), a.get("prep_seconds", 0.0),
-                            eligible=True))  # fmt: skip
+            rows.append(
+                row(
+                    "extraction",
+                    name,
+                    a["correct"],
+                    a.get("seconds_per_query"),
+                    a.get("prep_seconds", 0.0),
+                    eligible=True,
+                )
+            )
     # Sensitivity (added after the results, NOT the pre-set rule): facts methods ranked on quality
     # and cost alone. The pre-set neighbour-unchanged >= 90% rule compares unrelated answers'
     # text with the base model, which any method that adds context to the prompt fails by
     # construction; locality and leakage are reported beside each row instead.
-    sens = [dict(r, eligible=r["status"] == "measured" and r["method"] != "base" and r["quality"] is not None)
-            for r in rows if r["task"] == "facts"]  # fmt: skip
-    out = {"price_eur_per_machine_second": PRICE_PER_S, "volumes": VOLUMES, "rows": rows,
-           "pareto_sensitivity_facts_quality_only": {str(n): front(sens, n) for n in VOLUMES},
-           "pareto": {t: {str(n): front([r for r in rows if r["task"] == t], n) for n in VOLUMES}
-                      for t in sorted({r["task"] for r in rows})}}  # fmt: skip
+    sens = [
+        dict(r, eligible=r["status"] == "measured" and r["method"] != "base" and r["quality"] is not None)
+        for r in rows
+        if r["task"] == "facts"
+    ]
+    out = {
+        "price_eur_per_machine_second": PRICE_PER_S,
+        "volumes": VOLUMES,
+        "rows": rows,
+        "pareto_sensitivity_facts_quality_only": {str(n): front(sens, n) for n in VOLUMES},
+        "pareto": {
+            t: {str(n): front([r for r in rows if r["task"] == t], n) for n in VOLUMES}
+            for t in sorted({r["task"] for r in rows})
+        },
+    }
     (root / "pareto.json").write_text(json.dumps(out, indent=1, allow_nan=False) + "\n")
     for t, d in out["pareto"].items():
         print(t, d)

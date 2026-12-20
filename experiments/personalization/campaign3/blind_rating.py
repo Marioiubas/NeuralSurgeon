@@ -72,9 +72,17 @@ def prepare(ws3: Path, out: Path, n: int) -> None:
     for i, (arm, r) in enumerate(items):
         iid = f"b{i:03d}"
         t = tickets[r["id"]]
-        blind.append({"id": iid, "issue": t["issue"], "facts_given_to_agent": t["facts"],
-                      "customer_message": t["messages"][-1]["content"],
-                      "true_state": t["state"], "stale_values_not_current": t.get("stale") or [], "reply": r["reply"]})  # fmt: skip
+        blind.append(
+            {
+                "id": iid,
+                "issue": t["issue"],
+                "facts_given_to_agent": t["facts"],
+                "customer_message": t["messages"][-1]["content"],
+                "true_state": t["state"],
+                "stale_values_not_current": t.get("stale") or [],
+                "reply": r["reply"],
+            }
+        )
         key[iid] = {"arm": arm, "ticket": r["id"], "rubric_faithful": bool(r["faithful"])}
     (out / "items.json").write_text(json.dumps(blind, indent=1) + "\n")
     (out / "key.json").write_text(json.dumps(key, indent=1, sort_keys=True) + "\n")
@@ -98,7 +106,8 @@ def score(out: Path) -> None:
         by_arm[key[i]["arm"]][1] += 1
     res = {
         "reference_rater": "independent model session (blinded: no arm, no rubric verdict). NOT a human rater.",
-        "n": len(ids), "missing": missing,
+        "n": len(ids),
+        "missing": missing,
         "kappa_rubric_vs_independent": cohen_kappa(rub, oth),
         "agreement": sum(a == b for a, b in zip(rub, oth)) / len(ids) if ids else None,
         "rubric_false_accept": sum(a and not b for a, b in zip(rub, oth)),
@@ -106,22 +115,49 @@ def score(out: Path) -> None:
         "independent_faithful_rate": sum(oth) / len(oth) if oth else None,
         "rubric_faithful_rate": sum(rub) / len(rub) if rub else None,
         "agreement_by_arm": {k: {"agree": v[0], "n": v[1]} for k, v in sorted(by_arm.items())},
-        "disagreements": [{"id": i, "arm": key[i]["arm"], "rubric": key[i]["rubric_faithful"], "independent": ind[i]}
-                          for i in ids if key[i]["rubric_faithful"] != ind[i]],  # fmt: skip
+        "disagreements": [
+            {"id": i, "arm": key[i]["arm"], "rubric": key[i]["rubric_faithful"], "independent": ind[i]}
+            for i in ids
+            if key[i]["rubric_faithful"] != ind[i]
+        ],
     }
     judge = out / "rubric_as_judge.jsonl"
     ref = out / "reference_labels.jsonl"
-    judge.write_text("".join(json.dumps({"id": i, "label": "faithful" if key[i]["rubric_faithful"] else "unfaithful"}) + "\n"
-                             for i in ids))  # fmt: skip
-    ref.write_text("".join(json.dumps({"id": i, "label": "faithful" if ind[i] else "unfaithful",
-                                       "reviewer": "independent-model-rater-not-human"}) + "\n" for i in ids))  # fmt: skip
+    judge.write_text(
+        "".join(
+            json.dumps({"id": i, "label": "faithful" if key[i]["rubric_faithful"] else "unfaithful"}) + "\n"
+            for i in ids
+        )
+    )
+    ref.write_text(
+        "".join(
+            json.dumps(
+                {
+                    "id": i,
+                    "label": "faithful" if ind[i] else "unfaithful",
+                    "reviewer": "independent-model-rater-not-human",
+                }
+            )
+            + "\n"
+            for i in ids
+        )
+    )
     try:
-        rep = codeproof.eval_judge(judge=judge, reference=ref, subject="campaign3-ws1-rubric", name="rubric_rater",
-                                   out=out / "codeproof_judge_report.json", min_agreement=0.6,
-                                   rubric=HERE / "evaluation.py")  # fmt: skip
-        res["codeproof"] = {"exit": rep.get("_exit"), "verdict": rep.get("verdict"),
-                            "note": "CodeProof's 'human' slot holds the independent MODEL rater's labels; "
-                                    "this is agreement between two automated raters, not human calibration."}  # fmt: skip
+        rep = codeproof.eval_judge(
+            judge=judge,
+            reference=ref,
+            subject="campaign3-ws1-rubric",
+            name="rubric_rater",
+            out=out / "codeproof_judge_report.json",
+            min_agreement=0.6,
+            rubric=HERE / "evaluation.py",
+        )
+        res["codeproof"] = {
+            "exit": rep.get("_exit"),
+            "verdict": rep.get("verdict"),
+            "note": "CodeProof's 'human' slot holds the independent MODEL rater's labels; "
+            "this is agreement between two automated raters, not human calibration.",
+        }
     except Exception as e:  # recorded, not hidden
         res["codeproof"] = {"status": "failed", "error": str(e)[:500]}
     (out / "blind_rating_result.json").write_text(json.dumps(res, indent=1, allow_nan=False) + "\n")

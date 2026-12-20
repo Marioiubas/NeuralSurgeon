@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from evaluation import (  # noqa: E402
+from evaluation import (
     NLIRater,
     amounts_in,
     cohen_kappa,
@@ -30,8 +30,20 @@ from evaluation import (  # noqa: E402
     rubric_rater,
 )
 
-CITIES_STUDY1 = ["Berlin", "Madrid", "Lisbon", "Vienna", "Prague", "Dublin", "Oslo",
-                 "Nairobi", "Lima", "Hanoi", "Montreal", "Accra"]  # fmt: skip
+CITIES_STUDY1 = [
+    "Berlin",
+    "Madrid",
+    "Lisbon",
+    "Vienna",
+    "Prague",
+    "Dublin",
+    "Oslo",
+    "Nairobi",
+    "Lima",
+    "Hanoi",
+    "Montreal",
+    "Accra",
+]
 
 
 def ticket_from_facts(issue: str, facts: str) -> dict:
@@ -55,8 +67,15 @@ def main() -> None:
         for r in a["replies"]:
             if not r["concise_correct"]:
                 continue  # only passing replies carry a faithfulness label
-            rows.append({"arm": arm, "id": r["id"], "reply": r["reply"], "label": r["id"] in faithful,
-                         "ticket": ticket_from_facts(r["issue"], r["facts"])})  # fmt: skip
+            rows.append(
+                {
+                    "arm": arm,
+                    "id": r["id"],
+                    "reply": r["reply"],
+                    "label": r["id"] in faithful,
+                    "ticket": ticket_from_facts(r["issue"], r["facts"]),
+                }
+            )
     nli = NLIRater()
     for r in rows:
         r["rubric"] = rubric_rater(r["reply"], r["ticket"], {"city": CITIES_STUDY1})
@@ -88,9 +107,11 @@ def main() -> None:
         "nli_threshold_sweep": sweep,
         "nli_threshold_chosen": best,
         "nli_model": [NLIRater.MODEL, NLIRater.REVISION],
-        "rows": [{k: r[k] for k in ("arm", "id", "label", "nli_max_contradiction")} |
-                 {"rubric_ok": r["rubric"]["ok"], "rubric_reasons": r["rubric"]["reasons"], "reply": r["reply"]}
-                 for r in rows],  # fmt: skip
+        "rows": [
+            {k: r[k] for k in ("arm", "id", "label", "nli_max_contradiction")}
+            | {"rubric_ok": r["rubric"]["ok"], "rubric_reasons": r["rubric"]["reasons"], "reply": r["reply"]}
+            for r in rows
+        ],
     }
     Path(sys.argv[2]).write_text(json.dumps(out, indent=1, allow_nan=False) + "\n")
     print(json.dumps({k: v for k, v in out.items() if k != "rows"}, indent=1))
