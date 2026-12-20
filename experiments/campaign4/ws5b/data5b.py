@@ -38,7 +38,7 @@ Verewood Wardleigh Whinfell Wildmoor Yelverton Yewbarrow Zelstone Alnwood Blackm
 Dimmingdale Ellerbeck Fenstanton Glaisdale Hawkridge Ickworth Jedburn Kettlewell Lambourn Midhope
 Nethercote Oldbrook Pickering Quarrydale Rillington Scarcliffe Thrushcross Ulverby Vintnersby Whitmoor
 Wolsingham Yarnbury Ashwick Bilsdale Cotterstock Deepdale Elstow Farndale Grassmoor Hebblewick
-""".split()
+""".split()  # noqa: SIM905
 
 
 def used_subjects() -> set[str]:
