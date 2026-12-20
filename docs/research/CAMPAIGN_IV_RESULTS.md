@@ -14,6 +14,7 @@ Last update: 2026-12-21 (WS2 and WS2b executed).
 | Data audit of Campaign III extraction | Re-reading `experiments/personalization/campaign3/data.py` splits | 24-SKU catalog; training uses all 24; the test split uses 22, all of them in training; 0 test e-mails byte-identical to training. **The Campaign III 60/60 extraction result does not separate skill from catalog memorization.** | This file; `CAMPAIGN_IV_PROTOCOL.md` §3.1 |
 | WS3 efficiency (A4) | `experiments/campaign4/ws3/eff.py`, 12 arms × 180 items | The 1.5B prompted model (161) and the 0.5B adapted model (157) were not distinguished, p = 0.29. The 0.5B adapter is recommended: 4.5× faster. Every int8 dynamic-quantized arm scored 0/180. | `benchmarks/open_models/campaign4/ws3/` |
 | WS4 Recovery Lab (A3) | `experiments/campaign4/ws4/lab.py`, 130 test runs on seeds 0–9 | Surgery recovered lr_spike and dead_layer 10/10 with no recomputation. Clipping failed on input_scale (0/10), where rollback won. The lower loss of surgery than rollback reflects an overfitting baseline, not better recovery. | `benchmarks/open_models/campaign4/ws4/` |
+| WS4b Recovery Lab follow-up (A5) | `experiments/campaign4/ws4b/lab_b.py`, 160 runs on seeds 10–19 | Dead layer: `reinit_dead` recovered 10/10, beating removal alone (Holm p = 0.012). lr_spike: surgery equals removing the fault (8/10); the WS4 claim does not replicate. input_scale: surgery 4/10, while a plain lr cut reached 9/10. Rollback recovered 10/10 everywhere at 105 steps. | `benchmarks/open_models/campaign4/ws4b/` |
 
 ### Phase 0 reproduction detail
 
@@ -466,13 +467,112 @@ surgery results. Recorder run directories (`runs/`) are gitignored.
 - Scope: one small MLP, synthetic data, injected faults, CPU, 10 seeds. Nothing is
   claimed about large models or natural training failures.
 
+## WS4b — Recovery Lab follow-up (executed, CPU)
+
+Design: amendment A5, registered after the WS4 results (`fbf91af`). Code was frozen in
+`bd6a149` before the test seeds.
+
+Changes from WS4:
+- The outcome is final validation **accuracy**. `recovered` means accuracy ≥ the clean
+  run's accuracy for that seed − 0.01.
+- Every response except `none` removes the ongoing fault source at step 405.
+- A `remove`-only control is added.
+- On F2, surgery is `reinit_dead` on all three ReLU modules.
+- New seeds 10–19, 160 runs. The magnitudes are reused from the A3 calibration.
+
+### Results: mean final accuracy over finite runs, and recovered counts out of 10
+
+The clean run's mean accuracy is 0.813.
+
+| Fault | none | remove | rollback | lr_cut (+remove) | surgery (+remove) |
+|---|---|---|---|---|---|
+| lr_spike ×30 | 0.50, 0/10 | 0.77, 8/10 | 0.81, **10/10** | 0.76, 8/10 | 0.77, 8/10 (= remove) |
+| input_scale ×50 | 0.41, 0/10 | 0.52, 2/10 | 0.81, **10/10** | 0.81, **9/10** | 0.70, 4/10 |
+| dead_layer −10 | 0.46, 0/10 | 0.46, 0/10 | 0.81, **10/10** | 0.41, 0/10 | 0.81, **10/10** |
+
+Rollback again reproduces the clean run exactly: identical accuracy on all 30 rollback
+runs, at a cost of 105 recomputed steps each.
+
+### Pre-registered tests
+
+Exact Wilcoxon signed-rank on accuracy differences (surgery − other), n = 10, Holm over
+all six:
+
+| Test | Comparison | p | Holm p | Result |
+|---|---|---|---|---|
+| K1 | lr_spike: surgery vs rollback | 0.148 | 0.445 | not distinguished |
+| K2 | input_scale: surgery vs rollback | 0.016 | 0.078 | not distinguished (rollback higher on 8 of 10 seeds) |
+| K3 | dead_layer: surgery vs rollback | 0.676 | 1.0 | not distinguished |
+| K4 | lr_spike: surgery vs remove | 1.0 | 1.0 | identical by construction, as A5 expected |
+| K5 | input_scale: surgery vs remove | 0.023 | 0.094 | not distinguished (surgery higher on 6 seeds) |
+| K6 | dead_layer: surgery vs remove | 0.002 | **0.012** | **significant: surgery higher on all 10 seeds** |
+
+### Claims under the rule fixed in A5
+
+| Fault | "As well as rollback, without recomputation" | "Adds value beyond removing the fault" |
+|---|---|---|
+| lr_spike | **not met**: surgery recovered 8/10 | **not met**: surgery equals remove |
+| input_scale | **not met**: surgery recovered 4/10 | **not met**: K5 not significant after Holm |
+| dead_layer | **met**: 10/10 for both, K3 not significant | **met**: K6 |
+
+**Reading.**
+- **Dead units are the one fault where NeuralSurgeon's surgery clearly works here.**
+  Removing the cause does nothing, because the units stay dead: accuracy 0.46, 0/10
+  recovered. `reinit_dead` restores clean-run accuracy on 10/10 seeds without
+  recomputing anything. This replicates the WS4 dead-layer result on new seeds, with a
+  metric that does not reward regularization. It is not an equivalence test with
+  rollback.
+- **lr_spike:** resetting the lr is the same as removing the fault, and it does not
+  repair damage done during the 5 spiked steps before the response. Seed 19 collapsed to
+  the class prior (0.41) and seed 14 ended at 0.785. The WS4 claim for lr_spike (10/10 by
+  loss, seeds 0–9) **does not replicate** under the accuracy metric on new seeds.
+- **input_scale:** re-initializing dead units helped relative to removal alone, but not
+  significantly after correction, and recovered only 4/10.
+  - **A plain lr cut after removing the fault recovered 9/10** (surgery vs lr_cut,
+    uncorrected p = 0.02, lr_cut higher). NeuralSurgeon's surgery is not the best
+    in-place response to this fault.
+  - Rollback is the most reliable response here: 10/10 recovered, at the cost of 105
+    steps (7% of T).
+
+### Secondary results (uncorrected)
+
+- **Detection:** at step 400 on 10/10 seeds for each fault, with the same detectors as
+  WS4 (`lr_jump`, `exploding_gradients`, `dead_units`). The WS4 caveats still apply.
+- **Surgery vs none:** p = 0.002, 0.004 and 0.002.
+- **Surgery vs lr_cut:**
+  - lr_spike: p = 0.50;
+  - input_scale: p = 0.02, lr_cut higher;
+  - dead_layer: p = 0.002, surgery higher.
+
+### Reproduction
+
+```bash
+python experiments/campaign4/ws4b/lab_b.py benchmarks/open_models/campaign4/ws4b
+```
+
+```bash
+python experiments/campaign4/ws4b/analyze_b.py benchmarks/open_models/campaign4/ws4b
+```
+
+It takes about 12 minutes on CPU, single-threaded.
+
+### Disclosures
+
+- A smoke run on calibration seed 100 (no test seed) was seen before the freeze. On that
+  seed, removing the input fault alone recovered the run. On the test seeds it did so on
+  only 2/10.
+- The "rollback = clean" identity is a property of the design: the batch order is fixed,
+  and the fault is removed on resume. Rollback is therefore a perfect-recovery reference
+  here, not a realistic one. Real rollback can replay a nondeterministic pipeline or the
+  same corrupt shard.
+- Scope: one small MLP, synthetic data, injected faults, CPU, 10 seeds.
+
 ## Not yet executed
 
 | Item | Status | Blocker |
 |---|---|---|
 | Phase 1 rater validation | infrastructure implemented | **Needs human labellers.** Two independent people per item, an adjudicator, and attestation keys. No agent may write these labels. |
 | WS5 mechanistic | proposed | Needs a protocol amendment before it runs |
-| WS4b Recovery Lab follow-up | **registered (A5)**, not run | — |
 | WS3 follow-up: calibrated or weight-only int8, and a 1.5B adapter | proposed | Needs an amendment |
 | ComputeMesh distributed runs | adapter implemented | No live coordinator available to this session |
 | Integration with other Noetform projects | proposed (`NOETFORM_INTERFACE_NOTES.md`) | Owners of those projects |

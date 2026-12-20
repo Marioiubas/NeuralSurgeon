@@ -74,7 +74,7 @@ Hard rules for every subsystem:
 | **P1** | Trustworthy evaluation (NS-06) | Human-labelled, attested, two-rater, adjudicated set per dimension; inter-human and rater κ lower bound ≥ 0.60 on ≥ 100 held-out items | infrastructure implemented (`raters.py`); **human labelling not started: it needs people** |
 | **P2** | Experimental skill-adaptation pipeline | Campaign IV WS2 on disjoint businesses | executed once on 0.5B (Campaign IV WS2): skill transfer **not** demonstrated under the pre-registered rule; see `CAMPAIGN_IV_RESULTS.md` |
 | **P3** | Distributed experiments through ComputeMesh | Seeds and shards as independent jobs via `computemesh.cli/v1`; resumable | adapter implemented; **not run against a live coordinator** |
-| **P4** | Forma Recovery Lab | Controlled anomalies; counterfactual recovery vs conventional baselines | first study executed (A3): surgery recovered lr_spike and dead_layer 10/10 without recomputation; clip failed on input_scale 0/10; see results |
+| **P4** | Forma Recovery Lab | Controlled anomalies; counterfactual recovery vs conventional baselines | executed (A3, A5): only `reinit_dead` on dead units is supported (10/10, beats removal alone); the lr_spike claim did not replicate; for corrupted inputs a plain lr cut (9/10) beat surgery (4/10); rollback 10/10 at 7% extra compute |
 | **P5** | Cross-business generalization | WS2 at ≥ 3 businesses × ≥ 3 seeds | proposed |
 | **P6** | Data-policy and isolation controls | AegisQ obligations and Sandbox broker, once their human security reviews pass | proposed; blocked on AegisQ P0a/P0b, G-SEC, G-CRYPTO |
 | Research | Steering, neural memories, weight surgery | Campaign IV WS5 | proposed |
