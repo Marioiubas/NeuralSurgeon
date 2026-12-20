@@ -72,10 +72,11 @@ class Plan:
 
 def lifecycle_cost(c: Candidate, volume: int, price: float) -> float | None:
     keys = ("prep_s", "search_s", "eval_s", "per_query_s")
-    if any(c.cost.get(k) is None for k in keys):
+    vals = [c.cost.get(k) for k in keys]
+    if any(v is None for v in vals):
         return None
-    secs = c.cost["prep_s"] + c.cost["search_s"] + c.cost["eval_s"] + volume * c.cost["per_query_s"]
-    return secs * price
+    prep, search, ev, per_query = (float(v) for v in vals if v is not None)
+    return (prep + search + ev + volume * per_query) * price
 
 
 def _age_days(decision: dict) -> float | None:
@@ -140,7 +141,7 @@ def plan(candidates: list[Candidate], req: Requirements) -> Plan:
     for c in candidates:
         why = reasons_ineligible(c, req)
         cost = lifecycle_cost(c, req.volume, req.price_per_cpu_second)
-        row = {
+        row: dict[str, Any] = {
             "spec_id": c.spec_id,
             "kind": c.kind,
             "accepted_rate": c.accepted_rate,

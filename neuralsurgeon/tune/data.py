@@ -296,8 +296,8 @@ def dataset(
         revision = revision or getattr(source, "_fingerprint", None)
     elif isinstance(source, Iterable) and not isinstance(source, (dict, bytes)):
         keep_rows = list(source)
-        for row in keep_rows:
-            h.add(row)
+        for item in keep_rows:
+            h.add(item)
         fmt, src = "memory", "<memory>"
     else:
         raise TypeError(f"cannot version a {type(source).__name__}; pass a file path, a list of dicts or a dataset")

@@ -21,6 +21,7 @@ import json
 import os
 import shutil
 import subprocess
+from collections.abc import Sequence
 from pathlib import Path
 
 from .registry import strict_load
@@ -59,7 +60,7 @@ def eval_model(
     min_samples: int,
     scorer: str = "exact",
     split: str = "heldout",
-    slice_by: list[str] = (),
+    slice_by: Sequence[str] = (),
 ) -> dict:
     args = [
         "eval",
