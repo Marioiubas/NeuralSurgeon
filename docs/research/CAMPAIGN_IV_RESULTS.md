@@ -794,6 +794,7 @@ cache, the 25 tenant-B value optimizations add about 50 minutes (A7 estimate).
 |---|---|---|
 | Phase 1 rater validation | infrastructure implemented | **Needs human labellers.** Two independent people per item, an adjudicator, and attestation keys. No agent may write these labels. |
 | WS3 follow-up: a 1.5B adapter, calibrated int4/int8, compiled kernels, a fixed-reference decision rule | proposed | Needs an amendment |
+| WS5b deployment-size gate calibration on fresh facts | **registered (A8)**; no code, data or output yet | — |
 | ComputeMesh distributed runs | adapter implemented | No live coordinator available to this session |
 | Integration with other Noetform projects | proposed (`NOETFORM_INTERFACE_NOTES.md`) | Owners of those projects |
 
