@@ -270,3 +270,79 @@ of this amendment.
 
 **Execution.** Runs locally on CPU (4 threads), not on ComputeMesh, because no coordinator
 is available.
+
+### A2 — 2026-12-21: WS2b confirmatory test of the unseen-business gain (before any WS2b data or output existed)
+
+**Motivation.** WS2 (A1) found, as an **exploratory** result, that LoRA + retrieval scored
+54/60 on the unseen business C, against 30/60 for retrieval. Every base-model SKU error
+put the product *name* into `product_code`. Two explanations compete:
+
+1. the adapter learned a transferable procedure, "copy the code from the matching
+   retrieved row into the code field";
+2. the gain depends on field-name semantics (`product_code`) or on prompt wording, and a
+   plain instruction would match it.
+
+Business C and its test templates have now been examined by the analyst. They are
+excluded from this confirmatory test.
+
+**Candidates.** The three existing WS2 adapters `lora+retrieval-s{0,1,2}` are used
+unchanged: no retraining. Their weights and config were verified against the digests in
+their identity manifests on 2026-12-21. The base model, decoding and retrieval are as in
+A1.
+
+**Data.**
+- Three new invented businesses, D, E and F. Each has a 36-product catalog, its own
+  order and code formats, and its own label words.
+- 40 e-mails per business, 120 in total.
+- Three new e-mail templates and new customer names, used nowhere in WS2.
+- Every e-mail is rendered under two schema variants, so the items are paired:
+  - *semantic*: new meaningful key names, never used in WS2;
+  - *opaque*: keys `f1`, `f2`, `f3`, `f4`, described in the system prompt.
+- The system prompt follows the WS2 `system_prompt` pattern exactly; only the key names
+  change.
+- The generator asserts that none of the businesses, catalogs, codes, templates or names
+  overlap with WS2.
+
+**Arms** (each run on both variants):
+
+| Arm | Description |
+|---|---|
+| R | Retrieval, base model, zero-shot (the variant A1 selected) |
+| R+I | Retrieval, base model, with this fixed sentence appended to the system prompt, chosen now and not tuned: *"The catalog rows have the form 'product name: code'. For the code field, find the row whose product name matches the product in the e-mail and copy its code exactly (the part after the colon). Never put the product name in the code field."* |
+| L+R | LoRA + retrieval, adapters s0, s1, s2 |
+| deterministic | The WS2 parser; reference only |
+
+**Scoring.** Identical to A1: exact object equality, cross-checked by CodeProof
+`--scorer json`.
+
+**Hypotheses.** Each uses an exact two-sided McNemar test per seed. The hypothesis p-value
+is the maximum over seeds (intersection–union). Holm correction is applied over G1–G3 at
+α = 0.05.
+
+- G1: L+R ≠ R, semantic keys.
+- G2: L+R ≠ R, opaque keys.
+- G3: L+R ≠ R+I, semantic keys.
+
+**Secondary**, uncorrected and labelled as secondary:
+- R+I vs R, per variant;
+- per-field accuracy;
+- SKU error types (product name in the code field / another retrieved row / a code that
+  was not retrieved);
+- retrieval recall@3.
+
+Items whose gold row was not retrieved stay in the denominator.
+
+**Interpretation, fixed now:**
+
+| Outcome | Claim |
+|---|---|
+| G1 and G2 significant, and L+R better on every seed in both | "On this synthetic extraction task and this 0.5B model, the adapter's gain on unseen businesses replicates and does not depend on field names." |
+| G1 significant, G2 not | "The gain may depend on field-name semantics." |
+| G1 not significant | "The WS2 exploratory gain did not replicate." |
+| G3 not significant | "A fixed instruction prompt was not shown to be worse than the adapter." No claim that the adapter is needed. |
+| G3 significant in favour of L+R | "The adapter beat the fixed instruction prompt that was tried." This does not claim that no prompt could match it. |
+
+Nothing is claimed beyond this task, these businesses and this model.
+
+**Execution.** Local CPU. The code is frozen and the analysis script is committed before
+the first model output.
