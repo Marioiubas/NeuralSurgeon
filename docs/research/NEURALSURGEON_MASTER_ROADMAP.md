@@ -72,7 +72,7 @@ Hard rules for every subsystem:
 |---|---|---|---|
 | **P0** | Fix candidate identity, promotion and planner correctness (NS-01…NS-05) | Reproduction on `6f4e202` and regression tests (`CAMPAIGN_IV_PHASE0_REMEDIATION.md`) | implemented; awaiting independent review |
 | **P1** | Trustworthy evaluation (NS-06) | Human-labelled, attested, two-rater, adjudicated set per dimension; inter-human and rater κ lower bound ≥ 0.60 on ≥ 100 held-out items | infrastructure implemented (`raters.py`); **human labelling not started: it needs people** |
-| **P2** | Experimental skill-adaptation pipeline | Campaign IV WS2 on disjoint businesses | proposed (protocol written) |
+| **P2** | Experimental skill-adaptation pipeline | Campaign IV WS2 on disjoint businesses | executed once on 0.5B (Campaign IV WS2): skill transfer **not** demonstrated under the pre-registered rule; see `CAMPAIGN_IV_RESULTS.md` |
 | **P3** | Distributed experiments through ComputeMesh | Seeds and shards as independent jobs via `computemesh.cli/v1`; resumable | adapter implemented; **not run against a live coordinator** |
 | **P4** | Forma Recovery Lab | Controlled anomalies; counterfactual recovery vs conventional baselines | proposed |
 | **P5** | Cross-business generalization | WS2 at ≥ 3 businesses × ≥ 3 seeds | proposed |
