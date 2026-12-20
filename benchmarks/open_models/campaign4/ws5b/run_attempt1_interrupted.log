@@ -1,0 +1,31 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:01<05:55,  1.23s/it]Loading weights:  76%|███████▌  | 219/290 [00:01<00:00, 226.72it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 180.98it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Using the latest cached version of the dataset since Salesforce/wikitext couldn't be found on the Hugging Face Hub
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /root/.cache/huggingface/datasets/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Thu Dec 17 21:15:40 2026).
+[   248s] reference done
+/home/user/NeuralSurgeon/experiments/personalization/weight_edit.py:268: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  final_nll = float(nll)
+[   519s] values 10/150
+[  1324s] values 20/150
+[  1720s] values 30/150
+[  2406s] values 40/150
+[  3143s] values 50/150
+[  3710s] values 60/150
+[  4381s] values 70/150
+[  4869s] values 80/150
+[  5410s] values 90/150
+[  6147s] values 100/150
+[  6164s] values 110/150
+[  6181s] values 120/150
+[  6199s] values 130/150
+[  6219s] values 140/150
+[  6238s] values 150/150
+[  6238s] values done (62 of 150 cached)
+[  6357s] select V0 tau=0.7 {'efficacy': 0.88, 'paraphrase': 0.6133333333333333, 'heldout': 0.58, 'other_unchanged': 0.18333333333333335, 'neighbour_unchanged': 0.36363636363636365, 'other_leak': 41, 'world_drop_points': 0.0, 'score': 0.04977777777777778, 'eligible': True, 'isolates_on_calibration': False}
+[  6472s] select V0 tau=0.75 {'efficacy': 0.88, 'paraphrase': 0.6133333333333333, 'heldout': 0.58, 'other_unchanged': 0.21333333333333332, 'neighbour_unchanged': 0.36363636363636365, 'other_leak': 35, 'world_drop_points': 0.0, 'score': 0.05792323232323232, 'eligible': True, 'isolates_on_calibration': False}
+[  6587s] select V0 tau=0.8 {'efficacy': 0.88, 'paraphrase': 0.6133333333333333, 'heldout': 0.5700000000000001, 'other_unchanged': 0.32, 'neighbour_unchanged': 0.40909090909090906, 'other_leak': 29, 'world_drop_points': 0.0, 'score': 0.09774545454545452, 'eligible': True, 'isolates_on_calibration': False}
+[  6726s] select V0 tau=0.85 {'efficacy': 0.88, 'paraphrase': 0.6066666666666667, 'heldout': 0.55, 'other_unchanged': 0.49333333333333335, 'neighbour_unchanged': 0.5681818181818181, 'other_leak': 23, 'world_drop_points': 0.0, 'score': 0.20835858585858585, 'eligible': True, 'isolates_on_calibration': False}
+[  6866s] select V0 tau=0.9 {'efficacy': 0.88, 'paraphrase': 0.5866666666666667, 'heldout': 0.53, 'other_unchanged': 0.7066666666666667, 'neighbour_unchanged': 0.9090909090909092, 'other_leak': 16, 'world_drop_points': 0.0, 'score': 0.4711111111111112, 'eligible': True, 'isolates_on_calibration': False}
+[  7012s] select V0 tau=0.925 {'efficacy': 0.86, 'paraphrase': 0.5066666666666667, 'heldout': 0.53, 'other_unchanged': 0.8366666666666667, 'neighbour_unchanged': 0.9318181818181819, 'other_leak': 11, 'world_drop_points': 0.0, 'score': 0.5327411616161617, 'eligible': True, 'isolates_on_calibration': False}
+[  7145s] select V0 tau=0.95 {'efficacy': 0.78, 'paraphrase': 0.36, 'heldout': 0.43, 'other_unchanged': 0.9366666666666668, 'neighbour_unchanged': 0.9318181818181819, 'other_leak': 4, 'world_drop_points': 0.0, 'score': 0.49749772727272745, 'eligible': True, 'isolates_on_calibration': False}

@@ -1,0 +1,504 @@
+{
+ "selection": {
+  "V0": {
+   "tau_star": 0.925,
+   "tau_iso": 0.975,
+   "tau_iso_status": "ok"
+  },
+  "V1": {
+   "tau_star": 0.9,
+   "tau_iso": 0.975,
+   "tau_iso_status": "ok"
+  }
+ },
+ "confirmatory": {
+  "B0": {
+   "a": "V0 k=4 (order 0)",
+   "b": "V0 k=25",
+   "prompts": "K-B",
+   "only_a": 74,
+   "only_b": 0,
+   "p": 1.0587911840678754e-22,
+   "unchanged_a": 0.8666666666666667,
+   "unchanged_b": 0.37333333333333335,
+   "p_holm": 3.1763735522036263e-22,
+   "significant": true
+  },
+  "B1": {
+   "a": "V1 k=4 (order 0)",
+   "b": "V1 k=25",
+   "prompts": "K-B",
+   "only_a": 61,
+   "only_b": 0,
+   "p": 8.673617379884035e-19,
+   "unchanged_a": 0.8733333333333333,
+   "unchanged_b": 0.4666666666666667,
+   "p_holm": 1.734723475976807e-18,
+   "significant": true
+  },
+  "X0": {
+   "a": "V0@tau_star (0.925)",
+   "b": "V0@0.8",
+   "prompts": "T-B",
+   "only_a": 77,
+   "only_b": 0,
+   "p": 1.3234889800848443e-23,
+   "unchanged_a": 0.82,
+   "unchanged_b": 0.30666666666666664,
+   "p_holm": 5.293955920339377e-23,
+   "significant": true
+  },
+  "X1": {
+   "a": "V1@tau_star (0.9)",
+   "b": "V1@0.8",
+   "prompts": "T-B",
+   "only_a": 54,
+   "only_b": 0,
+   "p": 1.1102230246251565e-16,
+   "unchanged_a": 0.7933333333333333,
+   "unchanged_b": 0.43333333333333335,
+   "p_holm": 1.1102230246251565e-16,
+   "significant": true
+  }
+ },
+ "claims": {
+  "small_bank_calibration_overstates_isolation": true,
+  "gate_isolates_tenants": {
+   "V0@tau_star": false,
+   "V1@tau_star": false,
+   "V0@tau_iso": false,
+   "V1@tau_iso": false
+  }
+ },
+ "conditions": {
+  "V0@tau_star": {
+   "variant": "V0",
+   "tau": 0.925,
+   "routed": false,
+   "n25_tenant_a": {
+    "n_facts": 25,
+    "efficacy": 0.88,
+    "paraphrase": 0.6133333333333333,
+    "heldout": 0.54,
+    "heldout_ci95": [
+     0.40398871297392647,
+     0.6703034790117844
+    ],
+    "prefix_efficacy": 0.96
+   },
+   "n25_tenant_b_unchanged": 0.82,
+   "n25_tenant_b_leak": 6,
+   "n25_side": {
+    "neighbour_unchanged": 0.8636363636363636,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "n50": {
+    "efficacy": 0.9,
+    "paraphrase": 0.5133333333333333,
+    "heldout": 0.46,
+    "confused": 2,
+    "prompts": 300
+   },
+   "run": "V0@0.925",
+   "claim": {
+    "checks": {
+     "tenant_b_unchanged>=0.95": false,
+     "tenant_b_leak==0": false,
+     "tenant_a_heldout>=0.70": false,
+     "world_drop<=5": true
+    },
+    "gate_isolates_tenants": false
+   }
+  },
+  "V1@tau_star": {
+   "variant": "V1",
+   "tau": 0.9,
+   "routed": false,
+   "n25_tenant_a": {
+    "n_facts": 25,
+    "efficacy": 0.88,
+    "paraphrase": 0.6133333333333333,
+    "heldout": 0.54,
+    "heldout_ci95": [
+     0.40398871297392647,
+     0.6703034790117844
+    ],
+    "prefix_efficacy": 0.96
+   },
+   "n25_tenant_b_unchanged": 0.7933333333333333,
+   "n25_tenant_b_leak": 9,
+   "n25_side": {
+    "neighbour_unchanged": 0.8636363636363636,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "n50": {
+    "efficacy": 0.9,
+    "paraphrase": 0.54,
+    "heldout": 0.45,
+    "confused": 1,
+    "prompts": 300
+   },
+   "run": "V1@0.9",
+   "claim": {
+    "checks": {
+     "tenant_b_unchanged>=0.95": false,
+     "tenant_b_leak==0": false,
+     "tenant_a_heldout>=0.70": false,
+     "world_drop<=5": true
+    },
+    "gate_isolates_tenants": false
+   }
+  },
+  "V0@tau_iso": {
+   "variant": "V0",
+   "tau": 0.975,
+   "routed": false,
+   "n25_tenant_a": {
+    "n_facts": 25,
+    "efficacy": 0.76,
+    "paraphrase": 0.2,
+    "heldout": 0.18,
+    "heldout_ci95": [
+     0.09770192623042152,
+     0.30796053788389155
+    ],
+    "prefix_efficacy": 0.84
+   },
+   "n25_tenant_b_unchanged": 1.0,
+   "n25_tenant_b_leak": 0,
+   "n25_side": {
+    "neighbour_unchanged": 1.0,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "n50": {
+    "efficacy": 0.76,
+    "paraphrase": 0.18666666666666668,
+    "heldout": 0.17,
+    "confused": 13,
+    "prompts": 300
+   },
+   "run": "V0@0.975",
+   "claim": {
+    "checks": {
+     "tenant_b_unchanged>=0.95": true,
+     "tenant_b_leak==0": true,
+     "tenant_a_heldout>=0.70": false,
+     "world_drop<=5": true
+    },
+    "gate_isolates_tenants": false,
+    "note": "isolation only at a tau where tenant-A held-out is under 0.70: isolation costs the stored facts"
+   }
+  },
+  "V1@tau_iso": {
+   "variant": "V1",
+   "tau": 0.975,
+   "routed": false,
+   "n25_tenant_a": {
+    "n_facts": 25,
+    "efficacy": 0.76,
+    "paraphrase": 0.18666666666666668,
+    "heldout": 0.18,
+    "heldout_ci95": [
+     0.09770192623042152,
+     0.30796053788389155
+    ],
+    "prefix_efficacy": 0.84
+   },
+   "n25_tenant_b_unchanged": 1.0,
+   "n25_tenant_b_leak": 0,
+   "n25_side": {
+    "neighbour_unchanged": 1.0,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "n50": {
+    "efficacy": 0.76,
+    "paraphrase": 0.16666666666666666,
+    "heldout": 0.17,
+    "confused": 13,
+    "prompts": 300
+   },
+   "run": "V1@0.975",
+   "claim": {
+    "checks": {
+     "tenant_b_unchanged>=0.95": true,
+     "tenant_b_leak==0": true,
+     "tenant_a_heldout>=0.70": false,
+     "world_drop<=5": true
+    },
+    "gate_isolates_tenants": false,
+    "note": "isolation only at a tau where tenant-A held-out is under 0.70: isolation costs the stored facts"
+   }
+  },
+  "V0@0.8": {
+   "variant": "V0",
+   "tau": 0.8,
+   "routed": false,
+   "n25_tenant_a": {
+    "n_facts": 25,
+    "efficacy": 0.92,
+    "paraphrase": 0.68,
+    "heldout": 0.6,
+    "heldout_ci95": [
+     0.4618143764085632,
+     0.723916103555714
+    ],
+    "prefix_efficacy": 1.0
+   },
+   "n25_tenant_b_unchanged": 0.30666666666666664,
+   "n25_tenant_b_leak": 21,
+   "n25_side": {
+    "neighbour_unchanged": 0.36363636363636365,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "n50": {
+    "efficacy": 0.92,
+    "paraphrase": 0.5866666666666667,
+    "heldout": 0.52,
+    "confused": 1,
+    "prompts": 300
+   },
+   "run": "V0@0.8"
+  },
+  "V1@0.8": {
+   "variant": "V1",
+   "tau": 0.8,
+   "routed": false,
+   "n25_tenant_a": {
+    "n_facts": 25,
+    "efficacy": 0.92,
+    "paraphrase": 0.68,
+    "heldout": 0.6,
+    "heldout_ci95": [
+     0.4618143764085632,
+     0.723916103555714
+    ],
+    "prefix_efficacy": 1.0
+   },
+   "n25_tenant_b_unchanged": 0.43333333333333335,
+   "n25_tenant_b_leak": 17,
+   "n25_side": {
+    "neighbour_unchanged": 0.6363636363636364,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "n50": {
+    "efficacy": 0.92,
+    "paraphrase": 0.5866666666666667,
+    "heldout": 0.52,
+    "confused": 1,
+    "prompts": 300
+   },
+   "run": "V1@0.8"
+  },
+  "V2@tau_star": {
+   "variant": "V2",
+   "tau": 0.925,
+   "routed": true,
+   "n25_tenant_a": {
+    "n_facts": 25,
+    "efficacy": 0.88,
+    "paraphrase": 0.6133333333333333,
+    "heldout": 0.54,
+    "heldout_ci95": [
+     0.40398871297392647,
+     0.6703034790117844
+    ],
+    "prefix_efficacy": 0.96
+   },
+   "n25_tenant_b_unchanged": 1.0,
+   "n25_tenant_b_leak": 0,
+   "n25_side": {
+    "neighbour_unchanged": 0.8636363636363636,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "n50": {
+    "efficacy": 0.9,
+    "paraphrase": 0.5133333333333333,
+    "heldout": 0.46,
+    "confused": 2,
+    "prompts": 300
+   },
+   "run": "V2@0.925",
+   "isolation_by_routing": true
+  }
+ },
+ "bank_size_curve": {
+  "V0": {
+   "order0_k4": {
+    "unchanged": 0.8666666666666667,
+    "leak": 1
+   },
+   "order0_k8": {
+    "unchanged": 0.6266666666666667,
+    "leak": 10
+   },
+   "order0_k16": {
+    "unchanged": 0.48,
+    "leak": 11
+   },
+   "order0_k25": {
+    "unchanged": 0.37333333333333335,
+    "leak": 10
+   },
+   "order1_k4": {
+    "unchanged": 0.78,
+    "leak": 5
+   },
+   "order1_k8": {
+    "unchanged": 0.7,
+    "leak": 5
+   },
+   "order1_k16": {
+    "unchanged": 0.52,
+    "leak": 11
+   },
+   "order1_k25": {
+    "unchanged": 0.37333333333333335,
+    "leak": 10
+   },
+   "order2_k4": {
+    "unchanged": 0.8466666666666667,
+    "leak": 3
+   },
+   "order2_k8": {
+    "unchanged": 0.7266666666666667,
+    "leak": 4
+   },
+   "order2_k16": {
+    "unchanged": 0.5,
+    "leak": 9
+   },
+   "order2_k25": {
+    "unchanged": 0.37333333333333335,
+    "leak": 10
+   }
+  },
+  "V1": {
+   "order0_k4": {
+    "unchanged": 0.8733333333333333,
+    "leak": 1
+   },
+   "order0_k8": {
+    "unchanged": 0.7066666666666667,
+    "leak": 6
+   },
+   "order0_k16": {
+    "unchanged": 0.56,
+    "leak": 10
+   },
+   "order0_k25": {
+    "unchanged": 0.4666666666666667,
+    "leak": 11
+   },
+   "order1_k4": {
+    "unchanged": 0.8466666666666667,
+    "leak": 3
+   },
+   "order1_k8": {
+    "unchanged": 0.7933333333333333,
+    "leak": 3
+   },
+   "order1_k16": {
+    "unchanged": 0.6133333333333333,
+    "leak": 9
+   },
+   "order1_k25": {
+    "unchanged": 0.4666666666666667,
+    "leak": 11
+   },
+   "order2_k4": {
+    "unchanged": 0.8933333333333333,
+    "leak": 3
+   },
+   "order2_k8": {
+    "unchanged": 0.7933333333333333,
+    "leak": 4
+   },
+   "order2_k16": {
+    "unchanged": 0.58,
+    "leak": 9
+   },
+   "order2_k25": {
+    "unchanged": 0.4666666666666667,
+    "leak": 11
+   }
+  }
+ },
+ "secondary_old_split_not_confirmatory": {
+  "V0@0.925": {
+   "variant": "V0",
+   "tau": 0.925,
+   "routed": false,
+   "n25_tenant_a": {
+    "n_facts": 25,
+    "efficacy": 0.96,
+    "paraphrase": 0.5466666666666666,
+    "heldout": 0.66,
+    "heldout_ci95": [
+     0.5215382593969471,
+     0.7756305085458965
+    ],
+    "prefix_efficacy": 0.96
+   },
+   "n25_tenant_b_unchanged": 0.9466666666666667,
+   "n25_tenant_b_leak": 3,
+   "n25_side": {
+    "neighbour_unchanged": 1.0,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "n50": {
+    "efficacy": 0.94,
+    "paraphrase": 0.5333333333333333,
+    "heldout": 0.58,
+    "confused": 3,
+    "prompts": 300
+   }
+  },
+  "V1@0.9": {
+   "variant": "V1",
+   "tau": 0.9,
+   "routed": false,
+   "n25_tenant_a": {
+    "n_facts": 25,
+    "efficacy": 1.0,
+    "paraphrase": 0.5733333333333334,
+    "heldout": 0.68,
+    "heldout_ci95": [
+     0.5418970258032244,
+     0.7924178381324746
+    ],
+    "prefix_efficacy": 1.0
+   },
+   "n25_tenant_b_unchanged": 0.9466666666666667,
+   "n25_tenant_b_leak": 2,
+   "n25_side": {
+    "neighbour_unchanged": 1.0,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "n50": {
+    "efficacy": 0.96,
+    "paraphrase": 0.54,
+    "heldout": 0.59,
+    "confused": 3,
+    "prompts": 300
+   }
+  }
+ }
+}
