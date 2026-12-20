@@ -3,7 +3,7 @@
 This record is updated as workstreams run. Every entry gives a status label, as defined in
 `NEURALSURGEON_MASTER_ROADMAP.md`. **Nothing here is independently accepted.**
 
-Last update: WS5b executed (2026-12-20).
+Last update: WS5c executed (2026-12-20).
 
 ## Executed
 
@@ -18,6 +18,7 @@ Last update: WS5b executed (2026-12-20).
 | WS4b Recovery Lab follow-up (A5) | `experiments/campaign4/ws4b/lab_b.py`, 160 runs on seeds 10–19 | Dead layer: `reinit_dead` recovered 10/10, beating removal alone (Holm p = 0.012). lr_spike: surgery equals removing the fault (8/10); the WS4 claim does not replicate. input_scale: surgery 4/10, while a plain lr cut reached 9/10. Rollback recovered 10/10 everywhere at 105 steps. | `benchmarks/open_models/campaign4/ws4b/` |
 | WS5 gated-memory isolation (A7) | `experiments/campaign4/ws5/gate5.py`: 5 test conditions, τ calibrated on pseudo-tenants | **No gate isolates tenants.** Calibrated τ (W1) and centering (W2) both significantly raised tenant-B unchanged answers (0.29 → 0.42 → 0.71), but none came close to 0.95, and leaks stayed at 16 or more. Only per-tenant routing (V2) isolates: 1.00 unchanged, 0 leaks. | `benchmarks/open_models/campaign4/ws5/` |
 | WS5b deployment-size gate calibration on fresh facts (A8) | `experiments/campaign4/ws5b/gate5b.py`: 100 fresh facts, τ calibrated on 25-fact banks, bank-size probe, 7 test conditions | **Small-bank calibration over-states isolation** (B0, B1 significant). Deployment-size τ isolates better (X0, X1: 0.31 → 0.82 unchanged for V0) but **no gate isolates tenants** at a usable τ: the only isolating τ (0.975) drops tenant-A held-out to 0.18. Routing (V2) isolates. | `benchmarks/open_models/campaign4/ws5b/` |
+| WS5c weight-edit scaling to N = 50 (A9) | `experiments/campaign4/ws5c/scale5c.py`: gated, MEMIT, sequential ROME and locality-covariance ROME at N ∈ {1, 5, 10, 25, 50} | **Interference grows from 25 to 50 edits** for both ROME arms (D1, D3); MEMIT not distinguished (already near floor). The locality covariance reduces interference at N = 50 (C1) but does not prevent it (efficacy 1.00 at N = 10 → 0.42 at 50). Gated memory recalls more than any weight edit at N = 50 (C2: 0.69 vs 0.32). Reviewer's ROME 17 / MEMIT 4 leaks reproduced; they reflect damage, not isolation. | `benchmarks/open_models/campaign4/ws5c/` |
 
 ### Phase 0 reproduction detail
 
@@ -984,6 +985,134 @@ Measured cost on 4 CPU threads:
   - greedy decoding with 12 tokens;
   - CPU only.
 
+## WS5c — weight-edit scaling from 25 to 50 facts (executed, Qwen2.5-0.5B, CPU)
+
+| | |
+|---|---|
+| Status | **executed** (experimental; not independently accepted) |
+| Protocol | `CAMPAIGN_IV_PROTOCOL.md` A9, committed before any WS5c code (`4229e5c`) |
+| Code | `experiments/campaign4/ws5c/scale5c.py`, `analyze5c.py`, frozen at `44e4366` |
+| Data | Campaign III `facts.json`: tenant A = `test[:25]`, tenant B = `test[25:50]`; edits on `test[:N]` |
+| Run | One uninterrupted detached run, 7127 s; base weights asserted untouched after every arm (`weights_untouched: true`) |
+| Outputs | `benchmarks/open_models/campaign4/ws5c/` — `scale5c.json` (sha256 `d1c84e5c…42779`), `analysis.json` (`d7e162f3…14cec`), `run.log` (`49e5e33a…cfda75`) |
+
+All settings are Campaign III's existing choices; nothing was selected in WS5c: ROME layer 3,
+MEMIT layers 3–5, gated memory V0 at layer 3, τ 0.7. The locality arm uses ROME with a
+covariance built from locality-subject keys.
+
+### Scaling table
+
+Efficacy is the edit prompt; paraphrase is 3 prompts per fact; held-out is 2 per fact.
+Neighbour columns are over 22 neighbour facts; world drop is in points of the world-knowledge
+probe; ppl is the relative perplexity change.
+
+| Arm | N | Efficacy | Paraphrase | Held-out | Neighbour unchanged | Neighbour leaks | World drop | ppl change |
+|---|---|---|---|---|---|---|---|---|
+| gated V0 | 1 | 1.00 | 0.67 | 1.00 | 1.00 | 0 | 0.0 | 0.0000 |
+| | 5 | 1.00 | 0.53 | 0.70 | 1.00 | 0 | 0.0 | 0.0000 |
+| | 10 | 1.00 | 0.60 | 0.85 | 0.91 | 1 | 0.0 | 0.0000 |
+| | 25 | 1.00 | 0.64 | 0.76 | 0.64 | 1 | 0.0 | 0.0000 |
+| | 50 | 0.96 | 0.62 | 0.65 | 0.23 | 6 | 0.0 | 0.0000 |
+| MEMIT | 1 | 1.00 | 0.67 | 0.50 | 0.45 | 0 | 0.0 | −0.0001 |
+| | 5 | 0.60 | 0.40 | 0.40 | 0.41 | 1 | 0.0 | −0.0004 |
+| | 10 | 0.70 | 0.50 | 0.45 | 0.27 | 2 | 3.8 | 0.0007 |
+| | 25 | 0.28 | 0.23 | 0.18 | 0.18 | 1 | 7.7 | −0.0004 |
+| | 50 | 0.34 | 0.15 | 0.10 | 0.18 | 4 | 15.4 | 0.0003 |
+| ROME sequential | 1 | 1.00 | 0.67 | 1.00 | 0.36 | 0 | 3.8 | 0.0006 |
+| | 5 | 1.00 | 0.67 | 0.70 | 0.09 | 2 | 3.8 | 0.0052 |
+| | 10 | 0.80 | 0.57 | 0.50 | 0.00 | 7 | 7.7 | 0.0107 |
+| | 25 | 0.32 | 0.24 | 0.24 | 0.00 | 0 | 3.8 | 0.0246 |
+| | 50 | 0.34 | 0.22 | 0.18 | 0.00 | 5 | 3.8 | 0.0371 |
+| ROME locality-covariance, sequential | 1 | 1.00 | 0.67 | 1.00 | 0.73 | 0 | 0.0 | 0.0009 |
+| | 5 | 1.00 | 0.73 | 0.90 | 0.45 | 0 | 7.7 | 0.0024 |
+| | 10 | 1.00 | 0.57 | 0.85 | 0.18 | 1 | 11.5 | 0.0050 |
+| | 25 | 0.60 | 0.43 | 0.44 | 0.14 | 1 | 3.8 | 0.0383 |
+| | 50 | 0.42 | 0.32 | 0.27 | 0.00 | 5 | 11.5 | 0.0849 |
+
+The N = 25 values for gated, MEMIT and sequential ROME, and the N = 10 value for the
+locality arm, match the Campaign III record exactly.
+
+### Confirmatory tests (exact McNemar, Holm over 5)
+
+D tests compare hits on the 150 prompts of the first 25 facts, after 25 edits versus after
+50. C tests compare all 300 prompts after 50 edits.
+
+| Test | Comparison | Hit rate a / b | Discordant (a only / b only) | Holm p | Significant |
+|---|---|---|---|---|---|
+| D1 | ROME seq @25 vs @50 | 0.253 / 0.107 | 30 / 8 | 0.0014 | yes |
+| D2 | MEMIT @25 vs @50 | 0.220 / 0.200 | 5 / 2 | 0.45 | no |
+| D3 | ROME locality @25 vs @50 | 0.460 / 0.140 | 49 / 1 | 3.6e-13 | yes |
+| C1 | ROME locality @50 vs ROME seq @50 | 0.320 / 0.227 | 45 / 17 | 0.0014 | yes |
+| C2 | gated @50 vs ROME locality @50 | 0.687 / 0.320 | 128 / 18 | 6.2e-21 | yes |
+
+### Claims under the A9 rules
+
+- **Interference grows from 25 to 50 edits** for sequential ROME (D1) and for
+  locality-covariance ROME (D3): **claimed**. Adding facts 26–50 erases more of facts 1–25.
+- MEMIT (D2): **not claimed**. MEMIT was already near its floor at N = 25 (held-out 0.18), so
+  there was little left to lose. MEMIT here is one batch edit per N, not a sequence.
+- **The locality covariance reduces interference at N = 50** (C1): **claimed**. It does not
+  prevent it: the arm still falls from 1.00 efficacy at N = 10 to 0.42 at N = 50.
+- **Gated memory recalls more than the best weight edit at N = 50** (C2): **claimed**. This is
+  recall only; gated memory does not isolate tenants (WS5, WS5b).
+
+### Locality and isolation (descriptive only, as registered)
+
+- Tenant-B isolation at N = 25 (150 prompts of tenant B's facts, with tenant A's edits applied):
+
+  | Arm | Tenant B unchanged | Leaks |
+  |---|---|---|
+  | gated V0 | 0.293 | 34 |
+  | MEMIT | 0.187 | 4 |
+  | ROME seq | 0.033 | 17 |
+  | ROME locality | 0.047 | 33 |
+
+  The reviewer's ROME 17 and MEMIT 4 are reproduced. **The low counts do not mean isolation.**
+  Fewer than 1 in 5 of tenant B's answers stayed unchanged under either weight edit; the
+  answers were damaged rather than overwritten with tenant A's values.
+- Every arm loses neighbour answers as N grows. Gated memory, the only arm with no world drop
+  and no perplexity change, falls from 1.00 to 0.23 neighbours unchanged at N = 50.
+- The locality arm's perplexity change at N = 50 (0.085) is the largest measured. Its world
+  drop is non-monotone in N (0, 7.7, 11.5, 3.8, 11.5 points); this probe has 26 items, so a
+  single item moves it 3.8 points.
+
+### Exploratory notes (not registered)
+
+- Sequential ROME and MEMIT efficacy rise slightly from N = 25 to 50 (0.32 → 0.34,
+  0.28 → 0.34). This counts the newer facts 26–50, which are the most recently written; D1
+  shows the older facts are lost.
+- MEMIT computed 25 of 50 base values in more than 5 s each (1574 s in total); gated values
+  took 18 s.
+
+### Reproduction
+
+```bash
+python experiments/campaign4/ws5c/scale5c.py benchmarks/open_models/campaign4/ws5c
+```
+
+```bash
+python experiments/campaign4/ws5c/analyze5c.py benchmarks/open_models/campaign4/ws5c/scale5c.json benchmarks/open_models/campaign4/ws5c/analysis.json
+```
+
+Measured cost: 7127 s (about 2 h) on 4 CPU threads, inside the A9 estimate of 2.5–3 h.
+
+### Disclosures
+
+- **Smoke outputs seen before the freeze** (calibration facts only, N ≤ 4, 3 optimizer steps,
+  separate cache). Efficacy at N = 1 / 2 / 4: gated 1.0 / 0.5 / 0.5; MEMIT 1.0 / 0.5 / 0.5;
+  ROME seq 1.0 / 0.0 / 0.25; ROME locality 1.0 / 0.5 / 0.5. Weights untouched; 467 s. The
+  smoke output is committed under `benchmarks/open_models/campaign4/ws5c/smoke/`.
+- **The analysis script was checked on smoke and synthetic input only** before the freeze. It
+  was not changed after the run.
+- **Seen split.** The test facts are Campaign III's; their N ≤ 25 results were already public.
+  Only N = 50 and the locality arm at N = 25 were new.
+- **Threads.** This run used 4 CPU threads; Campaign III used 2. The N = 25 numbers still
+  match exactly.
+- **Replication status.** The match with Campaign III, including the ROME 17 / MEMIT 4 leak
+  counts, is a deterministic recompute by the same code on the same data. It is a check, not
+  an independent replication.
+- Scope: one 0.5B model; synthetic facts; greedy decoding with 12 tokens; CPU only.
+
 ## Not yet executed
 
 | Item | Status | Blocker |
@@ -999,7 +1128,7 @@ Measured cost on 4 CPU threads:
 |---|---|
 | All 300 Campaign III extraction predictions re-scored, with matching counts | Reported by the reviewer; **not re-run here** |
 | Wilson interval of about 94–100% for the extraction winner | Consistent with 60/60 at 95% confidence (Wilson lower bound ≈ 0.94); not otherwise re-checked |
-| Leakage counts ROME 17, MEMIT 4, gated 34 of 150 | Gated 34: **reproduced** in WS5 (V0@0.7). ROME 17 and MEMIT 4: not verified. |
+| Leakage counts ROME 17, MEMIT 4, gated 34 of 150 | Gated 34: **reproduced** in WS5 (V0@0.7). ROME 17 and MEMIT 4: **found in the raw Campaign III output and reproduced** in WS5c (deterministic recompute, same code and data; not an independent replication). Caveat: tenant-B unchanged was only 0.033 (ROME) and 0.187 (MEMIT), so the low counts reflect damage, not isolation. |
 | All 22 test SKUs also appear in training | **Verified**; see the data audit above |
 
 ## Cost measurements
