@@ -1,0 +1,325 @@
+{
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A13",
+ "missing_arms": [],
+ "arms": {
+  "PN": {
+   "correct": 8,
+   "n": 9,
+   "accuracy": 0.8888888888888888,
+   "wilson95": [
+    0.565000291629209,
+    0.9801091125830901
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "retriever": "norm-k3",
+   "per_split": {
+    "test_seen": {
+     "correct": 2,
+     "n": 3
+    },
+    "test_unseen_sku": {
+     "correct": 3,
+     "n": 3
+    },
+    "test_unseen_biz": {
+     "correct": 3,
+     "n": 3
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 8,
+     "n": 9
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 0
+    }
+   },
+   "per_query_s": 0.9523188078889385,
+   "rss_after_setup_mb": 1592.7578125,
+   "peak_rss_mb": 3295.53515625,
+   "weight_bytes": 988065664,
+   "sku_field": {
+    "correct": 9,
+    "name_in_code": 0,
+    "other_catalog_code": 0,
+    "not_a_code": 0,
+    "missing_or_invalid": 0
+   }
+  },
+  "R8": {
+   "correct": 7,
+   "n": 9,
+   "accuracy": 0.7777777777777778,
+   "wilson95": [
+    0.4525889666922117,
+    0.9367748934594303
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "retriever": "k8",
+   "per_split": {
+    "test_seen": {
+     "correct": 3,
+     "n": 3
+    },
+    "test_unseen_sku": {
+     "correct": 2,
+     "n": 3
+    },
+    "test_unseen_biz": {
+     "correct": 2,
+     "n": 3
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 7,
+     "n": 9
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 0
+    }
+   },
+   "per_query_s": 0.7484666561111024,
+   "rss_after_setup_mb": 1596.48046875,
+   "peak_rss_mb": 3295.55078125,
+   "weight_bytes": 988065664,
+   "sku_field": {
+    "correct": 7,
+    "name_in_code": 1,
+    "other_catalog_code": 0,
+    "not_a_code": 1,
+    "missing_or_invalid": 0
+   }
+  },
+  "RC": {
+   "correct": 8,
+   "n": 9,
+   "accuracy": 0.8888888888888888,
+   "wilson95": [
+    0.565000291629209,
+    0.9801091125830901
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "retriever": "k3",
+   "per_split": {
+    "test_seen": {
+     "correct": 3,
+     "n": 3
+    },
+    "test_unseen_sku": {
+     "correct": 2,
+     "n": 3
+    },
+    "test_unseen_biz": {
+     "correct": 3,
+     "n": 3
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 8,
+     "n": 8
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 1
+    }
+   },
+   "per_query_s": 0.6999754312222043,
+   "rss_after_setup_mb": 1594.015625,
+   "peak_rss_mb": 3293.453125,
+   "weight_bytes": 988065664,
+   "sku_field": {
+    "correct": 8,
+    "name_in_code": 0,
+    "other_catalog_code": 1,
+    "not_a_code": 0,
+    "missing_or_invalid": 0
+   }
+  },
+  "RN": {
+   "correct": 9,
+   "n": 9,
+   "accuracy": 1.0,
+   "wilson95": [
+    0.700854948272956,
+    1.0
+   ],
+   "verdict": "consistent with the 0.90 floor, not confirmed",
+   "retriever": "norm-k3",
+   "per_split": {
+    "test_seen": {
+     "correct": 3,
+     "n": 3
+    },
+    "test_unseen_sku": {
+     "correct": 3,
+     "n": 3
+    },
+    "test_unseen_biz": {
+     "correct": 3,
+     "n": 3
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 9,
+     "n": 9
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 0
+    }
+   },
+   "per_query_s": 0.6482953075555997,
+   "rss_after_setup_mb": 1596.65625,
+   "peak_rss_mb": 3295.53125,
+   "weight_bytes": 988065664,
+   "sku_field": {
+    "correct": 9,
+    "name_in_code": 0,
+    "other_catalog_code": 0,
+    "not_a_code": 0,
+    "missing_or_invalid": 0
+   }
+  }
+ },
+ "recall": {
+  "k3": {
+   "per_split": {
+    "test_seen": {
+     "retrieved": 3,
+     "n": 3
+    },
+    "test_unseen_sku": {
+     "retrieved": 2,
+     "n": 3
+    },
+    "test_unseen_biz": {
+     "retrieved": 3,
+     "n": 3
+    }
+   },
+   "retrieved": 8,
+   "n": 9
+  },
+  "norm-k3": {
+   "per_split": {
+    "test_seen": {
+     "retrieved": 3,
+     "n": 3
+    },
+    "test_unseen_sku": {
+     "retrieved": 3,
+     "n": 3
+    },
+    "test_unseen_biz": {
+     "retrieved": 3,
+     "n": 3
+    }
+   },
+   "retrieved": 9,
+   "n": 9
+  },
+  "k8": {
+   "per_split": {
+    "test_seen": {
+     "retrieved": 3,
+     "n": 3
+    },
+    "test_unseen_sku": {
+     "retrieved": 3,
+     "n": 3
+    },
+    "test_unseen_biz": {
+     "retrieved": 3,
+     "n": 3
+    }
+   },
+   "retrieved": 9,
+   "n": 9
+  }
+ },
+ "confirmatory": {
+  "F1": {
+   "n": 9,
+   "correct_a": 9,
+   "correct_b": 8,
+   "only_a": 1,
+   "only_b": 0,
+   "p": 1.0,
+   "a": "RN",
+   "b": "RC",
+   "p_holm": 1.0,
+   "significant": false,
+   "result": "not distinguished (not equivalence)"
+  },
+  "F2": {
+   "n": 9,
+   "correct_a": 7,
+   "correct_b": 8,
+   "only_a": 1,
+   "only_b": 2,
+   "p": 1.0,
+   "a": "R8",
+   "b": "RC",
+   "p_holm": 1.0,
+   "significant": false,
+   "result": "not distinguished (not equivalence)"
+  }
+ },
+ "floor_verdicts": {
+  "RN": "consistent with the 0.90 floor, not confirmed",
+  "R8": "below the 0.90 floor on fresh items"
+ },
+ "outcome": "reported to the owner as candidate change(s) to the configuration of record: ['RN']; the configuration of record is not changed by an agent",
+ "secondary": {
+  "RC_floor": "below the 0.90 floor on fresh items",
+  "RN_vs_R8": {
+   "n": 9,
+   "correct_a": 9,
+   "correct_b": 7,
+   "only_a": 2,
+   "only_b": 0,
+   "p": 0.5,
+   "a": "RN",
+   "b": "R8",
+   "note": "uncorrected"
+  },
+  "decision": {
+   "floor": 0.9,
+   "reference": "PN",
+   "tests": {
+    "RN": {
+     "n": 9,
+     "correct_a": 9,
+     "correct_b": 8,
+     "only_a": 1,
+     "only_b": 0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "significantly_worse": false
+    },
+    "R8": {
+     "n": 9,
+     "correct_a": 7,
+     "correct_b": 8,
+     "only_a": 1,
+     "only_b": 2,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "significantly_worse": false
+    }
+   },
+   "acceptable": [
+    "RN"
+   ],
+   "recommended": "RN",
+   "note": null
+  }
+ },
+ "status": "complete"
+}
