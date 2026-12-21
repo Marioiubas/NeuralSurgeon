@@ -1,0 +1,31 @@
+{
+ "arm": "train-s0",
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A11",
+ "producer": "campaign4-ws3c-runner",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+ "seed": 0,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "lr": 0.0002,
+  "epochs": 1,
+  "batch_size": 2,
+  "grad_accum": 4,
+  "eval_fraction": 0.1
+ },
+ "train_data": "sha256:8640ec3870a179c118152e93050f20886f6d4214dc3a69492e01882a670ac93d",
+ "n_train_rows": 12,
+ "train_s": 38.18242012899998,
+ "train_loss": 0.0314634267706424,
+ "eval_loss": 0.007728360127657652,
+ "train_ok": true,
+ "findings": [],
+ "adapter_dir": "runs/l-lora-retrieval-s0/adapter",
+ "artifacts": {
+  "adapter_weights": "sha256:542a430cc8364bc6b274af9c04ba52a8104d323f11ddce04c63ece0a6a72ea56",
+  "adapter_config": "sha256:f9ae63ef37b4c79bd97e34a04be1972e8f7cd3251a71b0772b7ea783b427da7f"
+ },
+ "adapter_bytes": 2183785,
+ "peak_rss_mb": 5511.05078125
+}
