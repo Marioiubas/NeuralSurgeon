@@ -1,0 +1,2602 @@
+[
+ {
+  "id": "f-ts-A-0",
+  "business": "A",
+  "email": "Delphine Arnaud again. For HO-66547, please swap glacier lantern (x9). Many thanks.",
+  "expected": {
+   "order": "HO-66547",
+   "sku": "HOS-2693",
+   "quantity": 9,
+   "action": "exchange"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-1",
+  "business": "A",
+  "email": "Paulina Zielinska again. For HO-72646, please order again Polar backpack (x4). Many thanks.",
+  "expected": {
+   "order": "HO-72646",
+   "sku": "HOS-5920",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-A-2",
+  "business": "A",
+  "email": "Order HO-84495 question from Emeka Obi - may I reorder the ember stove? Quantity: one.",
+  "expected": {
+   "order": "HO-84495",
+   "sku": "HOS-6808",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-A-3",
+  "business": "A",
+  "email": "Siv Rasmussen again. For HO-96722, please swap Ember hammock (x9). Many thanks.",
+  "expected": {
+   "order": "HO-96722",
+   "sku": "HOS-2360",
+   "quantity": 9,
+   "action": "exchange"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-A-4",
+  "business": "A",
+  "email": "Order HO-26937 question from Siv Rasmussen - may I send back the polar backpack? Quantity: 8.",
+  "expected": {
+   "order": "HO-26937",
+   "sku": "HOS-5920",
+   "quantity": 8,
+   "action": "return"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-A-5",
+  "business": "A",
+  "email": "Order HO-49453 question from Paulina Zielinska - may I reorder the Lichen tents? Quantity: 5.",
+  "expected": {
+   "order": "HO-49453",
+   "sku": "HOS-4426",
+   "quantity": 5,
+   "action": "reorder"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-A-6",
+  "business": "A",
+  "email": "Aurelio Danti again. For HO-14107, please exchange glacier tent (xthree). Many thanks.",
+  "expected": {
+   "order": "HO-14107",
+   "sku": "HOS-1895",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-A-7",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to reorder nine Ember hammocks, from order HO-88867. Regards, Delphine Arnaud",
+  "expected": {
+   "order": "HO-88867",
+   "sku": "HOS-2360",
+   "quantity": 9,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-8",
+  "business": "A",
+  "email": "Kemi Adeyemi again. For HO-56142, please return Polar compass (x7). Many thanks.",
+  "expected": {
+   "order": "HO-56142",
+   "sku": "HOS-3711",
+   "quantity": 7,
+   "action": "return"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-A-9",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to order again 7 Ember backpacks, from order HO-29457. Regards, Delphine Arnaud",
+  "expected": {
+   "order": "HO-29457",
+   "sku": "HOS-5027",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-10",
+  "business": "A",
+  "email": "Order HO-45452 question from Delphine Arnaud - may I send back the Fjord hammocks? Quantity: six.",
+  "expected": {
+   "order": "HO-45452",
+   "sku": "HOS-1302",
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-11",
+  "business": "A",
+  "email": "Order HO-33716 question from Emeka Obi - may I reorder the Glacier compass? Quantity: five.",
+  "expected": {
+   "order": "HO-33716",
+   "sku": "HOS-1144",
+   "quantity": 5,
+   "action": "reorder"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-A-12",
+  "business": "A",
+  "email": "Order HO-66114 question from Haruto Ishii - may I return the glacier tent? Quantity: 6.",
+  "expected": {
+   "order": "HO-66114",
+   "sku": "HOS-1895",
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-A-13",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to order again 5 Polar compasses, from order HO-88830. Regards, Lorcan Byrne",
+  "expected": {
+   "order": "HO-88830",
+   "sku": "HOS-3711",
+   "quantity": 5,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Lorcan Byrne"
+ },
+ {
+  "id": "f-ts-A-14",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to reorder 1 basalt backpack, from order HO-65894. Regards, Lorcan Byrne",
+  "expected": {
+   "order": "HO-65894",
+   "sku": "HOS-3527",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Lorcan Byrne"
+ },
+ {
+  "id": "f-ts-A-15",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to reorder 3 Glacier lantern, from order HO-40329. Regards, Kemi Adeyemi",
+  "expected": {
+   "order": "HO-40329",
+   "sku": "HOS-2693",
+   "quantity": 3,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-A-16",
+  "business": "A",
+  "email": "Order HO-10276 question from Kemi Adeyemi - may I swap the basalt backpack? Quantity: 1.",
+  "expected": {
+   "order": "HO-10276",
+   "sku": "HOS-3527",
+   "quantity": 1,
+   "action": "exchange"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-A-17",
+  "business": "A",
+  "email": "Order HO-81173 question from Haruto Ishii - may I reorder the Ember compasses? Quantity: 2.",
+  "expected": {
+   "order": "HO-81173",
+   "sku": "HOS-4054",
+   "quantity": 2,
+   "action": "reorder"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-A-18",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to send back 2 polar stove, from order HO-64936. Regards, Kemi Adeyemi",
+  "expected": {
+   "order": "HO-64936",
+   "sku": "HOS-8093",
+   "quantity": 2,
+   "action": "return"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-A-19",
+  "business": "A",
+  "email": "Lorcan Byrne again. For HO-58538, please send back lichen tent (x2). Many thanks.",
+  "expected": {
+   "order": "HO-58538",
+   "sku": "HOS-4426",
+   "quantity": 2,
+   "action": "return"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Lorcan Byrne"
+ },
+ {
+  "id": "f-ts-A-20",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to reorder 1 Glacier stove, from order HO-35742. Regards, Siv Rasmussen",
+  "expected": {
+   "order": "HO-35742",
+   "sku": "HOS-7099",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-A-21",
+  "business": "A",
+  "email": "Kemi Adeyemi again. For HO-49893, please return Polar compass (x3). Many thanks.",
+  "expected": {
+   "order": "HO-49893",
+   "sku": "HOS-3711",
+   "quantity": 3,
+   "action": "return"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-A-22",
+  "business": "A",
+  "email": "Haruto Ishii again. For HO-53817, please exchange Ember compasses (xeight). Many thanks.",
+  "expected": {
+   "order": "HO-53817",
+   "sku": "HOS-4054",
+   "quantity": 8,
+   "action": "exchange"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-A-23",
+  "business": "A",
+  "email": "Delphine Arnaud again. For HO-32659, please return Lichen tents (x4). Many thanks.",
+  "expected": {
+   "order": "HO-32659",
+   "sku": "HOS-4426",
+   "quantity": 4,
+   "action": "return"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-24",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to return 1 Ember stove, from order HO-17140. Regards, Kemi Adeyemi",
+  "expected": {
+   "order": "HO-17140",
+   "sku": "HOS-6808",
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-A-25",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to exchange 8 Basalt backpacks, from order HO-13530. Regards, Emeka Obi",
+  "expected": {
+   "order": "HO-13530",
+   "sku": "HOS-3527",
+   "quantity": 8,
+   "action": "exchange"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-A-26",
+  "business": "A",
+  "email": "Order HO-84295 question from Delphine Arnaud - may I reorder the Fjord hammocks? Quantity: 8.",
+  "expected": {
+   "order": "HO-84295",
+   "sku": "HOS-1302",
+   "quantity": 8,
+   "action": "reorder"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-27",
+  "business": "A",
+  "email": "Order HO-94255 question from Delphine Arnaud - may I order again the Polar stoves? Quantity: 7.",
+  "expected": {
+   "order": "HO-94255",
+   "sku": "HOS-8093",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-28",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to return 1 Ember stove, from order HO-03797. Regards, Delphine Arnaud",
+  "expected": {
+   "order": "HO-03797",
+   "sku": "HOS-6808",
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-29",
+  "business": "A",
+  "email": "Delphine Arnaud again. For HO-12698, please return glacier compass (x2). Many thanks.",
+  "expected": {
+   "order": "HO-12698",
+   "sku": "HOS-1144",
+   "quantity": 2,
+   "action": "return"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-30",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to order again one Ember lantern, from order HO-28531. Regards, Aurelio Danti",
+  "expected": {
+   "order": "HO-28531",
+   "sku": "HOS-4470",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-A-31",
+  "business": "A",
+  "email": "Order HO-66846 question from Haruto Ishii - may I order again the Polar hammock? Quantity: five.",
+  "expected": {
+   "order": "HO-66846",
+   "sku": "HOS-6096",
+   "quantity": 5,
+   "action": "reorder"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-A-32",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to reorder 4 ember lantern, from order HO-79021. Regards, Paulina Zielinska",
+  "expected": {
+   "order": "HO-79021",
+   "sku": "HOS-4470",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-A-33",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to reorder three Fjord hammock, from order HO-68939. Regards, Haruto Ishii",
+  "expected": {
+   "order": "HO-68939",
+   "sku": "HOS-1302",
+   "quantity": 3,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-A-34",
+  "business": "A",
+  "email": "Order HO-74640 question from Paulina Zielinska - may I swap the Ember compasses? Quantity: 2.",
+  "expected": {
+   "order": "HO-74640",
+   "sku": "HOS-4054",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-A-35",
+  "business": "A",
+  "email": "Order HO-43655 question from Haruto Ishii - may I send back the Polar compasses? Quantity: six.",
+  "expected": {
+   "order": "HO-43655",
+   "sku": "HOS-3711",
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-A-36",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to exchange 6 Lichen lanterns, from order HO-50157. Regards, Delphine Arnaud",
+  "expected": {
+   "order": "HO-50157",
+   "sku": "HOS-8591",
+   "quantity": 6,
+   "action": "exchange"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-37",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to exchange 2 Basalt backpack, from order HO-75327. Regards, Lorcan Byrne",
+  "expected": {
+   "order": "HO-75327",
+   "sku": "HOS-3527",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Lorcan Byrne"
+ },
+ {
+  "id": "f-ts-A-38",
+  "business": "A",
+  "email": "Aurelio Danti again. For HO-18044, please swap glacier lantern (x6). Many thanks.",
+  "expected": {
+   "order": "HO-18044",
+   "sku": "HOS-2693",
+   "quantity": 6,
+   "action": "exchange"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-A-39",
+  "business": "A",
+  "email": "Haruto Ishii again. For HO-18698, please swap glacier compass (x4). Many thanks.",
+  "expected": {
+   "order": "HO-18698",
+   "sku": "HOS-1144",
+   "quantity": 4,
+   "action": "exchange"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-A-40",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to send back five lichen backpack, from order HO-41577. Regards, Kemi Adeyemi",
+  "expected": {
+   "order": "HO-41577",
+   "sku": "HOS-3628",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-A-41",
+  "business": "A",
+  "email": "Kemi Adeyemi again. For HO-60203, please exchange Fjord stoves (x3). Many thanks.",
+  "expected": {
+   "order": "HO-60203",
+   "sku": "HOS-5682",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-A-42",
+  "business": "A",
+  "email": "Siv Rasmussen again. For HO-19620, please exchange fjord hammock (x1). Many thanks.",
+  "expected": {
+   "order": "HO-19620",
+   "sku": "HOS-1302",
+   "quantity": 1,
+   "action": "exchange"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-A-43",
+  "business": "A",
+  "email": "Delphine Arnaud again. For HO-67971, please order again Fjord backpacks (xseven). Many thanks.",
+  "expected": {
+   "order": "HO-67971",
+   "sku": "HOS-1351",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-44",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to swap seven ember compass, from order HO-18760. Regards, Aurelio Danti",
+  "expected": {
+   "order": "HO-18760",
+   "sku": "HOS-4054",
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-A-45",
+  "business": "A",
+  "email": "Emeka Obi again. For HO-51916, please return Basalt hammock (x8). Many thanks.",
+  "expected": {
+   "order": "HO-51916",
+   "sku": "HOS-4537",
+   "quantity": 8,
+   "action": "return"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-A-46",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to exchange five Polar compass, from order HO-93634. Regards, Lorcan Byrne",
+  "expected": {
+   "order": "HO-93634",
+   "sku": "HOS-3711",
+   "quantity": 5,
+   "action": "exchange"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Lorcan Byrne"
+ },
+ {
+  "id": "f-ts-A-47",
+  "business": "A",
+  "email": "Haruto Ishii again. For HO-29763, please reorder glacier lantern (x2). Many thanks.",
+  "expected": {
+   "order": "HO-29763",
+   "sku": "HOS-2693",
+   "quantity": 2,
+   "action": "reorder"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-A-48",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to reorder eight Basalt backpacks, from order HO-07180. Regards, Paulina Zielinska",
+  "expected": {
+   "order": "HO-07180",
+   "sku": "HOS-3527",
+   "quantity": 8,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-A-49",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to reorder 6 Fjord lanterns, from order HO-96504. Regards, Delphine Arnaud",
+  "expected": {
+   "order": "HO-96504",
+   "sku": "HOS-9750",
+   "quantity": 6,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-50",
+  "business": "A",
+  "email": "Order HO-78604 question from Paulina Zielinska - may I return the lichen stove? Quantity: two.",
+  "expected": {
+   "order": "HO-78604",
+   "sku": "HOS-1179",
+   "quantity": 2,
+   "action": "return"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-A-51",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to return 2 Fjord lantern, from order HO-86408. Regards, Emeka Obi",
+  "expected": {
+   "order": "HO-86408",
+   "sku": "HOS-9750",
+   "quantity": 2,
+   "action": "return"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-A-52",
+  "business": "A",
+  "email": "Haruto Ishii again. For HO-76751, please order again Glacier stove (x2). Many thanks.",
+  "expected": {
+   "order": "HO-76751",
+   "sku": "HOS-7099",
+   "quantity": 2,
+   "action": "reorder"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-A-53",
+  "business": "A",
+  "email": "Order HO-31113 question from Haruto Ishii - may I return the fjord stove? Quantity: one.",
+  "expected": {
+   "order": "HO-31113",
+   "sku": "HOS-5682",
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-A-54",
+  "business": "A",
+  "email": "Emeka Obi again. For HO-12829, please order again Fjord hammock (xeight). Many thanks.",
+  "expected": {
+   "order": "HO-12829",
+   "sku": "HOS-1302",
+   "quantity": 8,
+   "action": "reorder"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-A-55",
+  "business": "A",
+  "email": "Delphine Arnaud again. For HO-84816, please reorder Ember stove (x3). Many thanks.",
+  "expected": {
+   "order": "HO-84816",
+   "sku": "HOS-6808",
+   "quantity": 3,
+   "action": "reorder"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-56",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to swap six lichen backpack, from order HO-51041. Regards, Siv Rasmussen",
+  "expected": {
+   "order": "HO-51041",
+   "sku": "HOS-3628",
+   "quantity": 6,
+   "action": "exchange"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-A-57",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to send back 5 fjord lantern, from order HO-52681. Regards, Delphine Arnaud",
+  "expected": {
+   "order": "HO-52681",
+   "sku": "HOS-9750",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-58",
+  "business": "A",
+  "email": "Paulina Zielinska again. For HO-69955, please reorder Lichen hammocks (x3). Many thanks.",
+  "expected": {
+   "order": "HO-69955",
+   "sku": "HOS-2197",
+   "quantity": 3,
+   "action": "reorder"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-A-59",
+  "business": "A",
+  "email": "Order HO-29465 question from Lorcan Byrne - may I reorder the Polar hammocks? Quantity: 3.",
+  "expected": {
+   "order": "HO-29465",
+   "sku": "HOS-6096",
+   "quantity": 3,
+   "action": "reorder"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Lorcan Byrne"
+ },
+ {
+  "id": "f-ts-A-60",
+  "business": "A",
+  "email": "Paulina Zielinska again. For HO-39867, please order again ember hammock (x7). Many thanks.",
+  "expected": {
+   "order": "HO-39867",
+   "sku": "HOS-2360",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-A-61",
+  "business": "A",
+  "email": "Paulina Zielinska again. For HO-55813, please send back Fjord stove (x1). Many thanks.",
+  "expected": {
+   "order": "HO-55813",
+   "sku": "HOS-5682",
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-A-62",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to reorder two Basalt hammocks, from order HO-58505. Regards, Aurelio Danti",
+  "expected": {
+   "order": "HO-58505",
+   "sku": "HOS-4537",
+   "quantity": 2,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-A-63",
+  "business": "A",
+  "email": "Lorcan Byrne again. For HO-26172, please order again Fjord stove (xfour). Many thanks.",
+  "expected": {
+   "order": "HO-26172",
+   "sku": "HOS-5682",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Lorcan Byrne"
+ },
+ {
+  "id": "f-ts-A-64",
+  "business": "A",
+  "email": "Order HO-60108 question from Lorcan Byrne - may I return the Basalt backpacks? Quantity: two.",
+  "expected": {
+   "order": "HO-60108",
+   "sku": "HOS-3527",
+   "quantity": 2,
+   "action": "return"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Lorcan Byrne"
+ },
+ {
+  "id": "f-ts-A-65",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to reorder 4 Polar compass, from order HO-06066. Regards, Delphine Arnaud",
+  "expected": {
+   "order": "HO-06066",
+   "sku": "HOS-3711",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-66",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to order again eight Ember lantern, from order HO-62873. Regards, Siv Rasmussen",
+  "expected": {
+   "order": "HO-62873",
+   "sku": "HOS-4470",
+   "quantity": 8,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-A-67",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to return 8 Ember backpack, from order HO-86424. Regards, Aurelio Danti",
+  "expected": {
+   "order": "HO-86424",
+   "sku": "HOS-5027",
+   "quantity": 8,
+   "action": "return"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-A-68",
+  "business": "A",
+  "email": "Kemi Adeyemi again. For HO-91851, please order again polar backpack (xthree). Many thanks.",
+  "expected": {
+   "order": "HO-91851",
+   "sku": "HOS-5920",
+   "quantity": 3,
+   "action": "reorder"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-A-69",
+  "business": "A",
+  "email": "Order HO-21781 question from Haruto Ishii - may I exchange the ember lantern? Quantity: 1.",
+  "expected": {
+   "order": "HO-21781",
+   "sku": "HOS-4470",
+   "quantity": 1,
+   "action": "exchange"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-A-70",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to reorder 8 Polar stoves, from order HO-02011. Regards, Haruto Ishii",
+  "expected": {
+   "order": "HO-02011",
+   "sku": "HOS-8093",
+   "quantity": 8,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-A-71",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to send back 5 Polar hammock, from order HO-45222. Regards, Emeka Obi",
+  "expected": {
+   "order": "HO-45222",
+   "sku": "HOS-6096",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-A-72",
+  "business": "A",
+  "email": "Order HO-42580 question from Paulina Zielinska - may I return the Ember compass? Quantity: 2.",
+  "expected": {
+   "order": "HO-42580",
+   "sku": "HOS-4054",
+   "quantity": 2,
+   "action": "return"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-A-73",
+  "business": "A",
+  "email": "Order HO-43628 question from Delphine Arnaud - may I exchange the Lichen backpack? Quantity: 2.",
+  "expected": {
+   "order": "HO-43628",
+   "sku": "HOS-3628",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-74",
+  "business": "A",
+  "email": "Order HO-36974 question from Lorcan Byrne - may I reorder the Lichen lanterns? Quantity: 6.",
+  "expected": {
+   "order": "HO-36974",
+   "sku": "HOS-8591",
+   "quantity": 6,
+   "action": "reorder"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Lorcan Byrne"
+ },
+ {
+  "id": "f-ts-A-75",
+  "business": "A",
+  "email": "Order HO-99327 question from Aurelio Danti - may I order again the Fjord lanterns? Quantity: seven.",
+  "expected": {
+   "order": "HO-99327",
+   "sku": "HOS-9750",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-A-76",
+  "business": "A",
+  "email": "Order HO-35746 question from Aurelio Danti - may I send back the Fjord stoves? Quantity: 6.",
+  "expected": {
+   "order": "HO-35746",
+   "sku": "HOS-5682",
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-A-77",
+  "business": "A",
+  "email": "Order HO-06090 question from Delphine Arnaud - may I send back the Lichen stove? Quantity: 7.",
+  "expected": {
+   "order": "HO-06090",
+   "sku": "HOS-1179",
+   "quantity": 7,
+   "action": "return"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-78",
+  "business": "A",
+  "email": "Order HO-63599 question from Haruto Ishii - may I exchange the glacier stove? Quantity: 7.",
+  "expected": {
+   "order": "HO-63599",
+   "sku": "HOS-7099",
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-A-79",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to exchange seven Basalt hammocks, from order HO-94979. Regards, Haruto Ishii",
+  "expected": {
+   "order": "HO-94979",
+   "sku": "HOS-4537",
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-A-80",
+  "business": "A",
+  "email": "Order HO-73035 question from Emeka Obi - may I swap the basalt hammock? Quantity: 3.",
+  "expected": {
+   "order": "HO-73035",
+   "sku": "HOS-4537",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-A-81",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to exchange two Polar hammocks, from order HO-36698. Regards, Siv Rasmussen",
+  "expected": {
+   "order": "HO-36698",
+   "sku": "HOS-6096",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-A-82",
+  "business": "A",
+  "email": "Order HO-86372 question from Paulina Zielinska - may I return the Fjord backpacks? Quantity: 9.",
+  "expected": {
+   "order": "HO-86372",
+   "sku": "HOS-1351",
+   "quantity": 9,
+   "action": "return"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-A-83",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to swap 7 Polar backpack, from order HO-53857. Regards, Siv Rasmussen",
+  "expected": {
+   "order": "HO-53857",
+   "sku": "HOS-5920",
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-A-84",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to order again 7 Fjord lanterns, from order HO-66789. Regards, Aurelio Danti",
+  "expected": {
+   "order": "HO-66789",
+   "sku": "HOS-9750",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-A-85",
+  "business": "A",
+  "email": "Order HO-91256 question from Aurelio Danti - may I reorder the Ember stoves? Quantity: 2.",
+  "expected": {
+   "order": "HO-91256",
+   "sku": "HOS-6808",
+   "quantity": 2,
+   "action": "reorder"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-A-86",
+  "business": "A",
+  "email": "Order HO-39227 question from Delphine Arnaud - may I exchange the Basalt backpack? Quantity: 9.",
+  "expected": {
+   "order": "HO-39227",
+   "sku": "HOS-3527",
+   "quantity": 9,
+   "action": "exchange"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-87",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to reorder 1 fjord backpack, from order HO-74214. Regards, Delphine Arnaud",
+  "expected": {
+   "order": "HO-74214",
+   "sku": "HOS-1351",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-88",
+  "business": "A",
+  "email": "Aurelio Danti again. For HO-67005, please order again Lichen tents (xnine). Many thanks.",
+  "expected": {
+   "order": "HO-67005",
+   "sku": "HOS-4426",
+   "quantity": 9,
+   "action": "reorder"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-A-89",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to order again 2 basalt backpack, from order HO-37759. Regards, Paulina Zielinska",
+  "expected": {
+   "order": "HO-37759",
+   "sku": "HOS-3527",
+   "quantity": 2,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-A-90",
+  "business": "A",
+  "email": "Order HO-86560 question from Haruto Ishii - may I exchange the Lichen lantern? Quantity: 7.",
+  "expected": {
+   "order": "HO-86560",
+   "sku": "HOS-8591",
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-A-91",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to send back one polar hammock, from order HO-14775. Regards, Emeka Obi",
+  "expected": {
+   "order": "HO-14775",
+   "sku": "HOS-6096",
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-A-92",
+  "business": "A",
+  "email": "Aurelio Danti again. For HO-66539, please order again Ember hammock (x1). Many thanks.",
+  "expected": {
+   "order": "HO-66539",
+   "sku": "HOS-2360",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-A-93",
+  "business": "A",
+  "email": "Order HO-19228 question from Paulina Zielinska - may I exchange the Glacier tent? Quantity: two.",
+  "expected": {
+   "order": "HO-19228",
+   "sku": "HOS-1895",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-A-94",
+  "business": "A",
+  "email": "Delphine Arnaud again. For HO-45406, please reorder Polar hammocks (xeight). Many thanks.",
+  "expected": {
+   "order": "HO-45406",
+   "sku": "HOS-6096",
+   "quantity": 8,
+   "action": "reorder"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-95",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to order again five Ember hammocks, from order HO-82757. Regards, Kemi Adeyemi",
+  "expected": {
+   "order": "HO-82757",
+   "sku": "HOS-2360",
+   "quantity": 5,
+   "action": "reorder"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-A-96",
+  "business": "A",
+  "email": "Order HO-13819 question from Delphine Arnaud - may I reorder the Lichen tent? Quantity: 8.",
+  "expected": {
+   "order": "HO-13819",
+   "sku": "HOS-4426",
+   "quantity": 8,
+   "action": "reorder"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-A-97",
+  "business": "A",
+  "email": "Lorcan Byrne again. For HO-42528, please send back Lichen hammocks (x2). Many thanks.",
+  "expected": {
+   "order": "HO-42528",
+   "sku": "HOS-2197",
+   "quantity": 2,
+   "action": "return"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Lorcan Byrne"
+ },
+ {
+  "id": "f-ts-A-98",
+  "business": "A",
+  "email": "Aurelio Danti again. For HO-81668, please swap Basalt hammock (x3). Many thanks.",
+  "expected": {
+   "order": "HO-81668",
+   "sku": "HOS-4537",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-A-99",
+  "business": "A",
+  "email": "To Halvorsen Outdoor: I'm hoping to send back 8 Lichen hammocks, from order HO-62469. Regards, Paulina Zielinska",
+  "expected": {
+   "order": "HO-62469",
+   "sku": "HOS-2197",
+   "quantity": 8,
+   "action": "return"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-B-0",
+  "business": "B",
+  "email": "Kemi Adeyemi again. For BK067700, please exchange Sesame ladles (x8). Many thanks.",
+  "expected": {
+   "ticket": "BK067700",
+   "item_code": "BW-SQ62",
+   "count": 8,
+   "request": "replace"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-B-1",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to exchange 6 Pearl colander, from order BK024876. Regards, Emeka Obi",
+  "expected": {
+   "ticket": "BK024876",
+   "item_code": "BW-DD58",
+   "count": 6,
+   "request": "replace"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-B-2",
+  "business": "B",
+  "email": "Aurelio Danti again. For BK573929, please order again pearl ladle (x9). Many thanks.",
+  "expected": {
+   "ticket": "BK573929",
+   "item_code": "BW-WR13",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-3",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to exchange 2 Pearl ladles, from order BK961500. Regards, Aurelio Danti",
+  "expected": {
+   "ticket": "BK961500",
+   "item_code": "BW-WR13",
+   "count": 2,
+   "request": "replace"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-4",
+  "business": "B",
+  "email": "Emeka Obi again. For BK502518, please order again Olive colanders (x3). Many thanks.",
+  "expected": {
+   "ticket": "BK502518",
+   "item_code": "BW-JR15",
+   "count": 3,
+   "request": "restock"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-B-5",
+  "business": "B",
+  "email": "Order BK571672 question from Aurelio Danti - may I return the Olive colanders? Quantity: 7.",
+  "expected": {
+   "ticket": "BK571672",
+   "item_code": "BW-JR15",
+   "count": 7,
+   "request": "refund"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-6",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to return 9 sesame teapot, from order BK422552. Regards, Aurelio Danti",
+  "expected": {
+   "ticket": "BK422552",
+   "item_code": "BW-ZY91",
+   "count": 9,
+   "request": "refund"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-7",
+  "business": "B",
+  "email": "Kemi Adeyemi again. For BK714682, please swap copper whisk (x6). Many thanks.",
+  "expected": {
+   "ticket": "BK714682",
+   "item_code": "BW-EP14",
+   "count": 6,
+   "request": "replace"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-B-8",
+  "business": "B",
+  "email": "Aurelio Danti again. For BK385217, please swap olive teapot (xone). Many thanks.",
+  "expected": {
+   "ticket": "BK385217",
+   "item_code": "BW-KE73",
+   "count": 1,
+   "request": "replace"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-9",
+  "business": "B",
+  "email": "Delphine Arnaud again. For BK890170, please return olive teapot (xfour). Many thanks.",
+  "expected": {
+   "ticket": "BK890170",
+   "item_code": "BW-KE73",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-B-10",
+  "business": "B",
+  "email": "Order BK716103 question from Aurelio Danti - may I exchange the Marble skillets? Quantity: nine.",
+  "expected": {
+   "ticket": "BK716103",
+   "item_code": "BW-RK29",
+   "count": 9,
+   "request": "replace"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-11",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to return 4 pearl skillet, from order BK467969. Regards, Lorcan Byrne",
+  "expected": {
+   "ticket": "BK467969",
+   "item_code": "BW-VN78",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Lorcan Byrne"
+ },
+ {
+  "id": "f-ts-B-12",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to swap three sesame colander, from order BK982778. Regards, Delphine Arnaud",
+  "expected": {
+   "ticket": "BK982778",
+   "item_code": "BW-ML52",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-B-13",
+  "business": "B",
+  "email": "Paulina Zielinska again. For BK845026, please return cinder colander (x4). Many thanks.",
+  "expected": {
+   "ticket": "BK845026",
+   "item_code": "BW-JF88",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-B-14",
+  "business": "B",
+  "email": "Order BK351256 question from Siv Rasmussen - may I return the olive teapot? Quantity: 6.",
+  "expected": {
+   "ticket": "BK351256",
+   "item_code": "BW-KE73",
+   "count": 6,
+   "request": "refund"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-B-15",
+  "business": "B",
+  "email": "Aurelio Danti again. For BK991286, please swap Sesame ladles (x8). Many thanks.",
+  "expected": {
+   "ticket": "BK991286",
+   "item_code": "BW-SQ62",
+   "count": 8,
+   "request": "replace"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-16",
+  "business": "B",
+  "email": "Kemi Adeyemi again. For BK043146, please exchange Copper skillet (x7). Many thanks.",
+  "expected": {
+   "ticket": "BK043146",
+   "item_code": "BW-YW35",
+   "count": 7,
+   "request": "replace"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-B-17",
+  "business": "B",
+  "email": "Delphine Arnaud again. For BK911373, please order again Olive grater (xtwo). Many thanks.",
+  "expected": {
+   "ticket": "BK911373",
+   "item_code": "BW-JW47",
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-B-18",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to send back 2 Olive teapot, from order BK235321. Regards, Siv Rasmussen",
+  "expected": {
+   "ticket": "BK235321",
+   "item_code": "BW-KE73",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-B-19",
+  "business": "B",
+  "email": "Order BK942824 question from Kemi Adeyemi - may I return the Olive whisks? Quantity: four.",
+  "expected": {
+   "ticket": "BK942824",
+   "item_code": "BW-EQ41",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-B-20",
+  "business": "B",
+  "email": "Order BK647384 question from Emeka Obi - may I order again the Marble graters? Quantity: 8.",
+  "expected": {
+   "ticket": "BK647384",
+   "item_code": "BW-VG93",
+   "count": 8,
+   "request": "restock"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-B-21",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to exchange 6 Olive grater, from order BK430022. Regards, Delphine Arnaud",
+  "expected": {
+   "ticket": "BK430022",
+   "item_code": "BW-JW47",
+   "count": 6,
+   "request": "replace"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-B-22",
+  "business": "B",
+  "email": "Delphine Arnaud again. For BK601167, please swap Sesame ladle (x4). Many thanks.",
+  "expected": {
+   "ticket": "BK601167",
+   "item_code": "BW-SQ62",
+   "count": 4,
+   "request": "replace"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-B-23",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to order again 9 Sesame skillet, from order BK893719. Regards, Delphine Arnaud",
+  "expected": {
+   "ticket": "BK893719",
+   "item_code": "BW-UG83",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-B-24",
+  "business": "B",
+  "email": "Haruto Ishii again. For BK287575, please return cinder teapot (x2). Many thanks.",
+  "expected": {
+   "ticket": "BK287575",
+   "item_code": "BW-CG65",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-B-25",
+  "business": "B",
+  "email": "Paulina Zielinska again. For BK215618, please send back Cinder teapot (xsix). Many thanks.",
+  "expected": {
+   "ticket": "BK215618",
+   "item_code": "BW-CG65",
+   "count": 6,
+   "request": "refund"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-B-26",
+  "business": "B",
+  "email": "Order BK003092 question from Lorcan Byrne - may I reorder the Copper skillet? Quantity: 7.",
+  "expected": {
+   "ticket": "BK003092",
+   "item_code": "BW-YW35",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Lorcan Byrne"
+ },
+ {
+  "id": "f-ts-B-27",
+  "business": "B",
+  "email": "Delphine Arnaud again. For BK495769, please exchange Copper teapot (xtwo). Many thanks.",
+  "expected": {
+   "ticket": "BK495769",
+   "item_code": "BW-JA07",
+   "count": 2,
+   "request": "replace"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-B-28",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to order again 6 Olive graters, from order BK927298. Regards, Kemi Adeyemi",
+  "expected": {
+   "ticket": "BK927298",
+   "item_code": "BW-JW47",
+   "count": 6,
+   "request": "restock"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-B-29",
+  "business": "B",
+  "email": "Order BK962146 question from Paulina Zielinska - may I return the sesame teapot? Quantity: 2.",
+  "expected": {
+   "ticket": "BK962146",
+   "item_code": "BW-ZY91",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-B-30",
+  "business": "B",
+  "email": "Order BK293048 question from Haruto Ishii - may I swap the copper skillet? Quantity: 3.",
+  "expected": {
+   "ticket": "BK293048",
+   "item_code": "BW-YW35",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-B-31",
+  "business": "B",
+  "email": "Order BK405310 question from Lorcan Byrne - may I exchange the Cinder colanders? Quantity: 8.",
+  "expected": {
+   "ticket": "BK405310",
+   "item_code": "BW-JF88",
+   "count": 8,
+   "request": "replace"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Lorcan Byrne"
+ },
+ {
+  "id": "f-ts-B-32",
+  "business": "B",
+  "email": "Order BK007954 question from Siv Rasmussen - may I order again the Marble graters? Quantity: eight.",
+  "expected": {
+   "ticket": "BK007954",
+   "item_code": "BW-VG93",
+   "count": 8,
+   "request": "restock"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-B-33",
+  "business": "B",
+  "email": "Delphine Arnaud again. For BK048303, please send back Copper skillets (x5). Many thanks.",
+  "expected": {
+   "ticket": "BK048303",
+   "item_code": "BW-YW35",
+   "count": 5,
+   "request": "refund"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-B-34",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to send back 1 Olive ladle, from order BK830114. Regards, Haruto Ishii",
+  "expected": {
+   "ticket": "BK830114",
+   "item_code": "BW-SM20",
+   "count": 1,
+   "request": "refund"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-B-35",
+  "business": "B",
+  "email": "Emeka Obi again. For BK277937, please swap pearl skillet (x5). Many thanks.",
+  "expected": {
+   "ticket": "BK277937",
+   "item_code": "BW-VN78",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-B-36",
+  "business": "B",
+  "email": "Emeka Obi again. For BK345095, please reorder pearl colander (xseven). Many thanks.",
+  "expected": {
+   "ticket": "BK345095",
+   "item_code": "BW-DD58",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-B-37",
+  "business": "B",
+  "email": "Order BK017419 question from Aurelio Danti - may I exchange the Marble graters? Quantity: six.",
+  "expected": {
+   "ticket": "BK017419",
+   "item_code": "BW-VG93",
+   "count": 6,
+   "request": "replace"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-38",
+  "business": "B",
+  "email": "Haruto Ishii again. For BK826114, please send back Cinder colander (x9). Many thanks.",
+  "expected": {
+   "ticket": "BK826114",
+   "item_code": "BW-JF88",
+   "count": 9,
+   "request": "refund"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-B-39",
+  "business": "B",
+  "email": "Order BK954317 question from Kemi Adeyemi - may I return the Copper skillet? Quantity: 5.",
+  "expected": {
+   "ticket": "BK954317",
+   "item_code": "BW-YW35",
+   "count": 5,
+   "request": "refund"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-B-40",
+  "business": "B",
+  "email": "Haruto Ishii again. For BK606970, please exchange pearl ladle (x1). Many thanks.",
+  "expected": {
+   "ticket": "BK606970",
+   "item_code": "BW-WR13",
+   "count": 1,
+   "request": "replace"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-B-41",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to send back 3 Sesame colanders, from order BK510408. Regards, Haruto Ishii",
+  "expected": {
+   "ticket": "BK510408",
+   "item_code": "BW-ML52",
+   "count": 3,
+   "request": "refund"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-B-42",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to swap 9 olive whisk, from order BK727559. Regards, Aurelio Danti",
+  "expected": {
+   "ticket": "BK727559",
+   "item_code": "BW-EQ41",
+   "count": 9,
+   "request": "replace"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-43",
+  "business": "B",
+  "email": "Emeka Obi again. For BK218605, please reorder sesame teapot (x8). Many thanks.",
+  "expected": {
+   "ticket": "BK218605",
+   "item_code": "BW-ZY91",
+   "count": 8,
+   "request": "restock"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-B-44",
+  "business": "B",
+  "email": "Aurelio Danti again. For BK174883, please exchange Marble ladles (xtwo). Many thanks.",
+  "expected": {
+   "ticket": "BK174883",
+   "item_code": "BW-JD29",
+   "count": 2,
+   "request": "replace"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-45",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to exchange 5 pearl ladle, from order BK521408. Regards, Haruto Ishii",
+  "expected": {
+   "ticket": "BK521408",
+   "item_code": "BW-WR13",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-B-46",
+  "business": "B",
+  "email": "Order BK615913 question from Siv Rasmussen - may I order again the Cinder teapots? Quantity: 6.",
+  "expected": {
+   "ticket": "BK615913",
+   "item_code": "BW-CG65",
+   "count": 6,
+   "request": "restock"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-B-47",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to send back 2 Olive teapots, from order BK954300. Regards, Emeka Obi",
+  "expected": {
+   "ticket": "BK954300",
+   "item_code": "BW-KE73",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-B-48",
+  "business": "B",
+  "email": "Paulina Zielinska again. For BK127592, please return Pearl ladles (x9). Many thanks.",
+  "expected": {
+   "ticket": "BK127592",
+   "item_code": "BW-WR13",
+   "count": 9,
+   "request": "refund"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-B-49",
+  "business": "B",
+  "email": "Paulina Zielinska again. For BK771840, please reorder Pearl whisk (x7). Many thanks.",
+  "expected": {
+   "ticket": "BK771840",
+   "item_code": "BW-KV72",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-B-50",
+  "business": "B",
+  "email": "Order BK779743 question from Aurelio Danti - may I exchange the Marble skillets? Quantity: five.",
+  "expected": {
+   "ticket": "BK779743",
+   "item_code": "BW-RK29",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-51",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to reorder 2 Pearl colanders, from order BK909785. Regards, Emeka Obi",
+  "expected": {
+   "ticket": "BK909785",
+   "item_code": "BW-DD58",
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-B-52",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to send back one Olive ladle, from order BK680733. Regards, Paulina Zielinska",
+  "expected": {
+   "ticket": "BK680733",
+   "item_code": "BW-SM20",
+   "count": 1,
+   "request": "refund"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-B-53",
+  "business": "B",
+  "email": "Order BK538174 question from Aurelio Danti - may I order again the Pearl grater? Quantity: 4.",
+  "expected": {
+   "ticket": "BK538174",
+   "item_code": "BW-KK36",
+   "count": 4,
+   "request": "restock"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-54",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to exchange 7 Pearl colanders, from order BK624660. Regards, Paulina Zielinska",
+  "expected": {
+   "ticket": "BK624660",
+   "item_code": "BW-DD58",
+   "count": 7,
+   "request": "replace"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-B-55",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to reorder nine cinder teapot, from order BK416189. Regards, Kemi Adeyemi",
+  "expected": {
+   "ticket": "BK416189",
+   "item_code": "BW-CG65",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-B-56",
+  "business": "B",
+  "email": "Order BK621012 question from Aurelio Danti - may I reorder the Sesame teapot? Quantity: seven.",
+  "expected": {
+   "ticket": "BK621012",
+   "item_code": "BW-ZY91",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-57",
+  "business": "B",
+  "email": "Order BK079079 question from Aurelio Danti - may I return the Pearl whisk? Quantity: 2.",
+  "expected": {
+   "ticket": "BK079079",
+   "item_code": "BW-KV72",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-58",
+  "business": "B",
+  "email": "Order BK200192 question from Paulina Zielinska - may I exchange the Sesame colander? Quantity: 9.",
+  "expected": {
+   "ticket": "BK200192",
+   "item_code": "BW-ML52",
+   "count": 9,
+   "request": "replace"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-B-59",
+  "business": "B",
+  "email": "Order BK439702 question from Kemi Adeyemi - may I order again the Marble skillets? Quantity: 3.",
+  "expected": {
+   "ticket": "BK439702",
+   "item_code": "BW-RK29",
+   "count": 3,
+   "request": "restock"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-B-60",
+  "business": "B",
+  "email": "Emeka Obi again. For BK959365, please order again Marble ladle (xone). Many thanks.",
+  "expected": {
+   "ticket": "BK959365",
+   "item_code": "BW-JD29",
+   "count": 1,
+   "request": "restock"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-B-61",
+  "business": "B",
+  "email": "Aurelio Danti again. For BK390031, please send back pearl colander (x8). Many thanks.",
+  "expected": {
+   "ticket": "BK390031",
+   "item_code": "BW-DD58",
+   "count": 8,
+   "request": "refund"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-62",
+  "business": "B",
+  "email": "Order BK638973 question from Siv Rasmussen - may I send back the Copper skillets? Quantity: 6.",
+  "expected": {
+   "ticket": "BK638973",
+   "item_code": "BW-YW35",
+   "count": 6,
+   "request": "refund"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-B-63",
+  "business": "B",
+  "email": "Order BK559015 question from Haruto Ishii - may I exchange the olive teapot? Quantity: 3.",
+  "expected": {
+   "ticket": "BK559015",
+   "item_code": "BW-KE73",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-B-64",
+  "business": "B",
+  "email": "Order BK986857 question from Kemi Adeyemi - may I reorder the Copper whisk? Quantity: three.",
+  "expected": {
+   "ticket": "BK986857",
+   "item_code": "BW-EP14",
+   "count": 3,
+   "request": "restock"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-B-65",
+  "business": "B",
+  "email": "Siv Rasmussen again. For BK263765, please return olive colander (x2). Many thanks.",
+  "expected": {
+   "ticket": "BK263765",
+   "item_code": "BW-JR15",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-B-66",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to swap 4 Olive whisk, from order BK786863. Regards, Siv Rasmussen",
+  "expected": {
+   "ticket": "BK786863",
+   "item_code": "BW-EQ41",
+   "count": 4,
+   "request": "replace"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-B-67",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to swap 2 Olive teapot, from order BK379599. Regards, Emeka Obi",
+  "expected": {
+   "ticket": "BK379599",
+   "item_code": "BW-KE73",
+   "count": 2,
+   "request": "replace"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-B-68",
+  "business": "B",
+  "email": "Order BK194697 question from Delphine Arnaud - may I send back the cinder teapot? Quantity: 7.",
+  "expected": {
+   "ticket": "BK194697",
+   "item_code": "BW-CG65",
+   "count": 7,
+   "request": "refund"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-B-69",
+  "business": "B",
+  "email": "Order BK184145 question from Delphine Arnaud - may I exchange the Cinder colander? Quantity: 5.",
+  "expected": {
+   "ticket": "BK184145",
+   "item_code": "BW-JF88",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-B-70",
+  "business": "B",
+  "email": "Delphine Arnaud again. For BK306981, please order again copper teapot (x2). Many thanks.",
+  "expected": {
+   "ticket": "BK306981",
+   "item_code": "BW-JA07",
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-B-71",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to order again 3 Sesame skillets, from order BK319640. Regards, Haruto Ishii",
+  "expected": {
+   "ticket": "BK319640",
+   "item_code": "BW-UG83",
+   "count": 3,
+   "request": "restock"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-B-72",
+  "business": "B",
+  "email": "Order BK080690 question from Delphine Arnaud - may I return the Pearl ladle? Quantity: 2.",
+  "expected": {
+   "ticket": "BK080690",
+   "item_code": "BW-WR13",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-B-73",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to order again 5 Pearl skillet, from order BK474539. Regards, Delphine Arnaud",
+  "expected": {
+   "ticket": "BK474539",
+   "item_code": "BW-VN78",
+   "count": 5,
+   "request": "restock"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-B-74",
+  "business": "B",
+  "email": "Order BK467353 question from Paulina Zielinska - may I reorder the Marble ladle? Quantity: 2.",
+  "expected": {
+   "ticket": "BK467353",
+   "item_code": "BW-JD29",
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-B-75",
+  "business": "B",
+  "email": "Order BK434191 question from Paulina Zielinska - may I order again the olive grater? Quantity: 9.",
+  "expected": {
+   "ticket": "BK434191",
+   "item_code": "BW-JW47",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-B-76",
+  "business": "B",
+  "email": "Kemi Adeyemi again. For BK422060, please send back marble colander (x2). Many thanks.",
+  "expected": {
+   "ticket": "BK422060",
+   "item_code": "BW-YP71",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-B-77",
+  "business": "B",
+  "email": "Order BK352699 question from Siv Rasmussen - may I exchange the olive teapot? Quantity: seven.",
+  "expected": {
+   "ticket": "BK352699",
+   "item_code": "BW-KE73",
+   "count": 7,
+   "request": "replace"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-B-78",
+  "business": "B",
+  "email": "Paulina Zielinska again. For BK471454, please swap Olive teapot (xthree). Many thanks.",
+  "expected": {
+   "ticket": "BK471454",
+   "item_code": "BW-KE73",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "{name} again. For {order}, please {verb} {product} (x{qty}). Many thanks.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-B-79",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to swap 3 Marble ladles, from order BK966607. Regards, Siv Rasmussen",
+  "expected": {
+   "ticket": "BK966607",
+   "item_code": "BW-JD29",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-B-80",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to return 4 Olive teapots, from order BK917568. Regards, Paulina Zielinska",
+  "expected": {
+   "ticket": "BK917568",
+   "item_code": "BW-KE73",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-B-81",
+  "business": "B",
+  "email": "Order BK624646 question from Kemi Adeyemi - may I reorder the Olive ladles? Quantity: 5.",
+  "expected": {
+   "ticket": "BK624646",
+   "item_code": "BW-SM20",
+   "count": 5,
+   "request": "restock"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-B-82",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to reorder 5 Olive graters, from order BK613477. Regards, Kemi Adeyemi",
+  "expected": {
+   "ticket": "BK613477",
+   "item_code": "BW-JW47",
+   "count": 5,
+   "request": "restock"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-B-83",
+  "business": "B",
+  "email": "Order BK780954 question from Aurelio Danti - may I reorder the Olive whisk? Quantity: 1.",
+  "expected": {
+   "ticket": "BK780954",
+   "item_code": "BW-EQ41",
+   "count": 1,
+   "request": "restock"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-84",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to swap 4 olive whisk, from order BK059819. Regards, Paulina Zielinska",
+  "expected": {
+   "ticket": "BK059819",
+   "item_code": "BW-EQ41",
+   "count": 4,
+   "request": "replace"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-B-85",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to send back five Copper skillet, from order BK357024. Regards, Delphine Arnaud",
+  "expected": {
+   "ticket": "BK357024",
+   "item_code": "BW-YW35",
+   "count": 5,
+   "request": "refund"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Delphine Arnaud"
+ },
+ {
+  "id": "f-ts-B-86",
+  "business": "B",
+  "email": "Order BK695171 question from Emeka Obi - may I return the pearl whisk? Quantity: 4.",
+  "expected": {
+   "ticket": "BK695171",
+   "item_code": "BW-KV72",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-B-87",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to return 6 Sesame skillets, from order BK052481. Regards, Emeka Obi",
+  "expected": {
+   "ticket": "BK052481",
+   "item_code": "BW-UG83",
+   "count": 6,
+   "request": "refund"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-B-88",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to reorder 6 pearl whisk, from order BK536149. Regards, Lorcan Byrne",
+  "expected": {
+   "ticket": "BK536149",
+   "item_code": "BW-KV72",
+   "count": 6,
+   "request": "restock"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Lorcan Byrne"
+ },
+ {
+  "id": "f-ts-B-89",
+  "business": "B",
+  "email": "Order BK412536 question from Haruto Ishii - may I exchange the Cinder teapots? Quantity: four.",
+  "expected": {
+   "ticket": "BK412536",
+   "item_code": "BW-CG65",
+   "count": 4,
+   "request": "replace"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-B-90",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to return 9 Sesame skillet, from order BK858936. Regards, Paulina Zielinska",
+  "expected": {
+   "ticket": "BK858936",
+   "item_code": "BW-UG83",
+   "count": 9,
+   "request": "refund"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-B-91",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to reorder 7 sesame skillet, from order BK480290. Regards, Aurelio Danti",
+  "expected": {
+   "ticket": "BK480290",
+   "item_code": "BW-UG83",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-92",
+  "business": "B",
+  "email": "Order BK382680 question from Siv Rasmussen - may I order again the Sesame ladles? Quantity: 4.",
+  "expected": {
+   "ticket": "BK382680",
+   "item_code": "BW-SQ62",
+   "count": 4,
+   "request": "restock"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Siv Rasmussen"
+ },
+ {
+  "id": "f-ts-B-93",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to order again 8 sesame ladle, from order BK768955. Regards, Haruto Ishii",
+  "expected": {
+   "ticket": "BK768955",
+   "item_code": "BW-SQ62",
+   "count": 8,
+   "request": "restock"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Haruto Ishii"
+ },
+ {
+  "id": "f-ts-B-94",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to return three copper whisk, from order BK302507. Regards, Emeka Obi",
+  "expected": {
+   "ticket": "BK302507",
+   "item_code": "BW-EP14",
+   "count": 3,
+   "request": "refund"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-B-95",
+  "business": "B",
+  "email": "Order BK240321 question from Paulina Zielinska - may I reorder the Marble skillets? Quantity: 8.",
+  "expected": {
+   "ticket": "BK240321",
+   "item_code": "BW-RK29",
+   "count": 8,
+   "request": "restock"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Paulina Zielinska"
+ },
+ {
+  "id": "f-ts-B-96",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to return 8 Marble skillets, from order BK965715. Regards, Kemi Adeyemi",
+  "expected": {
+   "ticket": "BK965715",
+   "item_code": "BW-RK29",
+   "count": 8,
+   "request": "refund"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Kemi Adeyemi"
+ },
+ {
+  "id": "f-ts-B-97",
+  "business": "B",
+  "email": "Order BK705432 question from Emeka Obi - may I exchange the Pearl graters? Quantity: 5.",
+  "expected": {
+   "ticket": "BK705432",
+   "item_code": "BW-KK36",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Emeka Obi"
+ },
+ {
+  "id": "f-ts-B-98",
+  "business": "B",
+  "email": "Order BK851346 question from Aurelio Danti - may I send back the Copper teapots? Quantity: 6.",
+  "expected": {
+   "ticket": "BK851346",
+   "item_code": "BW-JA07",
+   "count": 6,
+   "request": "refund"
+  },
+  "template": "Order {order} question from {name} - may I {verb} the {product}? Quantity: {qty}.",
+  "name": "Aurelio Danti"
+ },
+ {
+  "id": "f-ts-B-99",
+  "business": "B",
+  "email": "To Brightwell Kitchens: I'm hoping to return eight Pearl whisk, from order BK244257. Regards, Aurelio Danti",
+  "expected": {
+   "ticket": "BK244257",
+   "item_code": "BW-KV72",
+   "count": 8,
+   "request": "refund"
+  },
+  "template": "To {biz}: I'm hoping to {verb} {qty} {product}, from order {order}. Regards, {name}",
+  "name": "Aurelio Danti"
+ }
+]
