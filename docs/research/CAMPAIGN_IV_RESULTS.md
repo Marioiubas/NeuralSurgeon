@@ -3,7 +3,7 @@
 This record is updated as workstreams run. Every entry gives a status label, as defined in
 `NEURALSURGEON_MASTER_ROADMAP.md`. **Nothing here is independently accepted.**
 
-Last update: WS3c executed (2026-12-21).
+Last update: WS3d executed (2026-12-21).
 
 ## Executed
 
@@ -15,6 +15,7 @@ Last update: WS3c executed (2026-12-21).
 | WS3 efficiency (A4) | `experiments/campaign4/ws3/eff.py`, 12 arms × 180 items | The 1.5B prompted model (161) and the 0.5B adapted model (157) were not distinguished, p = 0.29. The 0.5B adapter is recommended: 4.5× faster. Every int8 dynamic-quantized arm scored 0/180. | `benchmarks/open_models/campaign4/ws3/` |
 | WS3b int8 follow-up (A6) | `experiments/campaign4/ws3b/eff_b.py`, 14 arms × 180 items | torchao int8 weight-only and per-token W8A8 were not distinguished from fp32 (Q1–Q4). bf16 matched fp32 and was 2.4–3.1× faster. The WS3 int8 failure is specific to `torch.ao`. The A4 rule recommends 1.5B bf16; that outcome depends on the reference arm. | `benchmarks/open_models/campaign4/ws3b/` |
 | WS3c 1.5B adapter and fixed-reference rule (A11) | `experiments/campaign4/ws3c/eff_c.py`: three 1.5B LoRA adapters (WS2 recipe), fp32 and bf16; re-timed 0.5B and 1.5B bf16 arms | The 1.5B adapter scored 164/180 on all seeds; it beats the 0.5B adapter narrowly (7 vs 0, Holm p = 0.047) and is not distinguished from the prompted 1.5B model (3 vs 0). Under a fixed reference (`L-R`), all four candidates are acceptable, and the **0.5B adapter in bf16** is recommended at the 0.80 floor (0.40 s/query); at the 0.90 floor only the **1.5B adapter in bf16** qualifies (0.96 s/query). The project owner set the 0.90 floor, so the 1.5B adapter in bf16 is the configuration of record (not a promotion). | `benchmarks/open_models/campaign4/ws3c/` |
+| WS3d fresh-item check (A12) | `experiments/campaign4/ws3d/eff_d.py`: 600 new items; the configuration of record, its two other seeds, the 1.5B prompt and the 0.5B adapter | **The configuration of record is below the 0.90 floor on fresh items**: 481/600 = 0.80 (Wilson 0.77–0.83). No tested configuration meets 0.90. The 1.5B adapter beats the 0.5B adapter (33 vs 2, Holm p = 7e-8) and is not distinguished from the 1.5B prompt. Exploratory: 100 of the 119 misses are items where retrieval did not return the gold SKU. Reported to the owner; the configuration of record is not changed by an agent. | `benchmarks/open_models/campaign4/ws3d/` |
 | WS4 Recovery Lab (A3) | `experiments/campaign4/ws4/lab.py`, 130 test runs on seeds 0–9 | Surgery recovered lr_spike and dead_layer 10/10 with no recomputation. Clipping failed on input_scale (0/10), where rollback won. The lower loss of surgery than rollback reflects an overfitting baseline, not better recovery. | `benchmarks/open_models/campaign4/ws4/` |
 | WS4b Recovery Lab follow-up (A5) | `experiments/campaign4/ws4b/lab_b.py`, 160 runs on seeds 10–19 | Dead layer: `reinit_dead` recovered 10/10, beating removal alone (Holm p = 0.012). lr_spike: surgery equals removing the fault (8/10); the WS4 claim does not replicate. input_scale: surgery 4/10, while a plain lr cut reached 9/10. Rollback recovered 10/10 everywhere at 105 steps. | `benchmarks/open_models/campaign4/ws4b/` |
 | WS5 gated-memory isolation (A7) | `experiments/campaign4/ws5/gate5.py`: 5 test conditions, τ calibrated on pseudo-tenants | **No gate isolates tenants.** Calibrated τ (W1) and centering (W2) both significantly raised tenant-B unchanged answers (0.29 → 0.42 → 0.71), but none came close to 0.95, and leaks stayed at 16 or more. Only per-tenant routing (V2) isolates: 1.00 unchanged, 0 leaks. | `benchmarks/open_models/campaign4/ws5/` |
@@ -536,6 +537,10 @@ human promotion gate. Caveats for this choice:
   0.86–0.95. Two more misses on this test set would put it below 0.90.
 - The test split has now been used in WS2, WS3, WS3b and WS3c. A confirmation on fresh
   items would be needed before relying on the 0.90 margin.
+- **Update, WS3d (A12): the fresh-item check failed.** On 600 new items the configuration of
+  record scored 481/600 = 0.80 (Wilson 0.77–0.83), below the 0.90 floor, and no tested
+  configuration meets 0.90. The configuration of record is left as the owner set it; how to
+  proceed is the owner's decision. See the WS3d section.
 - All three adapter seeds scored 164, so the choice does not hinge on seed 0.
 
 ### Limitations
@@ -577,6 +582,112 @@ adapter files; the recorded digests identify the adapters evaluated here.
   Nothing was changed.
 - **Waiter interruption.** The process that waited for the run hit the 2-hour background
   limit. The run itself was started detached and completed all 11 arms uninterrupted.
+
+## WS3d — fresh-item check of the 0.90 configuration of record (executed, CPU)
+
+| | |
+|---|---|
+| Status | **executed** (research finding; not a promotion; not independently accepted) |
+| Protocol | `CAMPAIGN_IV_PROTOCOL.md` A12, committed before any WS3d code or data (`2ec09d0`) |
+| Data | `experiments/campaign4/ws3d/data3d.py`, seed 3121: 600 new test items (200 per split), new templates and customer names; businesses, catalogs and training data are WS2's, unchanged. Committed at `17d75b0`, manifest sha256 `b13b2f3d…479bd72`, before any model saw it. |
+| Code | `experiments/campaign4/ws3d/eff_d.py`, `analyze_d.py`, `run_all.sh`, frozen at `1085eb5` |
+| Run | 5 arms in fresh processes, one detached run. No training: the WS3c 1.5B adapters and the WS2 0.5B adapter were digest-verified and reused. |
+| Outputs | `benchmarks/open_models/campaign4/ws3d/` — `analysis.json` (sha256 `567ac6a7…`), `run.log`, `raw/*.json`; full digests in commit `d18adfa` |
+
+### Results (600 fresh items)
+
+| Arm | Correct | Accuracy (Wilson 95%) | Seen / unseen-SKU / unseen-business (of 200) | s/query |
+|---|---|---|---|---|
+| `L-LR-bf16-s0` (configuration of record) | 481 | 0.802 (0.768–0.832) | 176 / 126 / 179 | 1.33 |
+| `L-LR-bf16-s1` | 483 | 0.805 (0.771–0.835) | 176 / 127 / 180 | 1.32 |
+| `L-LR-bf16-s2` | 478 | 0.797 (0.763–0.827) | 176 / 124 / 178 | 1.18 |
+| `L-R-bf16` (1.5B prompt, 2 shots) | 484 | 0.807 (0.773–0.836) | 178 / 129 / 177 | 2.01 |
+| `S-LR-bf16-s0` (0.5B adapter) | 450 | 0.750 (0.714–0.783) | 165 / 117 / 168 | 0.50 |
+
+SKU-field errors (of 600): `L-LR-bf16-s0` 35 another catalog code, 65 not a code;
+`L-R-bf16` 56 and 42; `S-LR-bf16-s0` 32 and 80. No arm put a product name in the code field.
+
+### Confirmatory results (A12)
+
+- **K1 (configuration of record against the 0.90 floor): below the 0.90 floor on fresh
+  items.** 481/600 = 0.802, Wilson 95% 0.768–0.832. The upper bound is below 0.90. Seeds 1
+  and 2 give the same verdict (secondary).
+- **K2** (`L-LR-bf16-s0` vs `L-R-bf16`): 481 vs 484, discordant 4 / 7, Holm p = 0.55. Not
+  distinguished (not equivalence). WS3c's H1 picture holds: the adapter is not shown to help
+  the 1.5B model.
+- **K3** (`L-LR-bf16-s0` vs `S-LR-bf16-s0`): 481 vs 450, discordant 33 / 2, Holm
+  p = 7.3e-8. **The 1.5B adapter is more accurate than the 0.5B adapter.** WS3c's narrow H2
+  (p = 0.047) replicates with a much larger margin.
+
+### Decision re-check (A11 rule at the 0.90 floor, reference `L-R-bf16`)
+
+- `S-LR-bf16-s0` is significantly worse than the reference (6 vs 40, Holm p = 6.2e-7).
+- `L-LR-bf16-s0` is not significantly worse (4 vs 7, Holm p = 0.55), but at 0.80 it is
+  below the floor.
+- **No candidate qualifies. No tested configuration meets the owner's 0.90 floor on fresh
+  items.** The reference itself (0.807) does not either.
+
+**Claims (per A12).**
+- The 0.90 margin seen in WS3c (164/180 = 0.911) **does not hold on fresh items.** The
+  configuration of record scores about 0.80.
+- The configuration of record is **not changed by this result**. A12 reserves that decision
+  for the project owner, and this finding is reported to them.
+- The ranking is stable: 1.5B adapter ≈ 1.5B prompt > 0.5B adapter.
+
+### Exploratory analysis (not registered; computed after seeing the results)
+
+- **Most misses are retrieval misses.** The prompt holds the BM25 top-3 catalog rows. For 100
+  of the 600 fresh items the gold SKU's row is not among them (unseen-SKU 66, seen 20,
+  unseen-business 14). On those 100 items the configuration of record scored 0, the 0.5B
+  adapter 0 and the 1.5B prompt 3. When the gold row was retrieved, the configuration of
+  record scored **481/500 = 0.962**, `L-R-bf16` 481/500 and `S-LR-bf16-s0` 450/500. On the
+  WS2 test split, retrieval found the gold row for 164 of 180 items, the same count as the
+  adapter's score there; item-level overlap was not checked. This suggests that the 0.90
+  floor is mainly blocked by retrieval, not by the model. It is a hypothesis for a
+  registered follow-up, not a confirmed cause.
+- **A template artifact in the registered data.** One new template writes "(x{qty})". When the
+  quantity is rendered as a word this produces strings like "(xeight)"; 59 items are
+  affected. Without those 59 items: `L-LR-bf16-s0` 450/541 = 0.832, `L-R-bf16` 451/541,
+  `S-LR-bf16-s0` 432/541. The conclusion does not change: all are below 0.90.
+- **Unseen SKUs dominate the misses**: 74 of the 200 unseen-SKU items are wrong for the
+  configuration of record. The errors are spread out: no held-out SKU is wrong on all its
+  items, and 3 of 24 have none wrong. An example miss: "Ember compasses" gets HOS-9876 instead
+  of HOS-4054.
+- **Timing** is higher than in WS3c (1.33 vs 0.96 s/query for the adapter, 2.01 vs 1.23 for
+  the prompt). Container noise and/or longer inputs are possible causes; not investigated.
+  The speed order is unchanged.
+
+### Limitations
+
+- One task family, synthetic data, CPU, one shared container, single pass per arm.
+- The fresh templates were written to differ from WS2's. They may be harder than real
+  traffic, or easier; neither set is a sample of real e-mails.
+- The template artifact above is in the registered data and was not fixed, because fixing
+  it after seeing results would change the design.
+
+### Reproduction
+
+```bash
+experiments/campaign4/ws3d/run_all.sh
+```
+
+```bash
+python experiments/campaign4/ws3d/analyze_d.py benchmarks/open_models/campaign4/ws3d/raw benchmarks/open_models/campaign4/ws3d/analysis.json
+```
+
+The run needs the WS3c 1.5B adapters and the WS2 0.5B adapter in their `raw/runs/`
+directories (digest-verified), and takes about 1.5 h on CPU.
+
+### Disclosures
+
+- **Smoke outputs seen before the freeze** (seen WS2 data, 0.5B standing in for 1.5B; no
+  fresh-item output existed): `L-LR` 8/9, `L-R-bf16` 7/9, `S-LR` 7/9. They are committed under
+  `benchmarks/open_models/campaign4/ws3d/smoke/`.
+- **Seen during the run.** Per-arm summary lines were read from the log as arms finished.
+  Nothing was changed.
+- **The template artifact** was noticed only after the results. It is reported, not fixed.
+- The retrieval breakdown above reuses the WS2 retriever unchanged. It was run after the
+  analysis and is not part of A12.
 
 ## WS4 — Forma Recovery Lab, first controlled study (executed, CPU)
 
@@ -1403,7 +1514,7 @@ Measured cost: 2674 s (45 min) on 4 CPU threads, under the A10 estimate of 1–2
 | Item | Status | Blocker |
 |---|---|---|
 | Phase 1 rater validation | infrastructure implemented | **Needs human labellers.** Two independent people per item, an adjudicator, and attestation keys. No agent may write these labels. |
-| WS3 follow-up: confirm the 1.5B bf16 adapter's 0.90 margin on fresh items; calibrated int4/int8 (GPTQ, AWQ), compiled kernels, a non-inferiority margin for the decision rule | proposed | Needs an amendment. The 1.5B adapter and the fixed-reference rule were executed in WS3c (A11). |
+| WS3 follow-up: retrieval recall as the limit on the 0.90 floor (exploratory in WS3d); calibrated int4/int8 (GPTQ, AWQ), compiled kernels, a non-inferiority margin for the decision rule | proposed | Needs an amendment and the owner's decision on the unmet 0.90 floor. The fresh-item check ran in WS3d (A12). |
 | ComputeMesh distributed runs | adapter implemented | No live coordinator available to this session |
 | Integration with other Noetform projects | proposed (`NOETFORM_INTERFACE_NOTES.md`) | Owners of those projects |
 
