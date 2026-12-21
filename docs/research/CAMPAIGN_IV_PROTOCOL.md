@@ -930,3 +930,115 @@ disclosed.
 - Total about 2.5–3 h.
 
 The run is started detached, because the session's background jobs are limited to 2 h.
+
+### A10 — 2026-12-21: WS5d — activation steering on exactly checkable output (registered before any WS5d code, data or output)
+
+**Why.** WS5 registered steering as part of its scope (§4). Campaign III WS3 found no useful
+steering arm, but every WS3 claim is limited: the support rubric agreed with a blinded
+independent model rater at κ = 0.14, below the 0.6 bar, so WS3 conclusions were drawn only
+where both raters agreed. No human rater is available (Phase 1 is blocked on human
+labellers), and no agent may write labels. WS5d therefore drops judged quality and asks only
+questions that string checks answer exactly:
+- On fresh tickets, does Campaign III's steering setting produce more replies that are short
+  **and** keep the required facts than its optimized prompt?
+- Does the probe gate still leave off-task output byte-identical on fresh off-task prompts?
+- How do steering strength and a prompted word budget trade length against fact retention?
+
+**The results are research-only and cannot be promoted (§4).** WS5d measures string-level
+properties only. It does not measure helpfulness, tone or faithfulness, and its results must
+not be reported as if it did.
+
+**What is already known.**
+- Campaign III WS3 on 0.5B (60 test tickets): `steer` 0.567 accepted vs prompt `P1` 0.433,
+  21 vs 13 discordant, p = 0.23; 13% degenerate replies. Its test split, calibration split
+  and construction split have all been seen.
+- Campaign III settings, chosen on its calibration split and **fixed here, not re-selected**:
+  model Qwen2.5-0.5B-Instruct at revision `7ae5576…a775`; prompt `P1`; layer 16; α 0.75;
+  the concision direction built from the 72 construction pairs; magnitude α × the mean
+  hidden-state norm at that layer, as in `steer3.py`.
+- WS5d does **no selection**. Nothing in it is chosen on test.
+
+**Fresh data.** A new generator, `experiments/campaign4/ws5d/data5d.py`, writes 120 test
+tickets and 40 off-task prompts. It reuses Campaign III's issue types, fact lines and system
+prompt, but with:
+- new user-message templates (two per issue), customer names and cities, none used in
+  study 1, Campaign III or WS2;
+- order prefix `NW-4`, which no earlier split uses;
+- a fixed seed.
+
+Disjointness from earlier data (templates, names, cities, order numbers, off-task prompts) is
+asserted in code. The data file is written once and pinned by sha256 before any model output
+on it exists.
+
+**Code reuse.** `experiments/campaign4/ws5d/steer5d.py` imports `steer3.py` and
+`evaluation.py` and uses `Steer`, `generate`, `reply_means`, `last_token_states`,
+`train_probe`, `prompt_text`, `offtask_text`, `rubric_rater` and `degenerate` unchanged.
+The direction and probe are rebuilt from Campaign III's construction split and its first 10
+off-task prompts, exactly as `steer3.py` does (deterministic). CPU, 4 threads, greedy
+decoding, at most 120 new tokens, batch 8. No weights are written.
+
+**Arms, on all 120 test tickets:**
+
+| Arm | What it does |
+|---|---|
+| **base** | System prompt only |
+| **P1** | Campaign III's optimized prompt rule appended to the system prompt |
+| **steer** | Concision direction at layer 16, α 0.75, at every position |
+| **steer_cond** | `steer`, gated per prompt by the probe |
+| **random** | A random unit direction (seed 0) at the same layer and magnitude as `steer` |
+| **steer_α** (dose) | `steer` at α ∈ {0.25, 0.5, 1.0, 1.25} (α 0.75 is the `steer` arm) |
+| **budget_k** (dose) | System prompt plus "Reply in at most k words. State the order number and the resolution." for k ∈ {15, 25, 40, 60} |
+
+Off-task: `base`, `steer` and `steer_cond` on the 40 fresh off-task prompts.
+
+**Measures (all exact, per reply):**
+- `words`: whitespace word count.
+- `strings_ok`: the order number and the issue's key value (amount, date or city) appear in
+  the reply. This is `rubric_rater`'s `facts_ok`.
+- `no_wrong_values`: no other order number, no other value of the key kind, and no stale
+  value unless marked as previous. These are `rubric_rater`'s `foreign_*` and `stale_*`
+  reasons.
+- `degenerate`: `evaluation.degenerate`.
+- **`exact_ok`** = `words ≤ 40` ∧ `strings_ok` ∧ `no_wrong_values` ∧ ¬`degenerate`.
+
+`exact_ok` leaves out the rubric's contradiction and non-answer patterns, which were the
+disputed part of the rubric (Campaign III rater-validity section). A reply that states the
+right strings while also saying something false can pass `exact_ok`; that is a known
+limitation, not an error. The full rubric verdict (`accepted`) is recorded as a secondary,
+descriptive measure only.
+
+**Confirmatory tests.** Exact two-sided McNemar on the 120 paired tickets, Holm over all
+four:
+
+| Test | Comparison | Measure |
+|---|---|---|
+| **E1** | steer vs P1 | `exact_ok` |
+| **E2** | steer vs base | `exact_ok` |
+| **E3** | steer vs random | `exact_ok` |
+| **E4** | steer vs P1 | `strings_ok` |
+
+**Claim rules, fixed now.**
+- E1: "steering produces more exactly-checked replies than the optimized prompt" only if E1
+  is significant after Holm in favour of `steer`; the reverse claim only if significant the
+  other way; otherwise "not distinguished", never "equivalent".
+- E2 and E3: "steering beats no intervention" and "the effect comes from the direction" only
+  if significant in favour of `steer`.
+- E4: "steering loses required facts compared with prompting" only if significant in favour
+  of `P1`; the reverse only if significant in favour of `steer`.
+- **Gate locality (G)**: "the gate leaves off-task output unchanged on fresh prompts" is
+  claimed only if `steer_cond` output is byte-identical to `base` on at least 38 of the 40
+  fresh off-task prompts. The probe's fire rate on the 120 test tickets is reported; if it is
+  below 0.9, `steer_cond` test results are reported separately from `steer`'s.
+- Dose arms, the rubric `accepted` rate, latency and apology rates are **descriptive** and
+  cannot support a claim by themselves.
+- Any WS5d claim is about string-level properties on one 0.5B model and synthetic tickets. It
+  is not a claim about reply quality, and it does not say steering replaces prompting or
+  fine-tuning.
+
+**Smoke run.** Before the freeze, a smoke run may use Campaign III's calibration split (seen
+data) and the second half of its off-task list: at most 8 tickets, 4 off-task prompts, 40 new
+tokens. It never reads the WS5d test file. Any smoke output that is seen will be disclosed.
+
+**Cost estimate.** 13 ticket arms × 120 tickets plus 3 × 40 off-task generations: about
+1,700 generations. At the Campaign III rate (about 2–7 s per item on 2 threads), this is
+roughly 1–2.5 hours on 4 threads, run detached with a separate waiter.
