@@ -1,0 +1,4082 @@
+[
+ {
+  "id": "g-ts-en_syn-A-0",
+  "business": "A",
+  "email": "Marisol Ochoa writing about HO-71365: exchange Glacier direction finders, quantity 3, please.",
+  "expected": {
+   "order": "HO-71365",
+   "sku": "HOS-1144",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "direction finder",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-1",
+  "business": "A",
+  "email": "Anouk Holmgren writing about HO-96214: swap Fjord hurricane light, quantity six, please.",
+  "expected": {
+   "order": "HO-96214",
+   "sku": "HOS-9750",
+   "quantity": 6,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "hurricane light",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-2",
+  "business": "A",
+  "email": "Bao Tran writing about HO-78788: reorder Fjord rope bed, quantity 7, please.",
+  "expected": {
+   "order": "HO-78788",
+   "sku": "HOS-1302",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "rope bed",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-3",
+  "business": "A",
+  "email": "Re: order HO-03667. I need to swap 6 of the Ember hiking bag. Thanks, Marisol Ochoa",
+  "expected": {
+   "order": "HO-03667",
+   "sku": "HOS-5027",
+   "quantity": 6,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "hiking bag",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-4",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Tadeusz Wrona here. I would like to order again Ember camp cookers, 6 in total, order HO-62878.",
+  "expected": {
+   "order": "HO-62878",
+   "sku": "HOS-6808",
+   "quantity": 6,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "camp cooker",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-5",
+  "business": "A",
+  "email": "Aksel Ekdahl writing about HO-87030: return Ember hurricane light, quantity 6, please.",
+  "expected": {
+   "order": "HO-87030",
+   "sku": "HOS-4470",
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "hurricane light",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-6",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Marisol Ochoa here. I would like to send back Glacier hurricane light, 1 in total, order HO-39403.",
+  "expected": {
+   "order": "HO-39403",
+   "sku": "HOS-2693",
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "hurricane light",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-7",
+  "business": "A",
+  "email": "Tadeusz Wrona writing about HO-33646: return Basalt rope beds, quantity 3, please.",
+  "expected": {
+   "order": "HO-33646",
+   "sku": "HOS-4537",
+   "quantity": 3,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "rope bed",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-8",
+  "business": "A",
+  "email": "Re: order HO-44407. I need to reorder 2 of the Polar rope bed. Thanks, Sachiko Moriyama",
+  "expected": {
+   "order": "HO-44407",
+   "sku": "HOS-6096",
+   "quantity": 2,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "rope bed",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-9",
+  "business": "A",
+  "email": "Re: order HO-49393. I need to swap 9 of the Polar daypacks. Thanks, Bao Tran",
+  "expected": {
+   "order": "HO-49393",
+   "sku": "HOS-5920",
+   "quantity": 9,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "daypack",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-10",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Ifeoma Nwosu here. I would like to send back Glacier navigation dials, 5 in total, order HO-40024.",
+  "expected": {
+   "order": "HO-40024",
+   "sku": "HOS-1144",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "navigation dial",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-11",
+  "business": "A",
+  "email": "Marisol Ochoa writing about HO-30950: exchange Lichen bivouacs, quantity three, please.",
+  "expected": {
+   "order": "HO-30950",
+   "sku": "HOS-4426",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "bivouac",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-12",
+  "business": "A",
+  "email": "Aksel Ekdahl writing about HO-42328: reorder Polar navigation dials, quantity 3, please.",
+  "expected": {
+   "order": "HO-42328",
+   "sku": "HOS-3711",
+   "quantity": 3,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "navigation dial",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-13",
+  "business": "A",
+  "email": "Re: order HO-92735. I need to order again 6 of the Polar direction finders. Thanks, Bao Tran",
+  "expected": {
+   "order": "HO-92735",
+   "sku": "HOS-3711",
+   "quantity": 6,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "direction finder",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-14",
+  "business": "A",
+  "email": "Sachiko Moriyama writing about HO-92813: exchange Fjord hiking bag, quantity one, please.",
+  "expected": {
+   "order": "HO-92813",
+   "sku": "HOS-1351",
+   "quantity": 1,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "hiking bag",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-15",
+  "business": "A",
+  "email": "Anouk Holmgren writing about HO-39606: return Polar hiking bags, quantity three, please.",
+  "expected": {
+   "order": "HO-39606",
+   "sku": "HOS-5920",
+   "quantity": 3,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "hiking bag",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-16",
+  "business": "A",
+  "email": "Anouk Holmgren writing about HO-01725: order again Lichen swing bed, quantity seven, please.",
+  "expected": {
+   "order": "HO-01725",
+   "sku": "HOS-2197",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "swing bed",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-17",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Ifeoma Nwosu here. I would like to reorder Glacier gas cookers, 5 in total, order HO-55624.",
+  "expected": {
+   "order": "HO-55624",
+   "sku": "HOS-7099",
+   "quantity": 5,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "gas cooker",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-18",
+  "business": "A",
+  "email": "Re: order HO-08284. I need to order again seven of the Ember hurricane light. Thanks, Aksel Ekdahl",
+  "expected": {
+   "order": "HO-08284",
+   "sku": "HOS-4470",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "hurricane light",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-19",
+  "business": "A",
+  "email": "Ottoline Varga writing about HO-00927: order again Glacier navigation dial, quantity six, please.",
+  "expected": {
+   "order": "HO-00927",
+   "sku": "HOS-1144",
+   "quantity": 6,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "navigation dial",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-20",
+  "business": "A",
+  "email": "Tadeusz Wrona writing about HO-33234: reorder Glacier camping canvas, quantity 9, please.",
+  "expected": {
+   "order": "HO-33234",
+   "sku": "HOS-1895",
+   "quantity": 9,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "camping canvas",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-21",
+  "business": "A",
+  "email": "Bao Tran writing about HO-32147: return Ember hiking bag, quantity two, please.",
+  "expected": {
+   "order": "HO-32147",
+   "sku": "HOS-5027",
+   "quantity": 2,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "hiking bag",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-22",
+  "business": "A",
+  "email": "Tadeusz Wrona writing about HO-97994: order again Fjord gas cooker, quantity 4, please.",
+  "expected": {
+   "order": "HO-97994",
+   "sku": "HOS-5682",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "gas cooker",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-23",
+  "business": "A",
+  "email": "Re: order HO-02504. I need to exchange 6 of the Glacier camp cooker. Thanks, Bao Tran",
+  "expected": {
+   "order": "HO-02504",
+   "sku": "HOS-7099",
+   "quantity": 6,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "camp cooker",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-24",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Anouk Holmgren here. I would like to exchange Lichen swing bed, 9 in total, order HO-44624.",
+  "expected": {
+   "order": "HO-44624",
+   "sku": "HOS-2197",
+   "quantity": 9,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "swing bed",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-25",
+  "business": "A",
+  "email": "Re: order HO-81815. I need to exchange 1 of the Fjord camp cooker. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "order": "HO-81815",
+   "sku": "HOS-5682",
+   "quantity": 1,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "camp cooker",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-26",
+  "business": "A",
+  "email": "Re: order HO-77797. I need to send back 4 of the Fjord daypack. Thanks, Aksel Ekdahl",
+  "expected": {
+   "order": "HO-77797",
+   "sku": "HOS-1351",
+   "quantity": 4,
+   "action": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "daypack",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-27",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Tadeusz Wrona here. I would like to reorder Fjord hiking bags, two in total, order HO-33006.",
+  "expected": {
+   "order": "HO-33006",
+   "sku": "HOS-1351",
+   "quantity": 2,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "hiking bag",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-28",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Marisol Ochoa here. I would like to exchange Lichen gas cookers, 6 in total, order HO-44558.",
+  "expected": {
+   "order": "HO-44558",
+   "sku": "HOS-1179",
+   "quantity": 6,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "gas cooker",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-29",
+  "business": "A",
+  "email": "Marisol Ochoa writing about HO-07176: exchange Ember navigation dial, quantity 6, please.",
+  "expected": {
+   "order": "HO-07176",
+   "sku": "HOS-4054",
+   "quantity": 6,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "navigation dial",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-30",
+  "business": "A",
+  "email": "Anouk Holmgren writing about HO-49724: swap Glacier camp cookers, quantity seven, please.",
+  "expected": {
+   "order": "HO-49724",
+   "sku": "HOS-7099",
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "camp cooker",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-31",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Sachiko Moriyama here. I would like to order again Ember gas cooker, 7 in total, order HO-24785.",
+  "expected": {
+   "order": "HO-24785",
+   "sku": "HOS-6808",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "gas cooker",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-32",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Sachiko Moriyama here. I would like to order again Lichen rope bed, two in total, order HO-42652.",
+  "expected": {
+   "order": "HO-42652",
+   "sku": "HOS-2197",
+   "quantity": 2,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "rope bed",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-33",
+  "business": "A",
+  "email": "Ottoline Varga writing about HO-03394: exchange Lichen swing beds, quantity 4, please.",
+  "expected": {
+   "order": "HO-03394",
+   "sku": "HOS-2197",
+   "quantity": 4,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "swing bed",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-34",
+  "business": "A",
+  "email": "Bao Tran writing about HO-02130: exchange Fjord swing beds, quantity four, please.",
+  "expected": {
+   "order": "HO-02130",
+   "sku": "HOS-1302",
+   "quantity": 4,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "swing bed",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-35",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Ottoline Varga here. I would like to exchange Ember daypack, 8 in total, order HO-55347.",
+  "expected": {
+   "order": "HO-55347",
+   "sku": "HOS-5027",
+   "quantity": 8,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "daypack",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-36",
+  "business": "A",
+  "email": "Ifeoma Nwosu writing about HO-50786: order again Lichen camping canvas, quantity 2, please.",
+  "expected": {
+   "order": "HO-50786",
+   "sku": "HOS-4426",
+   "quantity": 2,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "camping canvas",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-37",
+  "business": "A",
+  "email": "Anouk Holmgren writing about HO-03325: reorder Glacier bivouacs, quantity 5, please.",
+  "expected": {
+   "order": "HO-03325",
+   "sku": "HOS-1895",
+   "quantity": 5,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "bivouac",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-38",
+  "business": "A",
+  "email": "Re: order HO-69528. I need to reorder 4 of the Ember direction finders. Thanks, Ottoline Varga",
+  "expected": {
+   "order": "HO-69528",
+   "sku": "HOS-4054",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "direction finder",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-A-39",
+  "business": "A",
+  "email": "Sachiko Moriyama writing about HO-45194: swap Glacier direction finders, quantity 2, please.",
+  "expected": {
+   "order": "HO-45194",
+   "sku": "HOS-1144",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "direction finder",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-0",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Sachiko Moriyama here. I would like to send back Copper sieves, 8 in total, order BK928853.",
+  "expected": {
+   "ticket": "BK928853",
+   "item_code": "BW-LR27",
+   "count": 8,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "sieve",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-1",
+  "business": "B",
+  "email": "Re: order BK201675. I need to send back 3 of the Cinder infuser pots. Thanks, Tadeusz Wrona",
+  "expected": {
+   "ticket": "BK201675",
+   "item_code": "BW-CG65",
+   "count": 3,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "infuser pot",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-2",
+  "business": "B",
+  "email": "Sachiko Moriyama writing about BK673682: return Sesame sieve, quantity 1, please.",
+  "expected": {
+   "ticket": "BK673682",
+   "item_code": "BW-ML52",
+   "count": 1,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "sieve",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-3",
+  "business": "B",
+  "email": "Re: order BK636803. I need to return three of the Sesame cast-iron pans. Thanks, Bao Tran",
+  "expected": {
+   "ticket": "BK636803",
+   "item_code": "BW-UG83",
+   "count": 3,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "cast-iron pan",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-4",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Marisol Ochoa here. I would like to send back Cinder pasta drainers, four in total, order BK644555.",
+  "expected": {
+   "ticket": "BK644555",
+   "item_code": "BW-JF88",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "pasta drainer",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-5",
+  "business": "B",
+  "email": "Tadeusz Wrona writing about BK962401: exchange Pearl cast-iron pans, quantity 9, please.",
+  "expected": {
+   "ticket": "BK962401",
+   "item_code": "BW-VN78",
+   "count": 9,
+   "request": "replace"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "cast-iron pan",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-6",
+  "business": "B",
+  "email": "Ottoline Varga writing about BK305382: reorder Olive egg whip, quantity 7, please.",
+  "expected": {
+   "ticket": "BK305382",
+   "item_code": "BW-EQ41",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "egg whip",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-7",
+  "business": "B",
+  "email": "Aksel Ekdahl writing about BK380966: reorder Pearl pasta drainer, quantity 1, please.",
+  "expected": {
+   "ticket": "BK380966",
+   "item_code": "BW-DD58",
+   "count": 1,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "pasta drainer",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-8",
+  "business": "B",
+  "email": "Re: order BK787432. I need to order again 9 of the Pearl sauté pan. Thanks, Anouk Holmgren",
+  "expected": {
+   "ticket": "BK787432",
+   "item_code": "BW-VN78",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Anouk Holmgren",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "sauté pan",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-9",
+  "business": "B",
+  "email": "Re: order BK984084. I need to swap 2 of the Pearl vegetable shaver. Thanks, Anouk Holmgren",
+  "expected": {
+   "ticket": "BK984084",
+   "item_code": "BW-KK36",
+   "count": 2,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Anouk Holmgren",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "vegetable shaver",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-10",
+  "business": "B",
+  "email": "Re: order BK864818. I need to swap 7 of the Olive cheese rasps. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ticket": "BK864818",
+   "item_code": "BW-JW47",
+   "count": 7,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "cheese rasp",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-11",
+  "business": "B",
+  "email": "Re: order BK540468. I need to order again 9 of the Copper sieve. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "ticket": "BK540468",
+   "item_code": "BW-LR27",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "sieve",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-12",
+  "business": "B",
+  "email": "Tadeusz Wrona writing about BK853493: swap Cinder infuser pots, quantity 7, please.",
+  "expected": {
+   "ticket": "BK853493",
+   "item_code": "BW-CG65",
+   "count": 7,
+   "request": "replace"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "infuser pot",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-13",
+  "business": "B",
+  "email": "Aksel Ekdahl writing about BK273915: return Copper pasta drainers, quantity 4, please.",
+  "expected": {
+   "ticket": "BK273915",
+   "item_code": "BW-LR27",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "pasta drainer",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-14",
+  "business": "B",
+  "email": "Re: order BK478932. I need to exchange three of the Pearl sieves. Thanks, Ottoline Varga",
+  "expected": {
+   "ticket": "BK478932",
+   "item_code": "BW-DD58",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "sieve",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-15",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Marisol Ochoa here. I would like to order again Marble sauté pan, four in total, order BK161301.",
+  "expected": {
+   "ticket": "BK161301",
+   "item_code": "BW-RK29",
+   "count": 4,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "sauté pan",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-16",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ottoline Varga here. I would like to exchange Copper pasta drainer, nine in total, order BK180714.",
+  "expected": {
+   "ticket": "BK180714",
+   "item_code": "BW-LR27",
+   "count": 9,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "pasta drainer",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-17",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Aksel Ekdahl here. I would like to order again Olive sieves, seven in total, order BK993335.",
+  "expected": {
+   "ticket": "BK993335",
+   "item_code": "BW-JR15",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "sieve",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-18",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Anouk Holmgren here. I would like to reorder Pearl cheese rasp, four in total, order BK237713.",
+  "expected": {
+   "ticket": "BK237713",
+   "item_code": "BW-KK36",
+   "count": 4,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "cheese rasp",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-19",
+  "business": "B",
+  "email": "Re: order BK921561. I need to send back 3 of the Cinder pasta drainers. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "ticket": "BK921561",
+   "item_code": "BW-JF88",
+   "count": 3,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "pasta drainer",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-20",
+  "business": "B",
+  "email": "Re: order BK720688. I need to exchange 4 of the Olive tea brewer. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ticket": "BK720688",
+   "item_code": "BW-KE73",
+   "count": 4,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "tea brewer",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-21",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Anouk Holmgren here. I would like to exchange Marble sauté pan, 2 in total, order BK137101.",
+  "expected": {
+   "ticket": "BK137101",
+   "item_code": "BW-RK29",
+   "count": 2,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "sauté pan",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-22",
+  "business": "B",
+  "email": "Re: order BK058939. I need to reorder 9 of the Marble sauté pans. Thanks, Tadeusz Wrona",
+  "expected": {
+   "ticket": "BK058939",
+   "item_code": "BW-RK29",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "sauté pan",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-23",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Anouk Holmgren here. I would like to order again Marble sieve, 2 in total, order BK709245.",
+  "expected": {
+   "ticket": "BK709245",
+   "item_code": "BW-YP71",
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "sieve",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-24",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ottoline Varga here. I would like to reorder Cinder infuser pots, 4 in total, order BK494707.",
+  "expected": {
+   "ticket": "BK494707",
+   "item_code": "BW-CG65",
+   "count": 4,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "infuser pot",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-25",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Aksel Ekdahl here. I would like to return Sesame sieves, five in total, order BK474487.",
+  "expected": {
+   "ticket": "BK474487",
+   "item_code": "BW-ML52",
+   "count": 5,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "sieve",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-26",
+  "business": "B",
+  "email": "Re: order BK818878. I need to reorder four of the Sesame cast-iron pan. Thanks, Sachiko Moriyama",
+  "expected": {
+   "ticket": "BK818878",
+   "item_code": "BW-UG83",
+   "count": 4,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "cast-iron pan",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-27",
+  "business": "B",
+  "email": "Re: order BK369021. I need to reorder five of the Olive dipper. Thanks, Sachiko Moriyama",
+  "expected": {
+   "ticket": "BK369021",
+   "item_code": "BW-SM20",
+   "count": 5,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "dipper",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-28",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Tadeusz Wrona here. I would like to swap Pearl sieve, 5 in total, order BK926269.",
+  "expected": {
+   "ticket": "BK926269",
+   "item_code": "BW-DD58",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "sieve",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-29",
+  "business": "B",
+  "email": "Ifeoma Nwosu writing about BK506573: send back Olive cheese rasp, quantity 7, please.",
+  "expected": {
+   "ticket": "BK506573",
+   "item_code": "BW-JW47",
+   "count": 7,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "cheese rasp",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-30",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Tadeusz Wrona here. I would like to swap Olive cheese rasps, 5 in total, order BK537709.",
+  "expected": {
+   "ticket": "BK537709",
+   "item_code": "BW-JW47",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "cheese rasp",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-31",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Tadeusz Wrona here. I would like to exchange Sesame infuser pots, 2 in total, order BK751928.",
+  "expected": {
+   "ticket": "BK751928",
+   "item_code": "BW-ZY91",
+   "count": 2,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "infuser pot",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-32",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Tadeusz Wrona here. I would like to swap Pearl wire whips, 2 in total, order BK687080.",
+  "expected": {
+   "ticket": "BK687080",
+   "item_code": "BW-KV72",
+   "count": 2,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "wire whip",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-33",
+  "business": "B",
+  "email": "Re: order BK238121. I need to exchange 1 of the Cinder infuser pot. Thanks, Sachiko Moriyama",
+  "expected": {
+   "ticket": "BK238121",
+   "item_code": "BW-CG65",
+   "count": 1,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "infuser pot",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-34",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ifeoma Nwosu here. I would like to reorder Marble vegetable shavers, 3 in total, order BK810855.",
+  "expected": {
+   "ticket": "BK810855",
+   "item_code": "BW-VG93",
+   "count": 3,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "vegetable shaver",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-35",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Sachiko Moriyama here. I would like to reorder Pearl sauté pans, 3 in total, order BK064385.",
+  "expected": {
+   "ticket": "BK064385",
+   "item_code": "BW-VN78",
+   "count": 3,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "sauté pan",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-36",
+  "business": "B",
+  "email": "Sachiko Moriyama writing about BK730313: return Sesame cast-iron pan, quantity 9, please.",
+  "expected": {
+   "ticket": "BK730313",
+   "item_code": "BW-UG83",
+   "count": 9,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "cast-iron pan",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-37",
+  "business": "B",
+  "email": "Bao Tran writing about BK124868: order again Marble pasta drainer, quantity 9, please.",
+  "expected": {
+   "ticket": "BK124868",
+   "item_code": "BW-YP71",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "pasta drainer",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-38",
+  "business": "B",
+  "email": "Ottoline Varga writing about BK179350: return Olive infuser pots, quantity 5, please.",
+  "expected": {
+   "ticket": "BK179350",
+   "item_code": "BW-KE73",
+   "count": 5,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "infuser pot",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_syn-B-39",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Aksel Ekdahl here. I would like to send back Sesame cast-iron pan, 5 in total, order BK859594.",
+  "expected": {
+   "ticket": "BK859594",
+   "item_code": "BW-UG83",
+   "count": 5,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl",
+  "ptype": "en_syn",
+  "kind": null,
+  "term": "cast-iron pan",
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-el-A-0",
+  "business": "A",
+  "email": "Γεια σας από Halvorsen Outdoor! Είμαι ο/η Sachiko Moriyama και θα ήθελα να επιστρέψω 9 Basalt τσάντες πλάτης από την παραγγελία με αριθμό HO-85784. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "order": "HO-85784",
+   "sku": "HOS-3527",
+   "quantity": 9,
+   "action": "return"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Sachiko Moriyama",
+  "ptype": "el",
+  "kind": null,
+  "term": "τσάντα πλάτης",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-1",
+  "business": "A",
+  "email": "Καλημέρα σας, ονομάζομαι Marisol Ochoa. Σχετικά με την παραγγελία HO-03255, θα ήθελα να παραγγείλω ξανά 4 Fjord φανάρια. Ευχαριστώ πολύ.",
+  "expected": {
+   "order": "HO-03255",
+   "sku": "HOS-9750",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Marisol Ochoa",
+  "ptype": "el",
+  "kind": null,
+  "term": "φανάρι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-2",
+  "business": "A",
+  "email": "Αγαπητή ομάδα, με λένε Bao Tran και έλαβα πρόσφατα την παραγγελία HO-65745. Χρειάζεται να παραγγείλω ξανά τέσσερα Lichen τσάντες πλάτης — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "order": "HO-65745",
+   "sku": "HOS-3628",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Bao Tran",
+  "ptype": "el",
+  "kind": null,
+  "term": "τσάντα πλάτης",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-3",
+  "business": "A",
+  "email": "Καλημέρα σας, ονομάζομαι Marisol Ochoa. Σχετικά με την παραγγελία HO-77969, θα ήθελα να αλλάξω 5 Lichen σκηνές. Ευχαριστώ πολύ.",
+  "expected": {
+   "order": "HO-77969",
+   "sku": "HOS-4426",
+   "quantity": 5,
+   "action": "exchange"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Marisol Ochoa",
+  "ptype": "el",
+  "kind": null,
+  "term": "σκηνή",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-4",
+  "business": "A",
+  "email": "Γεια σας από Halvorsen Outdoor! Είμαι ο/η Sachiko Moriyama και θα ήθελα να επιστρέψω 5 Polar κρεμαστές κούνιες από την παραγγελία με αριθμό HO-02731. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "order": "HO-02731",
+   "sku": "HOS-6096",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Sachiko Moriyama",
+  "ptype": "el",
+  "kind": null,
+  "term": "κρεμαστή κούνια",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-5",
+  "business": "A",
+  "email": "Αγαπητή ομάδα, με λένε Ifeoma Nwosu και έλαβα πρόσφατα την παραγγελία HO-77579. Χρειάζεται να παραγγείλω ξανά 7 Polar τσάντες πλάτης — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "order": "HO-77579",
+   "sku": "HOS-5920",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Ifeoma Nwosu",
+  "ptype": "el",
+  "kind": null,
+  "term": "τσάντα πλάτης",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-6",
+  "business": "A",
+  "email": "Γεια σας από Halvorsen Outdoor! Είμαι ο/η Marisol Ochoa και θα ήθελα να ξαναπαραγγείλω πέντε Fjord γκαζάκια από την παραγγελία με αριθμό HO-46213. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "order": "HO-46213",
+   "sku": "HOS-5682",
+   "quantity": 5,
+   "action": "reorder"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Marisol Ochoa",
+  "ptype": "el",
+  "kind": null,
+  "term": "γκαζάκι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-7",
+  "business": "A",
+  "email": "Αγαπητή ομάδα, με λένε Bao Tran και έλαβα πρόσφατα την παραγγελία HO-21745. Χρειάζεται να στείλω πίσω 5 Glacier σκηνές — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "order": "HO-21745",
+   "sku": "HOS-1895",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Bao Tran",
+  "ptype": "el",
+  "kind": null,
+  "term": "σκηνή",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-8",
+  "business": "A",
+  "email": "Καλημέρα σας, ονομάζομαι Tadeusz Wrona. Σχετικά με την παραγγελία HO-18670, θα ήθελα να αλλάξω 3 Glacier φανάρια. Ευχαριστώ πολύ.",
+  "expected": {
+   "order": "HO-18670",
+   "sku": "HOS-2693",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Tadeusz Wrona",
+  "ptype": "el",
+  "kind": null,
+  "term": "φανάρι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-9",
+  "business": "A",
+  "email": "Γεια σας από Halvorsen Outdoor! Είμαι ο/η Ifeoma Nwosu και θα ήθελα να επιστρέψω έξι Polar τσάντες πλάτης από την παραγγελία με αριθμό HO-69784. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "order": "HO-69784",
+   "sku": "HOS-5920",
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Ifeoma Nwosu",
+  "ptype": "el",
+  "kind": null,
+  "term": "τσάντα πλάτης",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-10",
+  "business": "A",
+  "email": "Αγαπητή ομάδα, με λένε Aksel Ekdahl και έλαβα πρόσφατα την παραγγελία HO-43194. Χρειάζεται να επιστρέψω εννέα Lichen κρεμαστές κούνιες — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "order": "HO-43194",
+   "sku": "HOS-2197",
+   "quantity": 9,
+   "action": "return"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Aksel Ekdahl",
+  "ptype": "el",
+  "kind": null,
+  "term": "κρεμαστή κούνια",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-11",
+  "business": "A",
+  "email": "Καλημέρα σας, ονομάζομαι Sachiko Moriyama. Σχετικά με την παραγγελία HO-64199, θα ήθελα να αλλάξω πέντε Polar μπούσουλες. Ευχαριστώ πολύ.",
+  "expected": {
+   "order": "HO-64199",
+   "sku": "HOS-3711",
+   "quantity": 5,
+   "action": "exchange"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Sachiko Moriyama",
+  "ptype": "el",
+  "kind": null,
+  "term": "μπούσουλα",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-12",
+  "business": "A",
+  "email": "Καλημέρα σας, ονομάζομαι Ottoline Varga. Σχετικά με την παραγγελία HO-38704, θα ήθελα να ξαναπαραγγείλω 4 Polar γκαζάκια. Ευχαριστώ πολύ.",
+  "expected": {
+   "order": "HO-38704",
+   "sku": "HOS-8093",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Ottoline Varga",
+  "ptype": "el",
+  "kind": null,
+  "term": "γκαζάκι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-13",
+  "business": "A",
+  "email": "Γεια σας από Halvorsen Outdoor! Είμαι ο/η Ifeoma Nwosu και θα ήθελα να ανταλλάξω 3 Polar φορητές εστίες από την παραγγελία με αριθμό HO-57247. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "order": "HO-57247",
+   "sku": "HOS-8093",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Ifeoma Nwosu",
+  "ptype": "el",
+  "kind": null,
+  "term": "φορητή εστία",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-14",
+  "business": "A",
+  "email": "Καλημέρα σας, ονομάζομαι Tadeusz Wrona. Σχετικά με την παραγγελία HO-60808, θα ήθελα να ανταλλάξω 9 Basalt σακίδια. Ευχαριστώ πολύ.",
+  "expected": {
+   "order": "HO-60808",
+   "sku": "HOS-3527",
+   "quantity": 9,
+   "action": "exchange"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Tadeusz Wrona",
+  "ptype": "el",
+  "kind": null,
+  "term": "σακίδιο",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-15",
+  "business": "A",
+  "email": "Γεια σας από Halvorsen Outdoor! Είμαι ο/η Sachiko Moriyama και θα ήθελα να αλλάξω δύο Ember κρεμαστές κούνιες από την παραγγελία με αριθμό HO-71548. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "order": "HO-71548",
+   "sku": "HOS-2360",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Sachiko Moriyama",
+  "ptype": "el",
+  "kind": null,
+  "term": "κρεμαστή κούνια",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-16",
+  "business": "A",
+  "email": "Αγαπητή ομάδα, με λένε Anouk Holmgren και έλαβα πρόσφατα την παραγγελία HO-48426. Χρειάζεται να στείλω πίσω 8 Glacier μπούσουλες — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "order": "HO-48426",
+   "sku": "HOS-1144",
+   "quantity": 8,
+   "action": "return"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Anouk Holmgren",
+  "ptype": "el",
+  "kind": null,
+  "term": "μπούσουλα",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-17",
+  "business": "A",
+  "email": "Καλημέρα σας, ονομάζομαι Marisol Ochoa. Σχετικά με την παραγγελία HO-82822, θα ήθελα να παραγγείλω ξανά τέσσερα Basalt κρεμαστές κούνιες. Ευχαριστώ πολύ.",
+  "expected": {
+   "order": "HO-82822",
+   "sku": "HOS-4537",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Marisol Ochoa",
+  "ptype": "el",
+  "kind": null,
+  "term": "κρεμαστή κούνια",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-18",
+  "business": "A",
+  "email": "Γεια σας από Halvorsen Outdoor! Είμαι ο/η Sachiko Moriyama και θα ήθελα να παραγγείλω ξανά έξι Polar κρεμαστές κούνιες από την παραγγελία με αριθμό HO-40598. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "order": "HO-40598",
+   "sku": "HOS-6096",
+   "quantity": 6,
+   "action": "reorder"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Sachiko Moriyama",
+  "ptype": "el",
+  "kind": null,
+  "term": "κρεμαστή κούνια",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-19",
+  "business": "A",
+  "email": "Αγαπητή ομάδα, με λένε Bao Tran και έλαβα πρόσφατα την παραγγελία HO-00340. Χρειάζεται να παραγγείλω ξανά 1 Glacier αντίσκηνο — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "order": "HO-00340",
+   "sku": "HOS-1895",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Bao Tran",
+  "ptype": "el",
+  "kind": null,
+  "term": "αντίσκηνο",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-20",
+  "business": "A",
+  "email": "Αγαπητή ομάδα, με λένε Marisol Ochoa και έλαβα πρόσφατα την παραγγελία HO-32573. Χρειάζεται να ανταλλάξω 3 Lichen φορητές εστίες — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "order": "HO-32573",
+   "sku": "HOS-1179",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Marisol Ochoa",
+  "ptype": "el",
+  "kind": null,
+  "term": "φορητή εστία",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-21",
+  "business": "A",
+  "email": "Αγαπητή ομάδα, με λένε Ifeoma Nwosu και έλαβα πρόσφατα την παραγγελία HO-51729. Χρειάζεται να παραγγείλω ξανά 9 Basalt σακίδια — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "order": "HO-51729",
+   "sku": "HOS-3527",
+   "quantity": 9,
+   "action": "reorder"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Ifeoma Nwosu",
+  "ptype": "el",
+  "kind": null,
+  "term": "σακίδιο",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-22",
+  "business": "A",
+  "email": "Καλημέρα σας, ονομάζομαι Sachiko Moriyama. Σχετικά με την παραγγελία HO-80078, θα ήθελα να ξαναπαραγγείλω 6 Ember φορητές εστίες. Ευχαριστώ πολύ.",
+  "expected": {
+   "order": "HO-80078",
+   "sku": "HOS-6808",
+   "quantity": 6,
+   "action": "reorder"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Sachiko Moriyama",
+  "ptype": "el",
+  "kind": null,
+  "term": "φορητή εστία",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-23",
+  "business": "A",
+  "email": "Καλημέρα σας, ονομάζομαι Ifeoma Nwosu. Σχετικά με την παραγγελία HO-54793, θα ήθελα να παραγγείλω ξανά τρία Fjord λάμπες κάμπινγκ. Ευχαριστώ πολύ.",
+  "expected": {
+   "order": "HO-54793",
+   "sku": "HOS-9750",
+   "quantity": 3,
+   "action": "reorder"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "el",
+  "kind": null,
+  "term": "λάμπα κάμπινγκ",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-24",
+  "business": "A",
+  "email": "Γεια σας από Halvorsen Outdoor! Είμαι ο/η Tadeusz Wrona και θα ήθελα να αλλάξω 5 Polar πυξίδες από την παραγγελία με αριθμό HO-20591. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "order": "HO-20591",
+   "sku": "HOS-3711",
+   "quantity": 5,
+   "action": "exchange"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Tadeusz Wrona",
+  "ptype": "el",
+  "kind": null,
+  "term": "πυξίδα",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-25",
+  "business": "A",
+  "email": "Γεια σας από Halvorsen Outdoor! Είμαι ο/η Anouk Holmgren και θα ήθελα να επιστρέψω πέντε Basalt σακίδια από την παραγγελία με αριθμό HO-46942. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "order": "HO-46942",
+   "sku": "HOS-3527",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Anouk Holmgren",
+  "ptype": "el",
+  "kind": null,
+  "term": "σακίδιο",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-26",
+  "business": "A",
+  "email": "Καλημέρα σας, ονομάζομαι Aksel Ekdahl. Σχετικά με την παραγγελία HO-78599, θα ήθελα να ανταλλάξω 1 Lichen αιώρα. Ευχαριστώ πολύ.",
+  "expected": {
+   "order": "HO-78599",
+   "sku": "HOS-2197",
+   "quantity": 1,
+   "action": "exchange"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Aksel Ekdahl",
+  "ptype": "el",
+  "kind": null,
+  "term": "αιώρα",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-27",
+  "business": "A",
+  "email": "Γεια σας από Halvorsen Outdoor! Είμαι ο/η Aksel Ekdahl και θα ήθελα να επιστρέψω έξι Polar κρεμαστές κούνιες από την παραγγελία με αριθμό HO-55430. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "order": "HO-55430",
+   "sku": "HOS-6096",
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Aksel Ekdahl",
+  "ptype": "el",
+  "kind": null,
+  "term": "κρεμαστή κούνια",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-28",
+  "business": "A",
+  "email": "Γεια σας από Halvorsen Outdoor! Είμαι ο/η Marisol Ochoa και θα ήθελα να επιστρέψω 2 Polar γκαζάκια από την παραγγελία με αριθμό HO-58502. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "order": "HO-58502",
+   "sku": "HOS-8093",
+   "quantity": 2,
+   "action": "return"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Marisol Ochoa",
+  "ptype": "el",
+  "kind": null,
+  "term": "γκαζάκι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-29",
+  "business": "A",
+  "email": "Γεια σας από Halvorsen Outdoor! Είμαι ο/η Anouk Holmgren και θα ήθελα να επιστρέψω οκτώ Fjord λάμπες κάμπινγκ από την παραγγελία με αριθμό HO-05880. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "order": "HO-05880",
+   "sku": "HOS-9750",
+   "quantity": 8,
+   "action": "return"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Anouk Holmgren",
+  "ptype": "el",
+  "kind": null,
+  "term": "λάμπα κάμπινγκ",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-30",
+  "business": "A",
+  "email": "Γεια σας από Halvorsen Outdoor! Είμαι ο/η Bao Tran και θα ήθελα να παραγγείλω ξανά 7 Lichen φορητές εστίες από την παραγγελία με αριθμό HO-13144. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "order": "HO-13144",
+   "sku": "HOS-1179",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Bao Tran",
+  "ptype": "el",
+  "kind": null,
+  "term": "φορητή εστία",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-31",
+  "business": "A",
+  "email": "Γεια σας από Halvorsen Outdoor! Είμαι ο/η Ifeoma Nwosu και θα ήθελα να αλλάξω 3 Fjord γκαζάκια από την παραγγελία με αριθμό HO-39240. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "order": "HO-39240",
+   "sku": "HOS-5682",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Ifeoma Nwosu",
+  "ptype": "el",
+  "kind": null,
+  "term": "γκαζάκι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-32",
+  "business": "A",
+  "email": "Καλημέρα σας, ονομάζομαι Ottoline Varga. Σχετικά με την παραγγελία HO-29329, θα ήθελα να παραγγείλω ξανά 9 Polar αιώρες. Ευχαριστώ πολύ.",
+  "expected": {
+   "order": "HO-29329",
+   "sku": "HOS-6096",
+   "quantity": 9,
+   "action": "reorder"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Ottoline Varga",
+  "ptype": "el",
+  "kind": null,
+  "term": "αιώρα",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-33",
+  "business": "A",
+  "email": "Καλημέρα σας, ονομάζομαι Aksel Ekdahl. Σχετικά με την παραγγελία HO-08753, θα ήθελα να ξαναπαραγγείλω 8 Fjord φορητές εστίες. Ευχαριστώ πολύ.",
+  "expected": {
+   "order": "HO-08753",
+   "sku": "HOS-5682",
+   "quantity": 8,
+   "action": "reorder"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Aksel Ekdahl",
+  "ptype": "el",
+  "kind": null,
+  "term": "φορητή εστία",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-34",
+  "business": "A",
+  "email": "Αγαπητή ομάδα, με λένε Aksel Ekdahl και έλαβα πρόσφατα την παραγγελία HO-69143. Χρειάζεται να παραγγείλω ξανά 5 Polar αιώρες — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "order": "HO-69143",
+   "sku": "HOS-6096",
+   "quantity": 5,
+   "action": "reorder"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Aksel Ekdahl",
+  "ptype": "el",
+  "kind": null,
+  "term": "αιώρα",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-35",
+  "business": "A",
+  "email": "Καλημέρα σας, ονομάζομαι Aksel Ekdahl. Σχετικά με την παραγγελία HO-96545, θα ήθελα να παραγγείλω ξανά 1 Polar αιώρα. Ευχαριστώ πολύ.",
+  "expected": {
+   "order": "HO-96545",
+   "sku": "HOS-6096",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Aksel Ekdahl",
+  "ptype": "el",
+  "kind": null,
+  "term": "αιώρα",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-36",
+  "business": "A",
+  "email": "Γεια σας από Halvorsen Outdoor! Είμαι ο/η Marisol Ochoa και θα ήθελα να ανταλλάξω 6 Glacier γκαζάκια από την παραγγελία με αριθμό HO-52202. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "order": "HO-52202",
+   "sku": "HOS-7099",
+   "quantity": 6,
+   "action": "exchange"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Marisol Ochoa",
+  "ptype": "el",
+  "kind": null,
+  "term": "γκαζάκι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-37",
+  "business": "A",
+  "email": "Αγαπητή ομάδα, με λένε Tadeusz Wrona και έλαβα πρόσφατα την παραγγελία HO-81829. Χρειάζεται να παραγγείλω ξανά 4 Fjord φορητές εστίες — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "order": "HO-81829",
+   "sku": "HOS-5682",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Tadeusz Wrona",
+  "ptype": "el",
+  "kind": null,
+  "term": "φορητή εστία",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-38",
+  "business": "A",
+  "email": "Γεια σας από Halvorsen Outdoor! Είμαι ο/η Ottoline Varga και θα ήθελα να ανταλλάξω 4 Fjord φορητές εστίες από την παραγγελία με αριθμό HO-30067. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "order": "HO-30067",
+   "sku": "HOS-5682",
+   "quantity": 4,
+   "action": "exchange"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Ottoline Varga",
+  "ptype": "el",
+  "kind": null,
+  "term": "φορητή εστία",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-A-39",
+  "business": "A",
+  "email": "Καλημέρα σας, ονομάζομαι Marisol Ochoa. Σχετικά με την παραγγελία HO-81669, θα ήθελα να στείλω πίσω 6 Fjord σακίδια. Ευχαριστώ πολύ.",
+  "expected": {
+   "order": "HO-81669",
+   "sku": "HOS-1351",
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Marisol Ochoa",
+  "ptype": "el",
+  "kind": null,
+  "term": "σακίδιο",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-0",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Marisol Ochoa και θα ήθελα να επιστρέψω πέντε Pearl σύρματα κουζίνας από την παραγγελία με αριθμό BK893144. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK893144",
+   "item_code": "BW-KV72",
+   "count": 5,
+   "request": "refund"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Marisol Ochoa",
+  "ptype": "el",
+  "kind": null,
+  "term": "σύρμα κουζίνας",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-1",
+  "business": "B",
+  "email": "Καλημέρα σας, ονομάζομαι Bao Tran. Σχετικά με την παραγγελία BK020897, θα ήθελα να ξαναπαραγγείλω 4 Copper τηγανάκια. Ευχαριστώ πολύ.",
+  "expected": {
+   "ticket": "BK020897",
+   "item_code": "BW-YW35",
+   "count": 4,
+   "request": "restock"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Bao Tran",
+  "ptype": "el",
+  "kind": null,
+  "term": "τηγανάκι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-2",
+  "business": "B",
+  "email": "Καλημέρα σας, ονομάζομαι Ottoline Varga. Σχετικά με την παραγγελία BK249170, θα ήθελα να ανταλλάξω 6 Copper τρυπητά. Ευχαριστώ πολύ.",
+  "expected": {
+   "ticket": "BK249170",
+   "item_code": "BW-LR27",
+   "count": 6,
+   "request": "replace"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Ottoline Varga",
+  "ptype": "el",
+  "kind": null,
+  "term": "τρυπητό",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-3",
+  "business": "B",
+  "email": "Καλημέρα σας, ονομάζομαι Aksel Ekdahl. Σχετικά με την παραγγελία BK915946, θα ήθελα να στείλω πίσω 6 Olive τριφτήρια. Ευχαριστώ πολύ.",
+  "expected": {
+   "ticket": "BK915946",
+   "item_code": "BW-JW47",
+   "count": 6,
+   "request": "refund"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Aksel Ekdahl",
+  "ptype": "el",
+  "kind": null,
+  "term": "τριφτήρι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-4",
+  "business": "B",
+  "email": "Αγαπητή ομάδα, με λένε Ottoline Varga και έλαβα πρόσφατα την παραγγελία BK250102. Χρειάζεται να επιστρέψω έξι Olive σουρωτήρια — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "ticket": "BK250102",
+   "item_code": "BW-JR15",
+   "count": 6,
+   "request": "refund"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Ottoline Varga",
+  "ptype": "el",
+  "kind": null,
+  "term": "σουρωτήρι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-5",
+  "business": "B",
+  "email": "Καλημέρα σας, ονομάζομαι Tadeusz Wrona. Σχετικά με την παραγγελία BK168790, θα ήθελα να αλλάξω 6 Cinder τσαγιέρες. Ευχαριστώ πολύ.",
+  "expected": {
+   "ticket": "BK168790",
+   "item_code": "BW-CG65",
+   "count": 6,
+   "request": "replace"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Tadeusz Wrona",
+  "ptype": "el",
+  "kind": null,
+  "term": "τσαγιέρα",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-6",
+  "business": "B",
+  "email": "Αγαπητή ομάδα, με λένε Bao Tran και έλαβα πρόσφατα την παραγγελία BK508591. Χρειάζεται να αλλάξω 7 Copper αυγοδάρτες — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "ticket": "BK508591",
+   "item_code": "BW-EP14",
+   "count": 7,
+   "request": "replace"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Bao Tran",
+  "ptype": "el",
+  "kind": null,
+  "term": "αυγοδάρτη",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-7",
+  "business": "B",
+  "email": "Καλημέρα σας, ονομάζομαι Bao Tran. Σχετικά με την παραγγελία BK729534, θα ήθελα να ξαναπαραγγείλω 4 Olive τρυπητά. Ευχαριστώ πολύ.",
+  "expected": {
+   "ticket": "BK729534",
+   "item_code": "BW-JR15",
+   "count": 4,
+   "request": "restock"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Bao Tran",
+  "ptype": "el",
+  "kind": null,
+  "term": "τρυπητό",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-8",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Ottoline Varga και θα ήθελα να επιστρέψω τέσσερα Olive τρίφτες από την παραγγελία με αριθμό BK027246. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK027246",
+   "item_code": "BW-JW47",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Ottoline Varga",
+  "ptype": "el",
+  "kind": null,
+  "term": "τρίφτη",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-9",
+  "business": "B",
+  "email": "Αγαπητή ομάδα, με λένε Aksel Ekdahl και έλαβα πρόσφατα την παραγγελία BK136945. Χρειάζεται να παραγγείλω ξανά 3 Copper τσαγιέρες — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "ticket": "BK136945",
+   "item_code": "BW-JA07",
+   "count": 3,
+   "request": "restock"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Aksel Ekdahl",
+  "ptype": "el",
+  "kind": null,
+  "term": "τσαγιέρα",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-10",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Ottoline Varga και θα ήθελα να στείλω πίσω έξι Sesame κανάτες για τσάι από την παραγγελία με αριθμό BK454512. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK454512",
+   "item_code": "BW-ZY91",
+   "count": 6,
+   "request": "refund"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Ottoline Varga",
+  "ptype": "el",
+  "kind": null,
+  "term": "κανάτα για τσάι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-11",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Ottoline Varga και θα ήθελα να ξαναπαραγγείλω 9 Copper τηγανάκια από την παραγγελία με αριθμό BK458646. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK458646",
+   "item_code": "BW-YW35",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Ottoline Varga",
+  "ptype": "el",
+  "kind": null,
+  "term": "τηγανάκι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-12",
+  "business": "B",
+  "email": "Καλημέρα σας, ονομάζομαι Aksel Ekdahl. Σχετικά με την παραγγελία BK117778, θα ήθελα να ανταλλάξω πέντε Copper τηγανάκια. Ευχαριστώ πολύ.",
+  "expected": {
+   "ticket": "BK117778",
+   "item_code": "BW-YW35",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Aksel Ekdahl",
+  "ptype": "el",
+  "kind": null,
+  "term": "τηγανάκι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-13",
+  "business": "B",
+  "email": "Αγαπητή ομάδα, με λένε Tadeusz Wrona και έλαβα πρόσφατα την παραγγελία BK516818. Χρειάζεται να στείλω πίσω 4 Copper αυγοδάρτες — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "ticket": "BK516818",
+   "item_code": "BW-EP14",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Tadeusz Wrona",
+  "ptype": "el",
+  "kind": null,
+  "term": "αυγοδάρτη",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-14",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Marisol Ochoa και θα ήθελα να στείλω πίσω 1 Olive κανάτα για τσάι από την παραγγελία με αριθμό BK743902. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK743902",
+   "item_code": "BW-KE73",
+   "count": 1,
+   "request": "refund"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Marisol Ochoa",
+  "ptype": "el",
+  "kind": null,
+  "term": "κανάτα για τσάι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-15",
+  "business": "B",
+  "email": "Αγαπητή ομάδα, με λένε Anouk Holmgren και έλαβα πρόσφατα την παραγγελία BK490299. Χρειάζεται να ανταλλάξω 4 Cinder τρυπητά — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "ticket": "BK490299",
+   "item_code": "BW-JF88",
+   "count": 4,
+   "request": "replace"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Anouk Holmgren",
+  "ptype": "el",
+  "kind": null,
+  "term": "τρυπητό",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-16",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Tadeusz Wrona και θα ήθελα να ανταλλάξω 6 Copper σύρματα κουζίνας από την παραγγελία με αριθμό BK221523. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK221523",
+   "item_code": "BW-EP14",
+   "count": 6,
+   "request": "replace"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Tadeusz Wrona",
+  "ptype": "el",
+  "kind": null,
+  "term": "σύρμα κουζίνας",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-17",
+  "business": "B",
+  "email": "Αγαπητή ομάδα, με λένε Sachiko Moriyama και έλαβα πρόσφατα την παραγγελία BK477638. Χρειάζεται να ανταλλάξω δύο Copper αυγοδάρτες — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "ticket": "BK477638",
+   "item_code": "BW-EP14",
+   "count": 2,
+   "request": "replace"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Sachiko Moriyama",
+  "ptype": "el",
+  "kind": null,
+  "term": "αυγοδάρτη",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-18",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Ifeoma Nwosu και θα ήθελα να επιστρέψω τρία Pearl αυγοδάρτες από την παραγγελία με αριθμό BK113117. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK113117",
+   "item_code": "BW-KV72",
+   "count": 3,
+   "request": "refund"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Ifeoma Nwosu",
+  "ptype": "el",
+  "kind": null,
+  "term": "αυγοδάρτη",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-19",
+  "business": "B",
+  "email": "Καλημέρα σας, ονομάζομαι Ottoline Varga. Σχετικά με την παραγγελία BK399964, θα ήθελα να στείλω πίσω 5 Pearl χουλιάρες. Ευχαριστώ πολύ.",
+  "expected": {
+   "ticket": "BK399964",
+   "item_code": "BW-WR13",
+   "count": 5,
+   "request": "refund"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Ottoline Varga",
+  "ptype": "el",
+  "kind": null,
+  "term": "χουλιάρα",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-20",
+  "business": "B",
+  "email": "Αγαπητή ομάδα, με λένε Anouk Holmgren και έλαβα πρόσφατα την παραγγελία BK587616. Χρειάζεται να ανταλλάξω πέντε Olive κουτάλες — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "ticket": "BK587616",
+   "item_code": "BW-SM20",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Anouk Holmgren",
+  "ptype": "el",
+  "kind": null,
+  "term": "κουτάλα",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-21",
+  "business": "B",
+  "email": "Αγαπητή ομάδα, με λένε Ottoline Varga και έλαβα πρόσφατα την παραγγελία BK948410. Χρειάζεται να αλλάξω δύο Olive σύρματα κουζίνας — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "ticket": "BK948410",
+   "item_code": "BW-EQ41",
+   "count": 2,
+   "request": "replace"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Ottoline Varga",
+  "ptype": "el",
+  "kind": null,
+  "term": "σύρμα κουζίνας",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-22",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Ifeoma Nwosu και θα ήθελα να στείλω πίσω δύο Sesame χουλιάρες από την παραγγελία με αριθμό BK186254. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK186254",
+   "item_code": "BW-SQ62",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Ifeoma Nwosu",
+  "ptype": "el",
+  "kind": null,
+  "term": "χουλιάρα",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-23",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Sachiko Moriyama και θα ήθελα να ξαναπαραγγείλω 6 Sesame κανάτες για τσάι από την παραγγελία με αριθμό BK078290. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK078290",
+   "item_code": "BW-ZY91",
+   "count": 6,
+   "request": "restock"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Sachiko Moriyama",
+  "ptype": "el",
+  "kind": null,
+  "term": "κανάτα για τσάι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-24",
+  "business": "B",
+  "email": "Καλημέρα σας, ονομάζομαι Marisol Ochoa. Σχετικά με την παραγγελία BK657252, θα ήθελα να αλλάξω 6 Sesame χουλιάρες. Ευχαριστώ πολύ.",
+  "expected": {
+   "ticket": "BK657252",
+   "item_code": "BW-SQ62",
+   "count": 6,
+   "request": "replace"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Marisol Ochoa",
+  "ptype": "el",
+  "kind": null,
+  "term": "χουλιάρα",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-25",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Sachiko Moriyama και θα ήθελα να αλλάξω δύο Sesame τρυπητά από την παραγγελία με αριθμό BK798163. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK798163",
+   "item_code": "BW-ML52",
+   "count": 2,
+   "request": "replace"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Sachiko Moriyama",
+  "ptype": "el",
+  "kind": null,
+  "term": "τρυπητό",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-26",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Ottoline Varga και θα ήθελα να επιστρέψω ένα Cinder τσαγιέρα από την παραγγελία με αριθμό BK746154. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK746154",
+   "item_code": "BW-CG65",
+   "count": 1,
+   "request": "refund"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Ottoline Varga",
+  "ptype": "el",
+  "kind": null,
+  "term": "τσαγιέρα",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-27",
+  "business": "B",
+  "email": "Αγαπητή ομάδα, με λένε Ifeoma Nwosu και έλαβα πρόσφατα την παραγγελία BK673749. Χρειάζεται να ξαναπαραγγείλω επτά Olive τρυπητά — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "ticket": "BK673749",
+   "item_code": "BW-JR15",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Ifeoma Nwosu",
+  "ptype": "el",
+  "kind": null,
+  "term": "τρυπητό",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-28",
+  "business": "B",
+  "email": "Καλημέρα σας, ονομάζομαι Bao Tran. Σχετικά με την παραγγελία BK908891, θα ήθελα να στείλω πίσω 3 Sesame τηγάνια. Ευχαριστώ πολύ.",
+  "expected": {
+   "ticket": "BK908891",
+   "item_code": "BW-UG83",
+   "count": 3,
+   "request": "refund"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Bao Tran",
+  "ptype": "el",
+  "kind": null,
+  "term": "τηγάνι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-29",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Tadeusz Wrona και θα ήθελα να αλλάξω 8 Olive τρυπητά από την παραγγελία με αριθμό BK749275. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK749275",
+   "item_code": "BW-JR15",
+   "count": 8,
+   "request": "replace"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Tadeusz Wrona",
+  "ptype": "el",
+  "kind": null,
+  "term": "τρυπητό",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-30",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Tadeusz Wrona και θα ήθελα να ξαναπαραγγείλω τρία Marble τρίφτες από την παραγγελία με αριθμό BK543402. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK543402",
+   "item_code": "BW-VG93",
+   "count": 3,
+   "request": "restock"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Tadeusz Wrona",
+  "ptype": "el",
+  "kind": null,
+  "term": "τρίφτη",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-31",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Sachiko Moriyama και θα ήθελα να ξαναπαραγγείλω ένα Sesame τηγανάκι από την παραγγελία με αριθμό BK127362. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK127362",
+   "item_code": "BW-UG83",
+   "count": 1,
+   "request": "restock"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Sachiko Moriyama",
+  "ptype": "el",
+  "kind": null,
+  "term": "τηγανάκι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-32",
+  "business": "B",
+  "email": "Καλημέρα σας, ονομάζομαι Bao Tran. Σχετικά με την παραγγελία BK966205, θα ήθελα να αλλάξω 4 Cinder σουρωτήρια. Ευχαριστώ πολύ.",
+  "expected": {
+   "ticket": "BK966205",
+   "item_code": "BW-JF88",
+   "count": 4,
+   "request": "replace"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Bao Tran",
+  "ptype": "el",
+  "kind": null,
+  "term": "σουρωτήρι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-33",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Ifeoma Nwosu και θα ήθελα να ξαναπαραγγείλω έξι Sesame κανάτες για τσάι από την παραγγελία με αριθμό BK996024. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK996024",
+   "item_code": "BW-ZY91",
+   "count": 6,
+   "request": "restock"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Ifeoma Nwosu",
+  "ptype": "el",
+  "kind": null,
+  "term": "κανάτα για τσάι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-34",
+  "business": "B",
+  "email": "Αγαπητή ομάδα, με λένε Sachiko Moriyama και έλαβα πρόσφατα την παραγγελία BK970636. Χρειάζεται να ανταλλάξω εννέα Olive τσαγιέρες — μπορείτε να με βοηθήσετε;",
+  "expected": {
+   "ticket": "BK970636",
+   "item_code": "BW-KE73",
+   "count": 9,
+   "request": "replace"
+  },
+  "template": "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;",
+  "name": "Sachiko Moriyama",
+  "ptype": "el",
+  "kind": null,
+  "term": "τσαγιέρα",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-35",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Marisol Ochoa και θα ήθελα να επιστρέψω δύο Pearl τηγάνια από την παραγγελία με αριθμό BK660830. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK660830",
+   "item_code": "BW-VN78",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Marisol Ochoa",
+  "ptype": "el",
+  "kind": null,
+  "term": "τηγάνι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-36",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Sachiko Moriyama και θα ήθελα να παραγγείλω ξανά 2 Copper τρυπητά από την παραγγελία με αριθμό BK310947. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK310947",
+   "item_code": "BW-LR27",
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Sachiko Moriyama",
+  "ptype": "el",
+  "kind": null,
+  "term": "τρυπητό",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-37",
+  "business": "B",
+  "email": "Καλημέρα σας, ονομάζομαι Aksel Ekdahl. Σχετικά με την παραγγελία BK558096, θα ήθελα να στείλω πίσω 4 Olive τριφτήρια. Ευχαριστώ πολύ.",
+  "expected": {
+   "ticket": "BK558096",
+   "item_code": "BW-JW47",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "name": "Aksel Ekdahl",
+  "ptype": "el",
+  "kind": null,
+  "term": "τριφτήρι",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-38",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Marisol Ochoa και θα ήθελα να ξαναπαραγγείλω τρία Pearl αυγοδάρτες από την παραγγελία με αριθμό BK741365. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK741365",
+   "item_code": "BW-KV72",
+   "count": 3,
+   "request": "restock"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Marisol Ochoa",
+  "ptype": "el",
+  "kind": null,
+  "term": "αυγοδάρτη",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-el-B-39",
+  "business": "B",
+  "email": "Γεια σας από Brightwell Kitchens! Είμαι ο/η Sachiko Moriyama και θα ήθελα να στείλω πίσω 1 Copper σύρμα κουζίνας από την παραγγελία με αριθμό BK040377. Πώς μπορούμε να προχωρήσουμε;",
+  "expected": {
+   "ticket": "BK040377",
+   "item_code": "BW-EP14",
+   "count": 1,
+   "request": "refund"
+  },
+  "template": "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "name": "Sachiko Moriyama",
+  "ptype": "el",
+  "kind": null,
+  "term": "σύρμα κουζίνας",
+  "lang": "el"
+ },
+ {
+  "id": "g-ts-en_noise-A-0",
+  "business": "A",
+  "email": "Anouk Holmgren writing about HO-30196: swap POLAR COMPASSES!!, quantity seven, please.",
+  "expected": {
+   "order": "HO-30196",
+   "sku": "HOS-3711",
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "en_noise",
+  "kind": "format:caps",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-1",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Bao Tran here. I would like to order again basalt hamomck, 8 in total, order HO-45936.",
+  "expected": {
+   "order": "HO-45936",
+   "sku": "HOS-4537",
+   "quantity": 8,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Bao Tran",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-2",
+  "business": "A",
+  "email": "Re: order HO-24642. I need to send back 8 of the LICHEN LANTERN!!. Thanks, Bao Tran",
+  "expected": {
+   "order": "HO-24642",
+   "sku": "HOS-8591",
+   "quantity": 8,
+   "action": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "en_noise",
+  "kind": "format:caps",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-3",
+  "business": "A",
+  "email": "Aksel Ekdahl writing about HO-13282: reorder hammocks from the Fjord range, quantity 7, please.",
+  "expected": {
+   "order": "HO-13282",
+   "sku": "HOS-1302",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl",
+  "ptype": "en_noise",
+  "kind": "format:order",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-4",
+  "business": "A",
+  "email": "Re: order HO-34518. I need to exchange four of the Polar seove. Thanks, Marisol Ochoa",
+  "expected": {
+   "order": "HO-34518",
+   "sku": "HOS-8093",
+   "quantity": 4,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-5",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Ifeoma Nwosu here. I would like to send back Ember lanterns', 3 in total, order HO-20689.",
+  "expected": {
+   "order": "HO-20689",
+   "sku": "HOS-4470",
+   "quantity": 3,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "en_noise",
+  "kind": "format:possessive",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-6",
+  "business": "A",
+  "email": "Anouk Holmgren writing about HO-57929: return Lichen lancern, quantity 7, please.",
+  "expected": {
+   "order": "HO-57929",
+   "sku": "HOS-8591",
+   "quantity": 7,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-7",
+  "business": "A",
+  "email": "Re: order HO-01306. I need to swap 1 of the BASALT BACKPACK!!. Thanks, Bao Tran",
+  "expected": {
+   "order": "HO-01306",
+   "sku": "HOS-3527",
+   "quantity": 1,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "en_noise",
+  "kind": "format:caps",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-8",
+  "business": "A",
+  "email": "Re: order HO-49649. I need to swap 4 of the Fjord stvoe. Thanks, Bao Tran",
+  "expected": {
+   "order": "HO-49649",
+   "sku": "HOS-5682",
+   "quantity": 4,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-9",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Bao Tran here. I would like to order again Ember sotve, 1 in total, order HO-56612.",
+  "expected": {
+   "order": "HO-56612",
+   "sku": "HOS-6808",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Bao Tran",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-10",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Tadeusz Wrona here. I would like to order again Emer backpack, 4 in total, order HO-08377.",
+  "expected": {
+   "order": "HO-08377",
+   "sku": "HOS-5027",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_noise",
+  "kind": "typo_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-11",
+  "business": "A",
+  "email": "Ifeoma Nwosu writing about HO-62580: exchange ember hameock, quantity two, please.",
+  "expected": {
+   "order": "HO-62580",
+   "sku": "HOS-2360",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-12",
+  "business": "A",
+  "email": "Bao Tran writing about HO-69788: exchange lirhen hammock, quantity 7, please.",
+  "expected": {
+   "order": "HO-69788",
+   "sku": "HOS-2197",
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran",
+  "ptype": "en_noise",
+  "kind": "typo_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-13",
+  "business": "A",
+  "email": "Re: order HO-68051. I need to swap 4 of the ember hammok. Thanks, Anouk Holmgren",
+  "expected": {
+   "order": "HO-68051",
+   "sku": "HOS-2360",
+   "quantity": 4,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Anouk Holmgren",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-14",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Ifeoma Nwosu here. I would like to send back Eber lanterns, 5 in total, order HO-34844.",
+  "expected": {
+   "order": "HO-34844",
+   "sku": "HOS-4470",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "en_noise",
+  "kind": "typo_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-15",
+  "business": "A",
+  "email": "Re: order HO-34658. I need to exchange six of the ember lantebn. Thanks, Sachiko Moriyama",
+  "expected": {
+   "order": "HO-34658",
+   "sku": "HOS-4470",
+   "quantity": 6,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-16",
+  "business": "A",
+  "email": "Marisol Ochoa writing about HO-91387: exchange Glacier compases, quantity 9, please.",
+  "expected": {
+   "order": "HO-91387",
+   "sku": "HOS-1144",
+   "quantity": 9,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-17",
+  "business": "A",
+  "email": "Marisol Ochoa writing about HO-42355: exchange ember backsack, quantity 3, please.",
+  "expected": {
+   "order": "HO-42355",
+   "sku": "HOS-5027",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-18",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Marisol Ochoa here. I would like to exchange emier hammock, 2 in total, order HO-42276.",
+  "expected": {
+   "order": "HO-42276",
+   "sku": "HOS-2360",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "en_noise",
+  "kind": "typo_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-A-19",
+  "business": "A",
+  "email": "Re: order HO-21871. I need to return five of the Polar hmmock. Thanks, Marisol Ochoa",
+  "expected": {
+   "order": "HO-21871",
+   "sku": "HOS-6096",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-0",
+  "business": "B",
+  "email": "Re: order BK825988. I need to order again 7 of the Cinder tapot. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "ticket": "BK825988",
+   "item_code": "BW-CG65",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-1",
+  "business": "B",
+  "email": "Re: order BK035016. I need to swap three of the Olvie colander. Thanks, Tadeusz Wrona",
+  "expected": {
+   "ticket": "BK035016",
+   "item_code": "BW-JR15",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_noise",
+  "kind": "typo_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-2",
+  "business": "B",
+  "email": "Bao Tran writing about BK624297: reorder olve whisk, quantity six, please.",
+  "expected": {
+   "ticket": "BK624297",
+   "item_code": "BW-EQ41",
+   "count": 6,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran",
+  "ptype": "en_noise",
+  "kind": "typo_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-3",
+  "business": "B",
+  "email": "Tadeusz Wrona writing about BK903137: reorder graters from the Olive range, quantity two, please.",
+  "expected": {
+   "ticket": "BK903137",
+   "item_code": "BW-JW47",
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_noise",
+  "kind": "format:order",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-4",
+  "business": "B",
+  "email": "Re: order BK701750. I need to send back 3 of the Osive colander. Thanks, Tadeusz Wrona",
+  "expected": {
+   "ticket": "BK701750",
+   "item_code": "BW-JR15",
+   "count": 3,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_noise",
+  "kind": "typo_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-5",
+  "business": "B",
+  "email": "Re: order BK622604. I need to send back two of the OliveLadles. Thanks, Marisol Ochoa",
+  "expected": {
+   "ticket": "BK622604",
+   "item_code": "BW-SM20",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "en_noise",
+  "kind": "format:joined",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-6",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Aksel Ekdahl here. I would like to return marlbe ladle, 1 in total, order BK299834.",
+  "expected": {
+   "ticket": "BK299834",
+   "item_code": "BW-JD29",
+   "count": 1,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl",
+  "ptype": "en_noise",
+  "kind": "typo_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-7",
+  "business": "B",
+  "email": "Tadeusz Wrona writing about BK130071: swap OLIVE TEAPOT!!, quantity 4, please.",
+  "expected": {
+   "ticket": "BK130071",
+   "item_code": "BW-KE73",
+   "count": 4,
+   "request": "replace"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_noise",
+  "kind": "format:caps",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-8",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ottoline Varga here. I would like to return peyrl whisk, 8 in total, order BK210285.",
+  "expected": {
+   "ticket": "BK210285",
+   "item_code": "BW-KV72",
+   "count": 8,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga",
+  "ptype": "en_noise",
+  "kind": "typo_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-9",
+  "business": "B",
+  "email": "Re: order BK185815. I need to swap 5 of the SESAME COLANDERS!!. Thanks, Bao Tran",
+  "expected": {
+   "ticket": "BK185815",
+   "item_code": "BW-ML52",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "en_noise",
+  "kind": "format:caps",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-10",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Marisol Ochoa here. I would like to send back Ssame colanders, 2 in total, order BK938997.",
+  "expected": {
+   "ticket": "BK938997",
+   "item_code": "BW-ML52",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "en_noise",
+  "kind": "typo_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-11",
+  "business": "B",
+  "email": "Marisol Ochoa writing about BK414509: exchange ladles from the Sesame range, quantity five, please.",
+  "expected": {
+   "ticket": "BK414509",
+   "item_code": "BW-SQ62",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa",
+  "ptype": "en_noise",
+  "kind": "format:order",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-12",
+  "business": "B",
+  "email": "Tadeusz Wrona writing about BK338455: exchange MARBLE GRATERS!!, quantity 9, please.",
+  "expected": {
+   "ticket": "BK338455",
+   "item_code": "BW-VG93",
+   "count": 9,
+   "request": "replace"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "en_noise",
+  "kind": "format:caps",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-13",
+  "business": "B",
+  "email": "Ottoline Varga writing about BK168506: order again Sesame colandzrs, quantity nine, please.",
+  "expected": {
+   "ticket": "BK168506",
+   "item_code": "BW-ML52",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-14",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Anouk Holmgren here. I would like to order again oilve ladle, 3 in total, order BK801834.",
+  "expected": {
+   "ticket": "BK801834",
+   "item_code": "BW-SM20",
+   "count": 3,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "en_noise",
+  "kind": "typo_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-15",
+  "business": "B",
+  "email": "Marisol Ochoa writing about BK216554: swap Pearl ldales, quantity 3, please.",
+  "expected": {
+   "ticket": "BK216554",
+   "item_code": "BW-WR13",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-16",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Aksel Ekdahl here. I would like to order again sssame colander, 1 in total, order BK843717.",
+  "expected": {
+   "ticket": "BK843717",
+   "item_code": "BW-ML52",
+   "count": 1,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl",
+  "ptype": "en_noise",
+  "kind": "typo_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-17",
+  "business": "B",
+  "email": "Re: order BK472455. I need to return 1 of the marble grtaer. Thanks, Anouk Holmgren",
+  "expected": {
+   "ticket": "BK472455",
+   "item_code": "BW-VG93",
+   "count": 1,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Anouk Holmgren",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-18",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Anouk Holmgren here. I would like to return Pearl skllet, one in total, order BK757535.",
+  "expected": {
+   "ticket": "BK757535",
+   "item_code": "BW-VN78",
+   "count": 1,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-en_noise-B-19",
+  "business": "B",
+  "email": "Re: order BK124632. I need to send back five of the Olive colarder. Thanks, Bao Tran",
+  "expected": {
+   "ticket": "BK124632",
+   "item_code": "BW-JR15",
+   "count": 5,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "en_noise",
+  "kind": "typo_noun",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-0",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Sachiko Moriyama here. I would like to swap backpacks, 9 in total, order HO-75676.",
+  "expected": {
+   "order": "HO-75676",
+   "sku": null,
+   "quantity": 9,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama",
+  "ptype": "ambiguous",
+  "kind": "noun_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-1",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Anouk Holmgren here. I would like to reorder Fjord items, 7 in total, order HO-15723.",
+  "expected": {
+   "order": "HO-15723",
+   "sku": null,
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "ambiguous",
+  "kind": "family_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-2",
+  "business": "A",
+  "email": "Re: order HO-66820. I need to order again 8 of the Glacier or Basalt tents. Thanks, Marisol Ochoa",
+  "expected": {
+   "order": "HO-66820",
+   "sku": null,
+   "quantity": 8,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "ambiguous",
+  "kind": "two_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-3",
+  "business": "A",
+  "email": "Ottoline Varga writing about HO-54037: return backpacks, quantity 2, please.",
+  "expected": {
+   "order": "HO-54037",
+   "sku": null,
+   "quantity": 2,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga",
+  "ptype": "ambiguous",
+  "kind": "noun_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-4",
+  "business": "A",
+  "email": "Anouk Holmgren writing about HO-32751: return Polar items, quantity 8, please.",
+  "expected": {
+   "order": "HO-32751",
+   "sku": null,
+   "quantity": 8,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "ambiguous",
+  "kind": "family_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-5",
+  "business": "A",
+  "email": "Re: order HO-17695. I need to order again 9 of the Ember or Lichen lanterns. Thanks, Bao Tran",
+  "expected": {
+   "order": "HO-17695",
+   "sku": null,
+   "quantity": 9,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "ambiguous",
+  "kind": "two_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-6",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Tadeusz Wrona here. I would like to reorder stoves, 3 in total, order HO-91147.",
+  "expected": {
+   "order": "HO-91147",
+   "sku": null,
+   "quantity": 3,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "ambiguous",
+  "kind": "noun_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-7",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Marisol Ochoa here. I would like to return Basalt items, 5 in total, order HO-79897.",
+  "expected": {
+   "order": "HO-79897",
+   "sku": null,
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "ambiguous",
+  "kind": "family_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-8",
+  "business": "A",
+  "email": "Re: order HO-68306. I need to swap 8 of the Ember or Basalt lanterns. Thanks, Tadeusz Wrona",
+  "expected": {
+   "order": "HO-68306",
+   "sku": null,
+   "quantity": 8,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona",
+  "ptype": "ambiguous",
+  "kind": "two_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-9",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Tadeusz Wrona here. I would like to swap backpacks, 2 in total, order HO-89800.",
+  "expected": {
+   "order": "HO-89800",
+   "sku": null,
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "ambiguous",
+  "kind": "noun_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-10",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Ottoline Varga here. I would like to reorder Lichen items, 2 in total, order HO-58631.",
+  "expected": {
+   "order": "HO-58631",
+   "sku": null,
+   "quantity": 2,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga",
+  "ptype": "ambiguous",
+  "kind": "family_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-11",
+  "business": "A",
+  "email": "Tadeusz Wrona writing about HO-68014: return Lichen or Glacier lanterns, quantity 6, please.",
+  "expected": {
+   "order": "HO-68014",
+   "sku": null,
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "ambiguous",
+  "kind": "two_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-12",
+  "business": "A",
+  "email": "Sachiko Moriyama writing about HO-40059: exchange hammocks, quantity 2, please.",
+  "expected": {
+   "order": "HO-40059",
+   "sku": null,
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama",
+  "ptype": "ambiguous",
+  "kind": "noun_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-13",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Ottoline Varga here. I would like to send back Fjord item, 1 in total, order HO-22598.",
+  "expected": {
+   "order": "HO-22598",
+   "sku": null,
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga",
+  "ptype": "ambiguous",
+  "kind": "family_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-14",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Aksel Ekdahl here. I would like to return Glacier or Ember lantern, 1 in total, order HO-16949.",
+  "expected": {
+   "order": "HO-16949",
+   "sku": null,
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl",
+  "ptype": "ambiguous",
+  "kind": "two_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-15",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Sachiko Moriyama here. I would like to reorder tents, 6 in total, order HO-84031.",
+  "expected": {
+   "order": "HO-84031",
+   "sku": null,
+   "quantity": 6,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama",
+  "ptype": "ambiguous",
+  "kind": "noun_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-16",
+  "business": "A",
+  "email": "Re: order HO-16854. I need to return 4 of the Lichen items. Thanks, Ottoline Varga",
+  "expected": {
+   "order": "HO-16854",
+   "sku": null,
+   "quantity": 4,
+   "action": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga",
+  "ptype": "ambiguous",
+  "kind": "family_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-17",
+  "business": "A",
+  "email": "Re: order HO-98694. I need to swap 7 of the Ember or Fjord stoves. Thanks, Tadeusz Wrona",
+  "expected": {
+   "order": "HO-98694",
+   "sku": null,
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona",
+  "ptype": "ambiguous",
+  "kind": "two_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-18",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Ottoline Varga here. I would like to send back compasses, 6 in total, order HO-45653.",
+  "expected": {
+   "order": "HO-45653",
+   "sku": null,
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga",
+  "ptype": "ambiguous",
+  "kind": "noun_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-A-19",
+  "business": "A",
+  "email": "Marisol Ochoa writing about HO-73267: return Glacier items, quantity 9, please.",
+  "expected": {
+   "order": "HO-73267",
+   "sku": null,
+   "quantity": 9,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa",
+  "ptype": "ambiguous",
+  "kind": "family_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-0",
+  "business": "B",
+  "email": "Re: order BK740777. I need to send back 8 of the Copper or Pearl colanders. Thanks, Sachiko Moriyama",
+  "expected": {
+   "ticket": "BK740777",
+   "item_code": null,
+   "count": 8,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama",
+  "ptype": "ambiguous",
+  "kind": "two_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-1",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Tadeusz Wrona here. I would like to send back skillets, 4 in total, order BK556632.",
+  "expected": {
+   "ticket": "BK556632",
+   "item_code": null,
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "ambiguous",
+  "kind": "noun_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-2",
+  "business": "B",
+  "email": "Bao Tran writing about BK781119: return Copper items, quantity 7, please.",
+  "expected": {
+   "ticket": "BK781119",
+   "item_code": null,
+   "count": 7,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran",
+  "ptype": "ambiguous",
+  "kind": "family_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-3",
+  "business": "B",
+  "email": "Anouk Holmgren writing about BK327420: swap Olive or Sesame ladle, quantity one, please.",
+  "expected": {
+   "ticket": "BK327420",
+   "item_code": null,
+   "count": 1,
+   "request": "replace"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "ambiguous",
+  "kind": "two_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-4",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Tadeusz Wrona here. I would like to return teapots, 8 in total, order BK408241.",
+  "expected": {
+   "ticket": "BK408241",
+   "item_code": null,
+   "count": 8,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "ambiguous",
+  "kind": "noun_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-5",
+  "business": "B",
+  "email": "Re: order BK437878. I need to send back 6 of the Pearl items. Thanks, Marisol Ochoa",
+  "expected": {
+   "ticket": "BK437878",
+   "item_code": null,
+   "count": 6,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "ambiguous",
+  "kind": "family_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-6",
+  "business": "B",
+  "email": "Aksel Ekdahl writing about BK781502: swap Pearl or Cinder colanders, quantity six, please.",
+  "expected": {
+   "ticket": "BK781502",
+   "item_code": null,
+   "count": 6,
+   "request": "replace"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl",
+  "ptype": "ambiguous",
+  "kind": "two_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-7",
+  "business": "B",
+  "email": "Sachiko Moriyama writing about BK530125: order again skillets, quantity 8, please.",
+  "expected": {
+   "ticket": "BK530125",
+   "item_code": null,
+   "count": 8,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama",
+  "ptype": "ambiguous",
+  "kind": "noun_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-8",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ottoline Varga here. I would like to swap Marble items, nine in total, order BK514982.",
+  "expected": {
+   "ticket": "BK514982",
+   "item_code": null,
+   "count": 9,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga",
+  "ptype": "ambiguous",
+  "kind": "family_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-9",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Bao Tran here. I would like to send back Marble or Pearl skillets, 8 in total, order BK038308.",
+  "expected": {
+   "ticket": "BK038308",
+   "item_code": null,
+   "count": 8,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Bao Tran",
+  "ptype": "ambiguous",
+  "kind": "two_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-10",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ottoline Varga here. I would like to exchange grater, 1 in total, order BK756866.",
+  "expected": {
+   "ticket": "BK756866",
+   "item_code": null,
+   "count": 1,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga",
+  "ptype": "ambiguous",
+  "kind": "noun_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-11",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ifeoma Nwosu here. I would like to exchange Marble items, eight in total, order BK275238.",
+  "expected": {
+   "ticket": "BK275238",
+   "item_code": null,
+   "count": 8,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "ambiguous",
+  "kind": "family_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-12",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Marisol Ochoa here. I would like to swap Pearl or Cinder whisks, eight in total, order BK273064.",
+  "expected": {
+   "ticket": "BK273064",
+   "item_code": null,
+   "count": 8,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "ambiguous",
+  "kind": "two_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-13",
+  "business": "B",
+  "email": "Re: order BK754327. I need to swap 9 of the graters. Thanks, Ottoline Varga",
+  "expected": {
+   "ticket": "BK754327",
+   "item_code": null,
+   "count": 9,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga",
+  "ptype": "ambiguous",
+  "kind": "noun_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-14",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Anouk Holmgren here. I would like to exchange Copper item, 1 in total, order BK068095.",
+  "expected": {
+   "ticket": "BK068095",
+   "item_code": null,
+   "count": 1,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "ambiguous",
+  "kind": "family_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-15",
+  "business": "B",
+  "email": "Re: order BK080549. I need to reorder 6 of the Olive or Cinder ladles. Thanks, Sachiko Moriyama",
+  "expected": {
+   "ticket": "BK080549",
+   "item_code": null,
+   "count": 6,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama",
+  "ptype": "ambiguous",
+  "kind": "two_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-16",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Sachiko Moriyama here. I would like to exchange colanders, 3 in total, order BK050260.",
+  "expected": {
+   "ticket": "BK050260",
+   "item_code": null,
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama",
+  "ptype": "ambiguous",
+  "kind": "noun_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-17",
+  "business": "B",
+  "email": "Ottoline Varga writing about BK072692: order again Cinder items, quantity 4, please.",
+  "expected": {
+   "ticket": "BK072692",
+   "item_code": null,
+   "count": 4,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga",
+  "ptype": "ambiguous",
+  "kind": "family_only",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-18",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Tadeusz Wrona here. I would like to reorder Marble or Copper skillets, 2 in total, order BK394699.",
+  "expected": {
+   "ticket": "BK394699",
+   "item_code": null,
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "ambiguous",
+  "kind": "two_family",
+  "term": null,
+  "lang": "en"
+ },
+ {
+  "id": "g-ts-ambiguous-B-19",
+  "business": "B",
+  "email": "Re: order BK428837. I need to swap 4 of the colanders. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ticket": "BK428837",
+   "item_code": null,
+   "count": 4,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl",
+  "ptype": "ambiguous",
+  "kind": "noun_only",
+  "term": null,
+  "lang": "en"
+ }
+]
