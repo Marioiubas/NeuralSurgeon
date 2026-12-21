@@ -3,7 +3,7 @@
 This record is updated as workstreams run. Every entry gives a status label, as defined in
 `NEURALSURGEON_MASTER_ROADMAP.md`. **Nothing here is independently accepted.**
 
-Last update: WS3d executed (2026-12-21).
+Last update: WS3e executed (2026-12-21).
 
 ## Executed
 
@@ -16,6 +16,7 @@ Last update: WS3d executed (2026-12-21).
 | WS3b int8 follow-up (A6) | `experiments/campaign4/ws3b/eff_b.py`, 14 arms × 180 items | torchao int8 weight-only and per-token W8A8 were not distinguished from fp32 (Q1–Q4). bf16 matched fp32 and was 2.4–3.1× faster. The WS3 int8 failure is specific to `torch.ao`. The A4 rule recommends 1.5B bf16; that outcome depends on the reference arm. | `benchmarks/open_models/campaign4/ws3b/` |
 | WS3c 1.5B adapter and fixed-reference rule (A11) | `experiments/campaign4/ws3c/eff_c.py`: three 1.5B LoRA adapters (WS2 recipe), fp32 and bf16; re-timed 0.5B and 1.5B bf16 arms | The 1.5B adapter scored 164/180 on all seeds; it beats the 0.5B adapter narrowly (7 vs 0, Holm p = 0.047) and is not distinguished from the prompted 1.5B model (3 vs 0). Under a fixed reference (`L-R`), all four candidates are acceptable, and the **0.5B adapter in bf16** is recommended at the 0.80 floor (0.40 s/query); at the 0.90 floor only the **1.5B adapter in bf16** qualifies (0.96 s/query). The project owner set the 0.90 floor, so the 1.5B adapter in bf16 is the configuration of record (not a promotion). | `benchmarks/open_models/campaign4/ws3c/` |
 | WS3d fresh-item check (A12) | `experiments/campaign4/ws3d/eff_d.py`: 600 new items; the configuration of record, its two other seeds, the 1.5B prompt and the 0.5B adapter | **The configuration of record is below the 0.90 floor on fresh items**: 481/600 = 0.80 (Wilson 0.77–0.83). No tested configuration meets 0.90. The 1.5B adapter beats the 0.5B adapter (33 vs 2, Holm p = 7e-8) and is not distinguished from the 1.5B prompt. Exploratory: 100 of the 119 misses are items where retrieval did not return the gold SKU. Reported to the owner; the configuration of record is not changed by an agent. | `benchmarks/open_models/campaign4/ws3d/` |
+| WS3e retrieval fixes (A13) | `experiments/campaign4/ws3e/eff_e.py`: configuration of record with three retrievers, and the prompted 1.5B model, on 600 new items | **A plural-normalizing retriever lifts the configuration of record from 0.855 to 0.997** (85 vs 0, Holm p = 1e-25), confirmed above the 0.90 floor (lower bound 0.988). Top-8 retrieval also clears it (0.963) but is worse than the fix (21 vs 1). The adapter and the prompt are not distinguished once retrieval is fixed. The fix mirrors the generator's plural rule, so it shows the mechanism, not real-world robustness. Reported to the owner as a candidate change; not applied. | `benchmarks/open_models/campaign4/ws3e/` |
 | WS4 Recovery Lab (A3) | `experiments/campaign4/ws4/lab.py`, 130 test runs on seeds 0–9 | Surgery recovered lr_spike and dead_layer 10/10 with no recomputation. Clipping failed on input_scale (0/10), where rollback won. The lower loss of surgery than rollback reflects an overfitting baseline, not better recovery. | `benchmarks/open_models/campaign4/ws4/` |
 | WS4b Recovery Lab follow-up (A5) | `experiments/campaign4/ws4b/lab_b.py`, 160 runs on seeds 10–19 | Dead layer: `reinit_dead` recovered 10/10, beating removal alone (Holm p = 0.012). lr_spike: surgery equals removing the fault (8/10); the WS4 claim does not replicate. input_scale: surgery 4/10, while a plain lr cut reached 9/10. Rollback recovered 10/10 everywhere at 105 steps. | `benchmarks/open_models/campaign4/ws4b/` |
 | WS5 gated-memory isolation (A7) | `experiments/campaign4/ws5/gate5.py`: 5 test conditions, τ calibrated on pseudo-tenants | **No gate isolates tenants.** Calibrated τ (W1) and centering (W2) both significantly raised tenant-B unchanged answers (0.29 → 0.42 → 0.71), but none came close to 0.95, and leaks stayed at 16 or more. Only per-tenant routing (V2) isolates: 1.00 unchanged, 0 leaks. | `benchmarks/open_models/campaign4/ws5/` |
@@ -541,6 +542,10 @@ human promotion gate. Caveats for this choice:
   record scored 481/600 = 0.80 (Wilson 0.77–0.83), below the 0.90 floor, and no tested
   configuration meets 0.90. The configuration of record is left as the owner set it; how to
   proceed is the owner's decision. See the WS3d section.
+- **Update, WS3e (A13):** with plural-normalized retrieval (`norm-k3`), the same model and
+  adapter scored 598/600 = 0.997 on 600 new items (Wilson 0.988–0.999), confirmed above
+  0.90. This is reported to the owner as a candidate change to the configuration of record
+  (retriever only). It has not been applied.
 - All three adapter seeds scored 164, so the choice does not hinge on seed 0.
 
 ### Limitations
@@ -688,6 +693,102 @@ directories (digest-verified), and takes about 1.5 h on CPU.
 - **The template artifact** was noticed only after the results. It is reported, not fixed.
 - The retrieval breakdown above reuses the WS2 retriever unchanged. It was run after the
   analysis and is not part of A12.
+
+## WS3e — retrieval fixes for the 0.90 floor (executed, CPU)
+
+| | |
+|---|---|
+| Status | **executed** (research finding; not a promotion; not independently accepted) |
+| Protocol | `CAMPAIGN_IV_PROTOCOL.md` A13, committed before any WS3e code or data (`86efe2a`) |
+| Data | `experiments/campaign4/ws3e/data3e.py`, seed 5209: 600 new items (200 per split), new templates, names and order references; WS2 businesses, catalogs, training data and the plural rule unchanged. Committed at `911d3fd` (manifest sha256 `ea10b584…3c06e069`) before any model saw it. |
+| Code | `experiments/campaign4/ws3e/eff_e.py`, `analyze_e.py`, `run_all.sh`, frozen at `ef79f90` |
+| Run | 4 arms in fresh processes, one detached run. No training: the WS3c seed-0 adapter was digest-verified and reused. |
+| Outputs | `benchmarks/open_models/campaign4/ws3e/` — `analysis.json`, `run.log`, `raw/*.json`; full digests in commit `d29941f` |
+
+**Why.** In WS3d, most misses of the configuration of record came from the retrieval step. The
+prompt's BM25 top-3 rows lacked the gold SKU for 100 of 600 items. The likely cause was found
+by inspecting WS3d: a plural mention ("Ember compasses") does not match the singular catalog
+token, so only the family word matches, and six rows tie. Two fixes were tested on new items:
+- `norm-k3`: strip plural endings on both sides, still top 3;
+- `k8`: show the top 8 rows, with unchanged tokens.
+
+### Results (600 new items)
+
+| Arm | Model | Retriever | Correct | Accuracy (Wilson 95%) | Seen / unseen-SKU / unseen-business | s/query |
+|---|---|---|---|---|---|---|
+| `RC` | configuration of record | `k3` (unchanged) | 513 | 0.855 (0.825–0.881) | 176 / 140 / 197 | 1.20 |
+| `RN` | configuration of record | `norm-k3` | **598** | **0.997 (0.988–0.999)** | 198 / 200 / 200 | 1.19 |
+| `R8` | configuration of record | `k8` | 578 | 0.963 (0.945–0.976) | 183 / 199 / 196 | 1.28 |
+| `PN` | 1.5B prompt, 2 shots | `norm-k3` | 596 | 0.993 (0.983–0.997) | 197 / 199 / 200 | 1.55 |
+
+Gold-row recall without any model: `k3` 514/600 (unseen-SKU 140/200), `norm-k3` 600/600,
+`k8` 600/600. `RC` got 513 of its 514 retrieved items right and none of the other 86.
+Every remaining SKU error in `RN`, `R8` and `PN` is another catalog code (2, 22 and 4 items).
+
+### Confirmatory results (A13)
+
+- **F1** (`RN` vs `RC`): 85 vs 0 discordant, Holm p = 1.0e-25. **The plural fix improves the
+  configuration of record.**
+- **F2** (`R8` vs `RC`): 86 vs 21, Holm p = 1.6e-10. **Top 8 also improves it**, but it loses
+  21 items that `RC` got right.
+- **Floor verdicts** (A12's three tiers, against 0.90):
+  - `RN`: **meets the 0.90 floor on fresh items (confirmed)**, lower bound 0.988;
+  - `R8`: **meets the 0.90 floor on fresh items (confirmed)**, lower bound 0.945.
+- **Outcome under A13's rule:** both are reported to the owner as candidate changes to the
+  configuration of record. **The configuration of record is not changed by the agent.**
+
+### Secondary
+
+- `RC` against the floor: below (0.855). WS3d's finding replicates in direction. The level is
+  higher than WS3d's 0.80: the templates differ, and WS3d's "(x<word>)" artifact is absent.
+- `RN` vs `R8` (uncorrected): 21 vs 1, p = 1.1e-5. More rows add same-family distractors; all
+  22 of `R8`'s SKU errors are a neighbouring catalog code.
+- A11 rule at 0.90, reference `PN`:
+  - `RN` is not significantly worse (4 vs 2, Holm p = 0.69).
+  - `R8` is significantly worse (2 vs 20, Holm p = 2.4e-4).
+  - **Recommended: `RN`**, at 1.19 s/query vs `PN`'s 1.55, the same memory.
+- The adapter and the prompted model are again not distinguished once retrieval is fixed
+  (`RN` 598 vs `PN` 596).
+
+**Claims.**
+- **On these synthetic items, retrieval, not the model, was what kept the configuration of
+  record below 0.90.** With the plural fix, the same model and adapter score 0.997, and the
+  floor is met with confidence.
+- The plural fix is better than widening to 8 rows.
+- **Scope:** the fix exactly reverses the generator's plural rule (stated in A13 before the
+  run). This shows the mechanism, not robustness on real e-mails, which contain irregular
+  plurals, typos and synonyms. With accuracy near 1.0, these items no longer separate strong
+  configurations.
+
+### Limitations
+
+- One task family, synthetic data, CPU, one container, single pass per arm.
+- `norm-k3` was designed from WS3d's misses. It was tested only on new items, but it was
+  built for this generator.
+- WS3d's items were not re-scored with `norm-k3`; A13 did not register that.
+
+### Reproduction
+
+```bash
+experiments/campaign4/ws3e/run_all.sh
+```
+
+```bash
+python experiments/campaign4/ws3e/analyze_e.py benchmarks/open_models/campaign4/ws3e/raw benchmarks/open_models/campaign4/ws3e/analysis.json
+```
+
+The run needs the WS3c seed-0 1.5B adapter (digest-verified) and takes about 55 minutes on CPU.
+
+### Disclosures
+
+- **Smoke outputs seen before the freeze** (WS2 data, seen; 9 items; 0.5B and its stand-in
+  adapter): `RC` 8/9, `RN` 9/9, `R8` 7/9, `PN` 8/9. Committed under
+  `benchmarks/open_models/campaign4/ws3e/smoke/`.
+- **Model-free recall on the WS2 test data** was checked before the freeze: 164/180 (`k3`),
+  180/180 (`norm-k3`, `k8`).
+- **Two generator runs failed** the name-collision check before writing any data; the
+  colliding names were replaced.
+- **Seen during the run.** Per-arm lines were read from the log. Nothing was changed.
 
 ## WS4 — Forma Recovery Lab, first controlled study (executed, CPU)
 
@@ -1514,7 +1615,7 @@ Measured cost: 2674 s (45 min) on 4 CPU threads, under the A10 estimate of 1–2
 | Item | Status | Blocker |
 |---|---|---|
 | Phase 1 rater validation | infrastructure implemented | **Needs human labellers.** Two independent people per item, an adjudicator, and attestation keys. No agent may write these labels. |
-| WS3 follow-up: retrieval recall as the limit on the 0.90 floor (exploratory in WS3d); calibrated int4/int8 (GPTQ, AWQ), compiled kernels, a non-inferiority margin for the decision rule | proposed | Needs an amendment and the owner's decision on the unmet 0.90 floor. The fresh-item check ran in WS3d (A12). |
+| WS3 follow-up: retrieval robustness beyond regular plurals (typos, synonyms, irregular forms, real e-mails); calibrated int4/int8 (GPTQ, AWQ), compiled kernels, a non-inferiority margin for the decision rule | proposed | Needs an amendment. The plural fix ran in WS3e (A13); adopting it is the owner's decision. |
 | ComputeMesh distributed runs | adapter implemented | No live coordinator available to this session |
 | Integration with other Noetform projects | proposed (`NOETFORM_INTERFACE_NOTES.md`) | Owners of those projects |
 
