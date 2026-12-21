@@ -1,0 +1,3002 @@
+[
+ {
+  "id": "m-tc-typo_noun-C-0",
+  "business": "C",
+  "email": "Sachiko Moriyama writing about LO/37504: swap Kestrel staplrs, quantity 3, please.",
+  "expected": {
+   "ref": "LO/37504",
+   "product_code": "LO-7213-K",
+   "units": 3,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-1",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Tadeusz Wrona here. I would like to exchange Kestrel njtebooks, 3 in total, order LO/70436.",
+  "expected": {
+   "ref": "LO/70436",
+   "product_code": "LO-4424-F",
+   "units": 3,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-2",
+  "business": "C",
+  "email": "Ifeoma Nwosu writing about LO/18756: exchange Indigo shreder, quantity one, please.",
+  "expected": {
+   "ref": "LO/18756",
+   "product_code": "LO-0433-U",
+   "units": 1,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-3",
+  "business": "C",
+  "email": "Marisol Ochoa writing about LO/39549: reorder Indigo shrdder, quantity 2, please.",
+  "expected": {
+   "ref": "LO/39549",
+   "product_code": "LO-0433-U",
+   "units": 2,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-4",
+  "business": "C",
+  "email": "Re: order LO/62822. I need to swap 7 of the sable dedk lamp. Thanks, Marisol Ochoa",
+  "expected": {
+   "ref": "LO/62822",
+   "product_code": "LO-2474-B",
+   "units": 7,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-5",
+  "business": "C",
+  "email": "Sachiko Moriyama writing about LO/45011: swap Zephyr staper, quantity 3, please.",
+  "expected": {
+   "ref": "LO/45011",
+   "product_code": "LO-4974-L",
+   "units": 3,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-6",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Ifeoma Nwosu here. I would like to order again Kestrel shreders, 9 in total, order LO/19575.",
+  "expected": {
+   "ref": "LO/19575",
+   "product_code": "LO-6860-H",
+   "units": 9,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-7",
+  "business": "C",
+  "email": "Ottoline Varga writing about LO/97939: order again Indigo staulers, quantity seven, please.",
+  "expected": {
+   "ref": "LO/97939",
+   "product_code": "LO-9096-S",
+   "units": 7,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-8",
+  "business": "C",
+  "email": "Tadeusz Wrona writing about LO/51804: send back Indigo monitpr stands, quantity 8, please.",
+  "expected": {
+   "ref": "LO/51804",
+   "product_code": "LO-2130-W",
+   "units": 8,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-9",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Anouk Holmgren here. I would like to reorder Sable notbook, five in total, order LO/50116.",
+  "expected": {
+   "ref": "LO/50116",
+   "product_code": "LO-1103-J",
+   "units": 5,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-10",
+  "business": "C",
+  "email": "Re: order LO/72782. I need to exchange four of the zephyr desk lfmp. Thanks, Sachiko Moriyama",
+  "expected": {
+   "ref": "LO/72782",
+   "product_code": "LO-7392-Y",
+   "units": 4,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-11",
+  "business": "C",
+  "email": "Re: order LO/23068. I need to swap 1 of the vellum sredder. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ref": "LO/23068",
+   "product_code": "LO-6302-U",
+   "units": 1,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-12",
+  "business": "C",
+  "email": "Ifeoma Nwosu writing about LO/88856: reorder Zephyr slredders, quantity 7, please.",
+  "expected": {
+   "ref": "LO/88856",
+   "product_code": "LO-7718-L",
+   "units": 7,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-13",
+  "business": "C",
+  "email": "Aksel Ekdahl writing about LO/33905: send back vellum monitor stnad, quantity 5, please.",
+  "expected": {
+   "ref": "LO/33905",
+   "product_code": "LO-2457-D",
+   "units": 5,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-14",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Sachiko Moriyama here. I would like to exchange indigo bnder, 3 in total, order LO/24434.",
+  "expected": {
+   "ref": "LO/24434",
+   "product_code": "LO-8367-L",
+   "units": 3,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-15",
+  "business": "C",
+  "email": "Tadeusz Wrona writing about LO/56354: return zephyr sherdder, quantity 6, please.",
+  "expected": {
+   "ref": "LO/56354",
+   "product_code": "LO-7718-L",
+   "units": 6,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-16",
+  "business": "C",
+  "email": "Re: order LO/54715. I need to send back 5 of the Vellum notbeooks. Thanks, Marisol Ochoa",
+  "expected": {
+   "ref": "LO/54715",
+   "product_code": "LO-2343-W",
+   "units": 5,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-17",
+  "business": "C",
+  "email": "Re: order LO/31330. I need to swap 5 of the Zephyr monitor srand. Thanks, Bao Tran",
+  "expected": {
+   "ref": "LO/31330",
+   "product_code": "LO-1017-A",
+   "units": 5,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-18",
+  "business": "C",
+  "email": "Ifeoma Nwosu writing about LO/03860: send back quartz moniotr stand, quantity 6, please.",
+  "expected": {
+   "ref": "LO/03860",
+   "product_code": "LO-2643-A",
+   "units": 6,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-19",
+  "business": "C",
+  "email": "Ifeoma Nwosu writing about LO/10589: swap Vellum sdredder, quantity 5, please.",
+  "expected": {
+   "ref": "LO/10589",
+   "product_code": "LO-6302-U",
+   "units": 5,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-20",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Ottoline Varga here. I would like to return Quartz sherdders, 4 in total, order LO/33173.",
+  "expected": {
+   "ref": "LO/33173",
+   "product_code": "LO-4132-B",
+   "units": 4,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-21",
+  "business": "C",
+  "email": "Tadeusz Wrona writing about LO/61739: order again Vellum monitor stnad, quantity six, please.",
+  "expected": {
+   "ref": "LO/61739",
+   "product_code": "LO-2457-D",
+   "units": 6,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-22",
+  "business": "C",
+  "email": "Re: order LO/49826. I need to return one of the Indigo staplar. Thanks, Marisol Ochoa",
+  "expected": {
+   "ref": "LO/49826",
+   "product_code": "LO-9096-S",
+   "units": 1,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-23",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Tadeusz Wrona here. I would like to return Zephyr montior stand, 3 in total, order LO/37840.",
+  "expected": {
+   "ref": "LO/37840",
+   "product_code": "LO-1017-A",
+   "units": 3,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-24",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Bao Tran here. I would like to reorder Zephyr srredder, 6 in total, order LO/23964.",
+  "expected": {
+   "ref": "LO/23964",
+   "product_code": "LO-7718-L",
+   "units": 6,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Bao Tran",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-25",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Sachiko Moriyama here. I would like to swap zephyr shrededr, three in total, order LO/84085.",
+  "expected": {
+   "ref": "LO/84085",
+   "product_code": "LO-7718-L",
+   "units": 3,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-26",
+  "business": "C",
+  "email": "Ottoline Varga writing about LO/90321: exchange kestrel desk lap, quantity 5, please.",
+  "expected": {
+   "ref": "LO/90321",
+   "product_code": "LO-1721-E",
+   "units": 5,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-27",
+  "business": "C",
+  "email": "Re: order LO/16910. I need to reorder 6 of the kestrel moitor stand. Thanks, Marisol Ochoa",
+  "expected": {
+   "ref": "LO/16910",
+   "product_code": "LO-7126-J",
+   "units": 6,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-28",
+  "business": "C",
+  "email": "Re: order LO/05369. I need to reorder five of the Kestrel stalper. Thanks, Marisol Ochoa",
+  "expected": {
+   "ref": "LO/05369",
+   "product_code": "LO-7213-K",
+   "units": 5,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-29",
+  "business": "C",
+  "email": "Re: order LO/26793. I need to exchange 5 of the Quartz binddr. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "ref": "LO/26793",
+   "product_code": "LO-1468-C",
+   "units": 5,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-30",
+  "business": "C",
+  "email": "Re: order LO/89348. I need to send back 9 of the sable noteook. Thanks, Sachiko Moriyama",
+  "expected": {
+   "ref": "LO/89348",
+   "product_code": "LO-1103-J",
+   "units": 9,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-31",
+  "business": "C",
+  "email": "Re: order LO/82344. I need to exchange nine of the Sable bniders. Thanks, Sachiko Moriyama",
+  "expected": {
+   "ref": "LO/82344",
+   "product_code": "LO-9909-N",
+   "units": 9,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-32",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Aksel Ekdahl here. I would like to send back Indigo stalper, one in total, order LO/96658.",
+  "expected": {
+   "ref": "LO/96658",
+   "product_code": "LO-9096-S",
+   "units": 1,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-33",
+  "business": "C",
+  "email": "Ottoline Varga writing about LO/09094: send back Indigo shreder, quantity 9, please.",
+  "expected": {
+   "ref": "LO/09094",
+   "product_code": "LO-0433-U",
+   "units": 9,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-34",
+  "business": "C",
+  "email": "Re: order LO/80992. I need to return four of the kestrel desk lap. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "ref": "LO/80992",
+   "product_code": "LO-1721-E",
+   "units": 4,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-35",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Aksel Ekdahl here. I would like to swap Kestrel stplers, 2 in total, order LO/00107.",
+  "expected": {
+   "ref": "LO/00107",
+   "product_code": "LO-7213-K",
+   "units": 2,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-36",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Tadeusz Wrona here. I would like to swap zephyr shreder, 2 in total, order LO/32522.",
+  "expected": {
+   "ref": "LO/32522",
+   "product_code": "LO-7718-L",
+   "units": 2,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-37",
+  "business": "C",
+  "email": "Re: order LO/98461. I need to reorder 9 of the Vellum shrdeder. Thanks, Ottoline Varga",
+  "expected": {
+   "ref": "LO/98461",
+   "product_code": "LO-6302-U",
+   "units": 9,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-38",
+  "business": "C",
+  "email": "Re: order LO/29945. I need to order again nine of the kestrel bnder. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "ref": "LO/29945",
+   "product_code": "LO-1799-M",
+   "units": 9,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_noun-C-39",
+  "business": "C",
+  "email": "Tadeusz Wrona writing about LO/75625: send back Quartz shnedders, quantity 2, please.",
+  "expected": {
+   "ref": "LO/75625",
+   "product_code": "LO-4132-B",
+   "units": 2,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "typo_noun",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-0",
+  "business": "C",
+  "email": "Anouk Holmgren writing about LO/34504: send back Vellm binder, quantity 1, please.",
+  "expected": {
+   "ref": "LO/34504",
+   "product_code": "LO-2063-D",
+   "units": 1,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-1",
+  "business": "C",
+  "email": "Re: order LO/19831. I need to reorder one of the Sabte binder. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "ref": "LO/19831",
+   "product_code": "LO-9909-N",
+   "units": 1,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-2",
+  "business": "C",
+  "email": "Bao Tran writing about LO/69771: exchange Zrphyr shredders, quantity 5, please.",
+  "expected": {
+   "ref": "LO/69771",
+   "product_code": "LO-7718-L",
+   "units": 5,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-3",
+  "business": "C",
+  "email": "Marisol Ochoa writing about LO/10501: send back zepyr shredder, quantity 9, please.",
+  "expected": {
+   "ref": "LO/10501",
+   "product_code": "LO-7718-L",
+   "units": 9,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-4",
+  "business": "C",
+  "email": "Re: order LO/09582. I need to send back 8 of the Salbe stapler. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ref": "LO/09582",
+   "product_code": "LO-5382-C",
+   "units": 8,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-5",
+  "business": "C",
+  "email": "Re: order LO/11248. I need to order again 4 of the Kestrgl notebook. Thanks, Bao Tran",
+  "expected": {
+   "ref": "LO/11248",
+   "product_code": "LO-4424-F",
+   "units": 4,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-6",
+  "business": "C",
+  "email": "Tadeusz Wrona writing about LO/45093: return Velum monitor stands, quantity 9, please.",
+  "expected": {
+   "ref": "LO/45093",
+   "product_code": "LO-2457-D",
+   "units": 9,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-7",
+  "business": "C",
+  "email": "Re: order LO/53984. I need to reorder 1 of the Quariz monitor stand. Thanks, Anouk Holmgren",
+  "expected": {
+   "ref": "LO/53984",
+   "product_code": "LO-2643-A",
+   "units": 1,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Anouk Holmgren",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-8",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Ifeoma Nwosu here. I would like to reorder Velum binder, 9 in total, order LO/61599.",
+  "expected": {
+   "ref": "LO/61599",
+   "product_code": "LO-2063-D",
+   "units": 9,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-9",
+  "business": "C",
+  "email": "Ifeoma Nwosu writing about LO/30897: swap indivo stapler, quantity four, please.",
+  "expected": {
+   "ref": "LO/30897",
+   "product_code": "LO-9096-S",
+   "units": 4,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-10",
+  "business": "C",
+  "email": "Re: order LO/02588. I need to reorder eight of the Zepyhr desk lamps. Thanks, Anouk Holmgren",
+  "expected": {
+   "ref": "LO/02588",
+   "product_code": "LO-7392-Y",
+   "units": 8,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Anouk Holmgren",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-11",
+  "business": "C",
+  "email": "Anouk Holmgren writing about LO/59747: swap Zephr binder, quantity 2, please.",
+  "expected": {
+   "ref": "LO/59747",
+   "product_code": "LO-5343-T",
+   "units": 2,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-12",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Ifeoma Nwosu here. I would like to return Sabe notebooks, six in total, order LO/58209.",
+  "expected": {
+   "ref": "LO/58209",
+   "product_code": "LO-1103-J",
+   "units": 6,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-13",
+  "business": "C",
+  "email": "Anouk Holmgren writing about LO/14282: return vpllum monitor stand, quantity two, please.",
+  "expected": {
+   "ref": "LO/14282",
+   "product_code": "LO-2457-D",
+   "units": 2,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-14",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Tadeusz Wrona here. I would like to reorder Sble binders, two in total, order LO/78850.",
+  "expected": {
+   "ref": "LO/78850",
+   "product_code": "LO-9909-N",
+   "units": 2,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-15",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Sachiko Moriyama here. I would like to order again kestral notebook, 8 in total, order LO/34477.",
+  "expected": {
+   "ref": "LO/34477",
+   "product_code": "LO-4424-F",
+   "units": 8,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-16",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Anouk Holmgren here. I would like to swap sible binder, seven in total, order LO/20863.",
+  "expected": {
+   "ref": "LO/20863",
+   "product_code": "LO-9909-N",
+   "units": 7,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-17",
+  "business": "C",
+  "email": "Tadeusz Wrona writing about LO/39847: order again Qurtz staplers, quantity 8, please.",
+  "expected": {
+   "ref": "LO/39847",
+   "product_code": "LO-2112-S",
+   "units": 8,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-18",
+  "business": "C",
+  "email": "Anouk Holmgren writing about LO/56688: return vllum notebook, quantity 3, please.",
+  "expected": {
+   "ref": "LO/56688",
+   "product_code": "LO-2343-W",
+   "units": 3,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-19",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Anouk Holmgren here. I would like to return Quatz shredder, 2 in total, order LO/43593.",
+  "expected": {
+   "ref": "LO/43593",
+   "product_code": "LO-4132-B",
+   "units": 2,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-20",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Ottoline Varga here. I would like to reorder Kestel monitor stand, 6 in total, order LO/93542.",
+  "expected": {
+   "ref": "LO/93542",
+   "product_code": "LO-7126-J",
+   "units": 6,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-21",
+  "business": "C",
+  "email": "Ifeoma Nwosu writing about LO/62931: send back zphyr monitor stand, quantity 9, please.",
+  "expected": {
+   "ref": "LO/62931",
+   "product_code": "LO-1017-A",
+   "units": 9,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-22",
+  "business": "C",
+  "email": "Anouk Holmgren writing about LO/88291: send back Quarz desk lamps, quantity nine, please.",
+  "expected": {
+   "ref": "LO/88291",
+   "product_code": "LO-8130-K",
+   "units": 9,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-23",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Tadeusz Wrona here. I would like to swap Vlelum shredder, 3 in total, order LO/90213.",
+  "expected": {
+   "ref": "LO/90213",
+   "product_code": "LO-6302-U",
+   "units": 3,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-24",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Ifeoma Nwosu here. I would like to return kestrl desk lamp, 1 in total, order LO/08031.",
+  "expected": {
+   "ref": "LO/08031",
+   "product_code": "LO-1721-E",
+   "units": 1,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-25",
+  "business": "C",
+  "email": "Bao Tran writing about LO/35692: swap indgio shredder, quantity 5, please.",
+  "expected": {
+   "ref": "LO/35692",
+   "product_code": "LO-0433-U",
+   "units": 5,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-26",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Marisol Ochoa here. I would like to swap Idigo notebooks, 7 in total, order LO/34107.",
+  "expected": {
+   "ref": "LO/34107",
+   "product_code": "LO-3998-X",
+   "units": 7,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-27",
+  "business": "C",
+  "email": "Re: order LO/43821. I need to swap 6 of the velum monitor stand. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ref": "LO/43821",
+   "product_code": "LO-2457-D",
+   "units": 6,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-28",
+  "business": "C",
+  "email": "Re: order LO/33344. I need to order again 8 of the Zezhyr stapler. Thanks, Bao Tran",
+  "expected": {
+   "ref": "LO/33344",
+   "product_code": "LO-4974-L",
+   "units": 8,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-29",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Anouk Holmgren here. I would like to send back Sble shredder, 3 in total, order LO/55397.",
+  "expected": {
+   "ref": "LO/55397",
+   "product_code": "LO-6229-K",
+   "units": 3,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-30",
+  "business": "C",
+  "email": "Re: order LO/06515. I need to exchange 8 of the Kstrel monitor stand. Thanks, Ottoline Varga",
+  "expected": {
+   "ref": "LO/06515",
+   "product_code": "LO-7126-J",
+   "units": 8,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-31",
+  "business": "C",
+  "email": "Anouk Holmgren writing about LO/72452: exchange Salbe binder, quantity five, please.",
+  "expected": {
+   "ref": "LO/72452",
+   "product_code": "LO-9909-N",
+   "units": 5,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-32",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Sachiko Moriyama here. I would like to send back Sabe monitor stands, 4 in total, order LO/59292.",
+  "expected": {
+   "ref": "LO/59292",
+   "product_code": "LO-8145-S",
+   "units": 4,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-33",
+  "business": "C",
+  "email": "Ifeoma Nwosu writing about LO/75187: reorder ksetrel shredder, quantity 2, please.",
+  "expected": {
+   "ref": "LO/75187",
+   "product_code": "LO-6860-H",
+   "units": 2,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-34",
+  "business": "C",
+  "email": "Anouk Holmgren writing about LO/93627: order again stble shredder, quantity 8, please.",
+  "expected": {
+   "ref": "LO/93627",
+   "product_code": "LO-6229-K",
+   "units": 8,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-35",
+  "business": "C",
+  "email": "Bao Tran writing about LO/54291: reorder idnigo shredder, quantity 2, please.",
+  "expected": {
+   "ref": "LO/54291",
+   "product_code": "LO-0433-U",
+   "units": 2,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-36",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Anouk Holmgren here. I would like to return Velrum binder, eight in total, order LO/24712.",
+  "expected": {
+   "ref": "LO/24712",
+   "product_code": "LO-2063-D",
+   "units": 8,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-37",
+  "business": "C",
+  "email": "Re: order LO/23361. I need to send back 2 of the Zpehyr binder. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ref": "LO/23361",
+   "product_code": "LO-5343-T",
+   "units": 2,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-38",
+  "business": "C",
+  "email": "Re: order LO/38368. I need to exchange 6 of the Sabe binder. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "ref": "LO/38368",
+   "product_code": "LO-9909-N",
+   "units": 6,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-typo_family-C-39",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Ottoline Varga here. I would like to order again Quratz notebook, 9 in total, order LO/04759.",
+  "expected": {
+   "ref": "LO/04759",
+   "product_code": "LO-5109-S",
+   "units": 9,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga",
+  "ptype": "typo_family",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-0",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Tadeusz Wrona here. I would like to swap Sable notepads, 3 in total, order LO/91641.",
+  "expected": {
+   "ref": "LO/91641",
+   "product_code": "LO-1103-J",
+   "units": 3,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-1",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Aksel Ekdahl here. I would like to swap Zephyr ring folder, eight in total, order LO/05162.",
+  "expected": {
+   "ref": "LO/05162",
+   "product_code": "LO-5343-T",
+   "units": 8,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-2",
+  "business": "C",
+  "email": "Re: order LO/65398. I need to exchange 7 of the Vellum staple gun. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ref": "LO/65398",
+   "product_code": "LO-7171-N",
+   "units": 7,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-3",
+  "business": "C",
+  "email": "Marisol Ochoa writing about LO/08827: return Kestrel staple guns, quantity 2, please.",
+  "expected": {
+   "ref": "LO/08827",
+   "product_code": "LO-7213-K",
+   "units": 2,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-4",
+  "business": "C",
+  "email": "Re: order LO/33819. I need to swap 1 of the Sable screen riser. Thanks, Bao Tran",
+  "expected": {
+   "ref": "LO/33819",
+   "product_code": "LO-8145-S",
+   "units": 1,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-5",
+  "business": "C",
+  "email": "Re: order LO/05996. I need to send back 9 of the kestrel ring folder. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "ref": "LO/05996",
+   "product_code": "LO-1799-M",
+   "units": 9,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-6",
+  "business": "C",
+  "email": "Ifeoma Nwosu writing about LO/44027: exchange Sable paper destroyers, quantity nine, please.",
+  "expected": {
+   "ref": "LO/44027",
+   "product_code": "LO-6229-K",
+   "units": 9,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-7",
+  "business": "C",
+  "email": "Ifeoma Nwosu writing about LO/16652: send back kestrel table light, quantity 6, please.",
+  "expected": {
+   "ref": "LO/16652",
+   "product_code": "LO-1721-E",
+   "units": 6,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-8",
+  "business": "C",
+  "email": "Ifeoma Nwosu writing about LO/24145: return Zephyr notepads, quantity 4, please.",
+  "expected": {
+   "ref": "LO/24145",
+   "product_code": "LO-1001-H",
+   "units": 4,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-9",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Bao Tran here. I would like to send back quartz notepad, five in total, order LO/22813.",
+  "expected": {
+   "ref": "LO/22813",
+   "product_code": "LO-5109-S",
+   "units": 5,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Bao Tran",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-10",
+  "business": "C",
+  "email": "Re: order LO/30124. I need to return 5 of the Kestrel notepad. Thanks, Ottoline Varga",
+  "expected": {
+   "ref": "LO/30124",
+   "product_code": "LO-4424-F",
+   "units": 5,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-11",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Ifeoma Nwosu here. I would like to order again indigo screen riser, 4 in total, order LO/70900.",
+  "expected": {
+   "ref": "LO/70900",
+   "product_code": "LO-2130-W",
+   "units": 4,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-12",
+  "business": "C",
+  "email": "Re: order LO/78593. I need to send back 3 of the Vellum paper destroyers. Thanks, Bao Tran",
+  "expected": {
+   "ref": "LO/78593",
+   "product_code": "LO-6302-U",
+   "units": 3,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-13",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Ifeoma Nwosu here. I would like to exchange vellum staple gun, 3 in total, order LO/46335.",
+  "expected": {
+   "ref": "LO/46335",
+   "product_code": "LO-7171-N",
+   "units": 3,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-14",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Aksel Ekdahl here. I would like to order again Vellum table light, two in total, order LO/74803.",
+  "expected": {
+   "ref": "LO/74803",
+   "product_code": "LO-5417-S",
+   "units": 2,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-15",
+  "business": "C",
+  "email": "Tadeusz Wrona writing about LO/76269: exchange Sable ring folder, quantity nine, please.",
+  "expected": {
+   "ref": "LO/76269",
+   "product_code": "LO-9909-N",
+   "units": 9,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-16",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Ottoline Varga here. I would like to exchange Indigo paper destroyer, nine in total, order LO/34880.",
+  "expected": {
+   "ref": "LO/34880",
+   "product_code": "LO-0433-U",
+   "units": 9,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-17",
+  "business": "C",
+  "email": "Anouk Holmgren writing about LO/54637: send back kestrel table light, quantity 9, please.",
+  "expected": {
+   "ref": "LO/54637",
+   "product_code": "LO-1721-E",
+   "units": 9,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-18",
+  "business": "C",
+  "email": "Aksel Ekdahl writing about LO/82054: swap sable screen riser, quantity nine, please.",
+  "expected": {
+   "ref": "LO/82054",
+   "product_code": "LO-8145-S",
+   "units": 9,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-19",
+  "business": "C",
+  "email": "Anouk Holmgren writing about LO/92270: send back zephyr screen riser, quantity 9, please.",
+  "expected": {
+   "ref": "LO/92270",
+   "product_code": "LO-1017-A",
+   "units": 9,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-20",
+  "business": "C",
+  "email": "Sachiko Moriyama writing about LO/32519: return Zephyr ring folder, quantity four, please.",
+  "expected": {
+   "ref": "LO/32519",
+   "product_code": "LO-5343-T",
+   "units": 4,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-21",
+  "business": "C",
+  "email": "Re: order LO/87413. I need to return 2 of the Zephyr screen risers. Thanks, Anouk Holmgren",
+  "expected": {
+   "ref": "LO/87413",
+   "product_code": "LO-1017-A",
+   "units": 2,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Anouk Holmgren",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-22",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Aksel Ekdahl here. I would like to order again Sable staple gun, 1 in total, order LO/96380.",
+  "expected": {
+   "ref": "LO/96380",
+   "product_code": "LO-5382-C",
+   "units": 1,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-23",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Ottoline Varga here. I would like to exchange sable ring folder, 8 in total, order LO/22366.",
+  "expected": {
+   "ref": "LO/22366",
+   "product_code": "LO-9909-N",
+   "units": 8,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-24",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Anouk Holmgren here. I would like to order again Vellum table light, six in total, order LO/73230.",
+  "expected": {
+   "ref": "LO/73230",
+   "product_code": "LO-5417-S",
+   "units": 6,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-25",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Sachiko Moriyama here. I would like to swap Vellum notepads, 4 in total, order LO/28079.",
+  "expected": {
+   "ref": "LO/28079",
+   "product_code": "LO-2343-W",
+   "units": 4,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-26",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Anouk Holmgren here. I would like to reorder Sable paper destroyers, 3 in total, order LO/88937.",
+  "expected": {
+   "ref": "LO/88937",
+   "product_code": "LO-6229-K",
+   "units": 3,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-27",
+  "business": "C",
+  "email": "Marisol Ochoa writing about LO/18978: order again kestrel staple gun, quantity 1, please.",
+  "expected": {
+   "ref": "LO/18978",
+   "product_code": "LO-7213-K",
+   "units": 1,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-28",
+  "business": "C",
+  "email": "Re: order LO/06958. I need to order again eight of the Zephyr staple guns. Thanks, Marisol Ochoa",
+  "expected": {
+   "ref": "LO/06958",
+   "product_code": "LO-4974-L",
+   "units": 8,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-29",
+  "business": "C",
+  "email": "Tadeusz Wrona writing about LO/11649: order again Quartz staple gun, quantity 9, please.",
+  "expected": {
+   "ref": "LO/11649",
+   "product_code": "LO-2112-S",
+   "units": 9,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-30",
+  "business": "C",
+  "email": "Re: order LO/08868. I need to send back 3 of the indigo paper destroyer. Thanks, Marisol Ochoa",
+  "expected": {
+   "ref": "LO/08868",
+   "product_code": "LO-0433-U",
+   "units": 3,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-31",
+  "business": "C",
+  "email": "Re: order LO/85801. I need to send back 7 of the Vellum notepad. Thanks, Anouk Holmgren",
+  "expected": {
+   "ref": "LO/85801",
+   "product_code": "LO-2343-W",
+   "units": 7,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Anouk Holmgren",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-32",
+  "business": "C",
+  "email": "Sachiko Moriyama writing about LO/57884: send back vellum notepad, quantity 2, please.",
+  "expected": {
+   "ref": "LO/57884",
+   "product_code": "LO-2343-W",
+   "units": 2,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-33",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Marisol Ochoa here. I would like to return Quartz screen risers, 4 in total, order LO/18815.",
+  "expected": {
+   "ref": "LO/18815",
+   "product_code": "LO-2643-A",
+   "units": 4,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-34",
+  "business": "C",
+  "email": "Sachiko Moriyama writing about LO/02116: exchange vellum screen riser, quantity seven, please.",
+  "expected": {
+   "ref": "LO/02116",
+   "product_code": "LO-2457-D",
+   "units": 7,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-35",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Sachiko Moriyama here. I would like to return Kestrel staple gun, 1 in total, order LO/56642.",
+  "expected": {
+   "ref": "LO/56642",
+   "product_code": "LO-7213-K",
+   "units": 1,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-36",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Sachiko Moriyama here. I would like to return quartz ring folder, 1 in total, order LO/69600.",
+  "expected": {
+   "ref": "LO/69600",
+   "product_code": "LO-1468-C",
+   "units": 1,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-37",
+  "business": "C",
+  "email": "Anouk Holmgren writing about LO/36361: reorder zephyr ring folder, quantity 6, please.",
+  "expected": {
+   "ref": "LO/36361",
+   "product_code": "LO-5343-T",
+   "units": 6,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-38",
+  "business": "C",
+  "email": "Sachiko Moriyama writing about LO/58295: return sable table light, quantity four, please.",
+  "expected": {
+   "ref": "LO/58295",
+   "product_code": "LO-2474-B",
+   "units": 4,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-synonym-C-39",
+  "business": "C",
+  "email": "Re: order LO/48190. I need to exchange three of the Zephyr staple gun. Thanks, Bao Tran",
+  "expected": {
+   "ref": "LO/48190",
+   "product_code": "LO-4974-L",
+   "units": 3,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "synonym",
+  "format": null
+ },
+ {
+  "id": "m-tc-format-C-0",
+  "business": "C",
+  "email": "Re: order LO/88592. I need to reorder 8 of the SABLE BINDER!!. Thanks, Marisol Ochoa",
+  "expected": {
+   "ref": "LO/88592",
+   "product_code": "LO-9909-N",
+   "units": 8,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "format",
+  "format": "caps"
+ },
+ {
+  "id": "m-tc-format-C-1",
+  "business": "C",
+  "email": "Re: order LO/73072. I need to exchange 7 of the KestrelDeskLamps. Thanks, Bao Tran",
+  "expected": {
+   "ref": "LO/73072",
+   "product_code": "LO-1721-E",
+   "units": 7,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-2",
+  "business": "C",
+  "email": "Re: order LO/00306. I need to send back 6 of the VellumStaplers. Thanks, Tadeusz Wrona",
+  "expected": {
+   "ref": "LO/00306",
+   "product_code": "LO-7171-N",
+   "units": 6,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-3",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Marisol Ochoa here. I would like to order again SABLE MONITOR STAND!!, two in total, order LO/54847.",
+  "expected": {
+   "ref": "LO/54847",
+   "product_code": "LO-8145-S",
+   "units": 2,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "format",
+  "format": "caps"
+ },
+ {
+  "id": "m-tc-format-C-4",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Ottoline Varga here. I would like to exchange desk lamps from the Kestrel range, two in total, order LO/35121.",
+  "expected": {
+   "ref": "LO/35121",
+   "product_code": "LO-1721-E",
+   "units": 2,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga",
+  "ptype": "format",
+  "format": "order"
+ },
+ {
+  "id": "m-tc-format-C-5",
+  "business": "C",
+  "email": "Anouk Holmgren writing about LO/52494: send back SableNotebook, quantity 3, please.",
+  "expected": {
+   "ref": "LO/52494",
+   "product_code": "LO-1103-J",
+   "units": 3,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-6",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Tadeusz Wrona here. I would like to return SABLE NOTEBOOK!!, 5 in total, order LO/04379.",
+  "expected": {
+   "ref": "LO/04379",
+   "product_code": "LO-1103-J",
+   "units": 5,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "format",
+  "format": "caps"
+ },
+ {
+  "id": "m-tc-format-C-7",
+  "business": "C",
+  "email": "Re: order LO/20103. I need to exchange 8 of the sable binder's. Thanks, Anouk Holmgren",
+  "expected": {
+   "ref": "LO/20103",
+   "product_code": "LO-9909-N",
+   "units": 8,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Anouk Holmgren",
+  "ptype": "format",
+  "format": "possessive"
+ },
+ {
+  "id": "m-tc-format-C-8",
+  "business": "C",
+  "email": "Sachiko Moriyama writing about LO/12283: return SableStapler, quantity seven, please.",
+  "expected": {
+   "ref": "LO/12283",
+   "product_code": "LO-5382-C",
+   "units": 7,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-9",
+  "business": "C",
+  "email": "Marisol Ochoa writing about LO/74022: exchange SableMonitorStands, quantity nine, please.",
+  "expected": {
+   "ref": "LO/74022",
+   "product_code": "LO-8145-S",
+   "units": 9,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-10",
+  "business": "C",
+  "email": "Re: order LO/07161. I need to send back 9 of the kestrel desk lamp's. Thanks, Anouk Holmgren",
+  "expected": {
+   "ref": "LO/07161",
+   "product_code": "LO-1721-E",
+   "units": 9,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Anouk Holmgren",
+  "ptype": "format",
+  "format": "possessive"
+ },
+ {
+  "id": "m-tc-format-C-11",
+  "business": "C",
+  "email": "Anouk Holmgren writing about LO/15512: order again ZephyrBinders, quantity 5, please.",
+  "expected": {
+   "ref": "LO/15512",
+   "product_code": "LO-5343-T",
+   "units": 5,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-12",
+  "business": "C",
+  "email": "Anouk Holmgren writing about LO/04777: return KestrelStapler, quantity 4, please.",
+  "expected": {
+   "ref": "LO/04777",
+   "product_code": "LO-7213-K",
+   "units": 4,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-13",
+  "business": "C",
+  "email": "Re: order LO/43632. I need to swap 3 of the Kestrel notebook's. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "ref": "LO/43632",
+   "product_code": "LO-4424-F",
+   "units": 3,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu",
+  "ptype": "format",
+  "format": "possessive"
+ },
+ {
+  "id": "m-tc-format-C-14",
+  "business": "C",
+  "email": "Re: order LO/91910. I need to exchange one of the shredder from the zephyr range. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ref": "LO/91910",
+   "product_code": "LO-7718-L",
+   "units": 1,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl",
+  "ptype": "format",
+  "format": "order"
+ },
+ {
+  "id": "m-tc-format-C-15",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Tadeusz Wrona here. I would like to reorder INDIGO STAPLER!!, eight in total, order LO/64602.",
+  "expected": {
+   "ref": "LO/64602",
+   "product_code": "LO-9096-S",
+   "units": 8,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "format",
+  "format": "caps"
+ },
+ {
+  "id": "m-tc-format-C-16",
+  "business": "C",
+  "email": "Re: order LO/39086. I need to exchange 3 of the ZephyrStapler. Thanks, Tadeusz Wrona",
+  "expected": {
+   "ref": "LO/39086",
+   "product_code": "LO-4974-L",
+   "units": 3,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-17",
+  "business": "C",
+  "email": "Bao Tran writing about LO/01479: return VellumNotebook, quantity seven, please.",
+  "expected": {
+   "ref": "LO/01479",
+   "product_code": "LO-2343-W",
+   "units": 7,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-18",
+  "business": "C",
+  "email": "Sachiko Moriyama writing about LO/16021: swap VellumBinder, quantity 3, please.",
+  "expected": {
+   "ref": "LO/16021",
+   "product_code": "LO-2063-D",
+   "units": 3,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-19",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Marisol Ochoa here. I would like to reorder sable binder's, six in total, order LO/07123.",
+  "expected": {
+   "ref": "LO/07123",
+   "product_code": "LO-9909-N",
+   "units": 6,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "format",
+  "format": "possessive"
+ },
+ {
+  "id": "m-tc-format-C-20",
+  "business": "C",
+  "email": "Re: order LO/96853. I need to swap one of the ZephyrMonitorStand. Thanks, Ottoline Varga",
+  "expected": {
+   "ref": "LO/96853",
+   "product_code": "LO-1017-A",
+   "units": 1,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-21",
+  "business": "C",
+  "email": "Ifeoma Nwosu writing about LO/06694: swap IndigoMonitorStands, quantity three, please.",
+  "expected": {
+   "ref": "LO/06694",
+   "product_code": "LO-2130-W",
+   "units": 3,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-22",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Sachiko Moriyama here. I would like to exchange VellumBinders, 8 in total, order LO/83882.",
+  "expected": {
+   "ref": "LO/83882",
+   "product_code": "LO-2063-D",
+   "units": 8,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-23",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Bao Tran here. I would like to exchange SABLE BINDERS!!, nine in total, order LO/43899.",
+  "expected": {
+   "ref": "LO/43899",
+   "product_code": "LO-9909-N",
+   "units": 9,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Bao Tran",
+  "ptype": "format",
+  "format": "caps"
+ },
+ {
+  "id": "m-tc-format-C-24",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Aksel Ekdahl here. I would like to reorder SableBinder, 8 in total, order LO/13494.",
+  "expected": {
+   "ref": "LO/13494",
+   "product_code": "LO-9909-N",
+   "units": 8,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-25",
+  "business": "C",
+  "email": "Re: order LO/89441. I need to swap 7 of the Quartz shredders'. Thanks, Tadeusz Wrona",
+  "expected": {
+   "ref": "LO/89441",
+   "product_code": "LO-4132-B",
+   "units": 7,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona",
+  "ptype": "format",
+  "format": "possessive"
+ },
+ {
+  "id": "m-tc-format-C-26",
+  "business": "C",
+  "email": "Aksel Ekdahl writing about LO/53631: exchange Sable staplers', quantity 5, please.",
+  "expected": {
+   "ref": "LO/53631",
+   "product_code": "LO-5382-C",
+   "units": 5,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl",
+  "ptype": "format",
+  "format": "possessive"
+ },
+ {
+  "id": "m-tc-format-C-27",
+  "business": "C",
+  "email": "Re: order LO/89155. I need to order again 4 of the ZEPHYR MONITOR STAND!!. Thanks, Marisol Ochoa",
+  "expected": {
+   "ref": "LO/89155",
+   "product_code": "LO-1017-A",
+   "units": 4,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "format",
+  "format": "caps"
+ },
+ {
+  "id": "m-tc-format-C-28",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Sachiko Moriyama here. I would like to return notebook from the Indigo range, six in total, order LO/17744.",
+  "expected": {
+   "ref": "LO/17744",
+   "product_code": "LO-3998-X",
+   "units": 6,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama",
+  "ptype": "format",
+  "format": "order"
+ },
+ {
+  "id": "m-tc-format-C-29",
+  "business": "C",
+  "email": "Anouk Holmgren writing about LO/88195: order again KestrelNotebook, quantity 9, please.",
+  "expected": {
+   "ref": "LO/88195",
+   "product_code": "LO-4424-F",
+   "units": 9,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-30",
+  "business": "C",
+  "email": "Tadeusz Wrona writing about LO/32973: reorder VELLUM BINDER!!, quantity two, please.",
+  "expected": {
+   "ref": "LO/32973",
+   "product_code": "LO-2063-D",
+   "units": 2,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "format",
+  "format": "caps"
+ },
+ {
+  "id": "m-tc-format-C-31",
+  "business": "C",
+  "email": "Marisol Ochoa writing about LO/13707: order again IndigoBinders, quantity 3, please.",
+  "expected": {
+   "ref": "LO/13707",
+   "product_code": "LO-8367-L",
+   "units": 3,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-32",
+  "business": "C",
+  "email": "Aksel Ekdahl writing about LO/67708: order again staplers from the Quartz range, quantity 7, please.",
+  "expected": {
+   "ref": "LO/67708",
+   "product_code": "LO-2112-S",
+   "units": 7,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl",
+  "ptype": "format",
+  "format": "order"
+ },
+ {
+  "id": "m-tc-format-C-33",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Anouk Holmgren here. I would like to order again Sable stapler's, three in total, order LO/87012.",
+  "expected": {
+   "ref": "LO/87012",
+   "product_code": "LO-5382-C",
+   "units": 3,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "format",
+  "format": "possessive"
+ },
+ {
+  "id": "m-tc-format-C-34",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Ottoline Varga here. I would like to exchange ZephyrMonitorStand, 2 in total, order LO/66649.",
+  "expected": {
+   "ref": "LO/66649",
+   "product_code": "LO-1017-A",
+   "units": 2,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-35",
+  "business": "C",
+  "email": "Re: order LO/11110. I need to order again 1 of the binder from the sable range. Thanks, Ottoline Varga",
+  "expected": {
+   "ref": "LO/11110",
+   "product_code": "LO-9909-N",
+   "units": 1,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga",
+  "ptype": "format",
+  "format": "order"
+ },
+ {
+  "id": "m-tc-format-C-36",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Aksel Ekdahl here. I would like to reorder shredder from the Vellum range, 8 in total, order LO/50107.",
+  "expected": {
+   "ref": "LO/50107",
+   "product_code": "LO-6302-U",
+   "units": 8,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl",
+  "ptype": "format",
+  "format": "order"
+ },
+ {
+  "id": "m-tc-format-C-37",
+  "business": "C",
+  "email": "Re: order LO/07686. I need to reorder 7 of the ZephyrShredder. Thanks, Bao Tran",
+  "expected": {
+   "ref": "LO/07686",
+   "product_code": "LO-7718-L",
+   "units": 7,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-format-C-38",
+  "business": "C",
+  "email": "Aksel Ekdahl writing about LO/93239: return sable notebook's, quantity 1, please.",
+  "expected": {
+   "ref": "LO/93239",
+   "product_code": "LO-1103-J",
+   "units": 1,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl",
+  "ptype": "format",
+  "format": "possessive"
+ },
+ {
+  "id": "m-tc-format-C-39",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Anouk Holmgren here. I would like to swap IndigoBinders, 8 in total, order LO/82321.",
+  "expected": {
+   "ref": "LO/82321",
+   "product_code": "LO-8367-L",
+   "units": 8,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren",
+  "ptype": "format",
+  "format": "joined"
+ },
+ {
+  "id": "m-tc-distractor-C-0",
+  "business": "C",
+  "email": "Re: order LO/69663. I need to order again four of the zephyr binder, not the Kestrel binder. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ref": "LO/69663",
+   "product_code": "LO-5343-T",
+   "units": 4,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-1",
+  "business": "C",
+  "email": "Re: order LO/46324. I need to send back one of the kestrel desk lamp, not the Zephyr desk lamp. Thanks, Ottoline Varga",
+  "expected": {
+   "ref": "LO/46324",
+   "product_code": "LO-1721-E",
+   "units": 1,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-2",
+  "business": "C",
+  "email": "Aksel Ekdahl writing about LO/26486: order again Indigo staplers, not the Sable stapler, quantity 3, please.",
+  "expected": {
+   "ref": "LO/26486",
+   "product_code": "LO-9096-S",
+   "units": 3,
+   "intent": "repeat"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-3",
+  "business": "C",
+  "email": "Sachiko Moriyama writing about LO/87231: send back indigo notebook, not the Zephyr notebook, quantity three, please.",
+  "expected": {
+   "ref": "LO/87231",
+   "product_code": "LO-3998-X",
+   "units": 3,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-4",
+  "business": "C",
+  "email": "Ottoline Varga writing about LO/97757: return zephyr desk lamp, not the Quartz desk lamp, quantity 7, please.",
+  "expected": {
+   "ref": "LO/97757",
+   "product_code": "LO-7392-Y",
+   "units": 7,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-5",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Bao Tran here. I would like to return Sable shredder, not the Indigo shredder, 6 in total, order LO/36561.",
+  "expected": {
+   "ref": "LO/36561",
+   "product_code": "LO-6229-K",
+   "units": 6,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Bao Tran",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-6",
+  "business": "C",
+  "email": "Bao Tran writing about LO/47652: return kestrel stapler, not the Sable stapler, quantity 5, please.",
+  "expected": {
+   "ref": "LO/47652",
+   "product_code": "LO-7213-K",
+   "units": 5,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-7",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Bao Tran here. I would like to reorder indigo desk lamp, not the Quartz desk lamp, eight in total, order LO/32399.",
+  "expected": {
+   "ref": "LO/32399",
+   "product_code": "LO-0436-R",
+   "units": 8,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Bao Tran",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-8",
+  "business": "C",
+  "email": "Re: order LO/61325. I need to reorder seven of the kestrel binder, not the Quartz binder. Thanks, Sachiko Moriyama",
+  "expected": {
+   "ref": "LO/61325",
+   "product_code": "LO-1799-M",
+   "units": 7,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-9",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Marisol Ochoa here. I would like to exchange zephyr notebook, not the Vellum notebook, 7 in total, order LO/37544.",
+  "expected": {
+   "ref": "LO/37544",
+   "product_code": "LO-1001-H",
+   "units": 7,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-10",
+  "business": "C",
+  "email": "Ifeoma Nwosu writing about LO/47333: exchange Kestrel binder, not the Quartz binder, quantity 1, please.",
+  "expected": {
+   "ref": "LO/47333",
+   "product_code": "LO-1799-M",
+   "units": 1,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-11",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Marisol Ochoa here. I would like to order again sable stapler, not the Vellum stapler, nine in total, order LO/91170.",
+  "expected": {
+   "ref": "LO/91170",
+   "product_code": "LO-5382-C",
+   "units": 9,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-12",
+  "business": "C",
+  "email": "Aksel Ekdahl writing about LO/44162: send back Sable binder, not the Indigo binder, quantity nine, please.",
+  "expected": {
+   "ref": "LO/44162",
+   "product_code": "LO-9909-N",
+   "units": 9,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-13",
+  "business": "C",
+  "email": "Re: order LO/07828. I need to reorder 7 of the Sable shredder, not the Indigo shredder. Thanks, Marisol Ochoa",
+  "expected": {
+   "ref": "LO/07828",
+   "product_code": "LO-6229-K",
+   "units": 7,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-14",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Bao Tran here. I would like to reorder sable monitor stand, not the Quartz monitor stand, 1 in total, order LO/93940.",
+  "expected": {
+   "ref": "LO/93940",
+   "product_code": "LO-8145-S",
+   "units": 1,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Bao Tran",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-15",
+  "business": "C",
+  "email": "Re: order LO/39640. I need to swap 7 of the Indigo shredder, not the Vellum shredder. Thanks, Bao Tran",
+  "expected": {
+   "ref": "LO/39640",
+   "product_code": "LO-0433-U",
+   "units": 7,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-16",
+  "business": "C",
+  "email": "Re: order LO/17229. I need to exchange five of the Zephyr monitor stands, not the Indigo monitor stand. Thanks, Sachiko Moriyama",
+  "expected": {
+   "ref": "LO/17229",
+   "product_code": "LO-1017-A",
+   "units": 5,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-17",
+  "business": "C",
+  "email": "Re: order LO/61730. I need to return seven of the vellum monitor stand, not the Kestrel monitor stand. Thanks, Ottoline Varga",
+  "expected": {
+   "ref": "LO/61730",
+   "product_code": "LO-2457-D",
+   "units": 7,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-18",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Marisol Ochoa here. I would like to return Sable binder, not the Vellum binder, 8 in total, order LO/54896.",
+  "expected": {
+   "ref": "LO/54896",
+   "product_code": "LO-9909-N",
+   "units": 8,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-19",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Aksel Ekdahl here. I would like to exchange Indigo desk lamps, not the Zephyr desk lamp, 3 in total, order LO/68355.",
+  "expected": {
+   "ref": "LO/68355",
+   "product_code": "LO-0436-R",
+   "units": 3,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-20",
+  "business": "C",
+  "email": "Re: order LO/49604. I need to send back 2 of the kestrel shredder, not the Quartz shredder. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "ref": "LO/49604",
+   "product_code": "LO-6860-H",
+   "units": 2,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-21",
+  "business": "C",
+  "email": "Re: order LO/28514. I need to swap 8 of the Quartz monitor stand, not the Vellum monitor stand. Thanks, Bao Tran",
+  "expected": {
+   "ref": "LO/28514",
+   "product_code": "LO-2643-A",
+   "units": 8,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-22",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Marisol Ochoa here. I would like to swap Indigo desk lamps, not the Kestrel desk lamp, 9 in total, order LO/72719.",
+  "expected": {
+   "ref": "LO/72719",
+   "product_code": "LO-0436-R",
+   "units": 9,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-23",
+  "business": "C",
+  "email": "Re: order LO/95131. I need to exchange 5 of the Sable desk lamp, not the Vellum desk lamp. Thanks, Marisol Ochoa",
+  "expected": {
+   "ref": "LO/95131",
+   "product_code": "LO-2474-B",
+   "units": 5,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-24",
+  "business": "C",
+  "email": "Re: order LO/19335. I need to order again 2 of the kestrel notebook, not the Indigo notebook. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "ref": "LO/19335",
+   "product_code": "LO-4424-F",
+   "units": 2,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-25",
+  "business": "C",
+  "email": "Bao Tran writing about LO/21412: exchange Kestrel binders, not the Sable binder, quantity 4, please.",
+  "expected": {
+   "ref": "LO/21412",
+   "product_code": "LO-1799-M",
+   "units": 4,
+   "intent": "swap"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-26",
+  "business": "C",
+  "email": "Anouk Holmgren writing about LO/22425: send back zephyr monitor stand, not the Quartz monitor stand, quantity 9, please.",
+  "expected": {
+   "ref": "LO/22425",
+   "product_code": "LO-1017-A",
+   "units": 9,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-27",
+  "business": "C",
+  "email": "Re: order LO/06820. I need to send back 4 of the Sable stapler, not the Kestrel stapler. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "ref": "LO/06820",
+   "product_code": "LO-5382-C",
+   "units": 4,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-28",
+  "business": "C",
+  "email": "Re: order LO/33258. I need to return four of the Sable desk lamps, not the Quartz desk lamp. Thanks, Ottoline Varga",
+  "expected": {
+   "ref": "LO/33258",
+   "product_code": "LO-2474-B",
+   "units": 4,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-29",
+  "business": "C",
+  "email": "Re: order LO/74243. I need to reorder three of the Zephyr shredders, not the Quartz shredder. Thanks, Marisol Ochoa",
+  "expected": {
+   "ref": "LO/74243",
+   "product_code": "LO-7718-L",
+   "units": 3,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-30",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Aksel Ekdahl here. I would like to return zephyr shredder, not the Indigo shredder, 9 in total, order LO/11835.",
+  "expected": {
+   "ref": "LO/11835",
+   "product_code": "LO-7718-L",
+   "units": 9,
+   "intent": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-31",
+  "business": "C",
+  "email": "Re: order LO/94984. I need to send back 8 of the Vellum shredder, not the Zephyr shredder. Thanks, Anouk Holmgren",
+  "expected": {
+   "ref": "LO/94984",
+   "product_code": "LO-6302-U",
+   "units": 8,
+   "intent": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Anouk Holmgren",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-32",
+  "business": "C",
+  "email": "Re: order LO/41645. I need to exchange 8 of the Sable shredder, not the Zephyr shredder. Thanks, Marisol Ochoa",
+  "expected": {
+   "ref": "LO/41645",
+   "product_code": "LO-6229-K",
+   "units": 8,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-33",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Marisol Ochoa here. I would like to swap Zephyr notebook, not the Vellum notebook, 1 in total, order LO/01289.",
+  "expected": {
+   "ref": "LO/01289",
+   "product_code": "LO-1001-H",
+   "units": 1,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-34",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Tadeusz Wrona here. I would like to order again quartz shredder, not the Indigo shredder, 7 in total, order LO/96797.",
+  "expected": {
+   "ref": "LO/96797",
+   "product_code": "LO-4132-B",
+   "units": 7,
+   "intent": "repeat"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-35",
+  "business": "C",
+  "email": "Re: order LO/34597. I need to reorder 1 of the Kestrel binder, not the Quartz binder. Thanks, Bao Tran",
+  "expected": {
+   "ref": "LO/34597",
+   "product_code": "LO-1799-M",
+   "units": 1,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-36",
+  "business": "C",
+  "email": "Re: order LO/43639. I need to reorder two of the Indigo notebook, not the Zephyr notebook. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "ref": "LO/43639",
+   "product_code": "LO-3998-X",
+   "units": 2,
+   "intent": "repeat"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-37",
+  "business": "C",
+  "email": "Re: order LO/51210. I need to exchange 3 of the Zephyr binder, not the Kestrel binder. Thanks, Sachiko Moriyama",
+  "expected": {
+   "ref": "LO/51210",
+   "product_code": "LO-5343-T",
+   "units": 3,
+   "intent": "swap"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-38",
+  "business": "C",
+  "email": "Hello Lumen Office Co, Tadeusz Wrona here. I would like to swap Sable monitor stand, not the Indigo monitor stand, six in total, order LO/49034.",
+  "expected": {
+   "ref": "LO/49034",
+   "product_code": "LO-8145-S",
+   "units": 6,
+   "intent": "swap"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona",
+  "ptype": "distractor",
+  "format": null
+ },
+ {
+  "id": "m-tc-distractor-C-39",
+  "business": "C",
+  "email": "Tadeusz Wrona writing about LO/28057: return Kestrel shredder, not the Vellum shredder, quantity 8, please.",
+  "expected": {
+   "ref": "LO/28057",
+   "product_code": "LO-6860-H",
+   "units": 8,
+   "intent": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona",
+  "ptype": "distractor",
+  "format": null
+ }
+]
