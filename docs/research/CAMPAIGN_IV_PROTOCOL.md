@@ -1288,3 +1288,88 @@ data. Any smoke output that is seen will be disclosed.
 
 **Cost estimate.** 2,400 generations: about 1.3 s per item for the adapter arms (more at k = 8)
 and 2 s for `PN`, so about 75–90 minutes on 4 CPU threads.
+
+### A14 — 2026-12-21: WS3f — does the plural-fixed retrieval hold on messier text? (registered before any WS3f code, data or output)
+
+**Why.** In WS3e (A13), plural-normalized retrieval (`norm-k3`) lifted the configuration of
+record to 598/600 = 0.997 on new items. That fix exactly reverses the generator's own plural
+rule. The owner asked for a test on messier, more realistic text before adopting it.
+
+**What this is and is not.** No real customer e-mails are available to this project, and none
+will be invented and presented as real. WS3f uses **synthetic e-mails with realistic kinds of
+noise**, written by a process that `norm-k3` was not designed around. A pass here is still not
+evidence about real traffic. That needs owner-supplied, consented e-mails and a separate
+amendment.
+
+**Data (fixed now).** `experiments/campaign4/ws3f/data3f.py`, seed 6311. WS2 businesses,
+catalogs, training data and SKU split are unchanged. WS3e's three templates and eight names
+are reused, and order references are new. There are 600 items: 5 perturbation types × 120,
+each with 40 items per split. The product mention is first drawn with `mention()` as before,
+then perturbed:
+- **`typo_noun`**: one edit in the product noun at an interior position (delete, swap adjacent
+  letters, or substitute a random lowercase letter). For a two-word noun, the edit is in one
+  of its words. The result must differ from every catalog token.
+- **`typo_family`**: the same kind of edit in the family word (e.g. "Embr compass").
+- **`synonym`**: the noun is replaced by a fixed synonym. These are listed now:
+  - Halvorsen Outdoor: backpack→rucksack, compass→orienteering tool, hammock→hanging bed,
+    lantern→lamp, stove→burner, tent→shelter.
+  - Brightwell Kitchens: colander→strainer, grater→zester, ladle→soup spoon,
+    skillet→frying pan, teapot→tea kettle, whisk→beater.
+  - Lumen Office Co: binder→ring folder, desk lamp→table light, monitor stand→screen riser,
+    notebook→notepad, shredder→paper destroyer, stapler→staple gun.
+  The synonym is pluralized with the same rule when the mention was plural.
+- **`format`**: one of these forms, drawn uniformly:
+  - possessive ("Ember compass's");
+  - all caps with "!!" ("EMBER COMPASSES!!");
+  - word order changed ("compasses from the Ember range");
+  - family and noun joined without a space ("EmberCompass").
+- **`distractor`**: the mention is followed by ", not the {other family} {same noun}". The
+  other family is drawn from the same business; the expected SKU is the first product's.
+
+The generator asserts the type and split counts, new order references, and that no SKU code
+appears in an e-mail. The data is committed and pinned by sha256 before any model sees it.
+
+**Retrievers.** These are the WS3e retrievers `k3`, `norm-k3` and `k8`, plus one new retriever
+designed now, before any WS3f data exists:
+- **`tri-k3`**: BM25 (k1 = 1.5, b = 0.75) over character 3-gram bags. Text is lowercased and
+  split into [a-z0-9]+ tokens, which get A13's plural rule and the boundary marks "#tok#". It
+  returns the top 3 "product: sku" rows; the index is the same per-business catalog.
+
+**Arms.** No training. The adapter is WS3c's seed-0 adapter, verified against its digest.
+
+| Arm | Model | Retriever |
+|---|---|---|
+| `RC` | configuration of record (1.5B + WS3c seed-0 adapter, merged, bf16, zero-shot) | `k3` |
+| `RN` | configuration of record | `norm-k3` (the candidate from WS3e) |
+| `R8` | configuration of record | `k8` |
+| `RG` | configuration of record | `tri-k3` |
+| `PN` | 1.5B prompt, bf16, WS3's 2 shots | `norm-k3` |
+
+**Primary outcomes (fixed now).**
+- **G1:** the A12 three-tier floor verdict for `RN` on all 600 items, with the Wilson 95%
+  interval against 0.90. This answers the owner's question.
+- **G2:** `RN` vs `RC`; **G3:** `RG` vs `RN`. Exact two-sided McNemar on the 600 paired items,
+  Holm over the two. A non-significant result is "not distinguished", never "equivalent".
+- **Outcome rule.**
+  - If G1 is "meets" or "consistent", `RN` is reported to the owner as holding on messier
+    synthetic text.
+  - If G1 is "below", the report names the perturbation types that fail.
+  - If `RG` is significantly better than `RN` and reaches at least "consistent", `RG` is
+    reported as an alternative candidate.
+  - The agent changes nothing in the configuration of record.
+
+**Secondary.**
+- Per-type accuracy with Wilson intervals for every arm (descriptive, not tests).
+- Floor verdicts for `R8`, `RG` and `PN`.
+- `RN` vs `PN`, uncorrected.
+- Gold-row recall per retriever and type, without any model.
+- Accuracy conditional on retrieval.
+- SKU-field error types and cost.
+- The A11 rule at 0.90 with reference `PN` and candidates `RN`, `R8` and `RG`: Holm over
+  three, 15% speed tie band, ties go to lower resident memory.
+
+**Smoke run.** Before the freeze, a smoke run may use the first 9 items of the **WS2** test data
+(seen), with the 0.5B model and stand-in adapter. It never reads the WS3f data. Seen output
+will be disclosed.
+
+**Cost estimate.** 3,000 generations, about 1.2–1.6 s each, so roughly 65–80 minutes on CPU.
