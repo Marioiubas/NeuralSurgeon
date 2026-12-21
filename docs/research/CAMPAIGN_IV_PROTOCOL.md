@@ -1131,3 +1131,82 @@ that is seen will be disclosed.
 **Cost estimate.** WS2 trained a 0.5B adapter in 532 s; a 1.5B adapter is expected to take
 roughly 3–4× as long, about 30 min per seed. With evaluation (fp32 about 12 min per arm,
 bf16 about 4 min), the total is about 2.5–3 hours, run detached with a separate waiter.
+
+### A12 — 2026-12-21: WS3d — fresh-item check of the 0.90 accuracy floor (registered before any WS3d code, data or output)
+
+**Why.** On 2026-12-21 the project owner set a 0.90 accuracy floor for the WS2 extraction
+task. Under the A11 rule, that floor selects `L-LR-bf16-s0` (the 1.5B adapter, seed 0, merged,
+bf16) as the configuration of record. It clears the bar on its point estimate only: 164/180 =
+0.911, Wilson 95% 0.86–0.95. The 180-item test split has been used in WS2, WS3, WS3b and WS3c.
+WS3d measures the configuration on items no earlier run has seen.
+
+**This is a check of a recorded requirement, not a promotion.** Whatever the outcome, the
+configuration of record is not changed by an agent; a failed check is reported to the owner.
+
+**Fresh data.** A new generator, `experiments/campaign4/ws3d/data3d.py`, writes 600 test items,
+200 per split. It reuses WS2's businesses A, B and C, their catalogs, system prompts, the WS2
+split of trained and held-out SKUs, concepts, verbs and mention forms, all read from the
+committed WS2 data and generator. New in WS3d:
+- three new e-mail templates and eight new customer names, used in no earlier data (WS2,
+  WS2b, Campaign III, study 1);
+- a new seed; every order reference is new.
+
+| Split | Items | SKUs |
+|---|---|---|
+| `test_seen` | 200 (100 each for A and B) | random training SKUs |
+| `test_unseen_sku` | 200 (100 each for A and B) | the 12 held-out SKUs per business, cycled |
+| `test_unseen_biz` | 200 (business C) | C's 36 SKUs, cycled |
+
+Disjointness (templates, names, order references) and the WS2 invariants (no catalog code
+in any e-mail; unseen-SKU items use no training SKU) are asserted in code. The WS2
+`train`, `calibrate` and `probes` files are copied unchanged into the WS3d data directory,
+because the 2-shot arm draws its examples from `train`. The data is written once and pinned
+by sha256 before any model output on it exists.
+
+**Arms** (the WS3c harness unchanged, bf16, fresh process each, in sequence):
+
+| Arm | What it is |
+|---|---|
+| `L-LR-bf16-s0` | the configuration of record |
+| `L-LR-bf16-s1`, `-s2` | the other 1.5B adapter seeds (secondary) |
+| `L-R-bf16` | 1.5B, 2-shot retrieval prompt (WS3's selected shots) |
+| `S-LR-bf16-s0` | 0.5B adapter, merged, bf16 |
+
+Adapters are verified against their recorded digests before use.
+
+**Primary outcome (K1), fixed now.** Pooled exact-match accuracy of `L-LR-bf16-s0` on the 600
+items, with its Wilson 95% interval:
+- **"Meets the 0.90 floor on fresh items (confirmed)"** if the lower bound is ≥ 0.90.
+- **"Consistent with the 0.90 floor, not confirmed"** if the point estimate is ≥ 0.90 but the
+  lower bound is below 0.90.
+- **"Below the 0.90 floor on fresh items"** if the point estimate is below 0.90. The owner is
+  told that the configuration of record does not meet the stated requirement on fresh data.
+
+**Confirmatory comparisons.** Exact two-sided McNemar on the 600 paired items, Holm over two:
+- **K2**: `L-LR-bf16-s0` vs `L-R-bf16`. Does the adapter beat the prompted 1.5B model? WS3c's H1
+  had 3 vs 0 on 180 items; 600 items give more power.
+- **K3**: `L-LR-bf16-s0` vs `S-LR-bf16-s0`. Does WS3c's H2 (1.5B adapter better than 0.5B
+  adapter) replicate?
+
+A significant result is claimed in its direction; a non-significant one is "not
+distinguished", never "equivalent".
+
+**Decision re-check (secondary).** The A11 rule is re-applied on the fresh items at the owner's
+0.90 floor:
+- reference `L-R-bf16`, which matched `L-R` fp32 on every WS3c item verdict; `L-R` fp32 is not
+  re-run;
+- candidates `S-LR-bf16-s0`, `L-LR-bf16-s0`;
+- Holm over the two candidate comparisons, 15% speed tie band, ties to lower resident memory.
+
+If no candidate qualifies, the report says that no tested configuration meets the owner's
+floor on fresh items.
+
+**Secondary:** per-split accuracy; seeds 1 and 2 against the floor; error types for the SKU
+field; per-query time and memory.
+
+**Smoke run.** Before the freeze, a smoke run may use `WS2_SMOKE` slices of the **WS2** data
+(seen) with the 0.5B model standing in for 1.5B. It never reads the WS3d data. Any smoke
+output that is seen will be disclosed.
+
+**Cost estimate.** About 3,000 generations in bf16: about 0.4–1.2 s per item, so roughly 45–60
+minutes on 4 CPU threads.
