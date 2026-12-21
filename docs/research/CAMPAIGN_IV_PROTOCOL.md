@@ -1042,3 +1042,92 @@ tokens. It never reads the WS5d test file. Any smoke output that is seen will be
 **Cost estimate.** 13 ticket arms × 120 tickets plus 3 × 40 off-task generations: about
 1,700 generations. At the Campaign III rate (about 2–7 s per item on 2 threads), this is
 roughly 1–2.5 hours on 4 threads, run detached with a separate waiter.
+
+### A11 — 2026-12-21: WS3c — a 1.5B adapter and a fixed-reference decision rule (registered before any WS3c code, training or output)
+
+**Why.** WS3 (A4) and WS3b (A6) left two gaps:
+1. **No 1.5B adapter.** The 2×2 of size × adaptation was incomplete: WS3 did no new
+   training, so the larger model was only ever prompted.
+2. **The decision rule depends on which arm happens to be most accurate.** WS3b's rule
+   compared every arm against the most accurate arm. 1.5B int8 weight-only topped it at
+   163/180, by 2 items, and that changed the recommendation from 0.5B bf16 to 1.5B bf16.
+   Adding arms adds chances for one to top the others by noise.
+
+WS3c trains the 1.5B adapter and re-applies the decision with a reference arm fixed now.
+
+**The results are research findings, not a promotion.** Promotion goes through the human
+gate.
+
+**What is already known.** WS2 data and its test split (180 items) have been seen in WS2,
+WS3 and WS3b. Known accuracies:
+
+| Arm | Correct of 180 |
+|---|---|
+| `S-LR-s0` (0.5B adapter, fp32) | 157 |
+| `S-LR-bf16-s0` | 157 |
+| `L-R` (1.5B, 2-shot retrieval prompt, fp32) | 161 |
+| `L-R-bf16` | 161 |
+
+No 1.5B adapter exists, and no output of one has been seen.
+
+**Training.** `experiments/campaign4/ws3c/` trains three adapters on Qwen2.5-1.5B-Instruct
+at the WS3 revision (`989aa79…a306`), seeds 0, 1, 2. Everything else is the WS2 recipe,
+unchanged:
+- `LORA` = r 8, α 16, lr 2e-4, 3 epochs, batch 2, gradient accumulation 4, eval
+  fraction 0.1;
+- the WS2 training rows, with zero-shot retrieval prompts (as for the 0.5B adapters);
+- fp32 on CPU, 4 threads, `neuralsurgeon.tune.lora` with its memory guard enabled; the
+  guard is not bypassed, and if it refuses, the arm is recorded as not run;
+- each seed in its own process. The adapter is written to a new run directory; the base
+  checkpoint is never written. Adapter digests and the training-data digest enter the
+  candidate identity, as in WS2.
+
+**Arms.** The WS3/WS3b harness is used unchanged (prompts, retrieval, generation, scoring,
+cost measurements), each arm in a fresh process, run in sequence:
+
+| Arm | What it is |
+|---|---|
+| `L-LR-s{0,1,2}` | 1.5B + adapter (unmerged, PEFT) + zero-shot retrieval prompt, fp32 |
+| `L-LR-bf16-s{0,1,2}` | the same adapter merged, then the model cast to bf16 |
+| `S-LR-bf16-s0` (re-run) | WS3b's arm, re-timed in this batch; output must match WS3b byte for byte |
+| `L-R-bf16` (re-run) | WS3b's arm, re-timed in this batch; output must match WS3b byte for byte |
+
+**Confirmatory tests.** Exact two-sided McNemar on the 180 paired items, Holm over three:
+
+| Test | Comparison | Question |
+|---|---|---|
+| **H1** | `L-LR-s0` vs `L-R` | Does an adapter help (or hurt) the 1.5B model? |
+| **H2** | `L-LR-s0` vs `S-LR-s0` | Holding adaptation fixed, does size matter? |
+| **H3** | `L-LR-bf16-s0` vs `L-LR-s0` | Does bf16 change the 1.5B adapted model? |
+
+`L-R` already scores 161/180, so H1 has little room. A non-significant H1 is reported as
+not distinguished, never as equivalent. Seeds 1 and 2 are secondary replications.
+
+**Decision rule, fixed now (it replaces the A4 rule for WS3c):**
+- **Fixed reference: `L-R` (fp32, 161/180, from WS3).** It is the configuration that needs
+  no training and no precision change, and its accuracy is known before WS3c, so no WS3c
+  outcome can move it.
+- **Candidates:** the four arms timed in this batch, `S-LR-bf16-s0`, `L-R-bf16`, `L-LR-s0`
+  and `L-LR-bf16-s0`. Every arm outside this set was slower, within its own batch, than its
+  bf16 counterpart here (WS3, WS3b), so restricting the set cannot exclude a faster
+  acceptable arm.
+- **Acceptable:** pooled exact match ≥ 0.80 **and** not significantly worse than `L-R`
+  (exact two-sided McNemar, Holm over the four candidate comparisons, α = 0.05).
+- **Recommended:** the acceptable candidate with the lowest per-query time in this batch.
+  Arms within 15% count as tied; ties go to lower resident memory after setup.
+- If no candidate is acceptable, none is recommended.
+- **Secondary:** the same rule at floors 0.70 and 0.90; lifecycle CPU-seconds at 1,000 and
+  100,000 queries, with the 1.5B training seconds as one-time cost; the WS3b rule (most
+  accurate arm as reference) applied to the same candidates, for comparison only.
+- **Known limitation:** "not significantly worse" is not non-inferiority. With 180 items,
+  an arm several points worse can still pass. This is kept from A4 for continuity and
+  stated with the result.
+
+**Smoke run.** Before the freeze, a smoke run may use `WS2_SMOKE` slices (12 training rows,
+3 items per test split, 1 epoch) with the **0.5B** model standing in for 1.5B, as in WS3.
+No 1.5B adapter is trained and no 1.5B test output exists before the run. Any smoke output
+that is seen will be disclosed.
+
+**Cost estimate.** WS2 trained a 0.5B adapter in 532 s; a 1.5B adapter is expected to take
+roughly 3–4× as long, about 30 min per seed. With evaluation (fp32 about 12 min per arm,
+bf16 about 4 min), the total is about 2.5–3 hours, run detached with a separate waiter.
