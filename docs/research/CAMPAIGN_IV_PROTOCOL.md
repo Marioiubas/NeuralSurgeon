@@ -1210,3 +1210,81 @@ output that is seen will be disclosed.
 
 **Cost estimate.** About 3,000 generations in bf16: about 0.4–1.2 s per item, so roughly 45–60
 minutes on 4 CPU threads.
+
+### A13 — 2026-12-21: WS3e — does fixing retrieval lift the configuration of record to the 0.90 floor? (registered before any WS3e code, data or output)
+
+**Why.** In WS3d (A12) the configuration of record (`L-LR-bf16-s0`) scored 481/600 = 0.80 on
+fresh items, below the owner's 0.90 floor. An exploratory analysis after the results found:
+- for 100 of the 600 items, the BM25 top-3 rows in the prompt did not contain the gold SKU's
+  row;
+- the configuration of record got all 100 of them wrong, and 481/500 of the rest right.
+
+The owner chose a retrieval follow-up. Inspection of the WS3d misses (seen data, after the
+results) shows a likely cause: plural mentions ("Ember compasses") do not match the singular
+catalog token ("compass"). BM25 then matches only the product family word ("Ember"), which
+ties six rows, and the top 3 of the tie is arbitrary. On the WS3d items, recall of the gold row
+was 500/600 at k = 3, 564/600 at k = 5 and 600/600 at k = 8. **Both fixes below were designed
+by looking at WS3d. They are therefore tested on new items only.** WS3d is used for nothing in
+WS3e.
+
+**Retrievers (fixed now).** All use the WS2 BM25 (k1 = 1.5, b = 0.75) over the same
+per-business index of "product: sku" rows; only the stated change differs.
+- `k3`: unchanged WS2/WS3d retrieval, top 3 (control).
+- `norm-k3`: top 3, with each token normalized on both the catalog and the query side: a token
+  ending in "es" whose remainder ends in "ch", "sh", "s" or "x" loses "es"; otherwise a token
+  ending in "s" but not "ss" loses "s". Nothing else changes.
+- `k8`: unchanged tokens, top 8.
+
+Limitation, stated now: `norm-k3` exactly inverts the generator's own plural rule
+(`ws2/data.py: mention`). Real e-mails contain irregular plurals, typos and synonyms that it
+does not handle. A positive result shows the mechanism, not real-world robustness.
+
+**Arms.** No training. Adapters are the WS3c 1.5B seed-0 adapter and are verified against
+their digests before use. Each arm runs in a fresh process.
+
+| Arm | Model | Retriever |
+|---|---|---|
+| `RC` | configuration of record (1.5B + WS3c seed-0 adapter, merged, bf16, zero-shot) | `k3` |
+| `RN` | configuration of record | `norm-k3` |
+| `R8` | configuration of record | `k8` |
+| `PN` | 1.5B prompt, bf16, WS3's 2 shots (WS3d's `L-R-bf16`) | `norm-k3` |
+
+**Data (fixed now).** `experiments/campaign4/ws3e/data3e.py`, seed 5209. It follows WS3d's
+generator: WS2 businesses, catalogs, training data and SKU split, and `mention()` unchanged, so
+the plural rate is the same. It writes 600 new items (200 per split) with:
+- three new templates, none used before, in which the quantity is its own word;
+- eight new customer names not in any earlier generator;
+- order references not used before.
+
+The generator asserts all of this. The data is committed and pinned by sha256 before any
+model sees it.
+
+**Primary outcomes (fixed now).**
+- **F1:** `RN` vs `RC`; **F2:** `R8` vs `RC`. Exact two-sided McNemar on the 600 paired items,
+  Holm over the two. A significant result is claimed in its direction; a non-significant one
+  is "not distinguished", never "equivalent".
+- **Floor verdicts** for `RN` and `R8`, each reported, using A12's three tiers with the Wilson
+  95% interval against 0.90:
+  - "meets the 0.90 floor on fresh items (confirmed)";
+  - "consistent with the 0.90 floor, not confirmed";
+  - "below the 0.90 floor on fresh items".
+  No arm is selected for the verdict.
+- **Outcome rule.** If either arm reaches "meets" or "consistent", it is reported to the owner
+  as a candidate change to the configuration of record. **The agent does not change the
+  configuration of record either way.** If both are below, that is reported.
+
+**Secondary.**
+- `RC` against the floor: does WS3d's 0.80 replicate on new items?
+- `RN` vs `R8`, uncorrected.
+- Gold-row recall per retriever, k and split, computed without any model.
+- Accuracy conditional on whether the gold row was retrieved.
+- SKU-field error types, per-split accuracy, per-query time and memory.
+- The A11 rule at 0.90 with reference `PN` and candidates `RN` and `R8`: Holm over the two,
+  15% speed tie band, ties go to lower resident memory.
+
+**Smoke run.** Before the freeze, a smoke run may use the first 9 items of the **WS2** test data
+(seen), with the 0.5B model and adapter standing in for the 1.5B. It never reads the WS3e
+data. Any smoke output that is seen will be disclosed.
+
+**Cost estimate.** 2,400 generations: about 1.3 s per item for the adapter arms (more at k = 8)
+and 2 s for `PN`, so about 75–90 minutes on 4 CPU threads.
