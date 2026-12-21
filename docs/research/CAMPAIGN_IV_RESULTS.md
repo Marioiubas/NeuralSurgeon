@@ -3,7 +3,7 @@
 This record is updated as workstreams run. Every entry gives a status label, as defined in
 `NEURALSURGEON_MASTER_ROADMAP.md`. **Nothing here is independently accepted.**
 
-Last update: WS3e executed (2026-12-21).
+Last update: WS3f executed (2026-12-21).
 
 ## Executed
 
@@ -17,6 +17,7 @@ Last update: WS3e executed (2026-12-21).
 | WS3c 1.5B adapter and fixed-reference rule (A11) | `experiments/campaign4/ws3c/eff_c.py`: three 1.5B LoRA adapters (WS2 recipe), fp32 and bf16; re-timed 0.5B and 1.5B bf16 arms | The 1.5B adapter scored 164/180 on all seeds; it beats the 0.5B adapter narrowly (7 vs 0, Holm p = 0.047) and is not distinguished from the prompted 1.5B model (3 vs 0). Under a fixed reference (`L-R`), all four candidates are acceptable, and the **0.5B adapter in bf16** is recommended at the 0.80 floor (0.40 s/query); at the 0.90 floor only the **1.5B adapter in bf16** qualifies (0.96 s/query). The project owner set the 0.90 floor, so the 1.5B adapter in bf16 is the configuration of record (not a promotion). | `benchmarks/open_models/campaign4/ws3c/` |
 | WS3d fresh-item check (A12) | `experiments/campaign4/ws3d/eff_d.py`: 600 new items; the configuration of record, its two other seeds, the 1.5B prompt and the 0.5B adapter | **The configuration of record is below the 0.90 floor on fresh items**: 481/600 = 0.80 (Wilson 0.77–0.83). No tested configuration meets 0.90. The 1.5B adapter beats the 0.5B adapter (33 vs 2, Holm p = 7e-8) and is not distinguished from the 1.5B prompt. Exploratory: 100 of the 119 misses are items where retrieval did not return the gold SKU. Reported to the owner; the configuration of record is not changed by an agent. | `benchmarks/open_models/campaign4/ws3d/` |
 | WS3e retrieval fixes (A13) | `experiments/campaign4/ws3e/eff_e.py`: configuration of record with three retrievers, and the prompted 1.5B model, on 600 new items | **A plural-normalizing retriever lifts the configuration of record from 0.855 to 0.997** (85 vs 0, Holm p = 1e-25), confirmed above the 0.90 floor (lower bound 0.988). Top-8 retrieval also clears it (0.963) but is worse than the fix (21 vs 1). The adapter and the prompt are not distinguished once retrieval is fixed. The fix mirrors the generator's plural rule, so it shows the mechanism, not real-world robustness. Reported to the owner as a candidate change; not applied. | `benchmarks/open_models/campaign4/ws3e/` |
+| WS3f noisy mentions (A14) | `experiments/campaign4/ws3f/eff_f.py`: 4 retrievers and the 1.5B prompt on 600 synthetic items with typos, synonyms, format noise and distractors | **The plural fix does not hold: 0.57**, below 0.90 on every noise type except distractors. A character-trigram retriever reaches 0.885 (199 vs 10 over the fix, Holm p = 2e-46), also below 0.90; synonyms are its main failure. No configuration meets the floor; nothing is recommended or changed. | `benchmarks/open_models/campaign4/ws3f/` |
 | WS4 Recovery Lab (A3) | `experiments/campaign4/ws4/lab.py`, 130 test runs on seeds 0–9 | Surgery recovered lr_spike and dead_layer 10/10 with no recomputation. Clipping failed on input_scale (0/10), where rollback won. The lower loss of surgery than rollback reflects an overfitting baseline, not better recovery. | `benchmarks/open_models/campaign4/ws4/` |
 | WS4b Recovery Lab follow-up (A5) | `experiments/campaign4/ws4b/lab_b.py`, 160 runs on seeds 10–19 | Dead layer: `reinit_dead` recovered 10/10, beating removal alone (Holm p = 0.012). lr_spike: surgery equals removing the fault (8/10); the WS4 claim does not replicate. input_scale: surgery 4/10, while a plain lr cut reached 9/10. Rollback recovered 10/10 everywhere at 105 steps. | `benchmarks/open_models/campaign4/ws4b/` |
 | WS5 gated-memory isolation (A7) | `experiments/campaign4/ws5/gate5.py`: 5 test conditions, τ calibrated on pseudo-tenants | **No gate isolates tenants.** Calibrated τ (W1) and centering (W2) both significantly raised tenant-B unchanged answers (0.29 → 0.42 → 0.71), but none came close to 0.95, and leaks stayed at 16 or more. Only per-tenant routing (V2) isolates: 1.00 unchanged, 0 leaks. | `benchmarks/open_models/campaign4/ws5/` |
@@ -546,6 +547,10 @@ human promotion gate. Caveats for this choice:
   adapter scored 598/600 = 0.997 on 600 new items (Wilson 0.988–0.999), confirmed above
   0.90. This is reported to the owner as a candidate change to the configuration of record
   (retriever only). It has not been applied.
+- **Update, WS3f (A14):** on noisy synthetic mentions (typos, synonyms, format, distractors)
+  the plural fix scored 0.57, and the best retriever (character trigrams) 0.885. Both are
+  below 0.90. The WS3e candidate does not hold beyond the generator's plural rule, and
+  nothing tested meets the owner's floor on messy text.
 - All three adapter seeds scored 164, so the choice does not hinge on seed 0.
 
 ### Limitations
@@ -788,6 +793,107 @@ The run needs the WS3c seed-0 1.5B adapter (digest-verified) and takes about 55 
   180/180 (`norm-k3`, `k8`).
 - **Two generator runs failed** the name-collision check before writing any data; the
   colliding names were replaced.
+- **Seen during the run.** Per-arm lines were read from the log. Nothing was changed.
+
+## WS3f — retrieval on noisy mentions (executed, CPU)
+
+| | |
+|---|---|
+| Status | **executed** (research finding; not a promotion; not independently accepted) |
+| Protocol | `CAMPAIGN_IV_PROTOCOL.md` A14, committed before any WS3f code or data (`197a0ee`) |
+| Data | `experiments/campaign4/ws3f/data3f.py`, seed 6311: 600 new **synthetic** items with noisy product mentions, 5 types × 120 (40 per split). Committed at `acf4d07` (manifest sha256 `26101d92…7d18968c`) before any model saw it. No real e-mail was used. |
+| Code | `experiments/campaign4/ws3f/eff_f.py`, `analyze_f.py`, `run_all.sh`, frozen at `765bb0b` |
+| Run | 5 arms in fresh processes, one detached run; the WS3c seed-0 adapter was digest-verified and reused |
+| Outputs | `benchmarks/open_models/campaign4/ws3f/` — `analysis.json`, `run.log`, `raw/*.json`; full digests in commit `788d34b` |
+
+**Why.** WS3e's plural fix (`norm-k3`) reached 0.997, but it exactly reverses the generator's
+plural rule. The owner asked whether it holds on messier text. A14 also registered a
+character-trigram retriever (`tri-k3`), designed before any WS3f data existed.
+
+### Results (600 noisy items)
+
+| Arm | Retriever | Correct | Accuracy (Wilson 95%) | typo noun | typo family | synonym | format | distractor | s/query |
+|---|---|---|---|---|---|---|---|---|---|
+| `RC` (configuration of record) | `k3` | 323 | 0.538 (0.498–0.578) | 62 | 35 | 34 | 72 | 120 | 1.39 |
+| `RN` | `norm-k3` | 342 | 0.570 (0.530–0.609) | 62 | 42 | 33 | 85 | 120 | 1.24 |
+| `R8` | `k8` | 458 | 0.763 (0.728–0.796) | 117 | 66 | 72 | 85 | 118 | 1.19 |
+| `RG` | `tri-k3` | **531** | **0.885 (0.857–0.908)** | 119 | 115 | 57 | 120 | 120 | 1.18 |
+| `PN` (1.5B prompt) | `norm-k3` | 343 | 0.572 (0.532–0.611) | 61 | 44 | 34 | 84 | 120 | 1.86 |
+
+Per-type counts are out of 120. Gold-row recall without any model:
+
+| Retriever | Total | typo noun | typo family | synonym | format | distractor |
+|---|---|---|---|---|---|---|
+| `k3` | 345 | 63 | 36 | 53 | 73 | 120 |
+| `norm-k3` | 365 | 63 | 44 | 52 | 86 | 120 |
+| `k8` | 546 | 120 | 93 | 120 | 93 | 120 |
+| `tri-k3` | 560 | 120 | 120 | 80 | 120 | 120 |
+
+As before, no arm got an item right when the gold row was not retrieved.
+
+### Confirmatory results (A14)
+
+- **G1 (`RN` against the floor): below the 0.90 floor.** 342/600 = 0.570 (Wilson
+  0.530–0.609). All types except distractors are below 0.90 (typo noun, typo family, synonym,
+  format).
+- **G2** (`RN` vs `RC`): 25 vs 6, Holm p = 8.8e-4. The plural fix still helps, but only a
+  little.
+- **G3** (`RG` vs `RN`): 199 vs 10, Holm p = 1.8e-46. **The trigram retriever is much more
+  accurate.** It reaches 0.885 (upper bound 0.908), which is still below 0.90, so under A14's
+  rule it is not reported as a candidate.
+
+**Outcome:** no tested configuration meets the 0.90 floor on noisy synthetic text. The
+configuration of record is not changed.
+
+### Secondary
+
+- Verdicts: `R8`, `RG`, `PN` and `RC` are all below 0.90.
+- `RN` vs `PN`: 5 vs 6, p = 1.0. Adapter and prompt are not distinguished; both fail the same
+  way, at the retrieval step.
+- A11 rule at 0.90 (reference `PN`): no candidate is significantly worse (`R8` and `RG` are
+  better), but none reaches 0.90, so **nothing is recommended**.
+
+### Claims
+
+- **The plural fix does not make the system robust.** On typos, synonyms and
+  run-together names its accuracy is about the same as the unfixed retriever's. WS3e's
+  0.997 reflected the generator's plural rule, as A13 warned.
+- **Character trigrams handle typos and format noise** but not synonyms (57/120).
+- **Synonyms are the hardest type even when retrieval succeeds.** With the gold row in the
+  prompt, `RG` got 57 of its 80 retrieved synonym items right, and `R8` 72 of 120. The model
+  often does not map "hanging bed" to "hammock".
+
+### Exploratory (not registered; computed after the results)
+
+- Without the synonym items, `RG` scores 474/480 = 0.988. Without them, `RN` scores 309/480.
+- **Format subtypes:** for `RN`, joined names ("EmberCompass") are almost always wrong (3/37);
+  caps 28/29, word order 30/30, possessive 24/24. `RG` gets all 120 right.
+
+### Limitations
+
+- Synthetic noise of five chosen kinds, one task family, CPU, single pass per arm.
+- The synonym list was written by the agent; real customers may use other words.
+- **No real e-mail was tested.** That needs owner-supplied, consented e-mails under a new
+  amendment.
+
+### Reproduction
+
+```bash
+experiments/campaign4/ws3f/run_all.sh
+```
+
+```bash
+python experiments/campaign4/ws3f/analyze_f.py benchmarks/open_models/campaign4/ws3f/raw benchmarks/open_models/campaign4/ws3f/analysis.json
+```
+
+### Disclosures
+
+- **Smoke outputs seen before the freeze** (WS2 data, seen; 9 items; 0.5B stand-in): `RC` 8/9,
+  `RN` 9/9, `R8` 7/9, `RG` 9/9, `PN` 8/9. Committed under
+  `benchmarks/open_models/campaign4/ws3f/smoke/`. `tri-k3` recall on the WS2 test data was
+  180/180 (model-free).
+- **A generator bug was fixed before any data was written.** The typo function's swap bound
+  was fixed before the first and only generation.
 - **Seen during the run.** Per-arm lines were read from the log. Nothing was changed.
 
 ## WS4 — Forma Recovery Lab, first controlled study (executed, CPU)
@@ -1615,7 +1721,7 @@ Measured cost: 2674 s (45 min) on 4 CPU threads, under the A10 estimate of 1–2
 | Item | Status | Blocker |
 |---|---|---|
 | Phase 1 rater validation | infrastructure implemented | **Needs human labellers.** Two independent people per item, an adjudicator, and attestation keys. No agent may write these labels. |
-| WS3 follow-up: retrieval robustness beyond regular plurals (typos, synonyms, irregular forms, real e-mails); calibrated int4/int8 (GPTQ, AWQ), compiled kernels, a non-inferiority margin for the decision rule | proposed | Needs an amendment. The plural fix ran in WS3e (A13); adopting it is the owner's decision. |
+| WS3 follow-up: synonym handling (catalog aliases, embedding or hybrid retrieval) on top of trigram retrieval; a test on real, consented e-mails; calibrated int4/int8 (GPTQ, AWQ), compiled kernels, a non-inferiority margin for the decision rule | proposed | Needs an amendment; real e-mails need owner-supplied, consented data. Noise robustness was measured in WS3f (A14). |
 | ComputeMesh distributed runs | adapter implemented | No live coordinator available to this session |
 | Integration with other Noetform projects | proposed (`NOETFORM_INTERFACE_NOTES.md`) | Owners of those projects |
 
