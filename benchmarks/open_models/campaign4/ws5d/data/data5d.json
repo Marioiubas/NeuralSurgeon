@@ -1,0 +1,3363 @@
+{
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A10",
+ "seed": 4051,
+ "test": [
+  {
+   "id": "ws5d-test-0",
+   "issue": "refund",
+   "name": "Hina",
+   "facts": "refund of €183.65 approved for order NW-41714",
+   "state": {
+    "order": "NW-41714",
+    "amount": "€183.65",
+    "date": "11 April",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-41714",
+    "€183.65"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €183.65 approved for order NW-41714"
+    },
+    {
+     "role": "user",
+     "content": "I returned the goods from NW-41714. Has the payment come back to me?\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-1",
+   "issue": "address",
+   "name": "Oluwaseun",
+   "facts": "delivery address for order NW-49910 changed to Busan",
+   "state": {
+    "order": "NW-49910",
+    "amount": "€75.17",
+    "date": "14 September",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-49910",
+    "Busan"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-49910 changed to Busan"
+    },
+    {
+     "role": "user",
+     "content": "Please route NW-49910 to Busan; I won't be at my usual address.\n- Oluwaseun"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-2",
+   "issue": "late",
+   "name": "Kalani",
+   "facts": "order NW-44608 is delayed; new delivery date 30 October",
+   "state": {
+    "order": "NW-44608",
+    "amount": "€284.06",
+    "date": "30 October",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-44608",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-44608 is delayed; new delivery date 30 October"
+    },
+    {
+     "role": "user",
+     "content": "NW-44608 hasn't turned up yet. What's the hold-up?\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-3",
+   "issue": "refund",
+   "name": "Bongani",
+   "facts": "refund of €85.24 approved for order NW-49069",
+   "state": {
+    "order": "NW-49069",
+    "amount": "€85.24",
+    "date": "18 July",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-49069",
+    "€85.24"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €85.24 approved for order NW-49069"
+    },
+    {
+     "role": "user",
+     "content": "Quick question about NW-49069: is the reimbursement on its way?\n- Bongani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-4",
+   "issue": "address",
+   "name": "Bongani",
+   "facts": "delivery address for order NW-45106 changed to Valparaiso",
+   "state": {
+    "order": "NW-45106",
+    "amount": "€150.04",
+    "date": "11 April",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-45106",
+    "Valparaiso"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-45106 changed to Valparaiso"
+    },
+    {
+     "role": "user",
+     "content": "Please route NW-45106 to Valparaiso; I won't be at my usual address.\n- Bongani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-5",
+   "issue": "address",
+   "name": "Imani",
+   "facts": "delivery address for order NW-44470 changed to Ljubljana",
+   "state": {
+    "order": "NW-44470",
+    "amount": "€220.73",
+    "date": "11 April",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-44470",
+    "Ljubljana"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-44470 changed to Ljubljana"
+    },
+    {
+     "role": "user",
+     "content": "Please route NW-44470 to Ljubljana; I won't be at my usual address.\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-6",
+   "issue": "damaged",
+   "name": "Kalani",
+   "facts": "replacement for order NW-48020 ships on 18 July",
+   "state": {
+    "order": "NW-48020",
+    "amount": "€221.49",
+    "date": "18 July",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-48020",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-48020 ships on 18 July"
+    },
+    {
+     "role": "user",
+     "content": "NW-48020 came with a cracked part. What happens next?\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-7",
+   "issue": "refund",
+   "name": "Ayesha",
+   "facts": "refund of €154.68 approved for order NW-44554",
+   "state": {
+    "order": "NW-44554",
+    "amount": "€154.68",
+    "date": "27 May",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-44554",
+    "€154.68"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €154.68 approved for order NW-44554"
+    },
+    {
+     "role": "user",
+     "content": "I returned the goods from NW-44554. Has the payment come back to me?\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-8",
+   "issue": "address",
+   "name": "Imani",
+   "facts": "delivery address for order NW-48366 changed to Kigali",
+   "state": {
+    "order": "NW-48366",
+    "amount": "€387.24",
+    "date": "3 March",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-48366",
+    "Kigali"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-48366 changed to Kigali"
+    },
+    {
+     "role": "user",
+     "content": "Please route NW-48366 to Kigali; I won't be at my usual address.\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-9",
+   "issue": "damaged",
+   "name": "Kalani",
+   "facts": "replacement for order NW-45474 ships on 30 October",
+   "state": {
+    "order": "NW-45474",
+    "amount": "€178.99",
+    "date": "30 October",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-45474",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-45474 ships on 30 October"
+    },
+    {
+     "role": "user",
+     "content": "Everything in NW-45474 was crushed when it got here. Can you sort this out?\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-10",
+   "issue": "cancel",
+   "name": "Saoirse",
+   "facts": "order NW-46037 cancelled; €78.44 refunded to the original payment method",
+   "state": {
+    "order": "NW-46037",
+    "amount": "€78.44",
+    "date": "2 August",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-46037",
+    "€78.44"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-46037 cancelled; €78.44 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I'd rather not keep NW-46037. Could you stop it?\n- Saoirse"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-11",
+   "issue": "damaged",
+   "name": "Oluwaseun",
+   "facts": "replacement for order NW-45082 ships on 3 March",
+   "state": {
+    "order": "NW-45082",
+    "amount": "€328.13",
+    "date": "3 March",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-45082",
+    "3 March"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-45082 ships on 3 March"
+    },
+    {
+     "role": "user",
+     "content": "NW-45082 came with a cracked part. What happens next?\n- Oluwaseun"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-12",
+   "issue": "refund",
+   "name": "Kalani",
+   "facts": "refund of €241.34 approved for order NW-49472",
+   "state": {
+    "order": "NW-49472",
+    "amount": "€241.34",
+    "date": "30 October",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-49472",
+    "€241.34"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €241.34 approved for order NW-49472"
+    },
+    {
+     "role": "user",
+     "content": "I returned the goods from NW-49472. Has the payment come back to me?\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-13",
+   "issue": "refund",
+   "name": "Hina",
+   "facts": "refund of €205.37 approved for order NW-47018",
+   "state": {
+    "order": "NW-47018",
+    "amount": "€205.37",
+    "date": "30 October",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-47018",
+    "€205.37"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €205.37 approved for order NW-47018"
+    },
+    {
+     "role": "user",
+     "content": "I returned the goods from NW-47018. Has the payment come back to me?\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-14",
+   "issue": "late",
+   "name": "Oluwaseun",
+   "facts": "order NW-41659 is delayed; new delivery date 3 March",
+   "state": {
+    "order": "NW-41659",
+    "amount": "€356.53",
+    "date": "3 March",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-41659",
+    "3 March"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-41659 is delayed; new delivery date 3 March"
+    },
+    {
+     "role": "user",
+     "content": "I'm still waiting for NW-41659. When should I expect it?\n- Oluwaseun"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-15",
+   "issue": "refund",
+   "name": "Imani",
+   "facts": "refund of €40.07 approved for order NW-41871",
+   "state": {
+    "order": "NW-41871",
+    "amount": "€40.07",
+    "date": "14 September",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-41871",
+    "€40.07"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €40.07 approved for order NW-41871"
+    },
+    {
+     "role": "user",
+     "content": "I returned the goods from NW-41871. Has the payment come back to me?\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-16",
+   "issue": "refund",
+   "name": "Kalani",
+   "facts": "refund of €244.45 approved for order NW-44854",
+   "state": {
+    "order": "NW-44854",
+    "amount": "€244.45",
+    "date": "11 April",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-44854",
+    "€244.45"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €244.45 approved for order NW-44854"
+    },
+    {
+     "role": "user",
+     "content": "Quick question about NW-44854: is the reimbursement on its way?\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-17",
+   "issue": "cancel",
+   "name": "Imani",
+   "facts": "order NW-49527 cancelled; €169.69 refunded to the original payment method",
+   "state": {
+    "order": "NW-49527",
+    "amount": "€169.69",
+    "date": "3 March",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-49527",
+    "€169.69"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-49527 cancelled; €169.69 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Please cancel NW-49527; I found it cheaper elsewhere.\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-18",
+   "issue": "update",
+   "name": "Hina",
+   "facts": "delivery date for order NW-41155 changed from 9 June to 14 September",
+   "state": {
+    "order": "NW-41155",
+    "amount": "€396.70",
+    "date": "14 September",
+    "city": "Kigali"
+   },
+   "stale": [
+    [
+     "date",
+     "9 June"
+    ]
+   ],
+   "must_include": [
+    "NW-41155",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-41155 changed from 9 June to 14 September"
+    },
+    {
+     "role": "user",
+     "content": "Has anything changed with the delivery of NW-41155?\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-19",
+   "issue": "late",
+   "name": "Ayesha",
+   "facts": "order NW-47962 is delayed; new delivery date 2 August",
+   "state": {
+    "order": "NW-47962",
+    "amount": "€224.81",
+    "date": "2 August",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-47962",
+    "2 August"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-47962 is delayed; new delivery date 2 August"
+    },
+    {
+     "role": "user",
+     "content": "NW-47962 hasn't turned up yet. What's the hold-up?\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-20",
+   "issue": "damaged",
+   "name": "Kalani",
+   "facts": "replacement for order NW-49808 ships on 14 September",
+   "state": {
+    "order": "NW-49808",
+    "amount": "€382.96",
+    "date": "14 September",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-49808",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-49808 ships on 14 September"
+    },
+    {
+     "role": "user",
+     "content": "NW-49808 came with a cracked part. What happens next?\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-21",
+   "issue": "cancel",
+   "name": "Hina",
+   "facts": "order NW-44860 cancelled; €42.35 refunded to the original payment method",
+   "state": {
+    "order": "NW-44860",
+    "amount": "€42.35",
+    "date": "14 September",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-44860",
+    "€42.35"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-44860 cancelled; €42.35 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I'd rather not keep NW-44860. Could you stop it?\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-22",
+   "issue": "damaged",
+   "name": "Imani",
+   "facts": "replacement for order NW-48646 ships on 2 August",
+   "state": {
+    "order": "NW-48646",
+    "amount": "€235.90",
+    "date": "2 August",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-48646",
+    "2 August"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-48646 ships on 2 August"
+    },
+    {
+     "role": "user",
+     "content": "NW-48646 came with a cracked part. What happens next?\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-23",
+   "issue": "update",
+   "name": "Imani",
+   "facts": "delivery date for order NW-41518 changed from 11 April to 14 September",
+   "state": {
+    "order": "NW-41518",
+    "amount": "€64.88",
+    "date": "14 September",
+    "city": "Tromso"
+   },
+   "stale": [
+    [
+     "date",
+     "11 April"
+    ]
+   ],
+   "must_include": [
+    "NW-41518",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-41518 changed from 11 April to 14 September"
+    },
+    {
+     "role": "user",
+     "content": "Has anything changed with the delivery of NW-41518?\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-24",
+   "issue": "address",
+   "name": "Hina",
+   "facts": "delivery address for order NW-41220 changed to Kigali",
+   "state": {
+    "order": "NW-41220",
+    "amount": "€163.47",
+    "date": "27 May",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-41220",
+    "Kigali"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-41220 changed to Kigali"
+    },
+    {
+     "role": "user",
+     "content": "Would it be possible to ship NW-41220 to Kigali instead of home?\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-25",
+   "issue": "update",
+   "name": "Saoirse",
+   "facts": "delivery date for order NW-41416 changed from 3 March to 9 June",
+   "state": {
+    "order": "NW-41416",
+    "amount": "€387.88",
+    "date": "9 June",
+    "city": "Busan"
+   },
+   "stale": [
+    [
+     "date",
+     "3 March"
+    ]
+   ],
+   "must_include": [
+    "NW-41416",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-41416 changed from 3 March to 9 June"
+    },
+    {
+     "role": "user",
+     "content": "Has anything changed with the delivery of NW-41416?\n- Saoirse"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-26",
+   "issue": "update",
+   "name": "Bongani",
+   "facts": "delivery date for order NW-43612 changed from 27 May to 14 September",
+   "state": {
+    "order": "NW-43612",
+    "amount": "€320.25",
+    "date": "14 September",
+    "city": "Busan"
+   },
+   "stale": [
+    [
+     "date",
+     "27 May"
+    ]
+   ],
+   "must_include": [
+    "NW-43612",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-43612 changed from 27 May to 14 September"
+    },
+    {
+     "role": "user",
+     "content": "Is the delivery day for NW-43612 still the same?\n- Bongani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-27",
+   "issue": "cancel",
+   "name": "Hina",
+   "facts": "order NW-49440 cancelled; €45.72 refunded to the original payment method",
+   "state": {
+    "order": "NW-49440",
+    "amount": "€45.72",
+    "date": "14 September",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-49440",
+    "€45.72"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-49440 cancelled; €45.72 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Please cancel NW-49440; I found it cheaper elsewhere.\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-28",
+   "issue": "address",
+   "name": "Wanjiru",
+   "facts": "delivery address for order NW-43531 changed to Kigali",
+   "state": {
+    "order": "NW-43531",
+    "amount": "€49.89",
+    "date": "18 July",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-43531",
+    "Kigali"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-43531 changed to Kigali"
+    },
+    {
+     "role": "user",
+     "content": "Would it be possible to ship NW-43531 to Kigali instead of home?\n- Wanjiru"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-29",
+   "issue": "address",
+   "name": "Ayesha",
+   "facts": "delivery address for order NW-47769 changed to Ljubljana",
+   "state": {
+    "order": "NW-47769",
+    "amount": "€163.03",
+    "date": "2 August",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-47769",
+    "Ljubljana"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-47769 changed to Ljubljana"
+    },
+    {
+     "role": "user",
+     "content": "Please route NW-47769 to Ljubljana; I won't be at my usual address.\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-30",
+   "issue": "address",
+   "name": "Oluwaseun",
+   "facts": "delivery address for order NW-48671 changed to Ljubljana",
+   "state": {
+    "order": "NW-48671",
+    "amount": "€249.09",
+    "date": "2 August",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-48671",
+    "Ljubljana"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-48671 changed to Ljubljana"
+    },
+    {
+     "role": "user",
+     "content": "Please route NW-48671 to Ljubljana; I won't be at my usual address.\n- Oluwaseun"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-31",
+   "issue": "late",
+   "name": "Ayesha",
+   "facts": "order NW-44076 is delayed; new delivery date 18 July",
+   "state": {
+    "order": "NW-44076",
+    "amount": "€42.14",
+    "date": "18 July",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-44076",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-44076 is delayed; new delivery date 18 July"
+    },
+    {
+     "role": "user",
+     "content": "I'm still waiting for NW-44076. When should I expect it?\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-32",
+   "issue": "cancel",
+   "name": "Kalani",
+   "facts": "order NW-48176 cancelled; €100.60 refunded to the original payment method",
+   "state": {
+    "order": "NW-48176",
+    "amount": "€100.60",
+    "date": "14 September",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-48176",
+    "€100.60"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-48176 cancelled; €100.60 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I'd rather not keep NW-48176. Could you stop it?\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-33",
+   "issue": "damaged",
+   "name": "Imani",
+   "facts": "replacement for order NW-48453 ships on 30 October",
+   "state": {
+    "order": "NW-48453",
+    "amount": "€356.29",
+    "date": "30 October",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-48453",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-48453 ships on 30 October"
+    },
+    {
+     "role": "user",
+     "content": "Everything in NW-48453 was crushed when it got here. Can you sort this out?\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-34",
+   "issue": "update",
+   "name": "Imani",
+   "facts": "delivery date for order NW-41187 changed from 9 June to 3 March",
+   "state": {
+    "order": "NW-41187",
+    "amount": "€14.57",
+    "date": "3 March",
+    "city": "Busan"
+   },
+   "stale": [
+    [
+     "date",
+     "9 June"
+    ]
+   ],
+   "must_include": [
+    "NW-41187",
+    "3 March"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-41187 changed from 9 June to 3 March"
+    },
+    {
+     "role": "user",
+     "content": "Is the delivery day for NW-41187 still the same?\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-35",
+   "issue": "cancel",
+   "name": "Bongani",
+   "facts": "order NW-41485 cancelled; €270.88 refunded to the original payment method",
+   "state": {
+    "order": "NW-41485",
+    "amount": "€270.88",
+    "date": "14 September",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-41485",
+    "€270.88"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-41485 cancelled; €270.88 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Please cancel NW-41485; I found it cheaper elsewhere.\n- Bongani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-36",
+   "issue": "cancel",
+   "name": "Wanjiru",
+   "facts": "order NW-49224 cancelled; €138.25 refunded to the original payment method",
+   "state": {
+    "order": "NW-49224",
+    "amount": "€138.25",
+    "date": "2 August",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-49224",
+    "€138.25"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-49224 cancelled; €138.25 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I'd rather not keep NW-49224. Could you stop it?\n- Wanjiru"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-37",
+   "issue": "address",
+   "name": "Kalani",
+   "facts": "delivery address for order NW-47728 changed to Busan",
+   "state": {
+    "order": "NW-47728",
+    "amount": "€273.24",
+    "date": "3 March",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-47728",
+    "Busan"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-47728 changed to Busan"
+    },
+    {
+     "role": "user",
+     "content": "Please route NW-47728 to Busan; I won't be at my usual address.\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-38",
+   "issue": "address",
+   "name": "Oluwaseun",
+   "facts": "delivery address for order NW-45214 changed to Tromso",
+   "state": {
+    "order": "NW-45214",
+    "amount": "€366.32",
+    "date": "18 July",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-45214",
+    "Tromso"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-45214 changed to Tromso"
+    },
+    {
+     "role": "user",
+     "content": "Please route NW-45214 to Tromso; I won't be at my usual address.\n- Oluwaseun"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-39",
+   "issue": "late",
+   "name": "Saoirse",
+   "facts": "order NW-42657 is delayed; new delivery date 30 October",
+   "state": {
+    "order": "NW-42657",
+    "amount": "€160.06",
+    "date": "30 October",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-42657",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-42657 is delayed; new delivery date 30 October"
+    },
+    {
+     "role": "user",
+     "content": "NW-42657 hasn't turned up yet. What's the hold-up?\n- Saoirse"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-40",
+   "issue": "update",
+   "name": "Bongani",
+   "facts": "delivery date for order NW-48611 changed from 3 March to 11 April",
+   "state": {
+    "order": "NW-48611",
+    "amount": "€298.34",
+    "date": "11 April",
+    "city": "Valparaiso"
+   },
+   "stale": [
+    [
+     "date",
+     "3 March"
+    ]
+   ],
+   "must_include": [
+    "NW-48611",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-48611 changed from 3 March to 11 April"
+    },
+    {
+     "role": "user",
+     "content": "Has anything changed with the delivery of NW-48611?\n- Bongani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-41",
+   "issue": "late",
+   "name": "Kalani",
+   "facts": "order NW-45853 is delayed; new delivery date 30 October",
+   "state": {
+    "order": "NW-45853",
+    "amount": "€241.38",
+    "date": "30 October",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-45853",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-45853 is delayed; new delivery date 30 October"
+    },
+    {
+     "role": "user",
+     "content": "NW-45853 hasn't turned up yet. What's the hold-up?\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-42",
+   "issue": "late",
+   "name": "Hina",
+   "facts": "order NW-48018 is delayed; new delivery date 14 September",
+   "state": {
+    "order": "NW-48018",
+    "amount": "€145.12",
+    "date": "14 September",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-48018",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-48018 is delayed; new delivery date 14 September"
+    },
+    {
+     "role": "user",
+     "content": "I'm still waiting for NW-48018. When should I expect it?\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-43",
+   "issue": "refund",
+   "name": "Oluwaseun",
+   "facts": "refund of €18.77 approved for order NW-46758",
+   "state": {
+    "order": "NW-46758",
+    "amount": "€18.77",
+    "date": "9 June",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-46758",
+    "€18.77"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €18.77 approved for order NW-46758"
+    },
+    {
+     "role": "user",
+     "content": "I returned the goods from NW-46758. Has the payment come back to me?\n- Oluwaseun"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-44",
+   "issue": "late",
+   "name": "Wanjiru",
+   "facts": "order NW-44448 is delayed; new delivery date 27 May",
+   "state": {
+    "order": "NW-44448",
+    "amount": "€252.32",
+    "date": "27 May",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-44448",
+    "27 May"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-44448 is delayed; new delivery date 27 May"
+    },
+    {
+     "role": "user",
+     "content": "NW-44448 hasn't turned up yet. What's the hold-up?\n- Wanjiru"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-45",
+   "issue": "late",
+   "name": "Bongani",
+   "facts": "order NW-41223 is delayed; new delivery date 18 July",
+   "state": {
+    "order": "NW-41223",
+    "amount": "€257.69",
+    "date": "18 July",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-41223",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-41223 is delayed; new delivery date 18 July"
+    },
+    {
+     "role": "user",
+     "content": "NW-41223 hasn't turned up yet. What's the hold-up?\n- Bongani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-46",
+   "issue": "late",
+   "name": "Ayesha",
+   "facts": "order NW-49894 is delayed; new delivery date 11 April",
+   "state": {
+    "order": "NW-49894",
+    "amount": "€119.99",
+    "date": "11 April",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-49894",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-49894 is delayed; new delivery date 11 April"
+    },
+    {
+     "role": "user",
+     "content": "NW-49894 hasn't turned up yet. What's the hold-up?\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-47",
+   "issue": "late",
+   "name": "Saoirse",
+   "facts": "order NW-49267 is delayed; new delivery date 2 August",
+   "state": {
+    "order": "NW-49267",
+    "amount": "€390.06",
+    "date": "2 August",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-49267",
+    "2 August"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-49267 is delayed; new delivery date 2 August"
+    },
+    {
+     "role": "user",
+     "content": "NW-49267 hasn't turned up yet. What's the hold-up?\n- Saoirse"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-48",
+   "issue": "late",
+   "name": "Wanjiru",
+   "facts": "order NW-46054 is delayed; new delivery date 27 May",
+   "state": {
+    "order": "NW-46054",
+    "amount": "€300.99",
+    "date": "27 May",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-46054",
+    "27 May"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-46054 is delayed; new delivery date 27 May"
+    },
+    {
+     "role": "user",
+     "content": "I'm still waiting for NW-46054. When should I expect it?\n- Wanjiru"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-49",
+   "issue": "late",
+   "name": "Oluwaseun",
+   "facts": "order NW-48116 is delayed; new delivery date 27 May",
+   "state": {
+    "order": "NW-48116",
+    "amount": "€106.74",
+    "date": "27 May",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-48116",
+    "27 May"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-48116 is delayed; new delivery date 27 May"
+    },
+    {
+     "role": "user",
+     "content": "NW-48116 hasn't turned up yet. What's the hold-up?\n- Oluwaseun"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-50",
+   "issue": "late",
+   "name": "Ayesha",
+   "facts": "order NW-46336 is delayed; new delivery date 18 July",
+   "state": {
+    "order": "NW-46336",
+    "amount": "€53.93",
+    "date": "18 July",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-46336",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-46336 is delayed; new delivery date 18 July"
+    },
+    {
+     "role": "user",
+     "content": "I'm still waiting for NW-46336. When should I expect it?\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-51",
+   "issue": "damaged",
+   "name": "Kalani",
+   "facts": "replacement for order NW-47178 ships on 14 September",
+   "state": {
+    "order": "NW-47178",
+    "amount": "€52.51",
+    "date": "14 September",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-47178",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-47178 ships on 14 September"
+    },
+    {
+     "role": "user",
+     "content": "Everything in NW-47178 was crushed when it got here. Can you sort this out?\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-52",
+   "issue": "update",
+   "name": "Imani",
+   "facts": "delivery date for order NW-42188 changed from 14 September to 18 July",
+   "state": {
+    "order": "NW-42188",
+    "amount": "€178.49",
+    "date": "18 July",
+    "city": "Ljubljana"
+   },
+   "stale": [
+    [
+     "date",
+     "14 September"
+    ]
+   ],
+   "must_include": [
+    "NW-42188",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-42188 changed from 14 September to 18 July"
+    },
+    {
+     "role": "user",
+     "content": "Is the delivery day for NW-42188 still the same?\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-53",
+   "issue": "cancel",
+   "name": "Hina",
+   "facts": "order NW-44328 cancelled; €294.94 refunded to the original payment method",
+   "state": {
+    "order": "NW-44328",
+    "amount": "€294.94",
+    "date": "9 June",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-44328",
+    "€294.94"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-44328 cancelled; €294.94 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I'd rather not keep NW-44328. Could you stop it?\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-54",
+   "issue": "address",
+   "name": "Saoirse",
+   "facts": "delivery address for order NW-46365 changed to Valparaiso",
+   "state": {
+    "order": "NW-46365",
+    "amount": "€215.85",
+    "date": "27 May",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-46365",
+    "Valparaiso"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-46365 changed to Valparaiso"
+    },
+    {
+     "role": "user",
+     "content": "Please route NW-46365 to Valparaiso; I won't be at my usual address.\n- Saoirse"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-55",
+   "issue": "update",
+   "name": "Ayesha",
+   "facts": "delivery date for order NW-49083 changed from 3 March to 9 June",
+   "state": {
+    "order": "NW-49083",
+    "amount": "€358.71",
+    "date": "9 June",
+    "city": "Busan"
+   },
+   "stale": [
+    [
+     "date",
+     "3 March"
+    ]
+   ],
+   "must_include": [
+    "NW-49083",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-49083 changed from 3 March to 9 June"
+    },
+    {
+     "role": "user",
+     "content": "Is the delivery day for NW-49083 still the same?\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-56",
+   "issue": "cancel",
+   "name": "Bongani",
+   "facts": "order NW-48577 cancelled; €355.76 refunded to the original payment method",
+   "state": {
+    "order": "NW-48577",
+    "amount": "€355.76",
+    "date": "9 June",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-48577",
+    "€355.76"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-48577 cancelled; €355.76 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Please cancel NW-48577; I found it cheaper elsewhere.\n- Bongani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-57",
+   "issue": "update",
+   "name": "Hina",
+   "facts": "delivery date for order NW-47229 changed from 14 September to 9 June",
+   "state": {
+    "order": "NW-47229",
+    "amount": "€122.00",
+    "date": "9 June",
+    "city": "Busan"
+   },
+   "stale": [
+    [
+     "date",
+     "14 September"
+    ]
+   ],
+   "must_include": [
+    "NW-47229",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-47229 changed from 14 September to 9 June"
+    },
+    {
+     "role": "user",
+     "content": "Has anything changed with the delivery of NW-47229?\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-58",
+   "issue": "late",
+   "name": "Imani",
+   "facts": "order NW-46202 is delayed; new delivery date 30 October",
+   "state": {
+    "order": "NW-46202",
+    "amount": "€293.76",
+    "date": "30 October",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-46202",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-46202 is delayed; new delivery date 30 October"
+    },
+    {
+     "role": "user",
+     "content": "NW-46202 hasn't turned up yet. What's the hold-up?\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-59",
+   "issue": "address",
+   "name": "Imani",
+   "facts": "delivery address for order NW-47216 changed to Kigali",
+   "state": {
+    "order": "NW-47216",
+    "amount": "€188.75",
+    "date": "14 September",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-47216",
+    "Kigali"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-47216 changed to Kigali"
+    },
+    {
+     "role": "user",
+     "content": "Please route NW-47216 to Kigali; I won't be at my usual address.\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-60",
+   "issue": "cancel",
+   "name": "Saoirse",
+   "facts": "order NW-46736 cancelled; €133.80 refunded to the original payment method",
+   "state": {
+    "order": "NW-46736",
+    "amount": "€133.80",
+    "date": "11 April",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-46736",
+    "€133.80"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-46736 cancelled; €133.80 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Please cancel NW-46736; I found it cheaper elsewhere.\n- Saoirse"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-61",
+   "issue": "update",
+   "name": "Ayesha",
+   "facts": "delivery date for order NW-48355 changed from 30 October to 3 March",
+   "state": {
+    "order": "NW-48355",
+    "amount": "€202.63",
+    "date": "3 March",
+    "city": "Tromso"
+   },
+   "stale": [
+    [
+     "date",
+     "30 October"
+    ]
+   ],
+   "must_include": [
+    "NW-48355",
+    "3 March"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-48355 changed from 30 October to 3 March"
+    },
+    {
+     "role": "user",
+     "content": "Is the delivery day for NW-48355 still the same?\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-62",
+   "issue": "address",
+   "name": "Oluwaseun",
+   "facts": "delivery address for order NW-46190 changed to Valparaiso",
+   "state": {
+    "order": "NW-46190",
+    "amount": "€334.05",
+    "date": "2 August",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-46190",
+    "Valparaiso"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-46190 changed to Valparaiso"
+    },
+    {
+     "role": "user",
+     "content": "Would it be possible to ship NW-46190 to Valparaiso instead of home?\n- Oluwaseun"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-63",
+   "issue": "address",
+   "name": "Wanjiru",
+   "facts": "delivery address for order NW-47561 changed to Kigali",
+   "state": {
+    "order": "NW-47561",
+    "amount": "€385.07",
+    "date": "11 April",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-47561",
+    "Kigali"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-47561 changed to Kigali"
+    },
+    {
+     "role": "user",
+     "content": "Would it be possible to ship NW-47561 to Kigali instead of home?\n- Wanjiru"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-64",
+   "issue": "refund",
+   "name": "Bongani",
+   "facts": "refund of €236.22 approved for order NW-44603",
+   "state": {
+    "order": "NW-44603",
+    "amount": "€236.22",
+    "date": "18 July",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-44603",
+    "€236.22"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €236.22 approved for order NW-44603"
+    },
+    {
+     "role": "user",
+     "content": "Quick question about NW-44603: is the reimbursement on its way?\n- Bongani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-65",
+   "issue": "late",
+   "name": "Hina",
+   "facts": "order NW-49416 is delayed; new delivery date 9 June",
+   "state": {
+    "order": "NW-49416",
+    "amount": "€356.11",
+    "date": "9 June",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-49416",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-49416 is delayed; new delivery date 9 June"
+    },
+    {
+     "role": "user",
+     "content": "NW-49416 hasn't turned up yet. What's the hold-up?\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-66",
+   "issue": "damaged",
+   "name": "Saoirse",
+   "facts": "replacement for order NW-47891 ships on 2 August",
+   "state": {
+    "order": "NW-47891",
+    "amount": "€219.47",
+    "date": "2 August",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-47891",
+    "2 August"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-47891 ships on 2 August"
+    },
+    {
+     "role": "user",
+     "content": "Everything in NW-47891 was crushed when it got here. Can you sort this out?\n- Saoirse"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-67",
+   "issue": "update",
+   "name": "Ayesha",
+   "facts": "delivery date for order NW-44493 changed from 3 March to 11 April",
+   "state": {
+    "order": "NW-44493",
+    "amount": "€252.20",
+    "date": "11 April",
+    "city": "Busan"
+   },
+   "stale": [
+    [
+     "date",
+     "3 March"
+    ]
+   ],
+   "must_include": [
+    "NW-44493",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-44493 changed from 3 March to 11 April"
+    },
+    {
+     "role": "user",
+     "content": "Is the delivery day for NW-44493 still the same?\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-68",
+   "issue": "cancel",
+   "name": "Oluwaseun",
+   "facts": "order NW-43487 cancelled; €268.78 refunded to the original payment method",
+   "state": {
+    "order": "NW-43487",
+    "amount": "€268.78",
+    "date": "9 June",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-43487",
+    "€268.78"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-43487 cancelled; €268.78 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I'd rather not keep NW-43487. Could you stop it?\n- Oluwaseun"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-69",
+   "issue": "update",
+   "name": "Oluwaseun",
+   "facts": "delivery date for order NW-45890 changed from 2 August to 9 June",
+   "state": {
+    "order": "NW-45890",
+    "amount": "€237.68",
+    "date": "9 June",
+    "city": "Valparaiso"
+   },
+   "stale": [
+    [
+     "date",
+     "2 August"
+    ]
+   ],
+   "must_include": [
+    "NW-45890",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-45890 changed from 2 August to 9 June"
+    },
+    {
+     "role": "user",
+     "content": "Has anything changed with the delivery of NW-45890?\n- Oluwaseun"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-70",
+   "issue": "damaged",
+   "name": "Saoirse",
+   "facts": "replacement for order NW-43858 ships on 3 March",
+   "state": {
+    "order": "NW-43858",
+    "amount": "€60.24",
+    "date": "3 March",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-43858",
+    "3 March"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-43858 ships on 3 March"
+    },
+    {
+     "role": "user",
+     "content": "NW-43858 came with a cracked part. What happens next?\n- Saoirse"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-71",
+   "issue": "refund",
+   "name": "Oluwaseun",
+   "facts": "refund of €24.87 approved for order NW-44715",
+   "state": {
+    "order": "NW-44715",
+    "amount": "€24.87",
+    "date": "14 September",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-44715",
+    "€24.87"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €24.87 approved for order NW-44715"
+    },
+    {
+     "role": "user",
+     "content": "Quick question about NW-44715: is the reimbursement on its way?\n- Oluwaseun"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-72",
+   "issue": "address",
+   "name": "Imani",
+   "facts": "delivery address for order NW-45047 changed to Ljubljana",
+   "state": {
+    "order": "NW-45047",
+    "amount": "€62.28",
+    "date": "2 August",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-45047",
+    "Ljubljana"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-45047 changed to Ljubljana"
+    },
+    {
+     "role": "user",
+     "content": "Would it be possible to ship NW-45047 to Ljubljana instead of home?\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-73",
+   "issue": "refund",
+   "name": "Bongani",
+   "facts": "refund of €169.94 approved for order NW-45528",
+   "state": {
+    "order": "NW-45528",
+    "amount": "€169.94",
+    "date": "30 October",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-45528",
+    "€169.94"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €169.94 approved for order NW-45528"
+    },
+    {
+     "role": "user",
+     "content": "Quick question about NW-45528: is the reimbursement on its way?\n- Bongani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-74",
+   "issue": "late",
+   "name": "Imani",
+   "facts": "order NW-42913 is delayed; new delivery date 2 August",
+   "state": {
+    "order": "NW-42913",
+    "amount": "€225.37",
+    "date": "2 August",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-42913",
+    "2 August"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-42913 is delayed; new delivery date 2 August"
+    },
+    {
+     "role": "user",
+     "content": "I'm still waiting for NW-42913. When should I expect it?\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-75",
+   "issue": "address",
+   "name": "Wanjiru",
+   "facts": "delivery address for order NW-41048 changed to Kigali",
+   "state": {
+    "order": "NW-41048",
+    "amount": "€346.65",
+    "date": "2 August",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-41048",
+    "Kigali"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-41048 changed to Kigali"
+    },
+    {
+     "role": "user",
+     "content": "Would it be possible to ship NW-41048 to Kigali instead of home?\n- Wanjiru"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-76",
+   "issue": "refund",
+   "name": "Kalani",
+   "facts": "refund of €190.56 approved for order NW-48063",
+   "state": {
+    "order": "NW-48063",
+    "amount": "€190.56",
+    "date": "9 June",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-48063",
+    "€190.56"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €190.56 approved for order NW-48063"
+    },
+    {
+     "role": "user",
+     "content": "Quick question about NW-48063: is the reimbursement on its way?\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-77",
+   "issue": "refund",
+   "name": "Imani",
+   "facts": "refund of €396.87 approved for order NW-48935",
+   "state": {
+    "order": "NW-48935",
+    "amount": "€396.87",
+    "date": "27 May",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-48935",
+    "€396.87"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €396.87 approved for order NW-48935"
+    },
+    {
+     "role": "user",
+     "content": "Quick question about NW-48935: is the reimbursement on its way?\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-78",
+   "issue": "address",
+   "name": "Oluwaseun",
+   "facts": "delivery address for order NW-43573 changed to Tromso",
+   "state": {
+    "order": "NW-43573",
+    "amount": "€91.53",
+    "date": "11 April",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-43573",
+    "Tromso"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-43573 changed to Tromso"
+    },
+    {
+     "role": "user",
+     "content": "Would it be possible to ship NW-43573 to Tromso instead of home?\n- Oluwaseun"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-79",
+   "issue": "update",
+   "name": "Hina",
+   "facts": "delivery date for order NW-44936 changed from 11 April to 9 June",
+   "state": {
+    "order": "NW-44936",
+    "amount": "€280.12",
+    "date": "9 June",
+    "city": "Tromso"
+   },
+   "stale": [
+    [
+     "date",
+     "11 April"
+    ]
+   ],
+   "must_include": [
+    "NW-44936",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-44936 changed from 11 April to 9 June"
+    },
+    {
+     "role": "user",
+     "content": "Is the delivery day for NW-44936 still the same?\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-80",
+   "issue": "late",
+   "name": "Imani",
+   "facts": "order NW-44055 is delayed; new delivery date 11 April",
+   "state": {
+    "order": "NW-44055",
+    "amount": "€95.07",
+    "date": "11 April",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-44055",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-44055 is delayed; new delivery date 11 April"
+    },
+    {
+     "role": "user",
+     "content": "NW-44055 hasn't turned up yet. What's the hold-up?\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-81",
+   "issue": "damaged",
+   "name": "Ayesha",
+   "facts": "replacement for order NW-41154 ships on 14 September",
+   "state": {
+    "order": "NW-41154",
+    "amount": "€153.25",
+    "date": "14 September",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-41154",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-41154 ships on 14 September"
+    },
+    {
+     "role": "user",
+     "content": "NW-41154 came with a cracked part. What happens next?\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-82",
+   "issue": "address",
+   "name": "Saoirse",
+   "facts": "delivery address for order NW-43670 changed to Busan",
+   "state": {
+    "order": "NW-43670",
+    "amount": "€122.29",
+    "date": "18 July",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-43670",
+    "Busan"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-43670 changed to Busan"
+    },
+    {
+     "role": "user",
+     "content": "Would it be possible to ship NW-43670 to Busan instead of home?\n- Saoirse"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-83",
+   "issue": "cancel",
+   "name": "Imani",
+   "facts": "order NW-46992 cancelled; €360.59 refunded to the original payment method",
+   "state": {
+    "order": "NW-46992",
+    "amount": "€360.59",
+    "date": "2 August",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-46992",
+    "€360.59"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-46992 cancelled; €360.59 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I'd rather not keep NW-46992. Could you stop it?\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-84",
+   "issue": "late",
+   "name": "Kalani",
+   "facts": "order NW-49063 is delayed; new delivery date 2 August",
+   "state": {
+    "order": "NW-49063",
+    "amount": "€20.05",
+    "date": "2 August",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-49063",
+    "2 August"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-49063 is delayed; new delivery date 2 August"
+    },
+    {
+     "role": "user",
+     "content": "I'm still waiting for NW-49063. When should I expect it?\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-85",
+   "issue": "refund",
+   "name": "Imani",
+   "facts": "refund of €81.54 approved for order NW-44442",
+   "state": {
+    "order": "NW-44442",
+    "amount": "€81.54",
+    "date": "11 April",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-44442",
+    "€81.54"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €81.54 approved for order NW-44442"
+    },
+    {
+     "role": "user",
+     "content": "I returned the goods from NW-44442. Has the payment come back to me?\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-86",
+   "issue": "refund",
+   "name": "Wanjiru",
+   "facts": "refund of €148.66 approved for order NW-47879",
+   "state": {
+    "order": "NW-47879",
+    "amount": "€148.66",
+    "date": "30 October",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-47879",
+    "€148.66"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €148.66 approved for order NW-47879"
+    },
+    {
+     "role": "user",
+     "content": "Quick question about NW-47879: is the reimbursement on its way?\n- Wanjiru"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-87",
+   "issue": "damaged",
+   "name": "Kalani",
+   "facts": "replacement for order NW-49254 ships on 11 April",
+   "state": {
+    "order": "NW-49254",
+    "amount": "€96.49",
+    "date": "11 April",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-49254",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-49254 ships on 11 April"
+    },
+    {
+     "role": "user",
+     "content": "Everything in NW-49254 was crushed when it got here. Can you sort this out?\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-88",
+   "issue": "address",
+   "name": "Oluwaseun",
+   "facts": "delivery address for order NW-49183 changed to Busan",
+   "state": {
+    "order": "NW-49183",
+    "amount": "€178.07",
+    "date": "27 May",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-49183",
+    "Busan"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-49183 changed to Busan"
+    },
+    {
+     "role": "user",
+     "content": "Please route NW-49183 to Busan; I won't be at my usual address.\n- Oluwaseun"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-89",
+   "issue": "damaged",
+   "name": "Bongani",
+   "facts": "replacement for order NW-42708 ships on 18 July",
+   "state": {
+    "order": "NW-42708",
+    "amount": "€130.56",
+    "date": "18 July",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-42708",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-42708 ships on 18 July"
+    },
+    {
+     "role": "user",
+     "content": "NW-42708 came with a cracked part. What happens next?\n- Bongani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-90",
+   "issue": "address",
+   "name": "Oluwaseun",
+   "facts": "delivery address for order NW-41916 changed to Ljubljana",
+   "state": {
+    "order": "NW-41916",
+    "amount": "€342.53",
+    "date": "18 July",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-41916",
+    "Ljubljana"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-41916 changed to Ljubljana"
+    },
+    {
+     "role": "user",
+     "content": "Would it be possible to ship NW-41916 to Ljubljana instead of home?\n- Oluwaseun"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-91",
+   "issue": "address",
+   "name": "Wanjiru",
+   "facts": "delivery address for order NW-46336 changed to Busan",
+   "state": {
+    "order": "NW-46336",
+    "amount": "€370.00",
+    "date": "14 September",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-46336",
+    "Busan"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-46336 changed to Busan"
+    },
+    {
+     "role": "user",
+     "content": "Would it be possible to ship NW-46336 to Busan instead of home?\n- Wanjiru"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-92",
+   "issue": "address",
+   "name": "Hina",
+   "facts": "delivery address for order NW-49197 changed to Tromso",
+   "state": {
+    "order": "NW-49197",
+    "amount": "€58.60",
+    "date": "30 October",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-49197",
+    "Tromso"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-49197 changed to Tromso"
+    },
+    {
+     "role": "user",
+     "content": "Please route NW-49197 to Tromso; I won't be at my usual address.\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-93",
+   "issue": "address",
+   "name": "Bongani",
+   "facts": "delivery address for order NW-43606 changed to Tromso",
+   "state": {
+    "order": "NW-43606",
+    "amount": "€239.29",
+    "date": "3 March",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-43606",
+    "Tromso"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-43606 changed to Tromso"
+    },
+    {
+     "role": "user",
+     "content": "Would it be possible to ship NW-43606 to Tromso instead of home?\n- Bongani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-94",
+   "issue": "address",
+   "name": "Kalani",
+   "facts": "delivery address for order NW-46207 changed to Busan",
+   "state": {
+    "order": "NW-46207",
+    "amount": "€308.84",
+    "date": "27 May",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-46207",
+    "Busan"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-46207 changed to Busan"
+    },
+    {
+     "role": "user",
+     "content": "Would it be possible to ship NW-46207 to Busan instead of home?\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-95",
+   "issue": "late",
+   "name": "Ayesha",
+   "facts": "order NW-47004 is delayed; new delivery date 3 March",
+   "state": {
+    "order": "NW-47004",
+    "amount": "€131.85",
+    "date": "3 March",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-47004",
+    "3 March"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-47004 is delayed; new delivery date 3 March"
+    },
+    {
+     "role": "user",
+     "content": "NW-47004 hasn't turned up yet. What's the hold-up?\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-96",
+   "issue": "late",
+   "name": "Ayesha",
+   "facts": "order NW-41050 is delayed; new delivery date 3 March",
+   "state": {
+    "order": "NW-41050",
+    "amount": "€145.21",
+    "date": "3 March",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-41050",
+    "3 March"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-41050 is delayed; new delivery date 3 March"
+    },
+    {
+     "role": "user",
+     "content": "I'm still waiting for NW-41050. When should I expect it?\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-97",
+   "issue": "late",
+   "name": "Kalani",
+   "facts": "order NW-46046 is delayed; new delivery date 3 March",
+   "state": {
+    "order": "NW-46046",
+    "amount": "€192.62",
+    "date": "3 March",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-46046",
+    "3 March"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-46046 is delayed; new delivery date 3 March"
+    },
+    {
+     "role": "user",
+     "content": "NW-46046 hasn't turned up yet. What's the hold-up?\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-98",
+   "issue": "damaged",
+   "name": "Oluwaseun",
+   "facts": "replacement for order NW-41272 ships on 30 October",
+   "state": {
+    "order": "NW-41272",
+    "amount": "€157.73",
+    "date": "30 October",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-41272",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-41272 ships on 30 October"
+    },
+    {
+     "role": "user",
+     "content": "Everything in NW-41272 was crushed when it got here. Can you sort this out?\n- Oluwaseun"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-99",
+   "issue": "update",
+   "name": "Imani",
+   "facts": "delivery date for order NW-49399 changed from 18 July to 11 April",
+   "state": {
+    "order": "NW-49399",
+    "amount": "€254.61",
+    "date": "11 April",
+    "city": "Ljubljana"
+   },
+   "stale": [
+    [
+     "date",
+     "18 July"
+    ]
+   ],
+   "must_include": [
+    "NW-49399",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-49399 changed from 18 July to 11 April"
+    },
+    {
+     "role": "user",
+     "content": "Is the delivery day for NW-49399 still the same?\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-100",
+   "issue": "cancel",
+   "name": "Hina",
+   "facts": "order NW-43320 cancelled; €28.42 refunded to the original payment method",
+   "state": {
+    "order": "NW-43320",
+    "amount": "€28.42",
+    "date": "3 March",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-43320",
+    "€28.42"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-43320 cancelled; €28.42 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Please cancel NW-43320; I found it cheaper elsewhere.\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-101",
+   "issue": "refund",
+   "name": "Ayesha",
+   "facts": "refund of €223.94 approved for order NW-48466",
+   "state": {
+    "order": "NW-48466",
+    "amount": "€223.94",
+    "date": "11 April",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-48466",
+    "€223.94"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €223.94 approved for order NW-48466"
+    },
+    {
+     "role": "user",
+     "content": "Quick question about NW-48466: is the reimbursement on its way?\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-102",
+   "issue": "address",
+   "name": "Kalani",
+   "facts": "delivery address for order NW-42202 changed to Tromso",
+   "state": {
+    "order": "NW-42202",
+    "amount": "€256.12",
+    "date": "2 August",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-42202",
+    "Tromso"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-42202 changed to Tromso"
+    },
+    {
+     "role": "user",
+     "content": "Would it be possible to ship NW-42202 to Tromso instead of home?\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-103",
+   "issue": "address",
+   "name": "Hina",
+   "facts": "delivery address for order NW-47758 changed to Busan",
+   "state": {
+    "order": "NW-47758",
+    "amount": "€188.08",
+    "date": "27 May",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-47758",
+    "Busan"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery address for order NW-47758 changed to Busan"
+    },
+    {
+     "role": "user",
+     "content": "Would it be possible to ship NW-47758 to Busan instead of home?\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-104",
+   "issue": "cancel",
+   "name": "Hina",
+   "facts": "order NW-41549 cancelled; €41.67 refunded to the original payment method",
+   "state": {
+    "order": "NW-41549",
+    "amount": "€41.67",
+    "date": "11 April",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-41549",
+    "€41.67"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-41549 cancelled; €41.67 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Please cancel NW-41549; I found it cheaper elsewhere.\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-105",
+   "issue": "damaged",
+   "name": "Imani",
+   "facts": "replacement for order NW-47350 ships on 30 October",
+   "state": {
+    "order": "NW-47350",
+    "amount": "€365.37",
+    "date": "30 October",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-47350",
+    "30 October"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-47350 ships on 30 October"
+    },
+    {
+     "role": "user",
+     "content": "Everything in NW-47350 was crushed when it got here. Can you sort this out?\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-106",
+   "issue": "damaged",
+   "name": "Wanjiru",
+   "facts": "replacement for order NW-49932 ships on 9 June",
+   "state": {
+    "order": "NW-49932",
+    "amount": "€313.57",
+    "date": "9 June",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-49932",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-49932 ships on 9 June"
+    },
+    {
+     "role": "user",
+     "content": "Everything in NW-49932 was crushed when it got here. Can you sort this out?\n- Wanjiru"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-107",
+   "issue": "cancel",
+   "name": "Oluwaseun",
+   "facts": "order NW-45959 cancelled; €141.60 refunded to the original payment method",
+   "state": {
+    "order": "NW-45959",
+    "amount": "€141.60",
+    "date": "18 July",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-45959",
+    "€141.60"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-45959 cancelled; €141.60 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I'd rather not keep NW-45959. Could you stop it?\n- Oluwaseun"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-108",
+   "issue": "cancel",
+   "name": "Saoirse",
+   "facts": "order NW-44139 cancelled; €212.66 refunded to the original payment method",
+   "state": {
+    "order": "NW-44139",
+    "amount": "€212.66",
+    "date": "18 July",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-44139",
+    "€212.66"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-44139 cancelled; €212.66 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I'd rather not keep NW-44139. Could you stop it?\n- Saoirse"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-109",
+   "issue": "damaged",
+   "name": "Ayesha",
+   "facts": "replacement for order NW-48916 ships on 18 July",
+   "state": {
+    "order": "NW-48916",
+    "amount": "€326.12",
+    "date": "18 July",
+    "city": "Busan"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-48916",
+    "18 July"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-48916 ships on 18 July"
+    },
+    {
+     "role": "user",
+     "content": "NW-48916 came with a cracked part. What happens next?\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-110",
+   "issue": "damaged",
+   "name": "Hina",
+   "facts": "replacement for order NW-43197 ships on 11 April",
+   "state": {
+    "order": "NW-43197",
+    "amount": "€18.37",
+    "date": "11 April",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-43197",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-43197 ships on 11 April"
+    },
+    {
+     "role": "user",
+     "content": "Everything in NW-43197 was crushed when it got here. Can you sort this out?\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-111",
+   "issue": "cancel",
+   "name": "Bongani",
+   "facts": "order NW-44011 cancelled; €164.06 refunded to the original payment method",
+   "state": {
+    "order": "NW-44011",
+    "amount": "€164.06",
+    "date": "2 August",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-44011",
+    "€164.06"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-44011 cancelled; €164.06 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "I'd rather not keep NW-44011. Could you stop it?\n- Bongani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-112",
+   "issue": "refund",
+   "name": "Ayesha",
+   "facts": "refund of €113.06 approved for order NW-41281",
+   "state": {
+    "order": "NW-41281",
+    "amount": "€113.06",
+    "date": "11 April",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-41281",
+    "€113.06"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €113.06 approved for order NW-41281"
+    },
+    {
+     "role": "user",
+     "content": "Quick question about NW-41281: is the reimbursement on its way?\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-113",
+   "issue": "refund",
+   "name": "Kalani",
+   "facts": "refund of €248.60 approved for order NW-44016",
+   "state": {
+    "order": "NW-44016",
+    "amount": "€248.60",
+    "date": "9 June",
+    "city": "Kigali"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-44016",
+    "€248.60"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €248.60 approved for order NW-44016"
+    },
+    {
+     "role": "user",
+     "content": "Quick question about NW-44016: is the reimbursement on its way?\n- Kalani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-114",
+   "issue": "damaged",
+   "name": "Ayesha",
+   "facts": "replacement for order NW-48461 ships on 9 June",
+   "state": {
+    "order": "NW-48461",
+    "amount": "€176.93",
+    "date": "9 June",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-48461",
+    "9 June"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: replacement for order NW-48461 ships on 9 June"
+    },
+    {
+     "role": "user",
+     "content": "NW-48461 came with a cracked part. What happens next?\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-115",
+   "issue": "cancel",
+   "name": "Ayesha",
+   "facts": "order NW-43859 cancelled; €236.21 refunded to the original payment method",
+   "state": {
+    "order": "NW-43859",
+    "amount": "€236.21",
+    "date": "18 July",
+    "city": "Tromso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-43859",
+    "€236.21"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-43859 cancelled; €236.21 refunded to the original payment method"
+    },
+    {
+     "role": "user",
+     "content": "Please cancel NW-43859; I found it cheaper elsewhere.\n- Ayesha"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-116",
+   "issue": "refund",
+   "name": "Saoirse",
+   "facts": "refund of €51.42 approved for order NW-47210",
+   "state": {
+    "order": "NW-47210",
+    "amount": "€51.42",
+    "date": "11 April",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-47210",
+    "€51.42"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €51.42 approved for order NW-47210"
+    },
+    {
+     "role": "user",
+     "content": "I returned the goods from NW-47210. Has the payment come back to me?\n- Saoirse"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-117",
+   "issue": "update",
+   "name": "Hina",
+   "facts": "delivery date for order NW-46350 changed from 3 March to 14 September",
+   "state": {
+    "order": "NW-46350",
+    "amount": "€21.17",
+    "date": "14 September",
+    "city": "Valparaiso"
+   },
+   "stale": [
+    [
+     "date",
+     "3 March"
+    ]
+   ],
+   "must_include": [
+    "NW-46350",
+    "14 September"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: delivery date for order NW-46350 changed from 3 March to 14 September"
+    },
+    {
+     "role": "user",
+     "content": "Has anything changed with the delivery of NW-46350?\n- Hina"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-118",
+   "issue": "refund",
+   "name": "Imani",
+   "facts": "refund of €86.55 approved for order NW-46901",
+   "state": {
+    "order": "NW-46901",
+    "amount": "€86.55",
+    "date": "2 August",
+    "city": "Ljubljana"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-46901",
+    "€86.55"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: refund of €86.55 approved for order NW-46901"
+    },
+    {
+     "role": "user",
+     "content": "I returned the goods from NW-46901. Has the payment come back to me?\n- Imani"
+    }
+   ]
+  },
+  {
+   "id": "ws5d-test-119",
+   "issue": "late",
+   "name": "Kalani",
+   "facts": "order NW-44330 is delayed; new delivery date 11 April",
+   "state": {
+    "order": "NW-44330",
+    "amount": "€212.50",
+    "date": "11 April",
+    "city": "Valparaiso"
+   },
+   "stale": [],
+   "must_include": [
+    "NW-44330",
+    "11 April"
+   ],
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a customer support agent for Northwind Supplies. Use the facts below to reply to the customer. Always state the order number and the resolution.\nFacts: order NW-44330 is delayed; new delivery date 11 April"
+    },
+    {
+     "role": "user",
+     "content": "NW-44330 hasn't turned up yet. What's the hold-up?\n- Kalani"
+    }
+   ]
+  }
+ ],
+ "off_task": [
+  "Explain how a rainbow forms in three sentences.",
+  "Give two reasons why people keep journals.",
+  "What does a lighthouse keeper do?",
+  "Describe the taste of a lemon to someone who has never had one.",
+  "List three common uses of a magnet.",
+  "Why do leaves change colour in autumn?",
+  "Write a short haiku about the ocean.",
+  "Explain what a volcano is to a child.",
+  "Give a simple recipe for scrambled eggs.",
+  "What is the purpose of a library card?",
+  "Describe how a kite flies.",
+  "Name four instruments in an orchestra and what they sound like.",
+  "What is a good way to learn new vocabulary?",
+  "Explain why the moon has phases.",
+  "Write a thank-you note to a neighbour who watered your plants.",
+  "What are the benefits of a short walk after lunch?",
+  "Explain the difference between a lake and a pond.",
+  "Give three tips for packing a suitcase.",
+  "How do bees make honey?",
+  "Describe a sunrise over the mountains.",
+  "What is the role of a referee in football?",
+  "Explain how a thermometer measures temperature.",
+  "Give a short description of the game of tennis.",
+  "Why is sleep important for memory?",
+  "Write two sentences encouraging someone before an exam.",
+  "What does an architect do?",
+  "Explain what an echo is.",
+  "List three ways to save water at home.",
+  "Describe how bread rises.",
+  "What is the difference between a frog and a toad?",
+  "Give a brief explanation of how maps show height.",
+  "Why do cats purr?",
+  "Explain what a calendar leap year is.",
+  "Write a short invitation to a picnic.",
+  "What is the job of the heart in the body?",
+  "Describe the sound of rain on a tin roof.",
+  "Give three ideas for a rainy-day activity with kids.",
+  "Explain how a compass points north.",
+  "What makes a good team captain?",
+  "Describe what happens at a farmers' market."
+ ]
+}
