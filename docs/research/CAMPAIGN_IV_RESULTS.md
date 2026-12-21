@@ -3,7 +3,7 @@
 This record is updated as workstreams run. Every entry gives a status label, as defined in
 `NEURALSURGEON_MASTER_ROADMAP.md`. **Nothing here is independently accepted.**
 
-Last update: WS3f executed (2026-12-21).
+Last update: WS3g executed (2026-12-21).
 
 ## Executed
 
@@ -18,6 +18,7 @@ Last update: WS3f executed (2026-12-21).
 | WS3d fresh-item check (A12) | `experiments/campaign4/ws3d/eff_d.py`: 600 new items; the configuration of record, its two other seeds, the 1.5B prompt and the 0.5B adapter | **The configuration of record is below the 0.90 floor on fresh items**: 481/600 = 0.80 (Wilson 0.77–0.83). No tested configuration meets 0.90. The 1.5B adapter beats the 0.5B adapter (33 vs 2, Holm p = 7e-8) and is not distinguished from the 1.5B prompt. Exploratory: 100 of the 119 misses are items where retrieval did not return the gold SKU. Reported to the owner; the configuration of record is not changed by an agent. | `benchmarks/open_models/campaign4/ws3d/` |
 | WS3e retrieval fixes (A13) | `experiments/campaign4/ws3e/eff_e.py`: configuration of record with three retrievers, and the prompted 1.5B model, on 600 new items | **A plural-normalizing retriever lifts the configuration of record from 0.855 to 0.997** (85 vs 0, Holm p = 1e-25), confirmed above the 0.90 floor (lower bound 0.988). Top-8 retrieval also clears it (0.963) but is worse than the fix (21 vs 1). The adapter and the prompt are not distinguished once retrieval is fixed. The fix mirrors the generator's plural rule, so it shows the mechanism, not real-world robustness. Reported to the owner as a candidate change; not applied. | `benchmarks/open_models/campaign4/ws3e/` |
 | WS3f noisy mentions (A14) | `experiments/campaign4/ws3f/eff_f.py`: 4 retrievers and the 1.5B prompt on 600 synthetic items with typos, synonyms, format noise and distractors | **The plural fix does not hold: 0.57**, below 0.90 on every noise type except distractors. A character-trigram retriever reaches 0.885 (199 vs 10 over the fix, Holm p = 2e-46), also below 0.90; synonyms are its main failure. No configuration meets the floor; nothing is recommended or changed. | `benchmarks/open_models/campaign4/ws3f/` |
+| WS3g bilingual retrieval with oracle (A15) | `experiments/campaign4/ws3g/eff_g.py`: trigrams, trigrams + aliases, multilingual embeddings, RRF hybrid, hybrid + reranker and an oracle, on 720 English/Greek synthetic items | **No retriever reaches 0.90.** Best: trigrams + aliases, 0.695 (English 0.881, Greek 0.417). All four beat plain trigrams; the reranker adds nothing significant and costs 1.8 s/query. The registered oracle (0.555) is not an upper bound. Greek fails mainly on the action field, a model limit. Every arm silently guessed a code on 120/120 ambiguous requests. | `benchmarks/open_models/campaign4/ws3g/` |
 | WS4 Recovery Lab (A3) | `experiments/campaign4/ws4/lab.py`, 130 test runs on seeds 0–9 | Surgery recovered lr_spike and dead_layer 10/10 with no recomputation. Clipping failed on input_scale (0/10), where rollback won. The lower loss of surgery than rollback reflects an overfitting baseline, not better recovery. | `benchmarks/open_models/campaign4/ws4/` |
 | WS4b Recovery Lab follow-up (A5) | `experiments/campaign4/ws4b/lab_b.py`, 160 runs on seeds 10–19 | Dead layer: `reinit_dead` recovered 10/10, beating removal alone (Holm p = 0.012). lr_spike: surgery equals removing the fault (8/10); the WS4 claim does not replicate. input_scale: surgery 4/10, while a plain lr cut reached 9/10. Rollback recovered 10/10 everywhere at 105 steps. | `benchmarks/open_models/campaign4/ws4b/` |
 | WS5 gated-memory isolation (A7) | `experiments/campaign4/ws5/gate5.py`: 5 test conditions, τ calibrated on pseudo-tenants | **No gate isolates tenants.** Calibrated τ (W1) and centering (W2) both significantly raised tenant-B unchanged answers (0.29 → 0.42 → 0.71), but none came close to 0.95, and leaks stayed at 16 or more. Only per-tenant routing (V2) isolates: 1.00 unchanged, 0 leaks. | `benchmarks/open_models/campaign4/ws5/` |
@@ -551,6 +552,11 @@ human promotion gate. Caveats for this choice:
   the plural fix scored 0.57, and the best retriever (character trigrams) 0.885. Both are
   below 0.90. The WS3e candidate does not hold beyond the generator's plural rule, and
   nothing tested meets the owner's floor on messy text.
+- **Update, WS3g (A15):** with independent English and Greek synonyms, no retriever reaches
+  0.90. The best, trigrams + catalog aliases, scored 0.695 overall: 0.881 in English (Wilson
+  0.843–0.910) and 0.417 in Greek. Greek fails mainly on the action field, a model limit.
+  All arms silently picked a code for 120/120 ambiguous requests. The configuration of
+  record is unchanged.
 - All three adapter seeds scored 164, so the choice does not hinge on seed 0.
 
 ### Limitations
@@ -894,6 +900,131 @@ python experiments/campaign4/ws3f/analyze_f.py benchmarks/open_models/campaign4/
   180/180 (model-free).
 - **A generator bug was fixed before any data was written.** The typo function's swap bound
   was fixed before the first and only generation.
+- **Seen during the run.** Per-arm lines were read from the log. Nothing was changed.
+
+## WS3g — bilingual, synonym-robust retrieval with an oracle baseline (executed, CPU)
+
+| | |
+|---|---|
+| Status | **executed** (research finding; not a promotion; not independently accepted) |
+| Protocol | `CAMPAIGN_IV_PROTOCOL.md` A15, committed before any lexicon, data or code (`d30454d`) |
+| Lexicons | Aliases (`29188d1`) by a fresh subagent given only the catalog nouns, before any test terms existed. Test lexicon (`83f08af`) by a second fresh subagent told to use no tools (reported 0), never shown the aliases. Both are model-written, not by people; no native Greek speaker has reviewed them. |
+| Data | `experiments/campaign4/ws3g/data3g.py`, seed 7417: 720 synthetic items. 240 English synonym (`en_syn`), 240 Greek (`el`), 120 English noise control (`en_noise`), 120 ambiguous. Committed at `5daea19` (manifest `70e5c25c…5b80a`) before any model saw it. |
+| Code | `experiments/campaign4/ws3g/retrieval_g.py`, `eff_g.py`, `analyze_g.py`, `run_all.sh`, frozen at `cc27028`. Embedder `intfloat/multilingual-e5-small` @ `614241f6`; reranker `BAAI/bge-reranker-v2-m3` @ `953dc6f6`; neither trained. |
+| Run | 6 arms, configuration of record in all (1.5B + WS3c seed-0 adapter, bf16, zero-shot); one detached run |
+| Outputs | `benchmarks/open_models/campaign4/ws3g/` — `analysis.json`, `run.log`, `raw/*.json`; digests in commits `ce990cb` (5 arms, interim) and `1ae7a9f` |
+
+### Results (600 unambiguous items)
+
+| Arm | Retrieval | Correct | Accuracy (Wilson 95%) | `en_syn` /240 | `el` /240 | `en_noise` /120 | gold row in top 3 (syn / el) | retrieval s/q |
+|---|---|---|---|---|---|---|---|---|
+| `T` | WS3f trigrams (control) | 249 | 0.415 (0.376–0.455) | 97 | 33 | 119 | 152 / 115 | 0.000 |
+| `TA` | trigrams + aliases | **417** | **0.695 (0.657–0.731)** | **199** | **100** | 118 | 229 / 232 | 0.000 |
+| `E` | multilingual embeddings | 279 | 0.465 (0.425–0.505) | 120 | 39 | 120 | 175 / 143 | 0.014 |
+| `H` | RRF of `TA` and `E` | 345 | 0.575 (0.535–0.614) | 153 | 75 | 117 | 224 / 230 | 0.014 |
+| `HR` | `H` + reranker | 360 | 0.600 (0.560–0.638) | 172 | 70 | 118 | 238 / 231 | 1.79 |
+| `O` | oracle (gold + 2 best `H` rivals) | 333 | 0.555 (0.515–0.594) | 157 | 59 | 117 | 240 / 240 | 0.014 |
+
+Generation time was 1.25–1.42 s/query in every arm, with peak memory of about 9.3–9.7 GB.
+
+### Confirmatory results (A15)
+
+- **Floor verdicts: `TA`, `E`, `H` and `HR` are all below the 0.90 floor.** The best,
+  `TA`, has an upper bound of 0.731.
+- **Comparisons** (exact McNemar, Holm over five):
+
+  | Comparison | Discordant (a only / b only) | Holm p | Result |
+  |---|---|---|---|
+  | `TA` vs `T` | 182 / 14 | 9.5e-38 | `TA` better |
+  | `E` vs `T` | 86 / 56 | 0.029 | `E` better |
+  | `H` vs `T` | 126 / 30 | 1.0e-14 | `H` better |
+  | `HR` vs `T` | 141 / 30 | 8.3e-18 | `HR` better |
+  | `HR` vs `H` | 48 / 33 | 0.12 | not distinguished |
+
+- **Oracle:** `O` scored 0.555. Under the registered rule, retrieval alone cannot bring this
+  model to the floor on these items.
+- **Decomposition against `O`:**
+  - 267 items are wrong under `O` (counted as "model errors").
+  - Retrieval errors per arm: `T` 117, `TA` 19, `E` 85, `H` 24, `HR` 40.
+  - But `TA` got 103 items right that `O` got wrong, so `O` is **not an upper bound** (see
+    below).
+- **Outcome:** no tested retriever reaches 0.90. Nothing is reported as a candidate, the
+  configuration of record is unchanged, and no fine-tuning follows.
+
+### Secondary
+
+- **Ambiguous requests:** every arm committed to a specific catalog code on **120/120**
+  ambiguous items (40/40 for each kind). The system never signals ambiguity; it silently
+  guesses. The current output schema has no way to abstain.
+- **Alias coverage (`TA`):**
+  - `en_syn`: 67/74 when the test term matched an alias, 132/166 when it did not;
+  - `el`: 76/147 covered, 24/93 uncovered.
+- **Per language (`TA`):** English 317/360 = 0.881 (Wilson 0.843–0.910); Greek 100/240 =
+  0.417.
+- **SKU field (`TA`):** correct on 516/600 = 0.860 (0.830–0.885); 49 other catalog code,
+  34 not a code.
+- **Cost:** the reranker adds 1.79 s/query on CPU, more than generation itself, for no
+  significant gain over `H`.
+
+### Exploratory (not registered; computed after the results)
+
+- **Greek fails mostly on the action field, not the product.** In every arm, about 121–124 of
+  the 240 Greek items had the wrong action label (e.g. "αλλάξω" not mapped to "exchange").
+  Order and quantity were right on 237–240. Under `TA` the Greek SKU field was right on
+  199/240. **No retriever can fix this; it is a model limitation in Greek.**
+- **Why the oracle scores below `TA`.**
+  - `O` placed the gold row among `H`'s two strongest rivals, at a random position.
+  - `TA` usually ranks the gold row first next to weaker rivals: gold first in 532 of 600
+    items, 387 right.
+  - In `O`, accuracy was similar at every gold position (111/194, 99/210, 123/196). That
+    rules out a simple position effect and points to harder distractors.
+  - The registered oracle therefore measures "the model choosing among close rivals", not
+    the best case for retrieval.
+  - The registered decomposition overstates model errors for the strong lexical arms. A
+    cleaner ceiling would be the gold row alone, or the gold row with the arm's own rivals.
+    That would need a new amendment.
+- **Synonyms in English:** `HR` put the gold row in the top 3 for 238/240 `en_syn` items but
+  got only 172 right. Once the right row is present, the model misses roughly one synonym in
+  four.
+
+### Limitations
+
+- Synthetic items. The lexicons were written by subagents of the same model family as the
+  experimenter.
+- The Greek text is not reviewed by a native speaker. One template reads oddly ("Γεια σας από
+  {biz}!"), and Greek number words are neuter, so some do not agree in gender. The Greek
+  results are provisional.
+- One model (the configuration of record), CPU, single pass per arm.
+- The oracle design is a limitation in itself (see above).
+
+### Reproduction
+
+```bash
+experiments/campaign4/ws3g/run_all.sh
+```
+
+```bash
+python experiments/campaign4/ws3g/analyze_g.py benchmarks/open_models/campaign4/ws3g/raw benchmarks/open_models/campaign4/ws3g/analysis.json
+```
+
+The run needs the WS3c seed-0 adapter (digest-verified) and downloads the pinned embedder and
+reranker. It takes about 2.2 h on CPU.
+
+### Disclosures
+
+- **Smoke outputs seen before the freeze** (WS2 data, seen; 9 items; 0.5B stand-in): `T` 9/9,
+  `TA` 8/9, `E` 8/9, `H` 8/9, `HR` 9/9, `O` 9/9. Committed under
+  `benchmarks/open_models/campaign4/ws3g/smoke/`.
+- **Code paths checked before the freeze.** The Greek, coverage and ambiguous analysis paths
+  ran on a scratch copy of the smoke outputs with fabricated labels on WS2 rows; no WS3g data
+  was read.
+- **Lexicon overlap seen before data generation.** It was computed from the two lexicons
+  only: 11/36 English and 23/36 Greek test terms exactly match an alias.
+- **Generator fix before any data was written.** One run failed its kind-balance check; the
+  ambiguous-kind cycle was fixed.
+- **Waiter interruption.** The waiting process hit the 2-hour limit. The detached run
+  continued and completed all arms. A repository hook required committing the five finished
+  arms' raw outputs before the sixth ended (`ce990cb`); no analysis had been run then.
 - **Seen during the run.** Per-arm lines were read from the log. Nothing was changed.
 
 ## WS4 — Forma Recovery Lab, first controlled study (executed, CPU)
@@ -1721,7 +1852,7 @@ Measured cost: 2674 s (45 min) on 4 CPU threads, under the A10 estimate of 1–2
 | Item | Status | Blocker |
 |---|---|---|
 | Phase 1 rater validation | infrastructure implemented | **Needs human labellers.** Two independent people per item, an adjudicator, and attestation keys. No agent may write these labels. |
-| WS3 follow-up: synonym handling (catalog aliases, embedding or hybrid retrieval) on top of trigram retrieval; a test on real, consented e-mails; calibrated int4/int8 (GPTQ, AWQ), compiled kernels, a non-inferiority margin for the decision rule | proposed | Needs an amendment; real e-mails need owner-supplied, consented data. Noise robustness was measured in WS3f (A14). |
+| WS3 follow-up: an abstain/clarify output for ambiguous requests; Greek action handling; a cleaner oracle (gold-only or arm-own rivals); native-speaker review of the Greek items; a test on real, consented e-mails; calibrated int4/int8 (GPTQ, AWQ), compiled kernels | proposed | Needs an amendment and owner decisions; real e-mails need owner-supplied, consented data; Greek review needs a person. Synonym-robust retrieval was measured in WS3g (A15). |
 | ComputeMesh distributed runs | adapter implemented | No live coordinator available to this session |
 | Integration with other Noetform projects | proposed (`NOETFORM_INTERFACE_NOTES.md`) | Owners of those projects |
 
