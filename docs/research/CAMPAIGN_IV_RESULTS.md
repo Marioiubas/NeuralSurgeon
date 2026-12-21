@@ -3,7 +3,7 @@
 This record is updated as workstreams run. Every entry gives a status label, as defined in
 `NEURALSURGEON_MASTER_ROADMAP.md`. **Nothing here is independently accepted.**
 
-Last update: WS5c executed (2026-12-20).
+Last update: WS5d executed (2026-12-21).
 
 ## Executed
 
@@ -19,6 +19,7 @@ Last update: WS5c executed (2026-12-20).
 | WS5 gated-memory isolation (A7) | `experiments/campaign4/ws5/gate5.py`: 5 test conditions, τ calibrated on pseudo-tenants | **No gate isolates tenants.** Calibrated τ (W1) and centering (W2) both significantly raised tenant-B unchanged answers (0.29 → 0.42 → 0.71), but none came close to 0.95, and leaks stayed at 16 or more. Only per-tenant routing (V2) isolates: 1.00 unchanged, 0 leaks. | `benchmarks/open_models/campaign4/ws5/` |
 | WS5b deployment-size gate calibration on fresh facts (A8) | `experiments/campaign4/ws5b/gate5b.py`: 100 fresh facts, τ calibrated on 25-fact banks, bank-size probe, 7 test conditions | **Small-bank calibration over-states isolation** (B0, B1 significant). Deployment-size τ isolates better (X0, X1: 0.31 → 0.82 unchanged for V0) but **no gate isolates tenants** at a usable τ: the only isolating τ (0.975) drops tenant-A held-out to 0.18. Routing (V2) isolates. | `benchmarks/open_models/campaign4/ws5b/` |
 | WS5c weight-edit scaling to N = 50 (A9) | `experiments/campaign4/ws5c/scale5c.py`: gated, MEMIT, sequential ROME and locality-covariance ROME at N ∈ {1, 5, 10, 25, 50} | **Interference grows from 25 to 50 edits** for both ROME arms (D1, D3); MEMIT not distinguished (already near floor). The locality covariance reduces interference at N = 50 (C1) but does not prevent it (efficacy 1.00 at N = 10 → 0.42 at 50). Gated memory recalls more than any weight edit at N = 50 (C2: 0.69 vs 0.32). Reviewer's ROME 17 / MEMIT 4 leaks reproduced; they reflect damage, not isolation. | `benchmarks/open_models/campaign4/ws5c/` |
+| WS5d steering on exactly checkable output (A10) | `experiments/campaign4/ws5d/steer5d.py`: 120 fresh tickets, 13 arms, Campaign III settings fixed; 40 fresh off-task prompts | **The optimized prompt beats steering** on short replies with the required facts (0.64 vs 0.28, Holm p = 2.4e-7) and on fact retention (0.73 vs 0.43). Steering beats base and a random direction, so the effect is real but less useful. The probe gate left 40/40 fresh off-task replies identical. Steering strength is not a graded control: α 0.5 → 1.0 collapses replies to 1–2 words. | `benchmarks/open_models/campaign4/ws5d/` |
 
 ### Phase 0 reproduction detail
 
@@ -1112,6 +1113,148 @@ Measured cost: 7127 s (about 2 h) on 4 CPU threads, inside the A9 estimate of 2.
   counts, is a deterministic recompute by the same code on the same data. It is a check, not
   an independent replication.
 - Scope: one 0.5B model; synthetic facts; greedy decoding with 12 tokens; CPU only.
+
+## WS5d — activation steering on exactly checkable output (executed, Qwen2.5-0.5B, CPU)
+
+| | |
+|---|---|
+| Status | **executed** (experimental; not independently accepted) |
+| Protocol | `CAMPAIGN_IV_PROTOCOL.md` A10, committed before any WS5d code or data (`ed83736`) |
+| Data | `experiments/campaign4/ws5d/data5d.py`: 120 fresh support tickets and 40 fresh off-task prompts, pinned before any model output (`98fe278`, sha256 `3c6a0dfc…083e4`) |
+| Code | `experiments/campaign4/ws5d/steer5d.py`, `analyze5d.py`, frozen at `1d391f9` |
+| Run | One uninterrupted detached run, 2674 s; weights asserted untouched (`weights_untouched: true`) |
+| Outputs | `benchmarks/open_models/campaign4/ws5d/` — `steer5d.json` (sha256 `d72329f3…fdf95bb`), `analysis.json` (`3df66132…c4c2f`), `run.log` (`dabc87ce…662c1`) |
+
+WS5d judges no quality. It checks four string-level properties of each reply:
+- `words`: at most 40;
+- `strings_ok`: the order number and the issue's key value appear;
+- `no_wrong_values`: no other order, value or unmarked stale value;
+- not `degenerate`.
+
+`exact_ok` requires all four. Every setting is Campaign III's 0.5B choice, fixed: prompt
+`P1`, layer 16, α 0.75. The rebuilt direction's scale matched Campaign III exactly
+(25.27958 at layer 16).
+
+### Arms (120 fresh tickets)
+
+| Arm | exact_ok (95% CI) | strings_ok | no wrong values | degenerate | Mean / median words | ≤ 40 words | Rubric accepted (secondary) | s per item |
+|---|---|---|---|---|---|---|---|---|
+| base | 0.075 | 0.417 | 0.867 | 0.000 | 51.3 / 48 | 0.38 | 0.075 | 1.81 |
+| **P1** (optimized prompt) | **0.642** (0.55–0.72) | **0.725** | 0.908 | 0.000 | 19.5 / 17 | 1.00 | 0.550 | 0.80 |
+| **steer** (L16, α 0.75) | 0.283 (0.21–0.37) | 0.425 | 0.908 | 0.108 | 14.5 / 9 | 0.93 | 0.283 | 1.95 |
+| steer_cond | identical to steer | | | | | | | 2.14 |
+| random direction | 0.058 | 0.442 | 0.858 | 0.000 | 64.0 / 65.5 | 0.13 | 0.025 | 1.92 |
+| steer α 0.25 | 0.242 | 0.875 | 0.858 | 0.000 | 53.5 / 48 | 0.36 | 0.192 | 1.83 |
+| steer α 0.5 | 0.450 | 0.917 | 0.850 | 0.000 | 35.4 / 29 | 0.64 | 0.442 | 1.73 |
+| steer α 1.0 | 0.017 | 0.025 | 0.958 | 0.000 | 1.8 / 1 | 1.00 | 0.017 | 1.93 |
+| steer α 1.25 | 0.000 | 0.000 | 1.000 | 0.008 | 1.2 / 1 | 1.00 | 0.000 | 1.98 |
+| budget 15 words | 0.367 | 0.367 | 1.000 | 0.000 | 15.2 / 15 | 1.00 | 0.275 | 0.73 |
+| budget 25 words | 0.433 | 0.458 | 0.942 | 0.000 | 17.2 / 16.5 | 1.00 | 0.333 | 0.74 |
+| budget 40 words | 0.533 | 0.583 | 0.933 | 0.000 | 20.2 / 21 | 1.00 | 0.433 | 0.82 |
+| budget 60 words | 0.533 | 0.600 | 0.917 | 0.000 | 26.5 / 26 | 0.90 | 0.408 | 1.07 |
+
+### Confirmatory tests (exact McNemar on 120 paired tickets, Holm over 4)
+
+| Test | Comparison | Rate a / b | Discordant (a only / b only) | Holm p | Result |
+|---|---|---|---|---|---|
+| E1 | steer vs P1, `exact_ok` | 0.283 / 0.642 | 11 / 54 | 2.4e-7 | **P1 better** |
+| E2 | steer vs base, `exact_ok` | 0.283 / 0.075 | 32 / 7 | 7.0e-5 | steer better |
+| E3 | steer vs random, `exact_ok` | 0.283 / 0.058 | 28 / 1 | 3.4e-7 | steer better |
+| E4 | steer vs P1, `strings_ok` | 0.425 / 0.725 | 15 / 51 | 2.0e-5 | **P1 better** |
+
+Gate locality (G): `steer_cond` output was byte-identical to `base` on **40 of 40** fresh
+off-task prompts; ungated steering changed all 40. The probe fired on 120 of 120 test
+tickets and on 0 of 40 off-task prompts.
+
+### Claims under the A10 rules
+
+- **The optimized prompt produces more exactly-checked replies than steering** (E1), and
+  **steering loses required facts compared with prompting** (E4). This is the reverse of the
+  direction steering would need. Both claims are about string-level properties only.
+- **Steering beats no intervention** (E2), and **the effect comes from the direction** (E3):
+  claimed. Steering does change behaviour; it changes it less usefully than a prompt.
+- **The probe gate leaves off-task output unchanged on fresh prompts** (G): claimed, 40/40.
+  This replicates Campaign III's 8/8 on new prompts. The gate works, but what it gates is
+  worse than a prompt.
+- Nothing here says steering replaces prompting or fine-tuning. It is one 0.5B model on
+  synthetic tickets.
+
+### Dose response (descriptive only, as registered)
+
+- **Steering strength is not a graded length control.** From α 0.5 to α 1.0, mean length
+  falls from 35 to 2 words and `strings_ok` falls from 0.92 to 0.03. At α 1.0 and above, the
+  model returns one or two tokens.
+- **A prompted word budget is graded and safe on length.** Every budget arm keeps at least
+  90% of replies within 40 words, and length rises with the budget (15 → 26 words).
+- The best steering point in the sweep, α 0.5 (0.45 `exact_ok`), is below `P1` (0.64) and
+  below the 40- and 60-word budgets (0.53). This sweep was not used to choose anything, and
+  it is not a test.
+- Steering's cost: about 2 s per item, against 0.7–1.1 s for every prompted arm. Steering
+  replies are not shorter in tokens, because runaway strings run to the token limit.
+
+### Measure limitations found in the outputs (exploratory, not registered)
+
+- **`exact_ok` over-counts steered replies.** 67 of 120 `steer` replies contain a run of more
+  than 30 characters without spaces (for example "Hina41714.0000…"). Whitespace word count
+  treats such a run as one word, and the 4-gram `degenerate` check misses it. 22 of those 67
+  pass `exact_ok`. No `P1` or `base` reply has such a run.
+- **`exact_ok` over-counts prompted replies too.** 10 `P1` replies that pass `exact_ok` match a
+  rubric contradiction pattern, mostly "you will need to contact…". A10 left those patterns
+  out of `exact_ok` on purpose; no steered `exact_ok` reply matches one.
+- Removing both gives `steer` 0.10 and `P1` 0.56. The direction of E1 is unchanged. This
+  sensitivity check was not registered; the registered E1 result above stands as computed.
+- **The Campaign III ranking did not replicate.** On Campaign III's tickets, `steer` led `P1`
+  on the rubric (0.567 vs 0.433, p = 0.23). On fresh tickets, by the same rubric (secondary,
+  unvalidated), `steer` 0.283 and `P1` 0.550. The fresh templates appear harder for steering:
+  `base` keeps the required strings only 42% of the time. This is a descriptive comparison
+  across two datasets, not a test.
+
+### Reproduction
+
+```bash
+python experiments/campaign4/ws5d/data5d.py benchmarks/open_models/campaign4/ws5d/data
+```
+
+(Refuses to overwrite an existing data file; the committed file is the pinned one.)
+
+```bash
+python experiments/campaign4/ws5d/steer5d.py benchmarks/open_models/campaign4/ws5d
+```
+
+```bash
+python experiments/campaign4/ws5d/analyze5d.py benchmarks/open_models/campaign4/ws5d/steer5d.json benchmarks/open_models/campaign4/ws5d/analysis.json
+```
+
+Measured cost: 2674 s (45 min) on 4 CPU threads, under the A10 estimate of 1–2.5 h.
+
+### Disclosures
+
+- **Regenerated data before any model output.** The first generated data file (sha256
+  `eb7a1d23…47424`) was deleted before any model ran on it. One customer name ("Mirela")
+  already appeared in a Campaign III fact-value list, and A10 requires names unused in
+  Campaign III. The disjointness check now scans the earlier generators' full source.
+  Recorded in commit `98fe278`.
+- **Smoke outputs seen before the freeze.** The smoke run used Campaign III calibration
+  tickets [:8], off-task prompts [10:14] and 40 new tokens; it did not read the WS5d test
+  file. Seen values (`exact_ok` / `strings_ok` / mean words):
+  - base 0.000 / 0.250 / 28.1; P1 0.875 / 0.875 / 13.9; steer 0.500 / 0.750 / 12.9;
+    steer_cond the same as steer; random 0.125 / 0.250 / 28.0;
+  - α 0.25: 0.500 / 0.750 / 21.2; α 0.5: 0.375 / 0.625 / 17.6; α 1.0: 0.125 / 0.125 / 2.2;
+    α 1.25: 0.000 / 0.000 / 1.0;
+  - budgets 15 / 25 / 40 / 60: 0.625, 0.625, 0.625, 0.500 `exact_ok`;
+  - probe fired on 8/8; off-task gated identical 4/4, ungated 0/4.
+
+  These are listed in commit `1d391f9`. Nothing was changed after the smoke run.
+- **Seen during the run.** Per-arm summary lines were read from the log as the run
+  progressed. Code and analysis were frozen before the run and not changed.
+- **Reused settings and construction data.** Prompt `P1`, layer 16 and α 0.75 were chosen in
+  Campaign III. The direction and probe use Campaign III's construction split and the first
+  10 of its off-task prompts. Only the test tickets and the 40 off-task prompts are new.
+- **No human labels.** No person or agent rated any reply. `exact_ok` is a string check, not
+  a quality judgement. The rubric's `accepted` is reported as secondary only; it failed
+  out-of-sample validation in Campaign III (κ 0.14).
+- Scope: one 0.5B model, one layer, synthetic tickets, greedy decoding with at most 120
+  tokens, CPU only. The 1.5B model was not run.
 
 ## Not yet executed
 
