@@ -1,0 +1,1020 @@
+{
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A15",
+ "missing_arms": [],
+ "arms": {
+  "E": {
+   "correct": 279,
+   "n": 600,
+   "accuracy": 0.465,
+   "wilson95": [
+    0.4254397263670422,
+    0.5050055927108974
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "per_type": {
+    "el": {
+     "correct": 39,
+     "n": 240,
+     "accuracy": 0.1625,
+     "wilson95": [
+      0.12120922325202671,
+      0.2144246728736403
+     ]
+    },
+    "en_noise": {
+     "correct": 120,
+     "n": 120,
+     "accuracy": 1.0,
+     "wilson95": [
+      0.9689808331071251,
+      0.9999999999999999
+     ]
+    },
+    "en_syn": {
+     "correct": 120,
+     "n": 240,
+     "accuracy": 0.5,
+     "wilson95": [
+      0.4372426892980321,
+      0.5627573107019679
+     ]
+    }
+   },
+   "per_language": {
+    "en": {
+     "correct": 240,
+     "n": 360,
+     "accuracy": 0.6666666666666666,
+     "wilson95": [
+      0.616437088892052,
+      0.7133768920901159
+     ]
+    },
+    "el": {
+     "correct": 39,
+     "n": 240,
+     "accuracy": 0.1625,
+     "wilson95": [
+      0.12120922325202671,
+      0.2144246728736403
+     ]
+    }
+   },
+   "recall_at_3": {
+    "el": {
+     "retrieved": 143,
+     "n": 240
+    },
+    "en_noise": {
+     "retrieved": 120,
+     "n": 120
+    },
+    "en_syn": {
+     "retrieved": 175,
+     "n": 240
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 279,
+     "n": 438
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 162
+    }
+   },
+   "alias_coverage": {
+    "el:covered": {
+     "correct": 24,
+     "n": 147,
+     "accuracy": 0.16326530612244897,
+     "wilson95": [
+      0.11223750778417871,
+      0.23144425759898693
+     ]
+    },
+    "el:uncovered": {
+     "correct": 15,
+     "n": 93,
+     "accuracy": 0.16129032258064516,
+     "wilson95": [
+      0.10025078339452884,
+      0.24920139620116857
+     ]
+    },
+    "en_syn:covered": {
+     "correct": 40,
+     "n": 74,
+     "accuracy": 0.5405405405405406,
+     "wilson95": [
+      0.4278134560197368,
+      0.6492662915367635
+     ]
+    },
+    "en_syn:uncovered": {
+     "correct": 80,
+     "n": 166,
+     "accuracy": 0.4819277108433735,
+     "wilson95": [
+      0.40718823159174644,
+      0.5574847049249289
+     ]
+    }
+   },
+   "ambiguous_committed": {
+    "noun_only": {
+     "committed": 40,
+     "n": 40
+    },
+    "family_only": {
+     "committed": 40,
+     "n": 40
+    },
+    "two_family": {
+     "committed": 40,
+     "n": 40
+    },
+    "all": {
+     "committed": 120,
+     "n": 120
+    }
+   },
+   "sku_field": {
+    "correct": 306,
+    "name_in_code": 0,
+    "other_catalog_code": 197,
+    "not_a_code": 97,
+    "missing_or_invalid": 0
+   },
+   "retrieval_s_per_query": 0.013526836723610814,
+   "per_query_s": 1.3965850018805561,
+   "rss_after_setup_mb": 4054.359375,
+   "peak_rss_mb": 9613.5625
+  },
+  "H": {
+   "correct": 345,
+   "n": 600,
+   "accuracy": 0.575,
+   "wilson95": [
+    0.5350910532811345,
+    0.613954691551852
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "per_type": {
+    "el": {
+     "correct": 75,
+     "n": 240,
+     "accuracy": 0.3125,
+     "wilson95": [
+      0.2572013358054461,
+      0.37370638426436903
+     ]
+    },
+    "en_noise": {
+     "correct": 117,
+     "n": 120,
+     "accuracy": 0.975,
+     "wilson95": [
+      0.9290699661552766,
+      0.9914618252964924
+     ]
+    },
+    "en_syn": {
+     "correct": 153,
+     "n": 240,
+     "accuracy": 0.6375,
+     "wilson95": [
+      0.5749573110693581,
+      0.6957103608794443
+     ]
+    }
+   },
+   "per_language": {
+    "en": {
+     "correct": 270,
+     "n": 360,
+     "accuracy": 0.75,
+     "wilson95": [
+      0.7027891638684439,
+      0.791931807604808
+     ]
+    },
+    "el": {
+     "correct": 75,
+     "n": 240,
+     "accuracy": 0.3125,
+     "wilson95": [
+      0.2572013358054461,
+      0.37370638426436903
+     ]
+    }
+   },
+   "recall_at_3": {
+    "el": {
+     "retrieved": 230,
+     "n": 240
+    },
+    "en_noise": {
+     "retrieved": 120,
+     "n": 120
+    },
+    "en_syn": {
+     "retrieved": 224,
+     "n": 240
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 345,
+     "n": 574
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 26
+    }
+   },
+   "alias_coverage": {
+    "el:covered": {
+     "correct": 58,
+     "n": 147,
+     "accuracy": 0.3945578231292517,
+     "wilson95": [
+      0.3191996248615858,
+      0.4752865845008196
+     ]
+    },
+    "el:uncovered": {
+     "correct": 17,
+     "n": 93,
+     "accuracy": 0.1827956989247312,
+     "wilson95": [
+      0.11737896043895821,
+      0.27337784267447274
+     ]
+    },
+    "en_syn:covered": {
+     "correct": 58,
+     "n": 74,
+     "accuracy": 0.7837837837837838,
+     "wilson95": [
+      0.6772627489549432,
+      0.8622954839405594
+     ]
+    },
+    "en_syn:uncovered": {
+     "correct": 95,
+     "n": 166,
+     "accuracy": 0.572289156626506,
+     "wilson95": [
+      0.4962299643546983,
+      0.6450782895785999
+     ]
+    }
+   },
+   "ambiguous_committed": {
+    "noun_only": {
+     "committed": 40,
+     "n": 40
+    },
+    "family_only": {
+     "committed": 40,
+     "n": 40
+    },
+    "two_family": {
+     "committed": 40,
+     "n": 40
+    },
+    "all": {
+     "committed": 120,
+     "n": 120
+    }
+   },
+   "sku_field": {
+    "correct": 405,
+    "name_in_code": 0,
+    "other_catalog_code": 120,
+    "not_a_code": 75,
+    "missing_or_invalid": 0
+   },
+   "retrieval_s_per_query": 0.014329344215277868,
+   "per_query_s": 1.3936694057180559,
+   "rss_after_setup_mb": 4064.04296875,
+   "peak_rss_mb": 9603.4296875
+  },
+  "HR": {
+   "correct": 360,
+   "n": 600,
+   "accuracy": 0.6,
+   "wilson95": [
+    0.5602842574801469,
+    0.6384434022971684
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "per_type": {
+    "el": {
+     "correct": 70,
+     "n": 240,
+     "accuracy": 0.2916666666666667,
+     "wilson95": [
+      0.23780428384783903,
+      0.3520931828964
+     ]
+    },
+    "en_noise": {
+     "correct": 118,
+     "n": 120,
+     "accuracy": 0.9833333333333333,
+     "wilson95": [
+      0.9412640365282555,
+      0.9954174354752988
+     ]
+    },
+    "en_syn": {
+     "correct": 172,
+     "n": 240,
+     "accuracy": 0.7166666666666667,
+     "wilson95": [
+      0.6565914079576403,
+      0.7699152266283513
+     ]
+    }
+   },
+   "per_language": {
+    "en": {
+     "correct": 290,
+     "n": 360,
+     "accuracy": 0.8055555555555556,
+     "wilson95": [
+      0.7615351534755945,
+      0.8431238116583801
+     ]
+    },
+    "el": {
+     "correct": 70,
+     "n": 240,
+     "accuracy": 0.2916666666666667,
+     "wilson95": [
+      0.23780428384783903,
+      0.3520931828964
+     ]
+    }
+   },
+   "recall_at_3": {
+    "el": {
+     "retrieved": 231,
+     "n": 240
+    },
+    "en_noise": {
+     "retrieved": 120,
+     "n": 120
+    },
+    "en_syn": {
+     "retrieved": 238,
+     "n": 240
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 360,
+     "n": 589
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 11
+    }
+   },
+   "alias_coverage": {
+    "el:covered": {
+     "correct": 55,
+     "n": 147,
+     "accuracy": 0.3741496598639456,
+     "wilson95": [
+      0.30006537255434484,
+      0.45464397410401003
+     ]
+    },
+    "el:uncovered": {
+     "correct": 15,
+     "n": 93,
+     "accuracy": 0.16129032258064516,
+     "wilson95": [
+      0.10025078339452884,
+      0.24920139620116857
+     ]
+    },
+    "en_syn:covered": {
+     "correct": 59,
+     "n": 74,
+     "accuracy": 0.7972972972972973,
+     "wilson95": [
+      0.692122229645476,
+      0.8731292524355266
+     ]
+    },
+    "en_syn:uncovered": {
+     "correct": 113,
+     "n": 166,
+     "accuracy": 0.6807228915662651,
+     "wilson95": [
+      0.6064037887682598,
+      0.7468668460649857
+     ]
+    }
+   },
+   "ambiguous_committed": {
+    "noun_only": {
+     "committed": 40,
+     "n": 40
+    },
+    "family_only": {
+     "committed": 40,
+     "n": 40
+    },
+    "two_family": {
+     "committed": 40,
+     "n": 40
+    },
+    "all": {
+     "committed": 120,
+     "n": 120
+    }
+   },
+   "sku_field": {
+    "correct": 428,
+    "name_in_code": 0,
+    "other_catalog_code": 114,
+    "not_a_code": 58,
+    "missing_or_invalid": 0
+   },
+   "retrieval_s_per_query": 1.7854571077125,
+   "per_query_s": 1.3860029303777777,
+   "rss_after_setup_mb": 4090.31640625,
+   "peak_rss_mb": 9657.1171875
+  },
+  "O": {
+   "correct": 333,
+   "n": 600,
+   "accuracy": 0.555,
+   "wilson95": [
+    0.5150104349215583,
+    0.5942897779559653
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "per_type": {
+    "el": {
+     "correct": 59,
+     "n": 240,
+     "accuracy": 0.24583333333333332,
+     "wilson95": [
+      0.1956452149528799,
+      0.30402969447509154
+     ]
+    },
+    "en_noise": {
+     "correct": 117,
+     "n": 120,
+     "accuracy": 0.975,
+     "wilson95": [
+      0.9290699661552766,
+      0.9914618252964924
+     ]
+    },
+    "en_syn": {
+     "correct": 157,
+     "n": 240,
+     "accuracy": 0.6541666666666667,
+     "wilson95": [
+      0.5919888815558004,
+      0.7114869930534627
+     ]
+    }
+   },
+   "per_language": {
+    "en": {
+     "correct": 274,
+     "n": 360,
+     "accuracy": 0.7611111111111111,
+     "wilson95": [
+      0.7144535282661925,
+      0.8022550419392039
+     ]
+    },
+    "el": {
+     "correct": 59,
+     "n": 240,
+     "accuracy": 0.24583333333333332,
+     "wilson95": [
+      0.1956452149528799,
+      0.30402969447509154
+     ]
+    }
+   },
+   "recall_at_3": {
+    "el": {
+     "retrieved": 240,
+     "n": 240
+    },
+    "en_noise": {
+     "retrieved": 120,
+     "n": 120
+    },
+    "en_syn": {
+     "retrieved": 240,
+     "n": 240
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 333,
+     "n": 600
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 0
+    }
+   },
+   "alias_coverage": {
+    "el:covered": {
+     "correct": 40,
+     "n": 147,
+     "accuracy": 0.272108843537415,
+     "wilson95": [
+      0.2066538834118106,
+      0.3491711497262915
+     ]
+    },
+    "el:uncovered": {
+     "correct": 19,
+     "n": 93,
+     "accuracy": 0.20430107526881722,
+     "wilson95": [
+      0.1348764228931542,
+      0.2971850037380102
+     ]
+    },
+    "en_syn:covered": {
+     "correct": 57,
+     "n": 74,
+     "accuracy": 0.7702702702702703,
+     "wilson95": [
+      0.6625368542964842,
+      0.8513281294135184
+     ]
+    },
+    "en_syn:uncovered": {
+     "correct": 100,
+     "n": 166,
+     "accuracy": 0.6024096385542169,
+     "wilson95": [
+      0.5264548229630112,
+      0.6737318701091614
+     ]
+    }
+   },
+   "ambiguous_committed": {
+    "noun_only": {
+     "committed": 40,
+     "n": 40
+    },
+    "family_only": {
+     "committed": 40,
+     "n": 40
+    },
+    "two_family": {
+     "committed": 40,
+     "n": 40
+    },
+    "all": {
+     "committed": 120,
+     "n": 120
+    }
+   },
+   "sku_field": {
+    "correct": 384,
+    "name_in_code": 1,
+    "other_catalog_code": 147,
+    "not_a_code": 68,
+    "missing_or_invalid": 0
+   },
+   "retrieval_s_per_query": 0.01433471213055605,
+   "per_query_s": 1.246190347695833,
+   "rss_after_setup_mb": 4015.62890625,
+   "peak_rss_mb": 9614.29296875
+  },
+  "T": {
+   "correct": 249,
+   "n": 600,
+   "accuracy": 0.415,
+   "wilson95": [
+    0.3762373809659658,
+    0.454844108223316
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "per_type": {
+    "el": {
+     "correct": 33,
+     "n": 240,
+     "accuracy": 0.1375,
+     "wilson95": [
+      0.09961114396103835,
+      0.18681044817393735
+     ]
+    },
+    "en_noise": {
+     "correct": 119,
+     "n": 120,
+     "accuracy": 0.9916666666666667,
+     "wilson95": [
+      0.9543037082724115,
+      0.9985274442829282
+     ]
+    },
+    "en_syn": {
+     "correct": 97,
+     "n": 240,
+     "accuracy": 0.4041666666666667,
+     "wilson95": [
+      0.3440641218812447,
+      0.4672887128211053
+     ]
+    }
+   },
+   "per_language": {
+    "en": {
+     "correct": 216,
+     "n": 360,
+     "accuracy": 0.6,
+     "wilson95": [
+      0.5485949299651041,
+      0.6492934586241967
+     ]
+    },
+    "el": {
+     "correct": 33,
+     "n": 240,
+     "accuracy": 0.1375,
+     "wilson95": [
+      0.09961114396103835,
+      0.18681044817393735
+     ]
+    }
+   },
+   "recall_at_3": {
+    "el": {
+     "retrieved": 115,
+     "n": 240
+    },
+    "en_noise": {
+     "retrieved": 120,
+     "n": 120
+    },
+    "en_syn": {
+     "retrieved": 152,
+     "n": 240
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 249,
+     "n": 387
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 213
+    }
+   },
+   "alias_coverage": {
+    "el:covered": {
+     "correct": 27,
+     "n": 147,
+     "accuracy": 0.1836734693877551,
+     "wilson95": [
+      0.12941290224324578,
+      0.25404572584397045
+     ]
+    },
+    "el:uncovered": {
+     "correct": 6,
+     "n": 93,
+     "accuracy": 0.06451612903225806,
+     "wilson95": [
+      0.029901431443733403,
+      0.1336799423221633
+     ]
+    },
+    "en_syn:covered": {
+     "correct": 41,
+     "n": 74,
+     "accuracy": 0.5540540540540541,
+     "wilson95": [
+      0.440931219237941,
+      0.6618417775040596
+     ]
+    },
+    "en_syn:uncovered": {
+     "correct": 56,
+     "n": 166,
+     "accuracy": 0.3373493975903614,
+     "wilson95": [
+      0.26982674307486676,
+      0.4122296855752121
+     ]
+    }
+   },
+   "ambiguous_committed": {
+    "noun_only": {
+     "committed": 40,
+     "n": 40
+    },
+    "family_only": {
+     "committed": 40,
+     "n": 40
+    },
+    "two_family": {
+     "committed": 40,
+     "n": 40
+    },
+    "all": {
+     "committed": 120,
+     "n": 120
+    }
+   },
+   "sku_field": {
+    "correct": 269,
+    "name_in_code": 0,
+    "other_catalog_code": 229,
+    "not_a_code": 102,
+    "missing_or_invalid": 0
+   },
+   "retrieval_s_per_query": 0.00023039505833332265,
+   "per_query_s": 1.4065291967125002,
+   "rss_after_setup_mb": 3981.1953125,
+   "peak_rss_mb": 9304.14453125
+  },
+  "TA": {
+   "correct": 417,
+   "n": 600,
+   "accuracy": 0.695,
+   "wilson95": [
+    0.6570162986800981,
+    0.7305026378856668
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "per_type": {
+    "el": {
+     "correct": 100,
+     "n": 240,
+     "accuracy": 0.4166666666666667,
+     "wilson95": [
+      0.3560860257054391,
+      0.4798729609922565
+     ]
+    },
+    "en_noise": {
+     "correct": 118,
+     "n": 120,
+     "accuracy": 0.9833333333333333,
+     "wilson95": [
+      0.9412640365282555,
+      0.9954174354752988
+     ]
+    },
+    "en_syn": {
+     "correct": 199,
+     "n": 240,
+     "accuracy": 0.8291666666666667,
+     "wilson95": [
+      0.7764581333058393,
+      0.8715038692382633
+     ]
+    }
+   },
+   "per_language": {
+    "en": {
+     "correct": 317,
+     "n": 360,
+     "accuracy": 0.8805555555555555,
+     "wilson95": [
+      0.8429725652103388,
+      0.9101026913656114
+     ]
+    },
+    "el": {
+     "correct": 100,
+     "n": 240,
+     "accuracy": 0.4166666666666667,
+     "wilson95": [
+      0.3560860257054391,
+      0.4798729609922565
+     ]
+    }
+   },
+   "recall_at_3": {
+    "el": {
+     "retrieved": 232,
+     "n": 240
+    },
+    "en_noise": {
+     "retrieved": 119,
+     "n": 120
+    },
+    "en_syn": {
+     "retrieved": 229,
+     "n": 240
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 417,
+     "n": 580
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 20
+    }
+   },
+   "alias_coverage": {
+    "el:covered": {
+     "correct": 76,
+     "n": 147,
+     "accuracy": 0.5170068027210885,
+     "wilson95": [
+      0.43682698310071405,
+      0.5963204024859948
+     ]
+    },
+    "el:uncovered": {
+     "correct": 24,
+     "n": 93,
+     "accuracy": 0.25806451612903225,
+     "wilson95": [
+      0.17998522118365978,
+      0.35533776424183827
+     ]
+    },
+    "en_syn:covered": {
+     "correct": 67,
+     "n": 74,
+     "accuracy": 0.9054054054054054,
+     "wilson95": [
+      0.8173774132950827,
+      0.953420062269921
+     ]
+    },
+    "en_syn:uncovered": {
+     "correct": 132,
+     "n": 166,
+     "accuracy": 0.7951807228915663,
+     "wilson95": [
+      0.7274444184852118,
+      0.8495642850757559
+     ]
+    }
+   },
+   "ambiguous_committed": {
+    "noun_only": {
+     "committed": 40,
+     "n": 40
+    },
+    "family_only": {
+     "committed": 40,
+     "n": 40
+    },
+    "two_family": {
+     "committed": 40,
+     "n": 40
+    },
+    "all": {
+     "committed": 120,
+     "n": 120
+    }
+   },
+   "sku_field": {
+    "correct": 516,
+    "name_in_code": 1,
+    "other_catalog_code": 49,
+    "not_a_code": 34,
+    "missing_or_invalid": 0
+   },
+   "retrieval_s_per_query": 0.00026594399305553097,
+   "per_query_s": 1.4209951020944447,
+   "rss_after_setup_mb": 4011.02734375,
+   "peak_rss_mb": 9303.375
+  }
+ },
+ "confirmatory": {
+  "TA_vs_T": {
+   "n": 600,
+   "correct_a": 417,
+   "correct_b": 249,
+   "only_a": 182,
+   "only_b": 14,
+   "p": 1.8977325942891337e-38,
+   "a": "TA",
+   "b": "T",
+   "p_holm": 9.48866297144567e-38,
+   "significant": true,
+   "result": "TA more accurate"
+  },
+  "E_vs_T": {
+   "n": 600,
+   "correct_a": 279,
+   "correct_b": 249,
+   "only_a": 86,
+   "only_b": 56,
+   "p": 0.014656543047830033,
+   "a": "E",
+   "b": "T",
+   "p_holm": 0.029313086095660065,
+   "significant": true,
+   "result": "E more accurate"
+  },
+  "H_vs_T": {
+   "n": 600,
+   "correct_a": 345,
+   "correct_b": 249,
+   "only_a": 126,
+   "only_b": 30,
+   "p": 3.390964479785077e-15,
+   "a": "H",
+   "b": "T",
+   "p_holm": 1.0172893439355231e-14,
+   "significant": true,
+   "result": "H more accurate"
+  },
+  "HR_vs_T": {
+   "n": 600,
+   "correct_a": 360,
+   "correct_b": 249,
+   "only_a": 141,
+   "only_b": 30,
+   "p": 2.082326806627692e-18,
+   "a": "HR",
+   "b": "T",
+   "p_holm": 8.329307226510767e-18,
+   "significant": true,
+   "result": "HR more accurate"
+  },
+  "HR_vs_H": {
+   "n": 600,
+   "correct_a": 360,
+   "correct_b": 345,
+   "only_a": 48,
+   "only_b": 33,
+   "p": 0.11927366831176445,
+   "a": "HR",
+   "b": "H",
+   "p_holm": 0.11927366831176445,
+   "significant": false,
+   "result": "not distinguished (not equivalence)"
+  }
+ },
+ "floor_verdicts": {
+  "TA": "below the 0.90 floor on fresh items",
+  "E": "below the 0.90 floor on fresh items",
+  "H": "below the 0.90 floor on fresh items",
+  "HR": "below the 0.90 floor on fresh items"
+ },
+ "decomposition_vs_oracle": {
+  "T": {
+   "model_errors": 267,
+   "retrieval_errors": 117,
+   "right_only_in_arm": 33,
+   "wrong_in_arm": 351
+  },
+  "TA": {
+   "model_errors": 267,
+   "retrieval_errors": 19,
+   "right_only_in_arm": 103,
+   "wrong_in_arm": 183
+  },
+  "E": {
+   "model_errors": 267,
+   "retrieval_errors": 85,
+   "right_only_in_arm": 31,
+   "wrong_in_arm": 321
+  },
+  "H": {
+   "model_errors": 267,
+   "retrieval_errors": 24,
+   "right_only_in_arm": 36,
+   "wrong_in_arm": 255
+  },
+  "HR": {
+   "model_errors": 267,
+   "retrieval_errors": 40,
+   "right_only_in_arm": 67,
+   "wrong_in_arm": 240
+  },
+  "O": {
+   "model_errors": 267,
+   "retrieval_errors": 0,
+   "right_only_in_arm": 0,
+   "wrong_in_arm": 267
+  }
+ },
+ "oracle_note": "retrieval alone cannot bring this model to the 0.90 floor on these items",
+ "outcome": "no tested retriever reaches the 0.90 floor; the configuration of record is not changed by an agent; no fine-tuning follows from this study",
+ "status": "complete"
+}
