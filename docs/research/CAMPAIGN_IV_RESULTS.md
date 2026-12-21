@@ -3,7 +3,7 @@
 This record is updated as workstreams run. Every entry gives a status label, as defined in
 `NEURALSURGEON_MASTER_ROADMAP.md`. **Nothing here is independently accepted.**
 
-Last update: WS5d executed (2026-12-21).
+Last update: WS3c executed (2026-12-21).
 
 ## Executed
 
@@ -14,6 +14,7 @@ Last update: WS5d executed (2026-12-21).
 | Data audit of Campaign III extraction | Re-reading `experiments/personalization/campaign3/data.py` splits | 24-SKU catalog; training uses all 24; the test split uses 22, all of them in training; 0 test e-mails byte-identical to training. **The Campaign III 60/60 extraction result does not separate skill from catalog memorization.** | This file; `CAMPAIGN_IV_PROTOCOL.md` §3.1 |
 | WS3 efficiency (A4) | `experiments/campaign4/ws3/eff.py`, 12 arms × 180 items | The 1.5B prompted model (161) and the 0.5B adapted model (157) were not distinguished, p = 0.29. The 0.5B adapter is recommended: 4.5× faster. Every int8 dynamic-quantized arm scored 0/180. | `benchmarks/open_models/campaign4/ws3/` |
 | WS3b int8 follow-up (A6) | `experiments/campaign4/ws3b/eff_b.py`, 14 arms × 180 items | torchao int8 weight-only and per-token W8A8 were not distinguished from fp32 (Q1–Q4). bf16 matched fp32 and was 2.4–3.1× faster. The WS3 int8 failure is specific to `torch.ao`. The A4 rule recommends 1.5B bf16; that outcome depends on the reference arm. | `benchmarks/open_models/campaign4/ws3b/` |
+| WS3c 1.5B adapter and fixed-reference rule (A11) | `experiments/campaign4/ws3c/eff_c.py`: three 1.5B LoRA adapters (WS2 recipe), fp32 and bf16; re-timed 0.5B and 1.5B bf16 arms | The 1.5B adapter scored 164/180 on all seeds; it beats the 0.5B adapter narrowly (7 vs 0, Holm p = 0.047) and is not distinguished from the prompted 1.5B model (3 vs 0). Under a fixed reference (`L-R`), all four candidates are acceptable, and the **0.5B adapter in bf16** is recommended at the 0.80 floor (0.40 s/query); at the 0.90 floor only the **1.5B adapter in bf16** qualifies (0.96 s/query). | `benchmarks/open_models/campaign4/ws3c/` |
 | WS4 Recovery Lab (A3) | `experiments/campaign4/ws4/lab.py`, 130 test runs on seeds 0–9 | Surgery recovered lr_spike and dead_layer 10/10 with no recomputation. Clipping failed on input_scale (0/10), where rollback won. The lower loss of surgery than rollback reflects an overfitting baseline, not better recovery. | `benchmarks/open_models/campaign4/ws4/` |
 | WS4b Recovery Lab follow-up (A5) | `experiments/campaign4/ws4b/lab_b.py`, 160 runs on seeds 10–19 | Dead layer: `reinit_dead` recovered 10/10, beating removal alone (Holm p = 0.012). lr_spike: surgery equals removing the fault (8/10); the WS4 claim does not replicate. input_scale: surgery 4/10, while a plain lr cut reached 9/10. Rollback recovered 10/10 everywhere at 105 steps. | `benchmarks/open_models/campaign4/ws4b/` |
 | WS5 gated-memory isolation (A7) | `experiments/campaign4/ws5/gate5.py`: 5 test conditions, τ calibrated on pseudo-tenants | **No gate isolates tenants.** Calibrated τ (W1) and centering (W2) both significantly raised tenant-B unchanged answers (0.29 → 0.42 → 0.71), but none came close to 0.95, and leaks stayed at 16 or more. Only per-tenant routing (V2) isolates: 1.00 unchanged, 0 leaks. | `benchmarks/open_models/campaign4/ws5/` |
@@ -435,6 +436,135 @@ The run takes about 2.2 hours on CPU.
   and bf16 7/9 each. Nothing changed after it.
 - No `torch.compile`, calibrated methods (GPTQ, AWQ) or int4 were tried. The times come
   from one shared container in a single pass each.
+
+## WS3c — a 1.5B adapter and a fixed-reference decision rule (executed, CPU)
+
+| | |
+|---|---|
+| Status | **executed** (research finding; not a promotion; not independently accepted) |
+| Protocol | `CAMPAIGN_IV_PROTOCOL.md` A11, committed before any WS3c code or training (`1f79426`) |
+| Code | `experiments/campaign4/ws3c/eff_c.py`, `analyze_c.py`, `run_all.sh`, frozen at `bbf925d` |
+| Run | All 11 arms in fresh processes, in sequence, one detached run. Training ran with the memory guard enabled; peak RSS was about 12.5 GB of 15 GB. |
+| Outputs | `benchmarks/open_models/campaign4/ws3c/` — `analysis.json` (sha256 `16fa7764…`), `run.log`, `raw/*.json`; full digests in commit `c38fc99` |
+| Adapters | Kept out of git by the repository's `benchmarks/**/runs/` rule. Each is pinned by sha256 in `raw/train-s{0,1,2}.json` and verified before every evaluation. |
+
+### Training (1.5B, WS2 recipe unchanged)
+
+| Seed | Training s | Train / eval loss | Adapter bytes | Trainer findings |
+|---|---|---|---|---|
+| 0 | 1600 | 0.027 / 0.0004 | 4.38 MB | loss spikes (5; warning) |
+| 1 | 1614 | 0.020 / 0.041 | 4.38 MB | loss spikes (9; warning) |
+| 2 | 1583 | 0.014 / 0.020 | 4.38 MB | loss spikes (7; warning) |
+
+Training took 3.0× the 0.5B adapter's time (532 s). The loss-spike warnings come from the
+trainer's own detector. They were not acted on, since A11 fixes the recipe.
+
+### Results (180 items)
+
+| Arm | Correct | s/query | RSS after setup | Weights | One-time s | Timed in |
+|---|---|---|---|---|---|---|
+| `S-LR-bf16-s0` (0.5B adapter, bf16) | 157 | **0.40** | 1.60 GB | 0.99 GB | 532 | WS3c |
+| `L-R-bf16` (1.5B prompt, bf16) | 161 | 1.23 | 4.01 GB | 3.09 GB | 351 | WS3c |
+| `L-LR-s0` (1.5B adapter, fp32) | **164** | 3.39 | 6.38 GB | 6.18 GB | 1600 | WS3c |
+| `L-LR-bf16-s0` (1.5B adapter, bf16) | **164** | 0.96 | 4.02 GB | 3.09 GB | 1600 | WS3c |
+| `L-LR-s1` / `-s2` | 164 / 164 | 3.22 / 3.38 | 6.38 GB | 6.18 GB | 1614 / 1583 | WS3c |
+| `L-LR-bf16-s1` / `-s2` | 164 / 164 | 0.90 / 0.99 | 4.02 GB | 3.09 GB | 1614 / 1583 | WS3c |
+| `L-R` (reference, 1.5B prompt, fp32) | 161 | 3.84 | 6.43 GB | 6.17 GB | 351 | WS3 |
+| `S-LR-s0` (0.5B adapter, fp32) | 157 | 0.85 | 2.37 GB | 1.98 GB | 532 | WS3 |
+
+- The re-timed WS3b arms reproduced WS3b's raw output byte for byte (180/180 each).
+- All three 1.5B adapters got the same 164 items right. bf16 changed 3 of 180 raw outputs and
+  no correctness verdict.
+- The 1.5B adapter is faster than the prompted 1.5B model in bf16 (0.96 vs 1.23 s/query). It
+  uses zero-shot prompts, where `L-R` uses 2 shots.
+- Remaining misses, 1.5B adapter: 10 unseen-SKU, 4 seen, 2 unseen-business. `L-R` misses 11,
+  6 and 2.
+
+### Confirmatory tests (exact McNemar, Holm over 3)
+
+| Test | Comparison | Correct a / b | Discordant (a only / b only) | Holm p | Result |
+|---|---|---|---|---|---|
+| H1 | 1.5B adapter vs 1.5B prompt (`L-LR-s0` vs `L-R`) | 164 / 161 | 3 / 0 | 0.50 | not distinguished (not equivalence) |
+| H2 | 1.5B adapter vs 0.5B adapter (`L-LR-s0` vs `S-LR-s0`) | 164 / 157 | 7 / 0 | **0.047** | 1.5B adapter more accurate |
+| H3 | bf16 vs fp32, 1.5B adapter | 164 / 164 | 0 / 0 | 1.0 | not distinguished (not equivalence) |
+
+Secondary replications (uncorrected):
+- H1: seeds 1 and 2 give 3 vs 0 each, p = 0.25.
+- H2: seed 1 gives 7 vs 0 (p = 0.016); seed 2 gives 5 vs 0 against the 159-item 0.5B
+  adapter (p = 0.063).
+- H3: 0 vs 0 for both seeds.
+
+**Claims.**
+- **Holding adaptation fixed, the 1.5B model is more accurate than the 0.5B model** (H2).
+  The margin is narrow: 7 items, Holm p = 0.047, and the seed-2 replication is not
+  significant.
+- **An adapter is not shown to help the already-strong 1.5B model** (H1). It is 3 items
+  ahead; the test cannot distinguish that from noise at this ceiling.
+- **bf16 is not shown to change the 1.5B adapted model** (H3); no verdict moved.
+
+### Decision under the A11 fixed-reference rule
+
+- Reference: `L-R` (161). No candidate is significantly worse after Holm. **All four
+  candidates are acceptable** at the 0.80 floor.
+- **Recommended: `S-LR-bf16-s0`, 0.5B adapter in bf16**, at 0.40 s/query and 1.60 GB. No
+  other candidate is within the 15% speed band.
+- Sensitivity: the same at a floor of 0.70. At 0.90, only the 1.5B adapter arms qualify, and
+  the rule picks **`L-LR-bf16-s0`** (0.96 s/query).
+- For comparison only: the WS3b rule (reference = most accurate arm) now uses `L-LR-s0` as
+  its reference, excludes the 0.5B arm (7 vs 0, p = 0.016 uncorrected), and picks
+  `L-LR-bf16-s0`.
+- Lifecycle CPU-seconds at 100,000 queries: 0.5B adapter bf16 about 40k; 1.5B adapter bf16
+  about 98k; 1.5B prompt bf16 about 124k; the fp32 reference about 384k.
+
+**What this means.** The choice depends on the accuracy bar, not on noise in which arm tops
+the table:
+- If about 87% is enough, the 0.5B adapter in bf16 is the cheapest acceptable option, at
+  about 2.4× lower running cost than the next.
+- If 90% is required, only the 1.5B adapter clears it (91.1%), and bf16 makes it cheaper to
+  run than the prompted 1.5B model.
+
+Neither is a promotion. The 0.80 and 0.90 floors are business assumptions, not derived from
+data.
+
+### Limitations
+
+- **"Not significantly worse" is not non-inferiority.** With 180 items, the 0.5B arm is 4
+  items behind the reference and still passes. A11 kept this from A4 for continuity.
+- **The fixed-reference rule was chosen after WS3b's results.** Its effect on the already-known
+  arms was foreseeable: the 0.5B bf16 arm wins at the 0.80 floor unless a 1.5B arm is within
+  15% of its speed, which the WS3b timings made unlikely. This was disclosed in the freeze
+  commit. WS3b's own pre-registered recommendation (1.5B bf16) stands as reported for WS3b.
+  The A11 result is a separate, later rule, not a correction of it.
+- One task family, synthetic data, the seen WS2 test split (no selection was made on it),
+  CPU, one shared container, single pass per arm.
+- Calibrated int8/int4 (GPTQ, AWQ) and compiled kernels were not tried; they remain proposed.
+
+### Reproduction
+
+```bash
+experiments/campaign4/ws3c/run_all.sh
+```
+
+```bash
+python experiments/campaign4/ws3c/analyze_c.py benchmarks/open_models/campaign4/ws3/raw benchmarks/open_models/campaign4/ws3c/raw benchmarks/open_models/campaign4/ws3c/analysis.json
+```
+
+The run needs the WS2 0.5B adapters in `benchmarks/open_models/campaign4/ws2/raw/runs/`
+(digest-verified) and about 3 h on CPU, about 80 min of it training. Retraining produces new
+adapter files; the recorded digests identify the adapters evaluated here.
+
+### Disclosures
+
+- **Smoke outputs seen before the freeze** (`WS2_SMOKE` slices; 0.5B standing in for 1.5B; no
+  1.5B adapter or 1.5B test output existed): stand-in adapter trained in 38 s; `L-LR-s0` 8/9,
+  `L-LR-bf16-s0` 8/9, `S-LR-bf16-s0` 7/9, `L-R-bf16` 7/9. The smoke output is committed under
+  `benchmarks/open_models/campaign4/ws3c/smoke/`.
+- **The analysis script was checked on synthetic arms** (WS3 `L-R` with 30 items flipped), and
+  it refuses unpaired smoke arms. It was not changed after the run.
+- **Seen during the run.** Per-arm summary lines were read from the log as arms finished.
+  Nothing was changed.
+- **Waiter interruption.** The process that waited for the run hit the 2-hour background
+  limit. The run itself was started detached and completed all 11 arms uninterrupted.
 
 ## WS4 — Forma Recovery Lab, first controlled study (executed, CPU)
 
@@ -1261,7 +1391,7 @@ Measured cost: 2674 s (45 min) on 4 CPU threads, under the A10 estimate of 1–2
 | Item | Status | Blocker |
 |---|---|---|
 | Phase 1 rater validation | infrastructure implemented | **Needs human labellers.** Two independent people per item, an adjudicator, and attestation keys. No agent may write these labels. |
-| WS3 follow-up: a 1.5B adapter, calibrated int4/int8, compiled kernels, a fixed-reference decision rule | proposed | Needs an amendment |
+| WS3 follow-up: calibrated int4/int8 (GPTQ, AWQ), compiled kernels, a non-inferiority margin for the decision rule | proposed | Needs an amendment. The 1.5B adapter and the fixed-reference rule were executed in WS3c (A11). |
 | ComputeMesh distributed runs | adapter implemented | No live coordinator available to this session |
 | Integration with other Noetform projects | proposed (`NOETFORM_INTERFACE_NOTES.md`) | Owners of those projects |
 
