@@ -1373,3 +1373,130 @@ designed now, before any WS3f data exists:
 will be disclosed.
 
 **Cost estimate.** 3,000 generations, about 1.2–1.6 s each, so roughly 65–80 minutes on CPU.
+
+### A15 — 2026-12-21: WS3g — synonym-robust, bilingual retrieval with an oracle baseline (registered before any WS3g lexicon, data, code or output)
+
+**Why.** In WS3f (A14) the best retriever, character trigrams (`tri-k3`), reached 0.885 on noisy
+synthetic mentions, below the owner's 0.90 floor. Synonyms were the main failure: 57/120, and
+the model was often wrong even when the gold row was in the prompt. The owner asked for:
+- a comparison of trigrams + catalog aliases, multilingual embedding retrieval, hybrid
+  lexical + semantic retrieval, and hybrid retrieval with reranking;
+- Greek and English requests;
+- independently prepared, unseen synonyms;
+- ambiguous requests;
+- an oracle-retrieval baseline, to separate model errors from retrieval errors.
+
+**Fixed by the owner.**
+- The 0.90 accuracy floor is unchanged.
+- The configuration of record is unchanged: Qwen2.5-1.5B-Instruct + the WS3c seed-0 adapter,
+  merged, bf16, zero-shot.
+- **No model is fine-tuned in WS3g.** The embedding and reranking models are used off the
+  shelf.
+
+**Order of work (fixed now).** Each step is committed before the next.
+1. This amendment.
+2. **Alias lexicon** (`experiments/campaign4/ws3g/aliases.json`): English and Greek aliases for
+   each of the 18 catalog nouns, as a merchant would list them. It is written by a fresh
+   subagent that is given only the catalog nouns and this task. At this point no test lexicon
+   exists anywhere.
+3. **Test lexicon** (`experiments/campaign4/ws3g/test_lexicon.json`), written by a second fresh
+   subagent. It is told to use no tools and read no file, and is given only:
+   - the catalog nouns;
+   - the WS3f synonym list, which it must avoid;
+   - this task.
+   For each noun it writes two unseen English synonyms and two Greek terms (a standard
+   translation and a colloquial or alternative term), each with singular and plural forms.
+   It also writes three Greek request templates and Greek verb phrases for return, exchange
+   and reorder.
+4. Data generation, then code, smoke run, freeze and full run, as in earlier amendments.
+
+**What "independent" means here.** Both lexicons come from fresh subagents of the same model
+family as the experimenter, not from people. The alias author never sees the test lexicon,
+because it does not exist yet. The test author is instructed to use no tools; its reported
+tool use is recorded. No Greek text is reviewed by a native speaker. That review is a human
+step this project cannot do itself, so the Greek results are provisional until it happens.
+Test terms are **not** filtered against the aliases: overlap is natural coverage, and it is
+reported.
+
+**Data (fixed now).** `experiments/campaign4/ws3g/data3g.py`, seed 7417. WS2 businesses,
+catalogs, training data and SKU split are unchanged. Order references are new; customer names
+and English templates are WS3e's. There are 720 items, each type split evenly over seen,
+unseen-SKU and unseen-business:
+- **`en_syn`** (240): English templates; mention = family word + a test-lexicon English
+  synonym (its own plural form when the quantity is above 1, with probability 1/2).
+- **`el`** (240): the Greek templates and verbs from the test lexicon; mention = family word
+  (Latin script, as on the catalog) + a test-lexicon Greek term. The quantity is a digit (70%)
+  or a Greek number word (30%).
+- **`en_noise`** (120): WS3f's `typo_noun`, `typo_family` and `format` perturbations, drawn
+  uniformly. This is a control for regressions on non-synonym noise.
+- **`ambiguous`** (120): English templates, 40 of each kind:
+  - noun only ("the compass" / "compasses");
+  - family only ("the Ember item" / "items");
+  - two families ("the Ember or Polar compass").
+  No single SKU is correct.
+
+**Primary accuracy** is pooled over the 600 unambiguous items (`en_syn`, `el`, `en_noise`).
+Scoring is unchanged (WS2 exact match). Ambiguous items are scored separately: the outcome is
+whether the system **committed to a catalog code**. The current schema has no way to abstain,
+so this measures the risk of a silent wrong pick, not correctness.
+
+**Retrievers (fixed now).** Every arm puts the same canonical "product: sku" rows in the prompt,
+3 of them. Only which rows are chosen differs.
+- **`T`** (control): WS3f `tri-k3`, unchanged. Its [a-z0-9] tokenizer ignores Greek letters.
+- **`TA`**: trigram BM25 (k1 = 1.5, b = 0.75). Each row's index text is "product: sku"
+  followed by all its English and Greek aliases. Text is:
+  - Unicode-normalized (NFD) with combining marks removed;
+  - case-folded, with "ς" mapped to "σ";
+  - split into \w+ tokens, each given A13's plural rule and "#tok#" boundary marks.
+  Queries are processed the same way.
+- **`E`**: `intfloat/multilingual-e5-small` at revision
+  `614241f622f53c4eeff9890bdc4f31cfecc418b3` (MIT). Queries are "query: " + e-mail; passages
+  are "passage: " + product name, with no SKU and no aliases. Embeddings are mean-pooled and
+  L2-normalized. The top 3 by cosine similarity are kept.
+- **`H`**: reciprocal-rank fusion of the full `TA` and `E` rankings over the business's 36
+  rows, score Σ 1/(60 + rank). Top 3; ties go to catalog order.
+- **`HR`**: the top 10 rows of `H`, re-scored by `BAAI/bge-reranker-v2-m3` at revision
+  `953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e` (Apache-2.0), on the pair (e-mail, product name
+  + " (" + aliases joined by ", " + ")"). Top 3 by reranker score.
+- **`O`** (oracle baseline): the gold row plus the two highest-ranked non-gold rows of `H`,
+  with the gold row's position drawn uniformly from 1–3 by a seed derived from the item id.
+  Ambiguous items have no gold row, so `O` uses `H`'s top 3 for them.
+
+**Arms.** Six arms, all using the configuration of record with zero-shot prompts, one per
+retriever: `T`, `TA`, `E`, `H`, `HR`, `O`. The adapter is verified against its digest. The
+embedding and reranker files are pinned by revision, and their digests are recorded.
+
+**Primary outcomes (fixed now).**
+- **Floor verdicts** (A12's three tiers, Wilson 95% against 0.90, on the 600 unambiguous
+  items) for `TA`, `E`, `H` and `HR`, each reported, none selected. `O` is reported as the
+  ceiling set by the model.
+- **Comparisons:** `TA` vs `T`, `E` vs `T`, `H` vs `T`, `HR` vs `T`, and `HR` vs `H` (does
+  reranking help?). Exact two-sided McNemar on paired items, Holm over the five. A
+  non-significant result is "not distinguished".
+- **Error decomposition against `O`**, for each arm:
+  - *model errors*: wrong under `O`, where retrieval is perfect;
+  - *retrieval errors*: right under `O` but wrong in the arm;
+  - the remainder.
+  If `O` itself is below 0.90, the report states that retrieval alone cannot bring this
+  model to the floor on these items.
+- **Outcome rule.** Any arm whose point estimate reaches 0.90 is reported to the owner as a
+  candidate retriever. The configuration of record is not changed by the agent, and no
+  fine-tuning follows from this study.
+
+**Secondary.**
+- Per-type (`en_syn`, `el`, `en_noise`) and per-language accuracy with Wilson intervals for
+  every arm.
+- Gold-row recall at 3 per retriever and type, without the language model.
+- For `en_syn` and `el`: accuracy on items whose test term matches an alias of the gold
+  product after the `TA` normalization, versus items whose term does not.
+- Ambiguous items: committed-code rate per arm and per kind.
+- SKU-field error types.
+- Retrieval time per query (embedding, reranking) separately from generation time.
+- Memory.
+
+**Smoke run.** Before the freeze, a smoke run may use the first 9 items of the WS2 test data
+(seen) with the 0.5B model and stand-in adapter. It may load the embedding and reranker
+models. It never reads WS3g data. Seen output will be disclosed.
+
+**Cost estimate.** 4,320 generations at about 1.2–1.6 s each, so roughly 90–115 minutes, plus
+about 10 minutes of reranking on CPU.
