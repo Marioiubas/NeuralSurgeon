@@ -1623,3 +1623,29 @@ tuned.
 
 **Outcome rule.** Descriptive. No configuration changes and no fine-tuning.
 **Smoke.** As in A16. **Cost.** 1,800 generations, about 45 minutes, after WS3h finishes.
+
+### A18 — 2026-12-22: Greek language review by a fluent person (registered before any review exists)
+
+**Why.** All Greek in WS3g and WS3h (terms, verbs, templates, vague phrases, questions) was written by
+a language model and read by no fluent person. Until this review is done, every Greek result is
+marked **unreviewed**.
+
+**Who.** One or more people fluent in Greek, found by the owner. An agent may not fill in, guess,
+pre-fill or complete any answer.
+
+**Packet.** `experiments/campaign4/greek_review/` builds one CSV. It is blind: the reviewer says which
+product or action a text means, chosen from a list, and does not see the intended meaning. Each row
+also asks whether the Greek is natural, with room for a correction. It covers every Greek term in the
+catalog aliases and both test lexicons, every verb, template, vague phrase and question, and 36
+complete test e-mails (18 from each study, three per verb, drawn with seed 9137).
+
+**Rules, fixed now.**
+- A term, verb or phrase is **confirmed** if the reviewer's meaning equals the intended one. "Not
+  natural" alone is reported but does not reject it.
+- A test item is **rejected** if its term, verb or template is not confirmed. A rejected template is one
+  marked not understandable.
+- Greek results are then reported twice: as published, and without rejected items. The published numbers
+  are never replaced.
+- If over 10% of a study's Greek items are rejected, its Greek results stay unreviewed and a corrected
+  lexicon needs a new registered run.
+- With two or more reviewers, agreement is reported and any disagreement counts as not confirmed.
