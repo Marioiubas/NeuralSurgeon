@@ -462,6 +462,15 @@ mod tests {
         assert!(a.returns > 5 && a.refunds > 5, "{a:?}");
     }
 
+    /// Fails when the rules, the generator or the event format change. Then record in SPEC.md
+    /// or the report why, and pin the new digests.
+    #[test]
+    fn golden_digests() {
+        let (summary, _) = play(1);
+        assert_eq!(summary.head_sha256, "d1c3a124f7b6e373480e14e1174e365b042a18bbbd15261931f26f75012a6b42");
+        assert_eq!(summary.state_sha256, "4f1b610fdefbd76233ac150f0093cd58778464c192b5890fb87c897a858de300");
+    }
+
     #[test]
     fn canaries_never_reach_the_log() {
         let (_, log) = play(3);
