@@ -121,10 +121,14 @@ is available. `stock_written_off` may take only available units.
 
 A session is an employee, and optionally a ticket with a lease. A command has a key.
 
+Arguments that do not fit the tool, or text with U+0000, are not a command: the caller gets an
+error and nothing is logged.
+
 **Order of general checks**
 
 1. *Repeated key.* Same key and same command: the first result is returned and nothing is
-   added. Same key and another command: refused, `key-reuse`.
+   added. Same key and another command: refused, `key-reuse`. A repeated *read* adds nothing
+   either, but is answered from the current state, because the log holds no read results.
 2. *Lease.* The session's lease is not the ticket's newest: refused, `stale-lease`.
 3. *Role.* The role may not use the tool (§9): refused, `role`.
 4. *Ticket.* `support` always needs an open ticket. An order, return or approval used by
@@ -277,3 +281,5 @@ A *main event* is any event with a command key, except `ledger_posted`, `payment
 | 1 | §8: which key, ticket and lease a refusal carries; code `ticket` | Before any engine or evaluator code ran. The text did not say |
 | 2 | §11: `I9` does not apply to `command_refused` | Same. A correct refusal of an old lease would have been reported as a violation |
 | 3 | §2: `ticket_opened`, `lease_taken` and customer messages carry their ticket in the envelope, and no lease | Same. The text did not say |
+| 4 | §8: a repeated read is answered from the current state | While writing the engine, before it ran |
+| 5 | §8: text that cannot be logged (U+0000) or arguments that do not fit a tool are not a command. The caller gets an error and nothing is logged | Same |

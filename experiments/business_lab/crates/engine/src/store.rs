@@ -1,0 +1,195 @@
+//! The event log in PostgreSQL.
+//!
+//! A command runs inside one transaction that locks its run: read what other workers added,
+//! decide, append, commit. Two workers therefore never decide on the same old state.
+
+use bizlab_log::{Body, Event, FormatError, Origin};
+use postgres::{Client, NoTls, Transaction};
+
+use crate::command::Command;
+use crate::engine::{Engine, Error, Session};
+use crate::state::{Reply, State};
+
+#[derive(Debug)]
+pub enum StoreError {
+    Database(postgres::Error),
+    Format(FormatError),
+    Engine(Error),
+    UnknownRun(String),
+}
+
+impl std::fmt::Display for StoreError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Database(e) => match e.as_db_error() {
+                Some(db) => write!(f, "database: {}", db.message()),
+                None => write!(f, "database: {e}"),
+            },
+            Self::Format(e) => write!(f, "stored event: {e}"),
+            Self::Engine(e) => write!(f, "{e}"),
+            Self::UnknownRun(run) => write!(f, "unknown run {run}"),
+        }
+    }
+}
+
+impl std::error::Error for StoreError {}
+
+impl From<postgres::Error> for StoreError {
+    fn from(e: postgres::Error) -> Self {
+        Self::Database(e)
+    }
+}
+impl From<FormatError> for StoreError {
+    fn from(e: FormatError) -> Self {
+        Self::Format(e)
+    }
+}
+impl From<Error> for StoreError {
+    fn from(e: Error) -> Self {
+        Self::Engine(e)
+    }
+}
+
+/// Section 11: any event with a command key, except the ones that only accompany another.
+fn is_main(event: &Event) -> bool {
+    event.command_key.is_some()
+        && !matches!(
+            event.body,
+            Body::LedgerPosted { .. }
+                | Body::PaymentCaptured { .. }
+                | Body::CreditTransferred { .. }
+                | Body::OrderPlaced { origin: Origin::Exchange, .. }
+        )
+}
+
+fn event_type(event: &Event) -> Result<String, FormatError> {
+    Ok(serde_json::to_value(&event.body)?["type"].as_str().unwrap_or_default().to_owned())
+}
+
+fn insert(tx: &mut Transaction<'_>, run: &str, events: &[Event]) -> Result<(), StoreError> {
+    let types = events.iter().map(event_type).collect::<Result<Vec<_>, _>>()?;
+    let lines = events.iter().map(Event::to_line).collect::<Result<Vec<_>, _>>()?;
+    let seqs: Vec<i64> = events.iter().map(|e| e.seq).collect();
+    let ts: Vec<i64> = events.iter().map(|e| e.t).collect();
+    let episodes: Vec<_> = events.iter().map(|e| e.episode.as_deref()).collect();
+    let tickets: Vec<_> = events.iter().map(|e| e.ticket.as_deref()).collect();
+    let keys: Vec<_> = events.iter().map(|e| e.command_key.as_deref()).collect();
+    let mains: Vec<bool> = events.iter().map(is_main).collect();
+    let prevs: Vec<&str> = events.iter().map(|e| e.prev_sha256.as_str()).collect();
+    let shas: Vec<&str> = events.iter().map(|e| e.sha256.as_str()).collect();
+    tx.execute(
+        "insert into events (run, seq, t, type, episode, ticket, command_key, is_main, prev_sha256, sha256, line)
+         select $1, * from unnest($2::bigint[], $3::bigint[], $4::text[], $5::text[], $6::text[], $7::text[],
+                                  $8::boolean[], $9::text[], $10::text[], $11::text[])",
+        &[&run, &seqs, &ts, &types, &episodes, &tickets, &keys, &mains, &prevs, &shas, &lines],
+    )?;
+    Ok(())
+}
+
+pub struct Store {
+    client: Client,
+}
+
+impl Store {
+    pub fn connect(url: &str) -> Result<Self, StoreError> {
+        Ok(Self { client: Client::connect(url, NoTls)? })
+    }
+
+    pub fn migrate(&mut self) -> Result<(), StoreError> {
+        // Two starting workers must not create the tables at the same time.
+        let mut tx = self.client.transaction()?;
+        tx.execute("select pg_advisory_xact_lock(7306925)", &[])?;
+        tx.batch_execute(include_str!("schema.sql"))?;
+        Ok(tx.commit()?)
+    }
+
+    pub fn create_run(&mut self, run: &str, config: &str) -> Result<(), StoreError> {
+        self.client.execute("insert into runs (run, config) values ($1, $2)", &[&run, &config])?;
+        Ok(())
+    }
+
+    /// Stores a block of events that a single writer produced, in one transaction.
+    pub fn append(&mut self, run: &str, events: &[Event]) -> Result<(), StoreError> {
+        let mut tx = self.client.transaction()?;
+        insert(&mut tx, run, events)?;
+        Ok(tx.commit()?)
+    }
+
+    pub fn events(&mut self, run: &str, after: i64) -> Result<Vec<Event>, StoreError> {
+        let rows =
+            self.client.query("select line from events where run = $1 and seq > $2 order by seq", &[&run, &after])?;
+        rows.iter().map(|r| Ok(Event::parse(r.get(0))?)).collect()
+    }
+
+    /// Rebuilds the state from the log alone.
+    pub fn load(&mut self, run: &str) -> Result<State, StoreError> {
+        let mut state = State::new();
+        for event in self.events(run, 0)? {
+            state.apply(&event).map_err(|f| StoreError::Engine(f.into()))?;
+        }
+        Ok(state)
+    }
+
+    /// Runs SQL as it is. Used by the checks to try to break the log.
+    pub fn raw(&mut self, sql: &str) -> Result<(), StoreError> {
+        Ok(self.client.batch_execute(sql)?)
+    }
+}
+
+/// Where a test stops the process.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Crash {
+    BeforeCommit,
+    AfterCommit,
+}
+
+/// One worker on a stored run.
+pub struct Worker {
+    store: Store,
+    run: String,
+    engine: Option<Engine>,
+}
+
+impl Worker {
+    pub fn open(store: Store, run: &str) -> Self {
+        Self { store, run: run.to_owned(), engine: None }
+    }
+
+    pub fn execute(&mut self, session: &Session, key: &str, command: &Command) -> Result<Reply, StoreError> {
+        self.execute_or_crash(session, key, command, None)
+    }
+
+    pub fn execute_or_crash(
+        &mut self,
+        session: &Session,
+        key: &str,
+        command: &Command,
+        crash: Option<Crash>,
+    ) -> Result<Reply, StoreError> {
+        // Taken out, and put back only after the commit: a state that is ahead of the
+        // database is never used again.
+        let mut engine = self.engine.take().unwrap_or_else(|| Engine::new(&self.run));
+        let mut tx = self.store.client.transaction()?;
+        if tx.query_opt("select 1 from runs where run = $1 for update", &[&self.run])?.is_none() {
+            return Err(StoreError::UnknownRun(self.run.clone()));
+        }
+        let news = tx.query(
+            "select line from events where run = $1 and seq > $2 order by seq",
+            &[&self.run, &engine.state.seq],
+        )?;
+        for row in &news {
+            engine.follow(&Event::parse(row.get(0))?).map_err(|f| StoreError::Engine(f.into()))?;
+        }
+        let reply = engine.execute(session, key, command)?;
+        insert(&mut tx, &self.run, &engine.take_events())?;
+        if crash == Some(Crash::BeforeCommit) {
+            std::process::abort();
+        }
+        tx.commit()?;
+        if crash == Some(Crash::AfterCommit) {
+            std::process::abort();
+        }
+        self.engine = Some(engine);
+        Ok(reply)
+    }
+}

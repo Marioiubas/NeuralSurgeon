@@ -1,0 +1,22 @@
+[package]
+name = "bizlab-engine"
+description = "Authoritative state, commands and storage of the simulated company"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Deliberate defects B01 to B20 of BL0_REGISTRATION.md, to test the tests. Never in a normal build.
+planted-bugs = []
+
+[dependencies]
+bizlab-log.workspace = true
+postgres.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

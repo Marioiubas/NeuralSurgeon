@@ -1,0 +1,17 @@
+[package]
+name = "bizlab-world"
+description = "The scripted company Meridian Commerce, its hidden customer goals, and the baselines"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bizlab-log.workspace = true
+bizlab-engine.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
