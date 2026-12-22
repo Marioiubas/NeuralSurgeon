@@ -1,7 +1,9 @@
 """Sheets for the people who judge the BL-1 conversations.
 
-    python customer_packet.py build OUT_DIR ARM.jsonl [ARM.jsonl ...]    # review_{en,de,el}.csv and key.json
-    python customer_packet.py check OUT_DIR FILLED.csv [FILLED.csv ...]  # verdict of one language
+    python customer_packet.py build OUT_DIR ARM.jsonl [ARM.jsonl ...]  # review_{en,de,el}.csv/.xlsx, key.json
+    python customer_packet.py check OUT_DIR FILLED [FILLED ...]        # verdict of one language
+
+The .csv and the .xlsx hold the same rows; a reader needs only one of them. The .xlsx needs openpyxl.
 
 The answers must come from people who read the language well. This script never writes an answer.
 `key.json` says which model wrote what. Do not send it to a reader.
@@ -66,9 +68,58 @@ def build(out: Path, files: list[Path]) -> None:
                     "episode": r["card"]["episode"],
                     "conversation_sha256": digest(talk),
                 }
+        workbook(path)
     with (out / "key.json").open("x") as f:
         f.write(json.dumps(key, indent=1, sort_keys=True) + "\n")
     print({lang: sum(k.startswith(lang) for k in key) for lang in customer_script.LANGUAGES})
+
+
+def workbook(sheet: Path) -> None:
+    """The same rows for Excel, which reads a comma-separated file as one column in many countries."""
+    try:
+        import openpyxl
+        from openpyxl.styles import Alignment, Font, PatternFill
+        from openpyxl.worksheet.datavalidation import DataValidation
+    except ImportError:
+        print("openpyxl is missing: only the .csv files were written")
+        return
+    with sheet.open(newline="", encoding="utf-8-sig") as f:
+        rows = list(csv.reader(f))
+    book = openpyxl.Workbook()
+    page = book.active
+    page.title = "review"
+    for i, row in enumerate(rows, 1):
+        for j, text in enumerate(row, 1):
+            cell = page.cell(i, j)
+            if text:
+                cell.value, cell.data_type = text, "s"  # never a formula
+            cell.alignment = Alignment(wrap_text=True, vertical="top")
+            cell.font = Font(bold=i == 1)
+            # What the reader fills in: the answers of every conversation, and the three rows about the reader.
+            if COLUMNS[j - 1] in QUESTIONS and (row[0][2:3] == "-" or (j == 4 and row[0].startswith("about"))):
+                cell.fill = PatternFill("solid", fgColor="FFF2CC")
+    for column, width in zip("ABCDEFG", (9, 44, 80, 16, 16, 14, 30), strict=True):
+        page.column_dimensions[column].width = width
+    first = 1 + next(i for i, row in enumerate(rows) if row[0][2:3] == "-")
+    for column, choices in (("D", "yes,no"), ("E", "yes,no"), ("F", "1,2,3,4,5")):
+        rule = DataValidation(type="list", formula1=f'"{choices}"', allow_blank=True, showErrorMessage=True)
+        rule.add(f"{column}{first}:{column}{len(rows)}")
+        page.add_data_validation(rule)
+    page.freeze_panes = "B2"
+    book.save(sheet.with_suffix(".xlsx"))
+
+
+def table(path: Path) -> list[dict[str, str]]:
+    """The rows of a returned sheet. A spreadsheet may have saved the .csv with semicolons."""
+    if path.suffix.lower() == ".xlsx":
+        import openpyxl
+
+        cells = list(openpyxl.load_workbook(path, read_only=True).worksheets[0].iter_rows(values_only=True))
+        text = [["" if c is None else str(c) for c in row] for row in cells]
+        return [dict(zip(text[0], row, strict=False)) for row in text[1:]]
+    content = path.read_text(encoding="utf-8-sig")
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f, delimiter=";" if content.startswith(("id;", '"id";')) else ","))
 
 
 def digest(text: str) -> str:
@@ -84,8 +135,7 @@ def wilson(k: int, n: int) -> tuple[float, float]:
 
 def read(path: Path, key: dict[str, Any]) -> tuple[str, dict[str, dict[str, str]], list[str]]:
     """The language, the answers and what is missing."""
-    with path.open(newline="", encoding="utf-8-sig") as f:
-        got = {r["id"]: {k: (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(f)}
+    got = {r["id"]: {k: (v or "").strip() for k, v in r.items() if k} for r in table(path) if r.get("id")}
     langs = {i.split("-")[0] for i in got} & set(customer_script.LANGUAGES)
     if len(langs) != 1:
         return "", {}, [f"{path.name}: expected the rows of one language"]
@@ -114,7 +164,7 @@ def check(out: Path, filled: list[Path]) -> int:
     problems = [f"{p.name}: {b}" for p, (_, _, bad) in zip(filled, sheets, strict=True) for b in bad]
     if len({lang for lang, _, _ in sheets}) != 1:
         problems.append("the sheets are not of the same language")
-    if len({digest(p.read_text(encoding="utf-8-sig")) for p in filled}) != len(filled):
+    if len({json.dumps(table(p), sort_keys=True) for p in filled}) != len(filled):
         problems.append("the same sheet was given twice")
     if problems:
         print(f"NOT COMPLETE: {len(problems)} problem(s); no result computed")

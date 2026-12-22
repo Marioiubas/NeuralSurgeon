@@ -144,3 +144,9 @@ and are reported. One arm is added because both looked unusable on seed 101.
 Six development rounds were held, 120 conversations, all on seed 101. The code and the prompt are
 frozen with the commit that adds this section. Seed 102 runs from it once for each arm, in the
 order `qwen4b`, `qwen`, `euro`. The raw outputs are committed before anyone looks at them.
+
+## After the run
+
+Seed 102 ran once for each arm on 2026-12-22, complete and without a restart. See
+[`BL1_RESULTS.md`](../../docs/research/business_lab/BL1_RESULTS.md). Verdicts are `null` until the
+sheets return.

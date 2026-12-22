@@ -1,8 +1,8 @@
 # Business Lab roadmap
 
 Status: **B1 is implemented and executed** (self-test [`BL0_RESULTS.md`](BL0_RESULTS.md), not
-independent acceptance). **B2 is in development**: built and registered
-([`BL1_REGISTRATION.md`](../../../experiments/business_lab/BL1_REGISTRATION.md)), test not run. B3 to B8 are proposed. A phase starts when the one before has met its exit criteria and the
+independent acceptance). **B2 is built and its test has run; the verdict waits for human readers**
+([`BL1_RESULTS.md`](BL1_RESULTS.md)). B3 to B8 are proposed. A phase starts when the one before has met its exit criteria and the
 owner has not objected. No phase changes the configuration of record.
 
 | Phase | Deliverable | Exit criteria | Needs from the owner |

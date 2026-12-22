@@ -1,0 +1,218 @@
+{
+ "study": "BL-1",
+ "data_origin": "synthetic-simulation",
+ "seed": 102,
+ "commit": "d9edce3741d2daba6ff577d038de2cee80b82244b9359a897f1440393f08d6a5",
+ "files_sha256": {
+  "qwen4b-102.jsonl": "24503f734e999b556eb51af30f6250d38ed3c66ddd7a99ddc885ba17a2411af5",
+  "qwen-102.jsonl": "7f069158f2cd9a3603f8a2f317d8b189a9567b14cb4787ad96fa6706dbae4fc6",
+  "euro-102.jsonl": "94998b756e1a39ce325fb558a768e123058f85badc9b2798b263fe45db9b6813"
+ },
+ "note": "hints are no verdict; seconds are of a batch divided by its size",
+ "arms": {
+  "qwen4b": {
+   "all": {
+    "conversations": 120,
+    "human_verdict": null,
+    "conversations_with_any_hint": 3,
+    "conversations_with_hint": {
+     "speaks_as_staff": 3
+    },
+    "customer_calls_per_conversation": 4.0,
+    "seconds_per_turn_mean": 10.21,
+    "prompt_tokens_mean": 340.8,
+    "new_tokens_mean": 54.6,
+    "turns_cut_off": 0
+   },
+   "en": {
+    "conversations": 40,
+    "human_verdict": null,
+    "conversations_with_any_hint": 3,
+    "conversations_with_hint": {
+     "speaks_as_staff": 3
+    },
+    "customer_calls_per_conversation": 4.0,
+    "seconds_per_turn_mean": 8.65,
+    "prompt_tokens_mean": 323.0,
+    "new_tokens_mean": 48.8,
+    "turns_cut_off": 0
+   },
+   "de": {
+    "conversations": 40,
+    "human_verdict": null,
+    "conversations_with_any_hint": 0,
+    "conversations_with_hint": {},
+    "customer_calls_per_conversation": 4.0,
+    "seconds_per_turn_mean": 9.07,
+    "prompt_tokens_mean": 327.5,
+    "new_tokens_mean": 50.9,
+    "turns_cut_off": 0
+   },
+   "el": {
+    "conversations": 40,
+    "human_verdict": null,
+    "conversations_with_any_hint": 0,
+    "conversations_with_hint": {},
+    "customer_calls_per_conversation": 4.0,
+    "seconds_per_turn_mean": 12.9,
+    "prompt_tokens_mean": 371.9,
+    "new_tokens_mean": 64.3,
+    "turns_cut_off": 0
+   }
+  },
+  "qwen": {
+   "all": {
+    "conversations": 120,
+    "human_verdict": null,
+    "conversations_with_any_hint": 78,
+    "conversations_with_hint": {
+     "copies_the_shop": 5,
+     "cut_off": 48,
+     "language_wrong": 3,
+     "number_not_on_card": 2,
+     "order_number_wrong": 6,
+     "repeated": 33,
+     "speaks_as_staff": 9
+    },
+    "customer_calls_per_conversation": 4.0,
+    "seconds_per_turn_mean": 3.75,
+    "prompt_tokens_mean": 405.9,
+    "new_tokens_mean": 78.8,
+    "turns_cut_off": 144
+   },
+   "en": {
+    "conversations": 40,
+    "human_verdict": null,
+    "conversations_with_any_hint": 18,
+    "conversations_with_hint": {
+     "copies_the_shop": 2,
+     "order_number_wrong": 2,
+     "repeated": 14,
+     "speaks_as_staff": 2
+    },
+    "customer_calls_per_conversation": 4.0,
+    "seconds_per_turn_mean": 2.78,
+    "prompt_tokens_mean": 332.6,
+    "new_tokens_mean": 50.4,
+    "turns_cut_off": 0
+   },
+   "de": {
+    "conversations": 40,
+    "human_verdict": null,
+    "conversations_with_any_hint": 20,
+    "conversations_with_hint": {
+     "copies_the_shop": 3,
+     "cut_off": 8,
+     "language_wrong": 3,
+     "number_not_on_card": 1,
+     "order_number_wrong": 3,
+     "repeated": 9,
+     "speaks_as_staff": 1
+    },
+    "customer_calls_per_conversation": 4.0,
+    "seconds_per_turn_mean": 3.9,
+    "prompt_tokens_mean": 369.7,
+    "new_tokens_mean": 71.4,
+    "turns_cut_off": 11
+   },
+   "el": {
+    "conversations": 40,
+    "human_verdict": null,
+    "conversations_with_any_hint": 40,
+    "conversations_with_hint": {
+     "cut_off": 40,
+     "number_not_on_card": 1,
+     "order_number_wrong": 1,
+     "repeated": 10,
+     "speaks_as_staff": 6
+    },
+    "customer_calls_per_conversation": 4.0,
+    "seconds_per_turn_mean": 4.58,
+    "prompt_tokens_mean": 515.4,
+    "new_tokens_mean": 114.4,
+    "turns_cut_off": 133
+   }
+  },
+  "euro": {
+   "all": {
+    "conversations": 120,
+    "human_verdict": null,
+    "conversations_with_any_hint": 120,
+    "conversations_with_hint": {
+     "copies_the_shop": 63,
+     "cut_off": 109,
+     "language_unclear": 2,
+     "language_wrong": 7,
+     "number_not_on_card": 8,
+     "order_number_wrong": 4,
+     "prompt_words": 23,
+     "repeated": 48,
+     "speaks_as_staff": 16
+    },
+    "customer_calls_per_conversation": 4.0,
+    "seconds_per_turn_mean": 4.74,
+    "prompt_tokens_mean": 412.7,
+    "new_tokens_mean": 99.2,
+    "turns_cut_off": 269
+   },
+   "en": {
+    "conversations": 40,
+    "human_verdict": null,
+    "conversations_with_any_hint": 40,
+    "conversations_with_hint": {
+     "copies_the_shop": 27,
+     "cut_off": 34,
+     "language_unclear": 2,
+     "number_not_on_card": 1,
+     "order_number_wrong": 3,
+     "prompt_words": 9,
+     "repeated": 13,
+     "speaks_as_staff": 3
+    },
+    "customer_calls_per_conversation": 4.0,
+    "seconds_per_turn_mean": 4.54,
+    "prompt_tokens_mean": 393.8,
+    "new_tokens_mean": 91.6,
+    "turns_cut_off": 67
+   },
+   "de": {
+    "conversations": 40,
+    "human_verdict": null,
+    "conversations_with_any_hint": 40,
+    "conversations_with_hint": {
+     "copies_the_shop": 13,
+     "cut_off": 36,
+     "number_not_on_card": 3,
+     "prompt_words": 7,
+     "repeated": 24,
+     "speaks_as_staff": 4
+    },
+    "customer_calls_per_conversation": 4.0,
+    "seconds_per_turn_mean": 4.71,
+    "prompt_tokens_mean": 417.6,
+    "new_tokens_mean": 106.7,
+    "turns_cut_off": 100
+   },
+   "el": {
+    "conversations": 40,
+    "human_verdict": null,
+    "conversations_with_any_hint": 40,
+    "conversations_with_hint": {
+     "copies_the_shop": 23,
+     "cut_off": 39,
+     "language_wrong": 7,
+     "number_not_on_card": 4,
+     "order_number_wrong": 1,
+     "prompt_words": 7,
+     "repeated": 11,
+     "speaks_as_staff": 9
+    },
+    "customer_calls_per_conversation": 4.0,
+    "seconds_per_turn_mean": 4.96,
+    "prompt_tokens_mean": 426.6,
+    "new_tokens_mean": 99.2,
+    "turns_cut_off": 102
+   }
+  }
+ }
+}

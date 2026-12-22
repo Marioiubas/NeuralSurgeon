@@ -86,7 +86,13 @@ a person who has not seen the systems. That is a requirement for B7, not an opti
 ## 7. Size and cost
 
 Assumptions: 11 model calls per episode (3 customer, 8 employee), and the measured call
-times. The call count is a guess until BL-1 measures it.
+times. The call count was a guess.
+
+**Update after BL-1 (2026-12-22).** Its conversations have 4 customer turns, fixed by the script, at
+10.2 s (`qwen4b`), 3.8 s (`qwen`) and 4.7 s (`euro`) each. With 4 customer calls and still a guess of
+8 employee calls at 5.5 s, 300 episodes of one arm take about 7 h with `qwen4b` as the customer and
+about 5 h with a small one. BL-2 with `qwen4b` as its only customer is then about 28 h for 4 arms. The
+table below is the first estimate.
 
 | Plan | Model time on this container |
 |---|---|

@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parents[1] / "experiments" / "business_lab" / "c
 sys.path.insert(0, str(HERE))
 checks = pytest.importorskip("customer_checks")
 packet = pytest.importorskip("customer_packet")
+report = pytest.importorskip("customer_report")
 script = pytest.importorskip("customer_script")
 
 CARD = {
@@ -198,3 +199,61 @@ def test_whole_run_without_a_model(tmp_path):
     assert subprocess.run(call, check=False).returncode != 0, "a result was overwritten"
     call[3] = "102"
     assert subprocess.run(call, check=False).returncode != 0, "the test seed ran without the registered size"
+
+
+def test_sheets_survive_excel_and_a_semicolon_export(tmp_path):
+    openpyxl = pytest.importorskip("openpyxl")
+    data = tmp_path / "rows.jsonl"
+    data.write_text("".join(json.dumps(r) + "\n" for r in make_rows()))
+    packet.build(tmp_path, [data])
+    sheet = tmp_path / "review_en.xlsx"
+    assert packet.table(sheet) == packet.table(tmp_path / "review_en.csv")
+    assert packet.check(tmp_path, [sheet]) == 1  # nobody has answered
+
+    book = openpyxl.load_workbook(sheet)
+    about = {"about-1": "AB", "about-2": "fluent", "about-3": "yes"}
+    for row in book.worksheets[0].iter_rows(min_row=2):
+        if row[0].value in about:
+            row[3].value = about[row[0].value]
+        elif not row[0].value.startswith("help"):
+            row[3].value, row[4].value, row[5].value = "yes", "no", 3
+    book.save(tmp_path / "filled.xlsx")
+    assert packet.check(tmp_path, [tmp_path / "filled.xlsx"]) == 0
+    got = json.loads((tmp_path / "review_result_en.json").read_text())["arms"]["euro"]
+    assert (got["passed"], got["natural_mean"]) == (0, 3)
+
+    fill(tmp_path / "review_en.csv", tmp_path / "a.csv", {}, ["yes", "yes", "4"])
+    with (tmp_path / "a.csv").open(newline="", encoding="utf-8-sig") as f:
+        rows = list(csv.reader(f))
+    with (tmp_path / "b.csv").open("w", newline="", encoding="utf-8-sig") as f:
+        csv.writer(f, delimiter=";").writerows(rows)
+    assert packet.check(tmp_path, [tmp_path / "b.csv"]) == 0
+
+
+def test_report_gives_no_verdict_and_refuses_unequal_arms(tmp_path):
+    turn = {"text": "Hi", "seconds": 2.0, "prompt_tokens": 10, "new_tokens": 4, "cut_off": False}
+    said = json.dumps({"type": "message_posted", "payload": {"from": "customer", "text": "Hi"}})
+    row = {
+        "card": CARD,
+        "chat": [{"from": "customer", "text": "Hi"}] * 4,
+        "turns": [turn] * 4,
+        "events": [said] * 4,
+        "hints": {"repeated": [2, 3, 4]},
+        "commit": "c",
+        "seed": 101,
+    }
+    files = [tmp_path / "euro.jsonl", tmp_path / "qwen.jsonl"]
+    for f in files:
+        f.write_text(json.dumps(row | {"arm": f.stem}) + "\n")
+    out = tmp_path / "out.json"
+    assert report.main(out, files) == 0
+    got = json.loads(out.read_text())["arms"]["qwen"]["en"]
+    assert got["human_verdict"] is None
+    assert (got["conversations_with_hint"], got["seconds_per_turn_mean"]) == ({"repeated": 1}, 2.0)
+
+    out.unlink()
+    files[0].write_text(json.dumps(row | {"arm": "euro", "card": CARD | {"qty": 1}}) + "\n")
+    assert report.main(out, files) == 1
+    files[0].write_text(json.dumps(row | {"arm": "euro", "events": [said] * 3}) + "\n")
+    assert report.main(out, files) == 1
+    assert not out.exists()

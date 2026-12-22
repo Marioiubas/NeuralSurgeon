@@ -1,8 +1,9 @@
 # Noetform Business Lab: design set
 
 Status: **B1 is implemented and executed**; its self-test BL-0 met all twelve criteria
-([`BL0_RESULTS.md`](BL0_RESULTS.md)). Nobody has accepted it independently. Everything else is
-proposed. On 2026-12-22 the owner started B1 and
+([`BL0_RESULTS.md`](BL0_RESULTS.md)). Nobody has accepted it independently. **B2 is built and its
+test BL-1 has run; every verdict is open until people have read the conversations**
+([`BL1_RESULTS.md`](BL1_RESULTS.md)). Everything else is proposed. On 2026-12-22 the owner started B1 and
 chose a **Rust engine with PostgreSQL**. The rules are in
 [`SPEC.md`](../../../experiments/business_lab/SPEC.md) and the first study is registered in
 [`BL0_REGISTRATION.md`](../../../experiments/business_lab/BL0_REGISTRATION.md).
@@ -75,4 +76,4 @@ this design.
 | D3 | Clarification: measure it, without designing ask-back rules (see PROTOCOL §3) | measure only; the hold on rules stays |
 | D4 | EuroLLM's terms on Hugging Face (B2) | **accepted by the owner 2026-12-22** |
 | D5 | A frontier API arm, with a budget | off |
-| D6 | People for human review: Greek, German and English readers (B2) | simulator-quality claims stay `null` |
+| D6 | People for human review: Greek, German and English readers (B2) | **needed now**, [sheets ready](../../../benchmarks/business_lab/bl1/README.md); simulator-quality claims stay `null` |

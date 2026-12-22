@@ -1,7 +1,8 @@
 # Simulated customers (phase B2)
 
 Model customers for the Business Lab. The study is registered in
-[`BL1_REGISTRATION.md`](../BL1_REGISTRATION.md).
+[`BL1_REGISTRATION.md`](../BL1_REGISTRATION.md). The test has run and waits for readers
+([results](../../../docs/research/business_lab/BL1_RESULTS.md)).
 
 | File | What it does |
 |---|---|
@@ -10,6 +11,7 @@ Model customers for the Business Lab. The study is registered in
 | `customer_run.py` | holds the conversations through `bizlab serve` |
 | `customer_checks.py` | automatic hints; never a verdict |
 | `customer_packet.py` | makes the sheets for the readers, and checks them when they come back |
+| `customer_report.py` | counts hints, time and tokens; never a verdict |
 
 The engine keeps the goal and the score to itself. This code gets the customer's card only.
 
