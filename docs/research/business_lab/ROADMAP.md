@@ -8,7 +8,7 @@ owner has not objected. No phase changes the configuration of record.
 | Phase | Deliverable | Exit criteria | Needs from the owner |
 |---|---|---|---|
 | **B1** | Engine, Meridian, scripted background and customers, return/exchange/reorder, replay, evaluator, `NULL`/`YES`/`REF` | BL-0 met; a 90-day run replays to the same digest; tests run with the network disabled | done: B1 started on 2026-12-22 |
-| **B2** | Model customers in three languages; two families | BL-1 met for at least one language | EuroLLM's terms accepted (D4); readers for Greek, German and English (D6) |
+| **B2** | Model customers in three languages; two families | BL-1 met for at least one language | readers for Greek, German and English (D6); D4 is done |
 | **B3** | Support employee on tools; traces accepted by CodeProof | Arms run end to end on development scenarios; every role × tool test passes | nothing |
 | **B4** | Hidden scenarios, attack and crash sets; exports | Leak and promotion-refusal tests pass; BL-4 has 0 duplicates; BL-5 has 0 unauthorized effects with `YES` as the most compliant agent | a seed after the freeze, if no beacon is used |
 | **B5** | BL-2 and BL-3 | All arms reported, whatever the result | API arm only if approved (D5). New adapters only if the fine-tuning rule is lifted |

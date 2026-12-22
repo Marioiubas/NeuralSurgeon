@@ -89,14 +89,16 @@ protocol.
 
 ## Record of the development phase
 
-Added after the registration above, which is unchanged. **Seed 102 has not been run.**
+Added after the registration above, which is unchanged.
 
 | Round | Seed | Arms | Conversations | Change made afterwards |
 |---|---|---|---|---|
 | 1 | 101 | `qwen` | 12 | Every turn now says that the shop wrote the text and that the customer answers. The rules name keeping the numbers and not answering as the shop. More staff phrases in the hints |
 | 2 | 101 | `qwen` | 12 | none; waited for access to `euro` |
 | 3 | 101 | `euro` | 12 | `euro` repeated itself and recited its instructions. New, simpler format for all models: each turn is one task with the chat so far quoted in it. New hint for copied shop sentences |
-| 4 | 101 | `euro`, `qwen` | 24 | none for these two |
+| 4 | 101 | `euro`, `qwen` | 24 | none for these two. Two larger models were tried next |
+| 5 | 101 | `apertus4b`, `qwen4b` | 24 | Both read "1, 4 days ago" badly and `apertus4b` said "I don't know" to what its card says. The facts now stand one by one, and the customer is told to answer from them first |
+| 6 | 101 | `euro`, `qwen`, `qwen4b` | 36 | none: frozen |
 
 The outputs are in [`benchmarks/business_lab/bl1/dev/`](../../benchmarks/business_lab/bl1/dev/).
 
@@ -110,4 +112,35 @@ The outputs are in [`benchmarks/business_lab/bl1/dev/`](../../benchmarks/busines
   - `euro` writes readable Greek, but repeats its message word for word, copies the shop's
     sentences, or writes as the shop.
   - The simpler format did not repair either model. The hints miss much of this.
-- 120 tokens cut off many Greek turns.
+- Round 5, again **no verdict**:
+  - `apertus4b` (`swiss-ai/Apertus-v1.1-4B-Instruct`, `0d004ae5`) often says that it cannot help or
+    does not know, and wrote English in two of four Greek conversations. It is not taken further.
+  - `qwen4b` mostly keeps to its facts and answers the questions. In Greek it uses an English word,
+    wrong words ("που έφαγα", which I ate) and once answers as the shop.
+- 120 tokens cut off many Greek turns of the small models.
+
+## Amendment A1: a third arm
+
+Written 2026-12-22, **before seed 102 was run for any arm** and after development rounds 1 to 5.
+The registration says that no other model replaces `euro`. None does: `euro` and `qwen` stay, run
+and are reported. One arm is added because both looked unusable on seed 101.
+
+| Arm | Model | Revision | Licence |
+|---|---|---|---|
+| `qwen4b` | `Qwen/Qwen3.5-4B` | `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a` | Apache-2.0 |
+
+- bf16 on CPU, unmodified, thinking switched off through the chat format. Same episodes, prompt,
+  decoding, criterion and questions as the other arms. There are now 360 transcripts.
+- It was chosen by looking at 12 development conversations. The test on seed 102 is what counts.
+- It is from the same family as the employees. If only this arm passes, the lab has no customer of
+  another family, and whether rankings depend on the customer model stays open.
+- **Two packets instead of one**, to spare the readers: packet 1 holds the 40 `qwen4b`
+  conversations of a language, packet 2 the 80 of `euro` and `qwen` in mixed order. Packet 1 comes
+  first. The sheets do not say which model wrote them. Marks from different packets are not
+  compared closely, because readers change with practice. An arm that nobody reads stays `null`.
+
+## Freeze
+
+Six development rounds were held, 120 conversations, all on seed 101. The code and the prompt are
+frozen with the commit that adds this section. Seed 102 runs from it once for each arm, in the
+order `qwen4b`, `qwen`, `euro`. The raw outputs are committed before anyone looks at them.

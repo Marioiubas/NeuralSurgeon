@@ -123,7 +123,9 @@ Two customer implementations exist: scripted (B1, for testing the engine) and mo
 EuroLLM-1.7B-Instruct: Apache-2.0, lists Greek, German and English, a different family, and
 gated behind a login. A same-family customer is kept as a contrast, to measure how much
 shared habits help. Whether a model this small can play a customer is unknown and is tested
-first (BL-1).
+first (BL-1). In development both 1.5B-class customers looked unusable, so Qwen3.5-4B was added
+before the test (amendment A1 of the registration). It is from the employees' family, so a usable
+customer of another family is still missing.
 
 ## 6. Employees and tools
 

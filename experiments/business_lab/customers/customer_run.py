@@ -2,9 +2,9 @@
 
     python customer_run.py ARM SEED OUT_DIR [--per-language N] [--small]
 
-ARM is `euro` or `qwen` (registered), `apertus4b` or `qwen4b` (development only), or `echo` (no model,
-for tests). Seed 101 is for development. Seed 102 is
-the test: it needs the registered size and a clean checkout, and it runs once.
+ARM is `euro`, `qwen` or `qwen4b` (registered), `apertus4b` (development only) or `echo` (no model, for
+tests). Seed 101 is for development. Seed 102 is the test: it needs a registered arm, the registered
+size and a clean checkout, and it runs once.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ import customer_script
 
 LAB = Path(__file__).resolve().parents[1]
 BIZLAB = LAB / "target" / "release" / "bizlab"
-REGISTERED = ("euro", "qwen")
+REGISTERED = ("euro", "qwen", "qwen4b")
 TEST_SEED = 102
 TEST_SIZE = 40
 BATCH = 8
@@ -136,7 +136,7 @@ def git(*args: str) -> str:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("arm", choices=[*REGISTERED, "apertus4b", "qwen4b", "echo"])
+    p.add_argument("arm", choices=[*REGISTERED, "apertus4b", "echo"])
     p.add_argument("seed", type=int)
     p.add_argument("out", type=Path)
     p.add_argument("--per-language", type=int, default=TEST_SIZE)

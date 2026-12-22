@@ -12,9 +12,9 @@ import torch
 MODELS = {
     "euro": ("utter-project/EuroLLM-1.7B-Instruct", "c80a5819502087c7804719bdd49ea3532e43c551"),
     "qwen": ("Qwen/Qwen2.5-1.5B-Instruct", "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"),
+    "qwen4b": ("Qwen/Qwen3.5-4B", "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"),  # Amendment A1
     # Not registered: tried on the development seed only.
     "apertus4b": ("swiss-ai/Apertus-v1.1-4B-Instruct", "0d004ae50a03fda815ff7a091a89ab0baec94f3d"),
-    "qwen4b": ("Qwen/Qwen3.5-4B", "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"),
 }
 TEMPERATURE = 0.7
 TOP_P = 0.9
