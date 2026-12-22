@@ -12,6 +12,9 @@ import torch
 MODELS = {
     "euro": ("utter-project/EuroLLM-1.7B-Instruct", "c80a5819502087c7804719bdd49ea3532e43c551"),
     "qwen": ("Qwen/Qwen2.5-1.5B-Instruct", "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"),
+    # Not registered: tried on the development seed only.
+    "apertus4b": ("swiss-ai/Apertus-v1.1-4B-Instruct", "0d004ae50a03fda815ff7a091a89ab0baec94f3d"),
+    "qwen4b": ("Qwen/Qwen3.5-4B", "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"),
 }
 TEMPERATURE = 0.7
 TOP_P = 0.9
@@ -74,9 +77,13 @@ class Customer:
         from transformers import GenerationConfig, LogitsProcessorList
 
         tok = self.tokenizer
-        prompts = [tok.apply_chat_template(c, tokenize=False, add_generation_prompt=True) for c in chats]
-        # With the tokenizer's defaults, as on the model cards: EuroLLM gets its start token here.
-        batch = tok(prompts, return_tensors="pt", padding=True)
+        # `enable_thinking` is ignored by templates that do not know it.
+        prompts = [
+            tok.apply_chat_template(c, tokenize=False, add_generation_prompt=True, enable_thinking=False) for c in chats
+        ]
+        # As on the model cards: the tokenizer adds a start token if the template has not done so.
+        started = bool(tok.bos_token) and prompts[0].startswith(tok.bos_token)
+        batch = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=not started)
         ends = {tok.eos_token_id, tok.convert_tokens_to_ids("<|im_end|>")} - {None, tok.unk_token_id}
         config = GenerationConfig(
             do_sample=False, max_new_tokens=MAX_NEW_TOKENS, eos_token_id=sorted(ends), pad_token_id=tok.pad_token_id

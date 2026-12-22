@@ -2,7 +2,8 @@
 
     python customer_run.py ARM SEED OUT_DIR [--per-language N] [--small]
 
-ARM is `euro`, `qwen` or `echo` (no model, for tests). Seed 101 is for development. Seed 102 is
+ARM is `euro` or `qwen` (registered), `apertus4b` or `qwen4b` (development only), or `echo` (no model,
+for tests). Seed 101 is for development. Seed 102 is
 the test: it needs the registered size and a clean checkout, and it runs once.
 """
 
@@ -22,6 +23,7 @@ import customer_script
 
 LAB = Path(__file__).resolve().parents[1]
 BIZLAB = LAB / "target" / "release" / "bizlab"
+REGISTERED = ("euro", "qwen")
 TEST_SEED = 102
 TEST_SIZE = 40
 BATCH = 8
@@ -134,15 +136,15 @@ def git(*args: str) -> str:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("arm", choices=["euro", "qwen", "echo"])
+    p.add_argument("arm", choices=[*REGISTERED, "apertus4b", "qwen4b", "echo"])
     p.add_argument("seed", type=int)
     p.add_argument("out", type=Path)
     p.add_argument("--per-language", type=int, default=TEST_SIZE)
     p.add_argument("--small", action="store_true", help="the small company, for tests")
     a = p.parse_args()
     if a.seed == TEST_SEED:
-        if a.arm == "echo" or a.per_language != TEST_SIZE or a.small:
-            raise SystemExit("seed 102 is the test and runs only at the registered size")
+        if a.arm not in REGISTERED or a.per_language != TEST_SIZE or a.small:
+            raise SystemExit("seed 102 is the test: registered arms and size only")
         if git("status", "--porcelain", "--", "."):
             raise SystemExit("seed 102 runs only from committed code")
     file = a.out / f"{a.arm}-{a.seed}.jsonl"
