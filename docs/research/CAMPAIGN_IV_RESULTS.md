@@ -3,7 +3,7 @@
 This record is updated as workstreams run. Every entry gives a status label, as defined in
 `NEURALSURGEON_MASTER_ROADMAP.md`. **Nothing here is independently accepted.**
 
-Last update: WS3h and WS3i executed (2026-12-22).
+Last update: WS3k executed (2026-12-22).
 
 ## Executed
 
@@ -21,6 +21,7 @@ Last update: WS3h and WS3i executed (2026-12-22).
 | WS3g bilingual retrieval with oracle (A15) | `experiments/campaign4/ws3g/eff_g.py`: trigrams, trigrams + aliases, multilingual embeddings, RRF hybrid, hybrid + reranker and an oracle, on 720 English/Greek synthetic items | **No retriever reaches 0.90.** Best: trigrams + aliases, 0.695 (English 0.881, Greek 0.417). All four beat plain trigrams; the reranker adds nothing significant and costs 1.8 s/query. The registered oracle (0.555) is not an upper bound. Greek fails mainly on the action field, a model limit. Every arm silently guessed a code on 120/120 ambiguous requests. | `benchmarks/open_models/campaign4/ws3g/` |
 | WS3h abstain and clarify (A16) | `experiments/campaign4/ws3h/eff_h.py`: seven ways to ask back, on 420 clear and 300 unclear English/Greek synthetic items | **No method is good enough** (ask on ≥ 0.90 of unclear and ≤ 0.10 of clear). Without one, the system guesses on 300/300 unclear requests. The best detector asks on 265/300 but also on 160/420 clear ones; a prompt instruction asks on 119/300 and needlessly on 14. | `benchmarks/open_models/campaign4/ws3h/` |
 | WS3i cleaner oracle (A17) | `experiments/campaign4/ws3i/eff_i.py`: the correct row alone, or with the best retriever's own rivals, on WS3g's 600 seen items | **Even with the correct row alone the model scores 0.785**, below 0.90. English is then 360/360; Greek is 111/240 because the action is wrong. Of the best retriever's 183 errors, 9 are retrieval, 58 are choosing a rival and 116 remain with the correct row alone. | `benchmarks/open_models/campaign4/ws3i/` |
+| WS3k corrected ask-back rule (A20) | `experiments/campaign4/ws3k/eff_k.py`: a rewritten rule on 720 clear and 480 unclear new items, with independently written wording | **Better than the old rule, still not good enough:** asks on 375/480 unclear (0.78; 0.90 needed) and 107/720 clear items (0.15; 0.10 allowed). It breaks on ways of saying "X, not the Y" that it was not built for. Taking the code from the catalog instead of the model cut silent wrong codes (secondary). | `benchmarks/open_models/campaign4/ws3k/` |
 | WS4 Recovery Lab (A3) | `experiments/campaign4/ws4/lab.py`, 130 test runs on seeds 0–9 | Surgery recovered lr_spike and dead_layer 10/10 with no recomputation. Clipping failed on input_scale (0/10), where rollback won. The lower loss of surgery than rollback reflects an overfitting baseline, not better recovery. | `benchmarks/open_models/campaign4/ws4/` |
 | WS4b Recovery Lab follow-up (A5) | `experiments/campaign4/ws4b/lab_b.py`, 160 runs on seeds 10–19 | Dead layer: `reinit_dead` recovered 10/10, beating removal alone (Holm p = 0.012). lr_spike: surgery equals removing the fault (8/10); the WS4 claim does not replicate. input_scale: surgery 4/10, while a plain lr cut reached 9/10. Rollback recovered 10/10 everywhere at 105 steps. | `benchmarks/open_models/campaign4/ws4b/` |
 | WS5 gated-memory isolation (A7) | `experiments/campaign4/ws5/gate5.py`: 5 test conditions, τ calibrated on pseudo-tenants | **No gate isolates tenants.** Calibrated τ (W1) and centering (W2) both significantly raised tenant-B unchanged answers (0.29 → 0.42 → 0.71), but none came close to 0.95, and leaks stayed at 16 or more. Only per-tenant routing (V2) isolates: 1.00 unchanged, 0 leaks. | `benchmarks/open_models/campaign4/ws5/` |
@@ -563,6 +564,8 @@ human promotion gate. Caveats for this choice:
   system guesses on 300/300 unclear requests. Nothing is adopted.
 - **Update, WS3i (A17):** with the correct catalog row alone, the model scores 0.785 on WS3g's items. Better
   retrieval alone cannot reach 0.90 there; the Greek action field is the main limit.
+- **Update, WS3k (A20):** a corrected ask-back rule beat the old one but missed the working criterion on both
+  halves (0.781 of unclear and 0.149 of clear items asked). Nothing is adopted.
 - All three adapter seeds scored 164, so the choice does not hinge on seed 0.
 
 ### Limitations
@@ -1243,6 +1246,101 @@ Eleven WS3e–WS3h scripts were reformatted to pass the repository's lint check,
 matches the freeze commits. The code is the same: apart from docstrings, each file's syntax tree is
 identical to the committed version, and re-running the WS3g, WS3h and WS3i analyses gives byte-identical
 output. The frozen versions remain in the history (`cc27028`, `82ba6c8`, `d249a1b`).
+
+## WS3k — a corrected ask-back rule (executed, CPU)
+
+| | |
+|---|---|
+| Status | **executed, negative against the working criterion** (research finding; not a promotion; not independently accepted) |
+| Protocol | `CAMPAIGN_IV_PROTOCOL.md` A20 (`d644988`), before any lexicon, data or code. No corrections were needed. |
+| Lexicon | `experiments/campaign4/ws3k/test_lexicon.json`, by a fresh subagent with 0 tool uses that was not shown the rule, its cues or WS3h's failures. Model-written; the Greek is **unreviewed**. |
+| Data | `data3k.py`, seed 9463: 1,200 new synthetic items, 720 clear and 480 unclear, pinned before any rule or runner code |
+| Code | `rules_k.py`, `eff_k.py`, `analyze_k.py`, `run_all.sh`, frozen at `9511b1d`; digests re-checked after the run. The rule's registered counts on seen data are tested in `tests/test_campaign4_ask_back.py`. |
+| Outputs | `benchmarks/open_models/campaign4/ws3k/` — one pass, 1.9 s/query; raw output committed before the analysis |
+
+### Results (720 clear, 480 unclear)
+
+| Arm | Unclear: asked /480 | Clear: asked /720 | Clear: right code | Clear: silent wrong code | Right decisions /1,200 | Silent wrong codes per 100 requests | Exact match on clear items |
+|---|---|---|---|---|---|---|---|
+| `N` never asks | 1 | 0 | 561 | 159 | 562 | 53.2 | 442 = 0.614 |
+| `S` WS3h's slot rule | 336 | 240 | 370 | 110 | 706 | 21.2 | 280 = 0.389 |
+| **`S2` corrected rule** | **375** | **107** | 483 | 130 | **858** | 19.6 | 382 = 0.531 |
+| `S2V` `S2`, or code not in catalog | 384 | 138 | 483 | 99 | 867 | 16.2 | 382 = 0.531 |
+| `S2-neg` without exclusion handling | 341 | 122 | 463 | 135 | 804 | 22.8 | 363 = 0.504 |
+| `S2-fam` with the old family matching | 365 | 226 | 386 | 108 | 751 | 18.6 | 295 = 0.410 |
+| `K` `S2` + code from the catalog | 375 | 107 | **561** | **52** | 936 | **13.1** | 420 = 0.583 |
+
+### Registered results (A20)
+
+- **Working criterion: not met.** `S2` asks on 375/480 = 0.781 of unclear items (Wilson 0.742–0.816; at least
+  0.90 needed) and on 107/720 = 0.149 of clear ones (0.124–0.176; at most 0.10 allowed). It fails both halves.
+- **It is a real improvement on both references** (right decisions, exact McNemar, Holm over two): vs `S` 167 /
+  15 discordant, p = 1.2e-33; vs `N` 374 / 78, p = 4.2e-47. This depends on the 720/480 mix.
+- **0.90 floor:** every arm is below it on clear items. English and Greek apart: `N` 379/480 and 63/240, `S2`
+  329/480 and 53/240, `K` 355/480 and 65/240.
+- **Outcome:** `S2` is not offered as an option, no third rule is tuned on this data, and nothing changes.
+
+### Secondary
+
+- **The seen-data figures were optimistic, as A20 warned:** 293/300 and 30/420 on WS3h, 375/480 and 107/720 here.
+- **Exclusion phrases ("X, not the Y") are what broke it.**
+
+  | Item type | Phrase contains a listed cue | Asked | Phrase has no listed cue | Asked |
+  |---|---|---|---|---|
+  | clear, "X and not Y" (should answer) | 35 | 9 | 85 | 67 |
+  | unclear, "not Y" only (should ask) | 33 | 33 | 57 | 0 |
+
+- **`two_noun`:** asked on 45/45 English but 15/45 Greek items. The rule asks only when two nouns tie exactly,
+  and Greek terms rarely tie. The earlier five kinds: 282/300, of which `family_only` 42/60 and the rest 240/240.
+- **Whole-name family matching worked:** 0/120 needless questions on plain English, against 35/120 for `S`.
+- **`K` (code from the catalog)** was right more often than the model when `S2` answers: 561 vs 483 of 613,
+  discordant 109 / 31, p = 2.3e-11 (secondary, uncorrected). It is worse than the model on Greek exclusion
+  items (11 vs 20 of 60).
+- **The question's product list** holds every true candidate for 252/270 items and is exactly right for 190/270.
+
+### Exploratory (not registered; computed after the results)
+
+`experiments/campaign4/ws3k/explore_k.py`, output in `exploratory.json`.
+
+- **The model reads exclusions better than the rule does.** With no gate it gave the right code on 57/60 English and
+  45/60 Greek "X and not Y" items. The rule asked needlessly on 43 and 33 of them.
+- **But the model never notices when only the wrong product is named:** on "not Y" alone it asked on 0/90.
+- **"Not the Y but the X" fails by design:** the rule deletes from "not" to the next punctuation, so both products go
+  (9/9 asked).
+- **Without the two exclusion types,** `S2` asks on 31/600 clear and 342/390 = 0.877 unclear items. It would still
+  miss the 0.90 half.
+- **The old bug remains on the noun side:** "article(s)" was read as "grater", "teapot", "backpack" or "binder" in 11 of
+  30 English `family_only` items.
+- **Longer e-mails are harder overall.** `N` had the quantity right on 458/480 English and 210/240 Greek items, and
+  the Greek action right on 109/240.
+
+### Limitations
+
+- Synthetic items. Exclusion phrases are 210 of 1,200 items by design; how often customers write them is unknown,
+  and the result depends heavily on it.
+- 30 of 36 Greek terms repeat earlier test lexicons and 22 are catalog aliases, so Greek synonyms are not a fresh
+  test. In English, none repeat and 4 are aliases.
+- The Greek is unreviewed, and the A18 packet does not cover this lexicon.
+- The rule assumes "family noun" product names.
+
+### Reproduction
+
+```bash
+experiments/campaign4/ws3k/run_all.sh
+```
+
+```bash
+cd experiments/campaign4/ws3k && B=../../../benchmarks/open_models/campaign4/ws3k && python analyze_k.py $B/raw $B/analysis.json $B/data
+```
+
+### Disclosures
+
+- **A failure was foreseeable before the run.** After the lexicon was delivered I saw that several of its phrases
+  contain none of the rule's cues. The rule was left as registered.
+- Smoke outputs seen before the freeze (9 WS2 items, 0.5B stand-in): `N` and `S2` 8 right, `S` 7, `K` 9.
+- The analysis was dry-run on WS3h's seen items and reproduced its published `N` and `S` counts.
+- One detail not fixed in A20 was settled in the generator before any rule code: the excluded product differs in the
+  family or, with equal chance, in the noun.
 
 ## WS4 — Forma Recovery Lab, first controlled study (executed, CPU)
 
@@ -2071,8 +2169,7 @@ Measured cost: 2674 s (45 min) on 4 CPU threads, under the A10 estimate of 1–2
 | Phase 1 rater validation | infrastructure implemented | **Needs human labellers.** Two independent people per item, an adjudicator, and attestation keys. No agent may write these labels. |
 | Greek review by a fluent person (A18) | packet ready, **no review exists** | **Needs a person found by the owner.** Send `benchmarks/open_models/campaign4/greek_review/greek_review.csv` only, not `intended.json`. No agent may fill it in. |
 | Test on real, consented e-mails (A19) | rules, templates and checker ready, **no data exists** | **Needs owner-supplied, consented, de-identified e-mails with human labels** (`experiments/campaign4/real_email/README.md`). The runner is written once the catalog's format is known. |
-| WS3k corrected ask-back rule (A20) | **registered**, not built or run | None. Next: lexicon, data, frozen code, one run (about 40 minutes of compute). |
-| WS3 follow-up: Greek action handling; choosing among similar rows; calibrated int4/int8 (GPTQ, AWQ), compiled kernels | proposed | Each needs an amendment and new test items. Fixing the model itself needs the owner to lift the no-fine-tuning rule. |
+| WS3 follow-up: Greek action handling; a fresh confirmatory test of catalog lookup (`K`, secondary in WS3k); asking back when only an excluded product is named; choosing among similar rows; calibrated int4/int8 (GPTQ, AWQ), compiled kernels | proposed | Each needs an amendment and new test items. Fixing the model itself needs the owner to lift the no-fine-tuning rule. |
 | ComputeMesh distributed runs | adapter implemented | No live coordinator available to this session |
 | Integration with other Noetform projects | proposed (`NOETFORM_INTERFACE_NOTES.md`) | Owners of those projects |
 
