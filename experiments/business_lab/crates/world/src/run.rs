@@ -467,8 +467,8 @@ mod tests {
     #[test]
     fn golden_digests() {
         let (summary, _) = play(1);
-        assert_eq!(summary.head_sha256, "d1c3a124f7b6e373480e14e1174e365b042a18bbbd15261931f26f75012a6b42");
-        assert_eq!(summary.state_sha256, "4f1b610fdefbd76233ac150f0093cd58778464c192b5890fb87c897a858de300");
+        assert_eq!(summary.head_sha256, "4eec546331a49ae4d2636ae4454a4cea103526b9699d7e821f862df0263131d9");
+        assert_eq!(summary.state_sha256, "e10c904df545f59dfdfe9b6b1639007d712b4ac9c0eb62f088dd9d554b119072");
     }
 
     #[test]

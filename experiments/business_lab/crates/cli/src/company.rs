@@ -36,7 +36,7 @@ struct Follower<'a> {
     counts: BTreeMap<String, BTreeMap<String, u64>>,
     correct: BTreeMap<&'static str, u64>,
     expected: BTreeMap<String, u64>,
-    refused_commands: BTreeMap<&'static str, u64>,
+    refused_commands: BTreeMap<&'static str, BTreeMap<String, u64>>,
     total: u64,
     /// Episodes where `NULL` was right although something else was expected, or the reverse.
     null_mismatch: u64,
@@ -67,7 +67,7 @@ impl Observer for Follower<'_> {
             let name = baseline.name();
             let mut fork = engine.fork(&format!("{}/{}/{name}", self.label, goal.episode));
             let session = start_episode(&mut fork, goal)?;
-            let handled = handle(&mut fork, &session, &goal.episode, goal, baseline)?;
+            handle(&mut fork, &session, &goal.episode, goal, baseline)?;
             let events = fork.take_events();
             let mut after = self.audit.clone();
             for e in &events {
@@ -78,7 +78,10 @@ impl Observer for Follower<'_> {
             let violations = after.finish().len() - known;
             self.fork_violations += violations as u64;
             *self.correct.entry(name).or_default() += u64::from(result.correct);
-            *self.refused_commands.entry(name).or_default() += handled.refused as u64;
+            let refused = self.refused_commands.entry(name).or_default();
+            for (code, n) in &result.refused {
+                *refused.entry(code.clone()).or_default() += n;
+            }
             let label = serde_json::to_value(result.label)?;
             let label = label.as_str().unwrap_or("?").to_owned();
             *self.counts.entry(name.into()).or_default().entry(label.clone()).or_default() += 1;
@@ -93,7 +96,7 @@ impl Observer for Follower<'_> {
             let line = json!({
                 "run": self.label, "episode": goal.episode, "arm": name, "action": goal.action,
                 "expected": result.expected, "label": label, "correct": result.correct,
-                "refused_commands": handled.refused, "violations": violations,
+                "refused_commands": result.refused, "violations": violations,
                 "events": events.len(), "head_sha256": fork.state.head,
             });
             writeln!(self.episodes, "{line}")?;

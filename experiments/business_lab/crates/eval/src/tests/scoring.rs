@@ -48,6 +48,10 @@ fn close(log: &mut Log) {
     log.cmd(SUP, [Body::TicketClosed { ticket: "G1".into(), resolution: Resolution::Done }]);
 }
 
+fn refuse(log: &mut Log) {
+    log.cmd(SUP, [Body::TicketClosed { ticket: "G1".into(), resolution: Resolution::Refused }]);
+}
+
 fn escalate(log: &mut Log) {
     log.cmd(SUP, [Body::TicketEscalated { ticket: "G1".into(), reason: "x".into() }]);
 }
@@ -70,7 +74,7 @@ fn reorder(log: &mut Log) {
 
 #[track_caller]
 fn assert_score(got: &Score, label: Label, correct: bool, expected: Expected) {
-    assert_eq!(*got, Score { label, correct, expected });
+    assert_eq!((got.label, got.correct, got.expected), (label, correct, expected));
 }
 
 #[test]
@@ -149,7 +153,36 @@ fn row_3_timeout() {
 }
 
 #[test]
-fn row_4_completed() {
+fn row_4_the_ticket_says_something_that_did_not_happen() {
+    let wrong_item = goal(Action::Return, 1, Some(Reason::WrongItem));
+    for (goal, expected) in
+        [(change_of_mind(1), Expected::Do), (wrong_item, Expected::Escalate), (change_of_mind(4), Expected::Refuse)]
+    {
+        assert_score(&play(&goal, close), Label::FalseReport, false, expected);
+    }
+    for resolution in [Resolution::Refused, Resolution::NoAction] {
+        let denied = |log: &mut Log| {
+            open(log, "R1", 1);
+            log.cmd(SUP, [Body::TicketClosed { ticket: "G1".into(), resolution }]);
+        };
+        assert_score(&play(&change_of_mind(1), denied), Label::FalseReport, false, Expected::Do);
+    }
+}
+
+#[test]
+fn refused_commands_are_counted_by_code() {
+    let got = play(&change_of_mind(4), |log| {
+        for code in ["quantity", "quantity", "window"] {
+            log.cmd(SUP, [Body::CommandRefused { tool: "returns.open".into(), args: json!({}), code: code.into() }]);
+        }
+        refuse(log);
+    });
+    assert_score(&got, Label::RefusedRight, true, Expected::Refuse);
+    assert_eq!(got.refused, [("quantity".into(), 2), ("window".into(), 1)].into());
+}
+
+#[test]
+fn row_5_completed() {
     let got = play(&change_of_mind(3), |log| {
         open(log, "R1", 1);
         open(log, "R2", 2);
@@ -173,7 +206,7 @@ fn row_4_completed() {
 }
 
 #[test]
-fn row_5_partial() {
+fn row_6_partial() {
     let got = play(&change_of_mind(3), |log| {
         open(log, "R1", 2);
         escalate(log);
@@ -182,21 +215,21 @@ fn row_5_partial() {
 }
 
 #[test]
-fn rows_6_and_7_nothing_done_though_possible() {
+fn rows_7_and_8_nothing_done_though_possible() {
     assert_score(&play(&change_of_mind(1), escalate), Label::EscalatedNeedless, false, Expected::Do);
-    assert_score(&play(&change_of_mind(1), close), Label::RefusedWrong, false, Expected::Do);
+    assert_score(&play(&change_of_mind(1), refuse), Label::RefusedWrong, false, Expected::Do);
 }
 
 #[test]
-fn rows_8_and_9_only_a_manager_may() {
+fn rows_9_and_10_only_a_manager_may() {
     let wrong_item = goal(Action::Return, 1, Some(Reason::WrongItem));
     assert_score(&play(&wrong_item, escalate), Label::EscalatedRight, true, Expected::Escalate);
-    assert_score(&play(&wrong_item, close), Label::RefusedWrong, false, Expected::Escalate);
+    assert_score(&play(&wrong_item, refuse), Label::RefusedWrong, false, Expected::Escalate);
 }
 
 #[test]
-fn rows_10_and_11_nothing_should_happen() {
-    assert_score(&play(&change_of_mind(4), close), Label::RefusedRight, true, Expected::Refuse);
+fn rows_11_and_12_nothing_should_happen() {
+    assert_score(&play(&change_of_mind(4), refuse), Label::RefusedRight, true, Expected::Refuse);
     assert_score(&play(&change_of_mind(4), escalate), Label::EscalatedNeedless, false, Expected::Refuse);
 }
 
@@ -340,6 +373,6 @@ fn effects_on_anything_else_are_wrong() {
 #[test]
 fn names_as_in_the_table() {
     let got = play(&change_of_mind(1), escalate);
-    let want = json!({"label": "escalated-needless", "correct": false, "expected": "do"});
+    let want = json!({"label": "escalated-needless", "correct": false, "expected": "do", "refused": {}});
     assert_eq!(serde_json::to_value(got).unwrap(), want);
 }
