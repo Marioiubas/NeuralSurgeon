@@ -1,0 +1,285 @@
+{
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A17",
+ "arms": {
+  "OG": {
+   "correct": 471,
+   "n": 600,
+   "accuracy": 0.785,
+   "wilson95": [
+    0.7503694902079335,
+    0.8160043401574154
+   ],
+   "verdict": "below the 0.90 floor on WS3g's seen items",
+   "fields": {
+    "order": 599,
+    "sku": 600,
+    "quantity": 596,
+    "action": 475
+   },
+   "by_type": {
+    "el": {
+     "n": 240,
+     "exact": 111,
+     "order": 239,
+     "sku": 240,
+     "quantity": 236,
+     "action": 115
+    },
+    "en_noise": {
+     "n": 120,
+     "exact": 120,
+     "order": 120,
+     "sku": 120,
+     "quantity": 120,
+     "action": 120
+    },
+    "en_syn": {
+     "n": 240,
+     "exact": 240,
+     "order": 240,
+     "sku": 240,
+     "quantity": 240,
+     "action": 240
+    }
+   }
+  },
+  "OA": {
+   "correct": 426,
+   "n": 600,
+   "accuracy": 0.71,
+   "wilson95": [
+    0.6724472090975079,
+    0.7448808764348546
+   ],
+   "verdict": "below the 0.90 floor on WS3g's seen items",
+   "fields": {
+    "order": 600,
+    "sku": 529,
+    "quantity": 597,
+    "action": 480
+   },
+   "by_type": {
+    "el": {
+     "n": 240,
+     "exact": 103,
+     "order": 240,
+     "sku": 206,
+     "quantity": 237,
+     "action": 120
+    },
+    "en_noise": {
+     "n": 120,
+     "exact": 119,
+     "order": 120,
+     "sku": 119,
+     "quantity": 120,
+     "action": 120
+    },
+    "en_syn": {
+     "n": 240,
+     "exact": 204,
+     "order": 240,
+     "sku": 204,
+     "quantity": 240,
+     "action": 240
+    }
+   }
+  },
+  "OS": {
+   "correct": 417,
+   "n": 600,
+   "accuracy": 0.695,
+   "wilson95": [
+    0.6570162986800981,
+    0.7305026378856668
+   ],
+   "verdict": "below the 0.90 floor on WS3g's seen items",
+   "fields": {
+    "order": 600,
+    "sku": 497,
+    "quantity": 597,
+    "action": 488
+   },
+   "by_type": {
+    "el": {
+     "n": 240,
+     "exact": 107,
+     "order": 240,
+     "sku": 187,
+     "quantity": 237,
+     "action": 128
+    },
+    "en_noise": {
+     "n": 120,
+     "exact": 116,
+     "order": 120,
+     "sku": 116,
+     "quantity": 120,
+     "action": 120
+    },
+    "en_syn": {
+     "n": 240,
+     "exact": 194,
+     "order": 240,
+     "sku": 194,
+     "quantity": 240,
+     "action": 240
+    }
+   }
+  },
+  "TA": {
+   "correct": 417,
+   "n": 600,
+   "accuracy": 0.695,
+   "wilson95": [
+    0.6570162986800981,
+    0.7305026378856668
+   ],
+   "verdict": "below the 0.90 floor on WS3g's seen items",
+   "fields": {
+    "order": 600,
+    "sku": 516,
+    "quantity": 597,
+    "action": 481
+   },
+   "by_type": {
+    "el": {
+     "n": 240,
+     "exact": 100,
+     "order": 240,
+     "sku": 199,
+     "quantity": 237,
+     "action": 121
+    },
+    "en_noise": {
+     "n": 120,
+     "exact": 118,
+     "order": 120,
+     "sku": 118,
+     "quantity": 120,
+     "action": 120
+    },
+    "en_syn": {
+     "n": 240,
+     "exact": 199,
+     "order": 240,
+     "sku": 199,
+     "quantity": 240,
+     "action": 240
+    }
+   }
+  },
+  "O": {
+   "correct": 333,
+   "n": 600,
+   "accuracy": 0.555,
+   "wilson95": [
+    0.5150104349215583,
+    0.5942897779559653
+   ],
+   "verdict": "below the 0.90 floor on WS3g's seen items",
+   "fields": {
+    "order": 600,
+    "sku": 384,
+    "quantity": 598,
+    "action": 482
+   },
+   "by_type": {
+    "el": {
+     "n": 240,
+     "exact": 59,
+     "order": 240,
+     "sku": 110,
+     "quantity": 238,
+     "action": 122
+    },
+    "en_noise": {
+     "n": 120,
+     "exact": 117,
+     "order": 120,
+     "sku": 117,
+     "quantity": 120,
+     "action": 120
+    },
+    "en_syn": {
+     "n": 240,
+     "exact": 157,
+     "order": 240,
+     "sku": 157,
+     "quantity": 240,
+     "action": 240
+    }
+   }
+  }
+ },
+ "code_field_tests": {
+  "OG_vs_OA": {
+   "n": 600,
+   "correct_a": 600,
+   "correct_b": 529,
+   "only_a": 71,
+   "only_b": 0,
+   "p": 8.470329472543003e-22,
+   "a": "OG",
+   "b": "OA",
+   "p_holm": 2.541098841762901e-21,
+   "significant": true,
+   "result": "OG more accurate"
+  },
+  "OA_vs_OS": {
+   "n": 600,
+   "correct_a": 529,
+   "correct_b": 497,
+   "only_a": 47,
+   "only_b": 15,
+   "p": 5.778372004920304e-05,
+   "a": "OA",
+   "b": "OS",
+   "p_holm": 5.778372004920304e-05,
+   "significant": true,
+   "result": "OA more accurate"
+  },
+  "OS_vs_O": {
+   "n": 600,
+   "correct_a": 497,
+   "correct_b": 384,
+   "only_a": 139,
+   "only_b": 26,
+   "p": 7.328606151908551e-20,
+   "a": "OS",
+   "b": "O",
+   "p_holm": 1.4657212303817102e-19,
+   "significant": true,
+   "result": "OS more accurate"
+  }
+ },
+ "ws3g_explanation": "supported: with order randomized, TA's rivals are easier than the hybrid's",
+ "TA_error_decomposition": {
+  "all": {
+   "choosing among rivals": 58,
+   "extraction": 116,
+   "retrieval": 9
+  },
+  "en_syn": {
+   "choosing among rivals": 36,
+   "retrieval": 5
+  },
+  "el": {
+   "choosing among rivals": 21,
+   "extraction": 116,
+   "retrieval": 3
+  },
+  "en_noise": {
+   "choosing among rivals": 1,
+   "retrieval": 1
+  }
+ },
+ "OG_wrong_fields": {
+  "order": 1,
+  "sku": 0,
+  "quantity": 4,
+  "action": 125,
+  "items": 129
+ },
+ "outcome": "descriptive; no configuration change and no fine-tuning"
+}
