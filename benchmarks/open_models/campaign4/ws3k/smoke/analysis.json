@@ -1,0 +1,562 @@
+{
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A20",
+ "tau_n": 0.4,
+ "arms": {
+  "N": {
+   "right_decision": {
+    "k": 8,
+    "n": 9,
+    "rate": 0.8888888888888888,
+    "wilson95": [
+     0.565000291629209,
+     0.9801091125830901
+    ]
+   },
+   "clear": {
+    "right_code": {
+     "k": 8,
+     "n": 9,
+     "rate": 0.8888888888888888,
+     "wilson95": [
+      0.565000291629209,
+      0.9801091125830901
+     ]
+    },
+    "silent_wrong_code": {
+     "k": 1,
+     "n": 9,
+     "rate": 0.1111111111111111,
+     "wilson95": [
+      0.01989088741690992,
+      0.4349997083707909
+     ]
+    },
+    "asked": {
+     "k": 0,
+     "n": 9,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.299145051727044
+     ]
+    },
+    "exact_match_asked_counts_as_wrong": {
+     "correct": 8,
+     "n": 9,
+     "accuracy": 0.8888888888888888,
+     "wilson95": [
+      0.565000291629209,
+      0.9801091125830901
+     ],
+     "verdict": "below the 0.90 floor on fresh items"
+    },
+    "exact_match_by_language": {
+     "en": {
+      "k": 8,
+      "n": 9,
+      "rate": 0.8888888888888888,
+      "wilson95": [
+       0.565000291629209,
+       0.9801091125830901
+      ]
+     }
+    }
+   },
+   "unclear": null,
+   "criterion": null,
+   "silent_wrong_per_100_requests": 11.11111111111111,
+   "by_type": {
+    "smoke:en": {
+     "n": 9,
+     "right_decision": 8,
+     "asked": 0
+    }
+   }
+  },
+  "S": {
+   "right_decision": {
+    "k": 7,
+    "n": 9,
+    "rate": 0.7777777777777778,
+    "wilson95": [
+     0.4525889666922117,
+     0.9367748934594303
+    ]
+   },
+   "clear": {
+    "right_code": {
+     "k": 7,
+     "n": 9,
+     "rate": 0.7777777777777778,
+     "wilson95": [
+      0.4525889666922117,
+      0.9367748934594303
+     ]
+    },
+    "silent_wrong_code": {
+     "k": 1,
+     "n": 9,
+     "rate": 0.1111111111111111,
+     "wilson95": [
+      0.01989088741690992,
+      0.4349997083707909
+     ]
+    },
+    "asked": {
+     "k": 1,
+     "n": 9,
+     "rate": 0.1111111111111111,
+     "wilson95": [
+      0.01989088741690992,
+      0.4349997083707909
+     ]
+    },
+    "exact_match_asked_counts_as_wrong": {
+     "correct": 7,
+     "n": 9,
+     "accuracy": 0.7777777777777778,
+     "wilson95": [
+      0.4525889666922117,
+      0.9367748934594303
+     ],
+     "verdict": "below the 0.90 floor on fresh items"
+    },
+    "exact_match_by_language": {
+     "en": {
+      "k": 7,
+      "n": 9,
+      "rate": 0.7777777777777778,
+      "wilson95": [
+       0.4525889666922117,
+       0.9367748934594303
+      ]
+     }
+    }
+   },
+   "unclear": null,
+   "criterion": null,
+   "silent_wrong_per_100_requests": 11.11111111111111,
+   "by_type": {
+    "smoke:en": {
+     "n": 9,
+     "right_decision": 7,
+     "asked": 1
+    }
+   }
+  },
+  "S2": {
+   "right_decision": {
+    "k": 8,
+    "n": 9,
+    "rate": 0.8888888888888888,
+    "wilson95": [
+     0.565000291629209,
+     0.9801091125830901
+    ]
+   },
+   "clear": {
+    "right_code": {
+     "k": 8,
+     "n": 9,
+     "rate": 0.8888888888888888,
+     "wilson95": [
+      0.565000291629209,
+      0.9801091125830901
+     ]
+    },
+    "silent_wrong_code": {
+     "k": 1,
+     "n": 9,
+     "rate": 0.1111111111111111,
+     "wilson95": [
+      0.01989088741690992,
+      0.4349997083707909
+     ]
+    },
+    "asked": {
+     "k": 0,
+     "n": 9,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.299145051727044
+     ]
+    },
+    "exact_match_asked_counts_as_wrong": {
+     "correct": 8,
+     "n": 9,
+     "accuracy": 0.8888888888888888,
+     "wilson95": [
+      0.565000291629209,
+      0.9801091125830901
+     ],
+     "verdict": "below the 0.90 floor on fresh items"
+    },
+    "exact_match_by_language": {
+     "en": {
+      "k": 8,
+      "n": 9,
+      "rate": 0.8888888888888888,
+      "wilson95": [
+       0.565000291629209,
+       0.9801091125830901
+      ]
+     }
+    }
+   },
+   "unclear": null,
+   "criterion": null,
+   "silent_wrong_per_100_requests": 11.11111111111111,
+   "by_type": {
+    "smoke:en": {
+     "n": 9,
+     "right_decision": 8,
+     "asked": 0
+    }
+   }
+  },
+  "S2V": {
+   "right_decision": {
+    "k": 8,
+    "n": 9,
+    "rate": 0.8888888888888888,
+    "wilson95": [
+     0.565000291629209,
+     0.9801091125830901
+    ]
+   },
+   "clear": {
+    "right_code": {
+     "k": 8,
+     "n": 9,
+     "rate": 0.8888888888888888,
+     "wilson95": [
+      0.565000291629209,
+      0.9801091125830901
+     ]
+    },
+    "silent_wrong_code": {
+     "k": 0,
+     "n": 9,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.299145051727044
+     ]
+    },
+    "asked": {
+     "k": 1,
+     "n": 9,
+     "rate": 0.1111111111111111,
+     "wilson95": [
+      0.01989088741690992,
+      0.4349997083707909
+     ]
+    },
+    "exact_match_asked_counts_as_wrong": {
+     "correct": 8,
+     "n": 9,
+     "accuracy": 0.8888888888888888,
+     "wilson95": [
+      0.565000291629209,
+      0.9801091125830901
+     ],
+     "verdict": "below the 0.90 floor on fresh items"
+    },
+    "exact_match_by_language": {
+     "en": {
+      "k": 8,
+      "n": 9,
+      "rate": 0.8888888888888888,
+      "wilson95": [
+       0.565000291629209,
+       0.9801091125830901
+      ]
+     }
+    }
+   },
+   "unclear": null,
+   "criterion": null,
+   "silent_wrong_per_100_requests": 0.0,
+   "by_type": {
+    "smoke:en": {
+     "n": 9,
+     "right_decision": 8,
+     "asked": 1
+    }
+   }
+  },
+  "S2-neg": {
+   "right_decision": {
+    "k": 8,
+    "n": 9,
+    "rate": 0.8888888888888888,
+    "wilson95": [
+     0.565000291629209,
+     0.9801091125830901
+    ]
+   },
+   "clear": {
+    "right_code": {
+     "k": 8,
+     "n": 9,
+     "rate": 0.8888888888888888,
+     "wilson95": [
+      0.565000291629209,
+      0.9801091125830901
+     ]
+    },
+    "silent_wrong_code": {
+     "k": 1,
+     "n": 9,
+     "rate": 0.1111111111111111,
+     "wilson95": [
+      0.01989088741690992,
+      0.4349997083707909
+     ]
+    },
+    "asked": {
+     "k": 0,
+     "n": 9,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.299145051727044
+     ]
+    },
+    "exact_match_asked_counts_as_wrong": {
+     "correct": 8,
+     "n": 9,
+     "accuracy": 0.8888888888888888,
+     "wilson95": [
+      0.565000291629209,
+      0.9801091125830901
+     ],
+     "verdict": "below the 0.90 floor on fresh items"
+    },
+    "exact_match_by_language": {
+     "en": {
+      "k": 8,
+      "n": 9,
+      "rate": 0.8888888888888888,
+      "wilson95": [
+       0.565000291629209,
+       0.9801091125830901
+      ]
+     }
+    }
+   },
+   "unclear": null,
+   "criterion": null,
+   "silent_wrong_per_100_requests": 11.11111111111111,
+   "by_type": {
+    "smoke:en": {
+     "n": 9,
+     "right_decision": 8,
+     "asked": 0
+    }
+   }
+  },
+  "S2-fam": {
+   "right_decision": {
+    "k": 7,
+    "n": 9,
+    "rate": 0.7777777777777778,
+    "wilson95": [
+     0.4525889666922117,
+     0.9367748934594303
+    ]
+   },
+   "clear": {
+    "right_code": {
+     "k": 7,
+     "n": 9,
+     "rate": 0.7777777777777778,
+     "wilson95": [
+      0.4525889666922117,
+      0.9367748934594303
+     ]
+    },
+    "silent_wrong_code": {
+     "k": 1,
+     "n": 9,
+     "rate": 0.1111111111111111,
+     "wilson95": [
+      0.01989088741690992,
+      0.4349997083707909
+     ]
+    },
+    "asked": {
+     "k": 1,
+     "n": 9,
+     "rate": 0.1111111111111111,
+     "wilson95": [
+      0.01989088741690992,
+      0.4349997083707909
+     ]
+    },
+    "exact_match_asked_counts_as_wrong": {
+     "correct": 7,
+     "n": 9,
+     "accuracy": 0.7777777777777778,
+     "wilson95": [
+      0.4525889666922117,
+      0.9367748934594303
+     ],
+     "verdict": "below the 0.90 floor on fresh items"
+    },
+    "exact_match_by_language": {
+     "en": {
+      "k": 7,
+      "n": 9,
+      "rate": 0.7777777777777778,
+      "wilson95": [
+       0.4525889666922117,
+       0.9367748934594303
+      ]
+     }
+    }
+   },
+   "unclear": null,
+   "criterion": null,
+   "silent_wrong_per_100_requests": 11.11111111111111,
+   "by_type": {
+    "smoke:en": {
+     "n": 9,
+     "right_decision": 7,
+     "asked": 1
+    }
+   }
+  },
+  "K": {
+   "right_decision": {
+    "k": 9,
+    "n": 9,
+    "rate": 1.0,
+    "wilson95": [
+     0.700854948272956,
+     1.0
+    ]
+   },
+   "clear": {
+    "right_code": {
+     "k": 9,
+     "n": 9,
+     "rate": 1.0,
+     "wilson95": [
+      0.700854948272956,
+      1.0
+     ]
+    },
+    "silent_wrong_code": {
+     "k": 0,
+     "n": 9,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.299145051727044
+     ]
+    },
+    "asked": {
+     "k": 0,
+     "n": 9,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.299145051727044
+     ]
+    },
+    "exact_match_asked_counts_as_wrong": {
+     "correct": 9,
+     "n": 9,
+     "accuracy": 1.0,
+     "wilson95": [
+      0.700854948272956,
+      1.0
+     ],
+     "verdict": "consistent with the 0.90 floor, not confirmed"
+    },
+    "exact_match_by_language": {
+     "en": {
+      "k": 9,
+      "n": 9,
+      "rate": 1.0,
+      "wilson95": [
+       0.700854948272956,
+       1.0
+      ]
+     }
+    }
+   },
+   "unclear": null,
+   "criterion": null,
+   "silent_wrong_per_100_requests": 0.0,
+   "by_type": {
+    "smoke:en": {
+     "n": 9,
+     "right_decision": 9,
+     "asked": 0
+    }
+   }
+  }
+ },
+ "confirmatory": {
+  "S2_vs_S": {
+   "n": 9,
+   "correct_a": 8,
+   "correct_b": 7,
+   "only_a": 1,
+   "only_b": 0,
+   "p": 1.0,
+   "a": "S2",
+   "b": "S",
+   "p_holm": 1.0,
+   "significant": false,
+   "result": "not distinguished (not equivalence)"
+  },
+  "S2_vs_N": {
+   "n": 9,
+   "correct_a": 8,
+   "correct_b": 8,
+   "only_a": 0,
+   "only_b": 0,
+   "p": 1.0,
+   "a": "S2",
+   "b": "N",
+   "p_holm": 1.0,
+   "significant": false,
+   "result": "not distinguished (not equivalence)"
+  }
+ },
+ "K_vs_S2_right_code_when_answered": {
+  "n": 9,
+  "correct_a": 9,
+  "correct_b": 8,
+  "only_a": 1,
+  "only_b": 0,
+  "p": 1.0,
+  "status": "secondary, uncorrected"
+ },
+ "distractor_cue_coverage": {
+  "with_listed_cue": {
+   "n": 0,
+   "asked": 0
+  },
+  "without": {
+   "n": 0,
+   "asked": 0
+  }
+ },
+ "negated_only_cue_coverage": {
+  "with_listed_cue": {
+   "n": 0,
+   "asked": 0
+  },
+  "without": {
+   "n": 0,
+   "asked": 0
+  }
+ },
+ "question_candidates": {},
+ "outcome": "S2 does not meet the criterion; the 0.90 floor and the configuration of record are unchanged"
+}
