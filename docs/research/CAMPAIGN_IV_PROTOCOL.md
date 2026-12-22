@@ -1584,6 +1584,15 @@ no configuration.
 **Smoke.** The first 9 WS2 test items with the 0.5B stand-in. It never reads WS3h data.
 **Cost.** Three generation passes (`N`; `P`; `F`) and one scoring pass: about 80 minutes.
 
+**Correction A16.1 (2026-12-22, before any model output for WS3h, including confidences).** The 5%
+share for `S` inside `C` cannot be met: a model-free check on WS3g shows that `S` asks on at least
+47/600 = 7.8% of clear items at every grid point. `C` is therefore calibrated jointly: τf, τn and
+its own τ for `L` are chosen together so that the *combined* rule asks on the most ambiguous
+WS3g items while asking on at most 10% of clear ones, with the same grids and tie-breaks. `M` and
+`S` calibrate as registered (`M` τ = 0.07: 57/600 clear and 62/120 ambiguous asked; `S` 0.40/0.40:
+54/600 and 104/120). Those are calibration figures, not results. In the smoke run only, the cap is
+lifted, because nine items cannot satisfy it.
+
 ### A17 — 2026-12-22: WS3i — a cleaner oracle for WS3g (registered before any WS3i code or output)
 
 **Why.** WS3g's oracle `O` scored below `TA`, so it was not a ceiling and could not separate model

@@ -1,0 +1,244 @@
+{
+ "arm": "F",
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A16",
+ "producer": "campaign4-ws3h-runner",
+ "scheme": "bf16",
+ "retriever": "TA",
+ "shots": 4,
+ "items": [
+  {
+   "id": "ts-A-0",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-59339\", \"sku\": null, \"quantity\": 9, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-59339\",\"quantity\":9,\"sku\":null}",
+   "correct": false,
+   "rows": [
+    "Glacier lantern: HOS-2693",
+    "Fjord lantern: HOS-9750",
+    "Ember lantern: HOS-4470"
+   ],
+   "clear": null,
+   "ptype": null,
+   "kind": null,
+   "lang": null,
+   "term": null
+  },
+  {
+   "id": "ts-A-1",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-92572\", \"sku\": null, \"quantity\": 5, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-92572\",\"quantity\":5,\"sku\":null}",
+   "correct": false,
+   "rows": [
+    "Polar compass: HOS-3711",
+    "Fjord compass: HOS-0887",
+    "Basalt compass: HOS-3447"
+   ],
+   "clear": null,
+   "ptype": null,
+   "kind": null,
+   "lang": null,
+   "term": null
+  },
+  {
+   "id": "ts-A-2",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-73429\", \"sku\": null, \"quantity\": 5, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-73429\",\"quantity\":5,\"sku\":null}",
+   "correct": false,
+   "rows": [
+    "Glacier lantern: HOS-2693",
+    "Ember lantern: HOS-4470",
+    "Fjord lantern: HOS-9750"
+   ],
+   "clear": null,
+   "ptype": null,
+   "kind": null,
+   "lang": null,
+   "term": null
+  },
+  {
+   "id": "tu-A-0",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-95200\", \"sku\": null, \"quantity\": 7, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-95200\",\"quantity\":7,\"sku\":null}",
+   "correct": false,
+   "rows": [
+    "Fjord tent: HOS-5182",
+    "Fjord hammock: HOS-1302",
+    "Fjord backpack: HOS-1351"
+   ],
+   "clear": null,
+   "ptype": null,
+   "kind": null,
+   "lang": null,
+   "term": null
+  },
+  {
+   "id": "tu-A-1",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-10705\", \"sku\": null, \"quantity\": 6, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-10705\",\"quantity\":6,\"sku\":null}",
+   "correct": false,
+   "rows": [
+    "Polar lantern: HOS-4147",
+    "Lichen lantern: HOS-8591",
+    "Ember lantern: HOS-4470"
+   ],
+   "clear": null,
+   "ptype": null,
+   "kind": null,
+   "lang": null,
+   "term": null
+  },
+  {
+   "id": "tu-A-2",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-80623\", \"sku\": null, \"quantity\": 6, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-80623\",\"quantity\":6,\"sku\":null}",
+   "correct": false,
+   "rows": [
+    "Basalt compass: HOS-3447",
+    "Fjord compass: HOS-0887",
+    "Lichen compass: HOS-4787"
+   ],
+   "clear": null,
+   "ptype": null,
+   "kind": null,
+   "lang": null,
+   "term": null
+  },
+  {
+   "id": "tc-C-0",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/00788\", \"product_code\": null, \"units\": 7, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":null,\"ref\":\"LO/00788\",\"units\":7}",
+   "correct": false,
+   "rows": [
+    "Zephyr binder: LO-5343-T",
+    "Sable binder: LO-9909-N",
+    "Indigo binder: LO-8367-L"
+   ],
+   "clear": null,
+   "ptype": null,
+   "kind": null,
+   "lang": null,
+   "term": null
+  },
+  {
+   "id": "tc-C-1",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/38169\", \"product_code\": null, \"units\": 7, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":null,\"ref\":\"LO/38169\",\"units\":7}",
+   "correct": false,
+   "rows": [
+    "Indigo notebook: LO-3998-X",
+    "Quartz notebook: LO-5109-S",
+    "Vellum notebook: LO-2343-W"
+   ],
+   "clear": null,
+   "ptype": null,
+   "kind": null,
+   "lang": null,
+   "term": null
+  },
+  {
+   "id": "tc-C-2",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/62888\", \"product_code\": null, \"units\": 2, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":null,\"ref\":\"LO/62888\",\"units\":2}",
+   "correct": false,
+   "rows": [
+    "Indigo monitor stand: LO-2130-W",
+    "Sable monitor stand: LO-8145-S",
+    "Quartz monitor stand: LO-2643-A"
+   ],
+   "clear": null,
+   "ptype": null,
+   "kind": null,
+   "lang": null,
+   "term": null
+  }
+ ],
+ "retrieval_config": {
+  "retriever": "TA",
+  "k": 3,
+  "row": "product: sku",
+  "scope": "per-business catalog",
+  "index": "bm25-char3-unicode",
+  "k1": 1.5,
+  "b": 0.75,
+  "aliases_sha256": "sha256:4e626ca66a082efc39d907564b90a4b16d1e6ce0c255d9e55a7b0f2bfe6a6955"
+ },
+ "identity": {
+  "schema": "neuralsurgeon.intervention/v1",
+  "name": "ws3h-F",
+  "base": {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "weights_digest": "sha256:fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+   "tokenizer_digest": "sha256:c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "operations": [
+   {
+    "kind": "prompt",
+    "artifacts": {
+     "prompt_template": "sha256:7897e2f43932dfb06076f837845a271e69edc0dacddeccb1ebf647f417963e72"
+    },
+    "params": {
+     "shots": 4
+    }
+   },
+   {
+    "kind": "retrieval",
+    "artifacts": {
+     "store": "sha256:e2dbf82852ee24121b62b005cc5fe2107e9893b43dbfa2f298e5957abbeb8e7f",
+     "retrieval_config": "sha256:5c30fe7bfe11ed880711010ba506dc0874a6465a42081f90fee4f995bf869001"
+    },
+    "params": {
+     "k": 3
+    }
+   }
+  ],
+  "runtime": {
+   "library_versions": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+   },
+   "dtype": "bfloat16",
+   "device_class": "cpu-x86_64",
+   "chat_template_digest": "sha256:cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+   "generation": {
+    "max_new_tokens": 64,
+    "do_sample": false
+   }
+  },
+  "producer": "campaign4-ws2-runner",
+  "data_classes": [
+   "synthetic"
+  ],
+  "reversible": "detach",
+  "parent": null
+ },
+ "identity_digest": "sha256:198392cec45139ff7ea66dcab3c2bf79e19bb5d0da23d995525ef3495a84de7e",
+ "cost": {
+  "retrieval_s_per_query": 0.0008781616666687518,
+  "setup_s": 3.1007105709999223,
+  "rss_after_setup_mb": 1592.90234375,
+  "per_query_s": 6.920160800333343,
+  "gen_s": 62.281447203000084,
+  "output_tokens_per_query": 29.333333333333332,
+  "peak_rss_mb": 3295.6328125,
+  "weight_bytes": 988065664
+ }
+}

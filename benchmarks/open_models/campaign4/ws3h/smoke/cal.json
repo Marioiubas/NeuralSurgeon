@@ -1,0 +1,259 @@
+{
+ "arm": "cal",
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A16",
+ "producer": "campaign4-ws3h-runner",
+ "scheme": "bf16",
+ "retriever": "TA",
+ "shots": 0,
+ "source": {
+  "file": "ws3g/raw/TA.json",
+  "sha256": "sha256:50805556856b3b328021f60cea1909daaafd2ed3ec8edb8b686cf427008f61b9"
+ },
+ "items": [
+  {
+   "id": "g-ts-en_syn-A-0",
+   "business": "A",
+   "raw": "{\"order\": \"HO-71365\", \"sku\": \"HOS-1890\", \"quantity\": 3, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-71365\",\"quantity\":3,\"sku\":\"HOS-1890\"}",
+   "correct": false,
+   "rows": [
+    "Glacier compass: HOS-1144",
+    "Glacier hammock: HOS-2330",
+    "Glacier lantern: HOS-2693"
+   ],
+   "clear": null,
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "direction finder",
+   "code_min_prob": 0.0007026935927569866
+  },
+  {
+   "id": "g-ts-en_syn-A-1",
+   "business": "A",
+   "raw": "{\"order\": \"HO-96214\", \"sku\": \"HOS-9750\", \"quantity\": 6, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-96214\",\"quantity\":6,\"sku\":\"HOS-9750\"}",
+   "correct": true,
+   "rows": [
+    "Fjord lantern: HOS-9750",
+    "Lichen lantern: HOS-8591",
+    "Ember lantern: HOS-4470"
+   ],
+   "clear": null,
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "hurricane light",
+   "code_min_prob": 0.5751193165779114
+  },
+  {
+   "id": "g-ts-en_syn-A-2",
+   "business": "A",
+   "raw": "{\"order\": \"HO-78788\", \"sku\": \"HOS-1302\", \"quantity\": 7, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-78788\",\"quantity\":7,\"sku\":\"HOS-1302\"}",
+   "correct": true,
+   "rows": [
+    "Fjord hammock: HOS-1302",
+    "Fjord lantern: HOS-9750",
+    "Fjord backpack: HOS-1351"
+   ],
+   "clear": null,
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "rope bed",
+   "code_min_prob": 0.6238422989845276
+  },
+  {
+   "id": "g-tu-en_syn-A-0",
+   "business": "A",
+   "raw": "{\"order\": \"HO-05168\", \"sku\": \"HOS-1302\", \"quantity\": 3, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-05168\",\"quantity\":3,\"sku\":\"HOS-1302\"}",
+   "correct": false,
+   "rows": [
+    "Fjord hammock: HOS-1302",
+    "Fjord tent: HOS-5182",
+    "Fjord stove: HOS-5682"
+   ],
+   "clear": null,
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "bivouac",
+   "code_min_prob": 0.401833176612854
+  },
+  {
+   "id": "g-tu-en_syn-A-1",
+   "business": "A",
+   "raw": "{\"order\": \"HO-02274\", \"sku\": \"HOS-4147\", \"quantity\": 1, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-02274\",\"quantity\":1,\"sku\":\"HOS-4147\"}",
+   "correct": true,
+   "rows": [
+    "Polar lantern: HOS-4147",
+    "Polar hammock: HOS-6096",
+    "Lichen lantern: HOS-8591"
+   ],
+   "clear": null,
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "hurricane light",
+   "code_min_prob": 0.789836585521698
+  },
+  {
+   "id": "g-tu-en_syn-A-2",
+   "business": "A",
+   "raw": "{\"order\": \"HO-19762\", \"sku\": \"HOS-3447\", \"quantity\": 5, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-19762\",\"quantity\":5,\"sku\":\"HOS-3447\"}",
+   "correct": true,
+   "rows": [
+    "Basalt compass: HOS-3447",
+    "Polar compass: HOS-3711",
+    "Ember compass: HOS-4054"
+   ],
+   "clear": null,
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "navigation dial",
+   "code_min_prob": 0.6778808832168579
+  },
+  {
+   "id": "g-tc-en_syn-C-0",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/16355\", \"product_code\": \"LO-5417-S\", \"units\": 3, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-5417-S\",\"ref\":\"LO/16355\",\"units\":3}",
+   "correct": true,
+   "rows": [
+    "Vellum desk lamp: LO-5417-S",
+    "Vellum notebook: LO-2343-W",
+    "Vellum shredder: LO-6302-U"
+   ],
+   "clear": null,
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "reading light",
+   "code_min_prob": 0.6581171154975891
+  },
+  {
+   "id": "g-tc-en_syn-C-1",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/26458\", \"product_code\": \"LO-7392-Y\", \"units\": 6, \"intent\": \"repeat\"}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"LO-7392-Y\",\"ref\":\"LO/26458\",\"units\":6}",
+   "correct": true,
+   "rows": [
+    "Zephyr desk lamp: LO-7392-Y",
+    "Zephyr binder: LO-5343-T",
+    "Zephyr shredder: LO-7718-L"
+   ],
+   "clear": null,
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "task light",
+   "code_min_prob": 0.534105658531189
+  },
+  {
+   "id": "g-tc-en_syn-C-2",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/35273\", \"product_code\": \"LO-1001-H\", \"units\": 5, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1001-H\",\"ref\":\"LO/35273\",\"units\":5}",
+   "correct": true,
+   "rows": [
+    "Zephyr notebook: LO-1001-H",
+    "Quartz notebook: LO-5109-S",
+    "Sable notebook: LO-1103-J"
+   ],
+   "clear": null,
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "exercise book",
+   "code_min_prob": 0.6015642285346985
+  }
+ ],
+ "retrieval_config": {
+  "retriever": "TA",
+  "k": 3,
+  "row": "product: sku",
+  "scope": "per-business catalog",
+  "index": "bm25-char3-unicode",
+  "k1": 1.5,
+  "b": 0.75,
+  "aliases_sha256": "sha256:4e626ca66a082efc39d907564b90a4b16d1e6ce0c255d9e55a7b0f2bfe6a6955"
+ },
+ "identity": {
+  "schema": "neuralsurgeon.intervention/v1",
+  "name": "ws3h-cal",
+  "base": {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "weights_digest": "sha256:fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+   "tokenizer_digest": "sha256:c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "operations": [
+   {
+    "kind": "adapter",
+    "artifacts": {
+     "adapter_weights": "sha256:542a430cc8364bc6b274af9c04ba52a8104d323f11ddce04c63ece0a6a72ea56",
+     "adapter_config": "sha256:f9ae63ef37b4c79bd97e34a04be1972e8f7cd3251a71b0772b7ea783b427da7f"
+    },
+    "params": {
+     "r": 8,
+     "alpha": 16,
+     "seed": 0,
+     "train_data": "sha256:8640ec3870a179c118152e93050f20886f6d4214dc3a69492e01882a670ac93d"
+    }
+   },
+   {
+    "kind": "prompt",
+    "artifacts": {
+     "prompt_template": "sha256:5c0752ec7b1776a715d778f0f126efc361b870085cfe1771332aa071d6f92e29"
+    },
+    "params": {
+     "shots": 0
+    }
+   },
+   {
+    "kind": "retrieval",
+    "artifacts": {
+     "store": "sha256:e2dbf82852ee24121b62b005cc5fe2107e9893b43dbfa2f298e5957abbeb8e7f",
+     "retrieval_config": "sha256:5c30fe7bfe11ed880711010ba506dc0874a6465a42081f90fee4f995bf869001"
+    },
+    "params": {
+     "k": 3
+    }
+   }
+  ],
+  "runtime": {
+   "library_versions": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+   },
+   "dtype": "bfloat16",
+   "device_class": "cpu-x86_64",
+   "chat_template_digest": "sha256:cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+   "generation": {
+    "max_new_tokens": 64,
+    "do_sample": false
+   }
+  },
+  "producer": "campaign4-ws2-runner",
+  "data_classes": [
+   "synthetic"
+  ],
+  "reversible": "detach",
+  "parent": null
+ },
+ "identity_digest": "sha256:766ec7227b0a83d6ef7be4e095e772da48cba334cdce19f4fd6b7696190cc940",
+ "cost": {
+  "retrieval_s_per_query": 0.0008416468888867712,
+  "setup_s": 22.680055400000015,
+  "rss_after_setup_mb": 1591.9921875,
+  "scoring_s_per_query": 0.30966406244444517,
+  "peak_rss_mb": 3291.32421875,
+  "weight_bytes": 988065664
+ }
+}
