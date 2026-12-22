@@ -75,7 +75,8 @@ class Customer:
 
         tok = self.tokenizer
         prompts = [tok.apply_chat_template(c, tokenize=False, add_generation_prompt=True) for c in chats]
-        batch = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False)
+        # With the tokenizer's defaults, as on the model cards: EuroLLM gets its start token here.
+        batch = tok(prompts, return_tensors="pt", padding=True)
         ends = {tok.eos_token_id, tok.convert_tokens_to_ids("<|im_end|>")} - {None, tok.unk_token_id}
         config = GenerationConfig(
             do_sample=False, max_new_tokens=MAX_NEW_TOKENS, eos_token_id=sorted(ends), pad_token_id=tok.pad_token_id
