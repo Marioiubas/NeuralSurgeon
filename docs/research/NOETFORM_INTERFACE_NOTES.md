@@ -122,7 +122,7 @@ Proposals:
 - **Constellation:** hardware-aware placement, later.
 - No claims are made about memory pooling or heterogeneous acceleration.
 
-## Business Lab (proposed 2026-12-22)
+## Business Lab (interfaces proposed 2026-12-22, none built)
 
 Nothing here has been sent to or accepted by another project.
 

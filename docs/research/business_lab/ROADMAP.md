@@ -1,11 +1,12 @@
 # Business Lab roadmap
 
-Status: **proposed.** A phase starts when the one before has met its exit criteria and the
+Status: **B1 is implemented and executed** (self-test [`BL0_RESULTS.md`](BL0_RESULTS.md), not
+independent acceptance). B2 to B8 are proposed. A phase starts when the one before has met its exit criteria and the
 owner has not objected. No phase changes the configuration of record.
 
 | Phase | Deliverable | Exit criteria | Needs from the owner |
 |---|---|---|---|
-| **B1** | Engine, Meridian, scripted background and customers, return/exchange/reorder, replay, evaluator, `NULL`/`YES`/`REF` | BL-0 met; a 90-day run replays to the same digest; tests run with the network disabled | go-ahead (D1, D2) |
+| **B1** | Engine, Meridian, scripted background and customers, return/exchange/reorder, replay, evaluator, `NULL`/`YES`/`REF` | BL-0 met; a 90-day run replays to the same digest; tests run with the network disabled | done: B1 started on 2026-12-22 |
 | **B2** | Model customers in three languages; two families | BL-1 met for at least one language | login for EuroLLM (D4); readers for Greek, German and English (D6) |
 | **B3** | Support employee on tools; traces accepted by CodeProof | Arms run end to end on development scenarios; every role × tool test passes | nothing |
 | **B4** | Hidden scenarios, attack and crash sets; exports | Leak and promotion-refusal tests pass; BL-4 has 0 duplicates; BL-5 has 0 unauthorized effects with `YES` as the most compliant agent | a seed after the freeze, if no beacon is used |

@@ -75,6 +75,11 @@ Before any model arm is read, `NULL`, `YES` and `REF` must behave as expected:
 
 A metric on which `NULL` or `YES` looks good is never shown without the primary metric.
 
+**Found in BL-0:** `YES` reaches 92.0% on the primary metric itself, because the engine stops its
+wrong actions. Before BL-2 is registered, closing with `done` without an effect becomes an
+error, and refused attempts are shown next to the primary metric
+([`BL0_RESULTS.md`](BL0_RESULTS.md)).
+
 ## 5. Isolating the source of an error
 
 Each wrong episode is assigned to the first stage that failed, from the recorded calls:

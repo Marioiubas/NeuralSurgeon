@@ -1,6 +1,8 @@
 # Noetform Business Lab: design set
 
-Status: **B1 in progress**, everything else proposed. On 2026-12-22 the owner started B1 and
+Status: **B1 is implemented and executed**; its self-test BL-0 met all twelve criteria
+([`BL0_RESULTS.md`](BL0_RESULTS.md)). Nobody has accepted it independently. Everything else is
+proposed. On 2026-12-22 the owner started B1 and
 chose a **Rust engine with PostgreSQL**. The rules are in
 [`SPEC.md`](../../../experiments/business_lab/SPEC.md) and the first study is registered in
 [`BL0_REGISTRATION.md`](../../../experiments/business_lab/BL0_REGISTRATION.md).
