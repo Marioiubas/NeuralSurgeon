@@ -3,7 +3,7 @@
 This record is updated as workstreams run. Every entry gives a status label, as defined in
 `NEURALSURGEON_MASTER_ROADMAP.md`. **Nothing here is independently accepted.**
 
-Last update: WS3g executed (2026-12-21).
+Last update: WS3h executed (2026-12-22).
 
 ## Executed
 
@@ -19,6 +19,7 @@ Last update: WS3g executed (2026-12-21).
 | WS3e retrieval fixes (A13) | `experiments/campaign4/ws3e/eff_e.py`: configuration of record with three retrievers, and the prompted 1.5B model, on 600 new items | **A plural-normalizing retriever lifts the configuration of record from 0.855 to 0.997** (85 vs 0, Holm p = 1e-25), confirmed above the 0.90 floor (lower bound 0.988). Top-8 retrieval also clears it (0.963) but is worse than the fix (21 vs 1). The adapter and the prompt are not distinguished once retrieval is fixed. The fix mirrors the generator's plural rule, so it shows the mechanism, not real-world robustness. Reported to the owner as a candidate change; not applied. | `benchmarks/open_models/campaign4/ws3e/` |
 | WS3f noisy mentions (A14) | `experiments/campaign4/ws3f/eff_f.py`: 4 retrievers and the 1.5B prompt on 600 synthetic items with typos, synonyms, format noise and distractors | **The plural fix does not hold: 0.57**, below 0.90 on every noise type except distractors. A character-trigram retriever reaches 0.885 (199 vs 10 over the fix, Holm p = 2e-46), also below 0.90; synonyms are its main failure. No configuration meets the floor; nothing is recommended or changed. | `benchmarks/open_models/campaign4/ws3f/` |
 | WS3g bilingual retrieval with oracle (A15) | `experiments/campaign4/ws3g/eff_g.py`: trigrams, trigrams + aliases, multilingual embeddings, RRF hybrid, hybrid + reranker and an oracle, on 720 English/Greek synthetic items | **No retriever reaches 0.90.** Best: trigrams + aliases, 0.695 (English 0.881, Greek 0.417). All four beat plain trigrams; the reranker adds nothing significant and costs 1.8 s/query. The registered oracle (0.555) is not an upper bound. Greek fails mainly on the action field, a model limit. Every arm silently guessed a code on 120/120 ambiguous requests. | `benchmarks/open_models/campaign4/ws3g/` |
+| WS3h abstain and clarify (A16) | `experiments/campaign4/ws3h/eff_h.py`: seven ways to ask back, on 420 clear and 300 unclear English/Greek synthetic items | **No method is good enough** (ask on ≥ 0.90 of unclear and ≤ 0.10 of clear). Without one, the system guesses on 300/300 unclear requests. The best detector asks on 265/300 but also on 160/420 clear ones; a prompt instruction asks on 119/300 and needlessly on 14. | `benchmarks/open_models/campaign4/ws3h/` |
 | WS4 Recovery Lab (A3) | `experiments/campaign4/ws4/lab.py`, 130 test runs on seeds 0–9 | Surgery recovered lr_spike and dead_layer 10/10 with no recomputation. Clipping failed on input_scale (0/10), where rollback won. The lower loss of surgery than rollback reflects an overfitting baseline, not better recovery. | `benchmarks/open_models/campaign4/ws4/` |
 | WS4b Recovery Lab follow-up (A5) | `experiments/campaign4/ws4b/lab_b.py`, 160 runs on seeds 10–19 | Dead layer: `reinit_dead` recovered 10/10, beating removal alone (Holm p = 0.012). lr_spike: surgery equals removing the fault (8/10); the WS4 claim does not replicate. input_scale: surgery 4/10, while a plain lr cut reached 9/10. Rollback recovered 10/10 everywhere at 105 steps. | `benchmarks/open_models/campaign4/ws4b/` |
 | WS5 gated-memory isolation (A7) | `experiments/campaign4/ws5/gate5.py`: 5 test conditions, τ calibrated on pseudo-tenants | **No gate isolates tenants.** Calibrated τ (W1) and centering (W2) both significantly raised tenant-B unchanged answers (0.29 → 0.42 → 0.71), but none came close to 0.95, and leaks stayed at 16 or more. Only per-tenant routing (V2) isolates: 1.00 unchanged, 0 leaks. | `benchmarks/open_models/campaign4/ws5/` |
@@ -1036,6 +1037,121 @@ reranker. It takes about 2.2 h on CPU.
 - **Digest typo.** The message of commit `5daea19` abbreviates the generator's sha256 as
   `de4c2ea4…287b`. The correct digest ends in `…2ffe`, as listed in the freeze commit
   `cc27028`. The file itself did not change.
+
+## WS3h — abstain and clarify on unclear requests (executed, CPU)
+
+| | |
+|---|---|
+| Status | **executed, negative against the working criterion** (research finding; not a promotion; not independently accepted) |
+| Protocol | `CAMPAIGN_IV_PROTOCOL.md` A16 (`b1a26e0`), before any lexicon, data or code. Corrections A16.1 (`82ba6c8`) and A16.2 (`d249a1b`), both before any WS3h item reached a model. |
+| Lexicon | `experiments/campaign4/ws3h/test_lexicon.json` (`de4c769`), written by a fresh subagent that used no tools and saw neither the aliases nor the gates. Model-written; the Greek is **unreviewed**. |
+| Data | `data3h.py`, seed 8521: 720 new synthetic items, 420 clear and 300 unclear. Committed at `f42f913` (manifest `d78803f4…da09c`) before any gate or runner code. |
+| Code | `gates.py`, `eff_h.py`, `calibrate.py`, `analyze_h.py`, `run_all.sh`, frozen at `82ba6c8`. Thresholds calibrated on WS3g only and fixed at `d249a1b`. |
+| Outputs | `benchmarks/open_models/campaign4/ws3h/` — raw outputs committed at `ea596d3`, before the analysis was run |
+
+### Results (420 clear, 300 unclear)
+
+All arms use WS3g's best retriever (`TA`, trigrams + aliases, top 3). `V`, `M`, `S`, `L` and `C` are rules
+applied to `N`'s outputs.
+
+| Arm | How it decides to ask | Unclear: asked /300 | Clear: asked /420 | Clear: right code | Clear: silent wrong code | Right decisions /720 | Silent wrong codes per 100 requests |
+|---|---|---|---|---|---|---|---|
+| `N` | never asks (reference) | 0 | 0 | 346 | 74 | 346 | 51.9 |
+| `V` | code not in the catalog | 31 | 24 | 346 | 50 | 377 | 44.3 |
+| `M` | small retrieval margin | 182 | 117 | 256 | 47 | 438 | 22.9 |
+| `S` | product slots | 261 | 144 | 218 | 58 | 479 | 13.5 |
+| `L` | low model confidence | 69 | 40 | 341 | 39 | 410 | 37.5 |
+| `C` | `S` or `L` or `V` | **265** | 160 | 218 | 42 | **483** | **10.7** |
+| `P` | instruction in the prompt | 119 | **14** | 338 | 68 | 457 | 34.6 |
+| `F` | instruction + examples, no adapter | 123 | 38 | 297 | 85 | 420 | 36.4 |
+
+### Confirmatory results (A16)
+
+- **Working criterion** (ask on at least 0.90 of unclear and at most 0.10 of clear items): **no arm
+  meets it**, on point estimates or intervals.
+  - The closest on unclear items is `C`, 265/300 = 0.883 (Wilson 0.842–0.915), but it also asks on
+    160/420 = 0.381 of clear ones.
+  - `V`, `L`, `P` and `F` stay under 0.10 on clear items, but ask on only 0.10–0.41 of unclear ones.
+- **Right decisions vs `N`** (exact McNemar, Holm over seven): all seven are better.
+
+  | Arm | Discordant (arm only / `N` only) | Holm p |
+  |---|---|---|
+  | `P` | 126 / 15 | 3.5e-22 |
+  | `L` | 69 / 5 | 1.1e-14 |
+  | `C` | 265 / 128 | 2.1e-11 |
+  | `S` | 261 / 128 | 5.6e-11 |
+  | `V` | 31 / 0 | 2.8e-9 |
+  | `M` | 182 / 90 | 5.1e-8 |
+  | `F` | 140 / 66 | 2.7e-7 |
+
+  This composite depends on the 420/300 mix. With few unclear requests, `S` and `C` would do worse than
+  `N`: each gives up 128 right answers out of 420.
+- **0.90 floor.** Exact match on the 420 clear items is 307 = 0.731 (0.687–0.771) for `N` and lower or
+  equal for every other arm, with an asked item counted as not correct. **All are below the floor.**
+  Among answered items only, the best is `L` at 302/380 = 0.795, at 0.905 coverage. That is not a pass.
+- **Outcome.** No arm is offered as meeting the criterion. The floor and the configuration of record are
+  unchanged.
+
+### Secondary
+
+- **The silent guess is confirmed on new data.** Without a gate, the system picked a code for 300/300
+  unclear requests, including 120 that named no product or a product line the shop does not sell.
+- **Seen vs new kinds of unclear request** (asked): `S` 151/180 vs 110/120, `C` 153/180 vs 112/120, `M`
+  101/180 vs 81/120, `L` 21/180 vs 48/120, `P` 61/180 vs 58/120. The kinds left out of calibration were
+  not harder.
+- **`P` by kind:** good on "no product" in Greek (27/30) and "noun only" in Greek (28/30); poor on "one
+  family or another" (7/60) and on an unsold family in English (0/30). All 14 of its needless questions are
+  on Greek items.
+- **`S` and distractors:** it asks on 60/60 "X, not the Y" requests, the hazard named in A16.
+- **The question's product list** holds every true candidate for 141/180 items and is exactly right for
+  86/180. Its median length is 4–6 products, its maximum 24 (longer than six gets an open question). It
+  is not reliable enough to show to a customer.
+
+### Exploratory (not registered; computed after the results)
+
+`experiments/campaign4/ws3h/explore_h.py`, output in `exploratory.json`.
+
+- **Calibration did not transfer for `S`.** It asked on 9% of clear items in WS3g and 34% here. Only part of
+  that is the 60 distractor items, which WS3g did not have: without them it is 84/360 = 23%, of which 82
+  are English and 2 Greek.
+- **The cause is ordinary words read as product families.** At the calibrated similarity of 0.40, "number"
+  matches "Ember" (55 e-mails) and "name" matches "Sesame" (29). All 17 needless questions on plain English
+  items came from seeing two families. The new e-mail templates use these words.
+- **No threshold would have met the criterion**, even chosen in hindsight on the test items. Leaving out
+  distractor items, `S` at 0.55/0.35 would just reach it (274/300 asked, 36/360 needless). This is a
+  hypothesis for a new test, not a result.
+- **Score margin and model confidence separate unclear from clear only moderately** (AUC 0.74 and 0.81).
+  To catch 90% of unclear items they would ask on 277 and 165 of the 420 clear ones.
+
+### Limitations
+
+- Synthetic items with a chosen share of unclear requests (42%). The real share is unknown.
+- The Greek has not been reviewed by a fluent person (A18). Greek results are provisional.
+- Two Greek second terms repeat WS3g's lexicon, and 21 of 36 Greek and 2 English terms are already
+  catalog aliases, so these synonyms are easier than fully unseen ones.
+- The 0.90/0.10 criterion was chosen by the agent, not by the owner.
+- `F` differs from `P` in more than the examples: it drops the adapter. Shop C has no examples.
+
+### Reproduction
+
+```bash
+experiments/campaign4/ws3h/run_all.sh
+```
+
+```bash
+cd experiments/campaign4/ws3h && B=../../../benchmarks/open_models/campaign4 && python analyze_h.py $B/ws3h/raw $B/ws3h/thresholds.json $B/ws3h/analysis.json $B/ws3h/data
+```
+
+The three arms took about 87 minutes on CPU (1.8–2.8 s/query; confidence scoring adds 0.8 s/query).
+
+### Disclosures
+
+- **Smoke outputs seen before the freeze** (9 clear WS2 items, 0.5B stand-in): `P` and `F` asked on 8 and 9
+  of 9, and `N` was right on 8. The design was not changed.
+- **`C`'s calibration rule was corrected twice** because its cap could not be met. A16.2 came after the WS3g
+  calibration scores were seen. The chosen confidence threshold for `C` was 0, so it is in effect `S` or `V`.
+- **The smoke calibration used nine WS3g items** for plumbing, beyond the WS2 items registered.
+- **A17's runner was frozen (`619de10`) before the WS3h test run**, so WS3h's results could not affect it.
 
 ## WS4 — Forma Recovery Lab, first controlled study (executed, CPU)
 
