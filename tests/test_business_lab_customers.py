@@ -98,6 +98,19 @@ def test_own_streams_do_not_depend_on_the_batch():
     assert torch.allclose(counts, kept, atol=0.03)
 
 
+def test_the_models_own_sampling_values_do_not_count(monkeypatch):
+    pytest.importorskip("torch")
+    tf = pytest.importorskip("transformers")
+    model = pytest.importorskip("model")
+    size = {"hidden_size": 16, "intermediate_size": 16, "num_hidden_layers": 1, "num_attention_heads": 2}
+    tiny = tf.Qwen2ForCausalLM(tf.Qwen2Config(vocab_size=32, num_key_value_heads=2, **size))
+    tiny.generation_config = tf.GenerationConfig(repetition_penalty=1.1, top_k=20, do_sample=True)
+    monkeypatch.setattr(tf.AutoModelForCausalLM, "from_pretrained", lambda *a, **k: tiny)
+    monkeypatch.setattr(tf.AutoTokenizer, "from_pretrained", lambda *a, **k: type("T", (), {"pad_token_id": 0})())
+    got, _ = model.Customer("qwen").model._prepare_generation_config(tf.GenerationConfig(do_sample=False))
+    assert got.repetition_penalty in (None, 1.0) and got.temperature in (None, 1.0) and not got.do_sample
+
+
 def make_rows(n: int = 2) -> list[dict]:
     chat = [{"from": "customer", "text": "Hi,\nI want it back."}, {"from": "employee", "text": "Which?"}]
     return [

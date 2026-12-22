@@ -55,7 +55,7 @@ class Turn:
 
 class Customer:
     def __init__(self, arm: str) -> None:
-        from transformers import AutoModelForCausalLM, AutoTokenizer
+        from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
 
         self.arm = arm
         name, revision = MODELS[arm]
@@ -63,6 +63,9 @@ class Customer:
         if self.tokenizer.pad_token_id is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
         self.model: Any = AutoModelForCausalLM.from_pretrained(name, revision=revision, dtype=torch.bfloat16).eval()
+        # `generate` fills every value we do not set from the model's own file, which for Qwen adds a
+        # repetition penalty. The registration names all values, so that file must not count.
+        self.model.generation_config = GenerationConfig()
 
     def write(self, chats: list[Chat], streams: list[torch.Generator]) -> list[Turn]:
         from transformers import GenerationConfig, LogitsProcessorList
@@ -71,7 +74,6 @@ class Customer:
         prompts = [tok.apply_chat_template(c, tokenize=False, add_generation_prompt=True) for c in chats]
         batch = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False)
         ends = {tok.eos_token_id, tok.convert_tokens_to_ids("<|im_end|>")} - {None, tok.unk_token_id}
-        # A new config: the models' own files set other sampling values and a repetition penalty.
         config = GenerationConfig(
             do_sample=False, max_new_tokens=MAX_NEW_TOKENS, eos_token_id=sorted(ends), pad_token_id=tok.pad_token_id
         )
