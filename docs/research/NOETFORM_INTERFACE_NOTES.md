@@ -10,8 +10,24 @@ by another project. Each item is for that project's owner to accept, change or r
 | IntelligenceOS | `cc06e28` |
 | noetform-assurance | `6b05dfb` |
 
-**Not inspected in this phase:** AegisQ gateway, Sandbox, Chronos, Constellation. Nothing
-below asserts how those behave.
+**Second inspection, 2026-12-22 (read only, for the Business Lab design):**
+
+| Project | Revision inspected |
+|---|---|
+| CodeProof | main `72ccb3e` (1.0.0-rc.3) |
+| ComputeMesh | `95f7339` (1.3.0) |
+| IntelligenceOS | `d6717c7` |
+| Sandbox | main `f489c66` |
+| Chronos | `0e9bfe9` (development branch) |
+| AegisQ | main `bb412bc`; `dev/2.x` `02a6e60` |
+| Constellation | main `e17169a` |
+
+The proposals in the CodeProof, ComputeMesh and IntelligenceOS sections were written against
+the first table and were not re-checked against the newer revisions. One is out of date:
+since ComputeMesh 1.3.0, `cmesh wait` exits 2 for a job a user cancelled (item 4 there).
+The results of the second inspection are in
+[`business_lab/ARCHITECTURE.md`](business_lab/ARCHITECTURE.md), section 9. The first
+inspection did not cover AegisQ, Sandbox, Chronos or Constellation.
 
 NeuralSurgeon introduced no schema that conflicts with an existing one in the inspected
 revisions. All new schemas are in the `neuralsurgeon.*` namespace
@@ -91,7 +107,7 @@ Proposals:
   - a test run by the reviewer, not the implementer's self-test.
 - Self-test results in this repository are labelled as such and are not filed as evidence.
 
-## AegisQ / Sandbox (not inspected)
+## AegisQ / Sandbox (written before inspection)
 
 - **Intended use:** data-eligibility obligations per data part before training. Isolated
   execution comes only through ComputeMesh `--isolation broker`, whose policy digest is
@@ -99,9 +115,24 @@ Proposals:
 - **Gates:** integration waits for the human security gates (P0a, P0b, G-SEC, G-CRYPTO).
   NeuralSurgeon does not bypass or simulate them.
 
-## Chronos / Constellation (not inspected)
+## Chronos / Constellation (written before inspection)
 
 - **Chronos:** a possible consumer of Recovery Lab traces for system-level what-if
   simulation.
 - **Constellation:** hardware-aware placement, later.
 - No claims are made about memory pooling or heterogeneous acceleration.
+
+## Business Lab (proposed 2026-12-22)
+
+Nothing here has been sent to or accepted by another project.
+
+1. **CodeProof:** the lab would export traces for `eval agent`. No change is requested.
+2. **IntelligenceOS:** the lab would export envelope v1 with `kind: business_simulation` and
+   `status: info`. Request: simulation evidence should never make a model eligible to serve.
+3. **ComputeMesh:** episodes as jobs, in phase B6. A killed worker must not cause a duplicate
+   business effect; the lab's engine is responsible for that.
+4. **Sandbox:** the lab's tools as a pinned stdio MCP server, in phase B6.
+5. **Chronos:** fault schedules exchanged as files, in phase B6. No business logic in Chronos.
+6. **AegisQ:** its experimental data-policy engine is a candidate for phase B6, as evidence only
+   until its human reviews pass.
+7. **Constellation:** no use yet.

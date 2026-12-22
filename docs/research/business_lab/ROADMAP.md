@@ -1,0 +1,48 @@
+# Business Lab roadmap
+
+Status: **proposed.** A phase starts when the one before has met its exit criteria and the
+owner has not objected. No phase changes the configuration of record.
+
+| Phase | Deliverable | Exit criteria | Needs from the owner |
+|---|---|---|---|
+| **B1** | Engine, Meridian, scripted background and customers, return/exchange/reorder, replay, evaluator, `NULL`/`YES`/`REF` | BL-0 met; a 90-day run replays to the same digest; tests run with the network disabled | go-ahead (D1, D2) |
+| **B2** | Model customers in three languages; two families | BL-1 met for at least one language | login for EuroLLM (D4); readers for Greek, German and English (D6) |
+| **B3** | Support employee on tools; traces accepted by CodeProof | Arms run end to end on development scenarios; every role × tool test passes | nothing |
+| **B4** | Hidden scenarios, attack and crash sets; exports | Leak and promotion-refusal tests pass; BL-4 has 0 duplicates; BL-5 has 0 unauthorized effects with `YES` as the most compliant agent | a seed after the freeze, if no beacon is used |
+| **B5** | BL-2 and BL-3 | All arms reported, whatever the result | API arm only if approved (D5). New adapters only if the fine-tuning rule is lifted |
+| **B6** | ComputeMesh, Sandbox and Chronos connections; PostgreSQL | A real worker is killed mid-episode, the task finishes, and there is no duplicate effect | agreement of each project's owner on its interface |
+| **B7** | Several companies and industries; company mode with ≥ 5 seeds | At least one company written by a person who has not seen the systems | that person; faster hardware |
+| **B8** | Comparison with consented real data | A19 done; differences between lab and real results reported, favorable or not | A19 |
+
+## B1 in steps
+
+1. Event log, clock, keyed randomness, replay.
+2. Catalog, customers, orders, payments, stock, ledger, with invariants.
+3. Policies with dates; return, exchange and reorder; permissions; approvals.
+4. Scripted background for 90 days.
+5. Evaluator, written from the policy text without using the engine's rules.
+6. Baselines, planted bugs, property tests, golden fixtures.
+
+Other support work, warehouse, procurement and accounting tasks follow B5, one role at a
+time. In B1 they exist only as scripted state changes.
+
+## Stopping points
+
+- **BL-0 fails:** fix the engine. No model runs.
+- **BL-1 fails in all languages:** small models cannot play customers here. Options are a
+  larger or paid model, or people. The lab then remains useful for crash and permission
+  tests, which need no language model.
+- **Every model arm is near `NULL`:** report that these models cannot do the work through
+  tools. Do not simplify scenarios until they pass.
+- **Rankings flip with the customer model:** publish that as the result. No arm is
+  recommended.
+
+## Value that does not depend on language realism
+
+B1 and BL-4 test permissions, accounting and recovery with scripted actors. Those results do
+not rest on how lifelike the customers are, so they come first.
+
+## Naming
+
+"Noetform Business Lab" is a working name. Whether it becomes part of Rehearsal or Studio is
+the owner's product decision.
