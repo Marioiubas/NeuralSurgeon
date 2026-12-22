@@ -969,7 +969,10 @@ Generation time was 1.25–1.42 s/query in every arm, with peak memory of about 
 ### Exploratory (not registered; computed after the results)
 
 - **Greek fails mostly on the action field, not the product.** In every arm, about 121–124 of
-  the 240 Greek items had the wrong action label (e.g. "αλλάξω" not mapped to "exchange").
+  the 240 Greek items had the *right* action label, so about half were wrong. By verb under
+  `TA` (right / total): "ανταλλάξω" (exchange) 6/45, "επιστρέψω" (return) 11/40, "στείλω πίσω"
+  (return) 26/45, "ξαναπαραγγείλω" (reorder) 23/38, "αλλάξω" (exchange) 26/37, "παραγγείλω
+  ξανά" (reorder) 29/35.
   Order and quantity were right on 237–240. Under `TA` the Greek SKU field was right on
   199/240. **No retriever can fix this; it is a model limitation in Greek.**
 - **Why the oracle scores below `TA`.**
@@ -1026,6 +1029,13 @@ reranker. It takes about 2.2 h on CPU.
   continued and completed all arms. A repository hook required committing the five finished
   arms' raw outputs before the sixth ended (`ce990cb`); no analysis had been run then.
 - **Seen during the run.** Per-arm lines were read from the log. Nothing was changed.
+- **Correction (2026-12-22).** The first version of this section said that 121–124 Greek items
+  had the *wrong* action label and gave "αλλάξω" as the failing example. The count is of
+  *right* labels, and the example had not been checked: "αλλάξω" is mostly handled correctly.
+  The verbs that fail are "ανταλλάξω" and "επιστρέψω". The per-verb counts above replace it.
+- **Digest typo.** The message of commit `5daea19` abbreviates the generator's sha256 as
+  `de4c2ea4…287b`. The correct digest ends in `…2ffe`, as listed in the freeze commit
+  `cc27028`. The file itself did not change.
 
 ## WS4 — Forma Recovery Lab, first controlled study (executed, CPU)
 
