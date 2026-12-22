@@ -56,6 +56,7 @@ def test_good_customers_raise_no_hint():
         ("", "en", "empty"),
         ("How can I help you with it?", "en", "speaks_as_staff"),
         ("Customer: I want to return it.", "en", "prompt_words"),
+        ("Hi! " + script.EMPLOYEE["en"]["which"], "en", "copies_the_shop"),
     ],
 )
 def test_each_hint(text, lang, hint):
@@ -73,11 +74,15 @@ def test_repeats_and_cut_off_turns():
 
 def test_instructions_hold_facts_and_no_wording_in_the_other_language():
     for lang, name in script.LANGUAGES.items():
-        text = script.instructions(CARD | {"lang": lang})
-        assert f"only in {name}" in text and "2 of the 5" in text and "O-000024" in text
-    assert "O-0" not in script.instructions(CARD | {"order": None})
-    text = script.instructions(CARD | {"action": "exchange", "qty": 1, "bought_qty": 1, "new_product": "Lamp, blue"})
+        text = script.instructions(CARD | {"lang": lang}, [])
+        assert f"first message to the shop, in {name}" in text and "2 of the 5" in text and "O-000024" in text
+    assert "O-0" not in script.instructions(CARD | {"order": None}, [])
+    text = script.instructions(
+        CARD | {"action": "exchange", "qty": 1, "bought_qty": 1, "new_product": "Lamp, blue"}, []
+    )
     assert "exchange it, for this other product: Lamp, blue" in text
+    chat = [{"from": "customer", "text": "Hi"}, {"from": "employee", "text": "Which?"}]
+    assert "You: Hi\nShop: Which?\n\nWrite your answer" in script.instructions(CARD, chat)
     assert all(set(v) == set(script.EMPLOYEE["en"]) for v in script.EMPLOYEE.values())
 
 

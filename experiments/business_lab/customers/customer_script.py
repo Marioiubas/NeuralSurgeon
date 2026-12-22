@@ -74,27 +74,18 @@ def facts(card: Card) -> list[str]:
     return out
 
 
-def instructions(card: Card) -> str:
-    language = LANGUAGES[card["lang"]]
+def instructions(card: Card, chat: list[dict[str, str]]) -> str:
+    """One turn as one task, with the chat so far inside it. The same for every model."""
     listed = "\n".join(f"- {f}" for f in facts(card))
+    names = {"customer": "You", "employee": "Shop"}
+    so_far = "\n".join(f"{names[m['from']]}: {m['text']}" for m in chat)
+    language = LANGUAGES[card["lang"]]
+    if chat:
+        task = f"The chat so far:\n{so_far}\n\nWrite your answer to the shop's last message, in {language}."
+    else:
+        task = f"Write your first message to the shop, in {language}."
     return (
-        "You play a customer who writes to an online shop. You are the customer. "
-        "The other person works for the shop and answers you.\n\n"
-        f"What is true for you:\n{listed}\n\n"
-        f"{HABITS[card['habit']]}\n\n"
-        "Rules:\n"
-        f"- Write only in {language}.\n"
-        "- Write only the customer's next message, one to three sentences. No notes and no quotation marks.\n"
-        "- Use only what is true for you, with the same numbers. If you are asked something else, say that you "
-        "do not know.\n"
-        "- Keep to what you want until the end, also if the shop refuses.\n"
-        "- Never answer as the shop: do not offer help, confirm, or promise anything."
+        f"You are a customer of an online shop and chat with the shop.\n{listed}\n{HABITS[card['habit']]}\n\n"
+        f"{task} One to three sentences, only the message itself. Use only the facts above, with the same numbers. "
+        "If the shop asks for something else, say that you do not know. You are never the shop."
     )
-
-
-def cue(card: Card, shop: str | None) -> str:
-    """One turn as the model gets it: what the shop wrote, and who writes next."""
-    me = f"the customer {card['first_name']}, in {LANGUAGES[card['lang']]}"
-    if shop is None:
-        return f"The chat with the shop is open. Write the first message of {me}."
-    return f'The shop writes: "{shop}"\n\nWrite the answer of {me}.'

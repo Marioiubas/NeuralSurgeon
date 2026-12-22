@@ -6,6 +6,8 @@ import re
 import unicodedata
 from typing import Any
 
+import customer_script
+
 WORDS = {
     "en": "the and is it to my i you want would like for of not have that this was with can please a an me in ordered "
     "order thanks thank hello hi yes no do don't one because back number",
@@ -56,6 +58,7 @@ PROMPT = [
     "next message",
 ]
 ORDER = re.compile(r"\b[OО0Ο]-(\d+)\b")  # also a Greek or Cyrillic O
+SHOP = {re.sub(r"\W+", " ", s.lower()).strip() for said in customer_script.EMPLOYEE.values() for s in said.values()}
 UNKNOWN_NUMBER = 1000  # from here on, a number without "O-" is read as an order number
 
 
@@ -120,6 +123,7 @@ def check(card: dict[str, Any], turns: list[dict[str, Any]]) -> dict[str, list[i
         plain = re.sub(r"\W+", " ", low).strip()
         hit("repeated", plain and plain in seen)
         seen.add(plain)
+        hit("copies_the_shop", any(s in plain for s in SHOP))
         hit("speaks_as_staff", any(p in low for p in STAFF[card["lang"]]))
         hit("prompt_words", any(p in low for p in PROMPT))
     return out
