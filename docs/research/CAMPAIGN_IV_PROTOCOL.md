@@ -1500,3 +1500,117 @@ models. It never reads WS3g data. Seen output will be disclosed.
 
 **Cost estimate.** 4,320 generations at about 1.2–1.6 s each, so roughly 90–115 minutes, plus
 about 10 minutes of reranking on CPU.
+
+### A16 — 2026-12-22: WS3h — abstain and clarify on unclear requests (registered before any WS3h lexicon, data, code or output)
+
+**Why.** In WS3g (A15) every arm committed to a catalog code on 120/120 ambiguous requests. The
+owner asked for a way to say that a request is unclear and ask back.
+
+**Unchanged.** The 0.90 accuracy floor, the configuration of record, and no fine-tuning. Fitting a
+gate's one or two thresholds is calibration, not model training.
+
+**Seen before registration.** WS3g data and outputs, including the `TA` score margin by item type
+(clear, correct items: 10th percentile 0.098; ambiguous kinds: median 0.06–0.10). WS3g is the
+calibration set. It is not used for any claim here.
+
+**Base system for every arm.** WS3g's best retriever `TA` (top 3) and the configuration of record,
+unless stated. A *clarification* replaces the product code with "unclear" and asks a question.
+
+| Arm | Rule for asking instead of answering |
+|---|---|
+| `N` | none (reference) |
+| `V` | the emitted code is not in that shop's catalog |
+| `M` | margin: (s1 − s2)/s1 of the `TA` scores is below τ |
+| `S` | slots: the e-mail does not name exactly one product family and one product noun |
+| `L` | model confidence: the lowest token probability inside the emitted code is below τ |
+| `C` | `S` or `L` or `V` |
+| `P` | prompt: the system prompt also says to use null for the code when the request does not identify exactly one product |
+| `F` | prompt with examples: base 1.5B (no adapter), bf16, `P`'s instruction, WS3's 2 examples plus 2 unclear ones with null (one noun-only, one two-family), built from the same shop's training rows. Shop C has no training rows, so no examples, as in WS3 |
+
+**`S`, precisely.** Similarity of two strings is the Dice coefficient of their WS3g Unicode
+trigram sets. Family similarity is the best over the e-mail's words; a word that starts with a
+family name and is longer counts as a match of 1. Noun similarity is the best over the noun and
+its aliases and all windows of 1–4 words. Ask if: the best family is below τf; or the
+second-best family is at least τf; or the best noun is below τn; or two nouns tie for best.
+
+**Calibration (fixed now), on WS3g only** (600 clear, 120 ambiguous): choose the threshold(s) that
+ask on the most ambiguous items while asking on at most 10% of clear items (5% each for `S` and
+`L` inside `C`). Ties: fewer clear items asked, then the lower threshold. Grids: τ for `M`
+0–0.400 by 0.005; `S` 0.30–0.90 by 0.05 for each; `L` 0–1 by 0.01. Thresholds are committed
+before the test run.
+
+**Test data (fixed now).** `experiments/campaign4/ws3h/data3h.py`, seed 8521: 720 new synthetic
+items, spread evenly over the three splits.
+- **Clear (420):** `en_plain` 60, `en_syn` 120, `en_noise` 60, `distractor` 60 ("X, not the Y"),
+  `el` 120.
+- **Unclear (300):** five kinds × 60, half English and half Greek. Seen kinds: `noun_only`,
+  `family_only`, `two_family`. **Kinds not used in calibration:** `no_product` ("the thing I bought
+  last month") and `unknown_family` (a real noun with a family no shop sells).
+
+A third fresh subagent, told to use no tools, writes a new lexicon: English synonyms outside the
+WS3f and WS3g lists, Greek terms, English and Greek templates, vague phrases, unsold family names
+and the wording of the question. It is not shown the aliases or the gates.
+
+`distractor` is a known hazard for `S`, which sees two families. It is included for that reason and
+no negation rule is added.
+
+**Outcomes, on the product code only** (action and quantity do not affect whether to ask):
+- clear item: right code / **silent wrong code** / asked needlessly;
+- unclear item: asked / **silent guess**.
+An output counts as asking if the code is null, missing, empty, "unclear", "unknown" or "n/a", or
+there is no JSON. Any other string is a commitment, even if it is not a real code.
+
+**Primary.**
+- *Right decision* = right code on a clear item, or asking on an unclear one. Each of the seven
+  arms vs `N`: exact McNemar on 720 items, Holm over seven. This composite depends on the 420/300
+  mix, so its parts are always reported next to it.
+- *Working criterion* for a usable gate: asks on ≥ 0.90 of unclear items **and** on ≤ 0.10 of
+  clear items. "Met (confirmed)" needs both Wilson 95% bounds on the right side; "met on the
+  point estimates" needs both estimates. This is a research criterion chosen by the agent, not an
+  owner requirement.
+
+**The 0.90 floor is not redefined.** Exact-match accuracy on the 420 clear items is reported with an
+asked item counted as not correct. Accuracy among answered items is reported beside its coverage
+and is never presented as meeting the floor.
+
+**Secondary.** Results by kind, language, and seen vs unseen kind; silent wrong codes per 100
+requests; and the clarifying question's candidate list. That list is built from `S`'s slots for
+every arm (families at or above τf, or all; nouns at or above τn, or all). It is scored on the
+three seen kinds: does it hold every true candidate, and how long is it?
+
+**Outcome rule.** Gates meeting the criterion are reported to the owner as options. The agent changes
+no configuration.
+
+**Smoke.** The first 9 WS2 test items with the 0.5B stand-in. It never reads WS3h data.
+**Cost.** Three generation passes (`N`; `P`; `F`) and one scoring pass: about 80 minutes.
+
+### A17 — 2026-12-22: WS3i — a cleaner oracle for WS3g (registered before any WS3i code or output)
+
+**Why.** WS3g's oracle `O` scored below `TA`, so it was not a ceiling and could not separate model
+errors from retrieval errors. The explanation given (harder distractors) was exploratory.
+
+**Data.** WS3g's 600 unambiguous items, **already seen**, so that arms pair item by item with WS3g's
+stored `TA` and `O`. This is a diagnosis of a known result, not a fresh-item test, and nothing is
+tuned.
+
+**Arms** (configuration of record; only the prompt's rows differ):
+
+| Arm | Rows in the prompt |
+|---|---|
+| `OG` | the gold row alone |
+| `OA` | `TA`'s own top 3; if the gold row is missing it replaces the third |
+| `OS` | the same rows as `OA`, in an order shuffled by a seed from the item id |
+
+**Primary.**
+- **Ceilings:** exact-match accuracy of `OG` and `OA` with A12's three-tier wording against 0.90.
+  `OG` is the most any retriever could give this model on these items under this prompt.
+- **Mechanism, on the product code:** `OG` vs `OA` (cost of any rivals), `OA` vs `OS` (cost of losing
+  the order), `OS` vs `O` (`TA`'s rivals vs the hybrid's, both in random order). Exact McNemar, Holm
+  over three. WS3g's explanation predicts `OS` better than `O`; if `OA` beats `OS` and `OS` does not
+  beat `O`, the explanation was wrong and will be corrected.
+
+**Secondary.** A decomposition of `TA`'s errors: retrieval (right under `OA`), choosing among rivals
+(wrong under `OA`, right under `OG`), and extraction (wrong under `OG`), by type and by field.
+
+**Outcome rule.** Descriptive. No configuration changes and no fine-tuning.
+**Smoke.** As in A16. **Cost.** 1,800 generations, about 45 minutes, after WS3h finishes.
