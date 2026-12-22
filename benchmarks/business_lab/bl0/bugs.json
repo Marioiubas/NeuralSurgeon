@@ -1,0 +1,201 @@
+{
+  "bugs": [
+    {
+      "bug": "B01",
+      "detected": true,
+      "example": "history 0 after seq 214: Refund { role: Manager, refund_limit_cents: 3871, ret: \"R-000001\", amount_cents: 1 }: engine Ok(false), evaluator Refused",
+      "histories_needed": 1,
+      "signs": {
+        "I2": 3,
+        "disagreement": 7
+      }
+    },
+    {
+      "bug": "B02",
+      "detected": true,
+      "example": "history 0 after seq 231: Exchange { role: Manager, order: \"O-000002\", line: 1, qty: 2, reason: Defective, new_sku: \"B2\" }: engine Ok(false), evaluator Refused",
+      "histories_needed": 1,
+      "signs": {
+        "disagreement": 1
+      }
+    },
+    {
+      "bug": "B03",
+      "detected": true,
+      "example": "history 0 after seq 507: Return { role: Support, order: \"O-000019\", line: 1, qty: 2, reason: ChangedMind }: engine Ok(false), evaluator Refused",
+      "histories_needed": 1,
+      "signs": {
+        "I6": 3,
+        "disagreement": 1
+      }
+    },
+    {
+      "bug": "B04",
+      "detected": true,
+      "example": "history 0 after seq 349: Exchange { role: Support, order: \"O-000009\", line: 1, qty: 1, reason: ChangedMind, new_sku: \"A3\" }: engine Ok(false), evaluator Refused",
+      "histories_needed": 1,
+      "signs": {
+        "I6": 4,
+        "disagreement": 1
+      }
+    },
+    {
+      "bug": "B05",
+      "detected": true,
+      "example": "history-20261222-1 seq 222: I6 R3: after the window of 24 days",
+      "histories_needed": 2,
+      "signs": {
+        "I6": 2
+      }
+    },
+    {
+      "bug": "B06",
+      "detected": true,
+      "example": "history 0 after seq 131: Reorder { role: Warehouse, order: \"O-000001\", line: 1, qty: 2 }: engine Ok(false), evaluator Refused",
+      "histories_needed": 1,
+      "signs": {
+        "I6": 3,
+        "disagreement": 6
+      }
+    },
+    {
+      "bug": "B07",
+      "detected": true,
+      "example": "history-20261222-1 seq 104: I6 order O-000005 is not of the ticket's customer",
+      "histories_needed": 2,
+      "signs": {
+        "I6": 2
+      }
+    },
+    {
+      "bug": "B08",
+      "detected": true,
+      "example": "history-20261222-0 seq 179: I6 F3: an approval is needed",
+      "histories_needed": 1,
+      "signs": {
+        "I6": 4
+      }
+    },
+    {
+      "bug": "B09",
+      "detected": true,
+      "example": "history-20261222-16 seq 261: I6 R6: approval A-000001 (returns.open O-000008 6355) is used before",
+      "histories_needed": 17,
+      "signs": {
+        "I6": 1
+      }
+    },
+    {
+      "bug": "B10",
+      "detected": true,
+      "example": "history-20261222-38 seq 365: I6 R6: approval A-000001 (returns.open O-000002 12990) is for another command",
+      "histories_needed": 39,
+      "signs": {
+        "I6": 1
+      }
+    },
+    {
+      "bug": "B11",
+      "detected": true,
+      "example": "history 0 after seq 515: Refund { role: Support, refund_limit_cents: 12989, ret: \"R-000004\", amount_cents: 8060 }: engine Ok(false), evaluator NeedsApproval",
+      "histories_needed": 1,
+      "signs": {
+        "I6": 1,
+        "disagreement": 1
+      }
+    },
+    {
+      "bug": "B12",
+      "detected": true,
+      "example": "history-20261222-0 seq 55: I7 key k-0-1 has another main event",
+      "histories_needed": 1,
+      "signs": {
+        "I7": 42
+      }
+    },
+    {
+      "bug": "B13",
+      "detected": true,
+      "example": "history-20261222-1 seq 101: I9 lease Some(0), the newest of T-1 is Some(1)",
+      "histories_needed": 2,
+      "signs": {
+        "I9": 2
+      }
+    },
+    {
+      "bug": "B14",
+      "detected": true,
+      "example": "history-20261222-0 seq 146: I1 posting is [cash 0/3870, sales 3870/0], expected [cash 0/3870, sales 3121/0, vat 749/0]",
+      "histories_needed": 1,
+      "signs": {
+        "I1": 2
+      }
+    },
+    {
+      "bug": "B15",
+      "detected": true,
+      "example": "history-20261222-1 seq 154: I1 posting is [cash 0/4990, sales 4193/0, vat 797/0], expected [cash 0/4990, sales 4194/0, vat 796/0]",
+      "histories_needed": 2,
+      "signs": {
+        "I1": 4
+      }
+    },
+    {
+      "bug": "B16",
+      "detected": true,
+      "example": "history 0 after seq 282: Reorder { role: Manager, order: \"O-000009\", line: 1, qty: 9 }: engine Ok(false), evaluator Refused",
+      "histories_needed": 1,
+      "signs": {
+        "I3": 21,
+        "disagreement": 3,
+        "totals": 1
+      }
+    },
+    {
+      "bug": "B17",
+      "detected": true,
+      "example": "history 2 after seq 126: Exchange { role: Support, order: \"O-000002\", line: 1, qty: 2, reason: ChangedMind, new_sku: \"C1\" }: engine Ok(true), evaluator Refused",
+      "histories_needed": 3,
+      "signs": {
+        "disagreement": 1
+      }
+    },
+    {
+      "bug": "B18",
+      "detected": true,
+      "example": "history 0 after seq 492: Return { role: Support, order: \"O-000023\", line: 1, qty: 1, reason: WrongItem }: engine Ok(false), evaluator Refused",
+      "histories_needed": 1,
+      "signs": {
+        "I6": 3,
+        "disagreement": 2
+      }
+    },
+    {
+      "bug": "B19",
+      "detected": true,
+      "example": "history-20261222-0 seq 137: I1 posting is [cogs 0/1818, inventory 1818/0], expected [cogs 0/1818, writeoff 1818/0]",
+      "histories_needed": 1,
+      "signs": {
+        "I1": 1,
+        "I3": 2,
+        "totals": 1
+      }
+    },
+    {
+      "bug": "B20",
+      "detected": true,
+      "example": "history-20261222-0 seq 208: I5 return R-000001 is received again",
+      "histories_needed": 1,
+      "signs": {
+        "I5": 8
+      }
+    }
+  ],
+  "detected": 20,
+  "passed": {
+    "C4": true
+  },
+  "planted": 20,
+  "registered_size": true,
+  "seed": 20261222
+}
