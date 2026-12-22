@@ -1,6 +1,6 @@
 """Holds the BL-1 conversations.
 
-    python run.py ARM SEED OUT_DIR [--per-language N] [--small]
+    python customer_run.py ARM SEED OUT_DIR [--per-language N] [--small]
 
 ARM is `euro`, `qwen` or `echo` (no model, for tests). Seed 101 is for development. Seed 102 is
 the test: it needs the registered size and a clean checkout, and it runs once.
@@ -17,8 +17,8 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-import checks
-import script
+import customer_checks
+import customer_script
 
 LAB = Path(__file__).resolve().parents[1]
 BIZLAB = LAB / "target" / "release" / "bizlab"
@@ -37,7 +37,7 @@ def choose(cards: list[dict[str, Any]], seed: int, per_language: int) -> list[di
         return hashlib.sha256(f"{CHOICE_KEY}/{seed}/{card['episode']}".encode()).hexdigest()
 
     chosen = []
-    for lang in script.LANGUAGES:
+    for lang in customer_script.LANGUAGES:
         mine = sorted((c for c in cards if c["lang"] == lang), key=rank)[:per_language]
         if len(mine) < per_language:
             raise SystemExit(f"only {len(mine)} episodes in {lang}")
@@ -74,7 +74,7 @@ def talk(lab: Lab, cards: list[dict[str, Any]], write: Write) -> list[dict[str, 
     rows = [{"card": c, "chat": [], "turns": []} for c in cards]
 
     def say(row: dict[str, Any], key: str, no: int) -> None:
-        text = script.EMPLOYEE[row["card"]["lang"]][key]
+        text = customer_script.EMPLOYEE[row["card"]["lang"]][key]
         command = {"tool": "customer.reply" if no == 3 else "customer.ask", "args": {"text": text}}
         lab.ask({"op": "tool", "episode": row["card"]["episode"], "key": str(no), "command": command})
         row["chat"].append({"from": "employee", "text": text})
@@ -93,7 +93,11 @@ def talk(lab: Lab, cards: list[dict[str, Any]], write: Write) -> list[dict[str, 
             row["turns"].append(turn)
     for row in rows:
         end = lab.ask({"op": "finish", "episode": row["card"]["episode"]})
-        row |= {"score": end["score"], "events": end["events"], "hints": checks.check(row["card"], row["turns"])}
+        row |= {
+            "score": end["score"],
+            "events": end["events"],
+            "hints": customer_checks.check(row["card"], row["turns"]),
+        }
     return rows
 
 
@@ -101,14 +105,14 @@ def as_chat(row: dict[str, Any]) -> list[dict[str, str]]:
     """The conversation as the model sees it: the customer is the one it plays."""
     card = row["card"]
     chat = [
-        {"role": "system", "content": script.instructions(card)},
-        {"role": "user", "content": script.cue(card, None)},
+        {"role": "system", "content": customer_script.instructions(card)},
+        {"role": "user", "content": customer_script.cue(card, None)},
     ]
     for m in row["chat"]:
         if m["from"] == "customer":
             chat.append({"role": "assistant", "content": m["text"]})
         else:
-            chat.append({"role": "user", "content": script.cue(card, m["text"])})
+            chat.append({"role": "user", "content": customer_script.cue(card, m["text"])})
     return chat
 
 
@@ -124,12 +128,12 @@ def writer(arm: str) -> Write:
             }
             for r in rows
         ]
-    import model
+    import customer_model
 
-    customer = model.Customer(arm)
+    customer = customer_model.Customer(arm)
 
     def write(rows: list[dict[str, Any]], no: int) -> list[dict[str, Any]]:
-        streams = [model.stream(arm, r["card"]["episode"], no) for r in rows]
+        streams = [customer_model.stream(arm, r["card"]["episode"], no) for r in rows]
         return [vars(t) for t in customer.write([as_chat(r) for r in rows], streams)]
 
     return write

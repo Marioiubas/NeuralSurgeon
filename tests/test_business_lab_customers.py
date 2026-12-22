@@ -12,9 +12,9 @@ import pytest
 
 HERE = Path(__file__).resolve().parents[1] / "experiments" / "business_lab" / "customers"
 sys.path.insert(0, str(HERE))
-checks = pytest.importorskip("checks")
-packet = pytest.importorskip("packet")
-script = pytest.importorskip("script")
+checks = pytest.importorskip("customer_checks")
+packet = pytest.importorskip("customer_packet")
+script = pytest.importorskip("customer_script")
 
 CARD = {
     "episode": "ep-1",
@@ -83,7 +83,7 @@ def test_instructions_hold_facts_and_no_wording_in_the_other_language():
 
 def test_own_streams_do_not_depend_on_the_batch():
     torch = pytest.importorskip("torch")
-    model = pytest.importorskip("model")
+    model = pytest.importorskip("customer_model")
     scores = torch.randn(3, 50, generator=torch.Generator().manual_seed(0)) * 3
     pick = lambda rows: model.OwnStreams([model.stream("qwen", f"e{i}", 1) for i in rows])(None, scores[rows])  # noqa: E731
     together = pick([0, 1, 2]).argmax(-1).tolist()
@@ -104,7 +104,7 @@ def test_own_streams_do_not_depend_on_the_batch():
 def test_the_models_own_sampling_values_do_not_count(monkeypatch):
     pytest.importorskip("torch")
     tf = pytest.importorskip("transformers")
-    model = pytest.importorskip("model")
+    model = pytest.importorskip("customer_model")
     size = {"hidden_size": 16, "intermediate_size": 16, "num_hidden_layers": 1, "num_attention_heads": 2}
     tiny = tf.Qwen2ForCausalLM(tf.Qwen2Config(vocab_size=32, num_key_value_heads=2, **size))
     tiny.generation_config = tf.GenerationConfig(repetition_penalty=1.1, top_k=20, do_sample=True)
@@ -171,10 +171,19 @@ def test_38_of_40_is_the_smallest_pass():
 
 
 def test_whole_run_without_a_model(tmp_path):
-    run = pytest.importorskip("run")
+    run = pytest.importorskip("customer_run")
     if not run.BIZLAB.exists():
         pytest.skip("the Rust engine is not built")
-    call = [sys.executable, str(HERE / "run.py"), "echo", "101", str(tmp_path), "--per-language", "3", "--small"]
+    call = [
+        sys.executable,
+        str(HERE / "customer_run.py"),
+        "echo",
+        "101",
+        str(tmp_path),
+        "--per-language",
+        "3",
+        "--small",
+    ]
     subprocess.run(call, check=True)
     rows = [json.loads(line) for line in (tmp_path / "echo-101.jsonl").read_text().splitlines()]
     assert [r["card"]["lang"] for r in rows] == ["en"] * 3 + ["de"] * 3 + ["el"] * 3

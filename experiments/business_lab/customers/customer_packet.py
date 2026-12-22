@@ -1,7 +1,7 @@
 """Sheets for the people who judge the BL-1 conversations.
 
-    python packet.py build OUT_DIR ARM.jsonl [ARM.jsonl ...]   # review_en.csv, review_de.csv, review_el.csv, key.json
-    python packet.py check OUT_DIR FILLED.csv [FILLED.csv ...]  # verdict of one language
+    python customer_packet.py build OUT_DIR ARM.jsonl [ARM.jsonl ...]    # review_{en,de,el}.csv and key.json
+    python customer_packet.py check OUT_DIR FILLED.csv [FILLED.csv ...]  # verdict of one language
 
 The answers must come from people who read the language well. This script never writes an answer.
 `key.json` says which model wrote what. Do not send it to a reader.
@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-import script
+import customer_script
 
 BAR = 0.95
 TEST_SEED = 102
@@ -41,7 +41,7 @@ def build(out: Path, files: list[Path]) -> None:
     rows = [json.loads(line) for f in files for line in f.read_text().splitlines()]
     key: dict[str, dict[str, Any]] = {}
     out.mkdir(parents=True, exist_ok=True)
-    for lang, language in script.LANGUAGES.items():
+    for lang, language in customer_script.LANGUAGES.items():
 
         def rank(r: dict[str, Any]) -> str:
             return hashlib.sha256(f"bl1/packet/{r['arm']}/{r['card']['episode']}".encode()).hexdigest()
@@ -57,7 +57,7 @@ def build(out: Path, files: list[Path]) -> None:
                 w.writerow([name, text.format(language=language), "(answer in the next column)"] + [""] * 4)
             for i, r in enumerate(mine, 1):
                 name = f"{lang}-{i:03}"
-                told = "\n".join(script.facts(r["card"]))
+                told = "\n".join(customer_script.facts(r["card"]))
                 talk = "\n\n".join(f"{m['from'].upper()}: {m['text']}" for m in r["chat"])
                 w.writerow([name, told, talk] + [""] * 4)
                 key[name] = {
@@ -68,7 +68,7 @@ def build(out: Path, files: list[Path]) -> None:
                 }
     with (out / "key.json").open("x") as f:
         f.write(json.dumps(key, indent=1, sort_keys=True) + "\n")
-    print({lang: sum(k.startswith(lang) for k in key) for lang in script.LANGUAGES})
+    print({lang: sum(k.startswith(lang) for k in key) for lang in customer_script.LANGUAGES})
 
 
 def digest(text: str) -> str:
@@ -86,7 +86,7 @@ def read(path: Path, key: dict[str, Any]) -> tuple[str, dict[str, dict[str, str]
     """The language, the answers and what is missing."""
     with path.open(newline="", encoding="utf-8-sig") as f:
         got = {r["id"]: {k: (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(f)}
-    langs = {i.split("-")[0] for i in got} & set(script.LANGUAGES)
+    langs = {i.split("-")[0] for i in got} & set(customer_script.LANGUAGES)
     if len(langs) != 1:
         return "", {}, [f"{path.name}: expected the rows of one language"]
     lang = langs.pop()
