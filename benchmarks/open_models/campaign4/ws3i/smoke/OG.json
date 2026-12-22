@@ -1,0 +1,225 @@
+{
+ "arm": "OG",
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A17",
+ "producer": "campaign4-ws3i-runner",
+ "scheme": "bf16",
+ "shots": 0,
+ "items": [
+  {
+   "id": "g-ts-en_syn-A-0",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-71365\", \"sku\": \"HOS-1144\", \"quantity\": 3, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-71365\",\"quantity\":3,\"sku\":\"HOS-1144\"}",
+   "correct": true,
+   "rows": [
+    "Glacier compass: HOS-1144"
+   ],
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "direction finder"
+  },
+  {
+   "id": "g-ts-en_syn-A-1",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-96214\", \"sku\": \"HOS-9750\", \"quantity\": 6, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-96214\",\"quantity\":6,\"sku\":\"HOS-9750\"}",
+   "correct": false,
+   "rows": [
+    "Fjord lantern: HOS-9750"
+   ],
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "hurricane light"
+  },
+  {
+   "id": "g-ts-en_syn-A-2",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-78788\", \"sku\": \"HOS-1302\", \"quantity\": 7, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-78788\",\"quantity\":7,\"sku\":\"HOS-1302\"}",
+   "correct": true,
+   "rows": [
+    "Fjord hammock: HOS-1302"
+   ],
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "rope bed"
+  },
+  {
+   "id": "g-tu-en_syn-A-0",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-05168\", \"sku\": \"HOS-5182\", \"quantity\": 3, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-05168\",\"quantity\":3,\"sku\":\"HOS-5182\"}",
+   "correct": true,
+   "rows": [
+    "Fjord tent: HOS-5182"
+   ],
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "bivouac"
+  },
+  {
+   "id": "g-tu-en_syn-A-1",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-02274\", \"sku\": \"HOS-4147\", \"quantity\": 1, \"action\": \"reorder\"}",
+   "output": "{\"action\":\"reorder\",\"order\":\"HO-02274\",\"quantity\":1,\"sku\":\"HOS-4147\"}",
+   "correct": false,
+   "rows": [
+    "Polar lantern: HOS-4147"
+   ],
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "hurricane light"
+  },
+  {
+   "id": "g-tu-en_syn-A-2",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-19762\", \"sku\": \"HOS-3447\", \"quantity\": 5, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-19762\",\"quantity\":5,\"sku\":\"HOS-3447\"}",
+   "correct": true,
+   "rows": [
+    "Basalt compass: HOS-3447"
+   ],
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "navigation dial"
+  },
+  {
+   "id": "g-tc-en_syn-C-0",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/16355\", \"product_code\": \"LO-5417-S\", \"units\": 3, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-5417-S\",\"ref\":\"LO/16355\",\"units\":3}",
+   "correct": true,
+   "rows": [
+    "Vellum desk lamp: LO-5417-S"
+   ],
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "reading light"
+  },
+  {
+   "id": "g-tc-en_syn-C-1",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\n  \"ref\": \"LO/26458\",\n  \"product_code\": \"Zephyr desk lamp\",\n  \"units\": 6,\n  \"intent\": \"repeat\"\n}",
+   "output": "{\"intent\":\"repeat\",\"product_code\":\"Zephyr desk lamp\",\"ref\":\"LO/26458\",\"units\":6}",
+   "correct": false,
+   "rows": [
+    "Zephyr desk lamp: LO-7392-Y"
+   ],
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "task light"
+  },
+  {
+   "id": "g-tc-en_syn-C-2",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO-1001-H\", \"product_code\": \"LO-1001-H\", \"units\": 5, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-1001-H\",\"ref\":\"LO-1001-H\",\"units\":5}",
+   "correct": false,
+   "rows": [
+    "Zephyr notebook: LO-1001-H"
+   ],
+   "ptype": "en_syn",
+   "kind": null,
+   "lang": "en",
+   "term": "exercise book"
+  }
+ ],
+ "retrieval_config": {
+  "retriever": "oracle OG",
+  "row": "product: sku",
+  "from": {
+   "file": "ws3g/raw/TA.json",
+   "sha256": "sha256:50805556856b3b328021f60cea1909daaafd2ed3ec8edb8b686cf427008f61b9"
+  }
+ },
+ "identity": {
+  "schema": "neuralsurgeon.intervention/v1",
+  "name": "ws3i-OG",
+  "base": {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "weights_digest": "sha256:fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+   "tokenizer_digest": "sha256:c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "operations": [
+   {
+    "kind": "adapter",
+    "artifacts": {
+     "adapter_weights": "sha256:542a430cc8364bc6b274af9c04ba52a8104d323f11ddce04c63ece0a6a72ea56",
+     "adapter_config": "sha256:f9ae63ef37b4c79bd97e34a04be1972e8f7cd3251a71b0772b7ea783b427da7f"
+    },
+    "params": {
+     "r": 8,
+     "alpha": 16,
+     "seed": 0,
+     "train_data": "sha256:8640ec3870a179c118152e93050f20886f6d4214dc3a69492e01882a670ac93d"
+    }
+   },
+   {
+    "kind": "prompt",
+    "artifacts": {
+     "prompt_template": "sha256:5c0752ec7b1776a715d778f0f126efc361b870085cfe1771332aa071d6f92e29"
+    },
+    "params": {
+     "shots": 0
+    }
+   },
+   {
+    "kind": "retrieval",
+    "artifacts": {
+     "store": "sha256:e2dbf82852ee24121b62b005cc5fe2107e9893b43dbfa2f298e5957abbeb8e7f",
+     "retrieval_config": "sha256:673a951787534616f5e90968881db87fb370a3a7235c13209ba034c3bbd4717f"
+    },
+    "params": {
+     "k": 3
+    }
+   }
+  ],
+  "runtime": {
+   "library_versions": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+   },
+   "dtype": "bfloat16",
+   "device_class": "cpu-x86_64",
+   "chat_template_digest": "sha256:cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+   "generation": {
+    "max_new_tokens": 64,
+    "do_sample": false
+   }
+  },
+  "producer": "campaign4-ws2-runner",
+  "data_classes": [
+   "synthetic"
+  ],
+  "reversible": "detach",
+  "parent": null
+ },
+ "identity_digest": "sha256:5c2da1fd6df3f90d48c813194d964edb5af1707f1f26a70e27cec27dce1acef6",
+ "cost": {
+  "per_query_s": 0.785760879999998,
+  "gen_s": 7.071847919999982,
+  "setup_s": 3.428120900000067,
+  "output_tokens_per_query": 37.22222222222222,
+  "peak_rss_mb": 3295.5234375,
+  "weight_bytes": 988065664
+ }
+}
