@@ -1,0 +1,91 @@
+"""A customer model on the CPU, with an own random stream for each turn."""
+
+from __future__ import annotations
+
+import hashlib
+import time
+from dataclasses import dataclass
+from typing import Any
+
+import torch
+
+MODELS = {
+    "euro": ("utter-project/EuroLLM-1.7B-Instruct", "c80a5819502087c7804719bdd49ea3532e43c551"),
+    "qwen": ("Qwen/Qwen2.5-1.5B-Instruct", "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"),
+}
+TEMPERATURE = 0.7
+TOP_P = 0.9
+MAX_NEW_TOKENS = 120
+
+Chat = list[dict[str, str]]
+
+
+def stream(arm: str, episode: str, turn: int) -> torch.Generator:
+    digest = hashlib.sha256(f"bl1/{arm}/{episode}/{turn}".encode()).digest()
+    return torch.Generator().manual_seed(int.from_bytes(digest[:8], "big") >> 1)
+
+
+class OwnStreams:
+    """Samples each row from its own stream, by adding Gumbel noise before a greedy choice.
+
+    The noise a conversation gets does not depend on the other conversations in its batch.
+    """
+
+    def __init__(self, streams: list[torch.Generator]) -> None:
+        self.streams = streams
+
+    def __call__(self, input_ids: torch.Tensor, scores: torch.Tensor) -> torch.Tensor:
+        logits = scores.float() / TEMPERATURE
+        ranked, order = logits.sort(dim=-1, descending=True)
+        p = ranked.softmax(-1)
+        outside = p.cumsum(-1) - p >= TOP_P  # the first token is always kept
+        logits = logits.masked_fill(outside.scatter(-1, order, outside), float("-inf"))
+        noise = torch.stack([torch.rand(logits.shape[-1], generator=g) for g in self.streams])
+        return logits - (-noise.clamp(1e-20, 1 - 1e-7).log()).log()
+
+
+@dataclass
+class Turn:
+    text: str
+    prompt_tokens: int
+    new_tokens: int
+    cut_off: bool
+    seconds: float  # of the whole batch, divided by its size
+
+
+class Customer:
+    def __init__(self, arm: str) -> None:
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+
+        self.arm = arm
+        name, revision = MODELS[arm]
+        self.tokenizer: Any = AutoTokenizer.from_pretrained(name, revision=revision, padding_side="left")
+        if self.tokenizer.pad_token_id is None:
+            self.tokenizer.pad_token = self.tokenizer.eos_token
+        self.model: Any = AutoModelForCausalLM.from_pretrained(name, revision=revision, dtype=torch.bfloat16).eval()
+
+    def write(self, chats: list[Chat], streams: list[torch.Generator]) -> list[Turn]:
+        from transformers import GenerationConfig, LogitsProcessorList
+
+        tok = self.tokenizer
+        prompts = [tok.apply_chat_template(c, tokenize=False, add_generation_prompt=True) for c in chats]
+        batch = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False)
+        ends = {tok.eos_token_id, tok.convert_tokens_to_ids("<|im_end|>")} - {None, tok.unk_token_id}
+        # A new config: the models' own files set other sampling values and a repetition penalty.
+        config = GenerationConfig(
+            do_sample=False, max_new_tokens=MAX_NEW_TOKENS, eos_token_id=sorted(ends), pad_token_id=tok.pad_token_id
+        )
+        start = time.perf_counter()
+        with torch.inference_mode():
+            out = self.model.generate(
+                **batch, generation_config=config, logits_processor=LogitsProcessorList([OwnStreams(streams)])
+            )
+        seconds = (time.perf_counter() - start) / len(chats)
+        turns = []
+        for i, row in enumerate(out[:, batch["input_ids"].shape[1] :].tolist()):
+            stop = next((k for k, t in enumerate(row) if t in ends), None)
+            kept = row if stop is None else row[:stop]
+            text = tok.decode(kept, skip_special_tokens=True).strip()
+            used = len(kept) + (stop is not None)
+            turns.append(Turn(text, int(batch["attention_mask"][i].sum()), used, stop is None, seconds))
+        return turns

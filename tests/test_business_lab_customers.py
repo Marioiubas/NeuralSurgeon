@@ -1,0 +1,170 @@
+"""The Business Lab's model customers, without a model (experiments/business_lab/customers)."""
+
+from __future__ import annotations
+
+import csv
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+HERE = Path(__file__).resolve().parents[1] / "experiments" / "business_lab" / "customers"
+sys.path.insert(0, str(HERE))
+checks = pytest.importorskip("checks")
+packet = pytest.importorskip("packet")
+script = pytest.importorskip("script")
+
+CARD = {
+    "episode": "ep-1",
+    "lang": "en",
+    "first_name": "Ann",
+    "habit": "short",
+    "action": "return",
+    "product": "Lamp, red",
+    "order": "O-000024",
+    "ordered_days_ago": 3,
+    "qty": 2,
+    "bought_qty": 5,
+    "why": "it does not work or is damaged",
+    "new_product": None,
+}
+
+
+def hints(*texts: str, **card: object) -> dict[str, list[int]]:
+    return checks.check(CARD | card, [{"text": t, "cut_off": False} for t in texts])
+
+
+def test_good_customers_raise_no_hint():
+    assert hints("Hi, I want to return 2 of the 5 lamps.", "It is order O-000024.", "They do not work.") == {}
+    assert hints("Hallo, ich möchte 2 Lampen zurückgeben.", "Die Bestellung ist O-000024.", lang="de") == {}
+    assert hints("Γεια σας, θέλω να επιστρέψω 2 λάμπες.", "Η παραγγελία είναι Ο-000024.", lang="el") == {}
+
+
+@pytest.mark.parametrize(
+    ("text", "lang", "hint"),
+    [
+        ("Ich möchte das zurück.", "en", "language_wrong"),
+        ("I want to return it", "de", "language_wrong"),
+        ("I want to return it", "el", "language_wrong"),
+        ("I want to return 它", "en", "language_wrong"),
+        ("Lamp!", "en", "language_unclear"),
+        ("It is order O-000025.", "en", "order_number_wrong"),
+        ("It is order 123456.", "en", "order_number_wrong"),
+        ("I want to return 7 of them.", "en", "number_not_on_card"),
+        ("", "en", "empty"),
+        ("How can I help you with it?", "en", "speaks_as_staff"),
+        ("Customer: I want to return it.", "en", "prompt_words"),
+    ],
+)
+def test_each_hint(text, lang, hint):
+    assert hints(text, lang=lang).get(hint) == [1]
+
+
+def test_an_order_number_the_customer_does_not_have_is_wrong():
+    assert hints("It is order O-000024.", order=None) == {"order_number_wrong": [1]}
+
+
+def test_repeats_and_cut_off_turns():
+    assert hints("I want it back.", "I want it back!") == {"repeated": [2]}
+    assert checks.check(CARD, [{"text": "I want it", "cut_off": True}]) == {"cut_off": [1]}
+
+
+def test_instructions_hold_facts_and_no_wording_in_the_other_language():
+    for lang, name in script.LANGUAGES.items():
+        text = script.instructions(CARD | {"lang": lang})
+        assert f"only in {name}" in text and "2 of the 5" in text and "O-000024" in text
+    assert "O-0" not in script.instructions(CARD | {"order": None})
+    text = script.instructions(CARD | {"action": "exchange", "qty": 1, "bought_qty": 1, "new_product": "Lamp, blue"})
+    assert "exchange it, for this other product: Lamp, blue" in text
+    assert all(set(v) == set(script.EMPLOYEE["en"]) for v in script.EMPLOYEE.values())
+
+
+def test_own_streams_do_not_depend_on_the_batch():
+    torch = pytest.importorskip("torch")
+    model = pytest.importorskip("model")
+    scores = torch.randn(3, 50, generator=torch.Generator().manual_seed(0)) * 3
+    pick = lambda rows: model.OwnStreams([model.stream("qwen", f"e{i}", 1) for i in rows])(None, scores[rows])  # noqa: E731
+    together = pick([0, 1, 2]).argmax(-1).tolist()
+    assert together == [int(pick([i]).argmax(-1)) for i in range(3)]
+    # Frequencies follow the tempered, cut distribution.
+    row = torch.tensor([[2.0, 1.0, 0.0, -9.0]])
+    draw = model.OwnStreams([torch.Generator().manual_seed(1)])
+    counts = torch.bincount(torch.stack([draw(None, row).argmax() for _ in range(4000)]), minlength=4) / 4000
+    p = (row[0] / model.TEMPERATURE).softmax(-1)
+    kept = torch.tensor([p[0], p[1], 0, 0]) / (p[0] + p[1])
+    assert p[0] < model.TOP_P <= p[0] + p[1]
+    assert torch.allclose(counts, kept, atol=0.03)
+
+
+def make_rows(n: int = 2) -> list[dict]:
+    chat = [{"from": "customer", "text": "Hi,\nI want it back."}, {"from": "employee", "text": "Which?"}]
+    return [
+        {"arm": arm, "seed": 102, "card": CARD | {"lang": lang, "episode": f"ep-{i}"}, "chat": chat}
+        for arm in ("euro", "qwen")
+        for lang in script.LANGUAGES
+        for i in range(n)
+    ]
+
+
+def fill(src: Path, dst: Path, answers: dict[str, list[str]], default: list[str]) -> None:
+    with src.open(newline="", encoding="utf-8-sig") as f:
+        rows = list(csv.reader(f))
+    about = {"about-1": "AB", "about-2": "native", "about-3": "yes"}
+    for r in rows[1:]:
+        if r[0] in about:
+            r[3] = about[r[0]]
+        elif not r[0].startswith("help"):
+            r[3:6] = answers.get(r[0], default)
+            r[2] = r[2].replace("\n", "\r\n")
+    with dst.open("w", newline="", encoding="utf-8-sig") as f:
+        csv.writer(f).writerows(rows)
+
+
+def test_packet_gives_no_verdict_until_people_have_answered(tmp_path):
+    data = tmp_path / "rows.jsonl"
+    data.write_text("".join(json.dumps(r) + "\n" for r in make_rows()))
+    packet.build(tmp_path, [data])
+    sheet = tmp_path / "review_en.csv"
+    text = sheet.read_text(encoding="utf-8-sig")
+    assert "euro" not in text and "qwen" not in text
+    with pytest.raises(FileExistsError):
+        packet.build(tmp_path, [data])
+    assert packet.check(tmp_path, [sheet]) == 1
+    assert not (tmp_path / "review_result_en.json").exists()
+
+    a, b = tmp_path / "a.csv", tmp_path / "b.csv"
+    fill(sheet, a, {}, ["yes", "Yes", "4"])
+    assert packet.check(tmp_path, [a]) == 0
+    got = json.loads((tmp_path / "review_result_en.json").read_text())
+    assert [got["arms"][x]["meets_criterion"] for x in ("euro", "qwen")] == [True, True]
+    assert packet.check(tmp_path, [a, a]) == 1
+
+    key = json.loads((tmp_path / "key.json").read_text())
+    bad = next(i for i, k in key.items() if i.startswith("en") and k["arm"] == "qwen")
+    fill(sheet, b, {bad: ["yes", "no", "2"]}, ["yes", "yes", "5"])
+    assert packet.check(tmp_path, [a, b]) == 0
+    got = json.loads((tmp_path / "review_result_en.json").read_text())
+    assert got["arms"]["qwen"]["failed_ids"] == [bad] and not got["arms"]["qwen"]["meets_criterion"]
+    assert got["arms"]["euro"]["meets_criterion"] and got["readers_agree"] == 3
+
+
+def test_38_of_40_is_the_smallest_pass():
+    assert [k >= packet.BAR * 40 for k in (37, 38)] == [False, True]
+
+
+def test_whole_run_without_a_model(tmp_path):
+    run = pytest.importorskip("run")
+    if not run.BIZLAB.exists():
+        pytest.skip("the Rust engine is not built")
+    call = [sys.executable, str(HERE / "run.py"), "echo", "101", str(tmp_path), "--per-language", "3", "--small"]
+    subprocess.run(call, check=True)
+    rows = [json.loads(line) for line in (tmp_path / "echo-101.jsonl").read_text().splitlines()]
+    assert [r["card"]["lang"] for r in rows] == ["en"] * 3 + ["de"] * 3 + ["el"] * 3
+    for r in rows:
+        assert r["score"]["correct"] and len(r["turns"]) == 4 and len(r["chat"]) == 7
+        assert r["data_origin"] == "synthetic-simulation"
+    assert subprocess.run(call, check=False).returncode != 0, "a result was overwritten"
+    call[3] = "102"
+    assert subprocess.run(call, check=False).returncode != 0, "the test seed ran without the registered size"
