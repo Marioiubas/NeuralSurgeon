@@ -1,0 +1,170 @@
+//! `bizlab`: runs the checks of `BL0_REGISTRATION.md` and writes one JSON file for each part.
+//!
+//! BL-0 is met only if every `passed` is true **and** every `registered_size` is true. The exit
+//! code covers `passed` only, so that CI can run smaller sizes.
+
+mod company;
+mod history;
+mod storage;
+
+use std::path::Path;
+use std::process::ExitCode;
+use std::sync::atomic::{AtomicU64, Ordering};
+
+use bizlab_engine::Bug;
+use bizlab_world::Config;
+use serde_json::{Value, json};
+
+use history::Tally;
+
+const USAGE: &str = "usage:
+  bizlab histories <out.json> [histories] [commands]     C1, C2, C3
+  bizlab bugs <out.json> [histories] [commands]          C4 (needs --features planted-bugs)
+  bizlab company <out-dir> <database url> <seed> [small] C3, C5 to C8
+  bizlab storage <out.json> <database url>               C9 to C11";
+
+#[derive(Debug)]
+pub struct Failure(pub String);
+
+macro_rules! failures {
+    ($($t:ty),+) => { $(impl From<$t> for Failure { fn from(e: $t) -> Self { Self(e.to_string()) } })+ };
+}
+failures!(
+    std::io::Error,
+    serde_json::Error,
+    bizlab_log::FormatError,
+    bizlab_engine::Error,
+    bizlab_engine::store::StoreError,
+    std::num::ParseIntError
+);
+
+const SEED: u64 = 20_261_222;
+
+fn threads() -> usize {
+    std::thread::available_parallelism().map_or(1, |n| n.get().min(4))
+}
+
+/// Plays histories `0..n`, on several threads. The result does not depend on their number.
+fn histories(n: u64, commands: u64) -> Tally {
+    let next = AtomicU64::new(0);
+    let mut parts: Vec<(u64, Tally)> = std::thread::scope(|s| {
+        let work = || {
+            let mut mine = Vec::new();
+            loop {
+                let no = next.fetch_add(1, Ordering::Relaxed);
+                if no >= n {
+                    return mine;
+                }
+                mine.push((no, history::play(SEED, no, commands, None)));
+            }
+        };
+        let handles: Vec<_> = (0..threads()).map(|_| s.spawn(work)).collect();
+        handles.into_iter().flat_map(|h| h.join().expect("a history panicked")).collect()
+    });
+    parts.sort_by_key(|(no, _)| *no);
+    parts.into_iter().fold(Tally::default(), |mut sum, (_, t)| {
+        sum.add(t);
+        sum
+    })
+}
+
+fn check_histories(n: u64, commands: u64) -> Value {
+    let t = histories(n, commands);
+    let registered_size = n >= 2_000
+        && commands >= 300
+        && t.probes >= 100_000
+        && t.probes_allowed >= 10_000
+        && t.probes_refused >= 10_000;
+    json!({
+        "seed": SEED, "registered_size": registered_size,
+        "passed": {
+            "C1": t.violations + t.engine_faults == 0, "C2": t.disagreements == 0, "C3": t.totals_differ == 0,
+        },
+        "tally": t,
+    })
+}
+
+/// How many histories each bug needs until something notices it.
+fn check_bugs(n: u64, commands: u64) -> Value {
+    let next = AtomicU64::new(0);
+    let mut rows: Vec<(usize, Value)> = std::thread::scope(|s| {
+        let work = || {
+            let mut mine = Vec::new();
+            while let Some(bug) = Bug::ALL.get(next.fetch_add(1, Ordering::Relaxed) as usize) {
+                let found =
+                    (0..n).map(|no| (no, history::play(SEED, no, commands, Some(*bug)))).find(|(_, t)| !t.clean());
+                let row = match &found {
+                    // An engine that stops itself does not count: C1, C2 or C3 must notice.
+                    Some((no, t)) => json!({
+                        "bug": format!("{bug:?}"), "histories_needed": no + 1, "signs": t.signs,
+                        "example": t.examples.first(),
+                        "detected": t.violations + t.disagreements + t.totals_differ > 0,
+                    }),
+                    None => json!({"bug": format!("{bug:?}"), "histories_needed": null, "detected": false}),
+                };
+                mine.push((*bug as usize, row));
+            }
+            mine
+        };
+        let handles: Vec<_> = (0..threads()).map(|_| s.spawn(work)).collect();
+        handles.into_iter().flat_map(|h| h.join().expect("a history panicked")).collect()
+    });
+    rows.sort_by_key(|(no, _)| *no);
+    let rows: Vec<Value> = rows.into_iter().map(|(_, r)| r).collect();
+    let detected = rows.iter().filter(|r| r["detected"] == true).count();
+    json!({"seed": SEED, "planted": rows.len(), "detected": detected, "registered_size": rows.len() == 20,
+           "passed": {"C4": detected == rows.len()}, "bugs": rows})
+}
+
+fn write(path: &str, value: &Value) -> Result<bool, Failure> {
+    std::fs::write(path, serde_json::to_string_pretty(value)? + "\n")?;
+    println!("{path}: {} registered size: {}", value["passed"], value["registered_size"]);
+    let passed = value["passed"].as_object().is_some_and(|p| p.values().all(|v| *v == true));
+    Ok(passed)
+}
+
+fn main_or_fail() -> Result<bool, Failure> {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let args: Vec<&str> = args.iter().map(String::as_str).collect();
+    let number = |i: usize, default: u64| args.get(i).map_or(Ok(default), |s| s.parse::<u64>());
+    match args.as_slice() {
+        ["histories", out, ..] => write(out, &check_histories(number(2, 2_000)?, number(3, 300)?)),
+        ["bugs", out, ..] if cfg!(feature = "planted-bugs") => {
+            write(out, &check_bugs(number(2, 2_000)?, number(3, 300)?))
+        }
+        ["bugs", ..] => Err(Failure("build with --features planted-bugs".into())),
+        ["company", dir, url, seed, size @ ..] => {
+            std::fs::create_dir_all(dir)?;
+            let seed = seed.parse()?;
+            let config = if size == ["small"] { Config::small(seed) } else { Config::meridian(seed) };
+            let label = format!("{}-{seed}", config.company);
+            let value = company::check(&config, &label, url, Path::new(dir))?;
+            write(&format!("{dir}/{label}.json"), &value)
+        }
+        ["storage", out, url] => {
+            bizlab_engine::store::Store::connect(url)?.migrate()?;
+            let crashes = storage::crashes(url, "bl0")?;
+            let races = storage::races(url, "bl0")?;
+            let tampering = storage::tampering(url, "bl0")?;
+            let c9 = crashes.iter().all(|r| r["passed"] == true);
+            let passed = json!({"C9": c9, "C10": races["passed"], "C11": tampering["passed"]});
+            write(
+                out,
+                &json!({"registered_size": true, "passed": passed, "crashes": crashes, "races": races, "tampering": tampering}),
+            )
+        }
+        ["crash-child", url, run, kind, point] => storage::crash_child(url, run, kind, point).map(|()| false),
+        _ => Err(Failure(USAGE.into())),
+    }
+}
+
+fn main() -> ExitCode {
+    match main_or_fail() {
+        Ok(true) => ExitCode::SUCCESS,
+        Ok(false) => ExitCode::FAILURE,
+        Err(e) => {
+            eprintln!("{}", e.0);
+            ExitCode::from(2)
+        }
+    }
+}

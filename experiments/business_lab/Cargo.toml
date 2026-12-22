@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/log", "crates/engine", "crates/world"]
+members = ["crates/log", "crates/engine", "crates/world", "crates/eval", "crates/cli"]
 
 [workspace.package]
 version = "0.1.0"
@@ -12,6 +12,7 @@ publish = false
 [workspace.dependencies]
 bizlab-log = { path = "crates/log" }
 bizlab-engine = { path = "crates/engine" }
+bizlab-eval = { path = "crates/eval" }
 bizlab-world = { path = "crates/world" }
 postgres = "0.19"
 serde = { version = "1", features = ["derive"] }

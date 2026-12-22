@@ -258,6 +258,11 @@ impl Engine {
         {
             return Err(Fault(format!("cannot receive {po}")).into());
         }
+        if let Body::LeaseTaken { ticket, lease } = &body
+            && !self.state.tickets.get(ticket).is_some_and(|t| t.open && *lease > t.lease)
+        {
+            return Err(Fault(format!("cannot give lease {lease} on {ticket}")).into());
+        }
         let from = Origins {
             actor: actor.to_owned(),
             ticket: ticket.map(str::to_owned),

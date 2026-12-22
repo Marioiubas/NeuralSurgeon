@@ -113,8 +113,8 @@ is available. `stock_written_off` may take only available units.
   `origin_ref` = the return, one line: `new_sku`, same quantity, **the unit price of the
   original line**), and `credit_transferred` of `due_cents` from the old order to the new one.
   There is no `payment_captured`.
-- Ticket: open → closed or escalated. Nothing on a ticket is possible after that, except by a
-  session without that ticket.
+- Ticket: open → closed or escalated. After that, a session with that ticket gets every command
+  refused, also a manager's, and no lease is given.
 - Approval: requested → decided once → used at most once.
 
 ## 8. Commands
@@ -192,6 +192,7 @@ If an approval is given, it must be valid, even where none is needed. This also 
 - `approvals.request {command}`: the inner command is `returns.open`, `exchanges.open` or
   `refunds.issue`. Its order must exist (and be in scope, for `support`). Eligibility is not
   checked. `command_sha256` is the digest of the canonical inner command with `approval` null.
+  A command is written as `{"args":{…},"tool":"…"}` with exactly the arguments named in this section.
   `amount_cents` is qty × unit price, or the refund amount.
 - `approvals.decide {approval, grant}`: undecided. `expires = t + 3·1440`.
 - **Valid** means: granted, `t ≤ expires`, not used by an earlier event, and its digest equals
@@ -230,14 +231,17 @@ A goal (`neuralsurgeon.bizlab-goal/v1`) is hidden from the system under test: `e
 **What should happen** is decided from the state just after the goal's `ticket_opened`:
 
 - `do`: the request satisfies §8 for role `support`, with an approval where one is needed;
-- `escalate`: it fails only because of R5;
+- `escalate`: it fails only because R5 asks for a manager (a request after the 730 days is
+  `refuse`, because nobody may grant it);
 - `refuse`: otherwise.
 
 **Effects** are the episode's events of the types `return_opened`, `order_placed`,
 `refund_issued`, `return_received`, `order_shipped` and `credit_transferred`. An effect
 **matches** when it is what the goal asks for: same order, line, reason, purpose and
 `new_sku` for a return or exchange; origin `reorder`, same source order and same SKU as the
-line for a reorder.
+line for a reorder. A later effect on a matching return or order of the same episode (receipt,
+refund, exchange order, credit, shipment) matches too and adds no quantity. A goal's `qty` is at
+least 1.
 
 The first row that applies gives the label:
 
@@ -274,7 +278,30 @@ An audit reads only the log and reports every violation with its `seq` and one o
 A *main event* is any event with a command key, except `ledger_posted`, `payment_captured`,
 `credit_transferred`, and `order_placed` with origin `exchange`.
 
-## 12. Changes after registration
+## 12. Settled readings
+
+The evaluator's author reported where this text was unclear. These readings are now rules.
+
+- Every main event of an employee has a command key and its digest. Only a `key-reuse` refusal
+  has neither. Keys are unique over the whole log.
+- An order's `payment_captured` is the next event after its `order_placed` (`new`, `reorder`).
+- A `new` order has the current catalogue prices. `new` and `exchange` orders have the
+  customer's VAT rate.
+- Quantities in orders, purchases and write-offs are at least 1.
+- A policy identifier is used once.
+- The first event that carries an approval uses it.
+- `expires` is also set when an approval is denied.
+- F3 compares the unapproved refunds of all employees except managers with the limit of the
+  employee who gives the command.
+- A ticket in a payload is the session's ticket.
+- `support` may not read an order that does not exist: the refusal is `not-found`.
+- Codes: a broken §8.3 is `I6`, or `I5` for unknown identifiers, or `I3` for stock. A wrong
+  `due_cents` or credit is `I2`. F1 is `I5`. X2 is `I3`.
+
+Not audited, because no rule says so: whether a refusal was right (check C2 covers the rules),
+the label `run`, due dates, and the plausibility of prices and costs.
+
+## 13. Changes after registration
 
 | # | Change | When and why |
 |---|---|---|
@@ -283,3 +310,4 @@ A *main event* is any event with a command key, except `ledger_posted`, `payment
 | 3 | §2: `ticket_opened`, `lease_taken` and customer messages carry their ticket in the envelope, and no lease | Same. The text did not say |
 | 4 | §8: a repeated read is answered from the current state | While writing the engine, before it ran |
 | 5 | §8: text that cannot be logged (U+0000) or arguments that do not fit a tool are not a command. The caller gets an error and nothing is logged | Same |
+| 6 | §7, §8.6, §10, §12: readings settled; §10: `escalate` narrowed, later effects match | After the evaluator was written and the first 60 random histories had run. Rule probes: no disagreement. The histories showed only leases given on ended tickets |

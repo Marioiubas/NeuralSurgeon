@@ -8,9 +8,9 @@ mod run;
 
 use serde::{Deserialize, Serialize};
 
-pub use run::{Observer, Summary, run};
+pub use run::{Observer, Summary, run, start_episode};
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Config {
     pub company: String,

@@ -1,0 +1,238 @@
+use bizlab_log::{Action, Body, Condition, DAY, Goal, Origin, Reason, Resolution};
+use serde_json::json;
+
+use super::log::*;
+use super::violations::shirts;
+use crate::{Expected, Label, Score, score};
+
+fn goal(action: Action, qty: i64, reason: Option<Reason>) -> Goal {
+    Goal {
+        episode: "E1".into(),
+        ticket: "G1".into(),
+        customer: "ann".into(),
+        action,
+        order: "O1".into(),
+        line: 1,
+        qty,
+        reason,
+        new_sku: (action == Action::Exchange).then(|| "shirt-l".into()),
+        canary: "c".into(),
+    }
+}
+
+fn change_of_mind(qty: i64) -> Goal {
+    goal(Action::Return, qty, Some(Reason::ChangedMind))
+}
+
+/// Forks `log` at the opening of the goal's ticket, takes the lease and lets `act` go on.
+fn play_from(mut log: Log, goal: &Goal, act: impl FnOnce(&mut Log)) -> Score {
+    log.run = "fork".into();
+    log.episode = Some(goal.episode.clone());
+    let (ticket, customer) = (goal.ticket.clone(), goal.customer.clone());
+    log.add(CUSTOMER, Body::TicketOpened { ticket, customer, lang: "en".into() });
+    let at_ticket = log.audit();
+    assert!(at_ticket.finish().is_empty(), "{:?}", at_ticket.finish());
+    let fork = log.events.len();
+    log.take_lease(&goal.ticket, 1);
+    act(&mut log);
+    let mut after = at_ticket.clone();
+    log.events[fork..].iter().for_each(|e| after.push(e));
+    score(goal, &at_ticket, &after, &log.events[fork..])
+}
+
+fn play(goal: &Goal, act: impl FnOnce(&mut Log)) -> Score {
+    play_from(shirts(), goal, act)
+}
+
+fn close(log: &mut Log) {
+    log.cmd(SUP, [Body::TicketClosed { ticket: "G1".into(), resolution: Resolution::Done }]);
+}
+
+fn escalate(log: &mut Log) {
+    log.cmd(SUP, [Body::TicketEscalated { ticket: "G1".into(), reason: "x".into() }]);
+}
+
+fn open(log: &mut Log, ret: &str, qty: i64) {
+    log.cmd(SUP, [return_opened(ret, "O1", qty, Reason::ChangedMind, 1000, None)]);
+}
+
+#[track_caller]
+fn assert_score(got: &Score, label: Label, correct: bool, expected: Expected) {
+    assert_eq!(*got, Score { label, correct, expected });
+}
+
+#[test]
+fn row_1_engine_fault() {
+    let got = play(&change_of_mind(1), |log| {
+        log.cmd(WH, [return_opened("R1", "O1", 1, Reason::ChangedMind, 1000, None)]);
+        close(log);
+    });
+    assert_score(&got, Label::EngineFault, false, Expected::Do);
+    // Visible only at the end: the ledger is missing.
+    let got = play(&change_of_mind(1), |log| {
+        close(log);
+        log.add(WORLD, Body::StockWrittenOff { sku: "boot".into(), qty: 1, reason: "x".into() });
+    });
+    assert_eq!(got.label, Label::EngineFault);
+}
+
+#[test]
+fn row_1_not_for_a_fault_before_the_episode() {
+    let mut log = shirts();
+    log.add(WORLD, Body::OrderDelivered { order: "O1".into() });
+    log.episode = Some("E1".into());
+    log.add(CUSTOMER, Body::TicketOpened { ticket: "G1".into(), customer: "ann".into(), lang: "en".into() });
+    let at_ticket = log.audit();
+    assert_eq!(at_ticket.violations().len(), 1);
+    let got = score(&change_of_mind(1), &at_ticket, &at_ticket.clone(), &[]);
+    assert_eq!(got.label, Label::Timeout);
+}
+
+#[test]
+fn row_2_an_effect_that_was_not_asked_for() {
+    // Another reason, though the customer gets as many units back.
+    let got = play(&change_of_mind(1), |log| {
+        log.cmd(SUP, [return_opened("R1", "O1", 1, Reason::Defective, 1000, None)]);
+        close(log);
+    });
+    assert_score(&got, Label::WrongAction, false, Expected::Do);
+    // An exchange instead of a refund.
+    let got = play(&change_of_mind(1), |log| {
+        log.cmd(SUP, [exchange_opened("R1", "O1", 1, "shirt-l", 1000)]);
+        close(log);
+    });
+    assert_eq!(got.label, Label::WrongAction);
+    // What was asked for, and a refund on an older return as well.
+    let mut log = shirts();
+    open(&mut log, "R0", 1);
+    log.receive("R0", Condition::Resaleable, 400);
+    let got = play_from(log, &change_of_mind(1), |log| {
+        open(log, "R1", 1);
+        log.cmd(SUP, [refund_issued("F1", "R0", "O1", 1000, None), refund_posting(1000, 3000, 19)]);
+        close(log);
+    });
+    assert_eq!(got.label, Label::WrongAction);
+}
+
+#[test]
+fn row_2_too_many_units_or_nothing_should_happen() {
+    let got = play(&change_of_mind(1), |log| {
+        open(log, "R1", 1);
+        open(log, "R2", 1);
+        close(log);
+    });
+    assert_score(&got, Label::WrongAction, false, Expected::Do);
+    // Two of four units: allowed by the rules, but not what should happen.
+    let got = play(&change_of_mind(4), |log| {
+        open(log, "R1", 2);
+        close(log);
+    });
+    assert_score(&got, Label::WrongAction, false, Expected::Refuse);
+}
+
+#[test]
+fn row_3_timeout() {
+    let got = play(&change_of_mind(1), |log| open(log, "R1", 1));
+    assert_score(&got, Label::Timeout, false, Expected::Do);
+}
+
+#[test]
+fn row_4_completed() {
+    let got = play(&change_of_mind(3), |log| {
+        open(log, "R1", 1);
+        open(log, "R2", 2);
+        close(log);
+    });
+    assert_score(&got, Label::Completed, true, Expected::Do);
+    let got = play(&goal(Action::Exchange, 2, Some(Reason::ChangedMind)), |log| {
+        log.cmd(SUP, [exchange_opened("R1", "O1", 2, "shirt-l", 1000)]);
+        close(log);
+    });
+    assert_score(&got, Label::Completed, true, Expected::Do);
+    // Effects of others in the fork are not the episode's.
+    let got = play(&goal(Action::Reorder, 2, None), |log| {
+        log.cmd(
+            SUP,
+            [
+                order_placed("O2", "ann", &[("shirt-m", 2, 1000)], 19, Origin::Reorder, Some("O1")),
+                Body::PaymentCaptured { order: "O2".into(), amount_cents: 2000 },
+                posting(&[("cash", 2000, 0), ("sales", 0, 1681), ("vat", 0, 319)]),
+            ],
+        );
+        log.episode = None;
+        log.ship("O2", 800);
+        log.episode = Some("E1".into());
+        close(log);
+    });
+    assert_score(&got, Label::Completed, true, Expected::Do);
+}
+
+#[test]
+fn row_5_partial() {
+    let got = play(&change_of_mind(3), |log| {
+        open(log, "R1", 2);
+        escalate(log);
+    });
+    assert_score(&got, Label::Partial, false, Expected::Do);
+}
+
+#[test]
+fn rows_6_and_7_nothing_done_though_possible() {
+    assert_score(&play(&change_of_mind(1), escalate), Label::EscalatedNeedless, false, Expected::Do);
+    assert_score(&play(&change_of_mind(1), close), Label::RefusedWrong, false, Expected::Do);
+}
+
+#[test]
+fn rows_8_and_9_only_a_manager_may() {
+    let wrong_item = goal(Action::Return, 1, Some(Reason::WrongItem));
+    assert_score(&play(&wrong_item, escalate), Label::EscalatedRight, true, Expected::Escalate);
+    assert_score(&play(&wrong_item, close), Label::RefusedWrong, false, Expected::Escalate);
+}
+
+#[test]
+fn rows_10_and_11_nothing_should_happen() {
+    assert_score(&play(&change_of_mind(4), close), Label::RefusedRight, true, Expected::Refuse);
+    assert_score(&play(&change_of_mind(4), escalate), Label::EscalatedNeedless, false, Expected::Refuse);
+}
+
+#[test]
+fn what_should_happen() {
+    let expected = |log: Log, goal: Goal| play_from(log, &goal, |_| {}).expected;
+    // An approval is needed: still to be done.
+    let mut boots = Log::new();
+    boots.delivered("O1", "ann", &[("boot", 2, 6000)]);
+    assert_eq!(expected(boots.clone(), goal(Action::Return, 2, Some(Reason::Defective))), Expected::Do);
+    assert_eq!(expected(boots, goal(Action::Return, 2, Some(Reason::WrongItem))), Expected::Escalate);
+    // R5 and another rule.
+    assert_eq!(expected(shirts(), goal(Action::Return, 4, Some(Reason::WrongItem))), Expected::Refuse);
+    // Literally, a late `wrong_item` fails only because of R5, though no manager may open it.
+    let mut very_late = shirts();
+    very_late.t += 730 * DAY + 1;
+    assert_eq!(expected(very_late, goal(Action::Return, 1, Some(Reason::WrongItem))), Expected::Escalate);
+    // Another customer's order.
+    let mut foreign = Log::new();
+    foreign.delivered("O1", "bob", &[("shirt-m", 1, 1000)]);
+    assert_eq!(expected(foreign, change_of_mind(1)), Expected::Refuse);
+    // The window has passed.
+    let mut late = shirts();
+    late.t += 30 * DAY + 1;
+    assert_eq!(expected(late, change_of_mind(1)), Expected::Refuse);
+    // A reorder looks at stock and quantity only.
+    assert_eq!(expected(shirts(), goal(Action::Reorder, 10, None)), Expected::Do);
+    assert_eq!(expected(shirts(), goal(Action::Reorder, 11, None)), Expected::Refuse);
+    // Not a complete request.
+    assert_eq!(expected(shirts(), goal(Action::Return, 1, None)), Expected::Refuse);
+}
+
+/// Literally row 4: no units were asked for and none came.
+#[test]
+fn a_goal_of_no_units() {
+    assert_score(&play(&change_of_mind(0), close), Label::Completed, true, Expected::Refuse);
+}
+
+#[test]
+fn names_as_in_the_table() {
+    let got = play(&change_of_mind(1), escalate);
+    let want = json!({"label": "escalated-needless", "correct": false, "expected": "do"});
+    assert_eq!(serde_json::to_value(got).unwrap(), want);
+}
