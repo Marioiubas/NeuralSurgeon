@@ -1696,3 +1696,92 @@ for this study, and synthetic text may not stand in for them.
   A16's outcomes, results by language, and the two labellers' agreement.
 - The runner is written, frozen and tested on synthetic items once the catalog's format is known, before
   any real e-mail is run.
+
+### A20 — 2026-12-22: WS3k — a corrected ask-back rule (registered before any WS3k lexicon, data, code or output)
+
+**Why.** In WS3h (A16) no method met the working criterion. The slot rule `S` read ordinary words as
+product families ("number" as "Ember", "name" as "Sesame") and asked on every "X, not the Y" request. The
+owner approved registering a follow-up.
+
+**Unchanged.** The 0.90 accuracy floor, the configuration of record, and no fine-tuning.
+
+**Seen before registration (this is design data, not evidence).** The rule below was drafted from WS3h's
+failures and tried, without a model, on WS3g and WS3h, both already seen. It asked on 116/120 unclear and
+52/600 clear WS3g items, and on 293/300 unclear and 30/420 clear WS3h items. On WS3h without the negation
+step it asked on 90/420 clear items. These numbers are optimistic, because the rule was written after
+reading those items. The catalog lookup (`K`) was right on 371/420 clear WS3h items, vs 346/420 for the
+model that never asks.
+
+**The rule `S2`, precisely.** Text is folded as in WS3g (NFD, marks removed, casefold).
+1. *Negation.* Remove each span that starts at "not", "instead of", "rather than", "όχι" or "αντί για"
+   (whole words) and runs to the next `. , ; : ! ?`, bracket or line end.
+2. *Family.* If any word equals or starts with a family name, the families found are those. Only if there
+   are none: families within Damerau–Levenshtein distance 1 (adjacent swaps count as one) of a word.
+3. *Noun.* WS3h's noun similarity (best trigram Dice over the noun and its aliases, windows of 1–4
+   words), after dropping the words matched as a family.
+4. **Ask** unless exactly one family was found, the best noun is at least τn, and no other noun ties it.
+
+**τn = 0.40, fixed now.** A16's calibration rule (most unclear items asked, at most 10% of clear) gives this
+on WS3g and WS3h pooled, over the grid 0.30–0.70 by 0.05: 82/1,020 clear and 409/420 unclear asked. At
+0.45 it is 110/1,020, over the cap. It is not re-tuned.
+
+| Arm | Rule | Role |
+|---|---|---|
+| `N` | never asks | reference |
+| `S` | WS3h's slot rule, thresholds 0.40/0.40 unchanged | reference |
+| `S2` | the rule above | **primary** |
+| `S2V` | `S2`, or the emitted code is not in the catalog | secondary |
+| `S2-neg` | `S2` without step 1 | ablation |
+| `S2-fam` | `S2` with `S`'s family matching in step 2 | ablation |
+| `K` | `S2`; when it does not ask, the code is looked up in the catalog from the family and noun it found, and the other fields stay the model's | secondary |
+
+All arms use `TA` (top 3) and the configuration of record, and are computed from **one** generation pass
+(`N`'s). `K` was added because the lookup costs nothing extra. It would be a different system design, not a
+retriever.
+
+**Test data (fixed now).** `experiments/campaign4/ws3k/data3k.py`, seed 9463: 1,200 new synthetic items,
+spread evenly over the three splits.
+- **Clear (720):** `en_plain` 120, `en_syn` 180, `en_noise` 120, `distractor` 120 (60 English, 60 Greek), `el`
+  180.
+- **Unclear (480), half English and half Greek:** `noun_only`, `family_only`, `two_family`, `no_product`,
+  `unknown_family` × 60 each; and two kinds in **no earlier study**: `two_noun` ("the Ember tent or lantern")
+  × 90 and `negated_only` ("the other one, not the Ember tent") × 90.
+
+**Independent wording.** `S2`'s cue list came from phrasing I had already seen, so testing it on the same
+phrasing would be circular. A fourth fresh subagent, told to use no tools, writes a new lexicon: templates,
+synonyms outside all earlier lists, Greek terms, verbs, vague phrases, unsold families, **at least eight
+English and eight Greek ways to say "X and not Y"**, and wordings for the two new kinds. It is told what each
+item type means, but not shown the rule, its cues, the aliases or WS3h's failures. It is asked for ordinary
+e-mail wording and is not told that everyday words caused trouble. If its phrasing misses a cue, the rule fails
+there and the cue list is not extended. The share of distractor items with a listed cue is reported.
+
+**Outcomes** are A16's, on the product code: right code / silent wrong code / asked needlessly on clear
+items; asked / silent guess on unclear ones.
+
+**Primary (all on `S2`).**
+1. *Working criterion*, unchanged from A16: asks on ≥ 0.90 of unclear **and** ≤ 0.10 of clear items. With
+   Wilson 95% bounds, "met (confirmed)" needs at least 445/480 and at most 56/720. "Met on the point
+   estimates" needs at least 432/480 and at most 72/720.
+2. *Right decisions* vs `S` and vs `N`: exact McNemar on 1,200 items, Holm over the two. This composite
+   depends on the 720/480 mix, so its parts are always reported next to it.
+
+**Secondary.**
+- Everything by item type and language, and separately for the two new kinds.
+- The two ablations and `S2V`, descriptive.
+- `K` vs `S2` on the right code for the clear items `S2` does not ask on: exact McNemar, uncorrected.
+- Exact match on the 720 clear items against the 0.90 floor (A12's three tiers), for `N`, `S2` and `K`, an asked
+  item counting as not correct. English and Greek are shown separately.
+- The question's product list from `S2`'s slots, scored as in A16. For `two_noun` the true candidates are the
+  two products. `negated_only` has no list.
+
+**What this cannot show.** The rule assumes that products are named "family noun" and that the family is a
+brand-like word. A shop with other names would need a different rule. All items are synthetic, the share of
+unclear requests is chosen, and the Greek is unreviewed (A18; its packet does not cover this lexicon).
+
+**Outcome rule.** If `S2` meets the criterion, it is reported to the owner as an option, and a further amendment
+adds it to A19's arms before any real e-mail is run. If not, that is reported as it is, with no third rule
+tuned on this data. The agent changes no configuration either way.
+
+**Order of work.** Lexicon committed; then data, pinned by sha256; then code, tested on WS3h items and frozen;
+then one run. **Smoke:** nine WS2 items with the 0.5B stand-in. **Cost:** 1,200 generations, about 40
+minutes at WS3h's measured 1.8 s/query, on CPU.

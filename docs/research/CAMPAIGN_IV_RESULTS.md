@@ -2071,7 +2071,8 @@ Measured cost: 2674 s (45 min) on 4 CPU threads, under the A10 estimate of 1–2
 | Phase 1 rater validation | infrastructure implemented | **Needs human labellers.** Two independent people per item, an adjudicator, and attestation keys. No agent may write these labels. |
 | Greek review by a fluent person (A18) | packet ready, **no review exists** | **Needs a person found by the owner.** Send `benchmarks/open_models/campaign4/greek_review/greek_review.csv` only, not `intended.json`. No agent may fill it in. |
 | Test on real, consented e-mails (A19) | rules, templates and checker ready, **no data exists** | **Needs owner-supplied, consented, de-identified e-mails with human labels** (`experiments/campaign4/real_email/README.md`). The runner is written once the catalog's format is known. |
-| WS3 follow-up: Greek action handling; an ask-back rule that matches whole family names and handles "X, not the Y"; choosing among similar rows; calibrated int4/int8 (GPTQ, AWQ), compiled kernels | proposed | Each needs an amendment and new test items. Fixing the model itself needs the owner to lift the no-fine-tuning rule. |
+| WS3k corrected ask-back rule (A20) | **registered**, not built or run | None. Next: lexicon, data, frozen code, one run (about 40 minutes of compute). |
+| WS3 follow-up: Greek action handling; choosing among similar rows; calibrated int4/int8 (GPTQ, AWQ), compiled kernels | proposed | Each needs an amendment and new test items. Fixing the model itself needs the owner to lift the no-fine-tuning rule. |
 | ComputeMesh distributed runs | adapter implemented | No live coordinator available to this session |
 | Integration with other Noetform projects | proposed (`NOETFORM_INTERFACE_NOTES.md`) | Owners of those projects |
 
