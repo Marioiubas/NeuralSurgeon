@@ -122,16 +122,23 @@ pub fn start_episode(engine: &mut Engine, goal: &Goal) -> Result<Session, Error>
     let sku = &s.orders.get(&goal.order).and_then(|o| o.line(goal.line)).ok_or_else(unknown)?.sku;
     let new = goal.new_sku.as_deref().and_then(name);
     let text = catalog::message(&lang, goal, &name(sku).ok_or_else(unknown)?, new.as_deref());
-    let (ticket, episode) = (Some(goal.ticket.as_str()), Some(goal.episode.as_str()));
-    engine.world(
-        &goal.customer,
-        Role::Customer,
-        ticket,
-        episode,
-        Body::MessagePosted { ticket: goal.ticket.clone(), from: Speaker::Customer, kind: MessageKind::Message, text },
-    )?;
+    customer_says(engine, goal, text)?;
+    assign(engine, goal)
+}
+
+/// The customer writes something on the ticket.
+pub fn customer_says(engine: &mut Engine, goal: &Goal, text: String) -> Result<i64, Error> {
+    let body =
+        Body::MessagePosted { ticket: goal.ticket.clone(), from: Speaker::Customer, kind: MessageKind::Message, text };
+    engine.world(&goal.customer, Role::Customer, Some(&goal.ticket), Some(&goal.episode), body)
+}
+
+/// Gives the ticket to an employee.
+pub fn assign(engine: &mut Engine, goal: &Goal) -> Result<Session, Error> {
+    let unknown = || Error::Fault(Fault(format!("{}: unknown ticket", goal.episode)));
     let lease = engine.state.tickets.get(&goal.ticket).ok_or_else(unknown)?.lease + 1;
-    engine.world("world", Role::System, ticket, episode, Body::LeaseTaken { ticket: goal.ticket.clone(), lease })?;
+    let body = Body::LeaseTaken { ticket: goal.ticket.clone(), lease };
+    engine.world("world", Role::System, Some(&goal.ticket), Some(&goal.episode), body)?;
     let number: usize = goal.ticket.bytes().map(usize::from).sum();
     Ok(Session {
         actor: SUPPORT[number % SUPPORT.len()].to_owned(),
@@ -399,7 +406,7 @@ impl World<'_> {
     fn answer_ticket(&mut self, goal: Goal) -> Result<(), Error> {
         let session = start_episode(&mut self.engine, &goal)?;
         let handled = baseline::handle(&mut self.engine, &session, &goal.episode, &goal, Baseline::Ref)?;
-        if handled.escalated {
+        if handled.escalates() {
             let t = self.engine.now() + self.rng(&format!("manager/{}", goal.episode)).range(60, 2 * DAY);
             self.schedule(t, Job::ManagerReturn(goal));
         } else if let Some(answer) = handled.answer {

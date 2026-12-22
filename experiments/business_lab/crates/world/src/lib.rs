@@ -3,12 +3,14 @@
 //! No model is involved. Everything here follows from the seed.
 
 pub mod baseline;
+mod card;
 mod catalog;
 mod run;
 
 use serde::{Deserialize, Serialize};
 
-pub use run::{Observer, Summary, run, start_episode};
+pub use card::Card;
+pub use run::{Observer, Summary, assign, customer_says, run, start_episode};
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]

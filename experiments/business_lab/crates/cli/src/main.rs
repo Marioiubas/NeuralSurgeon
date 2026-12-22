@@ -5,6 +5,7 @@
 
 mod company;
 mod history;
+mod serve;
 mod storage;
 
 use std::path::Path;
@@ -21,7 +22,9 @@ const USAGE: &str = "usage:
   bizlab histories <out.json> [histories] [commands]     C1, C2, C3
   bizlab bugs <out.json> [histories] [commands]          C4 (needs --features planted-bugs)
   bizlab company <out-dir> <database url> <seed> [small] C3, C5 to C8
-  bizlab storage <out.json> <database url>               C9 to C11";
+  bizlab storage <out.json> <database url>               C9 to C11
+  bizlab cards <seed> [small]                            what each simulated customer knows
+  bizlab serve <seed> [small]                            conversations over standard input and output";
 
 #[derive(Debug)]
 pub struct Failure(pub String);
@@ -123,6 +126,11 @@ fn write(path: &str, value: &Value) -> Result<bool, Failure> {
     Ok(passed)
 }
 
+fn config(seed: &str, size: &[&str]) -> Result<Config, Failure> {
+    let seed = seed.parse()?;
+    Ok(if size == ["small"] { Config::small(seed) } else { Config::meridian(seed) })
+}
+
 fn main_or_fail() -> Result<bool, Failure> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let args: Vec<&str> = args.iter().map(String::as_str).collect();
@@ -135,8 +143,8 @@ fn main_or_fail() -> Result<bool, Failure> {
         ["bugs", ..] => Err(Failure("build with --features planted-bugs".into())),
         ["company", dir, url, seed, size @ ..] => {
             std::fs::create_dir_all(dir)?;
-            let seed = seed.parse()?;
-            let config = if size == ["small"] { Config::small(seed) } else { Config::meridian(seed) };
+            let config = config(seed, size)?;
+            let seed = config.seed;
             let label = format!("{}-{seed}", config.company);
             let value = company::check(&config, &label, url, Path::new(dir))?;
             write(&format!("{dir}/{label}.json"), &value)
@@ -152,6 +160,14 @@ fn main_or_fail() -> Result<bool, Failure> {
                 out,
                 &json!({"registered_size": true, "passed": passed, "crashes": crashes, "races": races, "tampering": tampering}),
             )
+        }
+        ["cards", seed, size @ ..] => {
+            print!("{}", serve::cards(&config(seed, size)?)?);
+            Ok(true)
+        }
+        ["serve", seed, size @ ..] => {
+            serve::serve(&config(seed, size)?, std::io::stdin().lock(), std::io::stdout().lock())?;
+            Ok(true)
         }
         ["crash-child", url, run, kind, point] => storage::crash_child(url, run, kind, point).map(|()| false),
         _ => Err(Failure(USAGE.into())),
