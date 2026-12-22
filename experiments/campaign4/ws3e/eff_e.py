@@ -74,7 +74,11 @@ class Retriever(ws2.Retriever):
             "token_normalization": "A13 plural rule" if self.norm else None,
         }
         store = ws2.sha_bytes(ws2.canon(d["catalogs"]).encode())
-        return ("retrieval", {"store": store, "retrieval_config": ws2.sha_bytes(ws2.canon(cfg).encode())}, {"k": self.k})
+        return (
+            "retrieval",
+            {"store": store, "retrieval_config": ws2.sha_bytes(ws2.canon(cfg).encode())},
+            {"k": self.k},
+        )
 
 
 def main() -> None:

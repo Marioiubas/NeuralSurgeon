@@ -68,7 +68,10 @@ def main() -> None:
     asked = {a: [code[src[a]][i] is None or (a in gate and gate[a][i]) for i in n] for a in ARMS}
     gold = [r["expected"][k] for r, k in zip(rows, key, strict=True)]
     exact = {a: [bool(gen[src[a]][i]["correct"]) and rows[i]["clear"] and not asked[a][i] for i in n] for a in ARMS}
-    right = {a: [asked[a][i] if not rows[i]["clear"] else (not asked[a][i] and code[src[a]][i] == gold[i]) for i in n] for a in ARMS}
+    right = {
+        a: [asked[a][i] if not rows[i]["clear"] else (not asked[a][i] and code[src[a]][i] == gold[i]) for i in n]
+        for a in ARMS
+    }
     clear = [i for i in n if rows[i]["clear"]]
     unclear = [i for i in n if not rows[i]["clear"]]
     out: dict = {"protocol": "CAMPAIGN_IV_PROTOCOL.md A16", "thresholds": th, "arms": {}}
@@ -87,7 +90,8 @@ def main() -> None:
                 "silent_wrong_code": rate([wrong[i] for i in clear]),
                 "asked": ac,
                 "exact_match_asked_counts_as_wrong": ad.verdict(sum(exact[a][i] for i in clear), len(clear)),
-                "exact_match_when_answered": rate([exact[a][i] for i in answered]) | {"coverage": len(answered) / len(clear)},
+                "exact_match_when_answered": rate([exact[a][i] for i in answered])
+                | {"coverage": len(answered) / len(clear)},
             },
             "unclear": None
             if au is None
@@ -98,7 +102,10 @@ def main() -> None:
             },
             "criterion": None if au is None else criterion(au, ac),
             "silent_wrong_per_100_requests": 100 * sum(wrong) / len(rows),
-            "by_type": {k: {"n": len(v), "right_decision": sum(right[a][i] for i in v), "asked": sum(asked[a][i] for i in v)} for k, v in sorted(by.items())},
+            "by_type": {
+                k: {"n": len(v), "right_decision": sum(right[a][i] for i in v), "asked": sum(asked[a][i] for i in v)}
+                for k, v in sorted(by.items())
+            },
         }
     fake = {a: {"items": [{"id": rows[i]["id"], "correct": right[a][i]} for i in n]} for a in ARMS}
     out["confirmatory"] = ae.holm_tests(fake, {f"{a}_vs_N": (a, "N") for a in ARMS[1:]})
@@ -109,7 +116,9 @@ def main() -> None:
     for i in unclear:
         r = rows[i]
         c = sl.candidates(r["business"], sims[i], tf, tn)
-        examples.setdefault(f"{r['ptype']}:{r['lang']}", {"mention": r["mention"], "question": gates.question(lex, r["email"], c)})
+        examples.setdefault(
+            f"{r['ptype']}:{r['lang']}", {"mention": r["mention"], "question": gates.question(lex, r["email"], c)}
+        )
         if r["ptype"] in SEEN:
             e = cl.setdefault(r["ptype"], {"n": 0, "holds_all": 0, "exact_list": 0, "sizes": []})
             got = {x["sku"] for x in c}
@@ -129,7 +138,23 @@ def main() -> None:
     for a in ARMS:
         v = out["arms"][a]
         c, u = v["clear"], v["unclear"]
-        print(a, "right", v["right_decision"]["k"], "| clear: right", c["right_code"]["k"], "wrong", c["silent_wrong_code"]["k"], "asked", c["asked"]["k"], "exact", c["exact_match_asked_counts_as_wrong"]["correct"], "| unclear asked", u and (u["asked"]["k"], u["seen_kinds"]["k"], u["unseen_kinds"]["k"]), "|", v["criterion"])
+        print(
+            a,
+            "right",
+            v["right_decision"]["k"],
+            "| clear: right",
+            c["right_code"]["k"],
+            "wrong",
+            c["silent_wrong_code"]["k"],
+            "asked",
+            c["asked"]["k"],
+            "exact",
+            c["exact_match_asked_counts_as_wrong"]["correct"],
+            "| unclear asked",
+            u and (u["asked"]["k"], u["seen_kinds"]["k"], u["unseen_kinds"]["k"]),
+            "|",
+            v["criterion"],
+        )
     for t, c in out["confirmatory"].items():
         print(t, c["only_a"], c["only_b"], f"{c['p_holm']:.3g}", c["result"])
     print(json.dumps(cl), out["outcome"])

@@ -131,9 +131,20 @@ def main() -> None:
     for a in ALL:
         v = out["arms"][a]
         pt_s = {t: f"{x['correct']}/{x['n']}" for t, x in v["per_type"].items()}
-        print(a, v["correct"], "/", v["n"], round(v["accuracy"], 4), [round(x, 4) for x in v["wilson95"]], v["verdict"], pt_s)
+        print(
+            a,
+            v["correct"],
+            "/",
+            v["n"],
+            round(v["accuracy"], 4),
+            [round(x, 4) for x in v["wilson95"]],
+            v["verdict"],
+            pt_s,
+        )
     for t, c in conf.items():
-        print(t, c["a"], c["correct_a"], "vs", c["b"], c["correct_b"], c["only_a"], c["only_b"], c["p_holm"], c["result"])
+        print(
+            t, c["a"], c["correct_a"], "vs", c["b"], c["correct_b"], c["only_a"], c["only_b"], c["p_holm"], c["result"]
+        )
     print("recall:", {k: v["retrieved"] for k, v in out["recall"].items()})
     print("outcome:", out["outcome"])
     print("decision:", rec, acceptable)

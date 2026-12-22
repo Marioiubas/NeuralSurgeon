@@ -1,6 +1,6 @@
 """Campaign IV WS3h threshold calibration on WS3g only (amendment A16).
 
-    python calibrate.py WS3G_DATA CAL_JSON OUT_THRESHOLDS
+python calibrate.py WS3G_DATA CAL_JSON OUT_THRESHOLDS
 """
 
 from __future__ import annotations
@@ -17,7 +17,9 @@ ws2 = gates.rg.ws2
 CAP = 1.0 if ws2.SMOKE else 0.10
 
 
-def joint(clear: list[int], unclear: list[int], ask_s, gs: list[tuple], lp: list[float], v: list[bool], cap: float) -> dict:
+def joint(
+    clear: list[int], unclear: list[int], ask_s, gs: list[tuple], lp: list[float], v: list[bool], cap: float
+) -> dict:
     """A16.2: (τf, τn, τl), chosen together with "S or L" under the cap; V is added afterwards and also reported."""
     low = {t: [p < t for p in lp] for t in gates.GRID_L}
     best = None

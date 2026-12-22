@@ -1,7 +1,7 @@
 """Campaign IV WS3g retrievers (amendment A15). No model here is trained.
 
 T   WS3f tri-k3, unchanged.
-TA  trigram BM25 with catalog aliases, Unicode tokens (NFD, marks removed, casefold, ς->σ).
+TA  trigram BM25 with catalog aliases, Unicode tokens (NFD, marks removed, casefold, final sigma folded).
 E   intfloat/multilingual-e5-small, mean-pooled, L2-normalized, cosine.
 H   reciprocal-rank fusion of the full TA and E rankings, Σ 1/(60 + rank).
 HR  top 10 of H re-scored by BAAI/bge-reranker-v2-m3.
@@ -128,7 +128,9 @@ class Reranker:
 
     def scores(self, query: str, passages: list[str]) -> list[float]:
         with self.torch.no_grad():
-            enc = self.tok([query] * len(passages), passages, padding=True, truncation=True, max_length=512, return_tensors="pt")
+            enc = self.tok(
+                [query] * len(passages), passages, padding=True, truncation=True, max_length=512, return_tensors="pt"
+            )
             return self.model(**enc).logits[:, 0].float().tolist()
 
 
@@ -150,9 +152,7 @@ def compute(d: dict, rows: list[dict], name: str) -> tuple[dict, dict, float]:
     al = aliases()
     canon = {b: [f"{c['product']}: {c['sku']}" for c in cat] for b, cat in d["catalogs"].items()}
     names = {b: [c["product"] for c in cat] for b, cat in d["catalogs"].items()}
-    ali_text = {
-        b: [" ".join(al[noun_of(p)]["en"] + al[noun_of(p)]["el"]) for p in names[b]] for b in canon
-    }
+    ali_text = {b: [" ".join(al[noun_of(p)]["en"] + al[noun_of(p)]["el"]) for p in names[b]] for b in canon}
     ta = {b: GramBM25([f"{canon[b][i]} {ali_text[b][i]}" for i in range(len(canon[b]))], uni_trigrams) for b in canon}
     rank_ta = {(x["business"], x["email"]): ta[x["business"]].rank(x["email"]) for x in rows}
     cfg_ta = {"index": "bm25-char3-unicode", "k1": 1.5, "b": 0.75, "aliases_sha256": ws2.sha_file(ALIASES)}
@@ -190,7 +190,10 @@ def compute(d: dict, rows: list[dict], name: str) -> tuple[dict, dict, float]:
         rr = Reranker()
         for key in keys:
             pool = rank_h[key][:RERANK_POOL]
-            ps = [f"{names[key[0]][i]} ({', '.join(al[noun_of(names[key[0]][i])]['en'] + al[noun_of(names[key[0]][i])]['el'])})" for i in pool]
+            ps = [
+                f"{names[key[0]][i]} ({', '.join(al[noun_of(names[key[0]][i])]['en'] + al[noun_of(names[key[0]][i])]['el'])})"  # noqa: E501
+                for i in pool
+            ]
             sc = rr.scores(key[1], ps)
             order = sorted(range(len(pool)), key=lambda j: (-sc[j], j))
             picked[key] = [canon[key[0]][pool[j]] for j in order[:K]]
@@ -210,9 +213,11 @@ def compute(d: dict, rows: list[dict], name: str) -> tuple[dict, dict, float]:
             rest = [r for r in hrows if r != g][: K - 1]
             rest.insert(oracle_position(x["id"]), g)
             picked[key] = rest
-        return picked, cfg | cfg_h | {"oracle": "gold + top-2 non-gold of H, position from sha256(id)"}, (
-            time.perf_counter() - t0
-        ) / len(rows)
+        return (
+            picked,
+            cfg | cfg_h | {"oracle": "gold + top-2 non-gold of H, position from sha256(id)"},
+            (time.perf_counter() - t0) / len(rows),
+        )
     raise SystemExit(f"unknown retriever {name}")
 
 
@@ -228,4 +233,8 @@ class Fixed(ws2.Retriever):
 
     def op(self, d: dict) -> tuple[str, dict, dict]:
         store = ws2.sha_bytes(ws2.canon(d["catalogs"]).encode())
-        return ("retrieval", {"store": store, "retrieval_config": ws2.sha_bytes(ws2.canon(self.cfg).encode())}, {"k": K})
+        return (
+            "retrieval",
+            {"store": store, "retrieval_config": ws2.sha_bytes(ws2.canon(self.cfg).encode())},
+            {"k": K},
+        )

@@ -135,11 +135,20 @@ def main() -> None:
     ops += [ws2.prompt_op(ws2.template_spec(d, "retrieval", shots)), retr.op(d)]
     ident = ws2.identity(f"ws3h-{arm}", base, runtime, ops)
     ps = [
-        tok.apply_chat_template(ws2.messages(d, r, "retrieval", shots, retr), tokenize=False, add_generation_prompt=True)
+        tok.apply_chat_template(
+            ws2.messages(d, r, "retrieval", shots, retr), tokenize=False, add_generation_prompt=True
+        )
         for r in rows
     ]
     keys = [d["businesses"][r["business"]]["keys"]["sku"] for r in rows]
-    rec: dict = {"arm": arm, "protocol": PROTOCOL, "producer": PRODUCER, "scheme": "bf16", "retriever": "TA", "shots": shots}
+    rec: dict = {
+        "arm": arm,
+        "protocol": PROTOCOL,
+        "producer": PRODUCER,
+        "scheme": "bf16",
+        "retriever": "TA",
+        "shots": shots,
+    }
     cost: dict = {"retrieval_s_per_query": retr_s, "setup_s": setup_s, "rss_after_setup_mb": eff.rss_mb()}
     if arm == "cal":
         ref = json.loads((g_raw / "TA.json").read_text())
@@ -163,7 +172,13 @@ def main() -> None:
             it["code_min_prob"] = c
         cost["scoring_s_per_query"] = (time.perf_counter() - t0) / len(rows)
     cost |= {"peak_rss_mb": eff.peak_mb(), "weight_bytes": eff_b.weight_bytes(model)}
-    rec |= {"items": items, "retrieval_config": cfg, "identity": ident.manifest(), "identity_digest": ident.digest, "cost": cost}
+    rec |= {
+        "items": items,
+        "retrieval_config": cfg,
+        "identity": ident.manifest(),
+        "identity_digest": ident.digest,
+        "cost": cost,
+    }
     (out / f"{arm}.json").write_text(json.dumps(rec, indent=1, allow_nan=False, ensure_ascii=False) + "\n")
     print(arm, len(items), "items", cost, flush=True)  # no accuracy is printed
 

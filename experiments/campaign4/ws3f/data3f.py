@@ -127,12 +127,7 @@ def build(d: dict) -> dict[str, list[dict]]:
             for r in json.loads((p / f"{s}.json").read_text()):
                 used.add(r["expected"][d["businesses"][r["business"]]["keys"]["order"]])
     orders: set[str] = set()
-    banned = {
-        t
-        for cat in d["catalogs"].values()
-        for c in cat
-        for t in re.findall(r"[a-z0-9]+", c["product"].lower())
-    }
+    banned = {t for cat in d["catalogs"].values() for c in cat for t in re.findall(r"[a-z0-9]+", c["product"].lower())}
 
     def order(biz: str) -> str:
         while True:

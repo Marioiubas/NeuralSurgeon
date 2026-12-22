@@ -79,11 +79,18 @@ def dice(a: set, b: set) -> float:
 class Slots:
     def __init__(self, d: dict):
         al = rg.aliases()
-        self.products = {b: [(c["product"].split(" ", 1)[0], rg.noun_of(c["product"]), c) for c in cat] for b, cat in d["catalogs"].items()}
+        self.products = {
+            b: [(c["product"].split(" ", 1)[0], rg.noun_of(c["product"]), c) for c in cat]
+            for b, cat in d["catalogs"].items()
+        }
         self.fams = {b: sorted({f for f, _, _ in p}) for b, p in self.products.items()}
         self.nouns = {b: sorted({n for _, n, _ in p}) for b, p in self.products.items()}
         self.fg = {f: (rg.fold(f), set(rg.uni_trigrams(f))) for fs in self.fams.values() for f in fs}
-        self.ng = {n: [set(rg.uni_trigrams(t)) for t in [n, *al[n]["en"], *al[n]["el"]]] for ns in self.nouns.values() for n in ns}
+        self.ng = {
+            n: [set(rg.uni_trigrams(t)) for t in [n, *al[n]["en"], *al[n]["el"]]]
+            for ns in self.nouns.values()
+            for n in ns
+        }
 
     def sims(self, biz: str, email: str) -> tuple[dict, dict]:
         words = re.findall(r"\w+", rg.fold(email))
@@ -91,7 +98,9 @@ class Slots:
         fam = {}
         for f in self.fams[biz]:
             name, g = self.fg[f]
-            fam[f] = max(1.0 if w.startswith(name) and len(w) > len(name) else dice(g, x) for w, x in zip(words, wg, strict=True))
+            fam[f] = max(
+                1.0 if w.startswith(name) and len(w) > len(name) else dice(g, x) for w, x in zip(words, wg, strict=True)
+            )
         wins = [set().union(*wg[i : i + n]) for n in range(1, 5) for i in range(len(wg) - n + 1)]
         noun = {n: max(dice(g, w) for g in self.ng[n] for w in wins) for n in self.nouns[biz]}
         return fam, noun
@@ -128,7 +137,16 @@ def choose(options: list[tuple], clear: list[int], unclear: list[int], ask, cap:
             continue
         key = (-u, c, o)
         if best is None or key < best[0]:
-            best = (key, {"threshold": list(o), "asked_clear": c, "n_clear": len(clear), "asked_unclear": u, "n_unclear": len(unclear)})
+            best = (
+                key,
+                {
+                    "threshold": list(o),
+                    "asked_clear": c,
+                    "n_clear": len(clear),
+                    "asked_unclear": u,
+                    "n_unclear": len(unclear),
+                },
+            )
     if best is None:
         raise SystemExit("no threshold satisfies the cap")
     return best[1]

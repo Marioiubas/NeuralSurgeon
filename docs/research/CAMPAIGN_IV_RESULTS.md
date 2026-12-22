@@ -1237,6 +1237,13 @@ experiments/campaign4/ws3i/run_all.sh
 cd experiments/campaign4/ws3i && B=../../../benchmarks/open_models/campaign4 && python analyze_i.py $B/ws3i/raw $B/ws3g/raw $B/ws3i/analysis.json $B/ws3g/data
 ```
 
+### Style-only change after the runs (2026-12-22)
+
+Eleven WS3e–WS3h scripts were reformatted to pass the repository's lint check, so their sha256 no longer
+matches the freeze commits. The code is the same: apart from docstrings, each file's syntax tree is
+identical to the committed version, and re-running the WS3g, WS3h and WS3i analyses gives byte-identical
+output. The frozen versions remain in the history (`cc27028`, `82ba6c8`, `d249a1b`).
+
 ## WS4 — Forma Recovery Lab, first controlled study (executed, CPU)
 
 Design: amendment A3, written before any WS4 code or output existed. Code frozen in

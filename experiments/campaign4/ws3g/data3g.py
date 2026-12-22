@@ -101,7 +101,15 @@ def build(d: dict, lex: dict) -> dict[str, list[dict]]:
         k = b["keys"]
         sku = None if ptype == "ambiguous" else item["sku"]
         expected = {k["order"]: o, k["sku"]: sku, k["quantity"]: qty, k["action"]: b["labels"][concept]}
-        return {"id": rid, "business": biz, "email": email, "expected": expected, "template": tmpl, "name": name, **extra}
+        return {
+            "id": rid,
+            "business": biz,
+            "email": email,
+            "expected": expected,
+            "template": tmpl,
+            "name": name,
+            **extra,
+        }
 
     cats = d["catalogs"]
     out: dict[str, list[dict]] = {s: [] for s in SPLITS}
@@ -121,7 +129,9 @@ def build(d: dict, lex: dict) -> dict[str, list[dict]]:
                 kk = kinds["test_unseen_sku"][i if biz == "A" else n // 2 + i]
                 out["test_unseen_sku"].append(row(f"g-tu-{t}-{biz}-{i}", biz, held[i % 12], t, kk))
         for i in range(n):
-            out["test_unseen_biz"].append(row(f"g-tc-{t}-C-{i}", "C", rng.choice(cats["C"]), t, kinds["test_unseen_biz"][i]))
+            out["test_unseen_biz"].append(
+                row(f"g-tc-{t}-C-{i}", "C", rng.choice(cats["C"]), t, kinds["test_unseen_biz"][i])
+            )
     return out
 
 

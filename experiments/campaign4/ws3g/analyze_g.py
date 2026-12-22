@@ -24,7 +24,13 @@ ad = ae.ad
 FLOOR, ALPHA = ad.FLOOR, ad.ALPHA
 ALL = ("T", "TA", "E", "H", "HR", "O")
 CANDIDATES = ("TA", "E", "H", "HR")
-TESTS = {"TA_vs_T": ("TA", "T"), "E_vs_T": ("E", "T"), "H_vs_T": ("H", "T"), "HR_vs_T": ("HR", "T"), "HR_vs_H": ("HR", "H")}
+TESTS = {
+    "TA_vs_T": ("TA", "T"),
+    "E_vs_T": ("E", "T"),
+    "H_vs_T": ("H", "T"),
+    "HR_vs_T": ("HR", "T"),
+    "HR_vs_H": ("HR", "H"),
+}
 
 
 def unamb(arm: dict) -> dict:
@@ -135,14 +141,25 @@ def main() -> None:
     )
     cands = [a for a in CANDIDATES if out["arms"][a]["accuracy"] >= FLOOR]
     out["outcome"] = (
-        f"candidate retriever(s) reported to the owner: {cands}" if cands else "no tested retriever reaches the 0.90 floor"
+        f"candidate retriever(s) reported to the owner: {cands}"
+        if cands
+        else "no tested retriever reaches the 0.90 floor"
     ) + "; the configuration of record is not changed by an agent; no fine-tuning follows from this study"
     out["status"] = "complete"
     dst.write_text(json.dumps(out, indent=1, allow_nan=False) + "\n")
     for a in ALL:
         v = out["arms"][a]
         pt = {t: f"{x['correct']}/{x['n']}" for t, x in v["per_type"].items()}
-        print(a, v["correct"], "/", v["n"], round(v["accuracy"], 4), [round(x, 4) for x in v["wilson95"]], v["verdict"], pt)
+        print(
+            a,
+            v["correct"],
+            "/",
+            v["n"],
+            round(v["accuracy"], 4),
+            [round(x, 4) for x in v["wilson95"]],
+            v["verdict"],
+            pt,
+        )
     for t, c in out["confirmatory"].items():
         print(t, c["correct_a"], "vs", c["correct_b"], c["only_a"], c["only_b"], f"{c['p_holm']:.3g}", c["result"])
     print("decomposition:", decomp)
