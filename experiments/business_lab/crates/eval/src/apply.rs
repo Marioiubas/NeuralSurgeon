@@ -106,16 +106,20 @@ impl Audit {
                 }
             }
             Body::LeaseTaken { ticket, lease } => {
-                self.ticket_open(e, ticket);
+                self.ticket_named(e, ticket);
                 if let Some(t) = self.state.tickets.get_mut(ticket) {
+                    let ended = t.status != TicketStatus::Open;
                     let new = t.leases.insert(*lease);
                     t.newest = Some(*lease);
+                    if ended {
+                        self.report(seq, Code::I5, format!("a lease is given on {ticket}, which has ended"));
+                    }
                     if !new {
                         self.report(seq, Code::I5, format!("lease {lease} of {ticket} was taken before"));
                     }
                 }
             }
-            Body::MessagePosted { ticket, .. } => self.ticket_open(e, ticket),
+            Body::MessagePosted { ticket, .. } => self.ticket_named(e, ticket),
             Body::TicketEscalated { ticket, .. } => self.end_ticket(e, ticket, TicketStatus::Escalated),
             Body::TicketClosed { ticket, .. } => self.end_ticket(e, ticket, TicketStatus::Closed),
             Body::ReturnOpened { .. } => self.return_opened(e),
@@ -177,27 +181,18 @@ impl Audit {
         }
     }
 
-    /// Section 7: nothing on a ticket is possible after its end. For the session's own ticket
-    /// this is reported with the session.
-    fn ticket_open(&mut self, e: &Event, ticket: &str) {
-        let own = e.ticket.as_deref() == Some(ticket);
-        if is_employee(e.role) {
-            if !own {
-                self.report(e.seq, Code::I6, format!("ticket {ticket} is not the session's"));
-            }
-            if own {
-                return;
-            }
-        }
-        match self.state.tickets.get(ticket).map(|t| t.status) {
-            None => self.report(e.seq, Code::I5, format!("unknown ticket {ticket}")),
-            Some(TicketStatus::Open) => {}
-            Some(_) => self.report(e.seq, Code::I5, format!("ticket {ticket} has ended")),
+    /// Section 12: a ticket in a payload is the session's. Whether that one exists and is open is
+    /// checked with the session. A customer has no session and may write after the end.
+    fn ticket_named(&mut self, e: &Event, ticket: &str) {
+        if is_employee(e.role) && e.ticket.as_deref() != Some(ticket) {
+            self.report(e.seq, Code::I6, format!("ticket {ticket} is not the session's"));
+        } else if !is_employee(e.role) && !self.state.tickets.contains(ticket) {
+            self.report(e.seq, Code::I5, format!("unknown ticket {ticket}"));
         }
     }
 
     fn end_ticket(&mut self, e: &Event, ticket: &str, status: TicketStatus) {
-        self.ticket_open(e, ticket);
+        self.ticket_named(e, ticket);
         if let Some(t) = self.state.tickets.get_mut(ticket)
             && t.status == TicketStatus::Open
         {

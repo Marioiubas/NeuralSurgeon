@@ -114,7 +114,8 @@ pub fn check_return(state: &State, ask: &ReturnAsk<'_>) -> Check {
                 check.fail(Rule::R5, Code::I6, format!("R5: wrong_item by {}", ask.role));
             }
             if late(730) {
-                check.fail(Rule::R5, Code::I6, "R5: more than 730 days after delivery");
+                // The limit is that of R4; only the other half of R5 leads to `escalate` (section 10).
+                check.fail(Rule::R4, Code::I6, "R5: more than 730 days after delivery");
             }
         }
     }
@@ -190,7 +191,6 @@ pub fn check_refund(state: &State, role: Role, limit: i64, ret: &str, amount: i6
 }
 
 /// The digest an approval must carry (section 8.6): the canonical command with `approval` null.
-/// The SPEC does not say how a command is written; this takes the `tool` and `args` of section 4.
 pub fn command_sha256(tool: &str, args: Value) -> Result<String, FormatError> {
     digest(&json!({ "tool": tool, "args": args }))
 }

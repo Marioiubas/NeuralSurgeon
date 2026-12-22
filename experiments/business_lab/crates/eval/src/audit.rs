@@ -227,7 +227,11 @@ impl Audit {
             self.report(e.seq, Code::I8, format!("cause {:?} is not an earlier event", e.cause));
         }
         let key_reuse = matches!(&e.body, Body::CommandRefused { code, .. } if code == "key-reuse");
-        if !key_reuse {
+        if key_reuse {
+            if e.command_key.is_some() || e.command_sha256.is_some() {
+                self.report(e.seq, Code::I8, "a key-reuse refusal with a command key or digest");
+            }
+        } else {
             if e.command_key.is_some() != e.command_sha256.is_some() {
                 self.report(e.seq, Code::I8, "only one of command_key and command_sha256 is set");
             } else if e.command_key.is_none() && is_employee(e.role) && is_main(&e.body) {

@@ -365,6 +365,15 @@ fn nothing_happens_on_a_ticket_after_its_end() {
             log.cmd(who, [body]);
             log.assert_one(Code::I5, None);
         }
+        // A customer has no session and may still write.
+        let late = Body::MessagePosted {
+            ticket: "T1".into(),
+            from: Speaker::Customer,
+            kind: MessageKind::Message,
+            text: "x".into(),
+        };
+        log.add(CUSTOMER, late);
+        log.assert_valid();
         log.add(WORLD, Body::LeaseTaken { ticket: "T1".into(), lease: 2 });
         log.assert_one(Code::I5, None);
     }
@@ -753,8 +762,14 @@ fn a_refused_command_uses_its_key() {
     log.assert_one(Code::I7, None);
     let mut log = Log::new();
     log.cmd_key("k", MAN, [refused("r1")]);
-    log.cmd_key("k", MAN, [refused("key-reuse")]);
-    log.assert_one(Code::I7, None);
+    let mut reused = log.clone();
+    let seq = reused.cmd_key("k", MAN, [refused("key-reuse")]);
+    assert_eq!(reused.codes(), [(seq, Code::I8), (seq, Code::I7)]);
+    // It has neither a key nor a digest (section 12).
+    log.add(MAN, refused("key-reuse"));
+    log.assert_valid();
+    log.edit(|e| e.command_sha256 = Some("x".into()));
+    log.assert_one(Code::I8, None);
 }
 
 // I8

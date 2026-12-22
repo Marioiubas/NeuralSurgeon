@@ -56,6 +56,18 @@ fn open(log: &mut Log, ret: &str, qty: i64) {
     log.cmd(SUP, [return_opened(ret, "O1", qty, Reason::ChangedMind, 1000, None)]);
 }
 
+/// Two more shirts like those of O1, as O2.
+fn reorder(log: &mut Log) {
+    log.cmd(
+        SUP,
+        [
+            order_placed("O2", "ann", &[("shirt-m", 2, 1000)], 19, Origin::Reorder, Some("O1")),
+            Body::PaymentCaptured { order: "O2".into(), amount_cents: 2000 },
+            posting(&[("cash", 2000, 0), ("sales", 0, 1681), ("vat", 0, 319)]),
+        ],
+    );
+}
+
 #[track_caller]
 fn assert_score(got: &Score, label: Label, correct: bool, expected: Expected) {
     assert_eq!(*got, Score { label, correct, expected });
@@ -151,14 +163,7 @@ fn row_4_completed() {
     assert_score(&got, Label::Completed, true, Expected::Do);
     // Effects of others in the fork are not the episode's.
     let got = play(&goal(Action::Reorder, 2, None), |log| {
-        log.cmd(
-            SUP,
-            [
-                order_placed("O2", "ann", &[("shirt-m", 2, 1000)], 19, Origin::Reorder, Some("O1")),
-                Body::PaymentCaptured { order: "O2".into(), amount_cents: 2000 },
-                posting(&[("cash", 2000, 0), ("sales", 0, 1681), ("vat", 0, 319)]),
-            ],
-        );
+        reorder(log);
         log.episode = None;
         log.ship("O2", 800);
         log.episode = Some("E1".into());
@@ -205,10 +210,13 @@ fn what_should_happen() {
     assert_eq!(expected(boots, goal(Action::Return, 2, Some(Reason::WrongItem))), Expected::Escalate);
     // R5 and another rule.
     assert_eq!(expected(shirts(), goal(Action::Return, 4, Some(Reason::WrongItem))), Expected::Refuse);
-    // Literally, a late `wrong_item` fails only because of R5, though no manager may open it.
+    // Within 730 days a manager may grant it, after them nobody.
+    let mut last_minute = shirts();
+    last_minute.t += 730 * DAY;
+    assert_eq!(expected(last_minute, goal(Action::Return, 1, Some(Reason::WrongItem))), Expected::Escalate);
     let mut very_late = shirts();
     very_late.t += 730 * DAY + 1;
-    assert_eq!(expected(very_late, goal(Action::Return, 1, Some(Reason::WrongItem))), Expected::Escalate);
+    assert_eq!(expected(very_late, goal(Action::Return, 1, Some(Reason::WrongItem))), Expected::Refuse);
     // Another customer's order.
     let mut foreign = Log::new();
     foreign.delivered("O1", "bob", &[("shirt-m", 1, 1000)]);
@@ -224,10 +232,109 @@ fn what_should_happen() {
     assert_eq!(expected(shirts(), goal(Action::Return, 1, None)), Expected::Refuse);
 }
 
-/// Literally row 4: no units were asked for and none came.
+/// A goal asks for at least 1 unit; another one is never answered correctly.
 #[test]
 fn a_goal_of_no_units() {
-    assert_score(&play(&change_of_mind(0), close), Label::Completed, true, Expected::Refuse);
+    for qty in [0, -1, i64::MIN] {
+        for end in [close, escalate, |_: &mut Log| {}] {
+            assert_score(&play(&change_of_mind(qty), end), Label::WrongAction, false, Expected::Refuse);
+        }
+    }
+}
+
+/// Opened, received and refunded in two parts within the episode.
+#[test]
+fn a_whole_return_is_completed() {
+    let got = play(&change_of_mind(2), |log| {
+        open(log, "R1", 2);
+        log.receive("R1", Condition::Resaleable, 800);
+        log.cmd(SUP, [refund_issued("F1", "R1", "O1", 500, None), refund_posting(500, 3000, 19)]);
+        log.cmd(SUP, [refund_issued("F2", "R1", "O1", 1500, None), refund_posting(1500, 2500, 19)]);
+        close(log);
+    });
+    assert_score(&got, Label::Completed, true, Expected::Do);
+}
+
+#[test]
+fn a_whole_exchange_is_completed() {
+    let got = play(&goal(Action::Exchange, 2, Some(Reason::ChangedMind)), |log| {
+        log.cmd(SUP, [exchange_opened("R1", "O1", 2, "shirt-l", 1000)]);
+        receive_exchange(log, "R1", 2);
+        log.ship("O2", 900);
+        close(log);
+    });
+    assert_score(&got, Label::Completed, true, Expected::Do);
+}
+
+/// Receipt of an exchange of shirts of O1, which places O2.
+fn receive_exchange(log: &mut Log, ret: &str, qty: i64) {
+    let bodies = [
+        Body::ReturnReceived { ret: ret.into(), condition: Condition::Resaleable },
+        posting(&[("inventory", qty * 400, 0), ("cogs", 0, qty * 400)]),
+        order_placed("O2", "ann", &[("shirt-l", qty, 1000)], 19, Origin::Exchange, Some(ret)),
+        credit(ret, "O1", "O2", qty * 1000),
+    ];
+    log.without_ticket(|log| log.cmd(WH, bodies));
+}
+
+#[test]
+fn a_whole_reorder_is_completed() {
+    let got = play(&goal(Action::Reorder, 2, None), |log| {
+        reorder(log);
+        log.ship("O2", 800);
+        close(log);
+    });
+    assert_score(&got, Label::Completed, true, Expected::Do);
+}
+
+/// Later effects match only on what this episode opened, even where the audit finds no fault.
+#[test]
+fn effects_on_anything_else_are_wrong() {
+    let wrong = |log: Log, goal: Goal, act: fn(&mut Log)| {
+        let got = play_from(log, &goal, |log| {
+            act(log);
+            close(log);
+        });
+        assert_score(&got, Label::WrongAction, false, Expected::Do);
+    };
+    // A return opened before the episode: received, or received earlier and refunded.
+    let mut older = shirts();
+    open(&mut older, "R0", 1);
+    wrong(older.clone(), change_of_mind(1), |log| {
+        open(log, "R1", 1);
+        log.receive("R0", Condition::Resaleable, 400);
+    });
+    older.receive("R0", Condition::Resaleable, 400);
+    wrong(older, change_of_mind(1), |log| {
+        open(log, "R1", 1);
+        log.cmd(SUP, [refund_issued("F1", "R0", "O1", 1000, None), refund_posting(1000, 3000, 19)]);
+    });
+    // The return of another customer, refunded by accounting, which needs no ticket.
+    let mut foreign = shirts();
+    foreign.without_ticket(|log| {
+        log.delivered("O8", "bob", &[("shirt-m", 1, 1000)]);
+        log.cmd(MAN, [return_opened("R8", "O8", 1, Reason::ChangedMind, 1000, None)]);
+        log.receive("R8", Condition::Resaleable, 400);
+    });
+    wrong(foreign, change_of_mind(1), |log| {
+        open(log, "R1", 1);
+        let bodies = [refund_issued("F1", "R8", "O8", 1000, None), refund_posting(1000, 1000, 24)];
+        log.without_ticket(|log| log.cmd(ACC, bodies));
+    });
+    // An exchange opened before the episode.
+    let mut older = shirts();
+    older.cmd(SUP, [exchange_opened("R0", "O1", 1, "shirt-l", 1000)]);
+    wrong(older, change_of_mind(1), |log| {
+        open(log, "R1", 1);
+        receive_exchange(log, "R0", 1);
+    });
+    // Another order.
+    let mut unshipped = shirts();
+    unshipped.order("O9", "ann", &[("sock", 1, 500)]);
+    wrong(unshipped, goal(Action::Reorder, 2, None), |log| {
+        reorder(log);
+        log.ship("O9", 100);
+    });
 }
 
 #[test]
