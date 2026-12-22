@@ -94,15 +94,20 @@ Added after the registration above, which is unchanged. **Seed 102 has not been 
 | Round | Seed | Arms | Conversations | Change made afterwards |
 |---|---|---|---|---|
 | 1 | 101 | `qwen` | 12 | Every turn now says that the shop wrote the text and that the customer answers. The rules name keeping the numbers and not answering as the shop. More staff phrases in the hints |
-| 2 | 101 | `qwen` | 12 | none yet |
+| 2 | 101 | `qwen` | 12 | none; waited for access to `euro` |
+| 3 | 101 | `euro` | 12 | `euro` repeated itself and recited its instructions. New, simpler format for all models: each turn is one task with the chat so far quoted in it. New hint for copied shop sentences |
+| 4 | 101 | `euro`, `qwen` | 24 | none for these two |
 
 The outputs are in [`benchmarks/business_lab/bl1/dev/`](../../benchmarks/business_lab/bl1/dev/).
 
-- Two earlier starts of round 1 were stopped before any output was written or read. The first
-  used a repetition penalty of 1.1 from Qwen's own settings file, which this registration does
-  not allow; the code now ignores that file. The second was stopped to make the sampling faster.
-- What the author saw, which is **no verdict**: `qwen` still invents order numbers and dates,
-  sometimes changes the goal, and its Greek often makes no sense. The hints miss most of this.
-- 120 tokens cut off many Greek turns of `qwen`.
-- **The code is not frozen.** The prompt has been adjusted to `qwen` only. It stays open until
-  `euro` has also been seen on seed 101, so that it does not favour one arm.
+- Three starts were stopped before any output was read. Round 1: a repetition penalty of 1.1 from
+  Qwen's own settings file, which this registration does not allow and which the code now
+  ignores; then a restart for faster sampling. Round 3: `euro` did not get the start token that
+  its model card uses.
+- What the author saw in rounds 1 to 4, which is **no verdict**:
+  - `qwen` invents order numbers, dates and facts ("a blue hat"), ignores the shop's questions,
+    and its Greek often makes no sense.
+  - `euro` writes readable Greek, but repeats its message word for word, copies the shop's
+    sentences, or writes as the shop.
+  - The simpler format did not repair either model. The hints miss much of this.
+- 120 tokens cut off many Greek turns.

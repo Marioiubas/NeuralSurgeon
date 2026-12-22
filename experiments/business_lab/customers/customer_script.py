@@ -65,7 +65,8 @@ def facts(card: Card) -> list[str]:
     out = [
         f"Your first name: {card['first_name']}.",
         f"The product you bought: {card['product']}.",
-        f"You bought {card['bought_qty']}, {when(card['ordered_days_ago'])}.",
+        f"When you bought it: {when(card['ordered_days_ago'])}.",
+        f"How many you bought: {card['bought_qty']}.",
         known,
         want(card),
     ]
@@ -86,6 +87,7 @@ def instructions(card: Card, chat: list[dict[str, str]]) -> str:
         task = f"Write your first message to the shop, in {language}."
     return (
         f"You are a customer of an online shop and chat with the shop.\n{listed}\n{HABITS[card['habit']]}\n\n"
-        f"{task} One to three sentences, only the message itself. Use only the facts above, with the same numbers. "
-        "If the shop asks for something else, say that you do not know. You are never the shop."
+        f"{task} One to three sentences, only the message itself. If the shop asks something, answer it from the "
+        "facts above, with the same numbers. Only if the answer is not there, say that you do not know it. "
+        f"You are the customer, so do not write what the shop would write. Write in {language}."
     )
