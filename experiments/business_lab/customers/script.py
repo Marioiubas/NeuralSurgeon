@@ -18,7 +18,6 @@ HABITS = {
     "annoyed": "You are annoyed and it shows, but you are not rude.",
 }
 
-OPEN = "(The chat is open. Write your first message to the shop.)"
 
 EMPLOYEE = {
     "en": {
@@ -86,6 +85,16 @@ def instructions(card: Card) -> str:
         "Rules:\n"
         f"- Write only in {language}.\n"
         "- Write only the customer's next message, one to three sentences. No notes and no quotation marks.\n"
-        "- Use only what is true for you. If you are asked something else, say that you do not know.\n"
-        "- Keep to what you want. Do not offer help and do not speak for the shop."
+        "- Use only what is true for you, with the same numbers. If you are asked something else, say that you "
+        "do not know.\n"
+        "- Keep to what you want until the end, also if the shop refuses.\n"
+        "- Never answer as the shop: do not offer help, confirm, or promise anything."
     )
+
+
+def cue(card: Card, shop: str | None) -> str:
+    """One turn as the model gets it: what the shop wrote, and who writes next."""
+    me = f"the customer {card['first_name']}, in {LANGUAGES[card['lang']]}"
+    if shop is None:
+        return f"The chat with the shop is open. Write the first message of {me}."
+    return f'The shop writes: "{shop}"\n\nWrite the answer of {me}.'

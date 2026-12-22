@@ -99,9 +99,17 @@ def talk(lab: Lab, cards: list[dict[str, Any]], write: Write) -> list[dict[str, 
 
 def as_chat(row: dict[str, Any]) -> list[dict[str, str]]:
     """The conversation as the model sees it: the customer is the one it plays."""
-    chat = [{"role": "system", "content": script.instructions(row["card"])}, {"role": "user", "content": script.OPEN}]
-    role = {"customer": "assistant", "employee": "user"}
-    return chat + [{"role": role[m["from"]], "content": m["text"]} for m in row["chat"]]
+    card = row["card"]
+    chat = [
+        {"role": "system", "content": script.instructions(card)},
+        {"role": "user", "content": script.cue(card, None)},
+    ]
+    for m in row["chat"]:
+        if m["from"] == "customer":
+            chat.append({"role": "assistant", "content": m["text"]})
+        else:
+            chat.append({"role": "user", "content": script.cue(card, m["text"])})
+    return chat
 
 
 def writer(arm: str) -> Write:

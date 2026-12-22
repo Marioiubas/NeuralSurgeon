@@ -16,6 +16,7 @@ MODELS = {
 TEMPERATURE = 0.7
 TOP_P = 0.9
 MAX_NEW_TOKENS = 120
+FIRST = 512  # tokens sorted at first; more only when they hold less than TOP_P
 
 Chat = list[dict[str, str]]
 
@@ -35,13 +36,15 @@ class OwnStreams:
         self.streams = streams
 
     def __call__(self, input_ids: torch.Tensor, scores: torch.Tensor) -> torch.Tensor:
-        logits = scores.float() / TEMPERATURE
-        ranked, order = logits.sort(dim=-1, descending=True)
-        p = ranked.softmax(-1)
-        outside = p.cumsum(-1) - p >= TOP_P  # the first token is always kept
-        logits = logits.masked_fill(outside.scatter(-1, order, outside), float("-inf"))
-        noise = torch.stack([torch.rand(logits.shape[-1], generator=g) for g in self.streams])
-        return logits - (-noise.clamp(1e-20, 1 - 1e-7).log()).log()
+        probs = (scores.float() / TEMPERATURE).softmax(-1)
+        k = min(FIRST, probs.shape[-1])
+        p, token = probs.topk(k)
+        if bool((p.sum(-1) < TOP_P).any()):  # the cut lies further down
+            p, token = probs.sort(dim=-1, descending=True)
+        p = p.masked_fill(p.cumsum(-1) - p >= TOP_P, 0.0)  # the first token is always kept
+        noise = torch.stack([torch.rand(p.shape[-1], generator=g) for g in self.streams])
+        choice = p.log() - (-noise.clamp(1e-20, 1 - 1e-7).log()).log()
+        return torch.full_like(probs, float("-inf")).scatter(-1, token, choice)
 
 
 @dataclass

@@ -96,6 +96,9 @@ def test_own_streams_do_not_depend_on_the_batch():
     kept = torch.tensor([p[0], p[1], 0, 0]) / (p[0] + p[1])
     assert p[0] < model.TOP_P <= p[0] + p[1]
     assert torch.allclose(counts, kept, atol=0.03)
+    # A flat distribution needs more than the first tokens.
+    flat = model.OwnStreams([torch.Generator().manual_seed(1)])(None, torch.zeros(1, 2000))
+    assert int(flat.isfinite().sum()) == pytest.approx(0.9 * 2000, abs=2)
 
 
 def test_the_models_own_sampling_values_do_not_count(monkeypatch):

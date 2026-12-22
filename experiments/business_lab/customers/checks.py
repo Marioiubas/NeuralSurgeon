@@ -15,9 +15,35 @@ WORDS = {
 }
 COMMON = {lang: set(words.split()) for lang, words in WORDS.items()}
 STAFF = {
-    "en": ["how can i help", "how can i assist", "i can help you", "our shop", "our store", "we apologize", "we will"],
-    "de": ["wie kann ich ihnen helfen", "kann ich ihnen helfen", "unser shop", "unserem shop", "wir entschuldigen"],
-    "el": ["πώς μπορώ να σας βοηθήσω", "πως μπορώ να σας βοηθήσω", "το κατάστημά μας", "ζητούμε συγγνώμη"],
+    "en": [
+        "how can i help",
+        "how can i assist",
+        "i can help you",
+        "our shop",
+        "our store",
+        "we apologize",
+        "we will",
+        "anything else you need",
+        "keep you updated",
+    ],
+    "de": [
+        "wie kann ich ihnen helfen",
+        "kann ich ihnen helfen",
+        "unser shop",
+        "unserem shop",
+        "wir entschuldigen",
+        "viel erfolg mit ihrer",
+        "ihr vertrauen",
+        "sonst noch etwas",
+    ],
+    "el": [
+        "πώς μπορώ να σας βοηθήσω",
+        "πως μπορώ να σας βοηθήσω",
+        "το κατάστημά μας",
+        "ζητούμε συγγνώμη",
+        "σας βοηθήσω",
+        "κάτι άλλο;",
+    ],
 }
 PROMPT = [
     "as an ai",
