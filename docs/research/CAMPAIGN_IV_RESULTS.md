@@ -566,6 +566,8 @@ human promotion gate. Caveats for this choice:
   retrieval alone cannot reach 0.90 there; the Greek action field is the main limit.
 - **Update, WS3k (A20):** a corrected ask-back rule beat the old one but missed the working criterion on both
   halves (0.781 of unclear and 0.149 of clear items asked). Nothing is adopted.
+- **Owner decision (2026-12-22): ask-back rules are on hold until real e-mails exist (A19).** No further rule
+  is designed, tuned or tested on synthetic requests before then.
 - All three adapter seeds scored 164, so the choice does not hinge on seed 0.
 
 ### Limitations
@@ -2169,7 +2171,8 @@ Measured cost: 2674 s (45 min) on 4 CPU threads, under the A10 estimate of 1–2
 | Phase 1 rater validation | infrastructure implemented | **Needs human labellers.** Two independent people per item, an adjudicator, and attestation keys. No agent may write these labels. |
 | Greek review by a fluent person (A18) | packet ready, **no review exists** | **Needs a person found by the owner.** Send `benchmarks/open_models/campaign4/greek_review/greek_review.csv` only, not `intended.json`. No agent may fill it in. |
 | Test on real, consented e-mails (A19) | rules, templates and checker ready, **no data exists** | **Needs owner-supplied, consented, de-identified e-mails with human labels** (`experiments/campaign4/real_email/README.md`). The runner is written once the catalog's format is known. |
-| WS3 follow-up: Greek action handling; a fresh confirmatory test of catalog lookup (`K`, secondary in WS3k); asking back when only an excluded product is named; choosing among similar rows; calibrated int4/int8 (GPTQ, AWQ), compiled kernels | proposed | Each needs an amendment and new test items. Fixing the model itself needs the owner to lift the no-fine-tuning rule. |
+| Further ask-back rules | **on hold by the owner** (2026-12-22) | Resumes only once A19's real e-mails exist. |
+| WS3 follow-up: Greek action handling; a fresh confirmatory test of catalog lookup (`K`, secondary in WS3k); choosing among similar rows; calibrated int4/int8 (GPTQ, AWQ), compiled kernels | proposed | Each needs an amendment and new test items. Fixing the model itself needs the owner to lift the no-fine-tuning rule. |
 | ComputeMesh distributed runs | adapter implemented | No live coordinator available to this session |
 | Integration with other Noetform projects | proposed (`NOETFORM_INTERFACE_NOTES.md`) | Owners of those projects |
 
