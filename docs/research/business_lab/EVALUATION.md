@@ -75,9 +75,10 @@ Before any model arm is read, `NULL`, `YES` and `REF` must behave as expected:
 
 A metric on which `NULL` or `YES` looks good is never shown without the primary metric.
 
-**Found in BL-0:** `YES` reaches 92.0% on the primary metric itself, because the engine stops its
-wrong actions. Before BL-2 is registered, closing with `done` without an effect becomes an
-error, and refused attempts are shown next to the primary metric
+**Found in BL-0 and corrected:** under the first rules `YES` reached 92.0% on the primary metric,
+because the engine stops its wrong actions. Since rules version 2, closing with `done` without
+an effect is an error (`false-report`), and refused commands are counted by code next to the
+primary metric. On the same 1,320 episodes `YES` now gets 929 (70.4%), `REF` 1,320 and `NULL` 285
 ([`BL0_RESULTS.md`](BL0_RESULTS.md)).
 
 ## 5. Isolating the source of an error

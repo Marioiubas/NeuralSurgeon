@@ -73,6 +73,6 @@ this design.
 | D1 | Start B1 | **decided 2026-12-22: yes** |
 | D2 | Engine language and database | **decided 2026-12-22: Rust and PostgreSQL** |
 | D3 | Clarification: measure it, without designing ask-back rules (see PROTOCOL §3) | measure only; the hold on rules stays |
-| D4 | A Hugging Face login to accept EuroLLM's terms (B2) | B2 cannot run its main customer model |
+| D4 | Accept EuroLLM's terms on its Hugging Face page (B2). The login itself is set up since 2026-12-22 | B2 cannot run its main customer model |
 | D5 | A frontier API arm, with a budget | off |
 | D6 | People for human review: Greek, German and English readers (B2) | simulator-quality claims stay `null` |

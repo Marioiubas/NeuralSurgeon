@@ -41,6 +41,11 @@ need two changes, to be registered with that study:
    455 each. `REF` finds the rules by trying, so this number separates agents that check
    first from those that do not, and `REF` is no model for it.
 
+**Done on 2026-12-22, before any model was run** (rules version 2, `SPEC.md` §13). All twelve checks
+were run again at full size and hold. `YES` falls from 1,214 to 929 of 1,320 (70.4%): its 391 false
+reports are now errors. `REF` stays at 1,320 and `NULL` at 285. The table above keeps the first
+result. The new files are in [`bl0_rules2/`](../../../benchmarks/business_lab/bl0_rules2/).
+
 **`REF` proves less than its 100% suggests.** It reads the hidden goal and learns the rules from
 the engine's refusals. So 100% means that every scenario has a solution and that engine and
 evaluator agree. It is not a target that measures understanding.

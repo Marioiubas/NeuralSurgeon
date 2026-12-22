@@ -2164,6 +2164,32 @@ Measured cost: 2674 s (45 min) on 4 CPU threads, under the A10 estimate of 1–2
 - Scope: one 0.5B model, one layer, synthetic tickets, greedy decoding with at most 120
   tokens, CPU only. The 1.5B model was not run.
 
+## Correction: "greedy decoding" included a repetition penalty (2026-12-22)
+
+The protocols and reports call the decoding "greedy". For the Qwen2.5 models that is incomplete.
+Their own settings file sets `repetition_penalty` to 1.1, and `generate` applies it although the
+code asks only for `do_sample=False`. Found while building the Business Lab's customers.
+
+**Checked** on WS2's stored `retrieval` arm (0.5B, 180 items,
+`experiments/campaign4/ws2/check_penalty.py`):
+
+| Decoding | Identical to the stored output | Correct |
+|---|---|---|
+| greedy with penalty 1.1 | 180/180 | 123 (as stored) |
+| greedy without it | 166/180 | 117 |
+
+Seven items are correct only with the penalty and one only without it (exact McNemar p = 0.07).
+
+- **No stored number changes.** The outputs are what the code produced. Only their description was
+  incomplete.
+- Every other Campaign III and IV run that calls `generate` on a Qwen2.5 model the same way should
+  be affected too. That follows from the code; only the arm above was replayed. How much the
+  penalty matters for the 1.5B model, for adapters or for the configuration of record is **not
+  measured**.
+- Whoever runs the configuration of record elsewhere has to set the penalty to 1.1 to get the same
+  outputs. Many servers do not apply it by default.
+- The configuration of record is unchanged, and the penalty is not removed.
+
 ## Not yet executed
 
 | Item | Status | Blocker |

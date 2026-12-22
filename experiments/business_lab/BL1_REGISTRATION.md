@@ -86,3 +86,23 @@ review, each check is compared with the people's answers.
 
 Seconds and tokens per turn, to replace the guess of 3 customer calls per episode in the
 protocol.
+
+## Record of the development phase
+
+Added after the registration above, which is unchanged. **Seed 102 has not been run.**
+
+| Round | Seed | Arms | Conversations | Change made afterwards |
+|---|---|---|---|---|
+| 1 | 101 | `qwen` | 12 | Every turn now says that the shop wrote the text and that the customer answers. The rules name keeping the numbers and not answering as the shop. More staff phrases in the hints |
+| 2 | 101 | `qwen` | 12 | none yet |
+
+The outputs are in [`benchmarks/business_lab/bl1/dev/`](../../benchmarks/business_lab/bl1/dev/).
+
+- Two earlier starts of round 1 were stopped before any output was written or read. The first
+  used a repetition penalty of 1.1 from Qwen's own settings file, which this registration does
+  not allow; the code now ignores that file. The second was stopped to make the sampling faster.
+- What the author saw, which is **no verdict**: `qwen` still invents order numbers and dates,
+  sometimes changes the goal, and its Greek often makes no sense. The hints miss most of this.
+- 120 tokens cut off many Greek turns of `qwen`.
+- **The code is not frozen.** The prompt has been adjusted to `qwen` only. It stays open until
+  `euro` has also been seen on seed 101, so that it does not favour one arm.

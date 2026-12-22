@@ -1,8 +1,8 @@
 # Business Lab
 
 A simulated company with persistent state, for testing agents that handle returns, exchanges
-and reorders. Phase B1: the engine, the scripted company and the evaluator. **No model is
-involved yet.**
+and reorders. Phase B1: the engine, the scripted company and the evaluator. Phase B2: customers
+played by small models, in [`customers/`](customers/README.md); **in development, not tested yet**.
 
 Everything is synthetic. Results from here are never evidence about real customers; that needs
 real e-mails (protocol amendment A19).
@@ -11,11 +11,13 @@ real e-mails (protocol amendment A19).
 |---|---|
 | [`SPEC.md`](SPEC.md) | The rules. Engine and evaluator are written separately from it |
 | [`BL0_REGISTRATION.md`](BL0_REGISTRATION.md) | The checks, sizes and criteria, fixed before the code |
+| [`BL1_REGISTRATION.md`](BL1_REGISTRATION.md) | How the model customers are judged |
 | `crates/log` | Event format: the only code the engine and the evaluator share |
 | `crates/engine` | State, commands, permissions, PostgreSQL store |
 | `crates/eval` | Audit of a log, second implementation of the rules, scoring |
 | `crates/world` | The 90-day company, hidden goals, the scripts `NULL`, `YES` and `REF` |
-| `crates/cli` | `bizlab`, which runs the checks |
+| `crates/cli` | `bizlab`, which runs the checks and serves conversations to other programs |
+| `customers/` | Model customers in Python |
 
 ## Run
 
