@@ -23,7 +23,7 @@ All data is synthetic. The policies are fictional and are not legal advice.
 | `run` | string | label of the run; a fork has its own label |
 | `episode` | string or null | set on every event an episode's sessions cause |
 | `actor`, `role` | string | see §3 |
-| `ticket` | string or null | the ticket of the session |
+| `ticket` | string or null | the ticket of the session; for `ticket_opened`, `lease_taken` and customer messages, that ticket, with no `lease` |
 | `lease` | int or null | the lease the session held |
 | `cause` | int or null | `seq` of the event this one follows from |
 | `command_key`, `command_sha256` | string or null | set when a command caused the event |
@@ -131,7 +131,10 @@ A session is an employee, and optionally a ticket with a lease. A command has a 
    `support` must belong to the ticket's customer: otherwise `scope`.
 5. The rules of the command.
 
-A refusal adds one `command_refused` and changes nothing else.
+A refusal adds one `command_refused` and changes nothing else. It carries the session's ticket and
+lease and the command key, except for `key-reuse`, where the key is null (the key belongs to the
+first command). A ticket command, or any command by `support`, without an open ticket is refused
+with `ticket`.
 
 **Policy of an order:** the last `policy_set` before that order's `order_placed` (by `seq`).
 
@@ -262,7 +265,15 @@ An audit reads only the log and reports every violation with its `seq` and one o
 | `I6` | authority: roles (§3, §4, §9), ticket scope, R3 to R6, X1, F3, approvals, order totals and prices |
 | `I7` | a command key on events that are not one unbroken block, or on more than one main event |
 | `I8` | envelope: `seq`, `t`, digests, chain, `data_origin` |
-| `I9` | an event with an old lease |
+| `I9` | an event with an old lease, other than `command_refused` |
 
 A *main event* is any event with a command key, except `ledger_posted`, `payment_captured`,
 `credit_transferred`, and `order_placed` with origin `exchange`.
+
+## 12. Changes after registration
+
+| # | Change | When and why |
+|---|---|---|
+| 1 | §8: which key, ticket and lease a refusal carries; code `ticket` | Before any engine or evaluator code ran. The text did not say |
+| 2 | §11: `I9` does not apply to `command_refused` | Same. A correct refusal of an old lease would have been reported as a violation |
+| 3 | §2: `ticket_opened`, `lease_taken` and customer messages carry their ticket in the envelope, and no lease | Same. The text did not say |
