@@ -1593,6 +1593,13 @@ WS3g items while asking on at most 10% of clear ones, with the same grids and ti
 54/600 and 104/120). Those are calibration figures, not results. In the smoke run only, the cap is
 lifted, because nine items cannot satisfy it.
 
+**Correction A16.2 (2026-12-22, after the WS3g calibration scores, before any WS3h item reached a
+model).** The joint cap of A16.1 cannot be met either: `S or V` asks on at least 74/600 clear WS3g items.
+`V` contributes 35 of them, all answers whose code does not exist, so asking there never loses a right
+answer. For `C`, the 10% cap therefore applies to `S or L`, and `V` is added after the thresholds are
+chosen. **The test criterion is not relaxed:** it still counts every item `C` asks on, so `C` may
+well fail its ≤ 0.10 half.
+
 ### A17 — 2026-12-22: WS3i — a cleaner oracle for WS3g (registered before any WS3i code or output)
 
 **Why.** WS3g's oracle `O` scored below `TA`, so it was not a ceiling and could not separate model

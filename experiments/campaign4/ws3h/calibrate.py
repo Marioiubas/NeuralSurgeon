@@ -18,11 +18,11 @@ CAP = 1.0 if ws2.SMOKE else 0.10
 
 
 def joint(clear: list[int], unclear: list[int], ask_s, gs: list[tuple], lp: list[float], v: list[bool], cap: float) -> dict:
-    """A16.1: (τf, τn, τl) of "S or L or V", chosen together under one cap on clear items."""
+    """A16.2: (τf, τn, τl), chosen together with "S or L" under the cap; V is added afterwards and also reported."""
     low = {t: [p < t for p in lp] for t in gates.GRID_L}
     best = None
     for o in gs:
-        s = {i: ask_s(i, o) or v[i] for i in (*clear, *unclear)}
+        s = {i: ask_s(i, o) for i in (*clear, *unclear)}
         for t in gates.GRID_L:
             c = sum(s[i] or low[t][i] for i in clear)
             if c > cap * len(clear):
@@ -33,7 +33,16 @@ def joint(clear: list[int], unclear: list[int], ask_s, gs: list[tuple], lp: list
                 best = key
     if best is None:
         raise SystemExit("no joint threshold satisfies the cap")
-    return {"threshold": list(best[2]), "asked_clear": best[1], "n_clear": len(clear), "asked_unclear": -best[0], "n_unclear": len(unclear)}
+    *o, t = best[2]
+    full = lambda its: sum(ask_s(i, tuple(o)) or low[t][i] or v[i] for i in its)  # noqa: E731
+    return {
+        "threshold": list(best[2]),
+        "S_or_L": {"asked_clear": best[1], "asked_unclear": -best[0]},
+        "asked_clear": full(clear),
+        "n_clear": len(clear),
+        "asked_unclear": full(unclear),
+        "n_unclear": len(unclear),
+    }
 
 
 def main() -> None:
