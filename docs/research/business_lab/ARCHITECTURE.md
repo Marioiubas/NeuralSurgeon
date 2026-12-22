@@ -30,15 +30,16 @@ labels, or reports its own success.
 ## 2. Location and dependencies
 
 - Code: `experiments/business_lab/`. It is not part of the shipped `neuralsurgeon` package.
-- The engine uses the Python standard library only. Model code sits behind one interface and
-  is never imported by the engine or the evaluator.
+- Rust workspace: `bizlab-log` (event format), `bizlab-engine`, `bizlab-eval`, `bizlab-cli`. The
+  evaluator does not depend on the engine. Model code (Python) stays outside and will call the
+  tools through a process boundary.
 - Outputs: `benchmarks/business_lab/`.
 
 ## 3. Engine
 
 | Topic | Design |
 |---|---|
-| State | Derived from an append-only log. SQLite tables are a cache that can be rebuilt. |
+| State | Derived from an append-only log in PostgreSQL. Everything else can be rebuilt from it. |
 | Time | Logical minutes from day 0. No wall clock. Events order by `(time, sequence)`. |
 | Money | Integer cents. No floating point. |
 | Randomness | One stream per consumer, keyed by `SHA-256(seed, stream name, counter)`. A new consumer does not shift the others. |

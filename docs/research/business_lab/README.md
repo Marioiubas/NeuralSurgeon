@@ -1,7 +1,9 @@
 # Noetform Business Lab: design set
 
-Status: **proposed.** Nothing here is implemented, executed or accepted. No engine code
-exists yet. The owner decides whether phase B1 starts.
+Status: **B1 in progress**, everything else proposed. On 2026-12-22 the owner started B1 and
+chose a **Rust engine with PostgreSQL**. The rules are in
+[`SPEC.md`](../../../experiments/business_lab/SPEC.md) and the first study is registered in
+[`BL0_REGISTRATION.md`](../../../experiments/business_lab/BL0_REGISTRATION.md).
 
 The Business Lab is a simulated e-commerce company with persistent state. AI employees
 work in it through restricted tools, customers interact with it, and a deterministic
@@ -35,8 +37,8 @@ directions ([arXiv 2601.17087](https://arxiv.org/abs/2601.17087)).
 
 | # | Proposal | This design | Reason |
 |---|---|---|---|
-| 1 | Engine in Rust, integrated with Chronos | Python reference engine with a language-neutral log and golden fixtures; a Rust port only if a need is measured | Chronos simulates infrastructure and has its own scope and dependency rules. Business logic does not belong in it. It connects through files instead. The Rust port stays checkable byte for byte. |
-| 2 | PostgreSQL from the start | Append-only log is the truth; SQLite for queries; PostgreSQL in B6 | Concurrency across machines is first tested in B6. Before that, a server adds set-up and no evidence. |
+| 1 | Engine in Rust, integrated with Chronos | **Rust, by the owner's decision.** (The first draft proposed Python.) Separate from Chronos | Chronos simulates infrastructure and has its own scope and dependency rules. It connects through files in B6. |
+| 2 | PostgreSQL from the start | **PostgreSQL, by the owner's decision.** The append-only log in it is the truth | |
 | 3 | Next.js interface | None in this repository | Studio belongs to IntelligenceOS. The lab supplies the log a viewer can read. |
 | 4 | All roles are AI agents | Engine drives everything except conversations; support is the first AI role, others follow one at a time | Measured cost, below. It also keeps each result attributable to one role. |
 | 5 | Manager agents change policy | Policy changes come from the scenario schedule | A policy changed by an agent under test would let it move its own target. |
@@ -66,8 +68,8 @@ this design.
 
 | # | Decision | Default until decided |
 |---|---|---|
-| D1 | Start B1 | not started |
-| D2 | Accept departures 1 to 3 above | as designed here |
+| D1 | Start B1 | **decided 2026-12-22: yes** |
+| D2 | Engine language and database | **decided 2026-12-22: Rust and PostgreSQL** |
 | D3 | Clarification: measure it, without designing ask-back rules (see PROTOCOL §3) | measure only; the hold on rules stays |
 | D4 | A Hugging Face login to accept EuroLLM's terms (B2) | B2 cannot run its main customer model |
 | D5 | A frontier API arm, with a budget | off |

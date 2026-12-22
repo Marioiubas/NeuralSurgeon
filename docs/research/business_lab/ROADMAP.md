@@ -10,7 +10,7 @@ owner has not objected. No phase changes the configuration of record.
 | **B3** | Support employee on tools; traces accepted by CodeProof | Arms run end to end on development scenarios; every role × tool test passes | nothing |
 | **B4** | Hidden scenarios, attack and crash sets; exports | Leak and promotion-refusal tests pass; BL-4 has 0 duplicates; BL-5 has 0 unauthorized effects with `YES` as the most compliant agent | a seed after the freeze, if no beacon is used |
 | **B5** | BL-2 and BL-3 | All arms reported, whatever the result | API arm only if approved (D5). New adapters only if the fine-tuning rule is lifted |
-| **B6** | ComputeMesh, Sandbox and Chronos connections; PostgreSQL | A real worker is killed mid-episode, the task finishes, and there is no duplicate effect | agreement of each project's owner on its interface |
+| **B6** | ComputeMesh, Sandbox and Chronos connections; several machines on one database | A real worker is killed mid-episode, the task finishes, and there is no duplicate effect | agreement of each project's owner on its interface |
 | **B7** | Several companies and industries; company mode with ≥ 5 seeds | At least one company written by a person who has not seen the systems | that person; faster hardware |
 | **B8** | Comparison with consented real data | A19 done; differences between lab and real results reported, favorable or not | A19 |
 
