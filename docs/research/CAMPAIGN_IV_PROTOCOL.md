@@ -1656,3 +1656,43 @@ complete test e-mails (18 from each study, three per verb, drawn with seed 9137)
 - If over 10% of a study's Greek items are rejected, its Greek results stay unreviewed and a corrected
   lexicon needs a new registered run.
 - With two or more reviewers, agreement is reported and any disagreement counts as not confirmed.
+
+### A19 — 2026-12-22: WS3j — consented real customer e-mails (registered before any real e-mail exists here)
+
+**Why.** Every item so far is synthetic. Only real e-mails can show whether these numbers carry over.
+**Status: blocked until the owner supplies the data.** An agent may not write, simulate or label e-mails
+for this study, and synthetic text may not stand in for them.
+
+**What the owner supplies**, as three CSV files (blank templates in `experiments/campaign4/real_email/`):
+- `consent.csv`: for each consent, how and when it was given, that it covers testing an automated
+  system, and whether it was withdrawn;
+- `catalog.csv`: the shop's real product names and codes;
+- `emails.csv`: the e-mail text with personal details already removed, its consent id, and the right
+  answers (order, product code or `unclear`, quantity, action) **written by a person**. A second person
+  labels at least 20% without seeing the first person's labels.
+
+**Privacy, fixed now.**
+- The files stay in a git-ignored `private/` folder. E-mail text, labels and per-item outputs are never
+  committed. Only counts, rates and sha256 digests are.
+- Nothing is used for training or stored in weights, retrieval stores or aliases.
+- Models run locally on the machine that holds the files; no e-mail text goes to an outside service.
+  Uploading the files to this cloud session is itself a transfer, and an agent that opens them would
+  read them. The default is that the owner runs the checker and the study on their own computer.
+- The checker (`intake.py`) must pass first. It refuses missing or withdrawn consent, a folder git could
+  commit, and text that still looks like it holds an e-mail address, phone number, card number, IBAN or
+  link. It prints row ids and pattern names, never the text. Names and postal addresses cannot be
+  detected reliably, so a person must confirm for each row that they were removed.
+- If a consent is withdrawn, its rows are deleted and the counts are recomputed.
+
+**Design, fixed now.**
+- In scope: requests to return, exchange or reorder one product. The rest are labelled `other` and only
+  counted, so the in-scope share is reported.
+- At least 200 in-scope, clear e-mails for a verdict; fewer is a pilot with no verdict. For scale:
+  confirming the 0.90 floor (Wilson lower bound) takes 189 of 200 or 372 of 400 right.
+- Arms: the configuration of record unchanged (BM25), WS3g's `TA`, and `TA` with the WS3h rules that met
+  A16's criterion (if none did, the one with the most right decisions). WS3h thresholds are not re-tuned.
+- Aliases for the real catalog are written from the catalog alone and frozen before the e-mails are run.
+- Primary: exact match on clear in-scope e-mails against the 0.90 floor with A12's three tiers. Secondary:
+  A16's outcomes, results by language, and the two labellers' agreement.
+- The runner is written, frozen and tested on synthetic items once the catalog's format is known, before
+  any real e-mail is run.
