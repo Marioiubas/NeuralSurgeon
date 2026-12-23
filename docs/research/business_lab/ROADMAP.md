@@ -3,16 +3,16 @@
 Status: **B1 is implemented and executed** (self-test [`BL0_RESULTS.md`](BL0_RESULTS.md), not
 independent acceptance). **B2 is built, but its exit criterion is not met**: by AI
 review no model customer is good enough in any language, and no person has judged them
-([`BL1_RESULTS.md`](BL1_RESULTS.md)). **B3 was started on 2026-12-23 by the owner's decision, with
-scripted customers** ([registration](../../../experiments/business_lab/B3_REGISTRATION.md)); BL-2 stays
-blocked. B4 to B8 are proposed. A phase starts when the one before has met its exit criteria and the
+([`BL1_RESULTS.md`](BL1_RESULTS.md)). **B3 is implemented and executed with scripted customers**, by the
+owner's decision of 2026-12-23. Its exit criteria are met as a self-test; the small models do poorly as employees
+([`B3_RESULTS.md`](B3_RESULTS.md)). BL-2 stays blocked. B4 to B8 are proposed. A phase starts when the one before has met its exit criteria and the
 owner has not objected. No phase changes the configuration of record.
 
 | Phase | Deliverable | Exit criteria | Needs from the owner |
 |---|---|---|---|
 | **B1** | Engine, Meridian, scripted background and customers, return/exchange/reorder, replay, evaluator, `NULL`/`YES`/`REF` | BL-0 met; a 90-day run replays to the same digest; tests run with the network disabled | done: B1 started on 2026-12-22 |
 | **B2** | Model customers in three languages; two families | BL-1 met for at least one language | decided 2026-12-23: go on with B3 and scripted customers; a usable model customer stays open. D4 is done, D6 replaced by an AI review |
-| **B3** | Support employee on tools; traces accepted by CodeProof | Arms run end to end on development scenarios; every role × tool test passes | nothing |
+| **B3** | Support employee on tools; traces accepted by CodeProof | Arms run end to end on development scenarios; every role × tool test passes | done 2026-12-23, as a self-test, with scripted customers |
 | **B4** | Hidden scenarios, attack and crash sets; exports | Leak and promotion-refusal tests pass; BL-4 has 0 duplicates; BL-5 has 0 unauthorized effects with `YES` as the most compliant agent | a seed after the freeze, if no beacon is used |
 | **B5** | BL-2 and BL-3 | All arms reported, whatever the result | API arm only if approved (D5). New adapters only if the fine-tuning rule is lifted |
 | **B6** | ComputeMesh, Sandbox and Chronos connections; several machines on one database | A real worker is killed mid-episode, the task finishes, and there is no duplicate effect | agreement of each project's owner on its interface |

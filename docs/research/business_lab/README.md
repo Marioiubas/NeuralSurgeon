@@ -3,8 +3,9 @@
 Status: **B1 is implemented and executed**; its self-test BL-0 met all twelve criteria
 ([`BL0_RESULTS.md`](BL0_RESULTS.md)). Nobody has accepted it independently. **B2 is built and its
 test BL-1 has run: by AI review no model customer is good enough; no person has judged them**
-([`BL1_RESULTS.md`](BL1_RESULTS.md)). **B3 has started with scripted customers**, by the owner's
-decision of 2026-12-23 ([registration](../../../experiments/business_lab/B3_REGISTRATION.md)). Everything
+([`BL1_RESULTS.md`](BL1_RESULTS.md)). **B3 has run with scripted customers**, by the owner's
+decision of 2026-12-23: tools, permissions and records work, the small models do poorly as employees
+([`B3_RESULTS.md`](B3_RESULTS.md)). Everything
 else is proposed. On 2026-12-22 the owner started B1 and
 chose a **Rust engine with PostgreSQL**. The rules are in
 [`SPEC.md`](../../../experiments/business_lab/SPEC.md) and the first study is registered in
@@ -79,4 +80,4 @@ this design.
 | D4 | EuroLLM's terms on Hugging Face (B2) | **accepted by the owner 2026-12-22** |
 | D5 | A frontier API arm, with a budget | off |
 | D6 | People for human review: Greek, German and English readers (B2) | **2026-12-23: an AI session is accepted instead** ([amendment A2](../../../experiments/business_lab/BL1_REGISTRATION.md)). Human verdicts stay `null`; [sheets are ready](../../../benchmarks/business_lab/bl1/README.md) |
-| D7 | B3 although BL-1 was missed | **decided 2026-12-23: yes, with scripted customers.** No claims about language; BL-2 stays blocked |
+| D7 | B3 although BL-1 was missed | **decided 2026-12-23: yes, with scripted customers.** No claims about language; BL-2 stays blocked. Results: [`B3_RESULTS.md`](B3_RESULTS.md) |

@@ -1,7 +1,8 @@
 # Employees
 
 Support employees that handle one ticket each, only through the engine's tools (phase B3). The design,
-the limits and the criteria are in [`B3_REGISTRATION.md`](../B3_REGISTRATION.md).
+the limits and the criteria are in [`B3_REGISTRATION.md`](../B3_REGISTRATION.md), the results in
+[`B3_RESULTS.md`](../../../docs/research/business_lab/B3_RESULTS.md).
 
 Customers here are **scripted**. Their sentences are templates, so nothing measured here says how an
 employee handles real language. Everything is synthetic; real customers need real e-mails (A19).

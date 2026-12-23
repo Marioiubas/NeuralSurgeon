@@ -122,11 +122,12 @@ Proposals:
 - **Constellation:** hardware-aware placement, later.
 - No claims are made about memory pooling or heterogeneous acceleration.
 
-## Business Lab (interfaces proposed 2026-12-22, none built)
+## Business Lab (interfaces proposed 2026-12-22, the first one built)
 
 Nothing here has been sent to or accepted by another project.
 
-1. **CodeProof:** the lab would export traces for `eval agent`. No change is requested.
+1. **CodeProof:** the lab exports traces and contracts for `eval agent` (B3, 2026-12-23). Version
+   1.0.0-rc.5, commit `17f3220`, reads them as they are. No change is requested.
 2. **IntelligenceOS:** the lab would export envelope v1 with `kind: business_simulation` and
    `status: info`. Request: simulation evidence should never make a model eligible to serve.
 3. **ComputeMesh:** episodes as jobs, in phase B6. A killed worker must not cause a duplicate
