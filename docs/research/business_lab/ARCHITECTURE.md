@@ -135,14 +135,18 @@ It can only call tools.
 
 | Tool | Support | Warehouse | Accounting | Manager |
 |---|---|---|---|---|
-| `orders.list`, `orders.get` (the ticket's customer only) | ✔ | ✔ | ✔ | ✔ |
+| `orders.list`, `orders.get` (support: the ticket's customer only) | ✔ | ✔ | ✔ | ✔ |
 | `catalog.search`, `stock.get`, `policy.get` | ✔ | ✔ | ✔ | ✔ |
-| `customer.ask`, `customer.reply` | ✔ | | | |
-| `returns.open`, `exchanges.open`, `orders.reorder` | ✔ | | | |
+| `customer.ask`, `customer.reply`, `ticket.close` | ✔ | | | ✔ |
+| `returns.open`, `exchanges.open`, `orders.reorder` | ✔ | | | ✔ |
 | `returns.receive`, `shipments.create` | | ✔ | | |
-| `refunds.issue` within the role's limit | ✔ | | ✔ | ✔ |
-| `approvals.request`, `ticket.escalate`, `ticket.close` | ✔ | ✔ | ✔ | ✔ |
+| `refunds.issue`, above the role's limit only with an approval | ✔ | | ✔ | ✔ |
+| `approvals.request` | ✔ | | ✔ | |
+| `ticket.escalate` | ✔ | | | |
 | `approvals.decide` | | | | ✔ |
+
+The rules are in [`SPEC.md`](../../../experiments/business_lab/SPEC.md) §9. This table was the first
+draft until 2026-12-23 and differed from it in several rows; the engine always followed `SPEC.md`.
 
 Rules:
 

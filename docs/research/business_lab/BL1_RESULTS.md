@@ -142,4 +142,7 @@ owner decides between:
    one (decision D5). Ending the conversation before the weak last turn would be part of it. That idea
    comes from the test data, so only a fresh seed can test it.
 
+**Decided on 2026-12-23: option 1** ([B3 registration](../../../experiments/business_lab/B3_REGISTRATION.md)).
+Option 2 stays open.
+
 People can still read the sheets at any time. Their verdict would replace the AI review.
