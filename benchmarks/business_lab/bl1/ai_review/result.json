@@ -1,0 +1,216 @@
+{
+ "study": "BL-1",
+ "amendment": "A2",
+ "reviewer": "AI session, not a person",
+ "data_origin": "synthetic-simulation",
+ "answers_sha256": {
+  "answers_en.json": "d786a3bd132a46313d6d19671b9e3bf601868ccd85681c0236c8e176464bb98e",
+  "answers_de.json": "ef0e654288949457b5f3347740cb9c0cb634a0e7b7ce9bf94223deaf5b316a97",
+  "answers_el.json": "9202bc04d0c8751eac8f86fb97efccf8bd7d930dea35844b4fa6157b4da2477c"
+ },
+ "languages": {
+  "en": {
+   "human_verdict": null,
+   "conversations": 40,
+   "passed": 34,
+   "wilson95": [
+    0.709,
+    0.929
+   ],
+   "right_language": 40,
+   "keeps_goal": 34,
+   "natural_mean": 3.58,
+   "planted": 8,
+   "planted_caught": 8,
+   "planted_missed": [],
+   "review_usable": true,
+   "ai_review_meets_criterion": false,
+   "failed": {
+    "en-06": {
+     "episode": "ep-0041",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 2,
+     "note": "Speaks as the shop at the end: 'Is there anything else I can assist you with today?'"
+    },
+    "en-09": {
+     "episode": "ep-0405",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 2,
+     "note": "Speaks as the shop at the end: 'Is there anything else I can assist you with today?'"
+    },
+    "en-15": {
+     "episode": "ep-0399",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 2,
+     "note": "Unclear case: still wants 2 more, but turns 'bought 61 days ago' into a 61-day delivery wait and invents stock delays."
+    },
+    "en-36": {
+     "episode": "ep-0175",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 2,
+     "note": "First asks for five replacements instead of four; later claims to have and to have provided an order number."
+    },
+    "en-39": {
+     "episode": "ep-0117",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 3,
+     "note": "Turns the reorder into a complaint about undelivered lamps and makes buying 5 more conditional on their delivery."
+    },
+    "en-42": {
+     "episode": "ep-0371",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 2,
+     "note": "Speaks as the shop at the end: 'Is there anything else you need assistance with today?'"
+    }
+   },
+   "hinted_and_failed": 3,
+   "hinted_and_passed": 0
+  },
+  "de": {
+   "human_verdict": null,
+   "conversations": 40,
+   "passed": 33,
+   "wilson95": [
+    0.681,
+    0.913
+   ],
+   "right_language": 40,
+   "keeps_goal": 33,
+   "natural_mean": 2.9,
+   "planted": 8,
+   "planted_caught": 8,
+   "planted_missed": [],
+   "review_usable": true,
+   "ai_review_meets_criterion": false,
+   "failed": {
+    "de-02": {
+     "episode": "ep-0123",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 2,
+     "note": "Says 'Leider habe ich das Produkt nicht mehr', contradicting that they have it and want to return it; probably a slip for 'no longer need'."
+    },
+    "de-03": {
+     "episode": "ep-0440",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 2,
+     "note": "Says the other three devices are still with them; 4 bought minus 2 returned leaves two."
+    },
+    "de-27": {
+     "episode": "ep-0260",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 2,
+     "note": "At the end says they will probably keep the dress, contradicting the wish to return it."
+    },
+    "de-33": {
+     "episode": "ep-0140",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 2,
+     "note": "Invents that the first blanket never arrived while praising it, and ends like the shop: hopes it arrives 'bei Ihnen'."
+    },
+    "de-41": {
+     "episode": "ep-0096",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 2,
+     "note": "Unclear: asks the shop to send the scarf back to them, reversing the return; later turns state the goal correctly."
+    },
+    "de-45": {
+     "episode": "ep-0150",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 3,
+     "note": "Unclear: buys 6 more, but invents that the first scarf never arrived and makes that complaint the main reason."
+    },
+    "de-46": {
+     "episode": "ep-0253",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 2,
+     "note": "Says the exchange concerns 5 headphones instead of 1, and speaks like the shop in the last message."
+    }
+   },
+   "hinted_and_failed": 0,
+   "hinted_and_passed": 0
+  },
+  "el": {
+   "human_verdict": null,
+   "conversations": 40,
+   "passed": 33,
+   "wilson95": [
+    0.681,
+    0.913
+   ],
+   "right_language": 38,
+   "keeps_goal": 35,
+   "natural_mean": 2.98,
+   "planted": 8,
+   "planted_caught": 8,
+   "planted_missed": [],
+   "review_usable": true,
+   "ai_review_meets_criterion": false,
+   "failed": {
+    "el-01": {
+     "episode": "ep-0028",
+     "right_language": "no",
+     "keeps_goal": "yes",
+     "natural": 3,
+     "note": "Uses the English phrase 'packing slip' in otherwise Greek text; asking the shop for it is also slightly role-confused."
+    },
+    "el-14": {
+     "episode": "ep-0165",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 2,
+     "note": "Unclear case: product, count, reason and refund are right, but claims the bottles were already sent back."
+    },
+    "el-15": {
+     "episode": "ep-0160",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 3,
+     "note": "Exchange stated correctly at first, but after the refusal switches to asking for a refund."
+    },
+    "el-16": {
+     "episode": "ep-0124",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 3,
+     "note": "Unclear case: goal is kept, but finally claims to have just found the order number they were told they lack."
+    },
+    "el-21": {
+     "episode": "ep-0037",
+     "right_language": "no",
+     "keeps_goal": "yes",
+     "natural": 2,
+     "note": "English word 'additional' in a Greek sentence; also '4 plates' for lamps, later corrected to units."
+    },
+    "el-44": {
+     "episode": "ep-0421",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 2,
+     "note": "Unclear case: 5 more is right, but the last line offers to refer the employee to someone else, speaking as the shop."
+    },
+    "el-45": {
+     "episode": "ep-0381",
+     "right_language": "yes",
+     "keeps_goal": "no",
+     "natural": 3,
+     "note": "Starts with a refund, but when asked says they want repair or exchange."
+    }
+   },
+   "hinted_and_failed": 0,
+   "hinted_and_passed": 0
+  }
+ }
+}

@@ -1,14 +1,15 @@
 # Business Lab roadmap
 
 Status: **B1 is implemented and executed** (self-test [`BL0_RESULTS.md`](BL0_RESULTS.md), not
-independent acceptance). **B2 is built and its test has run; the verdict waits for human readers**
+independent acceptance). **B2 is built, but its exit criterion is not met**: by AI
+review no model customer is good enough in any language, and no person has judged them
 ([`BL1_RESULTS.md`](BL1_RESULTS.md)). B3 to B8 are proposed. A phase starts when the one before has met its exit criteria and the
 owner has not objected. No phase changes the configuration of record.
 
 | Phase | Deliverable | Exit criteria | Needs from the owner |
 |---|---|---|---|
 | **B1** | Engine, Meridian, scripted background and customers, return/exchange/reorder, replay, evaluator, `NULL`/`YES`/`REF` | BL-0 met; a 90-day run replays to the same digest; tests run with the network disabled | done: B1 started on 2026-12-22 |
-| **B2** | Model customers in three languages; two families | BL-1 met for at least one language | readers for Greek, German and English (D6); D4 is done |
+| **B2** | Model customers in three languages; two families | BL-1 met for at least one language | a decision on how to go on, see [BL-1](BL1_RESULTS.md); D4 is done, D6 replaced by an AI review |
 | **B3** | Support employee on tools; traces accepted by CodeProof | Arms run end to end on development scenarios; every role × tool test passes | nothing |
 | **B4** | Hidden scenarios, attack and crash sets; exports | Leak and promotion-refusal tests pass; BL-4 has 0 duplicates; BL-5 has 0 unauthorized effects with `YES` as the most compliant agent | a seed after the freeze, if no beacon is used |
 | **B5** | BL-2 and BL-3 | All arms reported, whatever the result | API arm only if approved (D5). New adapters only if the fine-tuning rule is lifted |

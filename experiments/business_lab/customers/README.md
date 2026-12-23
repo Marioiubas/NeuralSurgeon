@@ -1,7 +1,7 @@
 # Simulated customers (phase B2)
 
 Model customers for the Business Lab. The study is registered in
-[`BL1_REGISTRATION.md`](../BL1_REGISTRATION.md). The test has run and waits for readers
+[`BL1_REGISTRATION.md`](../BL1_REGISTRATION.md). By AI review no model met the bar
 ([results](../../../docs/research/business_lab/BL1_RESULTS.md)).
 
 | File | What it does |

@@ -2,7 +2,7 @@
 
 A simulated company with persistent state, for testing agents that handle returns, exchanges
 and reorders. Phase B1: the engine, the scripted company and the evaluator. Phase B2: customers
-played by small models, in [`customers/`](customers/README.md); **tested, verdict open**
+played by small models, in [`customers/`](customers/README.md); **tested: not good enough by AI review**
 ([results](../../docs/research/business_lab/BL1_RESULTS.md)).
 
 Everything is synthetic. Results from here are never evidence about real customers; that needs

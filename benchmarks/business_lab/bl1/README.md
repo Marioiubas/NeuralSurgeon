@@ -1,12 +1,14 @@
 # BL-1: conversations and sheets for the readers
 
-Status: **waiting for readers.** No answer has been filled in, and none may be filled in by an AI.
-All texts are synthetic. Results so far:
+Status: **read by AI sessions, not by people.** The answers of the AI sessions are in `ai_review/`
+(amendment A2). The sheets here are for people and are still empty; an AI may not fill them in. All
+texts are synthetic. Results so far:
 [`BL1_RESULTS.md`](../../../docs/research/business_lab/BL1_RESULTS.md).
 
 | Path | Content |
 |---|---|
-| `packet1/` | 40 conversations per language. **Comes first** |
+| `ai_review/` | what the AI sessions read, their answers, the key and the result |
+| `packet1/` | 40 conversations per language, for people. **Comes first** |
 | `packet2/` | 80 more per language. Optional |
 | `test/` | raw outputs of the test, seed 102 |
 | `dev/` | raw outputs of the development rounds, seed 101 |

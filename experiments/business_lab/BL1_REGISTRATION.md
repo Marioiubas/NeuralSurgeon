@@ -148,7 +148,7 @@ order `qwen4b`, `qwen`, `euro`. The raw outputs are committed before anyone look
 ## After the run
 
 Seed 102 ran once for each arm on 2026-12-22, complete and without a restart. See
-[`BL1_RESULTS.md`](../../docs/research/business_lab/BL1_RESULTS.md). Verdicts are `null` until the
+[`BL1_RESULTS.md`](../../docs/research/business_lab/BL1_RESULTS.md). Human verdicts are `null` until
 sheets return.
 
 ## Amendment A2: an AI session reads instead of a person
@@ -198,3 +198,7 @@ or exchange 2, the card's sentence says only "it", so the customer cannot ask fo
 concerns 8 of the 120 test episodes (1 English, 3 German, 4 Greek), all with the right outcome
 "refuse". BL-1 judges the customer against what it was told, so its result is not affected. Such an
 episode would be scored wrongly with a model employee. It must be fixed before BL-2.
+
+**After the AI review (2026-12-23).** One attempt per language, no technical failure. All 24 planted
+mistakes were noticed. `qwen4b` misses the bar in every language, so B3 does not start under this
+amendment.
