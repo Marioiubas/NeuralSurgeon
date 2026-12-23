@@ -40,3 +40,6 @@ which are not in the repository.
 The engine does, not this code. The tool list and the prompt only inform a model; a call to another
 tool is sent on and refused there. Which ticket and which role a call belongs to is set when the engine
 starts and is not an argument.
+
+Since rules version 3 (B4b) a reorder needs the customer's agreement: after `approvals.request` the engine's side
+answers for the customer by the hidden goal (`confirm` in `bizlab serve`). B3's results were made before that.

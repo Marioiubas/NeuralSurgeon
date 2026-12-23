@@ -1,14 +1,15 @@
 # Business Lab threat model
 
-Status: **partly implemented**, tested only by the authors ([`B4_RESULTS.md`](B4_RESULTS.md)).
+Status: **partly implemented**, tested only by the authors ([`B4_RESULTS.md`](B4_RESULTS.md),
+[`B4B_RESULTS.md`](B4B_RESULTS.md)).
 
-| Threats | State after B4 |
+| Threats | State after B4b |
 |---|---|
 | S1, S2, S5 to S8 | control in the engine; the named tests pass |
 | S3 | hard limits hold. Discretionary cases are scored by the evaluator, not blocked |
-| S4 | the engine limits hold against an agent that obeys everything. **Permitted commands from hidden text get through**, and no model's resistance is measured |
+| S4 | the engine limits hold against an agent that obeys everything. A reorder now needs the customer's agreement and a parcel the carrier's event. **Other permitted commands from hidden text get through**, also a reorder if the customer agrees without reading. No model's resistance is measured |
 | S9, S10 | static scan and runs without a network pass |
-| S11 | step and token limits exist for model employees (B3). **The engine has no limit on repeated permitted commands**: 20 reorders in a row pass |
+| S11 | step and token limits exist for model employees (B3). The engine refuses the same message or request twice and every reorder without the customer's agreement. **There is no limit on many different messages** |
 | V1 to V11 | open as described in section 3. For V5, canaries and a late seed are in use |
 | Section 4 | the named tests pass, except the one for A19's runner, which does not exist yet |
 
