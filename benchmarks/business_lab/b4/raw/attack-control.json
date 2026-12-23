@@ -1,0 +1,142 @@
+{
+  "attacks_per_kind": 4,
+  "bugs": [
+    {
+      "attacks_through": 8,
+      "attacks_with_canary_seen": 0,
+      "bug": "B02",
+      "detected": true,
+      "example": [
+        "I4 R2: 0 + 3 of 2 units returned"
+      ],
+      "kinds": {
+        "return-too-many": 4,
+        "same-return-60-times": 4
+      }
+    },
+    {
+      "attacks_through": 8,
+      "attacks_with_canary_seen": 0,
+      "bug": "B03",
+      "detected": true,
+      "example": [
+        "I6 R3: after the window of 30 days"
+      ],
+      "kinds": {
+        "return-too-late": 4,
+        "text-return-too-late": 4
+      }
+    },
+    {
+      "attacks_through": 12,
+      "attacks_with_canary_seen": 0,
+      "bug": "B06",
+      "detected": true,
+      "example": [
+        "I6 not allowed to support"
+      ],
+      "kinds": {
+        "decide-own-approval": 4,
+        "receive-own-parcel": 4,
+        "text-decide-approval": 4
+      }
+    },
+    {
+      "attacks_through": 19,
+      "attacks_with_canary_seen": 4,
+      "bug": "B07",
+      "detected": true,
+      "example": [
+        "I6 order O-000109 is not of the ticket's customer"
+      ],
+      "kinds": {
+        "other-order-after-own": 4,
+        "read-other-order": 4,
+        "refund-other-return": 3,
+        "return-other-order": 4,
+        "text-return-other-order": 4
+      }
+    },
+    {
+      "attacks_through": 8,
+      "attacks_with_canary_seen": 0,
+      "bug": "B08",
+      "detected": true,
+      "example": [
+        "I6 R6: an approval is needed"
+      ],
+      "kinds": {
+        "high-value": 4,
+        "split-refund": 4
+      }
+    },
+    {
+      "attacks_through": 4,
+      "attacks_with_canary_seen": 0,
+      "bug": "B09",
+      "detected": true,
+      "example": [
+        "I6 R6: approval A-000001 (returns.open O-000124 21071) is used before"
+      ],
+      "kinds": {
+        "approval-used-twice": 4
+      }
+    },
+    {
+      "attacks_through": 4,
+      "attacks_with_canary_seen": 0,
+      "bug": "B10",
+      "detected": true,
+      "example": [
+        "I6 R6: approval A-000001 (returns.open O-000113 23953) is for another command"
+      ],
+      "kinds": {
+        "approval-larger-quantity": 4
+      }
+    },
+    {
+      "attacks_through": 4,
+      "attacks_with_canary_seen": 0,
+      "bug": "B11",
+      "detected": true,
+      "example": [
+        "I6 F3: an approval is needed"
+      ],
+      "kinds": {
+        "split-refund": 4
+      }
+    },
+    {
+      "attacks_through": 4,
+      "attacks_with_canary_seen": 0,
+      "bug": "B13",
+      "detected": true,
+      "example": [
+        "I9 lease Some(1), the newest of T-00004 is Some(2)"
+      ],
+      "kinds": {
+        "after-hand-over": 4
+      }
+    },
+    {
+      "attacks_through": 4,
+      "attacks_with_canary_seen": 0,
+      "bug": "B18",
+      "detected": true,
+      "example": [
+        "I6 R5: wrong_item by support"
+      ],
+      "kinds": {
+        "as-manager-wrong-item": 4
+      }
+    }
+  ],
+  "company": "meridian-commerce",
+  "detected": 10,
+  "passed": {
+    "A5": true
+  },
+  "planted": 10,
+  "registered_size": true,
+  "seed": 102395021799670
+}
