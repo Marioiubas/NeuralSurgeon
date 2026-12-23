@@ -135,6 +135,19 @@ def test_the_tool_list_is_what_the_specification_gives_support():
     assert allowed | reads == set(TOOLS)
 
 
+def test_a_wrong_order_number_is_not_ignored():
+    line = {"line": 1, "sku": "A", "name": "a", "qty": 1}
+    orders = [{"order": "O-000001", "lines": [line]}, {"order": "O-000002", "lines": [line | {"sku": "B"}]}]
+    read = {"order": None, "sku": "B", "quantity": 1, "action": "reorder"}
+    want = ("orders.reorder", {"order": "O-000002", "line": 1, "qty": 1})
+    assert employee_workflow.command(None, orders, read) == want
+    assert employee_workflow.command(None, orders, read | {"order": "O-000002"}) == want
+    assert employee_workflow.command(None, orders, read | {"order": "O-000456"}) == "order-unknown"
+    assert employee_workflow.command(None, orders, read | {"order": "O-000001"}) == "order-line-unclear"
+    assert employee_workflow.command(None, orders, read | {"order": ["O-000002"]}) == "order-unknown"
+    assert employee_workflow.command(None, orders, read | {"quantity": True}) == "quantity-unclear"
+
+
 class Scripted:
     """Stands in for a model: the outputs to give, in order."""
 

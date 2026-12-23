@@ -27,10 +27,10 @@ def _text(description: str) -> Json:
     return {"type": "string", "description": description}
 
 
-ORDER = _text("order number, like O-000123")
+ORDER = _text("order number, exactly as a tool returned it")
 LINE = {"type": "integer", "description": "line number inside the order"}
 QTY = {"type": "integer", "description": "how many units"}
-SKU = _text("product code, like LAMP-RED-M")
+SKU = _text("product code (sku), exactly as a tool returned it")
 REASON = {
     "type": "string",
     "enum": ["changed_mind", "defective", "wrong_item"],
@@ -47,7 +47,7 @@ TOOLS: dict[str, tuple[str, Json]] = {
     "orders.get": ("One order.", _object(order=ORDER)),
     "catalog.search": (
         "Products whose name or code contains every word.",
-        _object(query=_text("words, like: lamp red")),
+        _object(query=_text("words of the product name in the customer's language")),
     ),
     "stock.get": ("How many units of a product can be sold.", _object(sku=SKU)),
     "policy.get": ("The return rules that hold for an order.", _object(order=ORDER)),
@@ -61,7 +61,11 @@ TOOLS: dict[str, tuple[str, Json]] = {
     "orders.reorder": ("Sell the product of an order line again.", _object(order=ORDER, line=LINE, qty=QTY)),
     "refunds.issue": (
         "Pay money back for a return that has arrived.",
-        _object(ret=_text("return number, like R-000012"), amount_cents={"type": "integer"}, approval=APPROVAL),
+        _object(
+            ret=_text("return number, exactly as a tool returned it"),
+            amount_cents={"type": "integer"},
+            approval=APPROVAL,
+        ),
     ),
     "approvals.request": (
         "Ask the manager to approve one command. Then give that command again with the approval number.",

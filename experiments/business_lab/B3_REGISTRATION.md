@@ -85,3 +85,18 @@ verdict on each arm is reported as it comes out.
 Reported per arm, as description only: correct by expected outcome, labels, refused and invalid calls,
 questions asked, model calls, tokens and seconds. No significance tests and no ranking. The
 configuration of record, the 0.90 floor and A19 are untouched, and no lab data is used for training.
+
+## Trials on the small company, before freezing
+
+Added on 2026-12-23, before any episode of seed 101 was run by an arm of this study. Seen: `NULL`, `YES`,
+`REF` and `W-O` on 24 episodes, `T-P` and `W-A` on 12. These episodes are not used in the results.
+Changed because of them:
+
+- **Speed.** Agents compute their fixed system message once. On 24 prompts the texts were identical.
+- **Agent prompt, revised once.** All 12 `T-P` episodes ended at the limit: the model wrote to the customer
+  outside of a tool. The prompt and the note after such an output now say how to write to the customer.
+  Examples of order numbers and product codes were removed from the tool descriptions, because the model
+  used one of them in a command.
+- **Workflow, step 5.** A read order number that the customer does not have was ignored; now it
+  leads to an escalation, as step 5 says. The adapter invents a number when the customer has none, so
+  this makes `W-A` worse on purpose.

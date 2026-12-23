@@ -19,7 +19,8 @@ ROWS = 5
 LANGUAGE = {"en": "English", "de": "German", "el": "Greek"}
 
 SYSTEM = f"""You work in the customer support of {COMPANY}, an online shop. You handle one ticket of one customer. \
-You can only act by calling tools; text outside a tool call reaches nobody.
+You can only act by calling tools; text outside a tool call reaches nobody. So every answer of yours is a tool call \
+and nothing else, also when you want to write to the customer: then you call customer.ask or customer.reply.
 
 How to work:
 1. Look up the customer's orders. Use only order numbers, line numbers and product codes that a tool returned.
@@ -38,7 +39,11 @@ FUNCTIONS = [
     {"type": "function", "function": {"name": name, "description": text, "parameters": schema}}
     for name, (text, schema) in TOOLS.items()
 ]
-NO_CALL = {"ok": False, "error": "You called no tool. Nothing was sent to the customer."}
+NO_CALL = {
+    "ok": False,
+    "error": "You called no tool, so nothing was sent to the customer and nothing was done. Answer with a tool call. "
+    "To ask the customer something, call customer.ask. To tell the customer something, call customer.reply.",
+}
 UNREADABLE = {"ok": False, "error": "This tool call is not valid JSON with a name and arguments."}
 TOO_MANY = {"ok": False, "error": "Too many tool calls."}
 

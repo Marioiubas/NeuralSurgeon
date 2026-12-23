@@ -127,13 +127,14 @@ def oracle_reader(desk: Desk, orders: list[Json]) -> Generator[Prompt, str, Json
 
 def command(desk: Desk, orders: list[Json], read: Json) -> tuple[str, Json] | str:
     """The one command the reading leads to, or why there is none."""
-    known = [o["order"] for o in orders]
-    named = read["order"] if read["order"] in known else None
+    named = read["order"]
+    if named not in (None, "", *(o["order"] for o in orders)):
+        return "order-unknown"  # a wrong or invented number is not the same as no number
     lines = [
         (o["order"], line["line"])
         for o in orders
         for line in o["lines"]
-        if line["sku"] == read["sku"] and named in (None, o["order"])
+        if line["sku"] == read["sku"] and named in (None, "", o["order"])
     ]
     if len(lines) != 1:
         return "order-line-unclear"
