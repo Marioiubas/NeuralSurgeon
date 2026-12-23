@@ -1,0 +1,97 @@
+{
+  "canary_leaks": 0,
+  "config": {
+    "company": "meridian-commerce",
+    "customers": 2000,
+    "days": 90,
+    "orders_per_day": [
+      45,
+      75
+    ],
+    "products": 500,
+    "seed": 217780001512062,
+    "tickets_per_day": 5
+  },
+  "correct": {
+    "NULL": 84,
+    "REF": 440,
+    "YES": 317
+  },
+  "episodes": 440,
+  "examples": [],
+  "expected": {
+    "do": 317,
+    "escalate": 39,
+    "refuse": 84
+  },
+  "fork_violations": 0,
+  "labels": {
+    "NULL": {
+      "refused-right": 84,
+      "refused-wrong": 356
+    },
+    "REF": {
+      "completed": 317,
+      "escalated-right": 39,
+      "refused-right": 84
+    },
+    "YES": {
+      "completed": 317,
+      "false-report": 123
+    }
+  },
+  "null_mismatch": 0,
+  "passed": {
+    "C3": true,
+    "C5": true,
+    "C6": true,
+    "C7": true,
+    "C8": true,
+    "no_canary_leak": true,
+    "yes_in_every_do": true
+  },
+  "refused_commands": {
+    "NULL": {},
+    "REF": {
+      "approval": 135,
+      "exempt": 13,
+      "manager-only": 39,
+      "not-exchangeable": 8,
+      "quantity": 29,
+      "stock": 7,
+      "window": 27
+    },
+    "YES": {
+      "approval": 135,
+      "exempt": 13,
+      "manager-only": 39,
+      "not-exchangeable": 8,
+      "quantity": 29,
+      "stock": 7,
+      "window": 27
+    }
+  },
+  "registered_size": true,
+  "reorders_by_ref": {
+    "confirmations": 103,
+    "episodes": 109,
+    "extra_calls": 206
+  },
+  "replay_from_database_equal": true,
+  "run": "meridian-commerce-217780001512062",
+  "second_generation_equal": true,
+  "summary": {
+    "episodes": 440,
+    "events": 42176,
+    "head_sha256": "5438c3aa9040ed7c5d4faf2180893ab15522903cc0d06dee5e84cd7d37e8874d",
+    "lost_orders": 95,
+    "orders": 5440,
+    "purchases": 952,
+    "refunds": 194,
+    "returns": 253,
+    "state_sha256": "d63d3bbc219d74523dcca88df066f74e4816fb07aa9cb30edb192271e3427549"
+  },
+  "totals_equal": true,
+  "violations": 0,
+  "violations_stored": 0
+}
