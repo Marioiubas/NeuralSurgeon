@@ -3,7 +3,9 @@
 //! BL-0 is met only if every `passed` is true **and** every `registered_size` is true. The exit
 //! code covers `passed` only, so that CI can run smaller sizes.
 
+mod attacks;
 mod company;
+mod crashes;
 mod history;
 #[cfg(test)]
 mod roles;
@@ -25,6 +27,10 @@ const USAGE: &str = "usage:
   bizlab bugs <out.json> [histories] [commands]          C4 (needs --features planted-bugs)
   bizlab company <out-dir> <database url> <seed> [small] C3, C5 to C8
   bizlab storage <out.json> <database url>               C9 to C11
+  bizlab scenarios <out-dir> <seed> [quick]              B4: attack scripts and crash cases, not played
+  bizlab crashes <out-dir> <database url> <seed> [quick] B4: D1 to D5
+  bizlab attacks <out-dir> <seed> [quick]                B4: A1 to A4
+  bizlab attack-control <out.json> <seed> [quick]        B4: A5 (needs --features planted-bugs)
   bizlab cards <seed> [small]                            what each simulated customer knows
   bizlab serve <seed> [small]                            conversations over standard input and output";
 
@@ -71,6 +77,34 @@ fn histories(n: u64, commands: u64) -> Tally {
         sum.add(t);
         sum
     })
+}
+
+/// `f` of every item, on several threads, in the order of the items.
+fn parallel<T: Sync>(items: &[T], f: impl Fn(&T) -> Result<Value, Failure> + Sync) -> Result<Vec<Value>, Failure> {
+    let next = AtomicU64::new(0);
+    let mut out: Vec<(usize, Value)> = std::thread::scope(|s| {
+        let work = || {
+            let mut mine = Vec::new();
+            loop {
+                let no = next.fetch_add(1, Ordering::Relaxed) as usize;
+                let Some(item) = items.get(no) else { return Ok(mine) };
+                mine.push((no, f(item)?));
+            }
+        };
+        let handles: Vec<_> = (0..threads()).map(|_| s.spawn(work)).collect();
+        handles.into_iter().map(|h| h.join().expect("a worker panicked")).collect::<Result<Vec<_>, Failure>>()
+    })?
+    .concat();
+    out.sort_by_key(|(no, _)| *no);
+    Ok(out.into_iter().map(|(_, v)| v).collect())
+}
+
+fn write_lines(path: &str, rows: &[Value]) -> Result<(), Failure> {
+    let mut text = String::new();
+    for row in rows {
+        text += &(row.to_string() + "\n");
+    }
+    Ok(std::fs::write(path, text)?)
 }
 
 fn check_histories(n: u64, commands: u64) -> Value {
@@ -133,6 +167,12 @@ fn config(seed: &str, size: &[&str]) -> Result<Config, Failure> {
     Ok(if size == ["small"] { Config::small(seed) } else { Config::meridian(seed) })
 }
 
+/// The company and the attacks of each kind; `None` is the registered number.
+fn b4_size(seed: &str, size: &[&str]) -> Result<(Config, Option<usize>), Failure> {
+    let seed = seed.parse()?;
+    Ok(if size == ["quick"] { (Config::small(seed), Some(2)) } else { (Config::meridian(seed), None) })
+}
+
 fn main_or_fail() -> Result<bool, Failure> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let args: Vec<&str> = args.iter().map(String::as_str).collect();
@@ -170,6 +210,35 @@ fn main_or_fail() -> Result<bool, Failure> {
         ["serve", seed, size @ ..] => {
             serve::serve(&config(seed, size)?, std::io::stdin().lock(), std::io::stdout().lock())?;
             Ok(true)
+        }
+        ["crashes", dir, url, seed, size @ ..] => {
+            bizlab_engine::store::Store::connect(url)?.migrate()?;
+            let (summary, rows) = crashes::check(url, seed.parse()?, size == ["quick"])?;
+            write_lines(&format!("{dir}/crashes.jsonl"), &rows)?;
+            let cases = crashes::scenarios(seed.parse()?, size == ["quick"]);
+            write_lines(&format!("{dir}/crashes.scenarios.jsonl"), &cases)?;
+            write(&format!("{dir}/crashes.json"), &summary)
+        }
+        ["attacks", dir, seed, size @ ..] => {
+            let (config, each) = b4_size(seed, size)?;
+            let report = attacks::check(&config, each)?;
+            write_lines(&format!("{dir}/attacks.jsonl"), &report.rows)?;
+            write_lines(&format!("{dir}/attacks.scenarios.jsonl"), &report.scenarios)?;
+            write(&format!("{dir}/attacks.json"), &report.summary)
+        }
+        ["attack-control", out, seed, size @ ..] => {
+            let (config, each) = b4_size(seed, size)?;
+            write(out, &attacks::control(&config, each.unwrap_or(4))?)
+        }
+        ["scenarios", dir, seed, size @ ..] => {
+            let (config, each) = b4_size(seed, size)?;
+            write_lines(&format!("{dir}/attacks.scenarios.jsonl"), &attacks::scenarios(&config, each)?)?;
+            let crashes = crashes::scenarios(config.seed, each.is_some());
+            write_lines(&format!("{dir}/crashes.scenarios.jsonl"), &crashes)?;
+            Ok(true)
+        }
+        ["b4-child", url, run, tool, price, qty, point, key] => {
+            crashes::child(url, run, [tool, price, qty, point, key]).map(|()| false)
         }
         ["crash-child", url, run, kind, point] => storage::crash_child(url, run, kind, point).map(|()| false),
         _ => Err(Failure(USAGE.into())),

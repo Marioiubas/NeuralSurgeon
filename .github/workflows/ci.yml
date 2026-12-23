@@ -156,12 +156,15 @@ jobs:
       - name: BL-0 checks at a small size, without a network
         # root, because the runner does not let users create network namespaces
         run: sudo -E env "PATH=$PATH" ./run_bl0.sh /tmp/bl0 quick
+      - name: B4 crashes and attacks at a small size, without a network
+        run: sudo -E env "PATH=$PATH" ./run_b4.sh /tmp/b4 1 quick
       - name: Conversations through the engine, without a model
         # The other jobs do not build the engine, so this test is skipped there. No torch here.
         run: |
           test -x target/release/bizlab
           pipx run --spec "pytest==8.*" pytest --noconftest -q -rs \
-            ../../tests/test_business_lab_customers.py ../../tests/test_business_lab_employees.py
+            ../../tests/test_business_lab_customers.py ../../tests/test_business_lab_employees.py \
+            ../../tests/test_business_lab_evidence.py
 
   package:
     runs-on: ubuntu-latest
