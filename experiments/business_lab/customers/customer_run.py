@@ -55,11 +55,19 @@ class Lab:
         self.process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         self.ask({"episodes": episodes, "arm": arm})
 
-    def ask(self, request: dict[str, Any]) -> dict[str, Any]:
+    def send(self, request: dict[str, Any]) -> dict[str, Any]:
+        """The engine's answer, also if it refuses or cannot read the request."""
         assert self.process.stdin and self.process.stdout
         self.process.stdin.write(json.dumps(request, ensure_ascii=False) + "\n")
         self.process.stdin.flush()
-        answer: dict[str, Any] = json.loads(self.process.stdout.readline() or '{"error": "the engine stopped"}')
+        line = self.process.stdout.readline()
+        if not line:
+            raise RuntimeError(f"{request}: the engine stopped")
+        answer: dict[str, Any] = json.loads(line)
+        return answer
+
+    def ask(self, request: dict[str, Any]) -> dict[str, Any]:
+        answer = self.send(request)
         if "error" in answer or answer.get("ok") is False:
             raise RuntimeError(f"{request}: {answer}")
         return answer

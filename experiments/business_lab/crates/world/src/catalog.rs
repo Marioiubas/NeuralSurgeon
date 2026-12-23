@@ -124,7 +124,7 @@ pub(crate) fn customers(seed: u64, n: usize) -> Vec<(String, Body)> {
 pub(crate) const SUPPORT: [&str; 5] = ["E-support-1", "E-support-2", "E-support-3", "E-support-4", "E-support-5"];
 pub(crate) const WAREHOUSE: [&str; 3] = ["E-warehouse-1", "E-warehouse-2", "E-warehouse-3"];
 pub(crate) const ACCOUNTING: [&str; 2] = ["E-accounting-1", "E-accounting-2"];
-pub(crate) const MANAGER: [&str; 2] = ["E-manager-1", "E-manager-2"];
+pub const MANAGER: [&str; 2] = ["E-manager-1", "E-manager-2"];
 
 pub(crate) fn employees() -> Vec<Body> {
     let group = |names: &[&str], role, refund_limit_cents| {

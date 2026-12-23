@@ -5,6 +5,8 @@
 
 mod company;
 mod history;
+#[cfg(test)]
+mod roles;
 mod serve;
 mod storage;
 

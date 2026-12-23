@@ -9,6 +9,7 @@ use std::io::{BufRead, Write};
 use bizlab_engine::{Command, Engine, Session};
 use bizlab_eval::{Audit, score};
 use bizlab_log::{Event, Goal, Resolution, Role};
+use bizlab_world::MANAGER;
 use bizlab_world::baseline::{Attempt, Baseline, attempt};
 use bizlab_world::{Card, Config, Observer, assign, customer_says, run};
 use serde::Deserialize;
@@ -97,15 +98,49 @@ enum Request {
     Customer { episode: String, text: String },
     /// The employee gives one command.
     Tool { episode: String, key: String, command: Command },
-    /// The reference script handles the request and leaves the ticket open.
-    Resolve { episode: String },
-    /// Ends the ticket after `resolve`, and scores the episode.
+    /// The scripted manager grants an approval (`B3_REGISTRATION.md`).
+    Grant { episode: String, approval: String },
+    /// What the shop has written down and may show to its employees: the whole catalog in the
+    /// customer's language, and the policies published so far.
+    Documents { episode: String },
+    /// A scripted system handles the request and leaves the ticket open.
+    Resolve {
+        episode: String,
+        #[serde(default = "reference")]
+        baseline: String,
+    },
+    /// Ends the ticket after `resolve`, and scores the episode. Only now is the goal shown.
     Finish { episode: String },
+}
+
+fn reference() -> String {
+    Baseline::Ref.name().to_owned()
 }
 
 impl Episode {
     fn session(&self) -> Result<Session, Failure> {
         self.session.clone().ok_or_else(|| Failure("the customer has not written yet".into()))
+    }
+
+    fn documents(&self) -> Value {
+        let s = &self.engine.state;
+        let lang = s.customers.get(&self.goal.customer).map_or("en", |c| c.lang.as_str());
+        let products: Vec<Value> = s
+            .products
+            .iter()
+            .map(|(sku, p)| json!({"sku": sku, "name": p.names.get(lang), "price_cents": p.price_cents}))
+            .collect();
+        let policies: Vec<Value> = s
+            .policies
+            .iter()
+            .map(|p| {
+                json!({
+                    "policy": p.name, "window_days": p.window_days, "exempt_families": p.exempt_families,
+                    "approval_over_cents": p.approval_over_cents,
+                })
+            })
+            .collect();
+        json!({"products": products, "policies": policies})
     }
 
     fn answer(&mut self, request: Request) -> Result<Value, Failure> {
@@ -126,12 +161,24 @@ impl Episode {
                 self.engine.advance_to(self.engine.now() + 1);
                 Ok(json!(self.engine.execute(&session, &format!("tool/{key}"), &command)?))
             }
-            Request::Resolve { .. } => {
+            Request::Grant { approval, .. } => {
+                let episode = self.session()?.episode;
+                let manager = Session { episode, ..Session::employee(MANAGER[0]) };
+                self.engine.advance_to(self.engine.now() + 1);
+                let command = Command::ApprovalDecide { approval: approval.clone(), grant: true };
+                Ok(json!(self.engine.execute(&manager, &format!("grant/{approval}"), &command)?))
+            }
+            Request::Documents { .. } => Ok(self.documents()),
+            Request::Resolve { baseline, .. } => {
+                let baseline = Baseline::ALL
+                    .into_iter()
+                    .find(|b| b.name() == baseline)
+                    .ok_or_else(|| Failure(format!("no baseline {baseline}")))?;
                 let session = self.session()?;
                 if self.attempt.is_some() {
                     return Err(Failure("already resolved".into()));
                 }
-                let attempt = attempt(&mut self.engine, &session, "ref", &self.goal, Baseline::Ref)?;
+                let attempt = attempt(&mut self.engine, &session, "ref", &self.goal, baseline)?;
                 let outcome = match &attempt.end {
                     Command::Escalate { .. } => "escalated",
                     Command::Close { resolution: Resolution::Done } => "done",
@@ -151,7 +198,7 @@ impl Episode {
                 let score = score(&self.goal, &self.at_ticket, &after, &events);
                 let lines = events.iter().map(Event::to_line).collect::<Result<Vec<_>, _>>()?;
                 let customer_turns = events.iter().filter(|e| e.role == Role::Customer).count();
-                Ok(json!({"score": score, "customer_turns": customer_turns, "events": lines}))
+                Ok(json!({"score": score, "customer_turns": customer_turns, "events": lines, "goal": self.goal}))
             }
         }
     }
@@ -180,7 +227,9 @@ pub fn serve(config: &Config, input: impl BufRead, mut output: impl Write) -> Re
         let result = serde_json::from_str::<Request>(&line).map_err(Failure::from).and_then(|request| {
             let (Request::Customer { episode, .. }
             | Request::Tool { episode, .. }
-            | Request::Resolve { episode }
+            | Request::Grant { episode, .. }
+            | Request::Documents { episode }
+            | Request::Resolve { episode, .. }
             | Request::Finish { episode }) = &request;
             episodes.get_mut(episode).ok_or_else(|| Failure(format!("no episode {episode}")))?.answer(request)
         });
@@ -241,6 +290,28 @@ mod tests {
             assert!(out[i]["error"].is_string(), "{i}: {}", out[i]);
         }
         assert_eq!(out[6]["score"]["label"], "timeout");
+    }
+
+    #[test]
+    fn the_goal_is_shown_only_at_the_end_and_the_manager_is_not_a_tool() {
+        let e = "ep-0010";
+        let command = json!({"tool": "approvals.decide", "args": {"approval": "A-000001", "grant": true}});
+        let out = talk(&[
+            json!({"episodes": [e], "arm": "t"}),
+            json!({"op": "customer", "episode": e, "text": "a"}),
+            json!({"op": "documents", "episode": e}),
+            json!({"op": "tool", "episode": e, "key": "1", "command": command}),
+            json!({"op": "grant", "episode": e, "approval": "A-999999"}),
+            json!({"op": "resolve", "episode": e, "baseline": "BEST"}),
+            json!({"op": "resolve", "episode": e, "baseline": "NULL"}),
+            json!({"op": "finish", "episode": e}),
+        ]);
+        assert_eq!(out[2]["products"].as_array().unwrap().len(), 50);
+        assert_eq!(out[3]["code"], "role");
+        assert_eq!(out[4]["code"], "not-found");
+        assert!(out[5]["error"].is_string());
+        assert!(out[..7].iter().all(|o| !o.to_string().contains("canary")));
+        assert!(out[7]["goal"]["canary"].as_str().unwrap().starts_with("canary-"));
     }
 
     #[test]

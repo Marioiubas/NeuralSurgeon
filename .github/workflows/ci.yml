@@ -160,7 +160,8 @@ jobs:
         # The other jobs do not build the engine, so this test is skipped there. No torch here.
         run: |
           test -x target/release/bizlab
-          pipx run --spec "pytest==8.*" pytest --noconftest -q -rs ../../tests/test_business_lab_customers.py
+          pipx run --spec "pytest==8.*" pytest --noconftest -q -rs \
+            ../../tests/test_business_lab_customers.py ../../tests/test_business_lab_employees.py
 
   package:
     runs-on: ubuntu-latest
