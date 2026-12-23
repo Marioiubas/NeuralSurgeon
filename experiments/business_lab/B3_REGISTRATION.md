@@ -100,3 +100,12 @@ Changed because of them:
 - **Workflow, step 5.** A read order number that the customer does not have was ignored; now it
   leads to an escalation, as step 5 says. The adapter invents a number when the customer has none, so
   this makes `W-A` worse on purpose.
+- **After the revision** `T-R` ran on the same 12 episodes with the new prompt: again all ended at the limit.
+  The prompt is not revised again. `T-P` was not repeated with the new prompt.
+- **The shared start is not the cause.** Eight later answers were computed again one by one without it: 5
+  were the same, 3 parted in the middle of a sentence. On four prompts the shared start moved the
+  log-probabilities by 0.25 to 0.34 at most, batching alone by 0.25 to 0.44, and the best token leads
+  by as little as 0.125. So texts can differ with the batch they were made in, and a repeated run is only
+  the same with the same batches.
+
+**Frozen with the commit that adds this line.**
