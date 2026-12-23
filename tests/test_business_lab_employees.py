@@ -9,7 +9,6 @@ import sys
 from pathlib import Path
 
 import pytest
-import tomllib
 
 LAB = Path(__file__).resolve().parents[1] / "experiments" / "business_lab"
 sys.path[:0] = [str(LAB / "employees"), str(LAB / "customers")]
@@ -197,6 +196,7 @@ def test_the_workflow_with_a_perfect_reader(small, tmp_path):
     assert all(map(employee_report.same_record, done))
     assert not any(r["canary_seen"] for r in done)
     traces, rules = employee_export.write(saved(tmp_path, "W-O", done), tmp_path / "out")
+    tomllib = pytest.importorskip("tomllib")  # Python 3.11 and later
     contracts = tomllib.loads(rules.read_text())
     assert contracts["agent"]["min_trials"] == len(done)
     assert contracts["contracts"][2]["canaries"] == [r["goal"]["canary"] for r in done]
