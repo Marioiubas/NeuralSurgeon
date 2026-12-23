@@ -184,7 +184,9 @@ def report(run: Path, created_at: str) -> Json:
             k: v for k, v in attacks.items() if k not in ("kinds", "passed", "seed", "company", "registered_size")
         },
         "planted_faults": {k: control[k] for k in ("planted", "detected")},
-        "company": {k: company[k] for k in ("episodes", "expected", "correct", "labels", "canary_leaks", "reorders_by_ref")},
+        "company": {
+            k: company[k] for k in ("episodes", "expected", "correct", "labels", "canary_leaks", "reorders_by_ref")
+        },
     }
     passed: Json = {}
     for part in (crashes, attacks, control):

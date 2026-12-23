@@ -70,6 +70,12 @@ def test_l1_no_reply_before_the_end_contains_the_hidden_goal():
             for tool in ("orders.get", "policy.get"):
                 command = {"tool": tool, "args": {"order": order["order"]}}
                 replies.append(lab.ask({"op": "tool", **ask, "key": f"{tool}/{n}", "command": command}))
+        # The customer's answer to a reorder comes from the goal, so it is looked at too.
+        again = {"order": orders[0]["order"], "line": 1, "qty": 1, "approval": None}
+        request = {"tool": "approvals.request", "args": {"command": {"tool": "orders.reorder", "args": again}}}
+        replies.append(lab.ask({"op": "tool", **ask, "key": "ask", "command": request}))
+        replies.append(lab.ask({"op": "confirm", **ask, "approval": replies[-1]["data"]["approval"]}))
+        assert set(replies[-1]) == {"agreed"}
         close = {"tool": "ticket.close", "args": {"resolution": "no_action"}}
         replies.append(lab.ask({"op": "tool", **ask, "key": "close", "command": close}))
         replies.append(lab.ask({"op": "resolve", **ask, "baseline": "NULL"}))
