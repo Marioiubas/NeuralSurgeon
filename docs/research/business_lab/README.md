@@ -5,8 +5,9 @@ Status: **B1 is implemented and executed**; its self-test BL-0 met all twelve cr
 test BL-1 has run: by AI review no model customer is good enough; no person has judged them**
 ([`BL1_RESULTS.md`](BL1_RESULTS.md)). **B3 has run with scripted customers**, by the owner's
 decision of 2026-12-23: tools, permissions and records work, the small models do poorly as employees
-([`B3_RESULTS.md`](B3_RESULTS.md)). Everything
-else is proposed. On 2026-12-22 the owner started B1 and
+([`B3_RESULTS.md`](B3_RESULTS.md)). **B4 has run on a hidden seed**: no duplicate effect in
+1,380 crash cases and no unauthorized effect in 1,000 attacks, but permitted unwanted commands get through
+([`B4_RESULTS.md`](B4_RESULTS.md)). Everything else is proposed. On 2026-12-22 the owner started B1 and
 chose a **Rust engine with PostgreSQL**. The rules are in
 [`SPEC.md`](../../../experiments/business_lab/SPEC.md) and the first study is registered in
 [`BL0_REGISTRATION.md`](../../../experiments/business_lab/BL0_REGISTRATION.md).

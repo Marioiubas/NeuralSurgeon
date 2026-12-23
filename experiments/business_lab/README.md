@@ -5,7 +5,8 @@ and reorders. Phase B1: the engine, the scripted company and the evaluator. Phas
 played by small models, in [`customers/`](customers/README.md); **tested: not good enough by AI review**
 ([results](../../docs/research/business_lab/BL1_RESULTS.md)). Phase B3: support employees on restricted tools, with
 scripted customers, in [`employees/`](employees/README.md)
-([results](../../docs/research/business_lab/B3_RESULTS.md)).
+([results](../../docs/research/business_lab/B3_RESULTS.md)). Phase B4: crashes, attacks, a hidden seed and exports
+([results](../../docs/research/business_lab/B4_RESULTS.md)).
 
 Everything is synthetic. Results from here are never evidence about real customers; that needs
 real e-mails (protocol amendment A19).
@@ -16,6 +17,7 @@ real e-mails (protocol amendment A19).
 | [`BL0_REGISTRATION.md`](BL0_REGISTRATION.md) | The checks, sizes and criteria, fixed before the code |
 | [`BL1_REGISTRATION.md`](BL1_REGISTRATION.md) | How the model customers are judged |
 | [`B3_REGISTRATION.md`](B3_REGISTRATION.md) | The employees' arms, tools and criteria |
+| [`B4_REGISTRATION.md`](B4_REGISTRATION.md), [`B4_FREEZE.md`](B4_FREEZE.md) | Crashes, attacks, exports; what was frozen and the rule for the hidden seed |
 | `crates/log` | Event format: the only code the engine and the evaluator share |
 | `crates/engine` | State, commands, permissions, PostgreSQL store |
 | `crates/eval` | Audit of a log, second implementation of the rules, scoring |
@@ -23,6 +25,7 @@ real e-mails (protocol amendment A19).
 | `crates/cli` | `bizlab`, which runs the checks and serves conversations to other programs |
 | `customers/` | Model customers in Python |
 | `employees/` | Support employees in Python: scripts, a fixed workflow, and free tool use |
+| `evidence/` | Exporters for CodeProof and IntelligenceOS, and scans of the lab's code and data |
 
 ## Run
 
@@ -33,7 +36,11 @@ temporary server on a Unix socket, runs every check without a network, and remov
 ./run_bl0.sh /tmp/bl0-quick quick
 ```
 
-Without `quick` it runs the registered sizes.
+Without `quick` it runs the registered sizes. The crashes and attacks run the same way, with a seed:
+
+```bash
+./run_b4.sh /tmp/b4-quick 1 quick
+```
 
 ## Storage
 

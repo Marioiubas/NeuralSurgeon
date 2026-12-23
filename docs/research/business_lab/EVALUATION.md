@@ -123,4 +123,5 @@ customer model; seeds; counts by label; hardware; `data_origin`; and this limita
 
 > Synthetic simulation. Not evidence about real customers. Does not satisfy A19.
 
-Both formats were read from source on 2026-12-22. Neither export has been built or tested.
+Both formats were read from source on 2026-12-22. Both were built in B4 and read by the
+real programs ([`B4_RESULTS.md`](B4_RESULTS.md)). Paired predictions for `eval compare` are not built.

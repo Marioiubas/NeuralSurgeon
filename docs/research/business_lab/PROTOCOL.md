@@ -80,6 +80,9 @@ needs a procedure:
 3. Generate the scenarios. Commit their digest before any model output exists.
 4. Run every arm once. Publish the scenarios with the raw outputs. A published set is spent.
 
+B4 took its seed from a later part of the public Go checksum log, because the known beacons cannot be reached
+from here ([`B4_FREEZE.md`](../../../experiments/business_lab/B4_FREEZE.md)). Its set is spent.
+
 This hides the drawn scenarios, not the generator. A stronger test uses a company written by
 a person who has not seen the systems. That is a requirement for B7, not an option.
 
