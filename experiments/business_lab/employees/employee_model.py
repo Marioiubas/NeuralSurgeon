@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import sys
 import time
 from pathlib import Path
@@ -12,7 +13,10 @@ from employee_workflow import Prompt
 ROOT = Path(__file__).resolve().parents[3]
 CAMPAIGN = ROOT / "experiments" / "campaign4"
 ADAPTERS = ROOT / "benchmarks" / "open_models" / "campaign4" / "ws3c" / "raw"
-BATCH = 8
+BATCH = 8  # as in the runs of the configuration of record
+SHARED_BATCH = 24
+BATCH_TOKENS = 80_000  # about 2.3 GB of cache
+USER = "<|im_start|>user"
 Json = dict[str, Any]
 
 
@@ -45,49 +49,71 @@ class Models:
             first = eff_b.apply_scheme(first, "bf16")
         base = load(torch.bfloat16)
         self.models = {"base": base, "first": first or base}
+        self.starts: dict[str, Any] = {}
         self.settings = {"first": self.models["first"].generation_config, "base": GenerationConfig()}
 
     def write(self, prompts: list[Prompt]) -> list[Json]:
         """The answers in the order of `prompts`."""
-        import torch
-
         tok = self.tokenizer
         texts = [
             tok.apply_chat_template(p.messages, tools=p.tools, tokenize=False, add_generation_prompt=True)
             for p in prompts
         ]
         lengths = [len(tok(t).input_ids) for t in texts]
-        order = sorted(range(len(prompts)), key=lambda i: (prompts[i].reader, prompts[i].max_new_tokens, lengths[i]))
+        # Agents repeat a long system message with all tools, so it is computed once.
+        starts = [t[: t.index(USER)] if p.tools else "" for p, t in zip(prompts, texts, strict=True)]
+        groups = [(p.reader, p.max_new_tokens, s) for p, s in zip(prompts, starts, strict=True)]
+        order = sorted(range(len(prompts)), key=lambda i: (groups[i], lengths[i]))
         out: list[Json] = [{} for _ in prompts]
         while order:
-            head = prompts[order[0]]
-            same = [
-                i for i in order if (prompts[i].reader, prompts[i].max_new_tokens) == (head.reader, head.max_new_tokens)
-            ]
-            batch, order = same[:BATCH], [i for i in order if i not in same[:BATCH]]
-            model = self.models[head.reader]
-            model.generation_config = self.settings[head.reader]
-            enc = tok([texts[i] for i in batch], return_tensors="pt", padding=True)
-            start = time.perf_counter()
-            with torch.inference_mode():
-                ids = model.generate(
-                    **enc,
-                    max_new_tokens=head.max_new_tokens,
-                    do_sample=False,
-                    pad_token_id=tok.eos_token_id,
-                    eos_token_id=tok.eos_token_id,
-                )
-            seconds = (time.perf_counter() - start) / len(batch)
-            for i, row in zip(batch, ids[:, enc.input_ids.shape[1] :].tolist(), strict=True):
+            head = order[0]
+            size = SHARED_BATCH if starts[head] else BATCH
+            batch: list[int] = []
+            for i in order[:size]:  # sorted by length, so `i` is the longest so far
+                if groups[i] != groups[head] or (batch and (len(batch) + 1) * lengths[i] > BATCH_TOKENS):
+                    break
+                batch.append(i)
+            order = order[len(batch) :]
+            rows, seconds = self._generate([texts[i] for i in batch], *groups[head])
+            for i, row in zip(batch, rows, strict=True):
                 stop = row.index(tok.eos_token_id) if tok.eos_token_id in row else None
                 out[i] = {
                     "text": tok.decode(row[:stop], skip_special_tokens=True),
                     "prompt_tokens": lengths[i],
                     "new_tokens": len(row) if stop is None else stop + 1,
                     "cut_off": stop is None,
-                    "seconds": seconds,
+                    "seconds": seconds / len(batch),
                 }
         return out
+
+    def _generate(self, texts: list[str], reader: str, max_new: int, start: str) -> tuple[list[list[int]], float]:
+        import torch
+
+        tok, model = self.tokenizer, self.models[reader]
+        model.generation_config = self.settings[reader]
+        began = time.perf_counter()
+        enc = tok([t[len(start) :] for t in texts], return_tensors="pt", padding=True)
+        ids, mask, extra = enc.input_ids, enc.attention_mask, {}
+        with torch.inference_mode():
+            if start:
+                if start not in self.starts:
+                    known = tok(start, return_tensors="pt").input_ids
+                    self.starts[start] = known, model(known, use_cache=True, logits_to_keep=1).cache
+                known, cache = self.starts[start]
+                extra["cache"] = copy.deepcopy(cache)
+                extra["cache"].batch_repeat_interleave(len(texts))
+                ids = torch.cat([known.expand(len(texts), -1), ids], 1)
+                mask = torch.cat([torch.ones(len(texts), known.shape[1], dtype=mask.dtype), mask], 1)
+            out = model.generate(
+                input_ids=ids,
+                attention_mask=mask,
+                max_new_tokens=max_new,
+                do_sample=False,
+                pad_token_id=tok.eos_token_id,
+                eos_token_id=tok.eos_token_id,
+                **extra,
+            )
+        return out[:, ids.shape[1] :].tolist(), time.perf_counter() - began
 
     def identity(self, prompt: Json, retrieval: Json | None) -> Any:
         """Everything that decides what the arm does, by digest."""
