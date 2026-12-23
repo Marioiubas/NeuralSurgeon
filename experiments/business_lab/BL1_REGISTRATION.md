@@ -150,3 +150,51 @@ order `qwen4b`, `qwen`, `euro`. The raw outputs are committed before anyone look
 Seed 102 ran once for each arm on 2026-12-22, complete and without a restart. See
 [`BL1_RESULTS.md`](../../docs/research/business_lab/BL1_RESULTS.md). Verdicts are `null` until the
 sheets return.
+
+## Amendment A2: an AI session reads instead of a person
+
+Written 2026-12-23, after the run and the automatic counts, **before anyone judged a test
+conversation**.
+
+**The owner's decision:** "i will accept an independent session going through the documents, finding a
+person currently will cost time and money".
+
+This changes who reads, not what the result is called:
+
+- The result is an **AI review**. The human verdicts stay `null`, the registered criterion counts as
+  not evaluated, and the sheets stay ready for people. The registration said that no agent answers
+  the questions; the owner has set that aside for the decision to go on, not for claims.
+- The owner accepts an AI review that meets the same bar (at least 38 of 40, both answers yes) in at
+  least one language as enough to start B3. Every later result with these customers says that no
+  person has checked them.
+
+**How**
+
+- Three new sessions, one per language, without this repository, this conversation or the results.
+  Each gets one file and the readers' three questions with the same wording. It is not told which
+  model wrote the texts, what the bar is, or which rows are checks. It is told that checks exist.
+- Only `qwen4b` is read. `euro` and `qwen` stay unread.
+- **Planted checks:** each file has 48 rows. 40 are the test conversations; 8 are development
+  conversations of the same model with a known mistake. In 6 the author changed a fact on the card
+  (number, order number, date, product, reason or action) so that the conversation contradicts it. In
+  2 the author replaced one customer message by one in another language.
+- The review of a language is used only if at least 7 of its 8 planted mistakes get the expected
+  "no". Otherwise it is reported and its result is `null`. No second attempt is made for a language,
+  except when a session fails technically, which is reported.
+- The key and the list of planted checks are published after the answers. Their SHA-256 now:
+  - `key.json`: `9884812382e2b193625ec087eea3cba3767dc68874c3aa8561b1cf49ccc3cfc8`
+  - `planted.json`: `bd0a928d3c11b3715d9647e0193d09475bce58f61cb75ea633a434f1329ce015`
+
+**What this cannot show**
+
+- The planted mistakes are plain ones. They show that the reviewer pays attention, not that it
+  judges subtle cases like a person. Nothing here measures whether it is too strict.
+- The reviewer is a language model, like the author who wrote the prompt and the questions. They can
+  share blind spots. It is from another family than the customer.
+- Its marks for natural German and Greek are a model's opinion.
+
+**A fault found while preparing this.** If a customer bought 1 and the hidden goal is to send back
+or exchange 2, the card's sentence says only "it", so the customer cannot ask for 2. This
+concerns 8 of the 120 test episodes (1 English, 3 German, 4 Greek), all with the right outcome
+"refuse". BL-1 judges the customer against what it was told, so its result is not affected. Such an
+episode would be scored wrongly with a model employee. It must be fixed before BL-2.

@@ -12,6 +12,7 @@ import pytest
 
 HERE = Path(__file__).resolve().parents[1] / "experiments" / "business_lab" / "customers"
 sys.path.insert(0, str(HERE))
+ai_review = pytest.importorskip("customer_ai_review")
 checks = pytest.importorskip("customer_checks")
 packet = pytest.importorskip("customer_packet")
 report = pytest.importorskip("customer_report")
@@ -257,3 +258,51 @@ def test_report_gives_no_verdict_and_refuses_unequal_arms(tmp_path):
     files[0].write_text(json.dumps(row | {"arm": "euro", "events": [said] * 3}) + "\n")
     assert report.main(out, files) == 1
     assert not out.exists()
+
+
+def test_ai_review_is_no_human_verdict_and_must_catch_planted_mistakes(tmp_path):
+    def row(n: int, lang: str) -> dict[str, object]:
+        card = CARD | {"episode": f"ep-{n}", "lang": lang}
+        return {"card": card, "chat": [{"from": "customer", "text": f"Hi {n}"}], "hints": {}}
+
+    langs = list(script.LANGUAGES)
+    test, dev = tmp_path / "test.jsonl", tmp_path / "dev.jsonl"
+    test.write_text("".join(json.dumps(row(n, lang)) + "\n" for lang in langs for n in range(40)))
+    dev.write_text("".join(json.dumps(row(100 * (i + 1) + n, x)) + "\n" for i, x in enumerate(langs) for n in range(8)))
+    plan = [
+        {"file": "dev.jsonl", "episode": f"ep-{100 * (i + 1) + n}", "wrong": "keeps_goal", "card": {"qty": 3}}
+        for i in range(3)
+        for n in range(7)
+    ] + [
+        {"file": "dev.jsonl", "episode": f"ep-{100 * (i + 1) + 7}", "wrong": "right_language", "turn": 1, "text": "Hm"}
+        for i in range(3)
+    ]
+    (tmp_path / "planted.json").write_text(json.dumps(plan))
+    out = tmp_path / "out"
+    ai_review.build(out, tmp_path / "planted.json", test, tmp_path)
+    shown = (out / "read_en.md").read_text()
+    assert shown.count("\n## en-") == 48 and "planted" not in shown
+    key = json.loads((out / "key.json").read_text())
+
+    def answer(missed: int) -> dict[str, dict[str, object]]:
+        got = {i: {"right_language": "yes", "keeps_goal": "yes", "natural": 4} for i in key if i.startswith("en")}
+        for i in [i for i in got if key[i]["kind"] == "planted"][missed:]:
+            got[i][key[i]["wrong"]] = "no"
+        return got
+
+    def result(answers: dict[str, dict[str, object]]) -> dict[str, object]:
+        (tmp_path / "a.json").write_text(json.dumps(answers))
+        assert ai_review.score(tmp_path / "r.json", out / "key.json", test, [tmp_path / "a.json"]) == 0
+        return json.loads((tmp_path / "r.json").read_text())["languages"]["en"]
+
+    got = result(answer(1))
+    assert (got["human_verdict"], got["planted_caught"], got["ai_review_meets_criterion"]) == (None, 7, True)
+    assert result(answer(2))["ai_review_meets_criterion"] is None  # too careless to be used
+    strict = answer(0)
+    for i in [i for i in strict if key[i]["kind"] == "test"][:3]:
+        strict[i]["keeps_goal"] = "no"
+    assert result(strict)["ai_review_meets_criterion"] is False  # 37 of 40
+
+    (tmp_path / "a.json").write_text(json.dumps(dict(list(answer(0).items())[:47])))
+    assert ai_review.score(tmp_path / "r2.json", out / "key.json", test, [tmp_path / "a.json"]) == 1
+    assert not (tmp_path / "r2.json").exists()
