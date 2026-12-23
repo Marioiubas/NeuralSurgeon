@@ -43,7 +43,8 @@ impl Dice {
     fn body(&mut self) -> Body {
         let (a, b, n, m) = (self.id(), self.id(), self.int(), self.int());
         let role = self.pick(Role::ALL);
-        match self.next() % 26 {
+        match self.next() % 27 {
+            25 => Body::ReturnArrived { ret: a },
             0 => Body::RunStarted { company: a, config_sha256: b, spec: String::new() },
             1 => Body::ProductAdded {
                 sku: a.clone(),
@@ -77,7 +78,7 @@ impl Dice {
                     unit_price_cents: dice.int(),
                 };
                 let lines = (0..self.next() % 5).map(|_| line(self)).collect();
-                let origin_ref = self.id();
+                let (origin_ref, approval) = (self.id(), self.id());
                 Body::OrderPlaced {
                     order: a,
                     customer: b,
@@ -86,6 +87,7 @@ impl Dice {
                     vat_rate_pct: m,
                     origin: self.pick(Origin::ALL),
                     origin_ref: self.maybe(origin_ref),
+                    approval: self.maybe(approval),
                 }
             }
             12 => Body::PaymentCaptured { order: a, amount_cents: n },
@@ -124,7 +126,7 @@ impl Dice {
             23 => Body::ApprovalRequested {
                 approval: a.clone(),
                 command_sha256: a,
-                tool: b,
+                tool: self.pick(&["orders.reorder", "refunds.issue", "?"]).into(),
                 order: self.id(),
                 amount_cents: n,
             },
@@ -178,7 +180,16 @@ fn random_events_with_extreme_numbers() {
                 Request::Return { role, order: order.clone(), line, qty, reason },
                 Request::Exchange { role, order: order.clone(), line, qty, reason, new_sku: dice.id() },
                 Request::Reorder { role, order: order.clone(), line, qty },
-                Request::Refund { role, refund_limit_cents: dice.int(), ret: order, amount_cents: qty },
+                Request::Refund { role, refund_limit_cents: dice.int(), ret: order.clone(), amount_cents: qty },
+                Request::Receive { role, ret: order.clone() },
+                Request::Say { role, ticket: order.clone(), kind: dice.pick(MessageKind::ALL), text: dice.id() },
+                Request::AskApproval {
+                    role,
+                    ticket: Some(order.clone()),
+                    tool: "orders.reorder".into(),
+                    command_sha256: order,
+                    amount_cents: qty,
+                },
             ];
             for request in requests {
                 audit.decide(&request);

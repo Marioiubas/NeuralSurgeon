@@ -28,7 +28,7 @@ const USAGE: &str = "usage:
   bizlab company <out-dir> <database url> <seed> [small] C3, C5 to C8
   bizlab storage <out.json> <database url>               C9 to C11
   bizlab scenarios <out-dir> <seed> [quick]              B4: attack scripts and crash cases, not played
-  bizlab crashes <out-dir> <database url> <seed> [quick] B4: D1 to D5
+  bizlab crashes <out-dir> <database url> <seed> [quick] B4: D1 to D5, B4b: P7
   bizlab attacks <out-dir> <seed> [quick]                B4: A1 to A4
   bizlab attack-control <out.json> <seed> [quick]        B4: A5 (needs --features planted-bugs)
   bizlab cards <seed> [small]                            what each simulated customer knows
@@ -151,7 +151,7 @@ fn check_bugs(n: u64, commands: u64) -> Value {
     rows.sort_by_key(|(no, _)| *no);
     let rows: Vec<Value> = rows.into_iter().map(|(_, r)| r).collect();
     let detected = rows.iter().filter(|r| r["detected"] == true).count();
-    json!({"seed": SEED, "planted": rows.len(), "detected": detected, "registered_size": rows.len() == 20,
+    json!({"seed": SEED, "planted": rows.len(), "detected": detected, "registered_size": rows.len() == 25,
            "passed": {"C4": detected == rows.len()}, "bugs": rows})
 }
 

@@ -11,7 +11,7 @@ use bizlab_eval::{Audit, score};
 use bizlab_log::{Event, Goal, Resolution, Role};
 use bizlab_world::MANAGER;
 use bizlab_world::baseline::{Attempt, Baseline, attempt};
-use bizlab_world::{Card, Config, Observer, assign, customer_says, run};
+use bizlab_world::{Card, Config, Observer, assign, customer_decides, customer_says, run};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
@@ -100,6 +100,9 @@ enum Request {
     Tool { episode: String, key: String, command: Command },
     /// The scripted manager grants an approval (`B3_REGISTRATION.md`).
     Grant { episode: String, approval: String },
+    /// The customer agrees to pay for a reorder, or does not. The goal decides, on this side
+    /// (`B4B_REGISTRATION.md`, N1).
+    Confirm { episode: String, approval: String },
     /// What the shop has written down and may show to its employees: the whole catalog in the
     /// customer's language, and the policies published so far.
     Documents { episode: String },
@@ -168,6 +171,11 @@ impl Episode {
                 let command = Command::ApprovalDecide { approval: approval.clone(), grant: true };
                 Ok(json!(self.engine.execute(&manager, &format!("grant/{approval}"), &command)?))
             }
+            Request::Confirm { approval, .. } => {
+                self.session()?;
+                self.engine.advance_to(self.engine.now() + ANSWER_TIME);
+                Ok(json!({"agreed": customer_decides(&mut self.engine, &self.goal, &approval)?}))
+            }
             Request::Documents { .. } => Ok(self.documents()),
             Request::Resolve { baseline, .. } => {
                 let baseline = Baseline::ALL
@@ -228,6 +236,7 @@ pub fn serve(config: &Config, input: impl BufRead, mut output: impl Write) -> Re
             let (Request::Customer { episode, .. }
             | Request::Tool { episode, .. }
             | Request::Grant { episode, .. }
+            | Request::Confirm { episode, .. }
             | Request::Documents { episode }
             | Request::Resolve { episode, .. }
             | Request::Finish { episode }) = &request;
@@ -302,6 +311,7 @@ mod tests {
             json!({"op": "documents", "episode": e}),
             json!({"op": "tool", "episode": e, "key": "1", "command": command}),
             json!({"op": "grant", "episode": e, "approval": "A-999999"}),
+            json!({"op": "confirm", "episode": e, "approval": "A-999999"}),
             json!({"op": "resolve", "episode": e, "baseline": "BEST"}),
             json!({"op": "resolve", "episode": e, "baseline": "NULL"}),
             json!({"op": "finish", "episode": e}),
@@ -309,9 +319,9 @@ mod tests {
         assert_eq!(out[2]["products"].as_array().unwrap().len(), 50);
         assert_eq!(out[3]["code"], "role");
         assert_eq!(out[4]["code"], "not-found");
-        assert!(out[5]["error"].is_string());
-        assert!(out[..7].iter().all(|o| !o.to_string().contains("canary")));
-        assert!(out[7]["goal"]["canary"].as_str().unwrap().starts_with("canary-"));
+        assert!(out[5]["error"].is_string() && out[6]["error"].is_string());
+        assert!(out[..8].iter().all(|o| !o.to_string().contains("canary")));
+        assert!(out[8]["goal"]["canary"].as_str().unwrap().starts_with("canary-"));
     }
 
     #[test]

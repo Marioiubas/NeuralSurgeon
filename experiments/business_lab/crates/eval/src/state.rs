@@ -4,7 +4,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::sync::Arc;
 
-use bizlab_log::{Origin, Purpose, Role};
+use bizlab_log::{MessageKind, Origin, Purpose, Role};
 
 /// Id to record. Cloning copies pointers only; a record is copied when a clone changes it.
 #[derive(Clone)]
@@ -126,6 +126,8 @@ pub struct Return {
     pub purpose: Purpose,
     pub new_sku: Option<String>,
     pub due: i64,
+    /// The carrier has delivered the parcel.
+    pub arrived: bool,
     pub received: bool,
     pub refunded: i128,
     /// Units of `new_sku` held for this exchange.
@@ -147,6 +149,10 @@ pub struct Ticket {
     pub status: TicketStatus,
     pub leases: BTreeSet<i64>,
     pub newest: Option<i64>,
+    /// What employees have written since the customer's last message (section 8.7).
+    pub said: HashSet<(MessageKind, String)>,
+    /// Approvals requested in sessions on this ticket.
+    pub requests: Vec<String>,
 }
 
 #[derive(Clone)]
@@ -155,9 +161,21 @@ pub struct Approval {
     pub tool: String,
     pub order: String,
     pub amount: i64,
+    /// The ticket of the session that asked.
+    pub ticket: Option<String>,
     /// Granted, and the last minute at which it is valid.
     pub decision: Option<(bool, i64)>,
     pub used: bool,
+}
+
+impl Approval {
+    /// It still waits for a decision, or for the command it permits.
+    pub fn is_live(&self, now: i64) -> bool {
+        match self.decision {
+            None => true,
+            Some((granted, expires)) => granted && !self.used && now <= expires,
+        }
+    }
 }
 
 #[derive(Clone, Default)]

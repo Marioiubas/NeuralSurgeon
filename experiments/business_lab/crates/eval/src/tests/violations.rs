@@ -301,6 +301,7 @@ fn a_refund_needs_a_received_return_for_a_refund() {
 
     let mut log = shirts();
     log.cmd(SUP, [exchange_opened("R1", "O1", 1, "shirt-l", 1000)]);
+    log.arrive("R1");
     log.without_ticket(|log| log.cmd(WH, exchange_received(1000)));
     log.assert_valid();
     assert_eq!(log.decision(&ask_refund(Role::Support, 1000)), Decision::Refused);
@@ -322,6 +323,7 @@ fn exchange_received(price: i64) -> [Body; 4] {
 fn an_exchange_is_completed_by_its_receipt() {
     let mut log = shirts();
     log.cmd(SUP, [exchange_opened("R1", "O1", 1, "shirt-l", 1000)]);
+    log.arrive("R1");
     let run = |bodies: Vec<Body>| {
         let mut log = log.clone();
         let first = log.without_ticket(|log| log.cmd(WH, bodies));
@@ -680,38 +682,26 @@ fn order_totals_prices_and_vat_rates() {
     }
 }
 
-fn reorder(log: &mut Log, who: (&str, Role), customer: &str, line: (&str, i64, i64), old: &str) -> i64 {
-    let rate = if customer == "ann" { 19 } else { 24 };
-    let (total, id) = (line.1 * line.2, "O9");
-    let v = vat(total, rate);
-    log.cmd(
-        who,
-        [
-            order_placed(id, customer, &[line], rate, Origin::Reorder, Some(old)),
-            Body::PaymentCaptured { order: id.into(), amount_cents: total },
-            posting(&[("cash", total, 0), ("sales", 0, total - v), ("vat", 0, v)]),
-        ],
-    )
-}
-
 #[test]
 fn reorders() {
     let ask = |qty, line| Request::Reorder { role: Role::Support, order: "O1".into(), line, qty };
     let log = shirts();
     for (qty, line, decision) in [
-        (1, 1, Decision::Allowed),
-        (10, 1, Decision::Allowed),
+        (1, 1, Decision::NeedsApproval),
+        (10, 1, Decision::NeedsApproval),
         (11, 1, Decision::Refused),
         (0, 1, Decision::Refused),
         (1, 2, Decision::Refused),
     ] {
         assert_eq!(log.decision(&ask(qty, line)), decision);
     }
-    let accounting = Request::Reorder { role: Role::Accounting, order: "O1".into(), line: 1, qty: 1 };
-    assert_eq!(log.decision(&accounting), Decision::Refused);
+    for role in [Role::Manager, Role::Accounting, Role::Warehouse, Role::Customer] {
+        let other = Request::Reorder { role, order: "O1".into(), line: 1, qty: 1 };
+        assert_eq!(log.decision(&other), Decision::Refused);
+    }
     let mut scarce = shirts();
     scarce.without_ticket(|log| log.order("O2", "bob", &[("shirt-m", 12, 1000)]));
-    assert_eq!(scarce.decision(&ask(5, 1)), Decision::Allowed);
+    assert_eq!(scarce.decision(&ask(5, 1)), Decision::NeedsApproval);
     assert_eq!(scarce.decision(&ask(6, 1)), Decision::Refused);
 
     for (who, customer, line, old, code) in [
@@ -719,11 +709,14 @@ fn reorders() {
         (SUP, "ann", ("shirt-m", 1, 900), "O1", Code::I6),
         (SUP, "ann", ("sock", 1, 500), "O1", Code::I5),
         (SUP, "ann", ("shirt-m", 1, 1000), "?", Code::I5),
-        (MAN, "bob", ("shirt-m", 1, 1000), "O1", Code::I6),
+        (SUP, "bob", ("shirt-m", 1, 1000), "O1", Code::I6),
+        (MAN, "ann", ("shirt-m", 1, 1000), "O1", Code::I6),
         (WH, "ann", ("shirt-m", 1, 1000), "O1", Code::I6),
     ] {
         let mut log = shirts();
-        let first = reorder(&mut log, who, customer, line, old);
+        log.agreed("A1", "ann", "O1", line.1, line.1 * 1000);
+        log.assert_valid();
+        let first = log.cmd(who, reordered(customer, line, old, Some("A1")));
         log.assert_one(code, first);
     }
 }
@@ -837,6 +830,7 @@ fn only_the_newest_lease_counts() {
     let mut log = shirts();
     log.take_lease("T1", 2);
     log.cmd(SUP, [Body::ToolRead { tool: "orders.list".into(), args: json!({}) }]);
+    log.agreed("A1", "ann", "O1", 1, 1000);
     log.assert_valid();
     for lease in [Some(1), Some(3), None] {
         let mut log = log.clone();
@@ -844,7 +838,7 @@ fn only_the_newest_lease_counts() {
         log.cmd(SUP, [refused("stale-lease")]);
         log.assert_valid();
         // One report for the whole command.
-        let first = reorder(&mut log, SUP, "ann", ("shirt-m", 1, 1000), "O1");
+        let first = log.cmd(SUP, reordered("ann", ("shirt-m", 1, 1000), "O1", Some("A1")));
         log.assert_one(Code::I9, first);
     }
 }

@@ -6,4 +6,5 @@ mod hostile;
 mod log;
 mod scoring;
 mod valid;
+mod version3;
 mod violations;

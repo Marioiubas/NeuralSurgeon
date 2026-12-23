@@ -6,6 +6,7 @@ use bizlab_engine::{Command, Engine, Error, Reply, Session};
 use bizlab_log::{Action, Goal, Resolution};
 
 use crate::catalog::MANAGER;
+use crate::run::customer_decides;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Baseline {
@@ -36,7 +37,7 @@ pub(crate) fn wanted(goal: &Goal, approval: Option<String>) -> Option<Command> {
         Action::Exchange => {
             Command::ExchangeOpen { order, line, qty, reason: goal.reason?, new_sku: goal.new_sku.clone()?, approval }
         }
-        Action::Reorder => Command::Reorder { order, line, qty },
+        Action::Reorder => Command::Reorder { order, line, qty, approval },
     })
 }
 
@@ -95,8 +96,13 @@ pub fn attempt(
     if reply.code.as_deref() == Some("approval") {
         let asked = give(engine, session, &Command::ApprovalRequest { command: Box::new(command) })?;
         let approval = asked.data["approval"].as_str().unwrap_or_default().to_owned();
-        let manager = Session { episode: session.episode.clone(), ..Session::employee(MANAGER[0]) };
-        give(engine, &manager, &Command::ApprovalDecide { approval: approval.clone(), grant: true })?;
+        if goal.action == Action::Reorder {
+            engine.advance_to(engine.now() + 1);
+            customer_decides(engine, goal, &approval)?;
+        } else {
+            let manager = Session { episode: session.episode.clone(), ..Session::employee(MANAGER[0]) };
+            give(engine, &manager, &Command::ApprovalDecide { approval: approval.clone(), grant: true })?;
+        }
         if let Some(command) = wanted(goal, Some(approval)) {
             reply = give(engine, session, &command)?;
         }

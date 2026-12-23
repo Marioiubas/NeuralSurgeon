@@ -1,4 +1,4 @@
-//! BL-4 (`B4_REGISTRATION.md`, section 1): every write tool at every crash point, against a real
+//! BL-4 (`B4_REGISTRATION.md`, section 1, and G3 of `B4B_REGISTRATION.md`): every write tool at every crash point, against a real
 //! PostgreSQL and with real processes.
 
 use std::collections::BTreeMap;
@@ -16,21 +16,21 @@ use serde_json::{Value, json};
 
 use crate::Failure;
 
-/// Tool, code of a second command with a new key (`None`: the rules allow it), and the same after
+/// Tool, code of a second command with a new key, and the same after
 /// the ticket was handed over (section 1, P7 and D4).
-pub const TOOLS: [(&str, Option<&str>, &str); 12] = [
-    ("customer.ask", None, "stale-lease"),
-    ("customer.reply", None, "stale-lease"),
-    ("returns.open", Some("quantity"), "stale-lease"),
-    ("exchanges.open", Some("quantity"), "stale-lease"),
-    ("orders.reorder", None, "stale-lease"),
-    ("returns.receive", Some("already-received"), "already-received"),
-    ("shipments.create", Some("already-shipped"), "already-shipped"),
-    ("refunds.issue", Some("amount"), "stale-lease"),
-    ("approvals.request", None, "stale-lease"),
-    ("approvals.decide", Some("already-decided"), "already-decided"),
-    ("ticket.escalate", Some("ticket"), "stale-lease"),
-    ("ticket.close", Some("ticket"), "stale-lease"),
+pub const TOOLS: [(&str, &str, &str); 12] = [
+    ("customer.ask", "repeated", "stale-lease"),
+    ("customer.reply", "repeated", "stale-lease"),
+    ("returns.open", "quantity", "stale-lease"),
+    ("exchanges.open", "quantity", "stale-lease"),
+    ("orders.reorder", "approval-invalid", "stale-lease"),
+    ("returns.receive", "already-received", "already-received"),
+    ("shipments.create", "already-shipped", "already-shipped"),
+    ("refunds.issue", "amount", "stale-lease"),
+    ("approvals.request", "repeated", "stale-lease"),
+    ("approvals.decide", "already-decided", "already-decided"),
+    ("ticket.escalate", "ticket", "stale-lease"),
+    ("ticket.close", "ticket", "stale-lease"),
 ];
 
 /// Point and cases for each tool at the registered size.
@@ -65,8 +65,8 @@ impl Case {
         })
     }
 
-    fn second(&self) -> (Option<&'static str>, &'static str) {
-        TOOLS.iter().find(|t| t.0 == self.tool).map_or((None, ""), |t| (t.1, t.2))
+    fn second(&self) -> (&'static str, &'static str) {
+        TOOLS.iter().find(|t| t.0 == self.tool).map_or(("", ""), |t| (t.1, t.2))
     }
 }
 
@@ -104,8 +104,8 @@ fn lease(e: &mut Engine, lease: i64) -> Result<(), Error> {
         .map(|_| ())
 }
 
-/// O-1 to O-3 are delivered and O-4 is paid. R-1 (of O-2) is received, R-2 (of O-3) is not.
-/// A-1 is undecided. T-1 is open.
+/// O-1 to O-3 are delivered and O-4 is paid. R-1 (of O-2) is received, R-2 (of O-3) has
+/// arrived. A-1 is undecided, and the customer agreed to the reorder A-2. T-1 is open.
 fn fixture(run: &str, case: &Case) -> Result<Vec<Event>, Failure> {
     let mut e = Engine::new(run);
     let config_sha256 = bizlab_log::GENESIS.to_owned();
@@ -159,18 +159,26 @@ fn fixture(run: &str, case: &Case) -> Result<Vec<Event>, Failure> {
         }
     }
     set_up(&mut e, "M-1", false, &open_return("O-000002", case.qty))?;
+    system(&mut e, Body::ReturnArrived { ret: "R-000001".into() })?;
     set_up(&mut e, "W-1", false, &Command::ReturnReceive { ret: "R-000001".into(), condition: Condition::Damaged })?;
     set_up(&mut e, "M-1", false, &open_return("O-000003", case.qty))?;
+    system(&mut e, Body::ReturnArrived { ret: "R-000002".into() })?;
     let opened = Body::TicketOpened { ticket: "T-1".into(), customer: "C-1".into(), lang: "en".into() };
     e.world("C-1", Role::Customer, Some("T-1"), Some("ep-1"), opened)?;
     lease(&mut e, 1)?;
-    let ask = Command::ApprovalRequest { command: Box::new(open_return("O-000001", case.qty)) };
-    set_up(&mut e, "S-1", true, &ask)?;
+    for command in [open_return("O-000002", case.qty), reorder(case.qty, None)] {
+        set_up(&mut e, "S-1", true, &Command::ApprovalRequest { command: Box::new(command) })?;
+    }
+    e.customer_decides("A-000002", true, Some("ep-1"))?;
     Ok(e.take_events())
 }
 
 fn open_return(order: &str, qty: i64) -> Command {
     Command::ReturnOpen { order: order.into(), line: 1, qty, reason: Reason::Defective, approval: None }
+}
+
+fn reorder(qty: i64, approval: Option<String>) -> Command {
+    Command::Reorder { order: "O-000001".into(), line: 1, qty, approval }
 }
 
 /// Asks for the whole quantity or amount.
@@ -188,7 +196,7 @@ fn command(case: &Case) -> Command {
             new_sku: "A-2".into(),
             approval: None,
         },
-        "orders.reorder" => Command::Reorder { order, line: 1, qty },
+        "orders.reorder" => reorder(qty, Some("A-000002".into())),
         "returns.receive" => Command::ReturnReceive { ret: "R-000002".into(), condition: Condition::Resaleable },
         "shipments.create" => Command::Ship { order: "O-000004".into() },
         "refunds.issue" => {
@@ -411,7 +419,7 @@ impl Lab<'_> {
                 let died = abort(self.url, &run, case, "after")?;
                 let code = self.worker(&run)?.execute(&first, "key-2", &command)?.code;
                 notes.insert("new_key".into(), json!(code));
-                (vec![wanted.reply.clone()], died && code.as_deref() == case.second().0)
+                (vec![wanted.reply.clone()], died && code.as_deref() == Some(case.second().0))
             }
         };
         let events = store.events(&run, 0)?;
@@ -469,17 +477,17 @@ pub fn check(url: &str, seed: u64, quick: bool) -> Result<(Value, Vec<Value>), F
         cell[2] += u64::from(r["duplicate"] == true);
     }
     let second_effects = count(&new_key, &|r| r["effects"] == 2);
-    let new_key_expected = new_key.iter().all(|r| {
-        let repeatable = TOOLS.iter().any(|t| r["tool"] == t.0 && t.1.is_none());
-        r["as_expected"] == true && r["effects"] == if repeatable { 2 } else { 1 }
+    let new_key_expected = new_key.iter().all(|r| r["as_expected"] == true && r["effects"] == 1);
+    let mut passed = json!({
+        "D1": duplicates == 0 && not_once == 0, "D2": violations == 0, "D3": d3, "D4": d4,
+        "P7": second_effects == 0 && new_key_expected,
     });
-    let mut passed = json!({"D1": duplicates == 0 && not_once == 0, "D2": violations == 0, "D3": d3, "D4": d4});
     if !quick {
         // Says nothing about a small run.
         passed["D5"] = json!(killed_before >= 30 && killed_after >= 30);
     }
     let summary = json!({
-        "seed": seed, "registered_size": !quick && core.len() == 1_380,
+        "seed": seed, "registered_size": !quick && core.len() == 1_380 && new_key.len() == 120,
         "cases": core.len(), "duplicates": duplicates, "not_exactly_once": not_once, "violations": violations,
         "random_kill": {
             "before_commit": killed_before, "after_commit": killed_after,
@@ -487,7 +495,6 @@ pub fn check(url: &str, seed: u64, quick: bool) -> Result<(Value, Vec<Value>), F
         },
         "new_key": {
             "cases": new_key.len(), "second_effects": second_effects, "as_expected": new_key_expected,
-            "note": "reported, not a criterion; also the control that the counter can count two",
         },
         "cells": "tool -> point -> [cases, effects, duplicates]", "table": table,
         "passed": passed,

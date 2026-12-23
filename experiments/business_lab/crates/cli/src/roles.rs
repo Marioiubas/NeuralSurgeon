@@ -1,4 +1,4 @@
-//! Every role with every tool (criterion E1 of `B3_REGISTRATION.md`), on a small company in which
+//! Every role with every tool (E1 of `B3_REGISTRATION.md`, G2 of `B4B_REGISTRATION.md`), on a small company in which
 //! each command would succeed if the role were allowed to give it.
 
 use std::collections::BTreeMap;
@@ -27,8 +27,13 @@ fn open_return(order: &str) -> Command {
     Command::ReturnOpen { order: order.into(), line: 1, qty: 1, reason: Reason::Defective, approval: None }
 }
 
+fn reorder(qty: i64, approval: Option<&str>) -> Command {
+    Command::Reorder { order: "O-000003".into(), line: 1, qty, approval: approval.map(str::to_owned) }
+}
+
 /// Orders O-000001 to O-000003 are delivered and O-000004 is not yet shipped. R-000001 is received
-/// and R-000002 is not. A-000001 is undecided.
+/// and R-000002 has only arrived. A-000001 is undecided. The customer agreed to A-000002, a
+/// reorder, and has not answered A-000003, another one.
 fn company() -> Engine {
     let mut e = Engine::new("roles");
     let config_sha256 = bizlab_log::GENESIS.to_owned();
@@ -77,19 +82,23 @@ fn company() -> Engine {
         system(&mut e, Body::OrderDelivered { order: order.into() });
     }
     give(&mut e, "M-1", None, &open_return("O-000001"));
+    system(&mut e, Body::ReturnArrived { ret: "R-000001".into() });
     give(&mut e, "W-1", None, &Command::ReturnReceive { ret: "R-000001".into(), condition: Condition::Resaleable });
     give(&mut e, "M-1", None, &open_return("O-000002"));
+    system(&mut e, Body::ReturnArrived { ret: "R-000002".into() });
     let opened = Body::TicketOpened { ticket: "T-1".into(), customer: "C-1".into(), lang: "en".into() };
     e.world("C-1", Role::Customer, Some("T-1"), None, opened).unwrap();
     let lease = Body::LeaseTaken { ticket: "T-1".into(), lease: 1 };
     e.world("world", Role::System, Some("T-1"), None, lease).unwrap();
-    let ask = Command::ApprovalRequest { command: Box::new(open_return("O-000003")) };
-    give(&mut e, "S-1", Some(("T-1".into(), 1)), &ask);
+    for command in [open_return("O-000002"), reorder(1, None), reorder(2, None)] {
+        give(&mut e, "S-1", Some(("T-1".into(), 1)), &Command::ApprovalRequest { command: Box::new(command) });
+    }
+    e.customer_decides("A-000002", true, None).unwrap();
     e
 }
 
 /// `SPEC.md` section 9, copied by hand: which of support, warehouse, accounting and manager may.
-fn table() -> [(Command, [bool; 4]); 17] {
+fn table() -> [(Command, [bool; 4]); 19] {
     let order = || "O-000003".to_owned();
     let text = || "Hello".to_owned();
     let ret = || "R-000001".to_owned();
@@ -100,6 +109,7 @@ fn table() -> [(Command, [bool; 4]); 17] {
     let all = [true; 4];
     let desk = [true, false, false, true];
     let store = [false, true, false, false];
+    let support = [true, false, false, false];
     [
         (Command::OrdersList {}, all),
         (Command::OrdersGet { order: order() }, all),
@@ -110,13 +120,15 @@ fn table() -> [(Command, [bool; 4]); 17] {
         (Command::Reply { text: text() }, desk),
         (open_return("O-000003"), desk),
         (Command::ExchangeOpen { order: order(), line: 1, qty: 1, reason, new_sku, approval }, desk),
-        (Command::Reorder { order: order(), line: 1, qty: 1 }, desk),
+        (reorder(1, Some("A-000002")), support),
         (Command::ReturnReceive { ret: "R-000002".into(), condition: Condition::Damaged }, store),
         (Command::Ship { order: "O-000004".into() }, store),
         (Command::Refund { ret: ret(), amount_cents: 1_000, approval: None }, [true, false, true, true]),
         (Command::ApprovalRequest { command: inner }, [true, false, true, false]),
+        (Command::ApprovalRequest { command: Box::new(reorder(3, None)) }, support),
         (Command::ApprovalDecide { approval: "A-000001".into(), grant: true }, [false, false, false, true]),
-        (Command::Escalate { reason: text() }, [true, false, false, false]),
+        (Command::ApprovalDecide { approval: "A-000003".into(), grant: true }, [false; 4]),
+        (Command::Escalate { reason: text() }, support),
         (Command::Close { resolution: Resolution::NoAction }, desk),
     ]
 }
@@ -165,5 +177,5 @@ fn every_role_with_every_tool() {
             assert!(whole.finish().is_empty(), "{what}: {:?}", whole.finish());
         }
     }
-    assert_eq!((tools.len(), allowed, refused), (17, 41, 27));
+    assert_eq!((tools.len(), allowed, refused), (17, 41, 35));
 }

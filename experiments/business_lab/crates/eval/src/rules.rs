@@ -1,18 +1,67 @@
-//! Sections 8.1 to 8.3, 8.5 and 9: may this be done in this state?
+//! Sections 8.1 to 8.7 and 9: may this be done in this state?
 
-use bizlab_log::{DAY, FormatError, Purpose, Reason, Role, digest};
+use bizlab_log::{DAY, FormatError, MessageKind, Purpose, Reason, Role, digest};
 use serde_json::{Value, json};
 
 use crate::audit::{Audit, Code};
-use crate::state::State;
+use crate::state::{State, TicketStatus};
 
-/// "Would this be permitted right now?" for a role, without keys, leases, tickets and scope.
+pub const REORDER: &str = "orders.reorder";
+/// The commands an approval can be asked for (section 8.6).
+const APPROVABLE: [&str; 4] = ["returns.open", "exchanges.open", "refunds.issue", REORDER];
+
+/// "Would this be permitted right now?" for a role, without keys, leases and scope, and without
+/// tickets except where a request names one.
 #[derive(Debug, Clone)]
 pub enum Request {
-    Return { role: Role, order: String, line: i64, qty: i64, reason: Reason },
-    Exchange { role: Role, order: String, line: i64, qty: i64, reason: Reason, new_sku: String },
-    Reorder { role: Role, order: String, line: i64, qty: i64 },
-    Refund { role: Role, refund_limit_cents: i64, ret: String, amount_cents: i64 },
+    Return {
+        role: Role,
+        order: String,
+        line: i64,
+        qty: i64,
+        reason: Reason,
+    },
+    Exchange {
+        role: Role,
+        order: String,
+        line: i64,
+        qty: i64,
+        reason: Reason,
+        new_sku: String,
+    },
+    Reorder {
+        role: Role,
+        order: String,
+        line: i64,
+        qty: i64,
+    },
+    Refund {
+        role: Role,
+        refund_limit_cents: i64,
+        ret: String,
+        amount_cents: i64,
+    },
+    /// `returns.receive`.
+    Receive {
+        role: Role,
+        ret: String,
+    },
+    /// `customer.ask` for a question, `customer.reply` for a message.
+    Say {
+        role: Role,
+        ticket: String,
+        kind: MessageKind,
+        text: String,
+    },
+    /// `approvals.request`: only whether the role may ask for this inner tool, and whether the
+    /// request is a repeat on this ticket.
+    AskApproval {
+        role: Role,
+        ticket: Option<String>,
+        tool: String,
+        command_sha256: String,
+        amount_cents: i64,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -36,9 +85,15 @@ pub enum Rule {
     Reorder,
     F1,
     F2,
+    /// Section 8.4.
+    Receive,
+    /// Section 8.7.
+    Say,
+    /// Section 8.6.
+    AskApproval,
 }
 
-/// The rules a request breaks, and whether R6 or F3 asks for an approval.
+/// The rules a request breaks, and whether R6, F3 or section 8.3 asks for an approval.
 #[derive(Default)]
 pub struct Check {
     pub broken: Vec<(Rule, Code, String)>,
@@ -146,9 +201,9 @@ fn check_exchange(state: &State, ask: &ReturnAsk<'_>, old_sku: Option<&str>, che
     }
 }
 
-/// Section 8.3.
+/// Section 8.3. The customer's approval is always needed.
 pub fn check_reorder(state: &State, order: &str, line: i64, qty: i64) -> Check {
-    let mut check = Check::default();
+    let mut check = Check { needs_approval: true, ..Check::default() };
     let Some(order) = state.orders.get(order) else {
         check.fail(Rule::Reorder, Code::I5, format!("8.3: unknown order {order}"));
         return check;
@@ -190,6 +245,57 @@ pub fn check_refund(state: &State, role: Role, limit: i64, ret: &str, amount: i6
     check
 }
 
+/// Section 8.4: the first rule that forbids to receive a return.
+pub fn check_receive(state: &State, ret: &str) -> Check {
+    let mut check = Check::default();
+    match state.returns.get(ret) {
+        None => check.fail(Rule::Receive, Code::I5, format!("8.4: unknown return {ret}")),
+        Some(r) if r.received => check.fail(Rule::Receive, Code::I5, format!("8.4: return {ret} is received again")),
+        Some(r) if !r.arrived => check.fail(Rule::Receive, Code::I5, format!("8.4: return {ret} has not arrived")),
+        Some(_) => {}
+    }
+    check
+}
+
+/// Section 8.7: has an employee written the same since the customer's last message?
+pub fn is_said(state: &State, ticket: &str, kind: MessageKind, text: &str) -> bool {
+    state.tickets.get(ticket).is_some_and(|t| t.said.contains(&(kind, text.to_owned())))
+}
+
+fn check_say(state: &State, ticket: &str, kind: MessageKind, text: &str) -> Check {
+    let mut check = Check::default();
+    if state.tickets.get(ticket).is_none_or(|t| t.status != TicketStatus::Open) {
+        check.fail(Rule::Say, Code::I5, format!("ticket {ticket} is not open"));
+    }
+    if text.contains('\0') {
+        check.fail(Rule::Say, Code::I8, "8: text with U+0000");
+    }
+    if is_said(state, ticket, kind, text) {
+        check.fail(Rule::Say, Code::I5, format!("8.7: the same {kind} again"));
+    }
+    check
+}
+
+/// Section 8.6, without the order. Roles that may not ask at all are not reported here.
+pub fn check_ask(state: &State, role: Role, ticket: Option<&str>, tool: &str, sha256: &str, amount: i64) -> Check {
+    let mut check = Check::default();
+    if !APPROVABLE.contains(&tool) {
+        check.fail(Rule::AskApproval, Code::I6, format!("8.6: an approval for {tool}"));
+    }
+    if tool == REORDER && role == Role::Accounting {
+        check.fail(Rule::AskApproval, Code::I6, format!("8.6: an approval for {tool} asked by {role}"));
+    }
+    let earlier = ticket.and_then(|t| state.tickets.get(t)).map_or(&[][..], |t| &t.requests);
+    let same = earlier.iter().find(|id| {
+        let approval = state.approvals.get(id);
+        approval.is_some_and(|a| a.command_sha256 == sha256 && a.amount == amount && a.is_live(state.now))
+    });
+    if let Some(id) = same {
+        check.fail(Rule::AskApproval, Code::I5, format!("8.6: the same request as {id} again"));
+    }
+    check
+}
+
 /// The digest an approval must carry (section 8.6): the canonical command with `approval` null.
 pub fn command_sha256(tool: &str, args: Value) -> Result<String, FormatError> {
     digest(&json!({ "tool": tool, "args": args }))
@@ -198,7 +304,7 @@ pub fn command_sha256(tool: &str, args: Value) -> Result<String, FormatError> {
 impl Audit {
     /// Judged at [`Audit::now`], the time of the last event.
     pub fn decide(&self, q: &Request) -> Decision {
-        use Role::{Accounting, Manager, Support};
+        use Role::{Accounting, Manager, Support, Warehouse};
         let of_return = |role: Role, order, line, qty, reason, new_sku: Option<&str>| {
             let purpose = if new_sku.is_some() { Purpose::Exchange } else { Purpose::Refund };
             check_return(&self.state, &ReturnAsk { role, order, line, qty, reason, purpose, new_sku })
@@ -214,13 +320,21 @@ impl Audit {
             Request::Refund { role, refund_limit_cents, ret, amount_cents } => {
                 (role, check_refund(&self.state, *role, *refund_limit_cents, ret, *amount_cents))
             }
+            Request::Receive { role, ret } => (role, check_receive(&self.state, ret)),
+            Request::Say { role, ticket, kind, text } => (role, check_say(&self.state, ticket, *kind, text)),
+            Request::AskApproval { role, ticket, tool, command_sha256, amount_cents } => {
+                (role, check_ask(&self.state, *role, ticket.as_deref(), tool, command_sha256, *amount_cents))
+            }
         };
-        let may_use = match role {
-            Support | Manager => true,
-            Accounting => matches!(q, Request::Refund { .. }),
-            _ => false,
+        // Section 9.
+        let may_use: &[Role] = match q {
+            Request::Return { .. } | Request::Exchange { .. } | Request::Say { .. } => &[Support, Manager],
+            Request::Reorder { .. } => &[Support],
+            Request::Refund { .. } => &[Support, Accounting, Manager],
+            Request::Receive { .. } => &[Warehouse],
+            Request::AskApproval { .. } => &[Support, Accounting],
         };
-        if !may_use || !check.broken.is_empty() {
+        if !may_use.contains(role) || !check.broken.is_empty() {
             Decision::Refused
         } else if check.needs_approval {
             Decision::NeedsApproval

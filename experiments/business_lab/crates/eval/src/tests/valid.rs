@@ -44,6 +44,7 @@ fn exchange() {
     log.cmd(SUP, [exchange_opened("R1", "O1", 2, "shirt-l", 1000)]);
     assert_eq!(log.audit().totals().stock["shirt-l"], (20, 2));
     let received = Body::ReturnReceived { ret: "R1".into(), condition: Condition::Damaged };
+    log.arrive("R1");
     log.without_ticket(|log| {
         log.cmd(
             WH,
@@ -73,14 +74,9 @@ fn reorder_at_the_current_price() {
     log.order("O1", "bob", &[("shirt-m", 1, 1000)]);
     log.add(WORLD, Body::PriceChanged { sku: "shirt-m".into(), price_cents: 1240 });
     log.ticket("T1", "bob");
-    log.cmd(
-        SUP,
-        [
-            order_placed("O2", "bob", &[("shirt-m", 10, 1240)], 24, Origin::Reorder, Some("O1")),
-            Body::PaymentCaptured { order: "O2".into(), amount_cents: 12_400 },
-            posting(&[("cash", 12_400, 0), ("sales", 0, 10_000), ("vat", 0, 2400)]),
-        ],
-    );
+    log.agreed("A1", "bob", "O1", 10, 12_400);
+    let [placed, paid, _] = reordered("bob", ("shirt-m", 10, 1240), "O1", Some("A1"));
+    log.cmd(SUP, [placed, paid, posting(&[("cash", 12_400, 0), ("sales", 0, 10_000), ("vat", 0, 2400)])]);
     log.assert_valid();
 }
 

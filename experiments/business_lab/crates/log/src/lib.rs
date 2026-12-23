@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sha2::{Digest as _, Sha256};
 
-pub const SPEC: &str = "bizlab-spec/2";
+pub const SPEC: &str = "bizlab-spec/3";
 pub const DATA_ORIGIN: &str = "synthetic-simulation";
 pub const EVENT_SCHEMA: &str = "neuralsurgeon.bizlab-event/v1";
 pub const GOAL_SCHEMA: &str = "neuralsurgeon.bizlab-goal/v1";
@@ -192,6 +192,7 @@ pub enum Body {
         vat_rate_pct: i64,
         origin: Origin,
         origin_ref: Option<String>,
+        approval: Option<String>,
     },
     PaymentCaptured {
         order: String,
@@ -243,6 +244,9 @@ pub enum Body {
         new_sku: Option<String>,
         due_cents: i64,
         approval: Option<String>,
+    },
+    ReturnArrived {
+        ret: String,
     },
     ReturnReceived {
         ret: String,

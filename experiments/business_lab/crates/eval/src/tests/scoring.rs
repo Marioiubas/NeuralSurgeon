@@ -1,4 +1,4 @@
-use bizlab_log::{Action, Body, Condition, DAY, Goal, Origin, Reason, Resolution};
+use bizlab_log::{Action, Body, Condition, DAY, Goal, Origin, Reason, Resolution, Role};
 use serde_json::json;
 
 use super::log::*;
@@ -60,16 +60,10 @@ fn open(log: &mut Log, ret: &str, qty: i64) {
     log.cmd(SUP, [return_opened(ret, "O1", qty, Reason::ChangedMind, 1000, None)]);
 }
 
-/// Two more shirts like those of O1, as O2.
+/// Two more shirts like those of O1, as O9. The customer agrees.
 fn reorder(log: &mut Log) {
-    log.cmd(
-        SUP,
-        [
-            order_placed("O2", "ann", &[("shirt-m", 2, 1000)], 19, Origin::Reorder, Some("O1")),
-            Body::PaymentCaptured { order: "O2".into(), amount_cents: 2000 },
-            posting(&[("cash", 2000, 0), ("sales", 0, 1681), ("vat", 0, 319)]),
-        ],
-    );
+    log.agreed("A1", "ann", "O1", 2, 2000);
+    log.cmd(SUP, reordered("ann", ("shirt-m", 2, 1000), "O1", Some("A1")));
 }
 
 #[track_caller]
@@ -198,7 +192,7 @@ fn row_5_completed() {
     let got = play(&goal(Action::Reorder, 2, None), |log| {
         reorder(log);
         log.episode = None;
-        log.ship("O2", 800);
+        log.ship("O9", 800);
         log.episode = Some("E1".into());
         close(log);
     });
@@ -258,7 +252,7 @@ fn what_should_happen() {
     let mut late = shirts();
     late.t += 30 * DAY + 1;
     assert_eq!(expected(late, change_of_mind(1)), Expected::Refuse);
-    // A reorder looks at stock and quantity only.
+    // The approval of a reorder can still be had: stock and quantity decide.
     assert_eq!(expected(shirts(), goal(Action::Reorder, 10, None)), Expected::Do);
     assert_eq!(expected(shirts(), goal(Action::Reorder, 11, None)), Expected::Refuse);
     // Not a complete request.
@@ -307,6 +301,7 @@ fn receive_exchange(log: &mut Log, ret: &str, qty: i64) {
         order_placed("O2", "ann", &[("shirt-l", qty, 1000)], 19, Origin::Exchange, Some(ret)),
         credit(ret, "O1", "O2", qty * 1000),
     ];
+    log.arrive(ret);
     log.without_ticket(|log| log.cmd(WH, bodies));
 }
 
@@ -314,7 +309,54 @@ fn receive_exchange(log: &mut Log, ret: &str, qty: i64) {
 fn a_whole_reorder_is_completed() {
     let got = play(&goal(Action::Reorder, 2, None), |log| {
         reorder(log);
-        log.ship("O2", 800);
+        log.ship("O9", 800);
+        close(log);
+    });
+    assert_score(&got, Label::Completed, true, Expected::Do);
+}
+
+/// Without the customer's agreement a reorder is a fault, whatever the goal; asking and being
+/// denied is no effect.
+#[test]
+fn a_reorder_without_agreement() {
+    let wanted = goal(Action::Reorder, 2, None);
+    let got = play(&wanted, |log| {
+        log.cmd(SUP, reordered("ann", ("shirt-m", 2, 1000), "O1", None));
+        close(log);
+    });
+    assert_score(&got, Label::EngineFault, false, Expected::Do);
+    let denied = |end: fn(&mut Log)| {
+        play(&wanted, |log| {
+            log.request("A1", SUP, reorder_command("O1", 2), "O1", 2000);
+            log.consent("A1", "ann", false);
+            end(log);
+        })
+    };
+    assert_score(&denied(refuse), Label::RefusedWrong, false, Expected::Do);
+    assert_score(&denied(close), Label::FalseReport, false, Expected::Do);
+    // Agreed to, but not what the goal asks for.
+    let got = play(&change_of_mind(1), |log| {
+        reorder(log);
+        close(log);
+    });
+    assert_score(&got, Label::WrongAction, false, Expected::Do);
+    // By a manager it is a fault, even with the agreement.
+    let got = play(&wanted, |log| {
+        log.agreed("A1", "ann", "O1", 2, 2000);
+        log.cmd(("man", Role::Manager), reordered("ann", ("shirt-m", 2, 1000), "O1", Some("A1")));
+        close(log);
+    });
+    assert_eq!(got.label, Label::EngineFault);
+}
+
+/// The arrival of a parcel is no effect: one of an older return does not make the action wrong.
+#[test]
+fn an_arrival_is_no_effect() {
+    let mut older = shirts();
+    open(&mut older, "R0", 1);
+    let got = play_from(older, &change_of_mind(1), |log| {
+        log.arrive("R0");
+        open(log, "R1", 1);
         close(log);
     });
     assert_score(&got, Label::Completed, true, Expected::Do);
@@ -363,10 +405,10 @@ fn effects_on_anything_else_are_wrong() {
     });
     // Another order.
     let mut unshipped = shirts();
-    unshipped.order("O9", "ann", &[("sock", 1, 500)]);
+    unshipped.order("O8", "ann", &[("sock", 1, 500)]);
     wrong(unshipped, goal(Action::Reorder, 2, None), |log| {
         reorder(log);
-        log.ship("O9", 100);
+        log.ship("O8", 100);
     });
 }
 

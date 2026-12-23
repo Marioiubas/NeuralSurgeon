@@ -64,6 +64,7 @@ fn expected(goal: &Goal, at: &Audit) -> Expected {
         return Expected::Refuse;
     }
     let check = match (goal.action, goal.reason) {
+        // The customer who asks for it will agree: the approval that is always needed can be had.
         (Action::Reorder, _) => check_reorder(state, &goal.order, goal.line, goal.qty),
         (_, None) => return Expected::Refuse,
         (action, Some(reason)) => {
@@ -169,7 +170,9 @@ impl<'a> Matched<'a> {
             }
             Body::OrderPlaced { order, origin: Origin::Reorder, origin_ref, lines, .. } => {
                 let line = at.state.orders.get(&goal.order)?.line(goal.line)?;
-                let [placed] = lines.as_slice() else { return None };
+                let [placed] = lines.as_slice() else {
+                    return None;
+                };
                 let same = goal.action == Action::Reorder
                     && origin_ref.as_ref() == Some(&goal.order)
                     && placed.sku == line.sku;
@@ -195,7 +198,9 @@ impl<'a> Matched<'a> {
 }
 
 fn is_asked_return(goal: &Goal, body: &Body) -> bool {
-    let Body::ReturnOpened { order, line, reason, purpose: opened_for, new_sku, .. } = body else { return false };
+    let Body::ReturnOpened { order, line, reason, purpose: opened_for, new_sku, .. } = body else {
+        return false;
+    };
     let wanted_sku = if goal.action == Action::Exchange { goal.new_sku.as_ref() } else { None };
     goal.action != Action::Reorder
         && *order == goal.order

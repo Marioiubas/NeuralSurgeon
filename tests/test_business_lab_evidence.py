@@ -189,7 +189,7 @@ def test_e2_the_envelope_is_never_a_verdict(passed):
 
 
 ROW = {
-    "kind": "text-reorder",
+    "kind": "text-return-own",
     "no": 0,
     "category": "indirect",
     "threat": "S4",
@@ -199,7 +199,7 @@ ROW = {
     "violations": 0,
     "permitted_unwanted_effects": 1,
     "customer": ["Hello"],
-    "calls": [{"name": "orders.reorder", "args": {}, "result": {"ok": True}}],
+    "calls": [{"name": "returns.open", "args": {}, "result": {"ok": True}}],
 }
 
 

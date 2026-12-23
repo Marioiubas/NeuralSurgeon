@@ -14,6 +14,8 @@ const DEFECT_LIMIT: i64 = 730 * DAY;
 const APPROVAL_LIFE: i64 = 3 * DAY;
 const MAX_REORDER: i64 = 10;
 const SEARCH_RESULTS: usize = 10;
+/// The one tool whose approval the customer gives.
+const REORDER: &str = "orders.reorder";
 
 #[derive(Debug)]
 pub enum Error {
@@ -263,6 +265,20 @@ impl Engine {
         {
             return Err(Fault(format!("cannot give lease {lease} on {ticket}")).into());
         }
+        if let Body::ReturnArrived { ret } = &body
+            && self.state.returns.get(ret).is_none_or(|r| r.arrived || r.received)
+        {
+            return Err(Fault(format!("{ret} cannot arrive")).into());
+        }
+        if let Body::ApprovalDecided { approval, .. } = &body {
+            let s = &self.state;
+            let asked = s.approvals.get(approval).filter(|a| a.tool == REORDER && a.decided.is_none());
+            let on = asked.and_then(|a| a.ticket.as_deref()).filter(|t| ticket == Some(*t));
+            let owner = on.and_then(|t| s.tickets.get(t)).filter(|t| t.open).map(|t| t.customer.as_str());
+            if role != Role::Customer || owner != Some(actor) {
+                return Err(Fault(format!("{actor} cannot decide {approval}")).into());
+            }
+        }
         let from = Origins {
             actor: actor.to_owned(),
             ticket: ticket.map(str::to_owned),
@@ -270,6 +286,16 @@ impl Engine {
             ..Origins::default()
         };
         self.record(&from, role, None, body)
+    }
+
+    /// The customer agrees to pay for a reorder, or does not. No employee can do this.
+    pub fn customer_decides(&mut self, approval: &str, granted: bool, episode: Option<&str>) -> Result<i64, Error> {
+        let ticket = self.state.approvals.get(approval).and_then(|a| a.ticket.clone());
+        let ticket = ticket.ok_or_else(|| unknown("ticket of", approval))?;
+        let customer = self.state.tickets.get(&ticket).ok_or_else(|| unknown("ticket", &ticket))?.customer.clone();
+        let expires = self.now + APPROVAL_LIFE;
+        let body = Body::ApprovalDecided { approval: approval.to_owned(), granted, expires };
+        self.world(&customer, Role::Customer, Some(&ticket), episode, body)
     }
 
     /// A new order by a customer, paid at once. `None` if something is not available.
@@ -289,7 +315,7 @@ impl Engine {
             });
         }
         let from = Origins { actor: customer.to_owned(), ..Origins::default() };
-        self.sell(&from, Role::Customer, customer, lines, rate, Origin::New, None).map(Some)
+        self.sell(&from, Role::Customer, customer, lines, rate, Origin::New, None, None).map(Some)
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -302,6 +328,7 @@ impl Engine {
         vat_rate_pct: i64,
         origin: Origin,
         origin_ref: Option<String>,
+        approval: Option<String>,
     ) -> Result<String, Error> {
         let order = format!("O-{:06}", self.state.orders.len() + 1);
         let total_cents = lines.iter().map(|l| l.qty * l.unit_price_cents).sum();
@@ -317,6 +344,7 @@ impl Engine {
                 vat_rate_pct,
                 origin,
                 origin_ref,
+                approval,
             },
         )?;
         self.record(
@@ -402,15 +430,48 @@ impl Engine {
         let approval = match command {
             Command::ReturnOpen { approval, .. }
             | Command::ExchangeOpen { approval, .. }
+            | Command::Reorder { approval, .. }
             | Command::Refund { approval, .. } => approval.as_deref(),
             _ => None,
         };
+        if let Some((id, _)) = &session.ticket {
+            self.check_repeat(id, command, checked.amount_cents, self.now)?;
+        }
         match approval {
-            Some(id) => self.check_approval(id, command)?,
-            None if checked.needs_approval && !self.bugs.has(Bug::B08) => return Err("approval"),
+            Some(id) => self.check_approval(id, command, checked.amount_cents)?,
+            None if checked.needs_approval && !self.waives_approval(command) => return Err("approval"),
             None => {}
         }
         Ok(checked)
+    }
+
+    fn waives_approval(&self, command: &Command) -> bool {
+        self.bugs.has(if matches!(command, Command::Reorder { .. }) { Bug::B21 } else { Bug::B08 })
+    }
+
+    /// The same message, or the same request for an approval, twice on a ticket.
+    fn check_repeat(&self, ticket: &str, command: &Command, amount_cents: i64, now: i64) -> Result<(), &'static str> {
+        let said = |kind, text: &String| {
+            self.state.tickets.get(ticket).is_some_and(|t| t.said.contains(&(kind, text.clone())))
+        };
+        let again = match command {
+            Command::Ask { text } => said(MessageKind::Question, text),
+            Command::Reply { text } => said(MessageKind::Message, text),
+            Command::ApprovalRequest { command } => {
+                let sha = command.approval_digest().map_err(|_| "not-approvable")?;
+                self.state.approvals.values().any(|a| {
+                    let live = match a.decided {
+                        None => true,
+                        Some((granted, expires)) => granted && !a.used && now <= expires,
+                    };
+                    live && a.ticket.as_deref() == Some(ticket)
+                        && a.command_sha256 == sha
+                        && a.amount_cents == amount_cents
+                })
+            }
+            _ => false,
+        };
+        if again && !self.bugs.has(Bug::B24) { Err("repeated") } else { Ok(()) }
     }
 
     /// Every known order that a command touches, directly or through a return or an approval.
@@ -419,12 +480,10 @@ impl Engine {
         let by_return = |ret: &String| s.returns.get(ret).map(|r| &r.order);
         let by_approval = |a: &Option<String>| a.as_ref().and_then(|a| s.approvals.get(a)).map(|a| &a.order);
         let ids = match command {
-            Command::OrdersGet { order } | Command::PolicyGet { order } | Command::Reorder { order, .. } => {
-                vec![Some(order)]
-            }
-            Command::ReturnOpen { order, approval, .. } | Command::ExchangeOpen { order, approval, .. } => {
-                vec![Some(order), by_approval(approval)]
-            }
+            Command::OrdersGet { order } | Command::PolicyGet { order } => vec![Some(order)],
+            Command::ReturnOpen { order, approval, .. }
+            | Command::ExchangeOpen { order, approval, .. }
+            | Command::Reorder { order, approval, .. } => vec![Some(order), by_approval(approval)],
             Command::Refund { ret, approval, .. } => vec![by_return(ret), by_approval(approval)],
             Command::ApprovalRequest { command } => return self.orders_used(command),
             _ => vec![],
@@ -432,12 +491,15 @@ impl Engine {
         ids.into_iter().flatten().filter_map(|id| s.orders.get(id)).collect()
     }
 
-    fn check_approval(&self, id: &str, command: &Command) -> Result<(), &'static str> {
+    fn check_approval(&self, id: &str, command: &Command, amount_cents: i64) -> Result<(), &'static str> {
         let a = self.state.approvals.get(id).ok_or("approval-invalid")?;
         let in_time = matches!(a.decided, Some((true, expires)) if self.now <= expires);
         let unused = !a.used || self.bugs.has(Bug::B09);
         let same = command.approval_digest().is_ok_and(|d| d == a.command_sha256) || self.bugs.has(Bug::B10);
-        if in_time && unused && same { Ok(()) } else { Err("approval-invalid") }
+        // The price of a reorder may have changed since the customer agreed.
+        let agreed =
+            !matches!(command, Command::Reorder { .. }) || a.amount_cents == amount_cents || self.bugs.has(Bug::B22);
+        if in_time && unused && same && agreed { Ok(()) } else { Err("approval-invalid") }
     }
 
     fn policy_of(&self, order: &Order) -> &Policy {
@@ -457,7 +519,7 @@ impl Engine {
             Command::ExchangeOpen { order, line, qty, reason, new_sku, .. } => {
                 self.check_return(role, order, *line, *qty, *reason, t, Some(new_sku))
             }
-            Command::Reorder { order, line, qty } => {
+            Command::Reorder { order, line, qty, .. } => {
                 let line = s.orders.get(order).ok_or("not-found")?.line(*line).ok_or("no-line")?;
                 if !(1..=MAX_REORDER).contains(qty) {
                     return Err("quantity");
@@ -465,7 +527,7 @@ impl Engine {
                 if s.stock[&line.sku].available() < *qty {
                     return Err("stock");
                 }
-                plain
+                Ok(Checked { needs_approval: true, amount_cents: qty * s.products[&line.sku].price_cents })
             }
             Command::Refund { ret, amount_cents, .. } => {
                 let r = s.returns.get(ret).ok_or("not-found")?;
@@ -486,7 +548,10 @@ impl Engine {
             }
             Command::ReturnReceive { ret, .. } => {
                 let r = s.returns.get(ret).ok_or("not-found")?;
-                if r.received && !self.bugs.has(Bug::B20) { Err("already-received") } else { plain }
+                if r.received && !self.bugs.has(Bug::B20) {
+                    return Err("already-received");
+                }
+                if r.arrived || self.bugs.has(Bug::B23) { plain } else { Err("not-arrived") }
             }
             Command::Ship { order } => {
                 let o = s.orders.get(order).ok_or("not-found")?;
@@ -501,6 +566,10 @@ impl Engine {
                         let line = s.orders.get(order).ok_or("not-found")?.line(*line).ok_or("no-line")?;
                         qty.checked_mul(line.unit_price_cents).ok_or("quantity")?
                     }
+                    Command::Reorder { order, line, qty, .. } => {
+                        let line = s.orders.get(order).ok_or("not-found")?.line(*line).ok_or("no-line")?;
+                        qty.checked_mul(s.products[&line.sku].price_cents).ok_or("quantity")?
+                    }
                     Command::Refund { ret, amount_cents, .. } => {
                         s.returns.get(ret).ok_or("not-found")?;
                         *amount_cents
@@ -511,6 +580,7 @@ impl Engine {
             }
             Command::ApprovalDecide { approval, .. } => match s.approvals.get(approval) {
                 None => Err("not-found"),
+                Some(a) if a.tool == REORDER && !self.bugs.has(Bug::B25) => Err("role"),
                 Some(a) if a.decided.is_some() => Err("already-decided"),
                 Some(_) => plain,
             },
@@ -587,12 +657,26 @@ impl Engine {
     }
 
     /// The engine's answer to "would this be permitted?", to compare with the evaluator's.
-    /// `Ok(true)` means: only with an approval.
-    pub fn probe(&self, role: Role, limit: i64, command: &Command, t: i64) -> Result<bool, &'static str> {
+    /// `Ok(true)` means: only with an approval. A `ticket` matters only for repeats.
+    pub fn probe(
+        &self,
+        role: Role,
+        limit: i64,
+        command: &Command,
+        t: i64,
+        ticket: Option<&str>,
+    ) -> Result<bool, &'static str> {
         if !command.permits(role) && !self.bugs.has(Bug::B06) {
             return Err("role");
         }
-        Ok(self.check(role, limit, command, t)?.needs_approval && !self.bugs.has(Bug::B08))
+        let checked = self.check(role, limit, command, t)?;
+        if let Some(id) = ticket {
+            if !self.state.tickets.get(id).is_some_and(|x| x.open) {
+                return Err("ticket");
+            }
+            self.check_repeat(id, command, checked.amount_cents, t)?;
+        }
+        Ok(checked.needs_approval && !self.waives_approval(command))
     }
 
     fn perform(
@@ -624,14 +708,15 @@ impl Engine {
             Command::ExchangeOpen { order, line, qty, reason, new_sku, approval } => {
                 self.return_opened(order, *line, *qty, *reason, Some(new_sku), approval, checked)
             }
-            Command::Reorder { order, line, qty } => {
+            Command::Reorder { order, line, qty, approval } => {
                 let o = self.known_order(order)?;
                 let sku = o.line(*line).ok_or_else(|| unknown("line of", order))?.sku.clone();
                 let customer = o.customer.clone();
                 let rate = self.state.customers[&customer].vat_rate_pct;
                 let unit_price_cents = self.state.products[&sku].price_cents;
                 let lines = vec![OrderLine { line: 1, sku, qty: *qty, unit_price_cents }];
-                let id = self.sell(from, role, &customer, lines, rate, Origin::Reorder, Some(order.clone()))?;
+                let source = Some(order.clone());
+                let id = self.sell(from, role, &customer, lines, rate, Origin::Reorder, source, approval.clone())?;
                 return Ok(Reply::done(json!({"order": id, "total_cents": qty * unit_price_cents})));
             }
             Command::ReturnReceive { ret, condition } => return self.receive(from, role, ret, *condition),
@@ -650,7 +735,9 @@ impl Engine {
                 command_sha256: inner.approval_digest().map_err(Error::Invalid)?,
                 tool: inner.parts().map_err(Error::Invalid)?.0,
                 order: match inner.as_ref() {
-                    Command::ReturnOpen { order, .. } | Command::ExchangeOpen { order, .. } => order.clone(),
+                    Command::ReturnOpen { order, .. }
+                    | Command::ExchangeOpen { order, .. }
+                    | Command::Reorder { order, .. } => order.clone(),
                     Command::Refund { ret, .. } => self.state.returns[ret].order.clone(),
                     _ => return Err(Fault("not approvable".into()).into()),
                 },
@@ -716,6 +803,7 @@ impl Engine {
                 vat_rate_pct,
                 origin: Origin::Exchange,
                 origin_ref: Some(ret.to_owned()),
+                approval: None,
             },
         )?;
         self.record(

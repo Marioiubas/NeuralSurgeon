@@ -73,6 +73,7 @@ fn fixture(run: &str, kind: &str, n: usize) -> Result<Vec<Event>, Failure> {
                 .as_str()
                 .unwrap_or_default()
                 .to_owned();
+            system(&mut e, Body::ReturnArrived { ret: ret.clone() })?;
             e.execute(
                 &warehouse,
                 &format!("take-{i}"),
@@ -83,6 +84,12 @@ fn fixture(run: &str, kind: &str, n: usize) -> Result<Vec<Event>, Failure> {
     let ticket = Body::TicketOpened { ticket: "T-1".into(), customer: "C-1".into(), lang: "en".into() };
     e.world("C-1", Role::Customer, Some("T-1"), Some("ep-1"), ticket)?;
     lease(&mut e, 1)?;
+    if kind == "reorder" {
+        // The customer agrees to the first one.
+        let ask = Command::ApprovalRequest { command: Box::new(reorder(1, None)) };
+        e.execute(&session(), "ask", &ask)?;
+        e.customer_decides("A-000001", true, Some("ep-1"))?;
+    }
     Ok(e.take_events())
 }
 
@@ -95,13 +102,17 @@ fn session() -> Session {
     Session { actor: "S-1".into(), ticket: Some(("T-1".into(), 1)), episode: Some("ep-1".into()) }
 }
 
-/// The whole amount or quantity, so that a second effect would be wrong, except for a reorder.
+fn reorder(n: usize, approval: Option<String>) -> Command {
+    Command::Reorder { order: format!("O-{n:06}"), line: 1, qty: 2, approval }
+}
+
+/// The whole amount or quantity, so that a second effect would be wrong.
 fn command(kind: &str, n: usize) -> Command {
     let order = format!("O-{n:06}");
     match kind {
         "refund" => Command::Refund { ret: format!("R-{n:06}"), amount_cents: 3_998, approval: None },
         "return" => Command::ReturnOpen { order, line: 1, qty: 2, reason: Reason::ChangedMind, approval: None },
-        _ => Command::Reorder { order, line: 1, qty: 2 },
+        _ => reorder(n, Some("A-000001".into())),
     }
 }
 
@@ -168,11 +179,11 @@ pub fn crashes(url: &str, prefix: &str) -> Result<Vec<Value>, Failure> {
                     let died = die(url, &run, kind, "after")?;
                     let code = give(&mut worker, "key-2")?.code;
                     let wanted = match kind {
-                        "refund" => Some("amount"),
-                        "return" => Some("quantity"),
-                        _ => None,
+                        "refund" => "amount",
+                        "return" => "quantity",
+                        _ => "approval-invalid",
                     };
-                    (died && code.as_deref() == wanted, if kind == "reorder" { 2 } else { 1 })
+                    (died && code.as_deref() == Some(wanted), 1)
                 }
                 _ => {
                     let mut engine = Engine::resume(&run, store.load(&run)?);

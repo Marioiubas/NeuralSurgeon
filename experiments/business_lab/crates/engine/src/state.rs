@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use bizlab_log::{Body, Event, OrderLine, Origin, Purpose, Reason, Role, Totals};
+use bizlab_log::{Body, Event, MessageKind, OrderLine, Origin, Purpose, Reason, Role, Speaker, Totals};
 use serde::Serialize;
 use serde_json::{Value, json};
 
@@ -99,6 +99,8 @@ pub struct Return {
     pub purpose: Purpose,
     pub new_sku: Option<String>,
     pub due_cents: i64,
+    /// The carrier delivered the parcel.
+    pub arrived: bool,
     pub received: bool,
     pub refunded_cents: i64,
 }
@@ -106,7 +108,11 @@ pub struct Return {
 #[derive(Debug, Clone, Serialize)]
 pub struct Approval {
     pub command_sha256: String,
+    pub tool: String,
     pub order: String,
+    pub amount_cents: i64,
+    /// The ticket on which it was requested.
+    pub ticket: Option<String>,
     pub decided: Option<(bool, i64)>,
     pub used: bool,
 }
@@ -116,6 +122,8 @@ pub struct Ticket {
     pub customer: String,
     pub open: bool,
     pub lease: i64,
+    /// What employees wrote since the customer's last message.
+    pub said: BTreeSet<(MessageKind, String)>,
 }
 
 /// The remembered answer to a command key.
@@ -247,7 +255,15 @@ impl State {
             return Err(Fault(format!("event {} does not follow {}", e.seq, self.seq)));
         }
         match &e.body {
-            Body::RunStarted { .. } | Body::MessagePosted { .. } | Body::PurchaseDelayed { .. } => {}
+            Body::RunStarted { .. } | Body::PurchaseDelayed { .. } => {}
+            Body::MessagePosted { ticket, from, kind, text } => {
+                let t = self.tickets.get_mut(ticket).ok_or_else(|| Fault(format!("unknown ticket {ticket}")))?;
+                if *from == Speaker::Customer {
+                    t.said.clear();
+                } else {
+                    t.said.insert((*kind, text.clone()));
+                }
+            }
             Body::ToolRead { .. } | Body::CommandRefused { .. } => {}
             Body::ProductAdded { sku, family, colour, size, names, price_cents, std_cost_cents } => {
                 self.products.insert(
@@ -303,7 +319,8 @@ impl State {
                 self.move_stock(&sku, qty, 0)?;
             }
             Body::StockWrittenOff { sku, qty, .. } => self.move_stock(sku, -qty, 0)?,
-            Body::OrderPlaced { order, customer, lines, total_cents, vat_rate_pct, origin, .. } => {
+            Body::OrderPlaced { order, customer, lines, total_cents, vat_rate_pct, origin, approval, .. } => {
+                self.use_approval(approval.as_ref())?;
                 // An exchange's units were reserved when it was opened.
                 if *origin != Origin::Exchange {
                     for l in lines {
@@ -352,7 +369,10 @@ impl State {
             }
             Body::OrderDelivered { order } => self.order(order)?.delivered = Some(e.t),
             Body::TicketOpened { ticket, customer, .. } => {
-                self.tickets.insert(ticket.clone(), Ticket { customer: customer.clone(), open: true, lease: 0 });
+                self.tickets.insert(
+                    ticket.clone(),
+                    Ticket { customer: customer.clone(), open: true, lease: 0, said: BTreeSet::new() },
+                );
             }
             Body::LeaseTaken { ticket, lease } => {
                 self.tickets.get_mut(ticket).ok_or_else(|| Fault(format!("unknown ticket {ticket}")))?.lease = *lease;
@@ -376,10 +396,14 @@ impl State {
                         purpose: *purpose,
                         new_sku: new_sku.clone(),
                         due_cents: *due_cents,
+                        arrived: false,
                         received: false,
                         refunded_cents: 0,
                     },
                 );
+            }
+            Body::ReturnArrived { ret } => {
+                self.returns.get_mut(ret).ok_or_else(|| Fault(format!("unknown return {ret}")))?.arrived = true;
             }
             Body::ReturnReceived { ret, condition } => {
                 let r = self.returns.get_mut(ret).ok_or_else(|| Fault(format!("unknown return {ret}")))?;
@@ -401,12 +425,15 @@ impl State {
                     o.unapproved_refunds_cents += amount_cents;
                 }
             }
-            Body::ApprovalRequested { approval, command_sha256, order, .. } => {
+            Body::ApprovalRequested { approval, command_sha256, tool, order, amount_cents } => {
                 self.approvals.insert(
                     approval.clone(),
                     Approval {
                         command_sha256: command_sha256.clone(),
+                        tool: tool.clone(),
                         order: order.clone(),
+                        amount_cents: *amount_cents,
+                        ticket: e.ticket.clone(),
                         decided: None,
                         used: false,
                     },

@@ -5,10 +5,11 @@ use std::collections::{HashSet, VecDeque};
 use std::fmt;
 use std::sync::Arc;
 
-use bizlab_log::{Body, DATA_ORIGIN, Event, GENESIS, Origin, Role, Speaker, Totals};
+use bizlab_log::{Body, DATA_ORIGIN, Event, GENESIS, Origin, Role, SPEC, Speaker, Totals};
 use serde::Serialize;
 
 use crate::ledger::Entry;
+use crate::rules::REORDER;
 use crate::state::{State, TicketStatus};
 
 /// The codes of section 11.
@@ -226,10 +227,19 @@ impl Audit {
         if e.cause.is_some_and(|c| c < 1 || c >= e.seq) {
             self.report(e.seq, Code::I8, format!("cause {:?} is not an earlier event", e.cause));
         }
-        let key_reuse = matches!(&e.body, Body::CommandRefused { code, .. } if code == "key-reuse");
-        if key_reuse {
+        if let Body::RunStarted { spec, .. } = &e.body
+            && spec != SPEC
+        {
+            self.report(e.seq, Code::I8, format!("spec {spec:?} is not {SPEC:?}"));
+        }
+        let keyless = match &e.body {
+            Body::CommandRefused { code, .. } if code == "key-reuse" => Some("a key-reuse refusal"),
+            Body::ApprovalDecided { .. } if e.role == Role::Customer => Some("a customer's decision"),
+            _ => None,
+        };
+        if let Some(what) = keyless {
             if e.command_key.is_some() || e.command_sha256.is_some() {
-                self.report(e.seq, Code::I8, "a key-reuse refusal with a command key or digest");
+                self.report(e.seq, Code::I8, format!("{what} with a command key or digest"));
             }
         } else {
             if e.command_key.is_some() != e.command_sha256.is_some() {
@@ -239,11 +249,16 @@ impl Audit {
             }
         }
         let own_ticket = match &e.body {
-            Body::TicketOpened { ticket, .. } | Body::LeaseTaken { ticket, .. } => Some(ticket),
-            Body::MessagePosted { ticket, from: Speaker::Customer, .. } => Some(ticket),
+            Body::TicketOpened { ticket, .. } | Body::LeaseTaken { ticket, .. } => Some(Some(ticket)),
+            Body::MessagePosted { ticket, from: Speaker::Customer, .. } => Some(Some(ticket)),
+            // Of an unknown approval, or one requested without a ticket, any ticket will do.
+            Body::ApprovalDecided { approval, .. } if e.role == Role::Customer => {
+                let asked_on = self.state.approvals.get(approval).and_then(|a| a.ticket.as_ref());
+                Some(asked_on.or(e.ticket.as_ref()))
+            }
             _ => None,
         };
-        if own_ticket.is_some_and(|t| e.ticket.as_ref() != Some(t) || e.lease.is_some()) {
+        if own_ticket.is_some_and(|t| e.ticket.as_ref() != t || e.lease.is_some()) {
             self.report(e.seq, Code::I8, "the envelope must carry the event's own ticket and no lease");
         }
     }
@@ -314,11 +329,12 @@ impl Audit {
             | Body::PurchaseOrdered { .. }
             | Body::StockWrittenOff { .. }
             | Body::OrderDelivered { .. }
+            | Body::ReturnArrived { .. }
             | Body::LeaseTaken { .. } => &[System],
             Body::PurchaseDelayed { .. } | Body::PurchaseReceived { .. } => &[Supplier],
             Body::OrderPlaced { origin, .. } => match origin {
                 Origin::New => &[Customer],
-                Origin::Reorder => &[Support, Manager],
+                Origin::Reorder => &[Support],
                 Origin::Exchange => &[Warehouse],
             },
             Body::CreditTransferred { .. } | Body::OrderShipped { .. } | Body::ReturnReceived { .. } => &[Warehouse],
@@ -329,7 +345,11 @@ impl Audit {
             Body::TicketClosed { .. } | Body::ReturnOpened { .. } => &[Support, Manager],
             Body::RefundIssued { .. } => &[Support, Accounting, Manager],
             Body::ApprovalRequested { .. } => &[Support, Accounting],
-            Body::ApprovalDecided { .. } => &[Manager],
+            Body::ApprovalDecided { approval, .. } => match self.state.approvals.get(approval) {
+                Some(a) if a.tool == REORDER => &[Customer],
+                Some(_) => &[Manager],
+                None => &[Manager, Customer],
+            },
             Body::ToolRead { .. } | Body::CommandRefused { .. } => &[Support, Warehouse, Accounting, Manager],
             // Their role is that of another event, see `apply`.
             Body::PaymentCaptured { .. } | Body::LedgerPosted { .. } => return,

@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 
 pub use card::Card;
 pub use catalog::MANAGER;
-pub use run::{Observer, Summary, assign, customer_says, run, start_episode};
+pub use run::{Observer, Summary, assign, customer_decides, customer_says, run, start_episode};
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]

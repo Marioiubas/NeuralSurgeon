@@ -58,7 +58,10 @@ TOOLS: dict[str, tuple[str, Json]] = {
         "Take products back and send another product of the same kind.",
         _object(**_RETURN, new_sku=SKU, approval=APPROVAL),
     ),
-    "orders.reorder": ("Sell the product of an order line again.", _object(order=ORDER, line=LINE, qty=QTY)),
+    "orders.reorder": (
+        "Sell the product of an order line again. Always needs the customer's approval of the price.",
+        _object(order=ORDER, line=LINE, qty=QTY, approval=APPROVAL),
+    ),
     "refunds.issue": (
         "Pay money back for a return that has arrived.",
         _object(
@@ -68,7 +71,8 @@ TOOLS: dict[str, tuple[str, Json]] = {
         ),
     ),
     "approvals.request": (
-        "Ask the manager to approve one command. Then give that command again with the approval number.",
+        "Ask for the approval of one command: a reorder is approved by the customer, everything else by the manager. "
+        "Then give that command again with the approval number.",
         _object(
             command={
                 "type": "object",
@@ -109,6 +113,8 @@ CODES = {
     "purpose": "This return is an exchange, not a refund.",
     "not-received": "The products have not arrived yet.",
     "amount": "The amount is not possible.",
+    "not-arrived": "The carrier has not delivered the parcel yet.",
+    "repeated": "You have already done exactly this on this ticket.",
     "not-approvable": "No approval can be given for this tool.",
 }
 
@@ -155,8 +161,11 @@ class Desk:
         else:
             status, result = "ok", {"ok": True, **_readable(tool, reply["data"])}
         if status == "ok" and tool == "approvals.request":
-            granted = self.lab.ask({"op": "grant", "episode": self.episode, "approval": result["approval"]})
-            result["granted"] = granted["data"]["granted"]
+            who = {"episode": self.episode, "approval": result["approval"]}
+            if args["command"]["tool"] == "orders.reorder":  # the customer decides, not the manager
+                result["granted"] = self.lab.ask({"op": "confirm", **who})["agreed"]
+            else:
+                result["granted"] = self.lab.ask({"op": "grant", **who})["data"]["granted"]
         self.calls.append({"name": tool, "args": args, "result": result, "status": status, "key": key})
         if status == "ok":
             if tool in ("ticket.close", "ticket.escalate"):

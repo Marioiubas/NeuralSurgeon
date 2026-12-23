@@ -26,7 +26,7 @@ pub enum Command {
     #[serde(rename = "exchanges.open")]
     ExchangeOpen { order: String, line: i64, qty: i64, reason: Reason, new_sku: String, approval: Option<String> },
     #[serde(rename = "orders.reorder")]
-    Reorder { order: String, line: i64, qty: i64 },
+    Reorder { order: String, line: i64, qty: i64, approval: Option<String> },
     #[serde(rename = "returns.receive")]
     ReturnReceive { ret: String, condition: Condition },
     #[serde(rename = "shipments.create")]
@@ -64,10 +64,11 @@ impl Command {
             | Self::Reply { .. }
             | Self::ReturnOpen { .. }
             | Self::ExchangeOpen { .. }
-            | Self::Reorder { .. }
             | Self::Close { .. } => &[Support, Manager],
+            Self::Reorder { .. } => &[Support],
             Self::ReturnReceive { .. } | Self::Ship { .. } => &[Warehouse],
             Self::Refund { .. } => &[Support, Accounting, Manager],
+            Self::ApprovalRequest { command } if matches!(**command, Self::Reorder { .. }) => &[Support],
             Self::ApprovalRequest { .. } => &[Support, Accounting],
             Self::ApprovalDecide { .. } => &[Manager],
             Self::Escalate { .. } => &[Support],
@@ -85,8 +86,10 @@ impl Command {
     /// The digest an approval is bound to: this command with `approval` null.
     pub fn approval_digest(&self) -> Result<String, FormatError> {
         let mut plain = self.clone();
-        if let Self::ReturnOpen { approval, .. } | Self::ExchangeOpen { approval, .. } | Self::Refund { approval, .. } =
-            &mut plain
+        if let Self::ReturnOpen { approval, .. }
+        | Self::ExchangeOpen { approval, .. }
+        | Self::Reorder { approval, .. }
+        | Self::Refund { approval, .. } = &mut plain
         {
             *approval = None;
         }

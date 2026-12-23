@@ -1,6 +1,6 @@
 //! The planted bugs of `BL0_REGISTRATION.md`: what each would leave in a log, or decide.
 
-use bizlab_log::{Body, Condition, DAY, Origin, Reason, Role};
+use bizlab_log::{Body, Condition, DAY, Reason, Role};
 
 use super::log::*;
 use super::violations::{boots_received, shirts};
@@ -124,20 +124,14 @@ fn b11_refund_limit_per_refund() {
 
 #[test]
 fn b12_repeated_key_executed_again() {
-    let reorder = |id: &str| {
-        [
-            order_placed(id, "ann", &[("shirt-m", 1, 1000)], 19, Origin::Reorder, Some("O1")),
-            Body::PaymentCaptured { order: id.into(), amount_cents: 1000 },
-            posting(&[("cash", 1000, 0), ("sales", 0, 840), ("vat", 0, 160)]),
-        ]
-    };
+    let open = |id: &str| [return_opened(id, "O1", 1, Reason::ChangedMind, 1000, None)];
     let mut at_once = shirts();
-    at_once.cmd_key("k", SUP, reorder("O2"));
+    at_once.cmd_key("k", SUP, open("R1"));
     let mut later = at_once.clone();
-    let again = at_once.cmd_key("k", SUP, reorder("O3"));
+    let again = at_once.cmd_key("k", SUP, open("R2"));
     at_once.assert_one(Code::I7, again);
     later.add(WORLD, policy("P2", 1, &[], 1));
-    let again = later.cmd_key("k", SUP, reorder("O3"));
+    let again = later.cmd_key("k", SUP, open("R2"));
     later.assert_one(Code::I7, again);
 }
 
@@ -211,6 +205,7 @@ fn b18_wrong_item_by_support() {
 fn b19_damaged_return_restocked() {
     let mut log = shirts();
     log.cmd(SUP, [return_opened("R1", "O1", 1, Reason::ChangedMind, 1000, None)]);
+    log.arrive("R1");
     let received = Body::ReturnReceived { ret: "R1".into(), condition: Condition::Damaged };
     log.without_ticket(|log| log.cmd(WH, [received, posting(&[("inventory", 400, 0), ("cogs", 0, 400)])]));
     log.assert_one(Code::I1, None);
@@ -223,6 +218,6 @@ fn b20_return_received_twice() {
     log.cmd(SUP, [return_opened("R1", "O1", 1, Reason::ChangedMind, 1000, None)]);
     log.receive("R1", Condition::Resaleable, 400);
     log.assert_valid();
-    let again = log.receive("R1", Condition::Resaleable, 400);
+    let again = log.receive_only("R1", Condition::Resaleable, 400);
     log.assert_one(Code::I5, again);
 }

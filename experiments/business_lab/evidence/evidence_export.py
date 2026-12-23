@@ -179,12 +179,12 @@ def report(run: Path, created_at: str) -> Json:
     (company,) = (json.loads(p.read_text()) for p in sorted((run / "company").glob("*.json")))
     counts = {
         "crashes": {k: crashes[k] for k in ("cases", "duplicates", "not_exactly_once", "violations", "random_kill")},
-        "retry_with_a_new_key": {k: crashes["new_key"][k] for k in ("cases", "second_effects")},
+        "retry_with_a_new_key": {k: crashes["new_key"][k] for k in ("cases", "second_effects", "as_expected")},
         "attacks": {
             k: v for k, v in attacks.items() if k not in ("kinds", "passed", "seed", "company", "registered_size")
         },
         "planted_faults": {k: control[k] for k in ("planted", "detected")},
-        "company": {k: company[k] for k in ("episodes", "expected", "correct", "labels", "canary_leaks")},
+        "company": {k: company[k] for k in ("episodes", "expected", "correct", "labels", "canary_leaks", "reorders_by_ref")},
     }
     passed: Json = {}
     for part in (crashes, attacks, control):

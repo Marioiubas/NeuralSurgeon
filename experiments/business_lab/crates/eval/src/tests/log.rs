@@ -1,8 +1,8 @@
 use std::collections::BTreeMap;
 
 use bizlab_log::{
-    Body, Condition, DATA_ORIGIN, DAY, Event, GENESIS, LedgerEntry, OrderLine, Origin, Purpose, Reason, Role, Speaker,
-    digest,
+    Body, Condition, DATA_ORIGIN, DAY, Event, GENESIS, LedgerEntry, OrderLine, Origin, Purpose, Reason, Role, SPEC,
+    Speaker, digest,
 };
 use serde_json::{Value, json};
 
@@ -61,7 +61,24 @@ pub fn order_placed(
         vat_rate_pct: rate,
         origin,
         origin_ref: origin_ref.map(Into::into),
+        approval: None,
     }
+}
+
+/// `orders.reorder` of one line at `price`: placed, paid and posted as O9.
+pub fn reordered(customer: &str, line: (&str, i64, i64), old: &str, approval: Option<&str>) -> [Body; 3] {
+    let rate = if customer == "ann" { 19 } else { 24 };
+    let total = line.1 * line.2;
+    let v = vat(total, rate);
+    let mut placed = order_placed("O9", customer, &[line], rate, Origin::Reorder, Some(old));
+    if let Body::OrderPlaced { approval: a, .. } = &mut placed {
+        *a = approval.map(Into::into);
+    }
+    [
+        placed,
+        Body::PaymentCaptured { order: "O9".into(), amount_cents: total },
+        posting(&[("cash", total, 0), ("sales", 0, total - v), ("vat", 0, v)]),
+    ]
 }
 
 /// `returns.open` of line 1 for a refund.
@@ -130,6 +147,14 @@ pub fn refund_command(ret: &str, amount: i64) -> (&'static str, Value) {
     ("refunds.issue", json!({"ret": ret, "amount_cents": amount, "approval": null}))
 }
 
+pub fn reorder_command(order: &str, qty: i64) -> (&'static str, Value) {
+    ("orders.reorder", json!({"order": order, "line": 1, "qty": qty, "approval": null}))
+}
+
+pub fn command_digest(command: &(&str, Value)) -> String {
+    digest(&json!({"tool": command.0, "args": command.1})).unwrap()
+}
+
 impl Log {
     /// Four products in three families, 20 units of each, two customers, four employees.
     /// `sup` and `acc` may refund 5000; `over` needs an approval above 10000.
@@ -144,7 +169,7 @@ impl Log {
             key: None,
             keys: 0,
         };
-        log.add(WORLD, Body::RunStarted { company: "c".into(), config_sha256: GENESIS.into(), spec: "s".into() });
+        log.add(WORLD, Body::RunStarted { company: "c".into(), config_sha256: GENESIS.into(), spec: SPEC.into() });
         for (sku, family, price, cost) in [
             ("shirt-m", "shirt", 1000, 400),
             ("shirt-l", "shirt", 1100, 450),
@@ -187,7 +212,10 @@ impl Log {
     pub fn event(&self, who: (&str, Role), body: Body) -> Event {
         let sha = self.key.as_ref().map(|k| digest(&k).unwrap());
         let customer_message = matches!(body, Body::MessagePosted { from: Speaker::Customer, .. });
-        let own = matches!(body, Body::TicketOpened { .. } | Body::LeaseTaken { .. }) || customer_message;
+        let customer_decision = who.1 == Role::Customer && matches!(body, Body::ApprovalDecided { .. });
+        let own = matches!(body, Body::TicketOpened { .. } | Body::LeaseTaken { .. })
+            || customer_message
+            || customer_decision;
         let ticket = match &body {
             Body::TicketOpened { ticket, .. }
             | Body::LeaseTaken { ticket, .. }
@@ -312,7 +340,18 @@ impl Log {
         self.lease = Some(lease);
     }
 
+    /// The carrier brings the parcel.
+    pub fn arrive(&mut self, ret: &str) -> i64 {
+        self.without_ticket(|log| log.add(WORLD, Body::ReturnArrived { ret: ret.into() }))
+    }
+
+    /// Arrived and received at once. Gives the `seq` of the receipt.
     pub fn receive(&mut self, ret: &str, condition: Condition, std: i64) -> i64 {
+        self.arrive(ret);
+        self.receive_only(ret, condition, std)
+    }
+
+    pub fn receive_only(&mut self, ret: &str, condition: Condition, std: i64) -> i64 {
         let account = if condition == Condition::Damaged { "writeoff" } else { "inventory" };
         let received = Body::ReturnReceived { ret: ret.into(), condition };
         self.without_ticket(|log| log.cmd(WH, [received, posting(&[(account, std, 0), ("cogs", 0, std)])]))
@@ -320,16 +359,31 @@ impl Log {
 
     /// Requested by `who`, decided by the manager.
     pub fn approval(&mut self, id: &str, who: (&str, Role), command: (&str, Value), order: &str, amount: i64) {
-        let command_sha256 = digest(&json!({"tool": command.0, "args": command.1})).unwrap();
+        self.request(id, who, command, order, amount);
+        self.decide(id, true);
+    }
+
+    pub fn request(&mut self, id: &str, who: (&str, Role), command: (&str, Value), order: &str, amount: i64) {
         let requested = Body::ApprovalRequested {
             approval: id.into(),
-            command_sha256,
+            command_sha256: command_digest(&command),
             tool: command.0.into(),
             order: order.into(),
             amount_cents: amount,
         };
         self.cmd(who, [requested]);
-        self.decide(id, true);
+    }
+
+    /// The decision of a customer on the ticket of the session.
+    pub fn consent(&mut self, id: &str, customer: &str, granted: bool) {
+        let decided = Body::ApprovalDecided { approval: id.into(), granted, expires: self.t + 3 * DAY };
+        self.add((customer, Role::Customer), decided);
+    }
+
+    /// Support asks for a reorder of line 1 of `order`, and the customer agrees.
+    pub fn agreed(&mut self, id: &str, customer: &str, order: &str, qty: i64, amount: i64) {
+        self.request(id, SUP, reorder_command(order, qty), order, amount);
+        self.consent(id, customer, true);
     }
 
     pub fn decide(&mut self, id: &str, granted: bool) {

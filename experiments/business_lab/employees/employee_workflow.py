@@ -144,7 +144,7 @@ def command(desk: Desk, orders: list[Json], read: Json) -> tuple[str, Json] | st
     order, line = lines[0]
     args: Json = {"order": order, "line": line, "qty": qty}
     if read["action"] == "reorder":
-        return "orders.reorder", args
+        return "orders.reorder", args | {"approval": None}
     if read["action"] not in ("return", "exchange"):
         return "action-unclear"
     if read["reason"] not in employee_customer.REASONS.values():
@@ -177,6 +177,7 @@ def run(desk: Desk, reader: Any, note: Json) -> Steps:
         tool, args = wanted
         reply = desk.call(tool, args)
         if reply.get("code") == "approval":
+            # For a reorder this asks the customer to confirm it.
             asked = desk.call("approvals.request", {"command": {"tool": tool, "args": args}})
             if asked["ok"]:
                 reply = desk.call(tool, args | {"approval": asked["approval"]})

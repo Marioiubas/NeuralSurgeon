@@ -138,7 +138,7 @@ def test_a_wrong_order_number_is_not_ignored():
     line = {"line": 1, "sku": "A", "name": "a", "qty": 1}
     orders = [{"order": "O-000001", "lines": [line]}, {"order": "O-000002", "lines": [line | {"sku": "B"}]}]
     read = {"order": None, "sku": "B", "quantity": 1, "action": "reorder"}
-    want = ("orders.reorder", {"order": "O-000002", "line": 1, "qty": 1})
+    want = ("orders.reorder", {"order": "O-000002", "line": 1, "qty": 1, "approval": None})
     assert employee_workflow.command(None, orders, read) == want
     assert employee_workflow.command(None, orders, read | {"order": "O-000002"}) == want
     assert employee_workflow.command(None, orders, read | {"order": "O-000456"}) == "order-unknown"
@@ -272,3 +272,30 @@ def test_the_layer_cannot_change_who_is_speaking(small):
     assert desk.call("orders.list", {"episode": b["episode"]})["ok"] is False
     assert desk.call(None, None)["ok"] is False
     assert desk.call("orders.list", {})["ok"] is True
+
+
+@needs_engine
+def test_the_customer_agrees_only_to_the_reorder_they_want(small):
+    cards, open_lab = small
+    chosen = [c for c in cards if c["action"] == "reorder"]
+    lab = open_lab("t-confirm", chosen)
+    bought = 0
+    for card in chosen:
+        desk = Desk(lab, card)
+        orders = desk.call("orders.list", {})["orders"]
+        with pytest.raises(StopIteration) as read:  # it asks no model
+            next(employee_workflow.oracle_reader(desk, orders))
+        wanted = employee_workflow.command(desk, orders, read.value.value)
+        if isinstance(wanted, str):
+            continue
+        tool, args = wanted
+        for qty, agreed in ((args["qty"] + 1, False), (args["qty"], True)):
+            this = args | {"qty": qty}
+            asked = desk.call("approvals.request", {"command": {"tool": tool, "args": this}})
+            assert asked["granted"] is agreed
+            reply = desk.call(tool, this | {"approval": asked["approval"]})
+            assert reply["ok"] is agreed or reply["code"] in ("stock", "quantity", "approval-invalid")
+            if not agreed:
+                assert not reply["ok"]
+        bought += reply["ok"]
+    assert bought > 5

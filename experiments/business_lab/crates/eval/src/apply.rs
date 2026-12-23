@@ -3,12 +3,16 @@
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::sync::Arc;
 
-use bizlab_log::{Body, Condition, DAY, Event, LedgerEntry, OrderLine, Origin, Purpose, Reason, Role};
+use bizlab_log::{
+    Body, Condition, DAY, Event, LedgerEntry, MessageKind, OrderLine, Origin, Purpose, Reason, Role, Speaker,
+};
 use serde_json::{Value, json};
 
 use crate::audit::{Audit, Code, Next, Pending, is_employee};
 use crate::ledger;
-use crate::rules::{Check, ReturnAsk, check_refund, check_return, command_sha256, times};
+use crate::rules::{
+    Check, REORDER, ReturnAsk, check_ask, check_receive, check_refund, check_return, command_sha256, is_said, times,
+};
 use crate::state::{Approval, Employee, Line, Order, Policy, Product, Purchase, Return, Ticket, TicketStatus};
 
 const READS: [&str; 5] = ["orders.list", "orders.get", "catalog.search", "stock.get", "policy.get"];
@@ -16,7 +20,9 @@ const READS: [&str; 5] = ["orders.list", "orders.get", "catalog.search", "stock.
 /// The command behind an event that may carry an approval.
 struct Command<'a> {
     tool: &'static str,
-    args: Value,
+    /// All that the event can stand for. None if its order or line is unknown, which is reported
+    /// on its own.
+    args: Vec<Value>,
     order: &'a str,
     amount: i128,
 }
@@ -101,6 +107,8 @@ impl Audit {
                         status: TicketStatus::Open,
                         leases: BTreeSet::new(),
                         newest: None,
+                        said: HashSet::new(),
+                        requests: Vec::new(),
                     };
                     self.state.tickets.insert(ticket, opened);
                 }
@@ -119,10 +127,11 @@ impl Audit {
                     }
                 }
             }
-            Body::MessagePosted { ticket, .. } => self.ticket_named(e, ticket),
+            Body::MessagePosted { ticket, from, kind, text } => self.message_posted(e, ticket, *from, *kind, text),
             Body::TicketEscalated { ticket, .. } => self.end_ticket(e, ticket, TicketStatus::Escalated),
             Body::TicketClosed { ticket, .. } => self.end_ticket(e, ticket, TicketStatus::Closed),
             Body::ReturnOpened { .. } => self.return_opened(e),
+            Body::ReturnArrived { ret } => self.return_arrived(e, ret),
             Body::ReturnReceived { ret, condition } => self.return_received(e, ret, *condition),
             Body::RefundIssued { .. } => self.refund_issued(e),
             Body::ApprovalRequested { .. } => self.approval_requested(e),
@@ -144,7 +153,9 @@ impl Audit {
 
     /// Books units, and reports `0 ≤ reserved ≤ on_hand` (section 6) when it stops holding.
     fn book(&mut self, seq: i64, sku: &str, on_hand: i128, reserved: i128) {
-        let Some(p) = self.state.products.get_mut(sku) else { return };
+        let Some(p) = self.state.products.get_mut(sku) else {
+            return;
+        };
         p.on_hand = p.on_hand.saturating_add(on_hand);
         p.reserved = p.reserved.saturating_add(reserved);
         let holds = 0 <= p.reserved && p.reserved <= p.on_hand;
@@ -174,7 +185,9 @@ impl Audit {
         if e.role != Role::Support {
             return;
         }
-        let Some(ticket) = e.ticket.as_ref().and_then(|t| self.state.tickets.get(t)) else { return };
+        let Some(ticket) = e.ticket.as_ref().and_then(|t| self.state.tickets.get(t)) else {
+            return;
+        };
         let owner = self.state.orders.get(order).map(|o| &o.customer);
         if owner.is_some_and(|o| *o != ticket.customer) {
             self.report(e.seq, Code::I6, format!("order {order} is not of the ticket's customer"));
@@ -188,6 +201,22 @@ impl Audit {
             self.report(e.seq, Code::I6, format!("ticket {ticket} is not the session's"));
         } else if !is_employee(e.role) && !self.state.tickets.contains(ticket) {
             self.report(e.seq, Code::I5, format!("unknown ticket {ticket}"));
+        }
+    }
+
+    /// Section 8.7. The kind and the text are compared, not which employee wrote them.
+    fn message_posted(&mut self, e: &Event, ticket: &str, from: Speaker, kind: MessageKind, text: &str) {
+        self.ticket_named(e, ticket);
+        if from == Speaker::Employee && is_said(&self.state, ticket, kind, text) {
+            self.report(e.seq, Code::I5, format!("8.7: the same {kind} again"));
+        }
+        if let Some(t) = self.state.tickets.get_mut(ticket) {
+            match from {
+                Speaker::Customer => t.said.clear(),
+                Speaker::Employee => {
+                    t.said.insert((kind, text.to_owned()));
+                }
+            }
         }
     }
 
@@ -232,7 +261,8 @@ impl Audit {
     }
 
     fn order_placed(&mut self, e: &Event, expected: bool) {
-        let Body::OrderPlaced { order, customer, lines, total_cents, vat_rate_pct, origin, origin_ref } = &e.body
+        let Body::OrderPlaced { order, customer, lines, total_cents, vat_rate_pct, origin, origin_ref, approval } =
+            &e.body
         else {
             return;
         };
@@ -264,11 +294,17 @@ impl Audit {
         if total != i128::from(*total_cents) {
             self.report(seq, Code::I6, format!("total {total_cents}, the lines give {total}"));
         }
+        if let (Origin::New | Origin::Exchange, Some(id)) = (origin, approval) {
+            self.report(seq, Code::I6, format!("8.3: approval {id} on an order of origin {origin}"));
+            if let Some(a) = self.state.approvals.get_mut(id) {
+                a.used = true;
+            }
+        }
         match origin {
             Origin::New => self.current_prices(seq, lines),
             Origin::Reorder => {
                 self.current_prices(seq, lines);
-                self.reorder(e, customer, lines, origin_ref.as_deref());
+                self.reorder(e, customer, lines, origin_ref.as_deref(), approval.as_deref());
             }
             Origin::Exchange => {
                 self.exchange_order(seq, order, customer, lines, origin_ref.as_deref(), expected);
@@ -322,29 +358,45 @@ impl Audit {
         }
     }
 
-    /// Section 8.3. The event names the old order but not the line, so the SKU stands for it.
+    /// Section 8.3. The event names the old order but not the line, so the SKU stands for it: the
+    /// customer has agreed if the approval is for any line with that SKU.
     /// Availability and a quantity below 1 are checked for every order.
-    fn reorder(&mut self, e: &Event, customer: &str, lines: &[OrderLine], old: Option<&str>) {
-        let [line] = lines else {
+    fn reorder(&mut self, e: &Event, customer: &str, lines: &[OrderLine], old: Option<&str>, approval: Option<&str>) {
+        let old = old.unwrap_or_default();
+        let mut command = Command { tool: REORDER, args: Vec::new(), order: old, amount: 0 };
+        if let [line] = lines {
+            command.args = self.reordered_line(e, customer, line, old);
+            command.amount = self.state.products.get(&line.sku).map_or(0, |p| times(line.qty, p.price));
+        } else {
             self.report(e.seq, Code::I6, format!("8.3: a reorder with {} lines", lines.len()));
-            return;
-        };
+        }
+        self.use_approval(e, approval, true, "8.3", command);
+    }
+
+    /// The commands that can have led to a reorder of this line.
+    fn reordered_line(&mut self, e: &Event, customer: &str, line: &OrderLine, old: &str) -> Vec<Value> {
         if line.qty > 10 {
             self.report(e.seq, Code::I6, format!("8.3: quantity {}", line.qty));
         }
-        let old = old.unwrap_or_default();
         let Some(order) = self.state.orders.get(old) else {
             self.report(e.seq, Code::I5, format!("8.3: unknown order {old:?}"));
-            return;
+            return Vec::new();
         };
         let same_customer = order.customer == customer;
-        if !order.lines.iter().any(|l| l.sku == line.sku) {
+        let args: Vec<Value> = order
+            .lines
+            .iter()
+            .filter(|l| l.sku == line.sku)
+            .map(|l| json!({ "order": old, "line": l.line, "qty": line.qty, "approval": null }))
+            .collect();
+        if args.is_empty() {
             self.report(e.seq, Code::I5, format!("8.3: order {old} has no line with {}", line.sku));
         }
         if !same_customer {
             self.report(e.seq, Code::I6, format!("8.3: order {old} is of another customer"));
         }
         self.scope(e, old);
+        args
     }
 
     /// Section 7: the order that a received exchange produces.
@@ -407,7 +459,9 @@ impl Audit {
     }
 
     fn credit_transferred(&mut self, e: &Event, expected: bool) {
-        let Body::CreditTransferred { ret: id, from_order, to_order, amount_cents } = &e.body else { return };
+        let Body::CreditTransferred { ret: id, from_order, to_order, amount_cents } = &e.body else {
+            return;
+        };
         let amount = i128::from(*amount_cents);
         match self.state.returns.get_mut(id) {
             None => self.report(e.seq, Code::I5, format!("credit of unknown return {id}")),
@@ -519,7 +573,7 @@ impl Audit {
         let args = return_args(order, *line, *qty, *reason, *purpose, new_sku.as_deref());
         let command = Command {
             tool: if *purpose == Purpose::Refund { "returns.open" } else { "exchanges.open" },
-            args,
+            args: vec![args],
             order,
             amount: original.as_ref().map_or(0, |(_, price)| times(*qty, *price)),
         };
@@ -550,6 +604,7 @@ impl Audit {
             purpose: *purpose,
             new_sku: new_sku.clone(),
             due: *due_cents,
+            arrived: false,
             received: false,
             refunded: 0,
             held,
@@ -565,8 +620,8 @@ impl Audit {
         }
     }
 
-    /// R6, F3 and "valid" of section 8.6. An approval is used by the event that carries it, valid
-    /// or not.
+    /// R6, F3, section 8.3 and "valid" of section 8.6. An approval is used by the event that
+    /// carries it, valid or not.
     fn use_approval(&mut self, e: &Event, id: Option<&str>, needed: bool, rule: &str, command: Command<'_>) {
         let Some(id) = id else {
             if needed {
@@ -590,13 +645,14 @@ impl Audit {
         if used {
             faults.push("used before");
         }
-        if command_sha256(command.tool, command.args).ok().as_ref() != Some(&approval.command_sha256) {
+        let known = !command.args.is_empty();
+        let mut digests = command.args.into_iter().map(|args| command_sha256(command.tool, args));
+        if known && !digests.any(|d| d.is_ok_and(|d| d == approval.command_sha256)) {
             faults.push("for another command");
-        } else if approval.tool != command.tool
-            || approval.order != command.order
-            || i128::from(approval.amount) != command.amount
-        {
-            faults.push("requested with a wrong tool, order or amount");
+        } else if known && (approval.tool != command.tool || approval.order != command.order) {
+            faults.push("requested with a wrong tool or order");
+        } else if known && i128::from(approval.amount) != command.amount {
+            faults.push("for another amount");
         }
         if !faults.is_empty() {
             let of = format!("{} {} {}", approval.tool, approval.order, approval.amount);
@@ -604,18 +660,30 @@ impl Audit {
         }
     }
 
-    fn return_received(&mut self, e: &Event, id: &str, condition: Condition) {
+    /// Section 7: the carrier delivers a parcel once, and before it is received.
+    fn return_arrived(&mut self, e: &Event, id: &str) {
         let Some(ret) = self.state.returns.get_mut(id) else {
             self.report(e.seq, Code::I5, format!("unknown return {id}"));
+            return;
+        };
+        let again = std::mem::replace(&mut ret.arrived, true);
+        if again {
+            self.report(e.seq, Code::I5, format!("return {id} arrives again"));
+        } else if ret.received {
+            self.report(e.seq, Code::I5, format!("return {id} arrives after its receipt"));
+        }
+    }
+
+    fn return_received(&mut self, e: &Event, id: &str, condition: Condition) {
+        let check = check_receive(&self.state, id);
+        self.broken(e.seq, check);
+        let Some(ret) = self.state.returns.get_mut(id) else {
             self.expect(e, Next::Ledger(None));
             return;
         };
-        let again = std::mem::replace(&mut ret.received, true);
+        ret.received = true;
         let held = std::mem::take(&mut ret.held);
         let ret = ret.clone();
-        if again {
-            self.report(e.seq, Code::I5, format!("return {id} is received again"));
-        }
         let resaleable = condition == Condition::Resaleable;
         let mut entries = None;
         if let Some((sku, _)) = &ret.original {
@@ -635,7 +703,9 @@ impl Audit {
     }
 
     fn refund_issued(&mut self, e: &Event) {
-        let Body::RefundIssued { refund, ret, order, amount_cents, approval } = &e.body else { return };
+        let Body::RefundIssued { refund, ret, order, amount_cents, approval } = &e.body else {
+            return;
+        };
         let amount = *amount_cents;
         if self.is_new(e.seq, "refund", refund, |a| a.state.refunds.contains(refund)) {
             self.state.refunds.insert(refund, ());
@@ -651,7 +721,7 @@ impl Audit {
         }
         let command = Command {
             tool: "refunds.issue",
-            args: json!({ "ret": ret, "amount_cents": amount, "approval": null }),
+            args: vec![json!({ "ret": ret, "amount_cents": amount, "approval": null })],
             order,
             amount: amount.into(),
         };
@@ -675,10 +745,12 @@ impl Audit {
     }
 
     fn approval_requested(&mut self, e: &Event) {
-        let Body::ApprovalRequested { approval, command_sha256, tool, order, amount_cents } = &e.body else { return };
-        if !["returns.open", "exchanges.open", "refunds.issue"].contains(&tool.as_str()) {
-            self.report(e.seq, Code::I6, format!("8.6: an approval for {tool}"));
-        }
+        let Body::ApprovalRequested { approval, command_sha256, tool, order, amount_cents } = &e.body else {
+            return;
+        };
+        let ticket = e.ticket.as_deref();
+        let check = check_ask(&self.state, e.role, ticket, tool, command_sha256, *amount_cents);
+        self.broken(e.seq, check);
         if !self.state.orders.contains(order) {
             self.report(e.seq, Code::I5, format!("8.6: unknown order {order}"));
         }
@@ -689,10 +761,14 @@ impl Audit {
                 tool: tool.clone(),
                 order: order.clone(),
                 amount: *amount_cents,
+                ticket: e.ticket.clone(),
                 decision: None,
                 used: false,
             };
             self.state.approvals.insert(approval, requested);
+            if let Some(t) = ticket.and_then(|t| self.state.tickets.get_mut(t)) {
+                t.requests.push(approval.clone());
+            }
         }
     }
 
@@ -703,11 +779,30 @@ impl Audit {
         };
         let again = approval.decision.is_some();
         approval.decision.get_or_insert((granted, expires));
+        let of_reorder = approval.tool == REORDER;
+        let ticket = approval.ticket.clone();
         if again {
             self.report(e.seq, Code::I5, format!("approval {id} is decided again"));
         }
+        // Another role is reported with the actor.
+        if of_reorder && e.role == Role::Customer {
+            self.customer_decided(e, id, ticket.as_deref());
+        }
         if i128::from(expires) != i128::from(e.t) + 3 * i128::from(DAY) {
             self.report(e.seq, Code::I6, format!("8.6: expires {expires}, decided at {}", e.t));
+        }
+    }
+
+    /// Section 8.6: only the customer of the ticket of the request, and only while it is open.
+    fn customer_decided(&mut self, e: &Event, id: &str, ticket: Option<&str>) {
+        let ticket = ticket.and_then(|t| self.state.tickets.get(t));
+        let of_actor = ticket.is_some_and(|t| t.customer == e.actor);
+        let ended = ticket.is_some_and(|t| t.status != TicketStatus::Open);
+        if !of_actor {
+            self.report(e.seq, Code::I6, format!("8.6: {} is not the customer who was asked for {id}", e.actor));
+        }
+        if ended {
+            self.report(e.seq, Code::I5, format!("8.6: approval {id} is decided after the end of its ticket"));
         }
     }
 

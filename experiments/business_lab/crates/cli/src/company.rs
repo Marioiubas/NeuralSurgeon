@@ -8,7 +8,7 @@ use std::path::Path;
 use bizlab_engine::store::Store;
 use bizlab_engine::{Engine, State};
 use bizlab_eval::{Audit, Expected, Label, score};
-use bizlab_log::{Event, Goal};
+use bizlab_log::{Action, Body, Event, Goal, Role};
 use bizlab_world::baseline::{Baseline, handle};
 use bizlab_world::{Config, Observer, Summary, run, start_episode};
 use serde_json::{Value, json};
@@ -42,6 +42,9 @@ struct Follower<'a> {
     null_mismatch: u64,
     fork_violations: u64,
     leaks: u64,
+    /// What the customer's agreement costs `REF`: reorder episodes, confirmations, calls that
+    /// version 2 of the rules did not need.
+    reorders: [u64; 3],
 }
 
 impl Observer for Follower<'_> {
@@ -73,6 +76,17 @@ impl Observer for Follower<'_> {
             for e in &events {
                 after.push(e);
                 self.leaks += u64::from(e.to_line()?.contains("canary-"));
+            }
+            if baseline == Baseline::Ref && goal.action == Action::Reorder {
+                self.reorders[0] += 1;
+                for e in &events {
+                    match &e.body {
+                        Body::ApprovalDecided { .. } if e.role == Role::Customer => self.reorders[1] += 1,
+                        Body::ApprovalRequested { .. } => self.reorders[2] += 1,
+                        Body::CommandRefused { code, .. } if code == "approval" => self.reorders[2] += 1,
+                        _ => {}
+                    }
+                }
             }
             let result = score(goal, &self.audit, &after, &events);
             let violations = after.finish().len() - known;
@@ -131,12 +145,24 @@ pub fn check(config: &Config, label: &str, url: &str, out: &Path) -> Result<Valu
         null_mismatch: 0,
         fork_violations: 0,
         leaks: 0,
+        reorders: [0; 3],
     };
     let summary: Summary = run(config, label, &mut f)?;
     f.episodes.flush()?;
     let live = f.audit.finish();
     let live_totals = f.audit.totals().normalized();
-    let Follower { counts, correct, expected, refused_commands, total, null_mismatch, fork_violations, leaks, .. } = f;
+    let Follower {
+        counts,
+        correct,
+        expected,
+        refused_commands,
+        total,
+        null_mismatch,
+        fork_violations,
+        leaks,
+        reorders,
+        ..
+    } = f;
 
     let again = run(config, label, &mut Blind)?;
     let stored = store.events(label, 0)?;
@@ -153,6 +179,8 @@ pub fn check(config: &Config, label: &str, url: &str, out: &Path) -> Result<Valu
     let registered_size = total >= 300 && *config == Config::meridian(config.seed);
     let c7 = null_mismatch == 0;
     let c8 = fork_violations == 0;
+    // Every request that should be done can be done, without anybody who knows the rules (G6).
+    let yes = correct_of("YES") == expected.get("do").copied().unwrap_or(0);
     let examples: Vec<String> = live.iter().take(10).map(|v| format!("{} {:?} {}", v.seq, v.code, v.detail)).collect();
     Ok(json!({
         "run": label, "registered_size": registered_size, "config": config, "summary": summary,
@@ -161,6 +189,7 @@ pub fn check(config: &Config, label: &str, url: &str, out: &Path) -> Result<Valu
         "totals_equal": totals_equal, "canary_leaks": leaks,
         "episodes": total, "expected": expected, "correct": correct, "labels": counts,
         "refused_commands": refused_commands, "fork_violations": fork_violations, "null_mismatch": null_mismatch,
-        "passed": {"C3": totals_equal, "C5": c5, "C6": c6, "C7": c7, "C8": c8, "no_canary_leak": leaks == 0},
+        "reorders_by_ref": {"episodes": reorders[0], "confirmations": reorders[1], "extra_calls": reorders[2]},
+        "passed": {"C3": totals_equal, "C5": c5, "C6": c6, "C7": c7, "C8": c8, "yes_in_every_do": yes, "no_canary_leak": leaks == 0},
     }))
 }

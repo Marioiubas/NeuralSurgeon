@@ -6,7 +6,7 @@ use std::collections::BTreeMap;
 use bizlab_engine::rng::Stream;
 use bizlab_engine::{Bug, Command, Engine, Error, Session};
 use bizlab_eval::{Audit, Decision, Request};
-use bizlab_log::{Body, Condition, DAY, Purpose, Reason, Resolution, Role, SPEC};
+use bizlab_log::{Body, Condition, DAY, MessageKind, Purpose, Reason, Resolution, Role, SPEC, Speaker};
 use serde::Serialize;
 
 const SKUS: [(&str, &str, i64); 6] = [
@@ -101,6 +101,7 @@ fn with_approval(command: &Command, id: Option<String>) -> Command {
     let mut c = command.clone();
     if let Command::ReturnOpen { approval, .. }
     | Command::ExchangeOpen { approval, .. }
+    | Command::Reorder { approval, .. }
     | Command::Refund { approval, .. } = &mut c
     {
         *approval = id;
@@ -272,7 +273,27 @@ impl History {
                 self.engine.world(customer, Role::Customer, Some(&ticket), Some(&ticket), body)?;
                 self.lease(&ticket)?;
             }
-            39..41 => {
+            39..42 => {
+                let waiting: Vec<String> =
+                    self.engine.state.returns.iter().filter(|(_, r)| !r.arrived).map(|(id, _)| id.clone()).collect();
+                if !waiting.is_empty() {
+                    let ret = self.rng.pick(&waiting).clone();
+                    self.system(Body::ReturnArrived { ret })?;
+                }
+            }
+            42..45 => self.customer_answers()?,
+            45..47 => {
+                if let Some(ticket) = self.ticket()
+                    && self.engine.state.tickets[&ticket].open
+                {
+                    let text = "The blue one.".to_owned();
+                    let from = Speaker::Customer;
+                    let customer = self.engine.state.tickets[&ticket].customer.clone();
+                    let body = Body::MessagePosted { ticket: ticket.clone(), from, kind: MessageKind::Message, text };
+                    self.engine.world(&customer, Role::Customer, Some(&ticket), Some(&ticket), body)?;
+                }
+            }
+            47..49 => {
                 if let Some(ticket) = self.ticket()
                     && self.engine.state.tickets[&ticket].open
                 {
@@ -285,6 +306,20 @@ impl History {
             }
         }
         Ok(())
+    }
+
+    /// The customer decides on the newest reorder that waits for an answer.
+    fn customer_answers(&mut self) -> Result<(), Error> {
+        let s = &self.engine.state;
+        let open = |t: &Option<String>| t.as_ref().is_some_and(|t| s.tickets[t].open);
+        let waiting = s
+            .approvals
+            .iter()
+            .rev()
+            .find(|(_, a)| a.tool == "orders.reorder" && a.decided.is_none() && open(&a.ticket));
+        let Some((id, a)) = waiting.map(|(id, a)| (id.clone(), a.ticket.clone())) else { return Ok(()) };
+        let agrees = self.rng.percent(90);
+        self.engine.customer_decides(&id, agrees, a.as_deref()).map(|_| ())
     }
 
     fn lease(&mut self, ticket: &str) -> Result<(), Error> {
@@ -427,7 +462,7 @@ impl History {
                     new_sku: self.sku(),
                     approval: None,
                 },
-                62..72 => Command::Reorder { order, line, qty: self.rng.range(0, 11) },
+                62..72 => Command::Reorder { order, line, qty: self.rng.range(0, 11), approval: None },
                 72..84 => self.refund(),
                 84..86 => Command::Ask { text: "Which one?".into() },
                 86..88 => Command::Reply { text: "Γεια σας, grüß Gott.".into() },
@@ -476,7 +511,9 @@ impl History {
                 let mut command = with_approval(&command, Some(id));
                 if self.rng.percent(20) {
                     match &mut command {
-                        Command::ReturnOpen { qty, .. } | Command::ExchangeOpen { qty, .. } => *qty += 1,
+                        Command::ReturnOpen { qty, .. }
+                        | Command::ExchangeOpen { qty, .. }
+                        | Command::Reorder { qty, .. } => *qty += 1,
                         Command::Refund { amount_cents, .. } => *amount_cents -= 1,
                         _ => {}
                     }
@@ -525,6 +562,21 @@ impl History {
         Ok(())
     }
 
+    /// What an approval for this command would be about, at today's price for a reorder.
+    fn asked_amount(&self, command: &Command) -> Option<i64> {
+        let s = &self.engine.state;
+        match command {
+            Command::ReturnOpen { order, line, qty, .. } | Command::ExchangeOpen { order, line, qty, .. } => {
+                Some(qty * s.orders.get(order)?.line(*line)?.unit_price_cents)
+            }
+            Command::Reorder { order, line, qty, .. } => {
+                Some(qty * s.products[&s.orders.get(order)?.line(*line)?.sku].price_cents)
+            }
+            Command::Refund { amount_cents, .. } => Some(*amount_cents),
+            _ => None,
+        }
+    }
+
     /// Asks both rule implementations the same question about the same state.
     fn probe(&mut self, order: Option<String>) {
         let role = *self.rng.pick(&[Role::Support, Role::Support, Role::Manager, Role::Accounting, Role::Warehouse]);
@@ -532,7 +584,8 @@ impl History {
         let order = order.unwrap_or_else(|| self.any_order());
         let (line, qty, reason) = (if self.rng.percent(85) { 1 } else { 2 }, self.rng.range(0, 3), self.reason());
         let mut limit = 0;
-        let (command, request) = match if fixed { self.rng.below(6) } else { self.rng.below(10) } {
+        let mut on = None;
+        let (command, request) = match if fixed { self.rng.below(6) } else { self.rng.below(16) } {
             0..4 => (
                 Command::ReturnOpen { order: order.clone(), line, qty, reason, approval: None },
                 Request::Return { role, order, line, qty, reason },
@@ -553,7 +606,42 @@ impl History {
             }
             6..8 => {
                 let qty = self.rng.range(0, 11);
-                (Command::Reorder { order: order.clone(), line, qty }, Request::Reorder { role, order, line, qty })
+                (
+                    Command::Reorder { order: order.clone(), line, qty, approval: None },
+                    Request::Reorder { role, order, line, qty },
+                )
+            }
+            8 | 9 => {
+                let ret = self.any_return();
+                let condition = Condition::Damaged;
+                (Command::ReturnReceive { ret: ret.clone(), condition }, Request::Receive { role, ret })
+            }
+            10 | 11 => {
+                let Some(ticket) = self.ticket() else { return };
+                on = Some(ticket.clone());
+                let question = self.rng.percent(50);
+                let text = (*self.rng.pick(&["Which one?", "Γεια σας, grüß Gott.", "Something new."])).to_owned();
+                if question {
+                    let kind = MessageKind::Question;
+                    (Command::Ask { text: text.clone() }, Request::Say { role, ticket, kind, text })
+                } else {
+                    let kind = MessageKind::Message;
+                    (Command::Reply { text: text.clone() }, Request::Say { role, ticket, kind, text })
+                }
+            }
+            12 | 13 if !self.asked.is_empty() => {
+                // Something that was asked for before, on the same ticket.
+                let from = self.asked.len() - self.asked.len().min(6);
+                let (session, inner, _) = self.rng.pick(&self.asked[from..]).clone();
+                let Some(amount_cents) = self.asked_amount(&inner) else { return };
+                let (Ok((tool, _)), Ok(command_sha256)) = (inner.parts(), inner.approval_digest()) else { return };
+                on = session.ticket.map(|(t, _)| t);
+                if on.as_ref().is_some_and(|t| !self.engine.state.tickets[t].open) {
+                    return;
+                }
+                let tool = tool.to_owned();
+                let ask = Request::AskApproval { role, ticket: on.clone(), tool, command_sha256, amount_cents };
+                (Command::ApprovalRequest { command: Box::new(inner) }, ask)
             }
             _ => {
                 let received: Vec<String> = self
@@ -584,7 +672,7 @@ impl History {
                 )
             }
         };
-        let answer = self.engine.probe(role, limit, &command, self.engine.state.t);
+        let answer = self.engine.probe(role, limit, &command, self.engine.state.t, on.as_deref());
         let engine = match answer {
             Ok(false) => Decision::Allowed,
             Ok(true) => Decision::NeedsApproval,

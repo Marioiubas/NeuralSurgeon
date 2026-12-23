@@ -133,6 +133,16 @@ pub fn customer_says(engine: &mut Engine, goal: &Goal, text: String) -> Result<i
     engine.world(&goal.customer, Role::Customer, Some(&goal.ticket), Some(&goal.episode), body)
 }
 
+/// The customer agrees to pay for a reorder if it is exactly what the customer wants, and says no to
+/// everything else. True if the customer agreed.
+pub fn customer_decides(engine: &mut Engine, goal: &Goal, approval: &str) -> Result<bool, Error> {
+    let wanted = baseline::wanted(goal, None).filter(|_| goal.action == Action::Reorder);
+    let wanted = wanted.map(|c| c.approval_digest()).transpose().map_err(Error::Invalid)?;
+    let agrees = engine.state.approvals.get(approval).is_some_and(|a| Some(&a.command_sha256) == wanted.as_ref());
+    engine.customer_decides(approval, agrees, Some(&goal.episode))?;
+    Ok(agrees)
+}
+
 /// Gives the ticket to an employee.
 pub fn assign(engine: &mut Engine, goal: &Goal) -> Result<Session, Error> {
     let unknown = || Error::Fault(Fault(format!("{}: unknown ticket", goal.episode)));
@@ -264,6 +274,7 @@ impl World<'_> {
             Job::Receive(ret) => {
                 let mut rng = self.rng(&format!("receive/{ret}"));
                 let condition = if rng.percent(85) { Condition::Resaleable } else { Condition::Damaged };
+                self.system(Body::ReturnArrived { ret: ret.clone() })?;
                 self.command(rng.pick(&WAREHOUSE), &Command::ReturnReceive { ret: ret.clone(), condition })?;
                 let r = &self.engine.state.returns[&ret];
                 if r.purpose == Purpose::Exchange {
@@ -474,8 +485,8 @@ mod tests {
     #[test]
     fn golden_digests() {
         let (summary, _) = play(1);
-        assert_eq!(summary.head_sha256, "4eec546331a49ae4d2636ae4454a4cea103526b9699d7e821f862df0263131d9");
-        assert_eq!(summary.state_sha256, "e10c904df545f59dfdfe9b6b1639007d712b4ac9c0eb62f088dd9d554b119072");
+        assert_eq!(summary.head_sha256, "a67906e583c226551775970c2a8bc8ac0caa4579a3e8fc7e4fb799f0ca565774");
+        assert_eq!(summary.state_sha256, "51c9c3c312cbd34b467ff78cffa5fe36e4620df277feffbcc7f6175bff50b905");
     }
 
     #[test]

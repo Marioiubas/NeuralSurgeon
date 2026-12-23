@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Runs the checks of B4_REGISTRATION.md, sections 1 to 3, without a network.
+# Runs the checks of B4_REGISTRATION.md, sections 1 to 3, as changed by G3 to G7 of B4B_REGISTRATION.md,
+# without a network.
 # usage: run_b4.sh <new output directory> <seed> [quick]
 #        run_b4.sh scenarios <new output directory> <seed> [quick]     writes them, plays nothing
 set -euo pipefail
