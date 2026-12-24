@@ -39,7 +39,7 @@ def test_the_guard_drops_only_what_the_customer_never_wrote():
         read = {"order": named, "sku": "A"}
         after = employee_workflow.without_unwritten_number(read, said, note)
         assert after == (read if kept else {"order": None, "sku": "A"})
-        assert note == ({} if kept else {"dropped": named})
+        assert note == ({} if kept else {"dropped": str(named)})
         assert read["order"] == named
 
 
@@ -133,7 +133,7 @@ def test_batches_do_not_change_when_finished_ones_are_left_out():
     models.large, models.arm = False, "W-P"
     models.render = lambda p: p.messages[0]["content"]
     models.tokenizer = Letters()
-    models._generate = lambda texts, *a: ([[1]] * len(texts), 1.0)
+    models._generate = lambda texts, *a: ([[1]] * len(texts), 1.0, 2.0)
     prompts = [prompt(f"ep-{i}/0", "x" * (37 * i % 50)) for i in range(30)]
     whole = [[prompts[i].name for i in places] for places, _ in models.batches(prompts)]
     assert [len(b) for b in whole] == [8, 8, 8, 6]
@@ -275,7 +275,7 @@ def test_the_whole_analysis_on_the_small_company(tmp_path, monkeypatch):
                 yield from Reader(cards).batches(prompts)
                 return
             text = close if "4" in self.arm else "Hello."
-            usage = {"prompt_tokens": 1, "new_tokens": 1, "cut_off": False, "seconds": 0.5}
+            usage = {"prompt_tokens": 1, "new_tokens": 1, "cut_off": False, "seconds": 0.5, "cpu_seconds": 2.0}
             yield list(range(len(prompts))), [{"text": text} | usage for _ in prompts]
 
         def identity(self, parts, retrieval):
@@ -300,7 +300,7 @@ def test_the_whole_analysis_on_the_small_company(tmp_path, monkeypatch):
     assert arms["NULL"]["cents"]["permitted_not_carried_out"] > 0
     assert arms["T-4"]["by_expected"]["do"]["correct"] == 0 < arms["T-4"]["correct"]
     assert arms["T-P"]["correct"] == 0
-    assert arms["T-P"]["times"]["seconds_per_correct_ticket"] is None
+    assert arms["T-P"]["times"]["cpu_status"] == "no correct ticket"
     assert compared["C1"]["distinguished"]
     assert compared["C1"]["only_second_right"] == summary["guard"]["W-P"]["made_wrong"]
     assert compared["C1"]["only_first_right"] == summary["guard"]["W-P"]["made_right"] > 10

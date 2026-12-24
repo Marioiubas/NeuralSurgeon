@@ -120,7 +120,7 @@ class Models:
                     break
                 batch.append(i)
             order = order[len(batch) :]
-            rows, seconds = self._generate([texts[i] for i in batch], *groups[head])
+            rows, seconds, cpu = self._generate([texts[i] for i in batch], *groups[head])
             out = []
             for i, row in zip(batch, rows, strict=True):
                 stop = row.index(tok.eos_token_id) if tok.eos_token_id in row else None
@@ -131,6 +131,7 @@ class Models:
                         "new_tokens": len(row) if stop is None else stop + 1,
                         "cut_off": stop is None,
                         "seconds": seconds / len(batch),
+                        "cpu_seconds": cpu / len(batch),
                     }
                 )
             yield batch, out
@@ -179,12 +180,14 @@ class Models:
         ones = torch.ones(len(texts), known.shape[1], dtype=enc.attention_mask.dtype)
         return ids, torch.cat([ones, enc.attention_mask], 1), {"cache": cache}
 
-    def _generate(self, texts: list[str], reader: str, max_new: int, start: str) -> tuple[list[list[int]], float]:
+    def _generate(
+        self, texts: list[str], reader: str, max_new: int, start: str
+    ) -> tuple[list[list[int]], float, float]:
         import torch
 
         tok, model = self.tokenizer, self.models[reader]
         model.generation_config = self.settings[reader]
-        began = time.perf_counter()
+        began, cpu = time.perf_counter(), time.process_time()
         with torch.inference_mode():
             ids, mask, extra = self._inputs(model, texts, start)
             out = model.generate(
@@ -196,10 +199,11 @@ class Models:
                 eos_token_id=tok.eos_token_id,
                 **extra,
             )
-        rows, seconds = out[:, ids.shape[1] :].tolist(), time.perf_counter() - began
+        rows = out[:, ids.shape[1] :].tolist()
+        seconds, cpu = time.perf_counter() - began, time.process_time() - cpu
         del out, extra
         give_back()
-        return rows, seconds
+        return rows, seconds, cpu
 
     def identity(self, prompt: Json, retrieval: Json | None) -> Any:
         """Everything that decides what the arm does, by digest."""

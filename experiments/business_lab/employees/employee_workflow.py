@@ -170,7 +170,7 @@ def without_unwritten_number(read: Json, heard: list[str], note: Json) -> Json:
     named = read["order"]
     if named in (None, "") or (isinstance(named, str) and any(named in text for text in heard)):
         return read
-    note["dropped"] = named
+    note["dropped"] = str(named)
     return read | {"order": None}
 
 

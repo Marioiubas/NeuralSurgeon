@@ -21,7 +21,7 @@ import employee_export
 from employee_report import codeproof, describe, judged, planted, same_record
 from employee_run import LIMITATION, SCRIPTS
 from employee_study import ARMS, FREE, READERS, TWINS, as_lines
-from employee_tools import DAY, Json
+from employee_tools import DAY, TOOLS, Json
 
 COMPARISONS = {
     "C1": ("W-Pg", "W-P"),
@@ -154,9 +154,16 @@ def guard(plain: dict[str, Json], guarded: dict[str, Json]) -> Json:
 
 def times(rows: list[Json], file: Path) -> Json:
     out: Json = {"alone": None, "alone_status": "not measured"}
-    seconds = sum(t["seconds"] for r in rows for t in r["turns"])
+    turns = [t for r in rows for t in r["turns"]]
     right = sum(r["score"]["correct"] for r in rows)
-    out["seconds_per_correct_ticket"] = round(seconds / right, 1) if right else None
+    out["cpu_seconds_per_correct_ticket"] = None
+    if not all("cpu_seconds" in t for t in turns):
+        out["cpu_status"] = "not measured"
+    elif not right:
+        out["cpu_status"] = "no correct ticket"
+    else:
+        out["cpu_seconds_per_correct_ticket"] = round(sum(t["cpu_seconds"] for t in turns) / right, 1)
+        out["cpu_status"] = "ok"
     if file.exists():
         alone = sorted(json.loads(line)["seconds"] for line in file.read_text().splitlines())
         cut = quantiles(alone, n=20, method="inclusive")
@@ -267,6 +274,9 @@ def main() -> None:
             "accuracy": round(right / len(rows), 4),
             "wilson_95": wilson(right, len(rows)),
             "groups": grouped(rows),
+            "not_offered_tools": dict(
+                Counter(str(c["name"]) for r in rows for c in r["calls"] or [] if c["name"] not in TOOLS)
+            ),
             "cents": cents(runs[arm], runs["REF"]) if "REF" in runs else None,
             "confirmations": confirmations(rows),
             "codeproof": judged_by.get("arms", {}).get(arm),
