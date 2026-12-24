@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -245,6 +246,19 @@ def test_the_whole_analysis_on_the_small_company(played, tmp_path, monkeypatch):
     assert free["refused here"]["refused_without_trying"] == free["refused here"]["tickets"]
     assert s["arms"][N]["T-4"]["times"]["alone_status"] == "not measured"
     assert set(s["arms"][R]) == set(employee_study.SHOP_ARMS[R])
+
+
+@needs_engine
+def test_the_recount_from_the_logs_agrees(played, tmp_path, monkeypatch):
+    s = analysed(played, tmp_path, monkeypatch)
+    recount = LAB.parents[1] / "benchmarks" / "business_lab" / "bl3" / "recount" / "recount.py"
+    command = [sys.executable, str(recount), str(played), "1", str(tmp_path / "summary.json")]
+    out = json.loads(subprocess.run(command, check=True, capture_output=True, text=True).stdout)
+    assert len(out["same_as_summary"]) == 7
+    assert all(out["same_as_summary"].values())
+    assert not any(tickets for shop in out["differs_from_evaluator"].values() for tickets in shop.values())
+    free = s["free_agent_under_other_rules"]["refused here"]
+    assert out["free_agent_under_other_rules"]["meridian"] == [free["correct"], free["tickets"]]
 
 
 @needs_engine

@@ -61,6 +61,9 @@ pub fn rulings(config: &Config) -> Result<String, Failure> {
     let rules = config.shop.policies_as_in_meridian().to_vec();
     let mut r = Rulings { here: Audit::new(), meridian: Audit::new(), rules, lines: String::new() };
     run(config, "rulings", &mut r)?;
+    if let Some(found) = r.here.finish().first() {
+        return Err(Failure(format!("the evaluator objects to this company: {found}")));
+    }
     Ok(r.lines)
 }
 
