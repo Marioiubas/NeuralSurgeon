@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import ctypes
 import sys
 import time
 from collections.abc import Iterator
@@ -19,7 +20,7 @@ BATCH = 8  # as in the runs of the configuration of record
 SHARED_BATCH = 24
 BATCH_TOKENS = 80_000  # about 2.3 GB of cache
 JOINED_BATCH = 12  # the 4B needs about 32 KB for each token
-JOINED_TOKENS = 60_000
+JOINED_TOKENS = 40_000
 USER = "<|im_start|>user"
 Json = dict[str, Any]
 
@@ -46,6 +47,13 @@ def join(caches: list[Any], length: int) -> Any:
                 parts = [getattr(r, name) for r in rows]
                 setattr(layer, name, torch.cat([pad(p, (0, 0, length - p.shape[-2], 0)) for p in parts]))
     return out
+
+
+def give_back() -> None:
+    """Returns freed memory to the system. Otherwise it piles up until the 4B's weights no longer fit beside it."""
+    trim = getattr(ctypes.CDLL(None), "malloc_trim", None)
+    if trim:
+        trim(0)
 
 
 class Models:
@@ -160,7 +168,10 @@ class Models:
                 caches.append(copy.deepcopy(cache))
                 # All but the last token, which `generate` needs to begin with.
                 model(row[:, known.shape[1] : -1], cache=caches[-1], use_cache=True, logits_to_keep=1)
-            return ids, mask, {"cache": join(caches, longest - 1)}
+            joined = join(caches, longest - 1)
+            del caches
+            give_back()
+            return ids, mask, {"cache": joined}
         enc = tok([t[len(start) :] for t in texts], return_tensors="pt", padding=True)
         cache = copy.deepcopy(cache)
         cache.batch_repeat_interleave(len(texts))
@@ -185,7 +196,10 @@ class Models:
                 eos_token_id=tok.eos_token_id,
                 **extra,
             )
-        return out[:, ids.shape[1] :].tolist(), time.perf_counter() - began
+        rows, seconds = out[:, ids.shape[1] :].tolist(), time.perf_counter() - began
+        del out, extra
+        give_back()
+        return rows, seconds
 
     def identity(self, prompt: Json, retrieval: Json | None) -> Any:
         """Everything that decides what the arm does, by digest."""
