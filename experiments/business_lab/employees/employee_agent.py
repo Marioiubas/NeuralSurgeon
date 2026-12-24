@@ -7,6 +7,7 @@ import math
 import re
 import unicodedata
 from collections import Counter
+from collections.abc import Callable
 from typing import Any
 
 from employee_tools import TOOLS, Desk, Json
@@ -54,15 +55,53 @@ def marked(text: str) -> str:
     return f"<customer_message>\n{safe}\n</customer_message>"
 
 
-def parse(output: str) -> list[tuple[str, Any] | None]:
+Calls = list[tuple[str, Any] | None]
+
+
+def parse(output: str) -> Calls:
     """Every tool call in a model's output, in order. `None` for one that cannot be read."""
-    calls: list[tuple[str, Any] | None] = []
+    calls: Calls = []
     for block in re.findall(r"<tool_call>(.*?)(?:</tool_call>|\Z)", output, re.S):
         try:
             value = strict_json(block)
             calls.append((str(value["name"]), value["arguments"]))
         except (ValueError, KeyError, TypeError):
             calls.append(None)
+    return calls
+
+
+def typed(text: str, schema: Json) -> Any:
+    """A value written as text, by the type that the tool declares. What does not fit stays text."""
+    kinds = schema.get("type", "string")
+    if "null" in kinds and text.strip() == "null":
+        return None
+    if "string" in kinds:  # also inside the list ["string", "null"]
+        return text
+    try:
+        return strict_json(text)
+    except ValueError:
+        return text
+
+
+def parse_functions(output: str) -> Calls:
+    """The same for the format of Qwen3.5: `<function=name>` with one `<parameter=name>` for each argument."""
+    calls: Calls = []
+    for block in re.findall(r"<tool_call>(.*?)(?:</tool_call>|\Z)", output, re.S):
+        head = re.match(r"\s*<function=([^>\n]+)>(.*?)(?:</function>|\Z)", block, re.S)
+        if head is None:
+            calls.append(None)
+            continue
+        name, body = head[1].strip(), head[2]
+        known = TOOLS[name][1]["properties"] if name in TOOLS else {}
+        pairs = re.findall(r"<parameter=([^>\n]+)>\n?(.*?)\n?</parameter>", body, re.S)
+        try:
+            args = {k.strip(): typed(v, known.get(k.strip(), {})) for k, v in pairs}
+            json.dumps(args, ensure_ascii=False).encode()
+        except ValueError:
+            calls.append(None)
+            continue
+        left = re.sub(r"<parameter=([^>\n]+)>\n?(.*?)\n?</parameter>", "", body, flags=re.S)
+        calls.append(None if "<parameter" in left else (name, args))
     return calls
 
 
@@ -106,7 +145,7 @@ class Shelf:
         return f"\n\n<shop_documents>\nCatalog:\n{rows}\nReturn rules:\n{policies}\n</shop_documents>"
 
 
-def run(desk: Desk, shelf: Shelf | None, note: Json) -> Steps:
+def run(desk: Desk, shelf: Shelf | None, note: Json, parse: Callable[[str], Calls] = parse) -> Steps:
     def told(text: str) -> Json:
         return {"role": "user", "content": marked(text) + (shelf.near(text) if shelf else "")}
 

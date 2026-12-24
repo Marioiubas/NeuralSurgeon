@@ -84,4 +84,4 @@ this design.
 | D5 | A frontier API arm, with a budget | off |
 | D6 | People for human review: Greek, German and English readers (B2) | **2026-12-23: an AI session is accepted instead** ([amendment A2](../../../experiments/business_lab/BL1_REGISTRATION.md)). Human verdicts stay `null`; [sheets are ready](../../../benchmarks/business_lab/bl1/README.md) |
 | D7 | B3 although BL-1 was missed | **decided 2026-12-23: yes, with scripted customers.** No claims about language; BL-2 stays blocked. Results: [`B3_RESULTS.md`](B3_RESULTS.md) |
-| D8 | Part 1 of B5 with scripted customers ([`B5_REGISTRATION.md`](../../../experiments/business_lab/B5_REGISTRATION.md)) | open. BL-2 stays blocked either way |
+| D8 | Part 1 of B5 with scripted customers ([`B5_REGISTRATION.md`](../../../experiments/business_lab/B5_REGISTRATION.md)) | **decided 2026-12-24: yes.** No claims about language; BL-2 stays blocked |

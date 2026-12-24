@@ -63,6 +63,8 @@ class Prompt:
     messages: list[Json]
     max_new_tokens: int
     tools: list[Json] | None = None
+    #: Which prompt of which episode this is. The model never sees it.
+    name: str = ""
 
 
 Steps = Generator[Prompt, str, None]
@@ -163,13 +165,24 @@ def command(desk: Desk, orders: list[Json], read: Json) -> tuple[str, Json] | st
     return "exchanges.open", args | {"new_sku": (exact or hits)[0]["sku"]}
 
 
-def run(desk: Desk, reader: Any, note: Json) -> Steps:
+def without_unwritten_number(read: Json, heard: list[str], note: Json) -> Json:
+    """The guard of B5: an order number that the customer never wrote counts as no number."""
+    named = read["order"]
+    if named in (None, "") or (isinstance(named, str) and any(named in text for text in heard)):
+        return read
+    note["dropped"] = named
+    return read | {"order": None}
+
+
+def run(desk: Desk, reader: Any, note: Json, guard: bool = False) -> Steps:
     """Handles the ticket. `note` receives what was read and why it ended as it did."""
     lang = desk.card["lang"]
     orders = desk.call("orders.list", {})["orders"]
     desk.call("customer.ask", {"text": QUESTION[lang]})
     read = yield from reader(desk, orders)
     note["read"] = read
+    if guard:
+        read = without_unwritten_number(read, desk.heard(), note)
     wanted = command(desk, orders, read)
     if isinstance(wanted, str):
         why = wanted

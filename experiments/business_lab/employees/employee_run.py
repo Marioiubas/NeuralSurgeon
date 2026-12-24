@@ -3,7 +3,7 @@
     python employee_run.py ARM SEED OUT_DIR [--per-language N] [--small]
 
 Seed 1 with --small is for trying things; seed 101 is the development run. Seed 102 is refused: it was
-the test of BL-1. Results are never overwritten.
+the test of BL-1. Results are never overwritten. The arms added for B5 run with `employee_study.py`.
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ import os
 import platform
 import subprocess
 import time
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -53,13 +54,14 @@ def start(arm: str, lab: Lab, card: Json) -> Json:
         lab.ask({"op": "resolve", "episode": card["episode"], "baseline": arm})
         return {"card": card, "desk": None, "steps": None, "note": {}, "turns": []}
     desk, note = Desk(lab, card), {}
-    if arm in WORKFLOWS:
+    if arm.startswith("W-"):
         reader = employee_workflow.oracle_reader if arm == "W-O" else employee_workflow.model_reader
-        steps = employee_workflow.run(desk, reader, note)
+        steps = employee_workflow.run(desk, reader, note, guard=arm.endswith("g"))
     else:
-        documents = lab.ask({"op": "documents", "episode": card["episode"]}) if arm == "T-R" else None
+        documents = lab.ask({"op": "documents", "episode": card["episode"]}) if arm.endswith("R") else None
         shelf = employee_agent.Shelf(documents) if documents else None
-        steps = employee_agent.run(desk, shelf, note)
+        parse = employee_agent.parse_functions if "-4" in arm else employee_agent.parse
+        steps = employee_agent.run(desk, shelf, note, parse)
     return {"card": card, "desk": desk, "steps": steps, "note": note, "turns": []}
 
 
@@ -70,7 +72,8 @@ def play(rows: list[Json], models: Any) -> None:
         waiting = {}
         for i, text in answers.items():
             try:
-                waiting[i] = rows[i]["steps"].send(text)
+                prompt = rows[i]["steps"].send(text)
+                waiting[i] = replace(prompt, name=f"{rows[i]['card']['episode']}/{len(rows[i]['turns'])}")
             except StopIteration:
                 continue
         written = models.write(list(waiting.values())) if waiting else []
@@ -114,14 +117,15 @@ def prompt_parts(arm: str) -> Json:
     code = {
         k: v for k, v in sources().items() if k in ("employee_tools.py", "employee_workflow.py", "employee_agent.py")
     }
-    if arm in AGENTS:
+    if arm.startswith("T-"):
         a = employee_agent
         limits = {"model_calls": a.MAX_MODEL_CALLS, "tool_calls": a.MAX_TOOL_CALLS}
         parts = {"system": a.SYSTEM, "functions": a.FUNCTIONS, "limits": limits, "max_new_tokens": a.MAX_NEW_TOKENS}
     else:
         w = employee_workflow
         parts = {"first": w.FIRST_SYSTEM, "second": w.SECOND_SYSTEM, "question": w.QUESTION, "max_new_tokens": 64}
-    return parts | {"code": code, "codes": employee_tools.CODES}
+    extra = {"arm": arm} if arm not in ARMS else {}
+    return parts | extra | {"code": code, "codes": employee_tools.CODES}
 
 
 def main() -> None:

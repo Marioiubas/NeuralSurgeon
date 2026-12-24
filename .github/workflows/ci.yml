@@ -164,7 +164,7 @@ jobs:
           test -x target/release/bizlab
           pipx run --spec "pytest==8.*" pytest --noconftest -q -rs \
             ../../tests/test_business_lab_customers.py ../../tests/test_business_lab_employees.py \
-            ../../tests/test_business_lab_evidence.py
+            ../../tests/test_business_lab_evidence.py ../../tests/test_business_lab_study.py
 
   package:
     runs-on: ubuntu-latest
