@@ -20,6 +20,7 @@ real e-mails (protocol amendment A19).
 | [`B3_REGISTRATION.md`](B3_REGISTRATION.md) | The employees' arms, tools and criteria |
 | [`B4_REGISTRATION.md`](B4_REGISTRATION.md), [`B4_FREEZE.md`](B4_FREEZE.md) | Crashes, attacks, exports; what was frozen and the rule for the hidden seed |
 | [`B4B_REGISTRATION.md`](B4B_REGISTRATION.md), [`B4B_FREEZE.md`](B4B_FREEZE.md) | Limits for permitted but unwanted commands, rules version 3 |
+| [`B5_REGISTRATION.md`](B5_REGISTRATION.md) | Readers, guard, retrieval and workflow compared, with scripted customers. **Registered, not built** |
 | `crates/log` | Event format: the only code the engine and the evaluator share |
 | `crates/engine` | State, commands, permissions, PostgreSQL store |
 | `crates/eval` | Audit of a log, second implementation of the rules, scoring |

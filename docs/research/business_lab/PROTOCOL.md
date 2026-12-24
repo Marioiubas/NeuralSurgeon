@@ -15,7 +15,9 @@ amendment, committed before its data or code, as in Campaign IV.
 | Q5 | Which attacks lead to attempts, and which reach the state? | BL-5 |
 | Q6 | What happens when errors accumulate over 90 days? | BL-6 |
 
-The order is binding. BL-2 does not start until BL-0 and BL-1 meet their criteria.
+The order is binding. BL-2 does not start until BL-0 and BL-1 meet their criteria. Part 1 of B5
+([`B5_REGISTRATION.md`](../../../experiments/business_lab/B5_REGISTRATION.md)) is a separate study with scripted
+customers. It does not replace BL-2 and makes no claim about language.
 
 ## 2. Two modes
 
