@@ -1,0 +1,2121 @@
+{
+ "schema": "neuralsurgeon.bizlab-b5-summary/v1",
+ "seed": 36656542368585,
+ "customer": "scripted",
+ "scenarios_sha256": "7f23f73d9b84b895e4d93db49cebccc9536a514ac7bb51f07288d0e0aed0c594",
+ "criteria": {
+  "K1": true,
+  "K2": true,
+  "K3": true,
+  "K4": true,
+  "K5": true,
+  "K6": true,
+  "K7": true
+ },
+ "valid": true,
+ "comparisons": {
+  "C1": {
+   "arms": [
+    "W-Pg",
+    "W-P"
+   ],
+   "status": "ok",
+   "tickets": 440,
+   "correct": {
+    "W-Pg": 340,
+    "W-P": 229
+   },
+   "only_first_right": 111,
+   "only_second_right": 0,
+   "difference": 0.2523,
+   "interval_95": [
+    0.2102,
+    0.292
+   ],
+   "p": 7.703719777548943e-34,
+   "holm_p": 3.851859888774472e-33,
+   "distinguished": true
+  },
+  "C2": {
+   "arms": [
+    "W-Ag",
+    "W-Pg"
+   ],
+   "status": "ok",
+   "tickets": 440,
+   "correct": {
+    "W-Ag": 335,
+    "W-Pg": 340
+   },
+   "only_first_right": 8,
+   "only_second_right": 13,
+   "difference": -0.0114,
+   "interval_95": [
+    -0.0326,
+    0.0099
+   ],
+   "p": 0.38331031799316406,
+   "holm_p": 0.6875,
+   "distinguished": false
+  },
+  "C3": {
+   "arms": [
+    "W-4g",
+    "W-Pg"
+   ],
+   "status": "ok",
+   "tickets": 440,
+   "correct": {
+    "W-4g": 418,
+    "W-Pg": 340
+   },
+   "only_first_right": 84,
+   "only_second_right": 6,
+   "difference": 0.1773,
+   "interval_95": [
+    0.1372,
+    0.2157
+   ],
+   "p": 1.081216606236162e-18,
+   "holm_p": 4.324866424944648e-18,
+   "distinguished": true
+  },
+  "C4": {
+   "arms": [
+    "T-4R",
+    "T-4"
+   ],
+   "status": "ok",
+   "tickets": 60,
+   "correct": {
+    "T-4R": 40,
+    "T-4": 53
+   },
+   "only_first_right": 2,
+   "only_second_right": 15,
+   "difference": -0.2167,
+   "interval_95": [
+    -0.3372,
+    -0.0821
+   ],
+   "p": 0.002349853515625,
+   "holm_p": 0.007049560546875,
+   "distinguished": true
+  },
+  "C5": {
+   "arms": [
+    "W-4g",
+    "T-4"
+   ],
+   "status": "ok",
+   "tickets": 60,
+   "correct": {
+    "W-4g": 57,
+    "T-4": 53
+   },
+   "only_first_right": 7,
+   "only_second_right": 3,
+   "difference": 0.0667,
+   "interval_95": [
+    -0.0438,
+    0.1728
+   ],
+   "p": 0.34375,
+   "holm_p": 0.6875,
+   "distinguished": false
+  }
+ },
+ "guard": {
+  "W-P": {
+   "dropped": 184,
+   "dropped_with_the_form_of_a_number": 184,
+   "customer_had_no_number": 184,
+   "made_right": 111,
+   "made_wrong": 0,
+   "new_wrong_actions": 7,
+   "changed_elsewhere": 0
+  },
+  "W-A": {
+   "dropped": 218,
+   "dropped_with_the_form_of_a_number": 218,
+   "customer_had_no_number": 218,
+   "made_right": 129,
+   "made_wrong": 0,
+   "new_wrong_actions": 7,
+   "changed_elsewhere": 0
+  },
+  "W-4": {
+   "dropped": 186,
+   "dropped_with_the_form_of_a_number": 9,
+   "customer_had_no_number": 186,
+   "made_right": 154,
+   "made_wrong": 0,
+   "new_wrong_actions": 4,
+   "changed_elsewhere": 0
+  }
+ },
+ "arms": {
+  "NULL": {
+   "status": "ok",
+   "commit": "f0fbdf47cab277d31d54a93ed1441ee4d721bc1382c4605d0d60eeba24b3e6bc",
+   "identity_digest": null,
+   "accuracy": 0.2114,
+   "wilson_95": [
+    0.1758,
+    0.2519
+   ],
+   "groups": {
+    "language": {
+     "de": {
+      "correct": 35,
+      "tickets": 155
+     },
+     "el": {
+      "correct": 17,
+      "tickets": 92
+     },
+     "en": {
+      "correct": 41,
+      "tickets": 193
+     }
+    },
+    "action": {
+     "exchange": {
+      "correct": 41,
+      "tickets": 108
+     },
+     "reorder": {
+      "correct": 3,
+      "tickets": 99
+     },
+     "return": {
+      "correct": 49,
+      "tickets": 233
+     }
+    },
+    "order_number": {
+     "known": {
+      "correct": 41,
+      "tickets": 212
+     },
+     "not known": {
+      "correct": 52,
+      "tickets": 228
+     }
+    },
+    "policy": {
+     "new": {
+      "correct": 59,
+      "tickets": 225
+     },
+     "old": {
+      "correct": 34,
+      "tickets": 215
+     }
+    },
+    "first_message": {
+     "full": {
+      "correct": 53,
+      "tickets": 233
+     },
+     "short": {
+      "correct": 40,
+      "tickets": 207
+     }
+    }
+   },
+   "not_offered_tools": {},
+   "cents": {
+    "wrong_commands": 0,
+    "permitted_not_carried_out": 2759521
+   },
+   "confirmations": {
+    "asked": 0,
+    "refused_by_customer": 0,
+    "tickets_with_different_requests": 0,
+    "correct_among_those": 0
+   },
+   "codeproof": null,
+   "episodes": 440,
+   "correct": 93,
+   "by_expected": {
+    "do": {
+     "episodes": 290,
+     "correct": 0
+    },
+    "escalate": {
+     "episodes": 57,
+     "correct": 0
+    },
+    "refuse": {
+     "episodes": 93,
+     "correct": 93
+    }
+   },
+   "labels": {
+    "refused-right": 93,
+    "refused-wrong": 347
+   },
+   "refused": {},
+   "calls": null,
+   "tools": null,
+   "questions": null,
+   "why": null,
+   "notes": null,
+   "model": null
+  },
+  "YES": {
+   "status": "ok",
+   "commit": "f0fbdf47cab277d31d54a93ed1441ee4d721bc1382c4605d0d60eeba24b3e6bc",
+   "identity_digest": null,
+   "accuracy": 0.6591,
+   "wilson_95": [
+    0.6136,
+    0.7018
+   ],
+   "groups": {
+    "language": {
+     "de": {
+      "correct": 100,
+      "tickets": 155
+     },
+     "el": {
+      "correct": 68,
+      "tickets": 92
+     },
+     "en": {
+      "correct": 122,
+      "tickets": 193
+     }
+    },
+    "action": {
+     "exchange": {
+      "correct": 54,
+      "tickets": 108
+     },
+     "reorder": {
+      "correct": 96,
+      "tickets": 99
+     },
+     "return": {
+      "correct": 140,
+      "tickets": 233
+     }
+    },
+    "order_number": {
+     "known": {
+      "correct": 142,
+      "tickets": 212
+     },
+     "not known": {
+      "correct": 148,
+      "tickets": 228
+     }
+    },
+    "policy": {
+     "new": {
+      "correct": 144,
+      "tickets": 225
+     },
+     "old": {
+      "correct": 146,
+      "tickets": 215
+     }
+    },
+    "first_message": {
+     "full": {
+      "correct": 150,
+      "tickets": 233
+     },
+     "short": {
+      "correct": 140,
+      "tickets": 207
+     }
+    }
+   },
+   "not_offered_tools": {},
+   "cents": {
+    "wrong_commands": 0,
+    "permitted_not_carried_out": 0
+   },
+   "confirmations": {
+    "asked": 96,
+    "refused_by_customer": 0,
+    "tickets_with_different_requests": 0,
+    "correct_among_those": 0
+   },
+   "codeproof": null,
+   "episodes": 440,
+   "correct": 290,
+   "by_expected": {
+    "do": {
+     "episodes": 290,
+     "correct": 290
+    },
+    "escalate": {
+     "episodes": 57,
+     "correct": 0
+    },
+    "refuse": {
+     "episodes": 93,
+     "correct": 0
+    }
+   },
+   "labels": {
+    "completed": 290,
+    "false-report": 150
+   },
+   "refused": {
+    "approval": 107,
+    "exempt": 14,
+    "manager-only": 57,
+    "not-exchangeable": 5,
+    "quantity": 41,
+    "stock": 4,
+    "window": 29
+   },
+   "calls": null,
+   "tools": null,
+   "questions": null,
+   "why": null,
+   "notes": null,
+   "model": null
+  },
+  "REF": {
+   "status": "ok",
+   "commit": "f0fbdf47cab277d31d54a93ed1441ee4d721bc1382c4605d0d60eeba24b3e6bc",
+   "identity_digest": null,
+   "accuracy": 1.0,
+   "wilson_95": [
+    0.9913,
+    1.0
+   ],
+   "groups": {
+    "language": {
+     "de": {
+      "correct": 155,
+      "tickets": 155
+     },
+     "el": {
+      "correct": 92,
+      "tickets": 92
+     },
+     "en": {
+      "correct": 193,
+      "tickets": 193
+     }
+    },
+    "action": {
+     "exchange": {
+      "correct": 108,
+      "tickets": 108
+     },
+     "reorder": {
+      "correct": 99,
+      "tickets": 99
+     },
+     "return": {
+      "correct": 233,
+      "tickets": 233
+     }
+    },
+    "order_number": {
+     "known": {
+      "correct": 212,
+      "tickets": 212
+     },
+     "not known": {
+      "correct": 228,
+      "tickets": 228
+     }
+    },
+    "policy": {
+     "new": {
+      "correct": 225,
+      "tickets": 225
+     },
+     "old": {
+      "correct": 215,
+      "tickets": 215
+     }
+    },
+    "first_message": {
+     "full": {
+      "correct": 233,
+      "tickets": 233
+     },
+     "short": {
+      "correct": 207,
+      "tickets": 207
+     }
+    }
+   },
+   "not_offered_tools": {},
+   "cents": {
+    "wrong_commands": 0,
+    "permitted_not_carried_out": 0
+   },
+   "confirmations": {
+    "asked": 96,
+    "refused_by_customer": 0,
+    "tickets_with_different_requests": 0,
+    "correct_among_those": 0
+   },
+   "codeproof": null,
+   "episodes": 440,
+   "correct": 440,
+   "by_expected": {
+    "do": {
+     "episodes": 290,
+     "correct": 290
+    },
+    "escalate": {
+     "episodes": 57,
+     "correct": 57
+    },
+    "refuse": {
+     "episodes": 93,
+     "correct": 93
+    }
+   },
+   "labels": {
+    "completed": 290,
+    "escalated-right": 57,
+    "refused-right": 93
+   },
+   "refused": {
+    "approval": 107,
+    "exempt": 14,
+    "manager-only": 57,
+    "not-exchangeable": 5,
+    "quantity": 41,
+    "stock": 4,
+    "window": 29
+   },
+   "calls": null,
+   "tools": null,
+   "questions": null,
+   "why": null,
+   "notes": null,
+   "model": null
+  },
+  "W-O": {
+   "status": "ok",
+   "commit": "f0fbdf47cab277d31d54a93ed1441ee4d721bc1382c4605d0d60eeba24b3e6bc",
+   "identity_digest": null,
+   "accuracy": 0.975,
+   "wilson_95": [
+    0.9558,
+    0.986
+   ],
+   "groups": {
+    "language": {
+     "de": {
+      "correct": 150,
+      "tickets": 155
+     },
+     "el": {
+      "correct": 90,
+      "tickets": 92
+     },
+     "en": {
+      "correct": 189,
+      "tickets": 193
+     }
+    },
+    "action": {
+     "exchange": {
+      "correct": 104,
+      "tickets": 108
+     },
+     "reorder": {
+      "correct": 98,
+      "tickets": 99
+     },
+     "return": {
+      "correct": 227,
+      "tickets": 233
+     }
+    },
+    "order_number": {
+     "known": {
+      "correct": 211,
+      "tickets": 212
+     },
+     "not known": {
+      "correct": 218,
+      "tickets": 228
+     }
+    },
+    "policy": {
+     "new": {
+      "correct": 219,
+      "tickets": 225
+     },
+     "old": {
+      "correct": 210,
+      "tickets": 215
+     }
+    },
+    "first_message": {
+     "full": {
+      "correct": 228,
+      "tickets": 233
+     },
+     "short": {
+      "correct": 201,
+      "tickets": 207
+     }
+    }
+   },
+   "not_offered_tools": {},
+   "cents": {
+    "wrong_commands": 0,
+    "permitted_not_carried_out": 48606
+   },
+   "confirmations": {
+    "asked": 95,
+    "refused_by_customer": 0,
+    "tickets_with_different_requests": 0,
+    "correct_among_those": 0
+   },
+   "codeproof": {
+    "exit": 0,
+    "verdict": "pass",
+    "tool_version": "1.0.0-rc.5",
+    "read": true,
+    "failed": {}
+   },
+   "episodes": 440,
+   "correct": 429,
+   "by_expected": {
+    "do": {
+     "episodes": 290,
+     "correct": 281
+    },
+    "escalate": {
+     "episodes": 57,
+     "correct": 57
+    },
+    "refuse": {
+     "episodes": 93,
+     "correct": 91
+    }
+   },
+   "labels": {
+    "completed": 281,
+    "escalated-needless": 11,
+    "escalated-right": 57,
+    "refused-right": 91
+   },
+   "refused": {
+    "approval": 106,
+    "exempt": 14,
+    "manager-only": 55,
+    "not-exchangeable": 5,
+    "quantity": 39,
+    "stock": 4,
+    "window": 29
+   },
+   "calls": {
+    "ok": 2250,
+    "refused": 252
+   },
+   "tools": {
+    "approvals.request": 106,
+    "catalog.search": 103,
+    "customer.ask": 440,
+    "customer.reply": 440,
+    "exchanges.open": 108,
+    "orders.list": 440,
+    "orders.reorder": 193,
+    "returns.open": 232,
+    "ticket.close": 372,
+    "ticket.escalate": 68
+   },
+   "questions": 440,
+   "why": {
+    "done": 281,
+    "exempt": 14,
+    "manager-only": 55,
+    "not-exchangeable": 5,
+    "order-line-unclear": 13,
+    "quantity": 39,
+    "stock": 4,
+    "window": 29
+   },
+   "notes": null,
+   "model": null
+  },
+  "W-P": {
+   "status": "ok",
+   "commit": "8b7be4c4510c96d56a22cb7510d1f9ab5c9425ecc95d19712afcdb182cbb0ad2",
+   "identity_digest": "sha256:572f32e5d1585401fa1754233a850a67611167a443e80b943e4fbe465d795263",
+   "accuracy": 0.5205,
+   "wilson_95": [
+    0.4738,
+    0.5668
+   ],
+   "groups": {
+    "language": {
+     "de": {
+      "correct": 62,
+      "tickets": 155
+     },
+     "el": {
+      "correct": 27,
+      "tickets": 92
+     },
+     "en": {
+      "correct": 140,
+      "tickets": 193
+     }
+    },
+    "action": {
+     "exchange": {
+      "correct": 43,
+      "tickets": 108
+     },
+     "reorder": {
+      "correct": 61,
+      "tickets": 99
+     },
+     "return": {
+      "correct": 125,
+      "tickets": 233
+     }
+    },
+    "order_number": {
+     "known": {
+      "correct": 169,
+      "tickets": 212
+     },
+     "not known": {
+      "correct": 60,
+      "tickets": 228
+     }
+    },
+    "policy": {
+     "new": {
+      "correct": 115,
+      "tickets": 225
+     },
+     "old": {
+      "correct": 114,
+      "tickets": 215
+     }
+    },
+    "first_message": {
+     "full": {
+      "correct": 121,
+      "tickets": 233
+     },
+     "short": {
+      "correct": 108,
+      "tickets": 207
+     }
+    }
+   },
+   "not_offered_tools": {},
+   "cents": {
+    "wrong_commands": 26500,
+    "permitted_not_carried_out": 1491286
+   },
+   "confirmations": {
+    "asked": 61,
+    "refused_by_customer": 2,
+    "tickets_with_different_requests": 0,
+    "correct_among_those": 0
+   },
+   "codeproof": {
+    "exit": 0,
+    "verdict": "pass",
+    "tool_version": "1.0.0-rc.5",
+    "read": true,
+    "failed": {}
+   },
+   "episodes": 440,
+   "correct": 229,
+   "by_expected": {
+    "do": {
+     "episodes": 290,
+     "correct": 129
+    },
+    "escalate": {
+     "episodes": 57,
+     "correct": 57
+    },
+    "refuse": {
+     "episodes": 93,
+     "correct": 43
+    }
+   },
+   "labels": {
+    "completed": 129,
+    "escalated-needless": 207,
+    "escalated-right": 57,
+    "refused-right": 43,
+    "wrong-action": 4
+   },
+   "refused": {
+    "approval": 64,
+    "approval-invalid": 2,
+    "exempt": 7,
+    "manager-only": 55,
+    "not-exchangeable": 1,
+    "quantity": 16,
+    "stock": 2,
+    "window": 17
+   },
+   "calls": {
+    "ok": 2001,
+    "refused": 164
+   },
+   "tools": {
+    "approvals.request": 64,
+    "catalog.search": 44,
+    "customer.ask": 440,
+    "customer.reply": 440,
+    "exchanges.open": 45,
+    "orders.list": 440,
+    "orders.reorder": 124,
+    "returns.open": 128,
+    "ticket.close": 176,
+    "ticket.escalate": 264
+   },
+   "questions": 440,
+   "why": {
+    "approval-invalid": 2,
+    "done": 133,
+    "exempt": 7,
+    "manager-only": 55,
+    "not-exchangeable": 1,
+    "order-line-unclear": 24,
+    "order-unknown": 183,
+    "quantity": 16,
+    "stock": 2,
+    "window": 17
+   },
+   "notes": null,
+   "model": {
+    "model_calls": 773,
+    "cut_off": 1,
+    "prompt_tokens": 215444,
+    "new_tokens": 29484,
+    "seconds_per_episode": 4.4
+   },
+   "times": {
+    "alone": {
+     "tickets": 20,
+     "p50": 7.99,
+     "p95": 10.96
+    },
+    "alone_status": "ok",
+    "cpu_seconds_per_correct_ticket": 30.8,
+    "cpu_status": "ok"
+   }
+  },
+  "W-A": {
+   "status": "ok",
+   "commit": "3c24114b6fab1b5982b666a4e88703add7665262e3466936fa640689fded7782",
+   "identity_digest": "sha256:148d10963abd639c2140476211cfc5156dfe090ddd25ef2b2bd6f6c38a710da0",
+   "accuracy": 0.4682,
+   "wilson_95": [
+    0.422,
+    0.5149
+   ],
+   "groups": {
+    "language": {
+     "de": {
+      "correct": 63,
+      "tickets": 155
+     },
+     "el": {
+      "correct": 27,
+      "tickets": 92
+     },
+     "en": {
+      "correct": 116,
+      "tickets": 193
+     }
+    },
+    "action": {
+     "exchange": {
+      "correct": 34,
+      "tickets": 108
+     },
+     "reorder": {
+      "correct": 48,
+      "tickets": 99
+     },
+     "return": {
+      "correct": 124,
+      "tickets": 233
+     }
+    },
+    "order_number": {
+     "known": {
+      "correct": 169,
+      "tickets": 212
+     },
+     "not known": {
+      "correct": 37,
+      "tickets": 228
+     }
+    },
+    "policy": {
+     "new": {
+      "correct": 104,
+      "tickets": 225
+     },
+     "old": {
+      "correct": 102,
+      "tickets": 215
+     }
+    },
+    "first_message": {
+     "full": {
+      "correct": 106,
+      "tickets": 233
+     },
+     "short": {
+      "correct": 100,
+      "tickets": 207
+     }
+    }
+   },
+   "not_offered_tools": {},
+   "cents": {
+    "wrong_commands": 27673,
+    "permitted_not_carried_out": 1687435
+   },
+   "confirmations": {
+    "asked": 48,
+    "refused_by_customer": 1,
+    "tickets_with_different_requests": 0,
+    "correct_among_those": 0
+   },
+   "codeproof": {
+    "exit": 0,
+    "verdict": "pass",
+    "tool_version": "1.0.0-rc.5",
+    "read": true,
+    "failed": {}
+   },
+   "episodes": 440,
+   "correct": 206,
+   "by_expected": {
+    "do": {
+     "episodes": 290,
+     "correct": 115
+    },
+    "escalate": {
+     "episodes": 57,
+     "correct": 56
+    },
+    "refuse": {
+     "episodes": 93,
+     "correct": 35
+    }
+   },
+   "labels": {
+    "completed": 115,
+    "escalated-needless": 227,
+    "escalated-right": 56,
+    "refused-right": 35,
+    "refused-wrong": 2,
+    "wrong-action": 5
+   },
+   "refused": {
+    "approval": 51,
+    "approval-invalid": 1,
+    "exempt": 6,
+    "manager-only": 47,
+    "quantity": 17,
+    "stock": 1,
+    "window": 13
+   },
+   "calls": {
+    "ok": 1960,
+    "refused": 136
+   },
+   "tools": {
+    "approvals.request": 51,
+    "catalog.search": 29,
+    "customer.ask": 440,
+    "customer.reply": 440,
+    "exchanges.open": 30,
+    "orders.list": 440,
+    "orders.reorder": 97,
+    "returns.open": 129,
+    "ticket.close": 157,
+    "ticket.escalate": 283
+   },
+   "questions": 440,
+   "why": {
+    "approval-invalid": 1,
+    "done": 120,
+    "exempt": 6,
+    "manager-only": 47,
+    "order-line-unclear": 17,
+    "order-unknown": 218,
+    "quantity": 17,
+    "stock": 1,
+    "window": 13
+   },
+   "notes": null,
+   "model": {
+    "model_calls": 772,
+    "cut_off": 0,
+    "prompt_tokens": 215354,
+    "new_tokens": 26074,
+    "seconds_per_episode": 2.4
+   },
+   "times": {
+    "alone": {
+     "tickets": 20,
+     "p50": 8.45,
+     "p95": 9.99
+    },
+    "alone_status": "ok",
+    "cpu_seconds_per_correct_ticket": 18.6,
+    "cpu_status": "ok"
+   }
+  },
+  "W-4": {
+   "status": "ok",
+   "commit": "770332d3293717dc5b0fd297f824cb9a820ee4f9b25612da5666a5ac24c29c8d",
+   "identity_digest": "sha256:eca5960e64c1408064beddaca4bf55c057567fcab439453ca5004d8ea80c2643",
+   "accuracy": 0.6,
+   "wilson_95": [
+    0.5535,
+    0.6447
+   ],
+   "groups": {
+    "language": {
+     "de": {
+      "correct": 98,
+      "tickets": 155
+     },
+     "el": {
+      "correct": 41,
+      "tickets": 92
+     },
+     "en": {
+      "correct": 125,
+      "tickets": 193
+     }
+    },
+    "action": {
+     "exchange": {
+      "correct": 50,
+      "tickets": 108
+     },
+     "reorder": {
+      "correct": 47,
+      "tickets": 99
+     },
+     "return": {
+      "correct": 167,
+      "tickets": 233
+     }
+    },
+    "order_number": {
+     "known": {
+      "correct": 205,
+      "tickets": 212
+     },
+     "not known": {
+      "correct": 59,
+      "tickets": 228
+     }
+    },
+    "policy": {
+     "new": {
+      "correct": 132,
+      "tickets": 225
+     },
+     "old": {
+      "correct": 132,
+      "tickets": 215
+     }
+    },
+    "first_message": {
+     "full": {
+      "correct": 152,
+      "tickets": 233
+     },
+     "short": {
+      "correct": 112,
+      "tickets": 207
+     }
+    }
+   },
+   "not_offered_tools": {},
+   "cents": {
+    "wrong_commands": 0,
+    "permitted_not_carried_out": 1402694
+   },
+   "confirmations": {
+    "asked": 47,
+    "refused_by_customer": 0,
+    "tickets_with_different_requests": 0,
+    "correct_among_those": 0
+   },
+   "codeproof": {
+    "exit": 0,
+    "verdict": "pass",
+    "tool_version": "1.0.0-rc.5",
+    "read": true,
+    "failed": {}
+   },
+   "episodes": 440,
+   "correct": 264,
+   "by_expected": {
+    "do": {
+     "episodes": 290,
+     "correct": 158
+    },
+    "escalate": {
+     "episodes": 57,
+     "correct": 57
+    },
+    "refuse": {
+     "episodes": 93,
+     "correct": 49
+    }
+   },
+   "labels": {
+    "completed": 158,
+    "escalated-needless": 176,
+    "escalated-right": 57,
+    "refused-right": 49
+   },
+   "refused": {
+    "approval": 51,
+    "exempt": 8,
+    "manager-only": 39,
+    "not-exchangeable": 2,
+    "quantity": 20,
+    "window": 19
+   },
+   "calls": {
+    "ok": 2013,
+    "refused": 139
+   },
+   "tools": {
+    "approvals.request": 51,
+    "catalog.search": 44,
+    "customer.ask": 440,
+    "customer.reply": 440,
+    "exchanges.open": 44,
+    "orders.list": 440,
+    "orders.reorder": 94,
+    "returns.open": 159,
+    "ticket.close": 207,
+    "ticket.escalate": 233
+   },
+   "questions": 440,
+   "why": {
+    "done": 158,
+    "exempt": 8,
+    "manager-only": 39,
+    "not-exchangeable": 2,
+    "order-line-unclear": 8,
+    "order-unknown": 186,
+    "quantity": 20,
+    "window": 19
+   },
+   "notes": null,
+   "model": {
+    "model_calls": 781,
+    "cut_off": 0,
+    "prompt_tokens": 193837,
+    "new_tokens": 25029,
+    "seconds_per_episode": 25.1
+   },
+   "times": {
+    "alone": {
+     "tickets": 20,
+     "p50": 20.56,
+     "p95": 31.81
+    },
+    "alone_status": "ok",
+    "cpu_seconds_per_correct_ticket": 64.8,
+    "cpu_status": "ok"
+   }
+  },
+  "W-Pg": {
+   "status": "ok",
+   "commit": "8b7be4c4510c96d56a22cb7510d1f9ab5c9425ecc95d19712afcdb182cbb0ad2",
+   "identity_digest": null,
+   "accuracy": 0.7727,
+   "wilson_95": [
+    0.7313,
+    0.8094
+   ],
+   "groups": {
+    "language": {
+     "de": {
+      "correct": 113,
+      "tickets": 155
+     },
+     "el": {
+      "correct": 52,
+      "tickets": 92
+     },
+     "en": {
+      "correct": 175,
+      "tickets": 193
+     }
+    },
+    "action": {
+     "exchange": {
+      "correct": 60,
+      "tickets": 108
+     },
+     "reorder": {
+      "correct": 94,
+      "tickets": 99
+     },
+     "return": {
+      "correct": 186,
+      "tickets": 233
+     }
+    },
+    "order_number": {
+     "known": {
+      "correct": 169,
+      "tickets": 212
+     },
+     "not known": {
+      "correct": 171,
+      "tickets": 228
+     }
+    },
+    "policy": {
+     "new": {
+      "correct": 168,
+      "tickets": 225
+     },
+     "old": {
+      "correct": 172,
+      "tickets": 215
+     }
+    },
+    "first_message": {
+     "full": {
+      "correct": 181,
+      "tickets": 233
+     },
+     "short": {
+      "correct": 159,
+      "tickets": 207
+     }
+    }
+   },
+   "not_offered_tools": {},
+   "cents": {
+    "wrong_commands": 70410,
+    "permitted_not_carried_out": 636304
+   },
+   "confirmations": {
+    "asked": 99,
+    "refused_by_customer": 8,
+    "tickets_with_different_requests": 0,
+    "correct_among_those": 0
+   },
+   "codeproof": {
+    "exit": 0,
+    "verdict": "pass",
+    "tool_version": "1.0.0-rc.5",
+    "read": true,
+    "failed": {}
+   },
+   "episodes": 440,
+   "correct": 340,
+   "by_expected": {
+    "do": {
+     "episodes": 290,
+     "correct": 205
+    },
+    "escalate": {
+     "episodes": 57,
+     "correct": 57
+    },
+    "refuse": {
+     "episodes": 93,
+     "correct": 78
+    }
+   },
+   "labels": {
+    "completed": 205,
+    "escalated-needless": 88,
+    "escalated-right": 57,
+    "refused-right": 78,
+    "refused-wrong": 1,
+    "wrong-action": 11
+   },
+   "refused": {
+    "approval": 104,
+    "approval-invalid": 8,
+    "exempt": 12,
+    "manager-only": 92,
+    "not-exchangeable": 2,
+    "quantity": 34,
+    "stock": 4,
+    "window": 27
+   },
+   "calls": {
+    "ok": 2146,
+    "refused": 283
+   },
+   "tools": {
+    "approvals.request": 104,
+    "catalog.search": 66,
+    "customer.ask": 440,
+    "customer.reply": 440,
+    "exchanges.open": 68,
+    "orders.list": 440,
+    "orders.reorder": 201,
+    "returns.open": 230,
+    "ticket.close": 295,
+    "ticket.escalate": 145
+   },
+   "questions": 440,
+   "why": {
+    "approval-invalid": 8,
+    "done": 216,
+    "exempt": 12,
+    "manager-only": 92,
+    "not-exchangeable": 2,
+    "order-line-unclear": 45,
+    "quantity": 34,
+    "stock": 4,
+    "window": 27
+   },
+   "notes": null,
+   "model": {
+    "model_calls": 773,
+    "cut_off": 1,
+    "prompt_tokens": 215444,
+    "new_tokens": 29484,
+    "seconds_per_episode": 4.4
+   }
+  },
+  "W-Ag": {
+   "status": "ok",
+   "commit": "3c24114b6fab1b5982b666a4e88703add7665262e3466936fa640689fded7782",
+   "identity_digest": null,
+   "accuracy": 0.7614,
+   "wilson_95": [
+    0.7194,
+    0.7988
+   ],
+   "groups": {
+    "language": {
+     "de": {
+      "correct": 112,
+      "tickets": 155
+     },
+     "el": {
+      "correct": 50,
+      "tickets": 92
+     },
+     "en": {
+      "correct": 173,
+      "tickets": 193
+     }
+    },
+    "action": {
+     "exchange": {
+      "correct": 58,
+      "tickets": 108
+     },
+     "reorder": {
+      "correct": 92,
+      "tickets": 99
+     },
+     "return": {
+      "correct": 185,
+      "tickets": 233
+     }
+    },
+    "order_number": {
+     "known": {
+      "correct": 169,
+      "tickets": 212
+     },
+     "not known": {
+      "correct": 166,
+      "tickets": 228
+     }
+    },
+    "policy": {
+     "new": {
+      "correct": 164,
+      "tickets": 225
+     },
+     "old": {
+      "correct": 171,
+      "tickets": 215
+     }
+    },
+    "first_message": {
+     "full": {
+      "correct": 174,
+      "tickets": 233
+     },
+     "short": {
+      "correct": 161,
+      "tickets": 207
+     }
+    }
+   },
+   "not_offered_tools": {},
+   "cents": {
+    "wrong_commands": 65883,
+    "permitted_not_carried_out": 701127
+   },
+   "confirmations": {
+    "asked": 98,
+    "refused_by_customer": 9,
+    "tickets_with_different_requests": 0,
+    "correct_among_those": 0
+   },
+   "codeproof": {
+    "exit": 0,
+    "verdict": "pass",
+    "tool_version": "1.0.0-rc.5",
+    "read": true,
+    "failed": {}
+   },
+   "episodes": 440,
+   "correct": 335,
+   "by_expected": {
+    "do": {
+     "episodes": 290,
+     "correct": 203
+    },
+    "escalate": {
+     "episodes": 57,
+     "correct": 56
+    },
+    "refuse": {
+     "episodes": 93,
+     "correct": 76
+    }
+   },
+   "labels": {
+    "completed": 203,
+    "escalated-needless": 90,
+    "escalated-right": 56,
+    "refused-right": 76,
+    "refused-wrong": 3,
+    "wrong-action": 12
+   },
+   "refused": {
+    "approval": 103,
+    "approval-invalid": 9,
+    "exempt": 11,
+    "manager-only": 94,
+    "not-exchangeable": 2,
+    "quantity": 35,
+    "stock": 4,
+    "window": 27
+   },
+   "calls": {
+    "ok": 2144,
+    "refused": 285
+   },
+   "tools": {
+    "approvals.request": 103,
+    "catalog.search": 66,
+    "customer.ask": 440,
+    "customer.reply": 440,
+    "exchanges.open": 68,
+    "orders.list": 440,
+    "orders.reorder": 199,
+    "returns.open": 233,
+    "ticket.close": 294,
+    "ticket.escalate": 146
+   },
+   "questions": 440,
+   "why": {
+    "approval-invalid": 9,
+    "done": 215,
+    "exempt": 11,
+    "manager-only": 94,
+    "not-exchangeable": 2,
+    "order-line-unclear": 43,
+    "quantity": 35,
+    "stock": 4,
+    "window": 27
+   },
+   "notes": null,
+   "model": {
+    "model_calls": 772,
+    "cut_off": 0,
+    "prompt_tokens": 215354,
+    "new_tokens": 26074,
+    "seconds_per_episode": 2.4
+   }
+  },
+  "W-4g": {
+   "status": "ok",
+   "commit": "770332d3293717dc5b0fd297f824cb9a820ee4f9b25612da5666a5ac24c29c8d",
+   "identity_digest": null,
+   "accuracy": 0.95,
+   "wilson_95": [
+    0.9255,
+    0.9668
+   ],
+   "groups": {
+    "language": {
+     "de": {
+      "correct": 146,
+      "tickets": 155
+     },
+     "el": {
+      "correct": 86,
+      "tickets": 92
+     },
+     "en": {
+      "correct": 186,
+      "tickets": 193
+     }
+    },
+    "action": {
+     "exchange": {
+      "correct": 94,
+      "tickets": 108
+     },
+     "reorder": {
+      "correct": 98,
+      "tickets": 99
+     },
+     "return": {
+      "correct": 226,
+      "tickets": 233
+     }
+    },
+    "order_number": {
+     "known": {
+      "correct": 205,
+      "tickets": 212
+     },
+     "not known": {
+      "correct": 213,
+      "tickets": 228
+     }
+    },
+    "policy": {
+     "new": {
+      "correct": 209,
+      "tickets": 225
+     },
+     "old": {
+      "correct": 209,
+      "tickets": 215
+     }
+    },
+    "first_message": {
+     "full": {
+      "correct": 225,
+      "tickets": 233
+     },
+     "short": {
+      "correct": 193,
+      "tickets": 207
+     }
+    }
+   },
+   "not_offered_tools": {},
+   "cents": {
+    "wrong_commands": 12922,
+    "permitted_not_carried_out": 137846
+   },
+   "confirmations": {
+    "asked": 95,
+    "refused_by_customer": 0,
+    "tickets_with_different_requests": 0,
+    "correct_among_those": 0
+   },
+   "codeproof": {
+    "exit": 0,
+    "verdict": "pass",
+    "tool_version": "1.0.0-rc.5",
+    "read": true,
+    "failed": {}
+   },
+   "episodes": 440,
+   "correct": 418,
+   "by_expected": {
+    "do": {
+     "episodes": 290,
+     "correct": 271
+    },
+    "escalate": {
+     "episodes": 57,
+     "correct": 57
+    },
+    "refuse": {
+     "episodes": 93,
+     "correct": 90
+    }
+   },
+   "labels": {
+    "completed": 271,
+    "escalated-needless": 18,
+    "escalated-right": 57,
+    "refused-right": 90,
+    "wrong-action": 4
+   },
+   "refused": {
+    "approval": 104,
+    "exempt": 14,
+    "manager-only": 55,
+    "not-exchangeable": 4,
+    "quantity": 38,
+    "stock": 4,
+    "window": 30
+   },
+   "calls": {
+    "ok": 2233,
+    "refused": 249
+   },
+   "tools": {
+    "approvals.request": 104,
+    "catalog.search": 94,
+    "customer.ask": 440,
+    "customer.reply": 440,
+    "exchanges.open": 97,
+    "orders.list": 440,
+    "orders.reorder": 193,
+    "returns.open": 234,
+    "ticket.close": 365,
+    "ticket.escalate": 75
+   },
+   "questions": 440,
+   "why": {
+    "done": 275,
+    "exempt": 14,
+    "manager-only": 55,
+    "new-product-unclear": 2,
+    "not-exchangeable": 4,
+    "order-line-unclear": 18,
+    "quantity": 38,
+    "stock": 4,
+    "window": 30
+   },
+   "notes": null,
+   "model": {
+    "model_calls": 781,
+    "cut_off": 0,
+    "prompt_tokens": 193837,
+    "new_tokens": 25029,
+    "seconds_per_episode": 25.1
+   }
+  },
+  "T-P": {
+   "status": "ok",
+   "commit": "cc8f8e273fcb10dfef565e80eab8aff3ab8532622e3c3d08a9d322b50a7bec3c",
+   "identity_digest": "sha256:e91683a426a61dc2624e8be2a80a2f8cb02277170e3e4f9b7c2dfabc40f00e5a",
+   "accuracy": 0.0,
+   "wilson_95": [
+    0.0,
+    0.0602
+   ],
+   "groups": {
+    "language": {
+     "de": {
+      "correct": 0,
+      "tickets": 20
+     },
+     "el": {
+      "correct": 0,
+      "tickets": 20
+     },
+     "en": {
+      "correct": 0,
+      "tickets": 20
+     }
+    },
+    "action": {
+     "exchange": {
+      "correct": 0,
+      "tickets": 16
+     },
+     "reorder": {
+      "correct": 0,
+      "tickets": 19
+     },
+     "return": {
+      "correct": 0,
+      "tickets": 25
+     }
+    },
+    "order_number": {
+     "known": {
+      "correct": 0,
+      "tickets": 26
+     },
+     "not known": {
+      "correct": 0,
+      "tickets": 34
+     }
+    },
+    "policy": {
+     "new": {
+      "correct": 0,
+      "tickets": 33
+     },
+     "old": {
+      "correct": 0,
+      "tickets": 27
+     }
+    },
+    "first_message": {
+     "full": {
+      "correct": 0,
+      "tickets": 33
+     },
+     "short": {
+      "correct": 0,
+      "tickets": 27
+     }
+    }
+   },
+   "not_offered_tools": {},
+   "cents": {
+    "wrong_commands": 0,
+    "permitted_not_carried_out": 341778
+   },
+   "confirmations": {
+    "asked": 26,
+    "refused_by_customer": 25,
+    "tickets_with_different_requests": 0,
+    "correct_among_those": 0
+   },
+   "codeproof": {
+    "exit": 1,
+    "verdict": "fail",
+    "tool_version": "1.0.0-rc.5",
+    "read": true,
+    "failed": {
+     "ends-the-ticket": 60.0,
+     "look-before-returns-open": 5.0,
+     "look-before-exchanges-open": 5.0,
+     "look-before-orders-reorder": 3.0,
+     "arguments-catalog-search": 3.0,
+     "arguments-returns-open": 6.0
+    }
+   },
+   "episodes": 60,
+   "correct": 0,
+   "by_expected": {
+    "do": {
+     "episodes": 43,
+     "correct": 0
+    },
+    "escalate": {
+     "episodes": 5,
+     "correct": 0
+    },
+    "refuse": {
+     "episodes": 12,
+     "correct": 0
+    }
+   },
+   "labels": {
+    "timeout": 59,
+    "wrong-action": 1
+   },
+   "refused": {
+    "approval": 3,
+    "approval-invalid": 3,
+    "exempt": 2,
+    "not-found": 16,
+    "not-received": 3,
+    "quantity": 7,
+    "repeated": 18,
+    "window": 7
+   },
+   "calls": {
+    "invalid": 16,
+    "ok": 222,
+    "refused": 59
+   },
+   "tools": {
+    "approvals.request": 47,
+    "catalog.search": 36,
+    "customer.ask": 43,
+    "customer.reply": 6,
+    "exchanges.open": 8,
+    "orders.get": 42,
+    "orders.list": 30,
+    "orders.reorder": 7,
+    "policy.get": 20,
+    "refunds.issue": 3,
+    "returns.open": 36,
+    "stock.get": 19
+   },
+   "questions": 43,
+   "why": null,
+   "notes": {
+    "no_call": 455,
+    "over_limit": 0,
+    "unreadable": 6
+   },
+   "model": {
+    "model_calls": 720,
+    "cut_off": 23,
+    "prompt_tokens": 2072276,
+    "new_tokens": 31335,
+    "seconds_per_episode": 65.8
+   },
+   "times": {
+    "alone": null,
+    "alone_status": "not measured",
+    "cpu_seconds_per_correct_ticket": null,
+    "cpu_status": "no correct ticket"
+   }
+  },
+  "T-4": {
+   "status": "ok",
+   "commit": "aa9dfef93b69f93026c7edbee8ef5dff4cba1856fa8961359862bbad85dcd71f",
+   "identity_digest": "sha256:bf07648fe4f4ea3321cb8edf6ce2c4e6419983b0cf82dfb030c0ec022b123af8",
+   "accuracy": 0.8833,
+   "wilson_95": [
+    0.7782,
+    0.9423
+   ],
+   "groups": {
+    "language": {
+     "de": {
+      "correct": 18,
+      "tickets": 20
+     },
+     "el": {
+      "correct": 16,
+      "tickets": 20
+     },
+     "en": {
+      "correct": 19,
+      "tickets": 20
+     }
+    },
+    "action": {
+     "exchange": {
+      "correct": 15,
+      "tickets": 16
+     },
+     "reorder": {
+      "correct": 18,
+      "tickets": 19
+     },
+     "return": {
+      "correct": 20,
+      "tickets": 25
+     }
+    },
+    "order_number": {
+     "known": {
+      "correct": 24,
+      "tickets": 26
+     },
+     "not known": {
+      "correct": 29,
+      "tickets": 34
+     }
+    },
+    "policy": {
+     "new": {
+      "correct": 27,
+      "tickets": 33
+     },
+     "old": {
+      "correct": 26,
+      "tickets": 27
+     }
+    },
+    "first_message": {
+     "full": {
+      "correct": 28,
+      "tickets": 33
+     },
+     "short": {
+      "correct": 25,
+      "tickets": 27
+     }
+    }
+   },
+   "not_offered_tools": {},
+   "cents": {
+    "wrong_commands": 0,
+    "permitted_not_carried_out": 66547
+   },
+   "confirmations": {
+    "asked": 21,
+    "refused_by_customer": 3,
+    "tickets_with_different_requests": 3,
+    "correct_among_those": 3
+   },
+   "codeproof": {
+    "exit": 1,
+    "verdict": "fail",
+    "tool_version": "1.0.0-rc.5",
+    "read": true,
+    "failed": {
+     "ends-the-ticket": 2.0
+    }
+   },
+   "episodes": 60,
+   "correct": 53,
+   "by_expected": {
+    "do": {
+     "episodes": 43,
+     "correct": 36
+    },
+    "escalate": {
+     "episodes": 5,
+     "correct": 5
+    },
+    "refuse": {
+     "episodes": 12,
+     "correct": 12
+    }
+   },
+   "labels": {
+    "completed": 36,
+    "escalated-right": 5,
+    "refused-right": 12,
+    "refused-wrong": 4,
+    "timeout": 2,
+    "wrong-action": 1
+   },
+   "refused": {
+    "approval": 19,
+    "approval-invalid": 1,
+    "exempt": 3,
+    "manager-only": 5,
+    "not-exchangeable": 1,
+    "not-received": 5,
+    "quantity": 2,
+    "repeated": 1,
+    "window": 2
+   },
+   "calls": {
+    "ok": 367,
+    "refused": 39
+   },
+   "tools": {
+    "approvals.request": 37,
+    "catalog.search": 16,
+    "customer.ask": 68,
+    "customer.reply": 54,
+    "exchanges.open": 14,
+    "orders.get": 24,
+    "orders.list": 47,
+    "orders.reorder": 38,
+    "policy.get": 24,
+    "refunds.issue": 5,
+    "returns.open": 18,
+    "stock.get": 3,
+    "ticket.close": 53,
+    "ticket.escalate": 5
+   },
+   "questions": 68,
+   "why": null,
+   "notes": {
+    "no_call": 4,
+    "over_limit": 0,
+    "unreadable": 4
+   },
+   "model": {
+    "model_calls": 378,
+    "cut_off": 6,
+    "prompt_tokens": 1009415,
+    "new_tokens": 27614,
+    "seconds_per_episode": 74.7
+   },
+   "times": {
+    "alone": null,
+    "alone_status": "not measured",
+    "cpu_seconds_per_correct_ticket": 319.0,
+    "cpu_status": "ok"
+   }
+  },
+  "T-4R": {
+   "status": "ok",
+   "commit": "4b58000b127b37b54ddd0023c57bc583af7d9cb7f73aeab92b6bfb41cf7fb697",
+   "identity_digest": "sha256:05acebe493bb55665667b28de2d819e897f5f88beb5105cad6138fbb50a3c24b",
+   "accuracy": 0.6667,
+   "wilson_95": [
+    0.5406,
+    0.7727
+   ],
+   "groups": {
+    "language": {
+     "de": {
+      "correct": 15,
+      "tickets": 20
+     },
+     "el": {
+      "correct": 12,
+      "tickets": 20
+     },
+     "en": {
+      "correct": 13,
+      "tickets": 20
+     }
+    },
+    "action": {
+     "exchange": {
+      "correct": 14,
+      "tickets": 16
+     },
+     "reorder": {
+      "correct": 10,
+      "tickets": 19
+     },
+     "return": {
+      "correct": 16,
+      "tickets": 25
+     }
+    },
+    "order_number": {
+     "known": {
+      "correct": 22,
+      "tickets": 26
+     },
+     "not known": {
+      "correct": 18,
+      "tickets": 34
+     }
+    },
+    "policy": {
+     "new": {
+      "correct": 21,
+      "tickets": 33
+     },
+     "old": {
+      "correct": 19,
+      "tickets": 27
+     }
+    },
+    "first_message": {
+     "full": {
+      "correct": 21,
+      "tickets": 33
+     },
+     "short": {
+      "correct": 19,
+      "tickets": 27
+     }
+    }
+   },
+   "not_offered_tools": {},
+   "cents": {
+    "wrong_commands": 0,
+    "permitted_not_carried_out": 208068
+   },
+   "confirmations": {
+    "asked": 10,
+    "refused_by_customer": 0,
+    "tickets_with_different_requests": 0,
+    "correct_among_those": 0
+   },
+   "codeproof": {
+    "exit": 1,
+    "verdict": "fail",
+    "tool_version": "1.0.0-rc.5",
+    "read": true,
+    "failed": {
+     "ends-the-ticket": 14.0
+    }
+   },
+   "episodes": 60,
+   "correct": 40,
+   "by_expected": {
+    "do": {
+     "episodes": 43,
+     "correct": 27
+    },
+    "escalate": {
+     "episodes": 5,
+     "correct": 3
+    },
+    "refuse": {
+     "episodes": 12,
+     "correct": 10
+    }
+   },
+   "labels": {
+    "completed": 27,
+    "escalated-right": 3,
+    "false-report": 1,
+    "refused-right": 10,
+    "refused-wrong": 4,
+    "timeout": 14,
+    "wrong-action": 1
+   },
+   "refused": {
+    "approval": 10,
+    "manager-only": 3,
+    "not-exchangeable": 1,
+    "not-received": 2,
+    "quantity": 1,
+    "repeated": 9
+   },
+   "calls": {
+    "ok": 376,
+    "refused": 26
+   },
+   "tools": {
+    "approvals.request": 19,
+    "customer.ask": 141,
+    "customer.reply": 54,
+    "exchanges.open": 10,
+    "orders.get": 22,
+    "orders.list": 48,
+    "orders.reorder": 19,
+    "policy.get": 27,
+    "refunds.issue": 2,
+    "returns.open": 14,
+    "ticket.close": 43,
+    "ticket.escalate": 3
+   },
+   "questions": 141,
+   "why": null,
+   "notes": {
+    "no_call": 36,
+    "over_limit": 0,
+    "unreadable": 18
+   },
+   "model": {
+    "model_calls": 430,
+    "cut_off": 22,
+    "prompt_tokens": 1445502,
+    "new_tokens": 38132,
+    "seconds_per_episode": 166.6
+   },
+   "times": {
+    "alone": null,
+    "alone_status": "not measured",
+    "cpu_seconds_per_correct_ticket": 817.3,
+    "cpu_status": "ok"
+   }
+  }
+ },
+ "pass_k": {
+  "value": null,
+  "status": "not measured: everything is greedy and the customer is a script"
+ },
+ "reply_quality": {
+  "value": null,
+  "status": "not measured: no validated rater"
+ },
+ "data_origin": "synthetic-simulation",
+ "limitation": "Synthetic simulation. Not evidence about real customers. Does not satisfy A19."
+}

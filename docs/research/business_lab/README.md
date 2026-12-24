@@ -9,7 +9,9 @@ decision of 2026-12-23: tools, permissions and records work, the small models do
 1,380 crash cases and no unauthorized effect in 1,000 attacks, but permitted unwanted commands get through
 ([`B4_RESULTS.md`](B4_RESULTS.md)). **B4b added three limits** and met its checks on a new hidden seed: the customer
 confirms a reorder, a parcel needs the carrier's event, repeats are refused; four kinds of unwanted commands stay
-possible ([`B4B_RESULTS.md`](B4B_RESULTS.md)). Everything else is proposed. On 2026-12-22 the owner started B1 and
+possible ([`B4B_RESULTS.md`](B4B_RESULTS.md)). **Part 1 of B5 compared readers and structures** with scripted
+customers: dropping invented order numbers and a larger model helped, retrieved text hurt, and neither the adapter nor the
+workflow (against free tool use) could be told apart ([`B5_RESULTS.md`](B5_RESULTS.md)). Everything else is proposed. On 2026-12-22 the owner started B1 and
 chose a **Rust engine with PostgreSQL**. The rules are in
 [`SPEC.md`](../../../experiments/business_lab/SPEC.md) and the first study is registered in
 [`BL0_REGISTRATION.md`](../../../experiments/business_lab/BL0_REGISTRATION.md).
@@ -84,4 +86,4 @@ this design.
 | D5 | A frontier API arm, with a budget | off |
 | D6 | People for human review: Greek, German and English readers (B2) | **2026-12-23: an AI session is accepted instead** ([amendment A2](../../../experiments/business_lab/BL1_REGISTRATION.md)). Human verdicts stay `null`; [sheets are ready](../../../benchmarks/business_lab/bl1/README.md) |
 | D7 | B3 although BL-1 was missed | **decided 2026-12-23: yes, with scripted customers.** No claims about language; BL-2 stays blocked. Results: [`B3_RESULTS.md`](B3_RESULTS.md) |
-| D8 | Part 1 of B5 with scripted customers ([`B5_REGISTRATION.md`](../../../experiments/business_lab/B5_REGISTRATION.md)) | **decided 2026-12-24: yes.** No claims about language; BL-2 stays blocked |
+| D8 | Part 1 of B5 with scripted customers ([`B5_REGISTRATION.md`](../../../experiments/business_lab/B5_REGISTRATION.md)) | **decided 2026-12-24: yes.** Run the same day ([`B5_RESULTS.md`](B5_RESULTS.md)). No claims about language; BL-2 stays blocked |

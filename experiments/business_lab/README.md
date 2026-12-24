@@ -7,7 +7,8 @@ played by small models, in [`customers/`](customers/README.md); **tested: not go
 scripted customers, in [`employees/`](employees/README.md)
 ([results](../../docs/research/business_lab/B3_RESULTS.md)). Phase B4: crashes, attacks, a hidden seed and exports
 ([results](../../docs/research/business_lab/B4_RESULTS.md)). Phase B4b: three new limits in the engine
-([results](../../docs/research/business_lab/B4B_RESULTS.md)).
+([results](../../docs/research/business_lab/B4B_RESULTS.md)). Phase B5, part 1: readers and structures compared, with
+scripted customers ([results](../../docs/research/business_lab/B5_RESULTS.md)).
 
 Everything is synthetic. Results from here are never evidence about real customers; that needs
 real e-mails (protocol amendment A19).
