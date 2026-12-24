@@ -11,6 +11,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import sys
 from collections import Counter
 from collections.abc import Callable
@@ -140,6 +141,10 @@ def guard(plain: dict[str, Json], guarded: dict[str, Json]) -> Json:
     now = {e: guarded[e]["score"]["correct"] for e in dropped}
     return {
         "dropped": len(dropped),
+        # The rest are words such as "unknown" in place of a number.
+        "dropped_with_the_form_of_a_number": sum(
+            re.fullmatch(r"O-\d+", guarded[e]["note"]["dropped"]) is not None for e in dropped
+        ),
         "customer_had_no_number": sum(plain[e]["card"]["order"] is None for e in dropped),
         "made_right": sum(now[e] and not was[e] for e in dropped),
         "made_wrong": sum(was[e] and not now[e] for e in dropped),

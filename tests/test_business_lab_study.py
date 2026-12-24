@@ -326,6 +326,7 @@ def test_the_whole_analysis_on_the_small_company(tmp_path, monkeypatch):
     assert compared["C1"]["only_second_right"] == summary["guard"]["W-P"]["made_wrong"]
     assert compared["C1"]["only_first_right"] == summary["guard"]["W-P"]["made_right"] > 10
     assert summary["guard"]["W-P"]["changed_elsewhere"] == 0
+    assert summary["guard"]["W-P"]["dropped"] == summary["guard"]["W-P"]["dropped_with_the_form_of_a_number"]
     assert compared["C2"]["difference"] == 0
     assert compared["C2"]["holm_p"] == 1.0
     # Another first message than the one that was fixed is noticed.
