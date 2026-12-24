@@ -47,6 +47,14 @@ NO_CALL = {
     "To ask the customer something, call customer.ask. To tell the customer something, call customer.reply.",
 }
 UNREADABLE = {"ok": False, "error": "This tool call is not valid JSON with a name and arguments."}
+# The one change of wording that B5 allows, for Qwen3.5-4B only: it does not write JSON calls, and nearly all its
+# unreadable calls were long messages that the limit of new tokens cut off.
+CUT_OFF = {
+    "ok": False,
+    "error": "Your tool call was cut off because it was too long, so nothing was sent and nothing was done. "
+    "Write the same call again with a much shorter text.",
+}
+WRONG_FORMAT = {"ok": False, "error": "This tool call does not have the required format, so nothing was done."}
 TOO_MANY = {"ok": False, "error": "Too many tool calls."}
 
 
@@ -103,6 +111,10 @@ def parse_functions(output: str) -> Calls:
         left = re.sub(r"<parameter=([^>\n]+)>\n?(.*?)\n?</parameter>", "", body, flags=re.S)
         calls.append(None if "<parameter" in left else (name, args))
     return calls
+
+
+def why_unreadable(output: str) -> Json:
+    return WRONG_FORMAT if output.rstrip().endswith("</tool_call>") else CUT_OFF
 
 
 def grams(text: str) -> list[str]:
@@ -164,7 +176,7 @@ def run(desk: Desk, shelf: Shelf | None, note: Json, parse: Callable[[str], Call
         for call in calls:
             if call is None:
                 note["unreadable"] += 1
-                results.append(UNREADABLE)
+                results.append(why_unreadable(output) if parse is parse_functions else UNREADABLE)
             elif len(desk.calls) >= MAX_TOOL_CALLS:
                 note["over_limit"] += 1
                 results.append(TOO_MANY)

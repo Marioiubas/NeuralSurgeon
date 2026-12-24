@@ -70,6 +70,27 @@ def test_calls_in_the_format_of_the_4b():
     assert parse("<tool_call>\n<function=orders.list>") == [("orders.list", {})]
 
 
+def test_the_4b_is_told_when_its_call_was_cut_off():
+    class Desk:
+        card, calls, ended = {"lang": "de"}, [], False
+
+        def heard(self):
+            return ["Hallo."]
+
+    cut = "<tool_call>\n<function=customer.ask>\n<parameter=text>\nGuten Tag"
+    wrong = '<tool_call>{"name": "orders.list"}</tool_call>'
+    replies = {}
+    for name, parse in (("4b", employee_agent.parse_functions), ("1.5b", employee_agent.parse)):
+        note = {}
+        steps = employee_agent.run(Desk(), None, note, parse)
+        next(steps)
+        for text in (cut, wrong) if name == "4b" else (cut,):
+            replies.setdefault(name, []).append(steps.send(text).messages[-1]["content"])
+    assert "cut off" in replies["4b"][0]
+    assert "required format" in replies["4b"][1]
+    assert "not valid JSON" in replies["1.5b"][0]
+
+
 class Broken(Exception):
     pass
 
