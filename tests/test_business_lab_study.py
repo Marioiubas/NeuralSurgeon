@@ -147,6 +147,9 @@ def test_batches_do_not_change_when_finished_ones_are_left_out():
 def test_joined_caches_give_what_each_row_gives_alone():
     torch = pytest.importorskip("torch")
     qwen = pytest.importorskip("transformers.models.qwen3_5")
+    outputs = pytest.importorskip("transformers.modeling_outputs")
+    if "cache" not in outputs.CausalLMOutputWithPast.__dataclass_fields__:
+        pytest.skip("the employee models need the cache interface of the transformers release that B5 pins")
     import copy
 
     torch.manual_seed(0)
