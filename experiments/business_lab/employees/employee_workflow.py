@@ -11,9 +11,8 @@ from dataclasses import dataclass
 from typing import Any
 
 import employee_customer
-from employee_tools import Desk, Json
+from employee_tools import COMPANY, Desk, Json
 
-COMPANY = "Meridian Commerce"
 QUESTION = {
     "en": "Thank you for your message. Which order is it about, which product exactly, how many, what would you "
     "like us to do, and what is the reason?",
@@ -70,6 +69,11 @@ class Prompt:
 Steps = Generator[Prompt, str, None]
 
 
+def for_shop(text: str, company: str) -> str:
+    """A prompt with the name of another shop. Nothing else in it changes."""
+    return text.replace(COMPANY, company)
+
+
 def _refuse(name: str) -> None:
     raise ValueError(name)
 
@@ -101,11 +105,12 @@ def rows_of(orders: list[Json]) -> list[tuple[str, str]]:
 def model_reader(desk: Desk, orders: list[Json]) -> Generator[Prompt, str, Json]:
     mail = "E-mail: " + " ".join(desk.heard())
     rows = "Catalog rows:\n" + "\n".join(f"{name}: {sku}" for name, sku in rows_of(orders))
-    system = {"role": "system", "content": FIRST_SYSTEM}
+    system = {"role": "system", "content": for_shop(FIRST_SYSTEM, desk.company)}
     text = yield Prompt("first", [system, {"role": "user", "content": f"{rows}\n\n{mail}"}], 64)
     read = {k: json_object(text).get(k) for k in ("order", "sku", "quantity", "action")}
     if read["action"] in ("return", "exchange"):
-        messages = [{"role": "system", "content": SECOND_SYSTEM}, {"role": "user", "content": mail}]
+        system = {"role": "system", "content": for_shop(SECOND_SYSTEM, desk.company)}
+        messages = [system, {"role": "user", "content": mail}]
         second = json_object((yield Prompt("base", messages, 64)))
         read |= {k: second.get(k) for k in ("reason", "new_product")}
     return read

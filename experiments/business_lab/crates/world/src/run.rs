@@ -187,13 +187,9 @@ impl World<'_> {
         for body in catalog::employees() {
             self.system(body)?;
         }
-        self.system(Body::PolicySet {
-            policy: "returns-v1".into(),
-            window_days: 30,
-            exempt_families: vec!["underwear".into()],
-            approval_over_cents: 15_000,
-        })?;
-        for (body, item) in catalog::products(seed, self.config.products) {
+        let [rules, _] = self.config.shop.policies();
+        self.system(rules)?;
+        for (body, item) in catalog::products(seed, self.config.products, self.config.shop.range()) {
             self.system(body)?;
             self.items.push(item);
         }
@@ -309,12 +305,10 @@ impl World<'_> {
                 self.engine.world("supplier", Role::Supplier, None, None, Body::PurchaseReceived { po })?;
                 *self.incoming.entry(sku).or_default() -= qty;
             }
-            Job::Policy => self.system(Body::PolicySet {
-                policy: "returns-v2".into(),
-                window_days: 14,
-                exempt_families: vec!["underwear".into(), "socks".into(), "headphones".into()],
-                approval_over_cents: 10_000,
-            })?,
+            Job::Policy => {
+                let [_, rules] = self.config.shop.policies();
+                self.system(rules)?;
+            }
             Job::Ticket(_) | Job::Night(_) => unreachable!("handled by the caller"),
         }
         Ok(())
@@ -446,6 +440,7 @@ impl World<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::Shop;
 
     #[derive(Default)]
     struct Log(Vec<Event>, Vec<Goal>);
@@ -487,6 +482,37 @@ mod tests {
         let (summary, _) = play(1);
         assert_eq!(summary.head_sha256, "a67906e583c226551775970c2a8bc8ac0caa4579a3e8fc7e4fb799f0ca565774");
         assert_eq!(summary.state_sha256, "51c9c3c312cbd34b467ff78cffa5fe36e4620df277feffbcc7f6175bff50b905");
+    }
+
+    /// `BL3_REGISTRATION.md`, section 2: only names, codes and the shop differ.
+    #[test]
+    fn maserlund_is_the_twin_of_meridian_and_with_other_rules_it_is_not() {
+        let play = |shop| {
+            let (mut log, config) = (Log::default(), Config::small(1).of(shop));
+            let summary = run(&config, "test", &mut log).unwrap();
+            let skus: Vec<String> = catalog::products(1, 50, shop.range()).into_iter().map(|(_, i)| i.sku).collect();
+            // Codes become positions, everything that is written by the shop's names is left out.
+            let place = |sku: &str| skus.iter().position(|s| s == sku).unwrap();
+            let goals: Vec<_> =
+                log.1.into_iter().map(|g| (g.new_sku.as_deref().map(place), Goal { new_sku: None, ..g })).collect();
+            let sold: Vec<_> = log
+                .0
+                .iter()
+                .filter_map(|e| match &e.body {
+                    Body::OrderPlaced { order, customer, lines, total_cents, .. } => Some((
+                        (e.t, order.clone(), customer.clone(), *total_cents),
+                        lines.iter().map(|l| (place(&l.sku), l.qty, l.unit_price_cents)).collect::<Vec<_>>(),
+                    )),
+                    _ => None,
+                })
+                .collect();
+            let kinds: Vec<_> = log.0.iter().map(|e| (e.seq, e.t, std::mem::discriminant(&e.body))).collect();
+            (summary, goals, sold, kinds)
+        };
+        let [m, n, r] = Shop::ALL.map(play);
+        assert_eq!((&m.1, &m.2, &m.3), (&n.1, &n.2, &n.3));
+        assert_ne!(m.0.head_sha256, n.0.head_sha256);
+        assert_ne!(n.3, r.3);
     }
 
     #[test]

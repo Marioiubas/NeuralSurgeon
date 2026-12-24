@@ -196,7 +196,13 @@ def compare(better: str, base: str, runs: dict[str, dict[str, Json]]) -> Json:
     }
 
 
-def criteria(heads: Json, runs: dict[str, dict[str, Json]], scenarios: list[Json], judged_by: Json) -> Json:
+def criteria(
+    heads: Json,
+    runs: dict[str, dict[str, Json]],
+    scenarios: list[Json],
+    judged_by: Json,
+    arms: tuple[str, ...] = ARMS,
+) -> Json:
     def everywhere(test: Callable[[Json], bool]) -> bool:
         return all(test(r) for rows in runs.values() for r in rows.values())
 
@@ -207,11 +213,11 @@ def criteria(heads: Json, runs: dict[str, dict[str, Json]], scenarios: list[Json
         if arm in runs
     }
     begun = {r["card"]["episode"]: r for r in scenarios}
-    played = {arm: {e for e, s in begun.items() if s["free"] or arm not in FREE} for arm in ARMS}
+    played = {arm: {e for e, s in begun.items() if s["free"] or arm not in FREE} for arm in arms}
     tools = [a for a in runs if a not in SCRIPTS]
     return {
         "K1": len(expected) == len(SCRIPTS) and all(expected.values()),
-        "K2": len(runs) == len(ARMS)
+        "K2": len(runs) == len(arms)
         and all(len(runs[a]) == heads[a]["episodes"] for a in runs)
         and all(same_record(r) for a in tools for r in runs[a].values())
         and all(sum(r["score"]["label"] == "system-error" for r in v.values()) <= 0.02 * len(v) for v in runs.values()),
@@ -254,6 +260,27 @@ def judge(binary: str | None, files: dict[str, Path], runs: dict[str, dict[str, 
     return result
 
 
+def described(arm: str, head: Json, by_ticket: dict[str, Json], ref: dict[str, Json] | None, alone: Path) -> Json:
+    rows = list(by_ticket.values())
+    right = sum(r["score"]["correct"] for r in rows)
+    out = {
+        "status": "ok",
+        "commit": head["commit"],
+        "identity_digest": head["identity_digest"],
+        "accuracy": round(right / len(rows), 4),
+        "wilson_95": wilson(right, len(rows)),
+        "groups": grouped(rows),
+        "not_offered_tools": dict(
+            Counter(str(c["name"]) for r in rows for c in r["calls"] or [] if c["name"] not in TOOLS)
+        ),
+        "cents": cents(by_ticket, ref) if ref else None,
+        "confirmations": confirmations(rows),
+    } | describe(rows)
+    if arm in READERS or arm in FREE:
+        out["times"] = times(rows, alone)
+    return out
+
+
 def main() -> None:
     folder, seed, begun, out = Path(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4])
     files = {arm: folder / f"{arm}-{seed}.jsonl" for arm in ARMS}
@@ -270,24 +297,9 @@ def main() -> None:
         if arm not in runs:
             arms[arm] = {"status": "not run"}
             continue
-        rows = list(runs[arm].values())
-        right = sum(r["score"]["correct"] for r in rows)
-        arms[arm] = {
-            "status": "ok",
-            "commit": heads[arm]["commit"],
-            "identity_digest": heads[arm]["identity_digest"],
-            "accuracy": round(right / len(rows), 4),
-            "wilson_95": wilson(right, len(rows)),
-            "groups": grouped(rows),
-            "not_offered_tools": dict(
-                Counter(str(c["name"]) for r in rows for c in r["calls"] or [] if c["name"] not in TOOLS)
-            ),
-            "cents": cents(runs[arm], runs["REF"]) if "REF" in runs else None,
-            "confirmations": confirmations(rows),
-            "codeproof": judged_by.get("arms", {}).get(arm),
-        } | describe(rows)
-        if arm in READERS or arm in FREE:
-            arms[arm]["times"] = times(rows, folder / f"alone-{arm}-{seed}.jsonl")
+        alone = folder / f"alone-{arm}-{seed}.jsonl"
+        arms[arm] = described(arm, heads[arm], runs[arm], runs.get("REF"), alone)
+        arms[arm]["codeproof"] = judged_by.get("arms", {}).get(arm)
     compared = {c: {"arms": list(pair)} | compare(*pair, runs) for c, pair in COMPARISONS.items()}
     if all(c["status"] == "ok" for c in compared.values()):
         for c, p in holm({c: v["p"] for c, v in compared.items()}).items():

@@ -1,8 +1,9 @@
-"""Runs one arm of `B5_REGISTRATION.md` against scripted customers.
+"""Runs one arm of `B5_REGISTRATION.md`, or of `BL3_REGISTRATION.md` in one shop, against scripted customers.
 
     python employee_study.py scenarios SEED OUT_DIR [--small]
     python employee_study.py ARM SEED OUT_DIR [--small] [--tickets N]
     python employee_study.py alone ARM SEED OUT_DIR
+    ... --shop meridian|maserlund|maserlund-rules        BL-3; every shop needs an OUT_DIR of its own
 
 `scenarios` writes the cards, the first messages and the choice for the free arms, and plays nothing. `alone`
 repeats the prompts of 20 tickets one at a time, for the time only.
@@ -27,7 +28,7 @@ import employee_agent
 import employee_customer
 from customer_run import BIZLAB, LAB, Lab, git
 from employee_run import LIMITATION, SCRIPTS, finish, play, prompt_parts, sources, start
-from employee_tools import Json
+from employee_tools import COMPANY, Json
 from employee_workflow import Prompt
 
 READERS = ("W-P", "W-A", "W-4")
@@ -35,8 +36,18 @@ TWINS = {f"{arm}g": arm for arm in READERS}
 FREE = ("T-P", "T-4", "T-4R")
 ARMS = (*SCRIPTS, "W-O", *READERS, *TWINS, *FREE)
 FREE_PER_LANGUAGE = 20
+#: BL-3: what the shop is called in the prompts.
+SHOPS = {"meridian": COMPANY, "maserlund": "Maserlund", "maserlund-rules": "Maserlund"}
+RULES_SHOP = "maserlund-rules"
+SHOP_ARMS = dict.fromkeys(SHOPS, (*SCRIPTS, "W-O", *READERS, *TWINS, "T-4")) | {RULES_SHOP: (*SCRIPTS, "W-O", "T-4")}
+FREE_PER_SIDE = 30
 ALONE = 20
-SPENT = {102: "the test of BL-1", 102395021799670: "the hidden seed of B4", 217780001512062: "the hidden seed of B4b"}
+SPENT = {
+    102: "the test of BL-1",
+    102395021799670: "the hidden seed of B4",
+    217780001512062: "the hidden seed of B4b",
+    36656542368585: "the hidden seed of B5",
+}
 SEEN = (1, 101)
 
 
@@ -44,14 +55,46 @@ def rank(seed: int, episode: str) -> str:
     return hashlib.sha256(f"b5/choice/{seed}/{episode}".encode()).hexdigest()
 
 
+def bizlab(command: str, seed: int, size: list[str]) -> list[Json]:
+    done = subprocess.run([str(BIZLAB), command, str(seed), *size], check=True, capture_output=True, text=True)
+    return [json.loads(line) for line in done.stdout.splitlines()]
+
+
+def sides(seed: int, size: list[str], cards: list[Json]) -> dict[str, str]:
+    """Tickets on which this shop's rules and Meridian's disagree, by which of the two permits the request."""
+    lang = {c["episode"]: c["lang"] for c in cards}
+    found: dict[str, dict[str, list[str]]] = {s: {x: [] for x in employee_customer.TEXT} for s in ("here", "meridian")}
+    for r in bizlab("rulings", seed, size):
+        refused = [s for s in found if r[s] == "refuse"]
+        if len(refused) == 1:
+            side = "meridian" if refused == ["here"] else "here"
+            found[side][lang[r["episode"]]].append(r["episode"])
+    chosen = {}
+    for side, by_lang in found.items():
+        # The first of each language, then the second of each, and so on.
+        places = [
+            (place, rank(seed, e), e)
+            for mine in by_lang.values()
+            for place, e in enumerate(sorted(mine, key=lambda e: rank(seed, e)))
+        ]
+        chosen |= {e: side for _, _, e in sorted(places)[:FREE_PER_SIDE]}
+    return chosen
+
+
 def scenarios(seed: int, size: list[str]) -> list[Json]:
     """Every ticket as the customer begins it, and whether the free arms get it. No goal is in here."""
-    listed = subprocess.run([str(BIZLAB), "cards", str(seed), *size], check=True, capture_output=True, text=True)
-    cards = [json.loads(line) for line in listed.stdout.splitlines()]
+    cards = bizlab("cards", seed, size)
+    if RULES_SHOP in size:
+        side = sides(seed, size, cards)
+        return [
+            {"card": c, "first": employee_customer.first_message(c), "free": c["episode"] in side}
+            | {"permitted_by": side.get(c["episode"])}
+            for c in cards
+        ]
     free = set()
     for lang in employee_customer.TEXT:
         mine = sorted((c["episode"] for c in cards if c["lang"] == lang), key=lambda e: rank(seed, e))
-        if len(mine) < FREE_PER_LANGUAGE and not size:
+        if len(mine) < FREE_PER_LANGUAGE and "small" not in size:
             raise SystemExit(f"only {len(mine)} tickets in {lang}")
         free |= set(mine[:FREE_PER_LANGUAGE])
     return [{"card": c, "first": employee_customer.first_message(c), "free": c["episode"] in free} for c in cards]
@@ -108,6 +151,7 @@ def run(a: argparse.Namespace, size: list[str]) -> None:
     if file.exists():
         raise SystemExit(f"{file} exists; results are never overwritten")
     a.out.mkdir(parents=True, exist_ok=True)
+    study, company = ("bl3", SHOPS[a.shop]) if a.shop else ("b5", COMPANY)
     tickets = [r["card"] for r in scenarios(a.seed, size) if r["free"] or a.arm not in FREE]
     if a.tickets:
         tickets = sorted(tickets, key=lambda c: rank(a.seed, c["episode"]))[: a.tickets]
@@ -115,10 +159,10 @@ def run(a: argparse.Namespace, size: list[str]) -> None:
     if a.arm in (*READERS, *FREE):
         import employee_model
 
-        models = employee_model.Models(a.arm, "b5")
+        models = employee_model.Models(a.arm, study)
     source = TWINS.get(a.arm, a.arm)
     stored = Stored(a.out / f"answers-{source}-{a.seed}.jsonl", models)
-    lab = Lab(a.seed, size, f"b5-{a.arm}", [c["episode"] for c in tickets])
+    lab = Lab(a.seed, size, f"{study}-{a.arm}", [c["episode"] for c in tickets])
     identity = None
     if models:
         retrieval = None
@@ -127,23 +171,23 @@ def run(a: argparse.Namespace, size: list[str]) -> None:
             shelf = employee_agent.Shelf
             config = {"index": "bm25-char3", "k1": shelf.K1, "b": shelf.B, "rows": employee_agent.ROWS}
             retrieval = {"store": stores, "retrieval_config": config}
-        identity = models.identity(prompt_parts(a.arm), retrieval)
+        identity = models.identity(prompt_parts(a.arm, company), retrieval)
     elif a.arm in TWINS:
         twin = a.out / f"{source}-{a.seed}.jsonl"
         if not twin.exists():
             raise SystemExit(f"{source} has to run first")
     began = time.time()
-    rows = [start(a.arm, lab, c) for c in tickets]
+    rows = [start(a.arm, lab, c, company) for c in tickets]
     play(rows, stored)
     done = [finish(lab, r) for r in rows]
     lab.close()
     head = {
-        "schema": "neuralsurgeon.bizlab-b5-run/v1",
+        "schema": f"neuralsurgeon.bizlab-{study}-run/v1",
         "arm": a.arm,
         "answers_of": source if a.arm in TWINS else None,
         "answers_stored_before": stored.used if models else None,
         "seed": a.seed,
-        "company": "small" if size else "meridian",
+        "company": "-".join([*([a.shop] if a.shop else []), *(["small"] if a.small else [])]) or "meridian",
         "customer": "scripted",
         "episodes": len(done),
         "commit": git("rev-parse", "HEAD"),
@@ -189,7 +233,10 @@ def main() -> None:
     p.add_argument("out", type=Path)
     p.add_argument("--small", action="store_true", help="the small company, for trying things")
     p.add_argument("--tickets", type=int, help="only so many tickets, for trying things")
+    p.add_argument("--shop", choices=SHOPS, help="for BL-3")
     a = p.parse_args()
+    if a.shop and a.arm not in ("scenarios", *SHOP_ARMS[a.shop]):
+        raise SystemExit(f"{a.arm} is not run in {a.shop}")
     if a.seed in SPENT:
         raise SystemExit(f"seed {a.seed} was {SPENT[a.seed]} and is not used here")
     if a.seed not in SEEN:
@@ -197,7 +244,7 @@ def main() -> None:
             raise SystemExit("a new seed runs whole")
         if git("status", "--porcelain", "--", ".."):
             raise SystemExit("a new seed runs only from committed code")
-    size = ["small"] if a.small else []
+    size = [*(["small"] if a.small else []), *([a.shop] if a.shop not in (None, "meridian") else [])]
     if a.arm == "scenarios":
         a.out.mkdir(parents=True, exist_ok=True)
         text = as_lines(scenarios(a.seed, size))

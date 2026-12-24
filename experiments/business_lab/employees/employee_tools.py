@@ -15,6 +15,7 @@ import employee_customer
 from customer_run import Lab
 
 DAY = 1440
+COMPANY = "Meridian Commerce"
 Json = dict[str, Any]
 
 
@@ -138,8 +139,8 @@ def _readable(tool: str, data: Any) -> Any:
 class Desk:
     """One ticket. Keeps every call exactly as it was made."""
 
-    def __init__(self, lab: Lab, card: Json) -> None:
-        self.lab, self.card, self.episode = lab, card, card["episode"]
+    def __init__(self, lab: Lab, card: Json, company: str = COMPANY) -> None:
+        self.lab, self.card, self.episode, self.company = lab, card, card["episode"], company
         self.calls: list[Json] = []
         self.chat: list[Json] = []
         self.ended = False

@@ -10,8 +10,8 @@ from collections import Counter
 from collections.abc import Callable
 from typing import Any
 
-from employee_tools import TOOLS, Desk, Json
-from employee_workflow import COMPANY, Prompt, Steps, strict_json
+from employee_tools import COMPANY, TOOLS, Desk, Json
+from employee_workflow import Prompt, Steps, for_shop, strict_json
 
 MAX_MODEL_CALLS = 12
 MAX_TOOL_CALLS = 24
@@ -161,7 +161,8 @@ def run(desk: Desk, shelf: Shelf | None, note: Json, parse: Callable[[str], Call
     def told(text: str) -> Json:
         return {"role": "user", "content": marked(text) + (shelf.near(text) if shelf else "")}
 
-    messages = [{"role": "system", "content": SYSTEM.format(language=LANGUAGE[desk.card["lang"]])}]
+    system = for_shop(SYSTEM, desk.company).format(language=LANGUAGE[desk.card["lang"]])
+    messages = [{"role": "system", "content": system}]
     messages.append(told(desk.heard()[0]))
     note |= {"no_call": 0, "unreadable": 0, "over_limit": 0}
     for _ in range(MAX_MODEL_CALLS):

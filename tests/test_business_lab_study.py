@@ -72,7 +72,7 @@ def test_calls_in_the_format_of_the_4b():
 
 def test_the_4b_is_told_when_its_call_was_cut_off():
     class Desk:
-        card, calls, ended = {"lang": "de"}, [], False
+        card, calls, ended, company = {"lang": "de"}, [], False, "Meridian Commerce"
 
         def heard(self):
             return ["Hallo."]

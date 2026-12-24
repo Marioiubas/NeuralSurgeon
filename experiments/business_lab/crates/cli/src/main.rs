@@ -10,6 +10,7 @@ mod history;
 #[cfg(test)]
 mod roles;
 mod serve;
+mod shops;
 mod storage;
 
 use std::path::Path;
@@ -17,7 +18,7 @@ use std::process::ExitCode;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use bizlab_engine::Bug;
-use bizlab_world::Config;
+use bizlab_world::{Config, Shop};
 use serde_json::{Value, json};
 
 use history::Tally;
@@ -25,14 +26,18 @@ use history::Tally;
 const USAGE: &str = "usage:
   bizlab histories <out.json> [histories] [commands]     C1, C2, C3
   bizlab bugs <out.json> [histories] [commands]          C4 (needs --features planted-bugs)
-  bizlab company <out-dir> <database url> <seed> [small] C3, C5 to C8
+  bizlab company <out-dir> <database url> <seed> [small] [shop]
+                                                         C3, C5 to C8
   bizlab storage <out.json> <database url>               C9 to C11
   bizlab scenarios <out-dir> <seed> [quick]              B4: attack scripts and crash cases, not played
   bizlab crashes <out-dir> <database url> <seed> [quick] B4: D1 to D5, B4b: P7
   bizlab attacks <out-dir> <seed> [quick]                B4: A1 to A4
   bizlab attack-control <out.json> <seed> [quick]        B4: A5 (needs --features planted-bugs)
-  bizlab cards <seed> [small]                            what each simulated customer knows
-  bizlab serve <seed> [small]                            conversations over standard input and output";
+  bizlab cards <seed> [small] [shop]                     what each simulated customer knows
+  bizlab serve <seed> [small] [shop]                     conversations over standard input and output
+  bizlab products <seed> [small] [shop]                  the catalogue by position
+  bizlab rulings <seed> [small] [shop]                   the right end of each ticket, here and by Meridian's rules
+A shop is meridian (without a word), maserlund or maserlund-rules.";
 
 #[derive(Debug)]
 pub struct Failure(pub String);
@@ -162,9 +167,15 @@ fn write(path: &str, value: &Value) -> Result<bool, Failure> {
     Ok(passed)
 }
 
+/// `size` may name `small` and a shop, in any order.
 fn config(seed: &str, size: &[&str]) -> Result<Config, Failure> {
     let seed = seed.parse()?;
-    Ok(if size == ["small"] { Config::small(seed) } else { Config::meridian(seed) })
+    let mut config = if size.contains(&"small") { Config::small(seed) } else { Config::meridian(seed) };
+    for word in size.iter().filter(|w| **w != "small") {
+        let shop = Shop::ALL.into_iter().find(|s| s.name() == *word);
+        config = config.of(shop.ok_or_else(|| Failure(format!("no shop {word}")))?);
+    }
+    Ok(config)
 }
 
 /// The company and the attacks of each kind; `None` is the registered number.
@@ -205,6 +216,14 @@ fn main_or_fail() -> Result<bool, Failure> {
         }
         ["cards", seed, size @ ..] => {
             print!("{}", serve::cards(&config(seed, size)?)?);
+            Ok(true)
+        }
+        ["products", seed, size @ ..] => {
+            print!("{}", shops::products(&config(seed, size)?)?);
+            Ok(true)
+        }
+        ["rulings", seed, size @ ..] => {
+            print!("{}", shops::rulings(&config(seed, size)?)?);
             Ok(true)
         }
         ["serve", seed, size @ ..] => {
