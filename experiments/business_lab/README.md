@@ -9,7 +9,8 @@ scripted customers, in [`employees/`](employees/README.md)
 ([results](../../docs/research/business_lab/B4_RESULTS.md)). Phase B4b: three new limits in the engine
 ([results](../../docs/research/business_lab/B4B_RESULTS.md)). Phase B5, part 1: readers and structures compared, with
 scripted customers ([results](../../docs/research/business_lab/B5_RESULTS.md)). BL-3: the same tickets in another shop
-([results](../../docs/research/business_lab/BL3_RESULTS.md)).
+([results](../../docs/research/business_lab/BL3_RESULTS.md)). BL-3b: the same with other examples in the prompt
+([results](../../docs/research/business_lab/BL3B_RESULTS.md)).
 
 Everything is synthetic. Results from here are never evidence about real customers; that needs
 real e-mails (protocol amendment A19).
@@ -24,9 +25,9 @@ real e-mails (protocol amendment A19).
 | [`B4B_REGISTRATION.md`](B4B_REGISTRATION.md), [`B4B_FREEZE.md`](B4B_FREEZE.md) | Limits for permitted but unwanted commands, rules version 3 |
 | [`B5_REGISTRATION.md`](B5_REGISTRATION.md) | Readers, guard, retrieval and workflow compared, with scripted customers |
 | [`B5_FREEZE.md`](B5_FREEZE.md) | What is frozen for B5, the trials seen before, and where its hidden seed comes from |
-| [`BL3_REGISTRATION.md`](BL3_REGISTRATION.md) | The same systems in another shop with other products and rules; built, not yet run. Its catalogue is in [`shops`](shops/README.md) |
+| [`BL3_REGISTRATION.md`](BL3_REGISTRATION.md) | The same systems in another shop with other products and rules; run 2026-12-24 and 25. Its catalogue is in [`shops`](shops/README.md) |
 | [`BL3_FREEZE.md`](BL3_FREEZE.md) | What is frozen for BL-3, and the source of its hidden seed |
-| [`BL3B_REGISTRATION.md`](BL3B_REGISTRATION.md) | Follow-up to BL-3: only the example of a product code in the prompt changes. Registered and frozen 2026-12-25 ([`BL3B_FREEZE.md`](BL3B_FREEZE.md)) |
+| [`BL3B_REGISTRATION.md`](BL3B_REGISTRATION.md) | Follow-up to BL-3: only the example of a product code in the prompt changes. Registered, frozen and run 2026-12-25 ([`BL3B_FREEZE.md`](BL3B_FREEZE.md)) |
 | `crates/log` | Event format: the only code the engine and the evaluator share |
 | `crates/engine` | State, commands, permissions, PostgreSQL store |
 | `crates/eval` | Audit of a log, second implementation of the rules, scoring |

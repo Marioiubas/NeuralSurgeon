@@ -13,7 +13,9 @@ possible ([`B4B_RESULTS.md`](B4B_RESULTS.md)). **Part 1 of B5 compared readers a
 customers: dropping invented order numbers and a larger model helped, retrieved text hurt, and neither the adapter nor the
 workflow (against free tool use) could be told apart ([`B5_RESULTS.md`](B5_RESULTS.md)). **BL-3 played the same tickets in
 another shop**: the 4B held, the guard and the larger model helped again, and the adapter got worse and fell behind the
-plain prompt ([`BL3_RESULTS.md`](BL3_RESULTS.md)). Everything else is proposed. On 2026-12-22 the owner started B1 and
+plain prompt ([`BL3_RESULTS.md`](BL3_RESULTS.md)). **BL-3b found the reason**: an example of a product code in the prompt that
+did not fit the new shop. With a fitting one, or none, the adapter is level with the old shop again, but not ahead of the plain
+prompt ([`BL3B_RESULTS.md`](BL3B_RESULTS.md)). Everything else is proposed. On 2026-12-22 the owner started B1 and
 chose a **Rust engine with PostgreSQL**. The rules are in
 [`SPEC.md`](../../../experiments/business_lab/SPEC.md) and the first study is registered in
 [`BL0_REGISTRATION.md`](../../../experiments/business_lab/BL0_REGISTRATION.md).
@@ -90,4 +92,4 @@ this design.
 | D7 | B3 although BL-1 was missed | **decided 2026-12-23: yes, with scripted customers.** No claims about language; BL-2 stays blocked. Results: [`B3_RESULTS.md`](B3_RESULTS.md) |
 | D8 | Part 1 of B5 with scripted customers ([`B5_REGISTRATION.md`](../../../experiments/business_lab/B5_REGISTRATION.md)) | **decided 2026-12-24: yes.** Run the same day ([`B5_RESULTS.md`](B5_RESULTS.md)). No claims about language; BL-2 stays blocked |
 | D9 | BL-3 with scripted customers and a catalogue written by a separate AI session ([`BL3_REGISTRATION.md`](../../../experiments/business_lab/BL3_REGISTRATION.md)) | **decided 2026-12-24: yes, on both points.** No claims about language; BL-2 stays blocked |
-| D10 | Build and run BL-3b: only the example of a product code in the prompt changes ([`BL3B_REGISTRATION.md`](../../../experiments/business_lab/BL3B_REGISTRATION.md)) | **decided 2026-12-25 by the owner: yes, as registered** |
+| D10 | Build and run BL-3b: only the example of a product code in the prompt changes ([`BL3B_REGISTRATION.md`](../../../experiments/business_lab/BL3B_REGISTRATION.md)) | **decided 2026-12-25 by the owner: yes, as registered.** Done: [`BL3B_RESULTS.md`](BL3B_RESULTS.md) |

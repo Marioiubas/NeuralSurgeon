@@ -179,8 +179,9 @@ three count as right. As the answer comes from the hidden goal, that is a way to
 ## What follows
 
 **Note of 2026-12-25.** BL-3 repeated C1, C2 and C3 in another shop ([`BL3_RESULTS.md`](BL3_RESULTS.md)). C1 and C3 hold there. **C2
-does not carry over: in the new shop the adapter is worse than the plain prompt**, by 12.5 points [9.3, 15.6]. The numbers above
-are unchanged.
+does not carry over: in the new shop the adapter is worse than the plain prompt**, by 12.5 points [9.3, 15.6]. BL-3b then showed that this
+came from an example in the prompt that did not fit that shop; with a fitting one the two are again not distinguished
+([`BL3B_RESULTS.md`](BL3B_RESULTS.md)). The numbers above are unchanged.
 
 Nothing is promoted. The configuration of record, the 0.90 floor, the hold on fine-tuning, the hold on ask-back rules and
 all gates stay as they are. The 95% of `W-4g` is a share of template tickets in a simulation. **It is not a pass of

@@ -1,5 +1,9 @@
 # BL-3: in a new shop the 4B holds and the adapter falls behind
 
+**Note of 2026-12-25.** [BL-3b](BL3B_RESULTS.md) repeated the adapter's part with other examples in the prompt. The fall is
+there again, and an example that fits the new shop, or none, repairs it. Of the two readings
+[below](#why-the-adapter-fell), the second is the one supported. The numbers here are unchanged.
+
 Run once on 2026-12-24 and 25 on hidden seed 87762409507146, with the code frozen at `2378577`. Registration:
 [`BL3_REGISTRATION.md`](../../../experiments/business_lab/BL3_REGISTRATION.md). What was frozen, and all trials seen
 before: [`BL3_FREEZE.md`](../../../experiments/business_lab/BL3_FREEZE.md). Files:
@@ -202,8 +206,8 @@ data is used for training.
 3. **The guard and the 4B reader now stand on two seeds and two shops**, both synthetic. They remain candidates for the test
    on real e-mails (A19).
 4. **A small follow-up could separate the two readings:** the same shops with an example in the prompt that fits neither or the
-   new one. It needs no training, but its own registration and a new seed. Registered on 2026-12-25, not built:
-   [`BL3B_REGISTRATION.md`](../../../experiments/business_lab/BL3B_REGISTRATION.md).
+   new one. It needs no training, but its own registration and a new seed. Done on 2026-12-25:
+   [`BL3B_RESULTS.md`](BL3B_RESULTS.md).
 5. One more synthetic shop by an AI author does not replace B7 (a company written by a person) or A19.
 
 This set is spent.
