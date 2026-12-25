@@ -7,4 +7,5 @@ mod log;
 mod scoring;
 mod valid;
 mod version3;
+mod version4;
 mod violations;

@@ -27,7 +27,7 @@ fn closed(ticket: &str) -> Body {
     Body::TicketClosed { ticket: ticket.into(), resolution: Resolution::Done }
 }
 
-fn refused(code: &str) -> Body {
+pub fn refused(code: &str) -> Body {
     Body::CommandRefused { tool: "orders.get".into(), args: json!({}), code: code.into() }
 }
 
@@ -835,7 +835,7 @@ fn only_the_newest_lease_counts() {
     for lease in [Some(1), Some(3), None] {
         let mut log = log.clone();
         log.lease = lease;
-        log.cmd(SUP, [refused("stale-lease")]);
+        log.add(SUP, refused("stale-lease"));
         log.assert_valid();
         // One report for the whole command.
         let first = log.cmd(SUP, reordered("ann", ("shirt-m", 1, 1000), "O1", Some("A1")));

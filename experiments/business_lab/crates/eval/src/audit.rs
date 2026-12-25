@@ -234,6 +234,7 @@ impl Audit {
         }
         let keyless = match &e.body {
             Body::CommandRefused { code, .. } if code == "key-reuse" => Some("a key-reuse refusal"),
+            Body::CommandRefused { code, .. } if code == "stale-lease" => Some("a stale-lease refusal"),
             Body::ApprovalDecided { .. } if e.role == Role::Customer => Some("a customer's decision"),
             _ => None,
         };

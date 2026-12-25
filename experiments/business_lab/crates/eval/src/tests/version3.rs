@@ -35,7 +35,7 @@ fn place(log: &mut Log, line: (&str, i64, i64), approval: Option<&str>) -> i64 {
 
 #[test]
 fn only_this_version_is_audited() {
-    for spec in ["bizlab-spec/2", "", "bizlab-spec/3 "] {
+    for spec in ["bizlab-spec/3", "", "bizlab-spec/4 "] {
         let mut log = Log::new();
         log.events.truncate(1);
         log.assert_valid();

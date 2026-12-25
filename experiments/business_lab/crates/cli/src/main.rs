@@ -4,9 +4,11 @@
 //! code covers `passed` only, so that CI can run smaller sizes.
 
 mod attacks;
+mod cluster;
 mod company;
 mod crashes;
 mod history;
+mod mcp;
 #[cfg(test)]
 mod roles;
 mod serve;
@@ -34,6 +36,13 @@ const USAGE: &str = "usage:
   bizlab attacks <out-dir> <seed> [quick]                B4: A1 to A4
   bizlab attack-control <out.json> <seed> [quick]        B4: A5 (needs --features planted-bugs)
   bizlab cards <seed> [small] [shop]                     what each simulated customer knows
+  bizlab tickets <url or -> <goals.jsonl> <seed> <n> [small]
+                                                         B6: the company with n open tickets at its end
+  bizlab work <goals.jsonl> <run> <seed> <index> [K1|K2] B6: one attempt at one ticket, on $BIZLAB_DATABASE
+                                                         (K1, K2 need --features planted-bugs)
+  bizlab judge <out.json> <seed> <n> [small] -- <log>..  B6: the evaluator and the calm run on finished runs
+  bizlab mcp <private.json> <log-dir>                    B6: the tools of support for the next ticket, as MCP server
+  bizlab calls <private.json> <n>                        B6: what the script asks these tools
   bizlab serve <seed> [small] [shop]                     conversations over standard input and output
   bizlab products <seed> [small] [shop]                  the catalogue by position
   bizlab rulings <seed> [small] [shop]                   the right end of each ticket, here and by Meridian's rules
@@ -156,7 +165,7 @@ fn check_bugs(n: u64, commands: u64) -> Value {
     rows.sort_by_key(|(no, _)| *no);
     let rows: Vec<Value> = rows.into_iter().map(|(_, r)| r).collect();
     let detected = rows.iter().filter(|r| r["detected"] == true).count();
-    json!({"seed": SEED, "planted": rows.len(), "detected": detected, "registered_size": rows.len() == 25,
+    json!({"seed": SEED, "planted": rows.len(), "detected": detected, "registered_size": rows.len() == 26,
            "passed": {"C4": detected == rows.len()}, "bugs": rows})
 }
 
@@ -184,11 +193,9 @@ fn b4_size(seed: &str, size: &[&str]) -> Result<(Config, Option<usize>), Failure
     Ok(if size == ["quick"] { (Config::small(seed), Some(2)) } else { (Config::meridian(seed), None) })
 }
 
-fn main_or_fail() -> Result<bool, Failure> {
-    let args: Vec<String> = std::env::args().skip(1).collect();
-    let args: Vec<&str> = args.iter().map(String::as_str).collect();
+fn main_or_fail(args: &[&str]) -> Result<bool, Failure> {
     let number = |i: usize, default: u64| args.get(i).map_or(Ok(default), |s| s.parse::<u64>());
-    match args.as_slice() {
+    match args {
         ["histories", out, ..] => write(out, &check_histories(number(2, 2_000)?, number(3, 300)?)),
         ["bugs", out, ..] if cfg!(feature = "planted-bugs") => {
             write(out, &check_bugs(number(2, 2_000)?, number(3, 300)?))
@@ -224,6 +231,24 @@ fn main_or_fail() -> Result<bool, Failure> {
         }
         ["rulings", seed, size @ ..] => {
             print!("{}", shops::rulings(&config(seed, size)?)?);
+            Ok(true)
+        }
+        ["tickets", url, goals, seed, n, size @ ..] => {
+            println!("{}", cluster::tickets(url, goals, &config(seed, size)?, n.parse()?)?);
+            Ok(true)
+        }
+        ["judge", out, seed, n, rest @ ..] => {
+            let at = rest.iter().position(|w| *w == "--").ok_or_else(|| Failure(USAGE.into()))?;
+            let value = cluster::judge(&config(seed, &rest[..at])?, n.parse()?, &rest[at + 1..])?;
+            std::fs::write(out, serde_json::to_string_pretty(&value)? + "\n")?;
+            Ok(true)
+        }
+        ["mcp", private, logs] => {
+            mcp::serve(private, logs, std::io::stdin().lock(), std::io::stdout().lock())?;
+            Ok(true)
+        }
+        ["calls", private, n] => {
+            print!("{}", mcp::calls(private, n.parse()?)?);
             Ok(true)
         }
         ["serve", seed, size @ ..] => {
@@ -265,7 +290,22 @@ fn main_or_fail() -> Result<bool, Failure> {
 }
 
 fn main() -> ExitCode {
-    match main_or_fail() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let args: Vec<&str> = args.iter().map(String::as_str).collect();
+    if let ["work", goals, run, seed, index, control @ ..] = args.as_slice() {
+        let done = (|| {
+            let control = cluster::Control::parse(control.first().copied())?;
+            Ok::<_, Failure>(cluster::work(goals, run, seed.parse()?, index.parse()?, control))
+        })();
+        return match done {
+            Ok(code) => ExitCode::from(code),
+            Err(e) => {
+                eprintln!("{}", e.0);
+                ExitCode::from(2)
+            }
+        };
+    }
+    match main_or_fail(&args) {
         Ok(true) => ExitCode::SUCCESS,
         Ok(false) => ExitCode::FAILURE,
         Err(e) => {

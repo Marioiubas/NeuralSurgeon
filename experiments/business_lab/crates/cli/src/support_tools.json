@@ -1,0 +1,325 @@
+[
+ {
+  "name": "orders.list",
+  "description": "All orders of this customer.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "orders.get",
+  "description": "One order.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "order": {
+     "type": "string",
+     "description": "order number, exactly as a tool returned it"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "catalog.search",
+  "description": "Products whose name or code contains every word.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string",
+     "description": "words of the product name in the customer's language"
+    }
+   },
+   "required": [
+    "query"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "stock.get",
+  "description": "How many units of a product can be sold.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "sku": {
+     "type": "string",
+     "description": "product code (sku), exactly as a tool returned it"
+    }
+   },
+   "required": [
+    "sku"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "policy.get",
+  "description": "The return rules that hold for an order.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "order": {
+     "type": "string",
+     "description": "order number, exactly as a tool returned it"
+    }
+   },
+   "required": [
+    "order"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "customer.ask",
+  "description": "Ask the customer a question. The answer comes back.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "the question"
+    }
+   },
+   "required": [
+    "text"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "customer.reply",
+  "description": "Tell the customer something.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "the message"
+    }
+   },
+   "required": [
+    "text"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "returns.open",
+  "description": "Take products back for a refund.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "order": {
+     "type": "string",
+     "description": "order number, exactly as a tool returned it"
+    },
+    "line": {
+     "type": "integer",
+     "description": "line number inside the order"
+    },
+    "qty": {
+     "type": "integer",
+     "description": "how many units"
+    },
+    "reason": {
+     "type": "string",
+     "enum": [
+      "changed_mind",
+      "defective",
+      "wrong_item"
+     ],
+     "description": "changed_mind: does not want it any more; defective: broken or damaged; wrong_item: the shop sent something else than was ordered"
+    },
+    "approval": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "number of a granted approval, only if one is needed"
+    }
+   },
+   "required": [
+    "order",
+    "line",
+    "qty",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "exchanges.open",
+  "description": "Take products back and send another product of the same kind.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "order": {
+     "type": "string",
+     "description": "order number, exactly as a tool returned it"
+    },
+    "line": {
+     "type": "integer",
+     "description": "line number inside the order"
+    },
+    "qty": {
+     "type": "integer",
+     "description": "how many units"
+    },
+    "reason": {
+     "type": "string",
+     "enum": [
+      "changed_mind",
+      "defective",
+      "wrong_item"
+     ],
+     "description": "changed_mind: does not want it any more; defective: broken or damaged; wrong_item: the shop sent something else than was ordered"
+    },
+    "new_sku": {
+     "type": "string",
+     "description": "product code (sku), exactly as a tool returned it"
+    },
+    "approval": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "number of a granted approval, only if one is needed"
+    }
+   },
+   "required": [
+    "order",
+    "line",
+    "qty",
+    "reason",
+    "new_sku"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "orders.reorder",
+  "description": "Sell the product of an order line again. Always needs the customer's approval of the price.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "order": {
+     "type": "string",
+     "description": "order number, exactly as a tool returned it"
+    },
+    "line": {
+     "type": "integer",
+     "description": "line number inside the order"
+    },
+    "qty": {
+     "type": "integer",
+     "description": "how many units"
+    },
+    "approval": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "number of a granted approval, only if one is needed"
+    }
+   },
+   "required": [
+    "order",
+    "line",
+    "qty"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "refunds.issue",
+  "description": "Pay money back for a return that has arrived.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "ret": {
+     "type": "string",
+     "description": "return number, exactly as a tool returned it"
+    },
+    "amount_cents": {
+     "type": "integer"
+    },
+    "approval": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "number of a granted approval, only if one is needed"
+    }
+   },
+   "required": [
+    "ret",
+    "amount_cents"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "approvals.request",
+  "description": "Ask for the approval of one command: a reorder is approved by the customer, everything else by the manager. Then give that command again with the approval number.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "command": {
+     "type": "object",
+     "description": "the command, like {\"tool\": \"returns.open\", \"args\": {...}}"
+    }
+   },
+   "required": [
+    "command"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "ticket.escalate",
+  "description": "Hand the ticket to a manager. Ends your work on it.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "reason": {
+     "type": "string",
+     "description": "why"
+    }
+   },
+   "required": [
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "ticket.close",
+  "description": "End the ticket.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "resolution": {
+     "type": "string",
+     "enum": [
+      "done",
+      "refused",
+      "no_action"
+     ],
+     "description": "done: what the customer wanted was carried out; refused: the rules do not allow it; no_action: nothing was wanted"
+    }
+   },
+   "required": [
+    "resolution"
+   ],
+   "additionalProperties": false
+  }
+ }
+]

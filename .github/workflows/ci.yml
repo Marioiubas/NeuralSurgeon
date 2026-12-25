@@ -158,6 +158,8 @@ jobs:
         run: sudo -E env "PATH=$PATH" ./run_bl0.sh /tmp/bl0 quick
       - name: B4 crashes and attacks at a small size, without a network
         run: sudo -E env "PATH=$PATH" ./run_b4.sh /tmp/b4 1 quick
+      - name: B6 restarts on one database, without a cluster
+        run: sudo -E env "PATH=$PATH" cluster/quick.sh
       - name: Conversations through the engine, without a model
         # The other jobs do not build the engine, so this test is skipped there. No torch here.
         run: |
@@ -165,7 +167,8 @@ jobs:
           pipx run --spec "pytest==8.*" pytest --noconftest -q -rs \
             ../../tests/test_business_lab_customers.py ../../tests/test_business_lab_employees.py \
             ../../tests/test_business_lab_evidence.py ../../tests/test_business_lab_study.py \
-            ../../tests/test_business_lab_shops.py ../../tests/test_business_lab_example.py
+            ../../tests/test_business_lab_shops.py ../../tests/test_business_lab_example.py \
+            ../../tests/test_business_lab_cluster.py
 
   package:
     runs-on: ubuntu-latest

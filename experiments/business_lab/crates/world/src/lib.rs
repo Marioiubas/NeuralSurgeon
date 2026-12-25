@@ -13,7 +13,9 @@ use serde::{Deserialize, Serialize};
 
 pub use card::Card;
 pub use catalog::MANAGER;
-pub use run::{Observer, Summary, assign, customer_decides, customer_says, run, start_episode};
+pub use run::{
+    Observer, Summary, assign, customer_decides, customer_says, run, run_and_leave_open, start_episode, take_over,
+};
 pub use shop::Shop;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

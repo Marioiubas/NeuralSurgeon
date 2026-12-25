@@ -71,9 +71,15 @@ def test_the_systems_are_those_of_b5_except_for_the_name_of_the_shop():
     assert "LAMP-RED-M" in employee_run.prompt_parts("W-P", "Maserlund")["first"]
 
 
-def test_the_engine_the_rules_and_the_evaluator_are_those_of_b5():
+def test_the_engine_the_rules_and_the_evaluator_were_those_of_b5_until_b6():
+    """B6 changed the rules (`bizlab-spec/4`). BL-3 and BL-3b are recounted at this commit, not at a later one."""
+    last = "4a0e820"
+    try:
+        git("rev-parse", "--verify", f"{last}^{{commit}}")
+    except subprocess.CalledProcessError:
+        pytest.skip("the history is not here")
     for path, wanted in employee_shops.FROZEN.items():
-        assert git("rev-parse", f"HEAD:./{path}") == wanted
+        assert git("rev-parse", f"{last}:./{path}") == wanted
 
 
 @needs_engine

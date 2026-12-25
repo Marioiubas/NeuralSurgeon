@@ -155,6 +155,11 @@ impl Worker {
         Self { store, run: run.to_owned(), engine: None }
     }
 
+    /// Like [`Worker::open`], with an engine to start from: a planted defect, or a state already read.
+    pub fn with(store: Store, run: &str, engine: Engine) -> Self {
+        Self { store, run: run.to_owned(), engine: Some(engine) }
+    }
+
     pub fn execute(&mut self, session: &Session, key: &str, command: &Command) -> Result<Reply, StoreError> {
         self.execute_or_crash(session, key, command, None)
     }
@@ -166,6 +171,16 @@ impl Worker {
         command: &Command,
         crash: Option<Crash>,
     ) -> Result<Reply, StoreError> {
+        self.transact(|engine| engine.execute(session, key, command), crash)
+    }
+
+    /// Decides in one transaction: what `action` sees is what every worker has stored until now, and
+    /// nobody writes before its events are stored.
+    pub fn transact<T>(
+        &mut self,
+        action: impl FnOnce(&mut Engine) -> Result<T, Error>,
+        crash: Option<Crash>,
+    ) -> Result<T, StoreError> {
         // Taken out, and put back only after the commit: a state that is ahead of the
         // database is never used again.
         let mut engine = self.engine.take().unwrap_or_else(|| Engine::new(&self.run));
@@ -180,7 +195,7 @@ impl Worker {
         for row in &news {
             engine.follow(&Event::parse(row.get(0))?).map_err(|f| StoreError::Engine(f.into()))?;
         }
-        let reply = engine.execute(session, key, command)?;
+        let answer = action(&mut engine)?;
         insert(&mut tx, &self.run, &engine.take_events())?;
         if crash == Some(Crash::BeforeCommit) {
             std::process::abort();
@@ -190,6 +205,6 @@ impl Worker {
             std::process::abort();
         }
         self.engine = Some(engine);
-        Ok(reply)
+        Ok(answer)
     }
 }

@@ -119,7 +119,8 @@ fn purchases_write_offs_messages_reads_and_refusals() {
     log.add(SUP, refused("key-reuse"));
     log.take_lease("T1", 2);
     log.lease = Some(1);
-    log.cmd(SUP, [refused("stale-lease")]);
+    // The key stays free for the worker that holds the ticket now.
+    log.add(SUP, refused("stale-lease"));
     log.lease = Some(2);
     log.cmd(SUP, [Body::TicketEscalated { ticket: "T1".into(), reason: "x".into() }]);
     log.cmd(SUP, [refused("ticket")]);

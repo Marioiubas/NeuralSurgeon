@@ -19,6 +19,26 @@ DATA = LAB.parents[1] / "benchmarks" / "business_lab"
 RUN = {"run", "Popen", "call", "check_call", "check_output", "getoutput", "getstatusoutput"}
 #: How the code names the only programs it starts: the engine, git and CodeProof.
 PROGRAMS = {"str(BIZLAB)", "'git'", "binary"}
+#: What the two test harnesses of B6 may start besides, word for word. No model takes part there, so no text of a model
+#: can get into these commands. Every other file keeps the list above.
+HARNESS = {
+    "cluster_run.py": {
+        "str(self.bin / program)",  # PostgreSQL's initdb and pg_ctl
+        "'psql'",
+        "self.cmesh",
+        "self.mesh.cmesh",
+        "programs['bizlab']",
+        "programs['cmesh']",
+    },
+    "sandbox_run.py": {
+        "'useradd'",
+        "'userdel'",
+        "'pgrep'",
+        "'pkill'",
+        "[str(a) for a in args]",  # Sandbox, the lab's program and fixed shell lines, in the throwaway account
+        "os.environ['BIZLAB']",
+    },
+}
 #: Rust: the program starts only itself.
 RUST_PROCESS = re.compile(r"(?:Process|process::Command|Command)::new\((?!std::env::current_exe\(\))[^)]*\)")
 
@@ -32,7 +52,7 @@ def _name(node: ast.expr) -> str:
     return ast.unparse(node)
 
 
-def code_faults(source: str) -> list[str]:
+def code_faults(source: str, also: frozenset[str] | set[str] = frozenset()) -> list[str]:
     """What Python code does that could run a text as a program."""
     tree, out = ast.parse(source), []
     commands: dict[str, ast.expr] = {}
@@ -57,7 +77,7 @@ def code_faults(source: str) -> list[str]:
             command = node.args[0] if node.args else ast.Constant(None)
             command = commands.get(_name(command), command)
             first = command.elts[0] if isinstance(command, ast.List) and command.elts else command
-            if _name(first) not in PROGRAMS:
+            if _name(first) not in PROGRAMS | also:
                 out.append(f"{where}: starts {_name(first)}")
     return out
 
@@ -101,11 +121,11 @@ def scan() -> tuple[dict[str, int], list[str]]:
     faults, seen = [], {"python": 0, "rust": 0, "shell": 0, "data": 0, "events": 0}
     for p in sorted(LAB.rglob("*.py")):
         seen["python"] += 1
-        faults += [f"{p.name} {x}" for x in code_faults(p.read_text())]
+        faults += [f"{p.name} {x}" for x in code_faults(p.read_text(), HARNESS.get(p.name, set()))]
     for p in sorted((LAB / "crates").rglob("*.rs")):
         seen["rust"] += 1
         faults += [f"{p.name} {x}" for x in rust_faults(p.read_text())]
-    for p in sorted(LAB.glob("*.sh")):
+    for p in sorted(LAB.rglob("*.sh")):
         seen["shell"] += 1
         faults += [f"{p.name}: eval" for line in p.read_text().splitlines() if re.search(r"(^|[;&|]\s*)eval\b", line)]
     for p in sorted(DATA.rglob("*")):

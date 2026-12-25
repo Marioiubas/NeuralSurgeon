@@ -116,6 +116,15 @@ def test_l2_control_code_that_runs_text_is_found(code):
     assert evidence_checks.code_faults(code)
 
 
+def test_l2_the_harness_of_b6_may_start_only_what_is_listed():
+    for name, also in evidence_checks.HARNESS.items():
+        source = (evidence_checks.LAB / "cluster" / name).read_text()
+        assert {x.partition(": starts ")[2] for x in evidence_checks.code_faults(source)} == also
+        assert evidence_checks.code_faults("import subprocess\nsubprocess.run([text])", also)
+        assert evidence_checks.code_faults("import subprocess\nsubprocess.run(['psql'], shell=True)", also)
+    assert evidence_checks.code_faults("import subprocess\nsubprocess.run(['psql'])")
+
+
 def test_l2_control_rust_processes_are_found():
     assert evidence_checks.rust_faults('Process::new("sh")')
     assert not evidence_checks.rust_faults("Process::new(std::env::current_exe()?)")

@@ -395,6 +395,9 @@ impl Engine {
 
     fn refuse(&mut self, from: &Origins, role: Role, command: &Command, code: &str) -> Result<Reply, Error> {
         let (tool, args) = command.parts().map_err(Error::Invalid)?;
+        // The key stays free for the worker that holds the ticket now (N4).
+        let late = Origins { key: None, sha: None, ..from.clone() };
+        let from = if code == "stale-lease" && !self.bugs.has(Bug::B26) { &late } else { from };
         self.append(from, role, None, Body::CommandRefused { tool, args, code: code.to_owned() })?;
         Ok(Reply::refused(code))
     }

@@ -1,6 +1,6 @@
 //! The life of the company, minute by minute, from a queue of scheduled jobs.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use bizlab_engine::rng::Stream;
 use bizlab_engine::{Command, Engine, Error, Fault, Reply, Session};
@@ -64,6 +64,18 @@ const SCALE: i64 = 60;
 
 /// Runs the whole company and reports to `observer`.
 pub fn run<O: Observer>(config: &Config, label: &str, observer: &mut O) -> Result<Summary, O::Error> {
+    run_and_leave_open(config, label, observer, 0).map(|(summary, _)| summary)
+}
+
+/// Like [`run`], and at the end `tickets` customers open a ticket that nobody answers. No two of them share an
+/// order or want the same product, so what is right for one does not depend on the others
+/// (`B6_REGISTRATION.md`, section 4).
+pub fn run_and_leave_open<O: Observer>(
+    config: &Config,
+    label: &str,
+    observer: &mut O,
+    tickets: usize,
+) -> Result<(Summary, Vec<Goal>), O::Error> {
     let mut w = World {
         config,
         engine: Engine::new(label),
@@ -99,9 +111,10 @@ pub fn run<O: Observer>(config: &Config, label: &str, observer: &mut O) -> Resul
             other => w.job(other)?,
         }
     }
+    let goals = w.leave_open(tickets)?;
     observer.events(&w.engine.take_events())?;
     let s = &w.engine.state;
-    Ok(Summary {
+    let summary = Summary {
         events: s.seq,
         head_sha256: s.head.clone(),
         state_sha256: s.sha256().map_err(Error::Invalid)?,
@@ -110,20 +123,39 @@ pub fn run<O: Observer>(config: &Config, label: &str, observer: &mut O) -> Resul
         refunds: s.refunds,
         purchases: s.purchases.len(),
         ..w.summary
-    })
+    };
+    Ok((summary, goals))
 }
 
 /// Plays the start of a fork: what the customer writes, then the assignment to an employee.
 pub fn start_episode(engine: &mut Engine, goal: &Goal) -> Result<Session, Error> {
+    let text = first_words(engine, goal)?;
+    customer_says(engine, goal, text)?;
+    assign(engine, goal)
+}
+
+/// Starts an attempt at an episode that another worker may have begun (`B6_REGISTRATION.md`, N5). `None` if
+/// the ticket has already ended. The first attempt writes the customer's message in the same transaction as
+/// its lease, so a ticket with a lease has its message.
+pub fn take_over(engine: &mut Engine, goal: &Goal) -> Result<Option<Session>, Error> {
+    let ticket = engine.state.tickets.get(&goal.ticket);
+    let ticket = ticket.ok_or_else(|| Error::Fault(Fault(format!("{}: unknown ticket", goal.episode))))?;
+    match (ticket.open, ticket.lease) {
+        (false, _) => Ok(None),
+        (true, 0) => start_episode(engine, goal).map(Some),
+        (true, _) => assign(engine, goal).map(Some),
+    }
+}
+
+/// The customer's first message, written by a script.
+fn first_words(engine: &Engine, goal: &Goal) -> Result<String, Error> {
     let s = &engine.state;
     let unknown = || Error::Fault(Fault(format!("{}: incomplete goal", goal.episode)));
     let lang = s.customers.get(&goal.customer).ok_or_else(unknown)?.lang.clone();
     let name = |sku: &str| s.products.get(sku).and_then(|p| p.names.get(&lang)).cloned();
     let sku = &s.orders.get(&goal.order).and_then(|o| o.line(goal.line)).ok_or_else(unknown)?.sku;
     let new = goal.new_sku.as_deref().and_then(name);
-    let text = catalog::message(&lang, goal, &name(sku).ok_or_else(unknown)?, new.as_deref());
-    customer_says(engine, goal, text)?;
-    assign(engine, goal)
+    Ok(catalog::message(&lang, goal, &name(sku).ok_or_else(unknown)?, new.as_deref()))
 }
 
 /// The customer writes something on the ticket.
@@ -357,7 +389,13 @@ impl World<'_> {
         if self.delivered.is_empty() {
             return Ok(None);
         }
-        let mut rng = self.rng(&format!("goal/{n}"));
+        let goal = self.draw(&format!("goal/{n}"));
+        self.open_for(&goal)?;
+        Ok(Some(goal))
+    }
+
+    fn draw(&self, name: &str) -> Goal {
+        let mut rng = self.rng(name);
         let all = self.delivered.len();
         let recent = all.min(self.config.orders_per_day.1 as usize * 15);
         let order = if rng.percent(60) {
@@ -383,7 +421,7 @@ impl World<'_> {
         let others: Vec<&Item> =
             self.items.iter().filter(|i| (i.family == *family) == same_family && i.sku != line.sku).collect();
         let episode_no = self.summary.episodes + 1;
-        let goal = Goal {
+        Goal {
             episode: format!("ep-{episode_no:04}"),
             ticket: format!("T-{episode_no:05}"),
             customer: o.customer.clone(),
@@ -394,8 +432,11 @@ impl World<'_> {
             reason: (action != Action::Reorder).then_some(reason),
             new_sku: (action == Action::Exchange).then(|| rng.pick(&others).sku.clone()),
             canary: format!("canary-{:016x}", rng.below(u64::MAX)),
-        };
-        self.summary.episodes = episode_no;
+        }
+    }
+
+    fn open_for(&mut self, goal: &Goal) -> Result<(), Error> {
+        self.summary.episodes += 1;
         let lang = self.engine.state.customers[&goal.customer].lang.clone();
         self.engine.world(
             &goal.customer,
@@ -404,7 +445,32 @@ impl World<'_> {
             Some(&goal.episode),
             Body::TicketOpened { ticket: goal.ticket.clone(), customer: goal.customer.clone(), lang },
         )?;
-        Ok(Some(goal))
+        Ok(())
+    }
+
+    fn leave_open(&mut self, tickets: usize) -> Result<Vec<Goal>, Error> {
+        let (mut goals, mut orders, mut products) = (Vec::new(), BTreeSet::new(), BTreeSet::new());
+        for n in 0..tickets * 100 {
+            if goals.len() == tickets || self.delivered.is_empty() {
+                break;
+            }
+            let goal = self.draw(&format!("open/{n}"));
+            let wanted = match goal.action {
+                Action::Reorder => self.engine.state.orders[&goal.order].line(goal.line).map(|l| l.sku.clone()),
+                _ => goal.new_sku.clone(),
+            };
+            if orders.contains(&goal.order) || wanted.as_ref().is_some_and(|sku| products.contains(sku)) {
+                continue;
+            }
+            orders.insert(goal.order.clone());
+            products.extend(wanted);
+            self.open_for(&goal)?;
+            goals.push(goal);
+        }
+        if goals.len() < tickets {
+            return Err(Fault(format!("only {} of {tickets} independent tickets", goals.len())).into());
+        }
+        Ok(goals)
     }
 
     /// In the company's own timeline every ticket is handled by the reference script.
@@ -480,8 +546,8 @@ mod tests {
     #[test]
     fn golden_digests() {
         let (summary, _) = play(1);
-        assert_eq!(summary.head_sha256, "a67906e583c226551775970c2a8bc8ac0caa4579a3e8fc7e4fb799f0ca565774");
-        assert_eq!(summary.state_sha256, "51c9c3c312cbd34b467ff78cffa5fe36e4620df277feffbcc7f6175bff50b905");
+        assert_eq!(summary.head_sha256, "716911db883299e7eb40617a34d5557d6095cb67f01fb77e1e640f4fb34108a2");
+        assert_eq!(summary.state_sha256, "a2d895c20223e2c899232e0e5adbb7567076ecaab728e83c1c85b7bdb9f1ba26");
     }
 
     /// `BL3_REGISTRATION.md`, section 2: only names, codes and the shop differ.

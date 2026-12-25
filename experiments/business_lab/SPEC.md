@@ -1,4 +1,4 @@
-# Business Lab rules, version `bizlab-spec/3`
+# Business Lab rules, version `bizlab-spec/4`
 
 This file is **normative**. The engine and the evaluator are written separately from it. If
 they disagree, this file decides. If this file is unclear, it is changed and the change is
@@ -137,8 +137,9 @@ error and nothing is logged.
 5. The rules of the command.
 
 A refusal adds one `command_refused` and changes nothing else. It carries the session's ticket and
-lease and the command key, except for `key-reuse`, where the key is null (the key belongs to the
-first command). A ticket command, or any command by `support`, without an open ticket is refused
+lease and the command key, except for two codes, where the key and its digest are null: `key-reuse` (the key
+belongs to the first command) and `stale-lease` (the key stays free for the worker that holds the
+ticket now). A ticket command, or any command by `support`, without an open ticket is refused
 with `ticket`.
 
 **Policy of an order:** the last `policy_set` before that order's `order_placed` (by `seq`).
@@ -301,13 +302,15 @@ A *main event* is any event with a command key, except `ledger_posted`, `payment
 
 The evaluator's author reported where this text was unclear. These readings are now rules.
 
-- Every main event of an employee has a command key and its digest. Only a `key-reuse` refusal
-  has neither. Keys are unique over the whole log.
+- Every main event of an employee has a command key and its digest. Only a `key-reuse` or a
+  `stale-lease` refusal has neither. Keys are unique over the whole log.
 - An order's `payment_captured` is the next event after its `order_placed` (`new`, `reorder`).
 - A `new` order has the current catalogue prices. `new` and `exchange` orders have the
   customer's VAT rate.
 - Quantities in orders, purchases and write-offs are at least 1.
 - A policy identifier is used once.
+- A command with an old lease on an ended ticket is refused with `stale-lease`, not `ticket`: §8 checks in this
+  order.
 - The first event that carries an approval uses it.
 - `expires` is also set when an approval is denied.
 - F3 compares the unapproved refunds of all employees except managers with the limit of the
@@ -337,3 +340,4 @@ the label `run`, due dates, and the plausibility of prices and costs.
 | 6 | §7, §8.6, §10, §12: readings settled; §10: `escalate` narrowed, later effects match | After the evaluator was written and the first 60 random histories had run. Rule probes: no disagreement. The histories showed only leases given on ended tickets |
 | 7 | §10, version 2: row 4 (`false-report`) and the count of refused commands are new | After BL-0, before any model was run. BL-0 showed that a script that tries everything and always reports `done` scored 92.0% |
 | 8 | Version 3 ([`B4B_REGISTRATION.md`](B4B_REGISTRATION.md)): the customer agrees to a reorder (§8.3, §8.6), `return_arrived` (§4, §7, §8.4), no repeats (§8.6, §8.7); no reorder by `manager` | After B4, before any engine or evaluator code of version 3. B4 showed that permitted but unwanted commands get through. The pinned digests of the test company (`golden_digests`) changed with it: new version, new event, new field |
+| 9 | Version 4 ([`B6_REGISTRATION.md`](B6_REGISTRATION.md), N4): a `stale-lease` refusal carries no key and no digest (§8, §12) | While planning B6, before any engine or evaluator code of version 4. An old worker's refusal was remembered under its key and blocked the same command of the new worker. The pinned digests of the test company changed with the version |

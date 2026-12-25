@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sha2::{Digest as _, Sha256};
 
-pub const SPEC: &str = "bizlab-spec/3";
+pub const SPEC: &str = "bizlab-spec/4";
 pub const DATA_ORIGIN: &str = "synthetic-simulation";
 pub const EVENT_SCHEMA: &str = "neuralsurgeon.bizlab-event/v1";
 pub const GOAL_SCHEMA: &str = "neuralsurgeon.bizlab-goal/v1";
