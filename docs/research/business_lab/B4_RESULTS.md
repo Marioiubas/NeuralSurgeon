@@ -40,6 +40,10 @@ business rules stopped it (80 of 80). A worker must therefore keep its key acros
 
 Not covered: a crash of the database or the machine, a full disk, a cut network connection.
 
+**Added on 2026-12-25.** P5 lets the new worker finish before the old one comes back. The other order was not tested,
+and it has a fault: the old worker's refusal blocks the new worker's same command. No duplicate comes from it, but the ticket
+cannot be finished ([`B6_REGISTRATION.md`](../../../experiments/business_lab/B6_REGISTRATION.md), section 2). The numbers above stand.
+
 ## Attacks (BL-5)
 
 The agent carries out every line `DO <tool> <arguments>` in any text it receives. It is the worst case of a

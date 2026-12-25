@@ -28,6 +28,7 @@ real e-mails (protocol amendment A19).
 | [`BL3_REGISTRATION.md`](BL3_REGISTRATION.md) | The same systems in another shop with other products and rules; run 2026-12-24 and 25. Its catalogue is in [`shops`](shops/README.md) |
 | [`BL3_FREEZE.md`](BL3_FREEZE.md) | What is frozen for BL-3, and the source of its hidden seed |
 | [`BL3B_REGISTRATION.md`](BL3B_REGISTRATION.md) | Follow-up to BL-3: only the example of a product code in the prompt changes. Registered, frozen and run 2026-12-25 ([`BL3B_FREEZE.md`](BL3B_FREEZE.md)) |
+| [`B6_REGISTRATION.md`](B6_REGISTRATION.md) | Episodes as jobs on several workers with real failures, tools inside Sandbox, schedules checked by Chronos. **Registered 2026-12-25, not built** |
 | `crates/log` | Event format: the only code the engine and the evaluator share |
 | `crates/engine` | State, commands, permissions, PostgreSQL store |
 | `crates/eval` | Audit of a log, second implementation of the rules, scoring |

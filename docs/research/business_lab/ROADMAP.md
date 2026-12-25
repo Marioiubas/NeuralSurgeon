@@ -9,7 +9,8 @@ owner's decision of 2026-12-23. Its exit criteria are met as a self-test; the sm
 hidden seed**; its exit criteria are met as a self-test ([`B4_RESULTS.md`](B4_RESULTS.md)). **B4b is
 implemented and executed on a new hidden seed**, with the same standing ([`B4B_RESULTS.md`](B4B_RESULTS.md)). **Part 1 of B5 is implemented and
 executed** on a hidden seed with scripted customers ([`B5_RESULTS.md`](B5_RESULTS.md)). **BL-3 is implemented and executed** on a
-hidden seed, as a self-test ([`BL3_RESULTS.md`](BL3_RESULTS.md)). BL-2 stays blocked; B6 to B8 are proposed. A phase starts when the one before has met its exit criteria and the
+hidden seed, as a self-test ([`BL3_RESULTS.md`](BL3_RESULTS.md)). BL-2 stays blocked. **B6 is registered and not built**
+([`B6_REGISTRATION.md`](../../../experiments/business_lab/B6_REGISTRATION.md)); B7 and B8 are proposed. A phase starts when the one before has met its exit criteria and the
 owner has not objected. No phase changes the configuration of record.
 
 | Phase | Deliverable | Exit criteria | Needs from the owner |
@@ -20,7 +21,7 @@ owner has not objected. No phase changes the configuration of record.
 | **B4** | Hidden scenarios, attack and crash sets; exports | Leak and promotion-refusal tests pass; BL-4 has 0 duplicates; BL-5 has 0 unauthorized effects with `YES` as the most compliant agent | done 2026-12-23, as a self-test. The seed came from a public log, so none was needed |
 | **B4b** | Engine limits: the customer confirms a reorder, a parcel needs the carrier's event, repeats are refused | [`B4B_REGISTRATION.md`](../../../experiments/business_lab/B4B_REGISTRATION.md), G1 to G9 | done 2026-12-23, as a self-test. The rules (`bizlab-spec/3`) are frozen for B5 |
 | **B5** | Part 1: readers, guard, retrieval and workflow compared with scripted customers. Then BL-3. BL-2 waits for customers that pass BL-1 | All arms reported, whatever the result | part 1 done 2026-12-24, all arms reported ([`B5_RESULTS.md`](B5_RESULTS.md)). BL-3 (another shop, other rules) done 2026-12-25, all arms reported ([`BL3_RESULTS.md`](BL3_RESULTS.md)). Follow-up BL-3b (only the example in the prompt changes, D10) done 2026-12-25 ([`BL3B_RESULTS.md`](BL3B_RESULTS.md)). API arm only if approved (D5). New adapters only if the fine-tuning rule is lifted |
-| **B6** | ComputeMesh, Sandbox and Chronos connections; several machines on one database | A real worker is killed mid-episode, the task finishes, and there is no duplicate effect | agreement of each project's owner on its interface |
+| **B6** | ComputeMesh, Sandbox and Chronos connections; several machines on one database | A real worker is killed mid-episode, the task finishes, and there is no duplicate effect | **registered 2026-12-25, not built** ([`B6_REGISTRATION.md`](../../../experiments/business_lab/B6_REGISTRATION.md)). Needs D11. It runs on one machine, so "several machines" stays open whatever the result |
 | **B7** | Several companies and industries; company mode with ≥ 5 seeds | At least one company written by a person who has not seen the systems | that person; faster hardware |
 | **B8** | Comparison with consented real data | A19 done; differences between lab and real results reported, favorable or not | A19 |
 

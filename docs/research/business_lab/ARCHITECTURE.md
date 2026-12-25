@@ -171,6 +171,10 @@ because one is not enough for models:
 
 An episode also has a lease number. A worker holding an old one is refused.
 
+**Gap found on 2026-12-25, still open:** that refusal is remembered under its command key. If the old worker comes
+before the new one reaches the same step, the new worker gets the refusal back and cannot go on. The correction is
+registered as N4 in [`B6_REGISTRATION.md`](../../../experiments/business_lab/B6_REGISTRATION.md).
+
 Crash points: before commit; after commit and before the reply; reply lost; duplicate
 delivery; old worker returning after a new one started.
 
@@ -201,6 +205,10 @@ that the lab has tested the connection.
 Existing NeuralSurgeon parts to reuse: candidate identity, strict JSON, the ComputeMesh
 workload identity, the retrieval harnesses of WS3g to WS3k, and exact McNemar, Holm and
 Wilson.
+
+**Update 2026-12-25.** B6 is registered against newer revisions: ComputeMesh `ab0993a` (1.5.0), Sandbox `bcc877a`, Chronos
+`1942644`. Chronos will not supply the fault schedules, as written above: the lab draws them and Chronos runs them on its
+model. AegisQ is not part of B6.
 
 The two trace formats differ: CodeProof reads `scenario`, `trial`, `args` and `completed`;
 IntelligenceOS reads `id`. The lab writes one exporter for each.
