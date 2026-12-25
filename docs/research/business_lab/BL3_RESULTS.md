@@ -202,7 +202,8 @@ data is used for training.
 3. **The guard and the 4B reader now stand on two seeds and two shops**, both synthetic. They remain candidates for the test
    on real e-mails (A19).
 4. **A small follow-up could separate the two readings:** the same shops with an example in the prompt that fits neither or the
-   new one. It needs no training, but its own registration and a new seed.
+   new one. It needs no training, but its own registration and a new seed. Registered on 2026-12-25, not built:
+   [`BL3B_REGISTRATION.md`](../../../experiments/business_lab/BL3B_REGISTRATION.md).
 5. One more synthetic shop by an AI author does not replace B7 (a company written by a person) or A19.
 
 This set is spent.
