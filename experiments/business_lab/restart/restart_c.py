@@ -31,7 +31,7 @@ from restart_attempt import LAB, Json  # noqa: E402
 from neuralsurgeon.personalize import computemesh  # noqa: E402
 
 MODEL_PORT = 17880
-cluster_run.LIMIT_S = 7200  # for one run
+cluster_run.LIMIT_S = 21600  # for one run; the 4B model needs about five minutes for a ticket
 BACK_S = 5.0
 CODE = ("restart", "employees", "customers")
 

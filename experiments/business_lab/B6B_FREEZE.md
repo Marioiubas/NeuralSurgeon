@@ -52,6 +52,10 @@ again with `restart_recount.py`, which reads only the event logs.
   stored answer (for the database: half of them; after two thirds of the time: one of them), or, for F7, until an answer is awaited.
   Otherwise most would hit tickets that have nothing to lose. If the moment does not come, they strike anyway. They come one after the
   other, with a pause drawn from the seed (5 to 15 s, 30 to 90 s). If the job ends earlier, the rest do not happen, and the report says how many.
+- **"A task waits up to five minutes for the model" is read as: for a model that is not there.** Section 6 says why the wait exists: the model
+  may be loading. In the trial the 4B model was there, but had a queue, and some answers took up to seven minutes; three tasks gave up and were
+  started again for nothing. A question that the model has taken now has 30 minutes. If the model dies, five minutes begin anew.
+- **One run may take six hours** (B6: ten minutes). The 4B model needs about five minutes for a ticket.
 - **C5** counts attempts that took over after at least one answer had been stored.
 - **C7, "went on":** each answer that was awaited when the model died was given later, or its ticket ended.
 - **"Without knowing of the first"** is decided from the log of each attempt. If that log were lost, the effect would count as repeated.

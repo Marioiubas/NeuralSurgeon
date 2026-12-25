@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import socket
+import struct
 import sys
+import threading
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -18,6 +22,7 @@ import restart_faults as faults  # noqa: E402
 import restart_recount  # noqa: E402
 import restart_script  # noqa: E402
 import restart_systems  # noqa: E402
+import restart_worker  # noqa: E402
 from restart_attempt import Attempt, Halted  # noqa: E402
 
 GOAL = {"action": "return", "order": "O-1", "line": 1, "qty": 1, "reason": "defective", "new_sku": None}
@@ -245,6 +250,31 @@ def test_the_second_counter_needs_only_the_events():
     assert (twice["second"], twice["repeated"], twice["as_wanted"]) == (1, 1, False)
     once = restart_recount.one([returned(1, 1, "2"), end], GOAL)
     assert (once["second"], once["ended"], once["as_wanted"]) == (0, True, True)
+
+
+def test_a_task_waits_for_a_slow_model_and_for_one_that_comes_back(monkeypatch):
+    monkeypatch.setattr(restart_worker, "MODEL_S", 1.0)
+    prompt = restart_attempt.Prompt("ep-0001/1/1", "", [])
+    with socket.create_server(("127.0.0.1", 0)) as server:
+        port = server.getsockname()[1]
+
+        def serve():
+            for end in ("closed", "reset", "answered"):  # it dies twice with the question
+                connection, _ = server.accept()
+                with connection, connection.makefile() as lines:
+                    lines.readline()
+                    time.sleep(1.5)  # longer than one waits for a model that is not there
+                    if end == "reset":
+                        connection.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
+                    if end == "answered":
+                        connection.sendall(b'{"text": "yes"}\n')
+
+        thread = threading.Thread(target=serve)
+        thread.start()
+        assert restart_worker.ask(port, prompt) == {"text": "yes"}
+        thread.join()
+    with pytest.raises(RuntimeError, match="no model"):
+        restart_worker.ask(port, prompt)
 
 
 @pytest.mark.skipif(importlib.util.find_spec("torch") is None, reason="no torch")
