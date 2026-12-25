@@ -6,6 +6,7 @@
 pub mod bugs;
 pub mod command;
 pub mod engine;
+pub mod notebook;
 pub mod rng;
 pub mod state;
 pub mod store;

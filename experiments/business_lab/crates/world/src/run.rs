@@ -181,12 +181,17 @@ pub fn assign(engine: &mut Engine, goal: &Goal) -> Result<Session, Error> {
     let lease = engine.state.tickets.get(&goal.ticket).ok_or_else(unknown)?.lease + 1;
     let body = Body::LeaseTaken { ticket: goal.ticket.clone(), lease };
     engine.world("world", Role::System, Some(&goal.ticket), Some(&goal.episode), body)?;
+    Ok(session(goal, lease))
+}
+
+/// The employee who holds the ticket with this lease.
+pub fn session(goal: &Goal, lease: i64) -> Session {
     let number: usize = goal.ticket.bytes().map(usize::from).sum();
-    Ok(Session {
+    Session {
         actor: SUPPORT[number % SUPPORT.len()].to_owned(),
         ticket: Some((goal.ticket.clone(), lease)),
         episode: Some(goal.episode.clone()),
-    })
+    }
 }
 
 impl World<'_> {

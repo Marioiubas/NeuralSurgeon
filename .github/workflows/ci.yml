@@ -160,6 +160,9 @@ jobs:
         run: sudo -E env "PATH=$PATH" ./run_b4.sh /tmp/b4 1 quick
       - name: B6 restarts on one database, without a cluster
         run: sudo -E env "PATH=$PATH" cluster/quick.sh
+      - name: B6b notebook on one database, played by a script, without a model
+        # the build with planted faults comes from the BL-0 step
+        run: sudo -E env "PATH=$PATH" restart/quick.sh
       - name: Conversations through the engine, without a model
         # The other jobs do not build the engine, so this test is skipped there. No torch here.
         run: |
@@ -168,7 +171,7 @@ jobs:
             ../../tests/test_business_lab_customers.py ../../tests/test_business_lab_employees.py \
             ../../tests/test_business_lab_evidence.py ../../tests/test_business_lab_study.py \
             ../../tests/test_business_lab_shops.py ../../tests/test_business_lab_example.py \
-            ../../tests/test_business_lab_cluster.py
+            ../../tests/test_business_lab_cluster.py ../../tests/test_business_lab_restart.py
 
   package:
     runs-on: ubuntu-latest

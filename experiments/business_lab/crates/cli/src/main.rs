@@ -7,6 +7,7 @@ mod attacks;
 mod cluster;
 mod company;
 mod crashes;
+mod desk;
 mod history;
 mod mcp;
 #[cfg(test)]
@@ -41,6 +42,10 @@ const USAGE: &str = "usage:
   bizlab work <goals.jsonl> <run> <seed> <index> [K1|K2] B6: one attempt at one ticket, on $BIZLAB_DATABASE
                                                          (K1, K2 need --features planted-bugs)
   bizlab judge <out.json> <seed> <n> [small] -- <log>..  B6: the evaluator and the calm run on finished runs
+  bizlab open-cards <seed> <n> [small]                   B6b: what the customers of the open tickets know
+  bizlab desk <run> <goals.jsonl> [K4]                   B6b: tools and notebook for workers that are models, over
+                                                         standard input and output (K4 needs --features planted-bugs)
+  bizlab marks <out.json> <seed> <n> [small] -- <log>..  B6b: the evaluator on every ticket of finished runs
   bizlab mcp <private.json> <log-dir>                    B6: the tools of support for the next ticket, as MCP server
   bizlab calls <private.json> <n>                        B6: what the script asks these tools
   bizlab serve <seed> [small] [shop]                     conversations over standard input and output
@@ -240,6 +245,20 @@ fn main_or_fail(args: &[&str]) -> Result<bool, Failure> {
         ["judge", out, seed, n, rest @ ..] => {
             let at = rest.iter().position(|w| *w == "--").ok_or_else(|| Failure(USAGE.into()))?;
             let value = cluster::judge(&config(seed, &rest[..at])?, n.parse()?, &rest[at + 1..])?;
+            std::fs::write(out, serde_json::to_string_pretty(&value)? + "\n")?;
+            Ok(true)
+        }
+        ["open-cards", seed, n, size @ ..] => {
+            print!("{}", desk::cards(&config(seed, size)?, n.parse()?)?);
+            Ok(true)
+        }
+        ["desk", run, goals, control @ ..] => {
+            desk::serve(run, goals, control, std::io::stdin().lock(), std::io::stdout().lock())?;
+            Ok(true)
+        }
+        ["marks", out, seed, n, rest @ ..] => {
+            let at = rest.iter().position(|w| *w == "--").ok_or_else(|| Failure(USAGE.into()))?;
+            let value = desk::marks(&config(seed, &rest[..at])?, n.parse()?, &rest[at + 1..])?;
             std::fs::write(out, serde_json::to_string_pretty(&value)? + "\n")?;
             Ok(true)
         }

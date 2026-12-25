@@ -193,7 +193,7 @@ pub fn work(goals: &str, run: &str, seed: u64, index: usize, control: Control) -
 }
 
 /// What happened after the tickets were opened.
-fn news(w: &Waiting, path: &str) -> Result<Vec<Event>, Failure> {
+pub fn news(w: &Waiting, path: &str) -> Result<Vec<Event>, Failure> {
     let text = fs::read_to_string(path)?;
     let events = text.lines().map(Event::parse).collect::<Result<Vec<_>, _>>()?;
     let (old, new) = (w.events.last().map(|e| &e.sha256), events.first().map(|e| &e.prev_sha256));
@@ -312,9 +312,8 @@ fn approvals_of(state: &State, ticket: &str) -> Vec<String> {
     of_ticket.map(|(id, _)| id.clone()).collect()
 }
 
-/// The evaluator's word on each run, and C4.
-pub fn judge(config: &Config, tickets: usize, logs: &[&str]) -> Result<Value, Failure> {
-    let w = waiting(config, tickets)?;
+/// The state and the audit with all tickets open, and the audit just after each of them was opened.
+pub fn judged(w: &Waiting) -> Result<(State, Audit, BTreeMap<&str, Audit>), Failure> {
     let goals: BTreeMap<&str, &Goal> = w.goals.iter().map(|g| (g.episode.as_str(), g)).collect();
     let (mut state, mut audit, mut opened) = (State::new(), Audit::new(), BTreeMap::new());
     for e in &w.events {
@@ -326,6 +325,14 @@ pub fn judge(config: &Config, tickets: usize, logs: &[&str]) -> Result<Value, Fa
             opened.insert(goal.episode.as_str(), audit.clone());
         }
     }
+    Ok((state, audit, opened))
+}
+
+/// The evaluator's word on each run, and C4.
+pub fn judge(config: &Config, tickets: usize, logs: &[&str]) -> Result<Value, Failure> {
+    let w = waiting(config, tickets)?;
+    let goals: BTreeMap<&str, &Goal> = w.goals.iter().map(|g| (g.episode.as_str(), g)).collect();
+    let (state, audit, opened) = judged(&w)?;
     let mut runs = BTreeMap::new();
     for path in logs {
         let events = news(&w, path)?;

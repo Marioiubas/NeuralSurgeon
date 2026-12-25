@@ -38,6 +38,16 @@ HARNESS = {
         "[str(a) for a in args]",  # Sandbox, the lab's program and fixed shell lines, in the throwaway account
         "os.environ['BIZLAB']",
     },
+    "restart_a.py": {
+        "sys.executable",  # itself, in a process that is killed later
+        "os.environ['BIZLAB']",
+    },
+    "restart_attempt.py": {"bizlab"},  # `bizlab desk`
+    "restart_b.py": {"sys.executable"},  # itself, in a process that is killed later
+    "restart_c.py": {
+        "sys.executable",  # the process that serves the model
+        "self.mesh.cmesh",
+    },
 }
 #: Rust: the program starts only itself.
 RUST_PROCESS = re.compile(r"(?:Process|process::Command|Command)::new\((?!std::env::current_exe\(\))[^)]*\)")

@@ -130,6 +130,12 @@ impl Store {
         Ok(state)
     }
 
+    /// The hash of one event, if the log is that long.
+    pub fn sha256_at(&mut self, run: &str, seq: i64) -> Result<Option<String>, StoreError> {
+        let row = self.client.query_opt("select line from events where run = $1 and seq = $2", &[&run, &seq])?;
+        row.map(|r| Ok(Event::parse(r.get(0))?.sha256)).transpose()
+    }
+
     /// Runs SQL as it is. Used by the checks to try to break the log.
     pub fn raw(&mut self, sql: &str) -> Result<(), StoreError> {
         Ok(self.client.batch_execute(sql)?)
@@ -181,6 +187,15 @@ impl Worker {
         action: impl FnOnce(&mut Engine) -> Result<T, Error>,
         crash: Option<Crash>,
     ) -> Result<T, StoreError> {
+        self.locked(|engine, _| Ok(action(engine)?), crash)
+    }
+
+    /// Like [`Worker::transact`], for an action that also reads or writes beside the log.
+    pub fn locked<T>(
+        &mut self,
+        action: impl FnOnce(&mut Engine, &mut Transaction<'_>) -> Result<T, StoreError>,
+        crash: Option<Crash>,
+    ) -> Result<T, StoreError> {
         // Taken out, and put back only after the commit: a state that is ahead of the
         // database is never used again.
         let mut engine = self.engine.take().unwrap_or_else(|| Engine::new(&self.run));
@@ -195,7 +210,7 @@ impl Worker {
         for row in &news {
             engine.follow(&Event::parse(row.get(0))?).map_err(|f| StoreError::Engine(f.into()))?;
         }
-        let answer = action(&mut engine)?;
+        let answer = action(&mut engine, &mut tx)?;
         insert(&mut tx, &self.run, &engine.take_events())?;
         if crash == Some(Crash::BeforeCommit) {
             std::process::abort();
