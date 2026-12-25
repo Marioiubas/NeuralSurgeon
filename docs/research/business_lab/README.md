@@ -11,7 +11,9 @@ decision of 2026-12-23: tools, permissions and records work, the small models do
 confirms a reorder, a parcel needs the carrier's event, repeats are refused; four kinds of unwanted commands stay
 possible ([`B4B_RESULTS.md`](B4B_RESULTS.md)). **Part 1 of B5 compared readers and structures** with scripted
 customers: dropping invented order numbers and a larger model helped, retrieved text hurt, and neither the adapter nor the
-workflow (against free tool use) could be told apart ([`B5_RESULTS.md`](B5_RESULTS.md)). Everything else is proposed. On 2026-12-22 the owner started B1 and
+workflow (against free tool use) could be told apart ([`B5_RESULTS.md`](B5_RESULTS.md)). **BL-3 played the same tickets in
+another shop**: the 4B held, the guard and the larger model helped again, and the adapter got worse and fell behind the
+plain prompt ([`BL3_RESULTS.md`](BL3_RESULTS.md)). Everything else is proposed. On 2026-12-22 the owner started B1 and
 chose a **Rust engine with PostgreSQL**. The rules are in
 [`SPEC.md`](../../../experiments/business_lab/SPEC.md) and the first study is registered in
 [`BL0_REGISTRATION.md`](../../../experiments/business_lab/BL0_REGISTRATION.md).

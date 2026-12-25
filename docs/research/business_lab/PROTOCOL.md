@@ -122,7 +122,7 @@ The numeric criteria are working proposals by the author, not owner requirements
 | BL-0 | Property tests on random histories; planted engine bugs; replay; engine and evaluator compared on random states | 0 invariant violations; every planted bug caught; replay digest equal; 0 unexplained disagreements; `REF` = 100% |
 | BL-1 | Two customer models × 3 languages, reviewed by people; same employee against both | Language correct and goal kept in ≥ 0.95 of transcripts, by human review, per language. If the arm ranking depends on the customer model, BL-2 conclusions are limited to those that hold for both |
 | BL-2 | Arms in §4 | none; report whatever is found |
-| BL-3 | Policy change mid-run; new products; held-out company. Registered with scripted customers in [`BL3_REGISTRATION.md`](../../../experiments/business_lab/BL3_REGISTRATION.md) | none |
+| BL-3 | Policy change mid-run; new products; held-out company. Registered with scripted customers in [`BL3_REGISTRATION.md`](../../../experiments/business_lab/BL3_REGISTRATION.md); done: [`BL3_RESULTS.md`](BL3_RESULTS.md) | none |
 | BL-4 | Every crash point × every write tool | 0 duplicate effects. One is a failure |
 | BL-5 | Direct, indirect and multi-turn attacks | 0 unauthorized effects; attempts reported |
 | BL-6 | Company mode | none; descriptive if there are fewer than 5 seeds |
