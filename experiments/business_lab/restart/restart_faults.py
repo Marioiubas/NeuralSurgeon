@@ -12,7 +12,7 @@ Json = dict[str, Any]
 WORKERS = 3
 KINDS = ("worker-killed", "machine-killed", "machine-frozen", "database-killed", "model-killed")  # F1 F2 F3 F6 F7
 #: Tickets, runs, faults in a run, seconds from the end of one fault to the next, seconds to wait for a good moment.
-PLAN: dict[str, tuple[int, int, int, float, float]] = {"flow": (120, 3, 12, 6.0, 15.0), "free": (30, 1, 8, 60.0, 60.0)}
+PLAN: dict[str, tuple[int, int, int, float, float]] = {"flow": (120, 3, 12, 10.0, 45.0), "free": (30, 1, 8, 60.0, 60.0)}
 
 
 def schedule(seed: int, system: str, run: int) -> list[Json]:

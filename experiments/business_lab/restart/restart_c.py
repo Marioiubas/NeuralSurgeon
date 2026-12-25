@@ -126,15 +126,19 @@ class Run(cluster_run.Run):
         return {i for pid in roots for i in map(task_of, children(pid)) if i is not None}
 
     def good_moment(self, f: Json) -> Json:
-        """Waits until the fault will hit a ticket with a stored answer, or for F7 an answer that is awaited."""
-        until, began = time.monotonic() + faults.PLAN[self.system][4], time.monotonic()
-        while time.monotonic() < until and not self.over.is_set():
+        """Waits until all tickets that the fault will hit have a stored answer (for the database: half of them). After
+        two thirds of the time one is enough, and at the end none. F7 waits for an answer that is awaited."""
+        window, began = faults.PLAN[self.system][4], time.monotonic()
+        while (waited := time.monotonic() - began) < window and not self.over.is_set():
             if f["fault"] == "model-killed":
                 found = bool(self.model.awaited())
             else:
-                found = bool(self.with_answers() & self.tasks(f.get("worker")))
+                hit = self.tasks(f.get("worker"))
+                ready = len(hit & self.with_answers())
+                wanted = len(hit) / 2 if f["fault"] == "database-killed" else len(hit)
+                found = ready > 0 and (ready >= wanted or waited > window * 2 / 3)
             if found:
-                return {"moment": True, "waited_s": round(time.monotonic() - began, 2)}
+                return {"moment": True, "waited_s": round(waited, 2)}
             time.sleep(0.05)
         return {"moment": False, "waited_s": round(time.monotonic() - began, 2)}
 

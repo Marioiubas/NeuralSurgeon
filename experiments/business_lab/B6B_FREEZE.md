@@ -48,10 +48,10 @@ again with `restart_recount.py`, which reads only the event logs.
   its first effect. That process has no model; it plays from the stored answers of `calm`.
 - **Random numbers** are drawn from a generator of each answer's own (seed, system, ticket, attempt, number of the answer), one number for each word
   of the vocabulary. What else is in the batch changes them not at all, and the scores only by rounding.
-- **Failures of part C wait for a good moment**, up to 15 s in `flow` and 60 s in `free`: until a ticket that will be hit has a stored answer,
-  or, for F7, until an answer is awaited. Otherwise most would hit tickets that have nothing to lose. If the moment does not come, they
-  strike anyway. They come one after the other, with a pause drawn from the seed (3 to 9 s, 30 to 90 s). If the job ends earlier, the rest do not
-  happen, and the report says how many.
+- **Failures of part C wait for a good moment**, up to 45 s in `flow` and 60 s in `free`: until all tickets that will be hit have a
+  stored answer (for the database: half of them; after two thirds of the time: one of them), or, for F7, until an answer is awaited.
+  Otherwise most would hit tickets that have nothing to lose. If the moment does not come, they strike anyway. They come one after the
+  other, with a pause drawn from the seed (5 to 15 s, 30 to 90 s). If the job ends earlier, the rest do not happen, and the report says how many.
 - **C5** counts attempts that took over after at least one answer had been stored.
 - **C7, "went on":** each answer that was awaited when the model died was given later, or its ticket ended.
 - **"Without knowing of the first"** is decided from the log of each attempt. If that log were lost, the effect would count as repeated.
