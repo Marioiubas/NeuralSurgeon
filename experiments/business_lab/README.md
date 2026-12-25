@@ -26,7 +26,7 @@ real e-mails (protocol amendment A19).
 | [`B5_FREEZE.md`](B5_FREEZE.md) | What is frozen for B5, the trials seen before, and where its hidden seed comes from |
 | [`BL3_REGISTRATION.md`](BL3_REGISTRATION.md) | The same systems in another shop with other products and rules; built, not yet run. Its catalogue is in [`shops`](shops/README.md) |
 | [`BL3_FREEZE.md`](BL3_FREEZE.md) | What is frozen for BL-3, and the source of its hidden seed |
-| [`BL3B_REGISTRATION.md`](BL3B_REGISTRATION.md) | Follow-up to BL-3: only the example of a product code in the prompt changes. Registered 2026-12-25, being built |
+| [`BL3B_REGISTRATION.md`](BL3B_REGISTRATION.md) | Follow-up to BL-3: only the example of a product code in the prompt changes. Registered and frozen 2026-12-25 ([`BL3B_FREEZE.md`](BL3B_FREEZE.md)) |
 | `crates/log` | Event format: the only code the engine and the evaluator share |
 | `crates/engine` | State, commands, permissions, PostgreSQL store |
 | `crates/eval` | Audit of a log, second implementation of the rules, scoring |
