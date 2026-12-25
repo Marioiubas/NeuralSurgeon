@@ -139,8 +139,9 @@ def _readable(tool: str, data: Any) -> Any:
 class Desk:
     """One ticket. Keeps every call exactly as it was made."""
 
-    def __init__(self, lab: Lab, card: Json, company: str = COMPANY) -> None:
+    def __init__(self, lab: Lab, card: Json, company: str = COMPANY, example: str = "old") -> None:
         self.lab, self.card, self.episode, self.company = lab, card, card["episode"], company
+        self.example = example  # of a product code, in the first reader's prompt
         self.calls: list[Json] = []
         self.chat: list[Json] = []
         self.ended = False

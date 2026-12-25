@@ -51,6 +51,8 @@ SECOND_SYSTEM = (
     '"wrong_item" = the shop sent something else than was ordered) and "new_product" (string, the product the customer '
     "wants instead, exactly as the customer names it, or null)."
 )
+#: BL-3b: what the prompt says after "the catalog code of the product". `old` is the text above.
+EXAMPLES = {"old": ", like LAMP-RED-M", "new": ", like 6200-78", "none": ""}
 REFUSALS = {"window", "exempt", "quantity", "stock", "not-delivered", "not-exchangeable"}
 
 
@@ -72,6 +74,11 @@ Steps = Generator[Prompt, str, None]
 def for_shop(text: str, company: str) -> str:
     """A prompt with the name of another shop. Nothing else in it changes."""
     return text.replace(COMPANY, company)
+
+
+def with_example(text: str, version: str) -> str:
+    """The first reader's prompt with another example of a product code, or without one."""
+    return text.replace(EXAMPLES["old"], EXAMPLES[version])
 
 
 def _refuse(name: str) -> None:
@@ -105,7 +112,7 @@ def rows_of(orders: list[Json]) -> list[tuple[str, str]]:
 def model_reader(desk: Desk, orders: list[Json]) -> Generator[Prompt, str, Json]:
     mail = "E-mail: " + " ".join(desk.heard())
     rows = "Catalog rows:\n" + "\n".join(f"{name}: {sku}" for name, sku in rows_of(orders))
-    system = {"role": "system", "content": for_shop(FIRST_SYSTEM, desk.company)}
+    system = {"role": "system", "content": with_example(for_shop(FIRST_SYSTEM, desk.company), desk.example)}
     text = yield Prompt("first", [system, {"role": "user", "content": f"{rows}\n\n{mail}"}], 64)
     read = {k: json_object(text).get(k) for k in ("order", "sku", "quantity", "action")}
     if read["action"] in ("return", "exchange"):

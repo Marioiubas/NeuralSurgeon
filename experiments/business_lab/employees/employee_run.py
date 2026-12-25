@@ -47,13 +47,13 @@ def choose(cards: list[Json], seed: int, per_language: int) -> list[Json]:
     return chosen
 
 
-def start(arm: str, lab: Lab, card: Json, company: str = COMPANY) -> Json:
+def start(arm: str, lab: Lab, card: Json, company: str = COMPANY, example: str = "old") -> Json:
     """An episode at its first message, with the steps that handle it."""
     if arm in SCRIPTS:
         lab.ask({"op": "customer", "episode": card["episode"], "text": employee_customer.first_message(card)})
         lab.ask({"op": "resolve", "episode": card["episode"], "baseline": arm})
         return {"card": card, "desk": None, "steps": None, "note": {}, "turns": []}
-    desk, note = Desk(lab, card, company), {}
+    desk, note = Desk(lab, card, company, example), {}
     if arm.startswith("W-"):
         reader = employee_workflow.oracle_reader if arm == "W-O" else employee_workflow.model_reader
         steps = employee_workflow.run(desk, reader, note, guard=arm.endswith("g"))
@@ -113,7 +113,7 @@ def sources() -> Json:
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(here.glob("employee_*.py"))}
 
 
-def prompt_parts(arm: str, company: str = COMPANY) -> Json:
+def prompt_parts(arm: str, company: str = COMPANY, example: str = "old") -> Json:
     code = {
         k: v for k, v in sources().items() if k in ("employee_tools.py", "employee_workflow.py", "employee_agent.py")
     }
@@ -123,7 +123,8 @@ def prompt_parts(arm: str, company: str = COMPANY) -> Json:
         parts = {"system": a.SYSTEM, "functions": a.FUNCTIONS, "limits": limits, "max_new_tokens": a.MAX_NEW_TOKENS}
     else:
         w = employee_workflow
-        parts = {"first": w.FIRST_SYSTEM, "second": w.SECOND_SYSTEM, "question": w.QUESTION, "max_new_tokens": 64}
+        first = w.with_example(w.FIRST_SYSTEM, example)
+        parts = {"first": first, "second": w.SECOND_SYSTEM, "question": w.QUESTION, "max_new_tokens": 64}
     parts = {k: employee_workflow.for_shop(v, company) if isinstance(v, str) else v for k, v in parts.items()}
     extra = {"arm": arm} if arm not in ARMS else {}
     return parts | extra | {"code": code, "codes": employee_tools.CODES}

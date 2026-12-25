@@ -1,9 +1,10 @@
-"""Runs one arm of `B5_REGISTRATION.md`, or of `BL3_REGISTRATION.md` in one shop, against scripted customers.
+"""Runs one arm of `B5_REGISTRATION.md`, `BL3_REGISTRATION.md` or `BL3B_REGISTRATION.md`, with scripted customers.
 
     python employee_study.py scenarios SEED OUT_DIR [--small]
     python employee_study.py ARM SEED OUT_DIR [--small] [--tickets N]
     python employee_study.py alone ARM SEED OUT_DIR
     ... --shop meridian|maserlund|maserlund-rules        BL-3; every shop needs an OUT_DIR of its own
+    ... --shop meridian|maserlund --example any|old|new|none     BL-3b; and so does every example
 
 `scenarios` writes the cards, the first messages and the choice for the free arms, and plays nothing. `alone`
 repeats the prompts of 20 tickets one at a time, for the time only.
@@ -29,7 +30,7 @@ import employee_customer
 from customer_run import BIZLAB, LAB, Lab, git
 from employee_run import LIMITATION, SCRIPTS, finish, play, prompt_parts, sources, start
 from employee_tools import COMPANY, Json
-from employee_workflow import Prompt
+from employee_workflow import EXAMPLES, Prompt
 
 READERS = ("W-P", "W-A", "W-4")
 TWINS = {f"{arm}g": arm for arm in READERS}
@@ -40,6 +41,8 @@ FREE_PER_LANGUAGE = 20
 SHOPS = {"meridian": COMPANY, "maserlund": "Maserlund", "maserlund-rules": "Maserlund"}
 RULES_SHOP = "maserlund-rules"
 SHOP_ARMS = dict.fromkeys(SHOPS, (*SCRIPTS, "W-O", *READERS, *TWINS, "T-4")) | {RULES_SHOP: (*SCRIPTS, "W-O", "T-4")}
+#: BL-3b: the arms for each example of a product code. `any` is for those that read no prompt.
+EXAMPLE_ARMS = {"any": ("scenarios", *SCRIPTS, "W-O")} | dict.fromkeys(EXAMPLES, ("W-P", "W-Pg", "W-A", "W-Ag"))
 FREE_PER_SIDE = 30
 ALONE = 20
 SPENT = {
@@ -47,6 +50,7 @@ SPENT = {
     102395021799670: "the hidden seed of B4",
     217780001512062: "the hidden seed of B4b",
     36656542368585: "the hidden seed of B5",
+    87762409507146: "the hidden seed of BL-3",
 }
 SEEN = (1, 101)
 
@@ -152,6 +156,10 @@ def run(a: argparse.Namespace, size: list[str]) -> None:
         raise SystemExit(f"{file} exists; results are never overwritten")
     a.out.mkdir(parents=True, exist_ok=True)
     study, company = ("bl3", SHOPS[a.shop]) if a.shop else ("b5", COMPANY)
+    example = "old"
+    if a.example:
+        study = "bl3b"
+        example = a.example if a.example in EXAMPLES else "old"
     tickets = [r["card"] for r in scenarios(a.seed, size) if r["free"] or a.arm not in FREE]
     if a.tickets:
         tickets = sorted(tickets, key=lambda c: rank(a.seed, c["episode"]))[: a.tickets]
@@ -171,13 +179,13 @@ def run(a: argparse.Namespace, size: list[str]) -> None:
             shelf = employee_agent.Shelf
             config = {"index": "bm25-char3", "k1": shelf.K1, "b": shelf.B, "rows": employee_agent.ROWS}
             retrieval = {"store": stores, "retrieval_config": config}
-        identity = models.identity(prompt_parts(a.arm, company), retrieval)
+        identity = models.identity(prompt_parts(a.arm, company, example), retrieval)
     elif a.arm in TWINS:
         twin = a.out / f"{source}-{a.seed}.jsonl"
         if not twin.exists():
             raise SystemExit(f"{source} has to run first")
     began = time.time()
-    rows = [start(a.arm, lab, c, company) for c in tickets]
+    rows = [start(a.arm, lab, c, company, example) for c in tickets]
     play(rows, stored)
     done = [finish(lab, r) for r in rows]
     lab.close()
@@ -188,6 +196,7 @@ def run(a: argparse.Namespace, size: list[str]) -> None:
         "answers_stored_before": stored.used if models else None,
         "seed": a.seed,
         "company": "-".join([*([a.shop] if a.shop else []), *(["small"] if a.small else [])]) or "meridian",
+        **({"example": a.example} if a.example else {}),
         "customer": "scripted",
         "episodes": len(done),
         "commit": git("rev-parse", "HEAD"),
@@ -233,10 +242,13 @@ def main() -> None:
     p.add_argument("out", type=Path)
     p.add_argument("--small", action="store_true", help="the small company, for trying things")
     p.add_argument("--tickets", type=int, help="only so many tickets, for trying things")
-    p.add_argument("--shop", choices=SHOPS, help="for BL-3")
+    p.add_argument("--shop", choices=SHOPS, help="for BL-3 and BL-3b")
+    p.add_argument("--example", choices=EXAMPLE_ARMS, help="for BL-3b: the example of a product code in the prompt")
     a = p.parse_args()
     if a.shop and a.arm not in ("scenarios", *SHOP_ARMS[a.shop]):
         raise SystemExit(f"{a.arm} is not run in {a.shop}")
+    if a.example and (a.shop in (None, RULES_SHOP) or a.arm not in EXAMPLE_ARMS[a.example]):
+        raise SystemExit(f"{a.arm} is not run in {a.shop} with example {a.example}")
     if a.seed in SPENT:
         raise SystemExit(f"seed {a.seed} was {SPENT[a.seed]} and is not used here")
     if a.seed not in SEEN:

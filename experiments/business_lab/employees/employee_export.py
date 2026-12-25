@@ -55,7 +55,7 @@ def toml(value: object) -> str:
 
 def contracts(head: Json, rows: list[Json]) -> str:
     version = head["identity_digest"] or f"commit:{head['commit']}"
-    study = next((s for s in ("b5", "bl3") if s in head.get("schema", "")), "b3")
+    study = next((s for s in ("b5", "bl3b", "bl3") if s in head.get("schema", "")), "b3")
     agent = {"name": f"bizlab-{study}-{head['arm']}", "version": version, "min_trials": len(rows)}
     wanted: list[Json] = [
         {"id": "support-tools-only", "kind": "allowed_tools", "tools": list(TOOLS)},
