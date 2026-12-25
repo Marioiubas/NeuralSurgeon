@@ -168,6 +168,9 @@ because one is not enough for models:
 2. **Business limits** in the engine (invariants 2 and 4). After a crash, a model may
    *decide again* and send a different command, which has a new key. Only the business
    limit stops the second refund.
+   **Update 2026-12-25:** the limits do not stop everything. In small trials a restarted model carried out the same
+   request twice in 4 of 16 cases. A remedy is registered, not built
+   ([`B6B_REGISTRATION.md`](../../../experiments/business_lab/B6B_REGISTRATION.md)).
 
 An episode also has a lease number. A worker holding an old one is refused.
 
