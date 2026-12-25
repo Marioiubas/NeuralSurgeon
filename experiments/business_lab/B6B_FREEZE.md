@@ -1,12 +1,10 @@
 # B6b: what is frozen, and where the hidden seed comes from
 
-**DRAFT. Nothing is frozen yet:** the trials on seed 1 are not finished, and no tile is named.
-
 This file is part of the freeze commit of [`B6B_REGISTRATION.md`](B6B_REGISTRATION.md), section 9. Frozen is everything under `crates/`,
 `restart/`, `employees/`, `customers/`, `cluster/` and `SPEC.md` **in this commit**. All data are synthetic; this is a self-test on one
 machine. It says nothing about real customers (A19).
 
-| Used as it is, built from its own source | SHA-256 |
+| Used as it is | SHA-256 of the program, or revision of the model |
 |---|---|
 | ComputeMesh 1.5.0 (`ab0993a`), `cmesh`, as in B6 | `b788846f292610104f16fc1a09beea897eba1053029adbd9aa018514581e5071` |
 | Qwen2.5-1.5B-Instruct (`flow`), revision | `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` |
@@ -14,7 +12,12 @@ machine. It says nothing about real customers (A19).
 
 ## The seed
 
-(to be named in the freeze commit)
+The Go checksum database had 74,878,010 records when this was written. The seed comes from level-0 hash tile
+**292495**, which will hold records 74,878,720 to 74,878,975. None of them exists yet:
+
+```bash
+curl -sS https://sum.golang.org/tile/8/0/x292/495 -o tile
+```
 
 seed = first 12 hexadecimal digits of SHA-256(`b6b-text`), read as a number, where `b6b-text` is
 `bizlab-b6b|<this commit>|<SHA-256 of the 8,192 bytes of the tile, in hexadecimal>`.
@@ -61,6 +64,20 @@ again with `restart_recount.py`, which reads only the event logs.
 - **"Without knowing of the first"** is decided from the log of each attempt. If that log were lost, the effect would count as repeated.
 - **The clock of the company stands still**, as in B6.
 
-## Trials on seed 1
+## Trials, all on seed 1
 
-(to be filled in before the freeze)
+| Trial | What came out |
+|---|---|
+| Part A, small company, 9 tickets | A1 and A2 **false**: the script asked for approval twice and then closed as refused. Changed as described above, before the next trial |
+| Part A, 120 tickets, 91 runs, 3 min 24 s | A1 to A5 true. `notebook`: 0 repeated effects, 612 entries and 426 commands of old attempts refused. `forget`: 186 repeated effects on 31 tickets. K3: 31 repeated effects. K4: 918 late entries found |
+| Part B, `flow`, 60 tickets, 20 restarted | V2 to V4 true. Repeated effects: 0 in `forget`, 0 in `notebook`. Right: 19 `calm`, 18 `forget`, 19 `notebook` |
+| Part B, `free`, 12 tickets, 8 restarted | V2 to V4 true. Repeated effects: 3 in `forget`, 0 in `notebook`. Right: 8 `calm`, 0 `forget`, 8 `notebook`. 31, 34 and 4 minutes |
+| Part B, the script in the place of a model, 120 tickets | `forget` repeats on the same 31 tickets as in part A, `notebook` on none |
+| Part C, `flow`, 24 tickets | stopped by its time limit, other work was running. The model server looked for a network that is not there; fixed |
+| Part C, `flow`, 120 tickets, 12 failures | stopped after ten minutes by my own time limit with 77 of 120 tickets ended; repeated without the limit: 12 min, 12 of 12 failures, C1 to C4, C6, C7 true, 10 takeovers after a stored answer. That made C5 (30 in three runs) a matter of luck, so failures are now aimed better |
+| Part C, `free`, 8 tickets, 8 failures | 48 min. All tickets ended or used up their answers, 0 repeated effects, 10 takeovers after a stored answer, 1 late entry refused (C6 needs 5 over all runs). Three tasks gave up on a slow model; changed as described above |
+| Part C, `flow`, 120 tickets, with the better aim | 17 min, 12 of 12 failures, C1 to C4, C6, C7 true, 16 takeovers after a stored answer, 0 repeated effects |
+| Regressions: crash cases of B4, storage checks of BL-0 | all true, registered size |
+
+The script system of part B exists only to try the harness. It is not part of the hidden run. **The expectations of the registration stand as they are**;
+the trials show that `flow` may have too few repeated effects without the notebook to say anything.

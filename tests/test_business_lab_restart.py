@@ -282,15 +282,15 @@ def test_sampling_is_the_registered_one_and_does_not_depend_on_the_batch():
     import torch
     from restart_model import TOP_K, Draw
 
-    scores = torch.randn(1, 200) * 2
+    scores = torch.randn(1, 200, generator=torch.Generator().manual_seed(1)) * 2
     ordered = (scores[0] / 0.7).softmax(-1).sort(descending=True)
     share = ordered.values[:TOP_K] / ordered.values[:TOP_K].sum()
     nucleus = int((share.cumsum(0) - share < 0.8).sum())
     wanted = share[:nucleus] / share[:nucleus].sum()
     n = 4000
     drawn = Draw(list(range(n)))(None, scores.expand(n, -1)).argmax(-1)
-    seen = torch.stack([(drawn == w).float().mean() for w in ordered.indices[:nucleus]])
-    assert seen.sum() == 1  # nothing outside of the nucleus
-    assert (seen - wanted).abs().max() < 0.03
+    seen = torch.stack([(drawn == w).sum() for w in ordered.indices[:nucleus]])
+    assert seen.sum() == n  # nothing outside of the nucleus
+    assert (seen / n - wanted).abs().max() < 0.03
     alone = [int(Draw([s])(None, scores).argmax(-1)) for s in (5, 6, 7)]
     assert alone == drawn[5:8].tolist()
