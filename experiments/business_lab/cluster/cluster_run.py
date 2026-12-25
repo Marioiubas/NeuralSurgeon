@@ -28,13 +28,13 @@ from typing import Any
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[3])]
 import cluster_faults as faults  # noqa: E402
+from cluster_database import Database  # noqa: E402
 
 from neuralsurgeon.personalize import computemesh  # noqa: E402
 
 Json = dict[str, Any]
 TASK_USER = 64110  # no account, no rights
 PORT = 17878
-PG_PORT = 17879
 LIMIT_S = 600  # for one run
 SLOTS = 2
 
@@ -45,44 +45,6 @@ def loopback_up() -> None:
         raise SystemExit(f"run this in a network namespace of its own; interfaces here: {sorted(names)}")
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
         fcntl.ioctl(s, 0x8914, struct.pack("16sh", b"lo", 0x1 | 0x40))  # SIOCSIFFLAGS: up, running
-
-
-class Database:
-    def __init__(self, base: Path, listen: str = "") -> None:
-        self.listen = listen
-        self.dir, self.bin = base / "pg", max(Path("/usr/lib/postgresql").glob("*/bin"))
-        self.dir.mkdir()
-        shutil.chown(self.dir, "postgres")
-        self.dir.chmod(0o755)
-        self._pg("initdb", "-A", "trust", "-U", "bizlab")
-        self.start()
-
-    def _pg(self, program: str, *args: str) -> None:
-        postgres = [str(self.bin / program), "-D", str(self.dir / "data"), *args]
-        subprocess.run(postgres, user="postgres", group="postgres", cwd=self.dir, check=True, stdout=subprocess.DEVNULL)
-
-    def start(self) -> None:
-        self._pg(
-            "pg_ctl",
-            "-l",
-            str(self.dir / "log"),
-            "-w",
-            "-o",
-            f"-k {self.dir} -p {PG_PORT} -c listen_addresses='{self.listen}'",
-            "start",
-        )
-
-    def stop(self) -> None:
-        self._pg("pg_ctl", "-m", "immediate", "stop")
-
-    def url(self, name: str) -> str:
-        return f"host={self.dir} port={PG_PORT} user=bizlab dbname={name}"
-
-    def ask(self, name: str, sql: str) -> list[str]:
-        p = subprocess.run(["psql", "-XAtq", self.url(name), "-c", sql], capture_output=True, text=True, check=False)
-        if p.returncode:
-            raise RuntimeError(p.stderr.strip())
-        return p.stdout.splitlines()
 
 
 def children(pid: int) -> list[int]:

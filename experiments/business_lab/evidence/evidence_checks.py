@@ -22,9 +22,11 @@ PROGRAMS = {"str(BIZLAB)", "'git'", "binary"}
 #: What the two test harnesses of B6 may start besides, word for word. No model takes part there, so no text of a model
 #: can get into these commands. Every other file keeps the list above.
 HARNESS = {
-    "cluster_run.py": {
+    "cluster_database.py": {
         "str(self.bin / program)",  # PostgreSQL's initdb and pg_ctl
         "'psql'",
+    },
+    "cluster_run.py": {
         "self.cmesh",
         "self.mesh.cmesh",
         "programs['bizlab']",

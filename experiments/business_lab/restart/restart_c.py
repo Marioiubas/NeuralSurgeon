@@ -23,7 +23,8 @@ from typing import Any
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("restart", "cluster", "employees", "customers")]
 import cluster_run  # noqa: E402
 import restart_faults as faults  # noqa: E402
-from cluster_run import Database, children, loopback_up, send  # noqa: E402
+from cluster_database import Database  # noqa: E402
+from cluster_run import children, loopback_up, send  # noqa: E402
 from restart_a import company, keep  # noqa: E402
 from restart_attempt import LAB, Json  # noqa: E402
 

@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("restart", "cluster", "employees", "customers")]
-from cluster_run import Database  # noqa: E402
+from cluster_database import Database  # noqa: E402
 from restart_attempt import PLACES, Attempt, Halted, Json, Link  # noqa: E402
 from restart_script import Script, worker  # noqa: E402
 
