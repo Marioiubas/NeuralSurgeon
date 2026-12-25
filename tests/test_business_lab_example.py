@@ -18,9 +18,10 @@ import employee_customer  # noqa: E402
 import employee_example  # noqa: E402
 import employee_model  # noqa: E402
 import employee_run  # noqa: E402
+import employee_shops  # noqa: E402
 import employee_study  # noqa: E402
 import employee_workflow  # noqa: E402
-from customer_run import BIZLAB  # noqa: E402
+from customer_run import BIZLAB, git  # noqa: E402
 
 needs_engine = pytest.mark.skipif(not BIZLAB.exists(), reason="the engine is not built")
 M, N = employee_example.M, employee_example.N
@@ -140,6 +141,9 @@ def played(tmp_path_factory):
 def analysed(folder, out, monkeypatch):
     monkeypatch.delenv("CODEPROOF_BIN", raising=False)
     monkeypatch.setattr(sys, "argv", ["x", str(folder), "1", str(out)])
+    # B6 changed the rules that this study had frozen; see `test_business_lab_shops.py`.
+    today = {path: git("rev-parse", f"HEAD:./{path}") for path in employee_shops.FROZEN}
+    monkeypatch.setattr(employee_shops, "FROZEN", today)
     employee_example.main()
     return json.loads((out / "summary.json").read_text())
 

@@ -214,11 +214,23 @@ def played(tmp_path_factory):
     return folder
 
 
+def frozen_today():
+    """The study froze the rules of B5, and B6 changed them. A play of today is compared with the rules of today."""
+    return {path: git("rev-parse", f"HEAD:./{path}") for path in employee_shops.FROZEN}
+
+
 def analysed(folder, out, monkeypatch):
     monkeypatch.delenv("CODEPROOF_BIN", raising=False)
     monkeypatch.setattr(sys, "argv", ["x", str(folder), "1", str(out)])
+    monkeypatch.setattr(employee_shops, "FROZEN", frozen_today())
     employee_shops.main()
     return json.loads((out / "summary.json").read_text())
+
+
+def test_a_run_under_the_rules_of_b6_does_not_count_for_the_study():
+    head = {"commit": git("rev-parse", "HEAD"), "spec_sha256": "", "engine_sha256": ""}
+    assert frozen_today() != employee_shops.FROZEN
+    assert not employee_shops.nothing_old_moved({M: {"T-W": head}})["same_objects"]
 
 
 @needs_engine
