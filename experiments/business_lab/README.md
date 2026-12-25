@@ -10,7 +10,8 @@ scripted customers, in [`employees/`](employees/README.md)
 ([results](../../docs/research/business_lab/B4B_RESULTS.md)). Phase B5, part 1: readers and structures compared, with
 scripted customers ([results](../../docs/research/business_lab/B5_RESULTS.md)). BL-3: the same tickets in another shop
 ([results](../../docs/research/business_lab/BL3_RESULTS.md)). BL-3b: the same with other examples in the prompt
-([results](../../docs/research/business_lab/BL3B_RESULTS.md)).
+([results](../../docs/research/business_lab/BL3B_RESULTS.md)). Phase B6: scripted episodes as jobs on several workers
+with real failures, and the tools inside Sandbox ([results](../../docs/research/business_lab/B6_RESULTS.md)).
 
 Everything is synthetic. Results from here are never evidence about real customers; that needs
 real e-mails (protocol amendment A19).
@@ -28,12 +29,13 @@ real e-mails (protocol amendment A19).
 | [`BL3_REGISTRATION.md`](BL3_REGISTRATION.md) | The same systems in another shop with other products and rules; run 2026-12-24 and 25. Its catalogue is in [`shops`](shops/README.md) |
 | [`BL3_FREEZE.md`](BL3_FREEZE.md) | What is frozen for BL-3, and the source of its hidden seed |
 | [`BL3B_REGISTRATION.md`](BL3B_REGISTRATION.md) | Follow-up to BL-3: only the example of a product code in the prompt changes. Registered, frozen and run 2026-12-25 ([`BL3B_FREEZE.md`](BL3B_FREEZE.md)) |
-| [`B6_REGISTRATION.md`](B6_REGISTRATION.md) | Episodes as jobs on several workers with real failures, tools inside Sandbox, schedules checked by Chronos. **Registered 2026-12-25, not built** |
+| [`B6_REGISTRATION.md`](B6_REGISTRATION.md), [`B6_FREEZE.md`](B6_FREEZE.md) | Episodes as jobs on several workers with real failures, tools inside Sandbox, schedules checked by Chronos. Run 2026-12-25 |
 | `crates/log` | Event format: the only code the engine and the evaluator share |
 | `crates/engine` | State, commands, permissions, PostgreSQL store |
 | `crates/eval` | Audit of a log, second implementation of the rules, scoring |
 | `crates/world` | The 90-day company, also as another shop; hidden goals, the scripts `NULL`, `YES` and `REF` |
 | `crates/cli` | `bizlab`, which runs the checks and serves conversations to other programs |
+| `cluster/` | Failures, runner and counter for ComputeMesh; the Sandbox checks |
 | `customers/` | Model customers in Python |
 | `employees/` | Support employees in Python: scripts, a fixed workflow, and free tool use |
 | `evidence/` | Exporters for CodeProof and IntelligenceOS, and scans of the lab's code and data |
@@ -52,6 +54,16 @@ Without `quick` it runs the registered sizes. The crashes and attacks run the sa
 ```bash
 ./run_b4.sh /tmp/b4-quick 1 quick
 ```
+
+B6 needs ComputeMesh (`CMESH_BIN`) and Sandbox (`SANDBOX_BIN`), built from their own sources; see the head of each program in
+`cluster/`. The restart rules alone can be checked without them, as root, in a few seconds:
+
+```bash
+cluster/quick.sh
+```
+
+The rules have version 4 since B6. BL-3 and BL-3b compare the rules they ran under with those in the repository, so they are
+recounted at a commit up to `4a0e820`.
 
 ## Storage
 

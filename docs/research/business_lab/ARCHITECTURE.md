@@ -171,9 +171,9 @@ because one is not enough for models:
 
 An episode also has a lease number. A worker holding an old one is refused.
 
-**Gap found on 2026-12-25, still open:** that refusal is remembered under its command key. If the old worker comes
-before the new one reaches the same step, the new worker gets the refusal back and cannot go on. The correction is
-registered as N4 in [`B6_REGISTRATION.md`](../../../experiments/business_lab/B6_REGISTRATION.md).
+**Gap found and closed on 2026-12-25:** that refusal was remembered under its command key. If the old worker came
+before the new one reached the same step, the new worker got the refusal back and could not go on. Since `bizlab-spec/4` (N4)
+the refusal carries no key. With the old rule planted, 31 tickets never finished ([`B6_RESULTS.md`](B6_RESULTS.md)).
 
 Crash points: before commit; after commit and before the reply; reply lost; duplicate
 delivery; old worker returning after a new one started.
@@ -208,7 +208,7 @@ Wilson.
 
 **Update 2026-12-25.** B6 is registered against newer revisions: ComputeMesh `ab0993a` (1.5.0), Sandbox `bcc877a`, Chronos
 `1942644`. Chronos will not supply the fault schedules, as written above: the lab draws them and Chronos runs them on its
-model. AegisQ is not part of B6.
+model. AegisQ is not part of B6. All three connections were built and tested the same day ([`B6_RESULTS.md`](B6_RESULTS.md)).
 
 The two trace formats differ: CodeProof reads `scenario`, `trial`, `args` and `completed`;
 IntelligenceOS reads `id`. The lab writes one exporter for each.

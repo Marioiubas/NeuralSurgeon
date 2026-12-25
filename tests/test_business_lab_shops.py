@@ -227,6 +227,7 @@ def analysed(folder, out, monkeypatch):
     return json.loads((out / "summary.json").read_text())
 
 
+@needs_engine
 def test_a_run_under_the_rules_of_b6_does_not_count_for_the_study():
     head = {"commit": git("rev-parse", "HEAD"), "spec_sha256": "", "engine_sha256": ""}
     assert frozen_today() != employee_shops.FROZEN

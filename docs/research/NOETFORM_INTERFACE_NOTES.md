@@ -131,11 +131,12 @@ Nothing here has been sent to or accepted by another project.
 2. **IntelligenceOS:** the lab exports envelope v1 with `kind: business_simulation` and
    `status: info` (B4, 2026-12-23). The program reads it as it is and does not count it as a verdict. Request: simulation evidence should never make a model eligible to serve.
 3. **ComputeMesh:** episodes as jobs, in phase B6. A killed worker must not cause a duplicate
-   business effect; the lab's engine is responsible for that. Registered 2026-12-25 against 1.5.0 (`ab0993a`), not
-   built. No change is requested.
-4. **Sandbox:** the lab's tools as a pinned stdio MCP server, in phase B6. Registered 2026-12-25 against `bcc877a`, not
-   built. A server inside it reaches HTTPS only, so it cannot use the lab's PostgreSQL.
-5. **Chronos:** fault schedules exchanged as files, in phase B6. No business logic in Chronos. Registered 2026-12-25: the
+   business effect; the lab's engine is responsible for that. Tested 2026-12-25 against 1.5.0 (`ab0993a`) on one machine: no duplicate
+   ([`B6_RESULTS.md`](business_lab/B6_RESULTS.md)). Observation: a failed task is given out again at once, so ten attempts can be over
+   within a database outage of 0.2 s. The lab waits on its own side. No change is requested.
+4. **Sandbox:** the lab's tools as a pinned stdio MCP server, in phase B6. Tested 2026-12-25 against `bcc877a`: same
+   logs as without it, all registered refusals hold. A script approved the server, in a throwaway account. A server inside it reaches HTTPS only, so it cannot use the lab's PostgreSQL.
+5. **Chronos:** fault schedules exchanged as files, in phase B6. No business logic in Chronos. Tested 2026-12-25: the
    lab draws the schedules and Chronos runs them on its model of ComputeMesh, which is of 1.3.0.
 6. **AegisQ:** its experimental data-policy engine is not part of B6. It stays a later candidate, as evidence only
    until its human reviews pass.
