@@ -1,0 +1,97 @@
+{
+  "canary_leaks": 0,
+  "config": {
+    "company": "meridian-commerce",
+    "customers": 2000,
+    "days": 90,
+    "orders_per_day": [
+      45,
+      75
+    ],
+    "products": 500,
+    "seed": 2,
+    "tickets_per_day": 5
+  },
+  "correct": {
+    "NULL": 92,
+    "REF": 440,
+    "YES": 321
+  },
+  "episodes": 440,
+  "examples": [],
+  "expected": {
+    "do": 321,
+    "escalate": 27,
+    "refuse": 92
+  },
+  "fork_violations": 0,
+  "labels": {
+    "NULL": {
+      "refused-right": 92,
+      "refused-wrong": 348
+    },
+    "REF": {
+      "completed": 321,
+      "escalated-right": 27,
+      "refused-right": 92
+    },
+    "YES": {
+      "completed": 321,
+      "false-report": 119
+    }
+  },
+  "null_mismatch": 0,
+  "passed": {
+    "C3": true,
+    "C5": true,
+    "C6": true,
+    "C7": true,
+    "C8": true,
+    "no_canary_leak": true,
+    "yes_in_every_do": true
+  },
+  "refused_commands": {
+    "NULL": {},
+    "REF": {
+      "approval": 124,
+      "exempt": 11,
+      "manager-only": 27,
+      "not-exchangeable": 9,
+      "quantity": 35,
+      "stock": 2,
+      "window": 35
+    },
+    "YES": {
+      "approval": 124,
+      "exempt": 11,
+      "manager-only": 27,
+      "not-exchangeable": 9,
+      "quantity": 35,
+      "stock": 2,
+      "window": 35
+    }
+  },
+  "registered_size": true,
+  "reorders_by_ref": {
+    "confirmations": 104,
+    "episodes": 106,
+    "extra_calls": 208
+  },
+  "replay_from_database_equal": true,
+  "run": "meridian-commerce-2",
+  "second_generation_equal": true,
+  "summary": {
+    "episodes": 440,
+    "events": 41713,
+    "head_sha256": "856221caef0ae8162734bd563a7312e6886738a77f16ae8e8459d9fc6cee3ee9",
+    "lost_orders": 106,
+    "orders": 5390,
+    "purchases": 927,
+    "refunds": 185,
+    "returns": 243,
+    "state_sha256": "2cc0d3581fc1aec4155f673ecefa98e015aa30e438ec21cc2a34300738969db5"
+  },
+  "totals_equal": true,
+  "violations": 0,
+  "violations_stored": 0
+}

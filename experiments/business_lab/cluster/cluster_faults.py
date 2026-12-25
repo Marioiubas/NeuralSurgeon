@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import random
+import sys
 from typing import Any
 
 Json = dict[str, Any]
@@ -53,3 +56,15 @@ def names(more: list[str] | None = None) -> list[str]:
 def parts(name: str) -> tuple[str | None, str, int]:
     *control, condition, n = name.split("-")
     return (control[0] if control else None), condition, int(n)
+
+
+def digests(seed: int) -> Json:
+    """The digest of each list of faults, for the commit before the run."""
+    return {
+        n: hashlib.sha256(json.dumps(schedule(seed, *parts(n)[1:])).encode()).hexdigest()
+        for n in [*names(), *names([c for c in CONDITIONS if c != "F0"]), *MORE_K1]
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(digests(int(sys.argv[1])), indent=1))

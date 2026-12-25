@@ -149,7 +149,8 @@ def criteria(table: dict[str, Json], judged: Json) -> Json:
     controls = {k: [n for n in table if faults.parts(n)[0] == k] for k in ("K1", "K2")}
     hits, late = by_condition(table, "hits"), by_condition(table, "late_refused")
     k1 = sum(table[n]["duplicates"] for n in controls["K1"])
-    k2 = sum(max(table[n]["unfinished"], len(word[n]["wrong"])) for n in controls["K2"])
+    # Not the evaluator's "wrong": it rejects the old kind of refusal, and with it every ticket of the log.
+    k2 = sum(table[n]["unfinished"] for n in controls["K2"])
     passed = {
         "C1": all(r["job_ok"] and r["unfinished"] == 0 for r in real.values()),
         "C2": all(r["duplicates"] == 0 and r["no_message"] == 0 for r in real.values()),
@@ -171,7 +172,7 @@ def criteria(table: dict[str, Json], judged: Json) -> Json:
             "K1_duplicates_first_four_runs": sum(
                 table[n]["duplicates"] for n in controls["K1"] if n not in faults.MORE_K1
             ),
-            "K2_tickets_unfinished_or_wrong": k2,
+            "K2_tickets_unfinished": k2,
         },
         "failed_runs": sorted(n for n, r in real.items() if not r["job_ok"] or r["unfinished"] or r["duplicates"]),
         "H2": all(r["faults"]["same"] and r["faults"]["in_time"] for r in real.values()),
