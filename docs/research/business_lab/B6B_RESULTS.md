@@ -5,7 +5,7 @@ Run once on 2026-12-25 and 26 on a hidden seed, with the code frozen at `63a641a
 [`B6B_FREEZE.md`](../../../experiments/business_lab/B6B_FREEZE.md). Files:
 [`benchmarks/business_lab/b6b/`](../../../benchmarks/business_lab/b6b/).
 
-**All registered criteria hold.** A worker that is a language model dies after it has carried out a request, and a new one starts:
+**A1 to A5, V1 to V4 and C1 to C7 all hold.** Of the four comparisons H2, H3 and H4 are distinguished, H1 is not. A worker that is a language model dies after it has carried out a request, and a new one starts:
 
 - **Without the notebook the 4B model carried out the request again in 20 of 34 restarts.** 16 of these tickets were then closed as done.
 - **With the notebook it never did**, and all 34 ended rightly instead of 4.
