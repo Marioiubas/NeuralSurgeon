@@ -92,11 +92,11 @@ nothing; new ones need a new registration. With 24 networks only a large effect 
 
 **Both papers have been read in full.** Neither answers the question, and both change what to expect.
 
-- [2612.07194](https://arxiv.org/abs/2612.07194) keeps the outer layers of five networks (three game policies, two image generators) and changes the rest. All three
-  models tested go on naming what the outer layers suggest. On ten *trained* Boolean networks with 1,106 weights, all three name the function in 10 of 10, and column
+- [2612.07194](https://arxiv.org/abs/2612.07194) changes five networks: three game policies keep their first layer, two image generators keep first and last. All three
+  models tested go on naming what the kept layers suggest. On ten *trained* Boolean networks with 1,106 weights, all three name the function in 10 of 10, and column
   norms find the inputs in 10 of 10. **What is missing there is what WSP-1 does: exact Boolean networks whose outer layers mislead, in a number that allows a test.**
 - [2611.21449](https://arxiv.org/abs/2611.21449) calls reading "mostly reading the input layer", and reports that shuffled weights bring the models to chance and that Claude Opus 5.5
-  often runs out of tokens.
+  often runs out of tokens when it *writes* weights.
 
 **Expectation, written down now:** on networks this small the model may simply calculate, and then R1 and R2 are met. That would show that it can follow a small calculation by
 hand. It would not show that this carries over to networks too large for it.
@@ -110,10 +110,27 @@ hand. It would not show that this carries over to networks too large for it.
    layers do not merely look like another function, they are its own. **New report:** how often the model names the decoy.
 3. **B-outer** becomes a perfect reader of the outer layers: it answers `g` on misleading networks and the right function on plain ones. By construction it is right on 0 of 24 misleading
    ones, so for R1 the arm **M-outer is the comparison that counts**.
-4. **Size:** 8 units in the first and 6 in the second hidden layer (163 numbers), so that the limit of 16,000 tokens is not what is measured. If the trial shows that replies still run
+4. **Size:** 8 units in the first and 6 in the second hidden layer (165 numbers), so that the limit of 16,000 tokens is not what is measured. If the trial shows that replies still run
    out, the networks get smaller before they are made, not the limit larger. A reply that runs out counts as wrong and is **reported apart**.
 5. **M-shuffled:** 12 plain and 12 misleading networks, chosen by the digest of their ids.
 6. **B-query** searches functions of the number of ones among up to 5 inputs, each possibly negated.
 7. Test calls without a network do not count towards the 10 trial calls, but are reported.
 
 The page for the author of the networks is [`FORMAT.md`](../../../experiments/weight_space/studies/wsp1/FORMAT.md).
+
+## Amendment 2 (2026-12-26, after 8 trial calls on development networks, before any network of the study existed)
+
+**What the trial showed.** Six networks read in full (small and large, misleading in five cases, with always active and with switching units): **6 of 6 right**, with
+2,600 to 7,800 tokens. One with the second layer withheld: wrong, stated confidence 2 of 100, 11,400 tokens. One in the arm with queries: right without a query. These were easy networks made
+by the author of the harness, and they are not results. They do make the expectation of amendment 1 more likely: the model calculates.
+
+**Changes:**
+
+1. **Two sizes instead of one**, half of each group: *small* 8 and 6 units (165 numbers), *large* 24 and 16 units (729 numbers). With small ones alone the study could show
+   nothing but a ceiling. All criteria stay on all 24 misleading networks; the sizes are reported apart. The repeats are two of each group and size.
+2. **More zeros allowed** (`W1` 85%, `W2` 60%). A unit that switches cannot depend on inputs that must not matter, so a dense first layer would have ruled out switching units.
+3. **A reply over the limit is counted as cut, whatever follows.** The command line lets the model go on in a further turn after the limit. A reply of more than one turn is therefore "cut" and not right.
+4. **B-meta** is the most frequent development function on as many of the largest columns as it has inputs. **B-query** uses the fewest inputs that fit; ties go to the first found, and if none fits it has no answer.
+5. **A task that fails technically three times** is neither right nor wrong. Criteria that need its arm are then "not decided".
+6. **A check before the run:** the harness tests the rules of `FORMAT.md` on the files of the author and prints only the names and numbers of broken rules, no ids and no functions.
+   If rules are broken, the author repairs them before anything is asked.
