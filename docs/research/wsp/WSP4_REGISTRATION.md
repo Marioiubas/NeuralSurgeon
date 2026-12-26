@@ -122,3 +122,5 @@ Criteria, arms and expectation stay as they are.
 ## Hidden facts exist (2026-12-26, before the run)
 
 Written by a separate session that saw only the format page. Looked at by counts only: 50 facts in five kinds, 5 of each kind in each set; the author's check ran 59 rules, none failed; 32 facts have a question that needs the fact to be used; 127 word pieces in all answers together (1 to 5 each); every name is found in every wording; no name, wording or company in common with the practice facts; 2 of the 40 general statements also stood in the construction list and are left out there. [Digests](../../../benchmarks/weight_space/wsp4_digests.json) of all files of the author.
+
+**Constants of the middle model** ([all 48 settings](../../../benchmarks/weight_space/wsp4_constants_middle.json)), added while the run of the small model was going and before any of its results was looked at: strength 80, threshold 0.3, weight of text 4, weight of other companies 4. On practice facts: main wording 1.00, new wordings 0.665, general statements unchanged 0.86, perplexity +0.3%, other companies unchanged 0.76.
