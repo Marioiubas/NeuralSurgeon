@@ -118,3 +118,7 @@ Criteria, arms and expectation stay as they are.
 **Constants of the small model, chosen by this rule among 48 settings** ([all of them](../../../benchmarks/weight_space/wsp4_constants_small.json)): strength 80, threshold 0.1, weight of text 4, weight of other companies 1. On practice facts: main wording 0.90, new wordings 0.735, general statements unchanged 0.96, perplexity +1.5%, other companies unchanged 0.34. The middle model's constants come from the same frozen program and are added before anyone looks at the hidden facts.
 
 **Frozen** with this amendment: all programs of the study and the format page ([digests](../../../benchmarks/weight_space/wsp4_digests.json)).
+
+## Hidden facts exist (2026-12-26, before the run)
+
+Written by a separate session that saw only the format page. Looked at by counts only: 50 facts in five kinds, 5 of each kind in each set; the author's check ran 59 rules, none failed; 32 facts have a question that needs the fact to be used; 127 word pieces in all answers together (1 to 5 each); every name is found in every wording; no name, wording or company in common with the practice facts; 2 of the 40 general statements also stood in the construction list and are left out there. [Digests](../../../benchmarks/weight_space/wsp4_digests.json) of all files of the author.
