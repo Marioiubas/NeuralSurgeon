@@ -16,6 +16,7 @@ np = pytest.importorskip("numpy")
 sys.path[:0] = [str(Path(__file__).parents[1] / "experiments/weight_space/studies/wsp2")]
 import wsp2_dev as dev  # noqa: E402
 import wsp2_net as net  # noqa: E402
+import wsp2_recheck as recheck  # noqa: E402
 import wsp2_run as run  # noqa: E402
 import wsp2_score as score  # noqa: E402
 import wsp2_solve as solve  # noqa: E402
@@ -407,3 +408,52 @@ def test_same_pair_with_other_names() -> None:
     c = ["and", ["x", 7], ["or", ["x", 3], ["not", ["x", 1]]]], ["xor", ["x", 3], ["x", 0]]
     ta, tb, tc = (tuple(net.table(f) for f in p) for p in (a, b, c))
     assert score.same_pair(ta, tb) and not score.same_pair(ta, tc)
+
+
+# ---------------------------------------------------------------- the recheck
+
+
+def by_hand(network: Row, n: int) -> list[list[float]]:
+    """The evaluator that the author has to write, in plain Python."""
+
+    def layer(w: Any, b: Any, x: list[float]) -> list[float]:
+        return [sum(p * q for p, q in zip(r, x)) + c for r, c in zip(w, b)]
+
+    out = []
+    for p in range(2**n):
+        h = [max(v, 0.0) for v in layer(network["W1"], network["b1"], [float(p >> i & 1) for i in range(n)])]
+        y = layer(network["W2"], network["b2"], h)
+        out.append(layer(network["W3"], network["b3"], [max(v, 0.0) for v in y]) if "W3" in network else y)
+    return out
+
+
+def put_in(network: Row, patch: Row) -> Row:
+    new = copy.deepcopy(network)
+    for r, c, v in patch["W2"]:
+        new["W2"][r][c] = v
+    for r, v in patch["b2"]:
+        new["b2"][r] = v
+    return new
+
+
+def test_recheck_and_score_agree(study: Study) -> None:
+    author = {"table": lambda f, n: net.table(f, n).tolist(), "outputs": by_hand, "changed": put_in}
+    rng, seen = random.Random(5), set()
+    for q, t in list(zip(*study))[::4]:
+        good = solution(t)
+        tries = [good, {"W2": [], "b2": []}, {"W2": "no"}, {"b2": [[0, 1.0], [0, 1.0]]}, {"W2": [[7, 0, 1.0]]}]
+        for _ in range(4):
+            d = copy.deepcopy(good)
+            name = rng.choice([k for k in ("W2", "b2") if d.get(k)])
+            place = rng.randrange(len(d[name]))
+            if t["part"] == "B":
+                d[name][place][-1] += rng.choice((0.01, 1.0))
+            else:
+                d["b2"][0] += rng.choice((0.1, 1.0))
+            tries.append(d)
+        tries.append(good | {"W2": [*good["W2"], *[[j, i, 9.5] for j in range(6) for i in range(8)]]})
+        for d in tries:
+            mine = score.judge({"id": q["id"], "arm": "write"} | reply(d), q, t)["right"]
+            assert recheck.is_right(author, q, t, d) == mine
+            seen.add((t["part"], mine))
+    assert len(seen) == 4
