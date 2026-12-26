@@ -145,3 +145,14 @@ So the expectation "D4 not met" may be too low. **It stays as written.** The pra
 - *B-odd:* distance from the median of the tensor, divided by the median distance; the best value comes from the complete scan of that place.
 - *Random changes:* places in the allowed layer, new numbers drawn from the numbers of the same tensor.
 - *The author's evaluator* offers functions with fixed names, among them a complete scan. The two scans are compared place by place.
+
+## The hidden tasks, before the run
+
+Dated 2026-12-26. Only counts, digests and the author's general notes were looked at. **Nothing in the study changes.**
+
+- The author's check passes (47 rules, 7,075 checks), and so does ours. The two exact scans, written without sight of each other, agree on every place of all 72 tasks.
+- **B-scan is right on 71 of 72**, and proves all 64 tasks that it has to prove. It misses one repair with three numbers in 25 seconds. So the first paragraph of the results has to say that ordinary code is better, unless M-read is right on all 72.
+- B-odd repairs 2 of 24. Random changes repair 0.25% on average.
+- **Four ways**, each 6 times in every group; three kinds of oddities, each 4 times.
+- **Known weaknesses, in the words of the author's notes:** the tasks were chosen among up to nine candidates each so that surface features separate the groups as little as possible. The faulty number is never extreme and never the only one of its sign. A fault in layer 1 can put one unit
+  out of line with the others. The kinds of faults are not equally frequent in R and I.
