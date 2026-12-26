@@ -141,3 +141,15 @@ beyond wording and sizes. It makes M-tries-blind harder and so V4 easier to meet
 tasks took 4,000 to 7,000 tokens, one middle task was cut. Tokens are therefore reported beside the lengths.
 
 **The expectation stays as written**, although the trial suggests that long tasks go better than expected.
+
+## Second amendment of 2026-12-26
+
+Written after the hidden tasks were made and **before the run**. Of the tasks only counts and digests were looked at. No criterion, arm of the model, prompt or limit changes.
+
+**A stronger ordinary program.** B-solve finds 7 of the 36 hidden changes and 8 of the 12 new networks, against 9 of 10 practice changes: it was fitted to the practice networks. As the only comparison without a model it would
+flatter the model. It stays as registered, and a second program is added, **B-search** (`wsp2_search.py`): damped least squares over the whole second layer from many starts, then taking back changes. It was written after these counts were known, but on
+practice networks alone. It is optimization that uses every activation and all wanted outputs (`analytical_editor`). It gets 60 seconds a task on this machine. **Result, known before the run: 34 of 36** (12 short, 12 middle, 10 long), half of them in under a second.
+
+**The lengths.** The author searched for shorter patches for about two minutes a task. B-solve finds none in a shorter length. B-search, with 60 seconds a task and the limit just below the length, finds none for the 24 middle and long tasks.
+
+**What the reports have to say, whatever the model does:** for a task of this kind, an ordinary search with access to the network is cheaper and more reliable unless M-write is right on more than 34 of 36.

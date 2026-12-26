@@ -19,6 +19,7 @@ import wsp2_net as net  # noqa: E402
 import wsp2_recheck as recheck  # noqa: E402
 import wsp2_run as run  # noqa: E402
 import wsp2_score as score  # noqa: E402
+import wsp2_search as search  # noqa: E402
 import wsp2_solve as solve  # noqa: E402
 
 Row = dict[str, Any]
@@ -288,6 +289,15 @@ def test_solver(study: Study) -> None:
     for q in study[0]:
         if q["request"] == "write":
             assert score.outcome(q, by[q["id"]], solve.write(q), "deterministic_code", "t")["right"]
+
+
+def test_general_search(study: Study) -> None:
+    by = {t["id"]: t for t in study[1]}
+    changes = [q for q in study[0] if q["request"] == "change"][::4]
+    for q in changes:
+        patch = search.search(q, 20)
+        assert patch and score.outcome(q, by[q["id"]], patch, "analytical_editor", "t")["right"]
+    assert search.search(changes[0] | {"max_changed": 0}, 0.3) is None
 
 
 # ---------------------------------------------------------------- the check of the tasks

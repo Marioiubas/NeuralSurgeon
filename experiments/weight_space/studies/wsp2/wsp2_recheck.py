@@ -65,8 +65,8 @@ def main() -> Row:
     before = json.loads((DATA / "wsp2_digests.json").read_text())
     now = {name: files[name] for name in before["author"]}
     now |= {name: (STUDY / name).read_bytes() for name in before["frozen"]}
-    now["plan"] = (DATA / "wsp2_plan.json").read_bytes()
-    want = before["author"] | before["frozen"] | {"plan": before["plan"]}
+    now |= {name: (DATA / f"wsp2_{name}.json").read_bytes() for name in ("plan", "search")}
+    want = before["author"] | before["frozen"] | {name: before[name] for name in ("plan", "search")}
     author: Row = {"__file__": str(DATA / "check.py"), "__name__": "author"}
     exec(files["check.py"].decode(), author)  # the author's functions, from the archive in this repository
 
@@ -87,6 +87,12 @@ def main() -> Row:
         good = found is not None and is_right(author, q, truth[i], found)
         program += good
         different += [f"b_solve {i}"] * (good != rows["b_solve"][i]["right"])
+    search: dict[str, list[int]] = {}
+    for i, r in json.loads((DATA / "wsp2_search.json").read_text())["tasks"].items():
+        good = r["patch"] is not None and is_right(author, tasks[i], truth[i], r["patch"])
+        for part in (truth[i]["length"], "all"):
+            k, n = search.get(part, [0, 0])
+            search[part] = [k + good, n + 1]
     return {
         "schema": "wsp2-recheck/v1",
         "digests_as_before_the_run": {k: hashlib.sha256(now[k]).hexdigest() == v for k, v in want.items()},
@@ -95,6 +101,7 @@ def main() -> Row:
         ),
         "answers_judged": judged,
         "ordinary_program_right": program,
+        "general_search_right_of": search,
         "different": different,
     }
 
