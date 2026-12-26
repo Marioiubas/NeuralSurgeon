@@ -1,0 +1,15 @@
+# Weight-space programming: the code
+
+A program, not training, writes or changes the weights of a network. Plan and limits:
+[docs/research/WEIGHT_SPACE_PROGRAMMING_WORKSTREAM.md](../../docs/research/WEIGHT_SPACE_PROGRAMMING_WORKSTREAM.md).
+
+| File | What it does |
+| --- | --- |
+| `program/wsp_tensors.py` | Strict, bounded reader and writer for a part of the safetensors format. Standard library only |
+| `program/wsp_patch.py` | Checks a weight program against its spec, applies it to a copy, writes the evidence, replays it. Standard library only |
+| `circuit/wsp_writer.py` | WSP-0: writes and repairs networks of two layers with ordinary algorithms |
+| `circuit/wsp_run.py` | WSP-0: gives tasks to the writer and patches to the executor |
+| `circuit/wsp_score.py` | WSP-0: scores the networks. Shares no code with the writer or the executor |
+| `TASK_FORMAT.md` | The format of the tasks, written before any of them |
+
+Tests: `tests/test_weight_space.py`. No language model is used in WSP-0, so its results say nothing about one.
