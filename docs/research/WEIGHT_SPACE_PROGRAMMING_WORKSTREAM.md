@@ -13,7 +13,7 @@ without gradient descent on the target? **The aim is a trustworthy answer, not a
 | WSP-0 | ordinary program writes and repairs small known circuits | **run: 6 of 8 criteria met**, 2 of 27 possible repairs refused ([results](wsp/WSP0_RESULTS.md)) |
 | Executor | strict check, copy-on-write, replay, exact way back | implemented and tested, not independently reviewed ([code](../../experiments/weight_space)) |
 | WSP-1 | can a model *read* a small network it has never seen? | **done, 4 of 4 criteria met** with one Claude model: 40 of 48 networks read right, the other 8 ran out of tokens, none wrong. It calculates, and it fails where the calculation gets long ([results](wsp/WSP1_RESULTS.md), [registration](wsp/WSP1_REGISTRATION.md)) |
-| WSP-2 | can a model *write* a change into an existing network, because it has read it? | registered, not built, not run ([registration](wsp/WSP2_REGISTRATION.md)); needs the owner's yes |
+| WSP-2 | can a model *write* a change into an existing network, because it has read it? | registered, harness built and tried, hidden tasks in work, not run ([registration](wsp/WSP2_REGISTRATION.md)) |
 | WSP-3 | finding and repairing hidden faults, refusing the impossible | not registered; depends on WSP-2 |
 | WSP-4 and later | pretrained models, many edits, transfer, business tasks, several machines | proposed |
 | Learned compilers | training of a compiler | on hold: needs the owner's explicit permission to train |

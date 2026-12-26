@@ -1,7 +1,7 @@
 # WSP-2: can a language model write weights that do what is asked?
 
-Date: 2026-12-26. **Registered before any task, code or model output exists. Not built, not run.** The owner said yes on 2026-12-26 to planning and
-registering it. Building and running it uses model calls and needs a further yes.
+Date: 2026-12-26. **Registered before any task, code or model output exists. ** The owner said yes on 2026-12-26 to planning and
+registering it, and on the same day to building and running it as registered. What changed after the trial stands in the [amendment](#amendment-of-2026-12-26) at the end.
 
 **The question:** given the weights of a small network and a stated goal, can a model name the numbers to change so that the network does what is asked,
 without trying anything and without breaking a second function of the same network?
@@ -109,3 +109,35 @@ If B-solve is as good or better, that is reported in the first paragraph. No res
 
 - **The model.** *Proposed: `claude-opus-5-6` with effort high, as in WSP-1*, so that both studies can be read together.
 - **The author of the tasks** would again be of the same model family as the writer. The controls do not remove this. A person or another model would be better; *proposed: go on, and say so*.
+
+## Amendment of 2026-12-26
+
+Written after the trial on practice networks and **before the hidden tasks exist**. The two open points are decided as proposed: `claude-opus-5-6` with effort high, and a separate session of the same model family as author.
+
+**The trial** (12 conversations, all used; practice tasks made by this repository's own generator):
+
+| Arm | Result |
+|---|---|
+| M-write, part A | 2 of 2 right |
+| M-write, part B | 4 of 5 right: 1 short, 1 of 2 middle, 2 long; the other middle one was cut at 16,000 tokens |
+| M-tries | 2 of 2 right, without using a single try |
+| M-tries-blind, exact outputs | 1 of 1 right |
+| M-tries-blind, after the change below | 1 "cannot" after 23 inputs, on another task (long) |
+| M-other | 1 "cannot": the model saw that the request does not fit the network that it was shown |
+
+**One change: what a try answers.** At first the model got exact outputs. The blind arm then put such large weights into the second layer that both outputs spelled out the eight hidden units as digits. It *measured* the withheld
+layer and solved the task. Both arms with tries would then know the same, and V4 would compare nothing. Now a try says for each output "0", "1" or "neither", in both arms; WSP-1 also gave only 0 or 1. This goes a little
+beyond wording and sizes. It makes M-tries-blind harder and so V4 easier to meet, which has to be said wherever V4 is reported. **With exact outputs, withholding weights does not hide them from someone who may change others.**
+
+**Made precise, without changing a criterion:**
+
+- *Random patches:* places are drawn from all 54 numbers of `W2` and `b2`; each new number is drawn from the numbers of the same tensor.
+- *M-other:* the tasks of one length are put in an order by a hash; each task shows the network of the next one.
+- *A shorter patch:* the practice tasks showed that the number of changes in the author's patch can be far above what is needed (12 against 2). B-solve therefore checks every hidden task. If it knows a patch that belongs to a shorter length, the task
+  goes back to the author before anything is frozen.
+- *The reply is ended* by stopping the program as soon as the stream says that the limit was reached.
+
+**Weaknesses seen in the trial and left as they are:** M-other may decline because the request does not fit, so it is a weaker control than a model that guesses. And the number of changes is not the length of the calculation: two long
+tasks took 4,000 to 7,000 tokens, one middle task was cut. Tokens are therefore reported beside the lengths.
+
+**The expectation stays as written**, although the trial suggests that long tasks go better than expected.

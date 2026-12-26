@@ -236,13 +236,23 @@ def test_tries(pair: tuple[Row, Row], monkeypatch: pytest.MonkeyPatch) -> None:
     assert (r["status"], r["queries"], len(r["turns"])) == ("replied", 31, 6)
     assert [limit for _, limit, _ in seen] == [16000, 16000, 14000, 13900, 13800, 13700]
     assert [again for *_, again in seen] == [False] + [True] * 5
-    y = net.values(net.arrays(q["network"]))[0]
-    assert seen[1][0].startswith(f"00000000 -> y0 = {y[0] + 0.0:.3f}, y1 = {y[1] + 0.0:.3f}")
-    after = net.values(net.change(q, t["patch"], "direct_no_feedback", "t")[0])
+    old, protected = (net.table(t[k]) for k in ("old", "protected"))
+    assert seen[1][0].startswith(f"00000000 -> y0: {int(old[0])}, y1: {int(protected[0])}\n")
     at = int(ones[29][::-1], 2)
-    assert f"{ones[29]} -> y0 = {after[at, 0] + 0.0:.3f}" in seen[2][0]
+    assert f"{ones[29]} -> y0: {int(net.table(q['wanted'])[at])}, y1: {int(protected[at])}" in seen[2][0]
     assert "8 digits" in seen[3][0] and "more than 32" in seen[4][0] and "could not be made" in seen[5][0]
     assert "right" not in "".join(m for m, *_ in seen[1:]) and score.outcome(q, t, t["patch"], "prompt", "t")["right"]
+
+
+def test_a_try_does_not_give_away_values(pair: tuple[Row, Row]) -> None:
+    """With exact outputs, large weights would spell out the withheld first layer."""
+    loud = {"W2": [[j, i, 10.0 ** (i - 2)] for j in range(6) for i in range(8)]}
+    lines = net.try_out(pair[0], loud, [f"{p:08b}" for p in range(256)]).splitlines()
+    assert {part.split(": ")[1] for line in lines for part in line.split(" -> ")[1].split(", ")} <= {
+        "0",
+        "1",
+        "neither",
+    }
 
 
 def test_tries_end_at_the_limit(pair: tuple[Row, Row], monkeypatch: pytest.MonkeyPatch) -> None:

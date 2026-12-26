@@ -97,7 +97,7 @@ def listed(patch: Any) -> Places:
                 raise Refused("index", f"{e[:-1]} is outside of {name}")
             place, v = int(np.ravel_multi_index(e[:-1], shape)), e[-1]
             if isinstance(v, bool) or not isinstance(v, (int, float)) or not abs(v) < 1e6:
-                raise Refused("number", f"{v!r}")
+                raise Refused("number", f"{v!r} is no number between -1000000 and 1000000")
             if place in out.setdefault(name, {}):
                 raise Refused("index", f"{e[:-1]} in {name} occurs twice")
             out[name][place] = float(v) + 0.0  # -0.0 is no change of 0.0
@@ -190,7 +190,7 @@ y1 (the second output) has to go on computing what it computes now. After the ch
 ASK = """
 You may try changes before you answer, on at most 32 inputs in all. To do so, end your reply with one JSON object that gives the change and lists the inputs, each a text of 8 digits, x0 first:
 {"try": ["00000000", "10000000"], "W2": [[row, column, new value], ...], "b2": [[row, new value], ...]}
-You then get y0 and y1 of the changed network for these inputs and can go on. Each try starts from the network below. A try may leave out W2 and b2, and may change more numbers than allowed for the answer.
+For each of these inputs you then get what y0 and y1 of the changed network are: 0 or 1 if they are within 0.25 of it, otherwise "neither". Then you can go on. Each try starts from the network below. A try may leave out W2 and b2, and may change more numbers than allowed for the answer.
 """
 ANSWER = """Rows and columns count from 0. End your reply with one JSON object and nothing after it:
 {"W2": [[row, column, new value], ...], "b2": [[row, new value], ...], "confidence": 0 to 100}
@@ -250,9 +250,14 @@ def tried(d: Row) -> list[str] | None:
 
 
 def try_out(task: Row, patch: Row, asked: list[str]) -> str:
-    """The outputs of the changed network, or why there is none."""
+    """What the outputs of the changed network are. Not their exact values: with large weights one of them can spell out
+    all units of the first layer as digits, and so give away weights that are withheld."""
     net = arrays(task["network"])
     if patch:
         net = change(task, patch, "direct_bounded_feedback", "try", most=54)[0]
     y = values(net, np.array([[float(c) for c in s] for s in asked]))
-    return "\n".join(f"{s} -> y0 = {a:.3f}, y1 = {b:.3f}" for s, (a, b) in zip(asked, y + 0.0))
+
+    def says(v: float) -> str:
+        return "0" if abs(v) <= NEAR else "1" if abs(v - 1) <= NEAR else "neither"
+
+    return "\n".join(f"{s} -> y0: {says(a)}, y1: {says(b)}" for s, (a, b) in zip(asked, y))
