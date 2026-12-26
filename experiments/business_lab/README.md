@@ -11,7 +11,8 @@ scripted customers, in [`employees/`](employees/README.md)
 scripted customers ([results](../../docs/research/business_lab/B5_RESULTS.md)). BL-3: the same tickets in another shop
 ([results](../../docs/research/business_lab/BL3_RESULTS.md)). BL-3b: the same with other examples in the prompt
 ([results](../../docs/research/business_lab/BL3B_RESULTS.md)). Phase B6: scripted episodes as jobs on several workers
-with real failures, and the tools inside Sandbox ([results](../../docs/research/business_lab/B6_RESULTS.md)).
+with real failures, and the tools inside Sandbox ([results](../../docs/research/business_lab/B6_RESULTS.md)). Phase B6b: language models as these workers, with and
+without a notebook of their answers ([results](../../docs/research/business_lab/B6B_RESULTS.md)).
 
 Everything is synthetic. Results from here are never evidence about real customers; that needs
 real e-mails (protocol amendment A19).
@@ -30,7 +31,7 @@ real e-mails (protocol amendment A19).
 | [`BL3_FREEZE.md`](BL3_FREEZE.md) | What is frozen for BL-3, and the source of its hidden seed |
 | [`BL3B_REGISTRATION.md`](BL3B_REGISTRATION.md) | Follow-up to BL-3: only the example of a product code in the prompt changes. Registered, frozen and run 2026-12-25 ([`BL3B_FREEZE.md`](BL3B_FREEZE.md)) |
 | [`B6_REGISTRATION.md`](B6_REGISTRATION.md), [`B6_FREEZE.md`](B6_FREEZE.md) | Episodes as jobs on several workers with real failures, tools inside Sandbox, schedules checked by Chronos. Run 2026-12-25 |
-| [`B6B_REGISTRATION.md`](B6B_REGISTRATION.md) | Language models as workers that are killed and start again, with and without a notebook of their answers. Registered 2026-12-25, not built |
+| [`B6B_REGISTRATION.md`](B6B_REGISTRATION.md), [`B6B_FREEZE.md`](B6B_FREEZE.md) | Language models as workers that are killed and start again, with and without a notebook of their answers. Run 2026-12-25 and 26 |
 | `crates/log` | Event format: the only code the engine and the evaluator share |
 | `crates/engine` | State, commands, permissions, PostgreSQL store |
 | `crates/eval` | Audit of a log, second implementation of the rules, scoring |

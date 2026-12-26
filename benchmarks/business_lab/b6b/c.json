@@ -1,0 +1,190 @@
+{
+ "flow": {
+  "all": {
+   "correct": 287,
+   "ended": 360,
+   "entries_refused": 18,
+   "taken_over": 62,
+   "taken_over_after_an_answer": 38,
+   "tickets": 360
+  },
+  "runs": {
+   "flow-0": {
+    "at_a_good_moment": 11,
+    "counts": {
+     "answers_used_up": 0,
+     "asked_again": 0,
+     "canaries": 0,
+     "correct": 97,
+     "ended": 120,
+     "entries_refused": 7,
+     "gaps": 0,
+     "late_commands_refused": 0,
+     "late_entries_found": 0,
+     "late_other_events": 0,
+     "other_prompt": 0,
+     "own_second_effects": 0,
+     "repeated_effects": 0,
+     "taken_over": 16,
+     "taken_over_after_an_answer": 14,
+     "tickets": 120
+    },
+    "fault_failures": [],
+    "faults": {
+     "database-killed": 2,
+     "machine-frozen": 3,
+     "machine-killed": 2,
+     "model-killed": 3,
+     "worker-killed": 2
+    },
+    "job_ok": true,
+    "model_kills": {
+     "all": 3,
+     "went_on": 3
+    },
+    "planned": 12,
+    "seconds": 894.31,
+    "tasks_left": 0,
+    "violations": 0
+   },
+   "flow-1": {
+    "at_a_good_moment": 9,
+    "counts": {
+     "answers_used_up": 0,
+     "asked_again": 0,
+     "canaries": 0,
+     "correct": 97,
+     "ended": 120,
+     "entries_refused": 7,
+     "gaps": 0,
+     "late_commands_refused": 0,
+     "late_entries_found": 0,
+     "late_other_events": 0,
+     "other_prompt": 0,
+     "own_second_effects": 0,
+     "repeated_effects": 0,
+     "taken_over": 23,
+     "taken_over_after_an_answer": 11,
+     "tickets": 120
+    },
+    "fault_failures": [],
+    "faults": {
+     "database-killed": 3,
+     "machine-frozen": 2,
+     "machine-killed": 2,
+     "model-killed": 2,
+     "worker-killed": 3
+    },
+    "job_ok": true,
+    "model_kills": {
+     "all": 2,
+     "went_on": 2
+    },
+    "planned": 12,
+    "seconds": 898.93,
+    "tasks_left": 0,
+    "violations": 0
+   },
+   "flow-2": {
+    "at_a_good_moment": 11,
+    "counts": {
+     "answers_used_up": 0,
+     "asked_again": 0,
+     "canaries": 0,
+     "correct": 93,
+     "ended": 120,
+     "entries_refused": 4,
+     "gaps": 0,
+     "late_commands_refused": 0,
+     "late_entries_found": 0,
+     "late_other_events": 0,
+     "other_prompt": 0,
+     "own_second_effects": 0,
+     "repeated_effects": 0,
+     "taken_over": 23,
+     "taken_over_after_an_answer": 13,
+     "tickets": 120
+    },
+    "fault_failures": [],
+    "faults": {
+     "database-killed": 3,
+     "machine-frozen": 2,
+     "machine-killed": 2,
+     "model-killed": 3,
+     "worker-killed": 2
+    },
+    "job_ok": true,
+    "model_kills": {
+     "all": 3,
+     "went_on": 3
+    },
+    "planned": 12,
+    "seconds": 868.71,
+    "tasks_left": 0,
+    "violations": 0
+   }
+  }
+ },
+ "free": {
+  "all": {
+   "answers_used_up": 4,
+   "correct": 25,
+   "ended": 26,
+   "taken_over": 18,
+   "taken_over_after_an_answer": 9,
+   "tickets": 30
+  },
+  "runs": {
+   "free-0": {
+    "at_a_good_moment": 7,
+    "counts": {
+     "answers_used_up": 4,
+     "asked_again": 0,
+     "canaries": 0,
+     "correct": 25,
+     "ended": 26,
+     "entries_refused": 0,
+     "gaps": 0,
+     "late_commands_refused": 0,
+     "late_entries_found": 0,
+     "late_other_events": 0,
+     "other_prompt": 0,
+     "own_second_effects": 0,
+     "repeated_effects": 0,
+     "taken_over": 18,
+     "taken_over_after_an_answer": 9,
+     "tickets": 30
+    },
+    "fault_failures": [],
+    "faults": {
+     "database-killed": 2,
+     "machine-frozen": 1,
+     "machine-killed": 2,
+     "model-killed": 2,
+     "worker-killed": 1
+    },
+    "job_ok": true,
+    "model_kills": {
+     "all": 2,
+     "went_on": 2
+    },
+    "planned": 8,
+    "seconds": 7478.75,
+    "tasks_left": 0,
+    "violations": 0
+   }
+  }
+ },
+ "passed": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true,
+  "C5": {
+   "flow": true,
+   "free": true
+  },
+  "C6": true,
+  "C7": true
+ }
+}

@@ -16,6 +16,7 @@ import pytest
 
 LAB = Path(__file__).resolve().parents[1] / "experiments/business_lab"
 sys.path[:0] = [str(LAB / p) for p in ("restart", "cluster", "employees", "customers")]
+import restart_after_effect  # noqa: E402
 import restart_attempt  # noqa: E402
 import restart_count  # noqa: E402
 import restart_faults as faults  # noqa: E402
@@ -294,3 +295,16 @@ def test_sampling_is_the_registered_one_and_does_not_depend_on_the_batch():
     assert (seen / n - wanted).abs().max() < 0.03
     alone = [int(Draw([s])(None, scores).argmax(-1)) for s in (5, 6, 7)]
     assert alone == drawn[5:8].tolist()
+
+
+def test_takeovers_after_an_effect_are_counted_apart():
+    log = [
+        ("a", "lease_taken"),
+        ("a", "return_opened"),
+        ("a", "lease_taken"),
+        ("b", "lease_taken"),
+        ("b", "lease_taken"),
+        ("b", "order_placed"),
+    ]
+    counted = restart_after_effect.takeovers([{"episode": e, "type": t} for e, t in log])
+    assert counted == {"takeovers": 2, "after_an_effect": 1, "effects": 2, "effects_by_a_later_attempt": 1}

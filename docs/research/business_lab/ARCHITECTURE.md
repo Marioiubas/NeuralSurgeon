@@ -161,16 +161,19 @@ Rules:
 
 ## 7. Crashes and duplicates
 
-ComputeMesh runs a task at least once, so a task can run twice. Two protections are needed,
-because one is not enough for models:
+ComputeMesh runs a task at least once, so a task can run twice. One protection is not
+enough for models, so there are several:
 
 1. **Command key** from `(run, episode, step)`. A repeated command returns the first result.
 2. **Business limits** in the engine (invariants 2 and 4). After a crash, a model may
    *decide again* and send a different command, which has a new key. Only the business
    limit stops the second refund.
    **Update 2026-12-25:** the limits do not stop everything. In small trials a restarted model carried out the same
-   request twice in 4 of 16 cases. A remedy is registered, not built
-   ([`B6B_REGISTRATION.md`](../../../experiments/business_lab/B6B_REGISTRATION.md)).
+   request twice in 4 of 16 cases.
+   **Update 2026-12-26:** on the hidden seed it was 20 of 34, on tickets chosen because the limits allow a repeat. So a third
+   protection exists: a **notebook** beside the log. The model's answer is stored before it is acted upon, then what the tools
+   returned, both only by the holder of the lease. A new attempt reads it instead of deciding again. With it no effect was
+   repeated ([`B6B_RESULTS.md`](B6B_RESULTS.md)).
 
 An episode also has a lease number. A worker holding an old one is refused.
 

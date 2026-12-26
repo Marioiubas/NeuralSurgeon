@@ -17,7 +17,9 @@ plain prompt ([`BL3_RESULTS.md`](BL3_RESULTS.md)). **BL-3b found the reason**: a
 did not fit the new shop. With a fitting one, or none, the adapter is level with the old shop again, but not ahead of the plain
 prompt ([`BL3B_RESULTS.md`](BL3B_RESULTS.md)). **B6 ran the scripted episodes as jobs on ComputeMesh** and broke workers, coordinator
 and database on one machine: every ticket ended correctly and once; the lab's tools also work inside Sandbox
-([`B6_RESULTS.md`](B6_RESULTS.md)). Everything else is proposed. On 2026-12-22 the owner started B1 and
+([`B6_RESULTS.md`](B6_RESULTS.md)). **B6b let language models be those workers**: restarted after an effect, the 4B did it again in 20 of 34
+tickets, and in none with a notebook of its answers; on the cluster no failure hit that moment
+([`B6B_RESULTS.md`](B6B_RESULTS.md)). Everything else is proposed. On 2026-12-22 the owner started B1 and
 chose a **Rust engine with PostgreSQL**. The rules are in
 [`SPEC.md`](../../../experiments/business_lab/SPEC.md) and the first study is registered in
 [`BL0_REGISTRATION.md`](../../../experiments/business_lab/BL0_REGISTRATION.md).
@@ -96,4 +98,4 @@ this design.
 | D9 | BL-3 with scripted customers and a catalogue written by a separate AI session ([`BL3_REGISTRATION.md`](../../../experiments/business_lab/BL3_REGISTRATION.md)) | **decided 2026-12-24: yes, on both points.** No claims about language; BL-2 stays blocked |
 | D10 | Build and run BL-3b: only the example of a product code in the prompt changes ([`BL3B_REGISTRATION.md`](../../../experiments/business_lab/BL3B_REGISTRATION.md)) | **decided 2026-12-25 by the owner: yes, as registered.** Done: [`BL3B_RESULTS.md`](BL3B_RESULTS.md) |
 | D11 | Build and run B6 as registered ([`B6_REGISTRATION.md`](../../../experiments/business_lab/B6_REGISTRATION.md)). This includes: ComputeMesh, Sandbox and Chronos are used as they are; in Sandbox a script approves the lab's own tool server, in a throwaway account | **2026-12-25: yes, as registered.** Done: [`B6_RESULTS.md`](B6_RESULTS.md). Files in Chronos' format stay out of this public repository |
-| D12 | Build and run B6b as registered ([`B6B_REGISTRATION.md`](../../../experiments/business_lab/B6B_REGISTRATION.md)): language models as workers that start again, with and without a notebook of their answers | **decided 2026-12-25 by the owner: yes, as registered** |
+| D12 | Build and run B6b as registered ([`B6B_REGISTRATION.md`](../../../experiments/business_lab/B6B_REGISTRATION.md)): language models as workers that start again, with and without a notebook of their answers | **decided 2026-12-25 by the owner: yes, as registered.** Done: [`B6B_RESULTS.md`](B6B_RESULTS.md) |

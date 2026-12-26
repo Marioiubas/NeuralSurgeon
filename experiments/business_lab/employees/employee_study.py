@@ -53,6 +53,7 @@ SPENT = {
     87762409507146: "the hidden seed of BL-3",
     8366864642958: "the hidden seed of BL-3b",
     91067843805470: "the hidden seed of B6",
+    59910957874531: "the hidden seed of B6b",
 }
 SEEN = (1, 101)
 
