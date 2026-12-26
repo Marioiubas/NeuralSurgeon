@@ -1,6 +1,7 @@
 # WSP-1: does a language model read the network, or its outer layers?
 
-Date: 2026-12-26. **Registered before any task, code or model output exists. Not run. It needs the owner's yes**, because it uses model calls.
+Date: 2026-12-26. **Registered before any task, code or model output existed.** The owner said yes on 2026-12-26 to building and running it with a
+Claude model. **The amendment at the end, made before any network existed, changes some points; where they differ, it holds.**
 
 ## What it can and cannot show
 
@@ -86,3 +87,33 @@ nothing; new ones need a new registration. With 24 networks only a large effect 
 - **The task author shares the model family** with a Claude reader. Tasks could suit it. The baselines do not remove this; a person or another model as author would.
 - **Two papers** ([2612.07194](https://arxiv.org/abs/2612.07194), [2611.21449](https://arxiv.org/abs/2611.21449)) should be read first. If they already answer the question, WSP-1 becomes a replication or is dropped. Changes are
   made here, dated, before step 3.
+
+## Amendment 1 (2026-12-26, before any network, harness or answer existed)
+
+**Both papers have been read in full.** Neither answers the question, and both change what to expect.
+
+- [2612.07194](https://arxiv.org/abs/2612.07194) keeps the outer layers of five networks (three game policies, two image generators) and changes the rest. All three
+  models tested go on naming what the outer layers suggest. On ten *trained* Boolean networks with 1,106 weights, all three name the function in 10 of 10, and column
+  norms find the inputs in 10 of 10. **What is missing there is what WSP-1 does: exact Boolean networks whose outer layers mislead, in a number that allows a test.**
+- [2611.21449](https://arxiv.org/abs/2611.21449) calls reading "mostly reading the input layer", and reports that shuffled weights bring the models to chance and that Claude Opus 5.5
+  often runs out of tokens.
+
+**Expectation, written down now:** on networks this small the model may simply calculate, and then R1 and R2 are met. That would show that it can follow a small calculation by
+hand. It would not show that this carries over to networks too large for it.
+
+**Changes:**
+
+1. **Model:** `claude-opus-5-6`, effort `high`, through the command line with no tools, no settings, no project files and a new conversation for each network. A test call showed what
+   it is given besides the prompt: general instructions, the date, the kind of system, the name of an empty folder and the owner's e-mail address. Nothing on the study. Only the reply and the
+   counts of tokens are stored, and they are searched for the address before a commit.
+2. **"Misleading" is defined exactly:** the network has `W1`, `b1`, `W3`, `b3` of a working network for another function `g` (the *decoy*). Only the second layer differs. So the outer
+   layers do not merely look like another function, they are its own. **New report:** how often the model names the decoy.
+3. **B-outer** becomes a perfect reader of the outer layers: it answers `g` on misleading networks and the right function on plain ones. By construction it is right on 0 of 24 misleading
+   ones, so for R1 the arm **M-outer is the comparison that counts**.
+4. **Size:** 8 units in the first and 6 in the second hidden layer (163 numbers), so that the limit of 16,000 tokens is not what is measured. If the trial shows that replies still run
+   out, the networks get smaller before they are made, not the limit larger. A reply that runs out counts as wrong and is **reported apart**.
+5. **M-shuffled:** 12 plain and 12 misleading networks, chosen by the digest of their ids.
+6. **B-query** searches functions of the number of ones among up to 5 inputs, each possibly negated.
+7. Test calls without a network do not count towards the 10 trial calls, but are reported.
+
+The page for the author of the networks is [`FORMAT.md`](../../../experiments/weight_space/studies/wsp1/FORMAT.md).

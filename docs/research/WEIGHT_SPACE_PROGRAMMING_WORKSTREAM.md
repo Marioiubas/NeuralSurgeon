@@ -12,7 +12,7 @@ without gradient descent on the target? **The aim is a trustworthy answer, not a
 |---|---|---|
 | WSP-0 | ordinary program writes and repairs small known circuits | **run: 6 of 8 criteria met**, 2 of 27 possible repairs refused ([results](wsp/WSP0_RESULTS.md)) |
 | Executor | strict check, copy-on-write, replay, exact way back | implemented and tested, not independently reviewed ([code](../../experiments/weight_space)) |
-| WSP-1 | can a model *read* a small network it has never seen? | **registered, not built, not run** ([registration](wsp/WSP1_REGISTRATION.md)); needs the owner's yes |
+| WSP-1 | can a model *read* a small network it has never seen? | registered, the owner said yes on 2026-12-26, in work ([registration](wsp/WSP1_REGISTRATION.md)) |
 | WSP-2, WSP-3 | writing and repair by a model | not registered |
 | WSP-4 and later | pretrained models, many edits, transfer, business tasks, several machines | proposed |
 | Learned compilers | training of a compiler | on hold: needs the owner's explicit permission to train |
@@ -56,9 +56,9 @@ A search that is steered by the target's outputs is optimization too, whether or
    authors report that agents read small networks and write control policies, but do not yet repair language models, and that the three Claude models
    score 0.49 to 0.50 on telling an impossible edit from a hard one, which they call essentially guessing. A new small benchmark of ours is worth little unless
    it asks something theirs does not. Here that is: networks whose outer layers mislead, exact truth, and stated chance for each task.
-4. **Boundary layers are the strongest simple explanation.** According to its search summary, [arXiv 2612.07194](https://arxiv.org/abs/2612.07194) finds that the column norms of
-   the first weight matrix name the relevant inputs in all ten networks studied, and that networks with a kept first layer but a changed purpose are misread.
-   This is a required baseline in WSP-1. **This paper and [arXiv 2611.21449](https://arxiv.org/abs/2611.21449) could not be read in full**: arxiv.org is not reachable from here.
+4. **Boundary layers are the strongest simple explanation.** [arXiv 2612.07194](https://arxiv.org/abs/2612.07194): the column norms of the first weight matrix name the relevant inputs in all ten
+   Boolean networks studied, and five networks whose outer layers were kept while the rest changed are misread by all three models tested. [arXiv 2611.21449](https://arxiv.org/abs/2611.21449) reaches a
+   similar view. Both are required reading for WSP-1 and shaped its design.
 
 ## Answers to the ten review questions
 
