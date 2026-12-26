@@ -10,6 +10,7 @@ A program, not training, writes or changes the weights of a network. Plan and li
 | `circuit/wsp_writer.py` | WSP-0: writes and repairs networks of two layers with ordinary algorithms |
 | `circuit/wsp_run.py` | WSP-0: gives tasks to the writer and patches to the executor |
 | `circuit/wsp_score.py` | WSP-0: scores the networks. Shares no code with the writer or the executor |
+| `circuit/wsp_recheck.py` | WSP-0: runs the networks again with the task author's evaluator |
 | `TASK_FORMAT.md` | The format of the tasks, written before any of them |
 
 Tests: `tests/test_weight_space.py`. No language model is used in WSP-0, so its results say nothing about one.

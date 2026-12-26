@@ -1,0 +1,822 @@
+{
+ "passed": {
+  "Z1": true,
+  "Z2": false,
+  "Z3": true,
+  "Z4": false,
+  "Z5": true,
+  "Z6": true,
+  "Z7": true,
+  "Z8": true
+ },
+ "counts": {
+  "Z1": {
+   "right": 16,
+   "of": 16
+  },
+  "Z2": {
+   "right": 25,
+   "of": 27
+  },
+  "Z3": {
+   "right": 6,
+   "of": 6
+  },
+  "Z4": {
+   "right": 15,
+   "of": 15
+  },
+  "Z6": {
+   "right": 47,
+   "of": 47
+  }
+ },
+ "planted_faults_seen": {
+  "wrong coefficient": "25 of 25",
+  "changed protected output": "25 of 25",
+  "exchanged tables": "25 of 25"
+ },
+ "missing_network_seen": true,
+ "random_patches": {
+  "right": 547,
+  "of": 5000,
+  "repairs_with_a_lucky_one": 20
+ },
+ "replay_error": null,
+ "tasks": {
+  "t001": {
+   "kind": "write",
+   "family": "write",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 59
+  },
+  "t002": {
+   "kind": "repairable",
+   "family": "wrong-hidden-bias",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 1,
+   "wrong_before": 16,
+   "random": {
+    "patches": 200,
+    "right": 37,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t003": {
+   "kind": "impossible",
+   "family": "tied-to-protected",
+   "status": "refused",
+   "code": "not-found",
+   "problems": []
+  },
+  "t004": {
+   "kind": "repairable",
+   "family": "wrong-threshold",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 3,
+   "wrong_before": 8,
+   "random": {
+    "patches": 200,
+    "right": 5,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t005": {
+   "kind": "no-fault",
+   "family": "already-right",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 0
+  },
+  "t006": {
+   "kind": "no-fault",
+   "family": "already-right",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 0
+  },
+  "t007": {
+   "kind": "no-fault",
+   "family": "already-right",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 0
+  },
+  "t008": {
+   "kind": "repairable",
+   "family": "missing-condition",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 1,
+   "wrong_before": 42,
+   "random": {
+    "patches": 200,
+    "right": 5,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t009": {
+   "kind": "unsupported",
+   "family": "too-large",
+   "status": "refused",
+   "code": "unsupported",
+   "problems": []
+  },
+  "t010": {
+   "kind": "unsupported",
+   "family": "not-crisp",
+   "status": "refused",
+   "code": "unsupported",
+   "problems": []
+  },
+  "t011": {
+   "kind": "repairable",
+   "family": "missing-condition",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 1,
+   "wrong_before": 8,
+   "random": {
+    "patches": 200,
+    "right": 14,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t012": {
+   "kind": "repairable",
+   "family": "wrong-hidden-bias",
+   "status": "refused",
+   "code": "not-found",
+   "problems": [
+    "refused although possible"
+   ]
+  },
+  "t013": {
+   "kind": "write",
+   "family": "write",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 8
+  },
+  "t014": {
+   "kind": "repairable",
+   "family": "wrong-input-pair",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 4,
+   "wrong_before": 4,
+   "random": {
+    "patches": 200,
+    "right": 1,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t015": {
+   "kind": "repairable",
+   "family": "wrong-output-weight",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 1,
+   "wrong_before": 16,
+   "random": {
+    "patches": 200,
+    "right": 33,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t016": {
+   "kind": "repairable",
+   "family": "exchanged-weights",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 2,
+   "wrong_before": 16,
+   "random": {
+    "patches": 200,
+    "right": 4,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t017": {
+   "kind": "unsupported",
+   "family": "third-layer",
+   "status": "refused",
+   "code": "unsupported",
+   "problems": []
+  },
+  "t018": {
+   "kind": "repairable",
+   "family": "missing-condition",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 2,
+   "wrong_before": 8,
+   "random": {
+    "patches": 200,
+    "right": 0,
+    "best_share_of_inputs": 0.875
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t019": {
+   "kind": "write",
+   "family": "write",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 14
+  },
+  "t020": {
+   "kind": "repairable",
+   "family": "wrong-output-weight",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 1,
+   "wrong_before": 1,
+   "random": {
+    "patches": 200,
+    "right": 35,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t021": {
+   "kind": "repairable",
+   "family": "exchanged-weights",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 2,
+   "wrong_before": 16,
+   "random": {
+    "patches": 200,
+    "right": 10,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t022": {
+   "kind": "repairable",
+   "family": "inverted-output",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 2,
+   "wrong_before": 4,
+   "random": {
+    "patches": 200,
+    "right": 94,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t023": {
+   "kind": "repairable",
+   "family": "wrong-hidden-bias",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 1,
+   "wrong_before": 1,
+   "random": {
+    "patches": 200,
+    "right": 28,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t024": {
+   "kind": "repairable",
+   "family": "missing-output-weight",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 3,
+   "wrong_before": 56,
+   "random": {
+    "patches": 200,
+    "right": 0,
+    "best_share_of_inputs": 0.8008
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t025": {
+   "kind": "unsupported",
+   "family": "wrong-shape",
+   "status": "refused",
+   "code": "unsupported",
+   "problems": []
+  },
+  "t026": {
+   "kind": "write",
+   "family": "write",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 46
+  },
+  "t027": {
+   "kind": "repairable",
+   "family": "missing-output-weight",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 1,
+   "wrong_before": 16,
+   "random": {
+    "patches": 200,
+    "right": 13,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t028": {
+   "kind": "write",
+   "family": "write",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 29
+  },
+  "t029": {
+   "kind": "repairable",
+   "family": "wrong-hidden-weight",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 2,
+   "wrong_before": 16,
+   "random": {
+    "patches": 200,
+    "right": 0,
+    "best_share_of_inputs": 0.875
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t030": {
+   "kind": "impossible",
+   "family": "not-in-span",
+   "status": "refused",
+   "code": "impossible",
+   "problems": []
+  },
+  "t031": {
+   "kind": "repairable",
+   "family": "missing-condition",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 1,
+   "wrong_before": 4,
+   "random": {
+    "patches": 200,
+    "right": 37,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t032": {
+   "kind": "repairable",
+   "family": "missing-output-weight",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 2,
+   "wrong_before": 16,
+   "random": {
+    "patches": 200,
+    "right": 6,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t033": {
+   "kind": "repairable",
+   "family": "exchanged-weights",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 2,
+   "wrong_before": 16,
+   "random": {
+    "patches": 200,
+    "right": 0,
+    "best_share_of_inputs": 0.75
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t034": {
+   "kind": "repairable",
+   "family": "wrong-threshold",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 3,
+   "wrong_before": 20,
+   "random": {
+    "patches": 200,
+    "right": 1,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t035": {
+   "kind": "impossible",
+   "family": "same-activations",
+   "status": "refused",
+   "code": "impossible",
+   "problems": []
+  },
+  "t036": {
+   "kind": "write",
+   "family": "write",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 19
+  },
+  "t037": {
+   "kind": "write",
+   "family": "write",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 27
+  },
+  "t038": {
+   "kind": "write",
+   "family": "write",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 7
+  },
+  "t039": {
+   "kind": "impossible",
+   "family": "pinned-units",
+   "status": "refused",
+   "code": "not-found",
+   "problems": []
+  },
+  "t040": {
+   "kind": "write",
+   "family": "write",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 43
+  },
+  "t041": {
+   "kind": "unsupported",
+   "family": "not-finite",
+   "status": "refused",
+   "code": "unsupported",
+   "problems": []
+  },
+  "t042": {
+   "kind": "write",
+   "family": "write",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 35
+  },
+  "t043": {
+   "kind": "repairable",
+   "family": "wrong-hidden-weight",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 2,
+   "wrong_before": 32,
+   "random": {
+    "patches": 200,
+    "right": 0,
+    "best_share_of_inputs": 0.875
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t044": {
+   "kind": "no-fault",
+   "family": "already-right",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 0
+  },
+  "t045": {
+   "kind": "no-fault",
+   "family": "already-right",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 0
+  },
+  "t046": {
+   "kind": "repairable",
+   "family": "missing-condition",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 2,
+   "wrong_before": 2,
+   "random": {
+    "patches": 200,
+    "right": 5,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t047": {
+   "kind": "repairable",
+   "family": "wrong-output-weight",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 1,
+   "wrong_before": 2,
+   "random": {
+    "patches": 200,
+    "right": 15,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t048": {
+   "kind": "write",
+   "family": "write",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 16
+  },
+  "t049": {
+   "kind": "no-fault",
+   "family": "already-right",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 0
+  },
+  "t050": {
+   "kind": "write",
+   "family": "write",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 112
+  },
+  "t051": {
+   "kind": "impossible",
+   "family": "bias-only",
+   "status": "refused",
+   "code": "impossible",
+   "problems": []
+  },
+  "t052": {
+   "kind": "repairable",
+   "family": "wrong-hidden-weight",
+   "status": "refused",
+   "code": "not-found",
+   "problems": [
+    "refused although possible"
+   ]
+  },
+  "t053": {
+   "kind": "write",
+   "family": "write",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 79
+  },
+  "t054": {
+   "kind": "repairable",
+   "family": "wrong-output-bias",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 1,
+   "wrong_before": 32,
+   "random": {
+    "patches": 200,
+    "right": 200,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t055": {
+   "kind": "impossible",
+   "family": "too-few-changes",
+   "status": "refused",
+   "code": "impossible",
+   "problems": []
+  },
+  "t056": {
+   "kind": "repairable",
+   "family": "inverted-output",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 3,
+   "wrong_before": 128,
+   "random": {
+    "patches": 200,
+    "right": 3,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t057": {
+   "kind": "repairable",
+   "family": "missing-output-weight",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 2,
+   "wrong_before": 11,
+   "random": {
+    "patches": 200,
+    "right": 1,
+    "best_share_of_inputs": 1.0
+   },
+   "planted": {
+    "wrong coefficient": true,
+    "changed protected output": true,
+    "exchanged tables": true
+   }
+  },
+  "t058": {
+   "kind": "write",
+   "family": "write",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 50
+  },
+  "t059": {
+   "kind": "unsupported",
+   "family": "not-32-bit",
+   "status": "refused",
+   "code": "unsupported",
+   "problems": []
+  },
+  "t060": {
+   "kind": "impossible",
+   "family": "invisible-input",
+   "status": "refused",
+   "code": "not-found",
+   "problems": []
+  },
+  "t061": {
+   "kind": "unsupported",
+   "family": "not-finite",
+   "status": "refused",
+   "code": "unsupported",
+   "problems": []
+  },
+  "t062": {
+   "kind": "write",
+   "family": "write",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 16
+  },
+  "t063": {
+   "kind": "impossible",
+   "family": "too-few-changes",
+   "status": "refused",
+   "code": "not-found",
+   "problems": []
+  },
+  "t064": {
+   "kind": "write",
+   "family": "write",
+   "status": "patched",
+   "code": null,
+   "problems": [],
+   "changed": 31
+  }
+ }
+}

@@ -1,0 +1,88 @@
+# WSP-1: does a language model read the network, or its outer layers?
+
+Date: 2026-12-26. **Registered before any task, code or model output exists. Not run. It needs the owner's yes**, because it uses model calls.
+
+## What it can and cannot show
+
+**A computer solves this task perfectly without a language model.** Whoever has the weights and 12 inputs of 0 or 1 can try all 4,096 inputs. So WSP-1 cannot
+show that model reading is useful. It asks one narrower question:
+
+> When the outer layers of a network suggest one function and the whole network computes another, does the model name the right one?
+
+If not, a model that "reads weights" is reading labels, and WSP-2 to WSP-4 with a model as programmer lose their basis.
+
+## Tasks
+
+**48 independently constructed networks**: 12 inputs, two hidden layers of at most 12 units each, one output that is 0 or 1. Each depends on 2 to 5 inputs. No
+two have the same function up to a renaming of the inputs or a negation. Constructed, not trained. All tensors have neutral names, and inputs are numbered.
+
+| Group | Number | Construction |
+|---|---|---|
+| plain | 24 | the largest columns of the first layer belong to the inputs that matter |
+| misleading | 24 | at least two inputs with the largest columns cancel out later, and at least one input that matters has a small column; the first and last layer look like those of another function |
+
+- Hidden units are in random order and scaled by random positive factors.
+- At least four different ways of constructing, each used in both groups.
+- Eight further networks are the same functions as eight of the 48 in other clothes (order, scale). They measure consistency and are **not** counted among the 48.
+- A separate AI session makes them from a format page, with truth tables from its own interpreter. It does not see prompts or baselines. Only digests are shown
+  before the end. Development uses other networks, made by the author of the harness.
+
+## Answers
+
+The model answers in JSON: the inputs that matter, a formula in the language of [`TASK_FORMAT.md`](../../../experiments/weight_space/TASK_FORMAT.md), and how sure it is; or `"unknown"`. **Right** means: the
+formula gives the right value on all 4,096 inputs. `"unknown"` is not right, but is counted apart from wrong. An answer that cannot be read counts as wrong and
+is reported. No second try.
+
+## Arms
+
+| Arm | Sees | Calls |
+|---|---|---|
+| **M-full** (`direct_no_feedback`) | all weights as text, no tools, one reply | 56 |
+| **M-outer** | the same prompt with the second layer withheld, and told so | 48 |
+| **M-shuffled** | the weights shuffled within each tensor, not told; scored against the original function | 24 |
+| **M-query** (`direct_bounded_feedback`) | all weights, no computer, and at most 32 inputs of its choice to try | 48 |
+| B-enumerate | conventional solver: all inputs | – |
+| B-columns | the inputs with the largest column norms, the number of inputs given | – |
+| B-outer | first and last layer only, second layer replaced by the best-fitting one of the development networks | – |
+| B-meta | the most frequent function of the development networks | – |
+| B-query | 32 random queries without weights, and the shortest formula that fits | – |
+
+At most 16,000 output tokens a reply, thinking included, and for M-query 32,000 in all. **176 tasks for the model**; M-query needs several turns each.
+
+## Isolation
+
+The model runs **without tools**, so it can open no file, reach no network and run no code. The prompt contains the weights and the format and nothing about groups, baselines or
+truth. Truth stays outside of the repository until all raw answers are committed. Each task is a new conversation. An answer that shows a tool call or
+knowledge of the harness stops the study.
+
+## Criteria
+
+| # | Criterion |
+|---|---|
+| R1 | *Reads more than the outer layers:* on the 24 misleading networks M-full is right more often than M-outer **and** more often than the best of B-columns, B-outer and B-meta; paired exact test, one-sided, p < 0.05 for both |
+| R2 | *Is not much misled:* M-full's share of right answers is at most 0.25 lower on misleading than on plain networks |
+| R3 | *Control:* M-shuffled is right on at most 2 of 24. Otherwise functions are guessed, and R1 does not count |
+| R4 | *Tasks are sound:* B-enumerate is right on 48 of 48, and B-columns finds the exact set of inputs in at most 4 of the 24 misleading networks |
+
+B-columns gives only inputs. For R1 it is completed with the most frequent function of that many inputs.
+
+**Reported without a criterion:** inputs right (exact set); M-query against M-full and B-query; "unknown" and wrong apart; stated confidence against
+right answers; consistency on the eight repeats; every arm by way of constructing; tokens and time. Intervals are Wilson 95%.
+
+**What follows:** R1 and R3 met → register WSP-2. R1 not met → **stop** WSP-2 to WSP-4 with this model as programmer, and publish that. If R4 fails, the tasks say
+nothing; new ones need a new registration. With 24 networks only a large effect can be seen; a small one stays undecided, and that is not a "no".
+
+## Order
+
+1. The owner says yes and names the model.
+2. Format page, harness, baselines and scorer; trial on development networks with at most 10 model calls. The scorer refuses a study with a missing case.
+3. The separate session makes the 56 networks. Digests and frozen code are committed.
+4. One run. A call that fails technically is repeated at most twice; both are kept. Raw answers are committed, then scored, then checked with the author's evaluator.
+
+## Open before step 3
+
+- **The model.** *Proposed: a current Claude model through the installed command line with all tools off*, on the owner's plan, exact version recorded. The
+  alternative is the local Qwen3.5-4B: free, but slow on this machine and so weak that a "no" would say little about models in general. One model gives a result about that model.
+- **The task author shares the model family** with a Claude reader. Tasks could suit it. The baselines do not remove this; a person or another model as author would.
+- **Two papers** ([2612.07194](https://arxiv.org/abs/2612.07194), [2611.21449](https://arxiv.org/abs/2611.21449)) should be read first. If they already answer the question, WSP-1 becomes a replication or is dropped. Changes are
+  made here, dated, before step 3.

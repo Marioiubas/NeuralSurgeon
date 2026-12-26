@@ -1,0 +1,93 @@
+# Weight-space programming (WSP): plan, review and state
+
+Date: 2026-12-26. This page is NeuralSurgeon's own plan. It follows a longer proposal by the owner, which also describes private repositories and is
+therefore **not** copied here.
+
+**The question:** can a general-purpose programmer, above all a language model, read, write or repair the weights of a network by explicit reasoning,
+without gradient descent on the target? **The aim is a trustworthy answer, not a yes.**
+
+## State
+
+| Step | What | State |
+|---|---|---|
+| WSP-0 | ordinary program writes and repairs small known circuits | **run: 6 of 8 criteria met**, 2 of 27 possible repairs refused ([results](wsp/WSP0_RESULTS.md)) |
+| Executor | strict check, copy-on-write, replay, exact way back | implemented and tested, not independently reviewed ([code](../../experiments/weight_space)) |
+| WSP-1 | can a model *read* a small network it has never seen? | **registered, not built, not run** ([registration](wsp/WSP1_REGISTRATION.md)); needs the owner's yes |
+| WSP-2, WSP-3 | writing and repair by a model | not registered |
+| WSP-4 and later | pretrained models, many edits, transfer, business tasks, several machines | proposed |
+| Learned compilers | training of a compiler | on hold: needs the owner's explicit permission to train |
+
+Unchanged: the configuration of record, the 0.90 bar, no fine-tuning, A19 (real e-mails), all promotion gates. Nothing here can promote anything.
+
+## What already exists and is used again
+
+| Need | Existing part |
+|---|---|
+| Canonical JSON, digests, content-addressed store | `neuralsurgeon/personalize/registry.py`. The executor has the same encoding, checked by a test, but does not import it, so that it runs with the standard library alone |
+| Identity of a candidate for a real model | `neuralsurgeon/personalize/identity.py` (`neuralsurgeon.intervention/v1`) |
+| Promotion contract, evidence manifests | `promotion.py`, `codeproof.py` |
+| Closed-form editors to compare with | `Editor`, `Rome`, `Memit`, `Gated` in `experiments/personalization` |
+| Transfer to independently trained models, isolation of gates | Campaign IV WS5 to WS5d |
+
+No second registry, no cryptography of our own, no virtual machine, no new repository.
+
+## What counts as WSP
+
+An arm's label follows from what it was **allowed to see and do**, and the record of the run has to show it.
+
+| Label | May use |
+|---|---|
+| `direct_no_feedback` | weights and a description of the wanted behaviour |
+| `direct_bounded_feedback` | the same, and a fixed number of counted queries |
+| `analytical_editor` | activations or known targets with a closed-form solution (least squares, ROME, MEMIT) |
+| `gradient_adapter`, `trained_compiler` | gradients on the target, or a compiler that was trained |
+| `deterministic_code`, `retrieval`, `prompt`, `activation_only`, `merge` | as named |
+| `random_control` | none of it |
+
+**The writer of WSP-0 is `deterministic_code`.** It tries every input and solves least squares. By this table it is not direct weight programming.
+A search that is steered by the target's outputs is optimization too, whether or not a gradient is computed.
+
+## Corrections to the proposal
+
+1. **"Gated memory efficacy 0.69 at 50 facts" has the wrong label.** 0.69 is recall pooled over the kinds of questions. Efficacy at 50 facts was 0.96
+   ([Campaign III](CAMPAIGN_III_RESULTS.md)).
+2. **The starter's code and results were not attached**, so its numbers are not confirmed.
+3. **WeightBench is missing from the prior work** ([arXiv 2611.18553](https://arxiv.org/abs/2611.18553)). It has 42 tasks in five tracks and is closest to this plan. Its
+   authors report that agents read small networks and write control policies, but do not yet repair language models, and that the three Claude models
+   score 0.49 to 0.50 on telling an impossible edit from a hard one, which they call essentially guessing. A new small benchmark of ours is worth little unless
+   it asks something theirs does not. Here that is: networks whose outer layers mislead, exact truth, and stated chance for each task.
+4. **Boundary layers are the strongest simple explanation.** According to its search summary, [arXiv 2612.07194](https://arxiv.org/abs/2612.07194) finds that the column norms of
+   the first weight matrix name the relevant inputs in all ten networks studied, and that networks with a kept first layer but a changed purpose are misread.
+   This is a required baseline in WSP-1. **This paper and [arXiv 2611.21449](https://arxiv.org/abs/2611.21449) could not be read in full**: arxiv.org is not reachable from here.
+
+## Answers to the ten review questions
+
+1. **Is the definition clear enough?** Only with the table above. "No gradient" is not enough, because least squares on activations and search by score
+   would pass. The access has to be enforced and logged, not promised.
+2. **Are the alternatives strong enough?** Not yet: add WeightBench, column norms, and the same model with the middle layers withheld.
+3. **What can be proved, measured, or neither?** *Proved:* everything on a finite input domain that is tried completely; bit-identity of unwritten tensors; the
+   way back; that no solution exists in a linear surface. *Measured:* behaviour of pretrained models, side effects, transfer. *Neither:* "nothing else changed" for
+   a language model, or "the model understood the circuit" from a working edit.
+4. **Can the existing manifest hold a weight program?** Yes, without a change: further artifacts (program, spec, record) can be listed beside the required
+   delta and are checked by digest. It does need a tokenizer, chat template and library versions, so toy circuits do not fit; they use the executor's own record. A
+   weight change cannot claim to be reversible by detaching.
+5. **Where could the format write or leak something unintended?** Tied tensors, double writes, rounded numbers, names of tensors, free text in the
+   program, and a spec made by the programmer. The first three are refused. The spec comes from the owner of the task. **Open:** the executor trusts the
+   spec's list of tied tensors, and `producer` is free text of up to 200 characters. To be checked by someone else: the base digest, the count of changed numbers, protected outputs.
+6. **The smallest useful experiment with a pretrained model?** One fact at a time, 25 facts, the 0.5B model, five arms on the same facts: direct program from weights
+   only; ROME, whose value vector is found by gradient descent; the same ROME update with a wrong key; a random update of the same norm; the fact in the prompt.
+   Direct writing is shown only if it beats the last two controls on unseen paraphrases. ROME winning would be the expected result.
+7. **Does a program carry over better than a copied delta?** Others report yes for vision models ([WeightCode, arXiv 2611.25476](https://arxiv.org/abs/2611.25476)): programs kept 83 to 110% of their gain on five
+   independently trained networks, and copied deltas nearly nothing. Those programs were chosen with feedback and use activations and labelled images, so this is not weight-only reading. WSP-0 says nothing on it.
+8. **Are the costs fair?** Only if failed attempts, all tokens, queries and scoring count. For every task of WSP-0, plain code is cheaper and exact. For business rules
+   and facts we expect plain code or retrieval to stay better; earlier campaigns found nothing against that.
+9. **Which interfaces of other projects are usable?** Those that this repository already runs against, listed in [`NOETFORM_INTERFACE_NOTES.md`](NOETFORM_INTERFACE_NOTES.md). Nothing new was
+   agreed, and no other repository was changed.
+10. **What would justify going on, or stopping?** *On:* on networks with misleading outer layers a model reads better than every simple baseline **and** loses that when the
+    middle layers are withheld. *Stop at small networks:* it does not. Then WSP-2 to WSP-4 with a model as programmer are not started. The executor stays useful in either case.
+
+## Limits of the executor
+
+It writes numbers at numbered places (`set_slice`, `add_delta`) in 32- and 64-bit files of at most 16 MB. It has no matrix operations, no factorized
+updates and no adapter for a real model. Those come when an experiment needs them. It does not isolate a hostile process: it only never runs anything from
+its input files.
