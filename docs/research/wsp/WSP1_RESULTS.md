@@ -81,7 +81,7 @@ This is no contradiction to [2612.07194](https://arxiv.org/abs/2612.07194), wher
 
 ## What follows
 
-By the registration, R1 and R3 met means: **WSP-2 may be registered** (a model *writes* a patch from a specification). It has not been, and it needs the owner's yes. What WSP-1 suggests for it:
+By the registration, R1 and R3 met means: **WSP-2 may be registered** (a model *writes* a patch from a specification). It has been, on the same day, after the owner's yes: [`WSP2_REGISTRATION.md`](WSP2_REGISTRATION.md). It is not run. What WSP-1 suggests for it:
 
 1. Compare with the ordinary writer of WSP-0 and with plain code. A program that solves the task for nothing is the bar, not zero.
 2. Vary the length of the calculation on purpose, since that is where reading broke.
