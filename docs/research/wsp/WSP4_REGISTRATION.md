@@ -95,3 +95,26 @@ In no case is anything promoted. The configuration of record, the 0.90 bar, "no 
 5. Raw results committed, then scored, then recomputed by a second, separate scorer; then the report.
 
 **A question for later, not part of this study:** whether a language model that is only given tools to look at the weights can write such a program itself. That would cost model calls and needs a separate yes.
+
+## Amendment 1 (2026-12-26, before any hidden fact existed)
+
+A full rehearsal on practice facts found a fault in the registered rule for the constants.
+
+**The fault.** The rule looked only at general statements. With the constants it chose, 91% of them stayed as they were, but **perplexity on ordinary text nearly doubled** (+90% and +134% for the two sets). The triggers had been solved against only 8,192 words of text and fired by accident on text they had not seen. With 65,536 words the damage was +8%.
+
+**Changes:**
+
+1. Text for the triggers: 262,144 word pieces of the training part of wikitext, read once in half precision (averages only; the edited model stays in full precision).
+2. The rule for the constants: best share on new wordings among settings that leave at least 90% of the general statements unchanged **and raise perplexity by at most 2%** on the validation part. The final test uses the test part.
+3. The weights of ordinary text and of other companies (1 or 4 each) are part of the choice.
+4. A general statement that turns up among the hidden ones is left out of the construction.
+
+Criteria, arms and expectation stay as they are.
+
+**Also tried, and it did not work:** 100 or 200 more invented companies as counterexamples. The share of unchanged answers about other companies hardly moved (0.34, 0.37, 0.39) and new wordings got worse (0.735, 0.69, 0.675). The state before the last layer seems to tell companies apart too weakly. W3 is therefore still expected to fail.
+
+**Notes on the measures.** C-random destroys nearly all answers, also those to other questions. It shows that a right answer does not come from any large disturbance, and nothing finer. In C-swap each fact gets the word pieces of the next fact's answer, repeated or cut to its own length. ROME and MEMIT are the unchanged code of Campaign III with the layers found best there; they get the same eleven construction wordings, but not the counterexample companies, for which they have no use.
+
+**Constants of the small model, chosen by this rule among 48 settings** ([all of them](../../../benchmarks/weight_space/wsp4_constants_small.json)): strength 80, threshold 0.1, weight of text 4, weight of other companies 1. On practice facts: main wording 0.90, new wordings 0.735, general statements unchanged 0.96, perplexity +1.5%, other companies unchanged 0.34. The middle model's constants come from the same frozen program and are added before anyone looks at the hidden facts.
+
+**Frozen** with this amendment: all programs of the study and the format page ([digests](../../../benchmarks/weight_space/wsp4_digests.json)).
