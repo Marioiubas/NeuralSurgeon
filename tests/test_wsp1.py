@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import random
 import sys
+import tarfile
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,7 @@ STUDY = Path(__file__).parents[1] / "experiments/weight_space/studies/wsp1"
 sys.path[:0] = [str(STUDY)]
 import wsp1_dev as dev  # noqa: E402
 import wsp1_net as net  # noqa: E402
+import wsp1_recheck as recheck  # noqa: E402
 import wsp1_run as run  # noqa: E402
 import wsp1_score as score  # noqa: E402
 
@@ -297,3 +299,18 @@ def test_query_baseline_fits_what_it_saw() -> None:
         assert fits if chosen else not guess.any()  # a nested function may have no fit of this kind: then no answer
         fitted += bool(chosen)
     assert fitted >= 4
+
+
+def test_committed_study_gives_the_committed_score(tmp_path: Path) -> None:
+    data = Path(__file__).parents[1] / "benchmarks/weight_space"
+    nets, truth = (json.loads((data / f"wsp1_{n}.json").read_text())["networks"] for n in ("networks", "truth"))
+    with tarfile.open(data / "wsp1_raw.tar.xz") as t:
+        for m in t.getmembers():
+            if m.isfile() and (f := t.extractfile(m)):
+                path = tmp_path / m.name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(f.read())
+    assert not score.check(nets, truth)
+    again = score.score(nets, truth, json.loads((data / "wsp1_plan.json").read_text()), tmp_path / "raw")
+    assert json.loads(json.dumps(again)) == json.loads((data / "wsp1_score.json").read_text())
+    assert recheck.main() == json.loads((data / "wsp1_recheck.json").read_text())

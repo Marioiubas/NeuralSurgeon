@@ -1,0 +1,167 @@
+{
+ "schema": "wsp1-recheck/v1",
+ "digests_as_before_the_run": {
+  "networks.json": true,
+  "truth.json": true,
+  "decoys.json": true,
+  "make.py": true,
+  "check.py": true,
+  "NOTES.md": true,
+  "FORMAT.md": true,
+  "wsp1_net.py": true,
+  "wsp1_run.py": true,
+  "wsp1_score.py": true,
+  "wsp1_dev.py": true,
+  "plan": true
+ },
+ "networks": {
+  "network computes its formula": 56,
+  "outer layers with the decoy's second layer compute the decoy": 28
+ },
+ "answers_judged": 176,
+ "different": [],
+ "outer_names_the_inputs_of_the_outer_layers": {
+  "plain": 12,
+  "misleading": 13
+ },
+ "tries_used": {
+  "32 tries": 40,
+  "0 tries": 8
+ },
+ "by_size_and_way": {
+  "full, large, way a": {
+   "cut": 5
+  },
+  "full, large, way b": {
+   "right": 6
+  },
+  "full, large, way c": {
+   "right": 7
+  },
+  "full, large, way d": {
+   "cut": 5
+  },
+  "full, large, way e": {
+   "right": 5
+  },
+  "full, small, way a": {
+   "right": 7
+  },
+  "full, small, way b": {
+   "right": 5
+  },
+  "full, small, way c": {
+   "right": 4
+  },
+  "full, small, way d": {
+   "right": 7
+  },
+  "full, small, way e": {
+   "right": 5
+  },
+  "outer, large, way a": {
+   "cut": 1,
+   "wrong": 3
+  },
+  "outer, large, way b": {
+   "cut": 1,
+   "wrong": 5
+  },
+  "outer, large, way c": {
+   "right": 1,
+   "wrong": 5
+  },
+  "outer, large, way d": {
+   "cut": 2,
+   "wrong": 2
+  },
+  "outer, large, way e": {
+   "right": 1,
+   "wrong": 3
+  },
+  "outer, small, way a": {
+   "cut": 1,
+   "unknown": 1,
+   "wrong": 4
+  },
+  "outer, small, way b": {
+   "right": 2,
+   "wrong": 2
+  },
+  "outer, small, way c": {
+   "wrong": 4
+  },
+  "outer, small, way d": {
+   "cut": 1,
+   "unknown": 1,
+   "wrong": 4
+  },
+  "outer, small, way e": {
+   "cut": 1,
+   "right": 1,
+   "wrong": 2
+  },
+  "query, large, way a": {
+   "right": 4
+  },
+  "query, large, way b": {
+   "right": 6
+  },
+  "query, large, way c": {
+   "right": 6
+  },
+  "query, large, way d": {
+   "right": 4
+  },
+  "query, large, way e": {
+   "right": 4
+  },
+  "query, small, way a": {
+   "right": 5,
+   "wrong": 1
+  },
+  "query, small, way b": {
+   "right": 4
+  },
+  "query, small, way c": {
+   "right": 4
+  },
+  "query, small, way d": {
+   "right": 6
+  },
+  "query, small, way e": {
+   "right": 4
+  },
+  "shuffled, large, way a": {
+   "cut": 1,
+   "unknown": 1
+  },
+  "shuffled, large, way b": {
+   "unknown": 4
+  },
+  "shuffled, large, way c": {
+   "unknown": 1
+  },
+  "shuffled, large, way d": {
+   "unknown": 2
+  },
+  "shuffled, large, way e": {
+   "unknown": 2
+  },
+  "shuffled, small, way a": {
+   "unknown": 3
+  },
+  "shuffled, small, way b": {
+   "unknown": 2
+  },
+  "shuffled, small, way c": {
+   "unknown": 1
+  },
+  "shuffled, small, way d": {
+   "unknown": 4
+  },
+  "shuffled, small, way e": {
+   "unknown": 3
+  }
+ }
+}
