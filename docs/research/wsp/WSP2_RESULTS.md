@@ -69,7 +69,7 @@ This fits WSP-1: the model calculates, and mixtures of everything need the longe
 
 ## What follows, as registered
 
-- **V1 is met: WSP-3** (hidden faults, networks without a fault, impossible requests) **may be registered.** It has not been, and it needs the owner's yes.
+- **V1 is met: WSP-3** (hidden faults, networks without a fault, impossible requests) **may be registered.** It has been, on the same day, after the owner's yes: [`WSP3_REGISTRATION.md`](WSP3_REGISTRATION.md).
 - **V2 is not met: no patch of this model may be used without a complete check of all inputs.** For these networks that is possible. For a language model it is not.
 - Nothing changes in the configuration of record, a promotion gate or A19.
 
