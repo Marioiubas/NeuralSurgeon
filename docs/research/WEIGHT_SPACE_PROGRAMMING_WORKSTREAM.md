@@ -50,7 +50,7 @@ A search that is steered by the target's outputs is optimization too, whether or
 ## Corrections to the proposal
 
 1. **"Gated memory efficacy 0.69 at 50 facts" has the wrong label.** 0.69 is recall pooled over the kinds of questions. Efficacy at 50 facts was 0.96
-   ([Campaign III](CAMPAIGN_III_RESULTS.md)).
+   ([Campaign IV](CAMPAIGN_IV_RESULTS.md), WS5c).
 2. **The starter's code and results were not attached**, so its numbers are not confirmed.
 3. **WeightBench is missing from the prior work** ([arXiv 2611.18553](https://arxiv.org/abs/2611.18553)). It has 42 tasks in five tracks and is closest to this plan. Its
    authors report that agents read small networks and write control policies, but do not yet repair language models, and that the three Claude models
