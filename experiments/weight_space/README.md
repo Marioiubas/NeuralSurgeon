@@ -15,7 +15,12 @@ A program, not training, writes or changes the weights of a network. Plan and li
 | `studies/wsp1/wsp1_net.py`, `wsp1_run.py` | WSP-1: networks, prompts and answers; asks a language model without tools |
 | `studies/wsp1/wsp1_score.py`, `wsp1_recheck.py` | WSP-1: rule check, baselines and score; the same verdicts with the author's evaluator |
 | `studies/wsp1/wsp1_dev.py` | WSP-1: practice networks, not part of the study |
+| `studies/wsp2/FORMAT.md` | WSP-2: format of the hidden tasks, for their author |
+| `studies/wsp2/wsp2_net.py`, `wsp2_run.py` | WSP-2: networks, patches through the executor, prompts; asks a language model for a change |
+| `studies/wsp2/wsp2_solve.py`, `wsp2_search.py` | WSP-2: two ordinary programs for the same tasks; the second is general and strong |
+| `studies/wsp2/wsp2_score.py`, `wsp2_recheck.py` | WSP-2: rule check, controls and score; the same verdicts with the author's evaluator |
+| `studies/wsp2/wsp2_dev.py` | WSP-2: practice tasks, not part of the study |
 | `TASK_FORMAT.md` | The format of the tasks, written before any of them |
 
-Tests: `tests/test_weight_space.py`, `tests/test_wsp1.py`. No language model is used in WSP-0, so its results say nothing about one. In WSP-1
-a model only reads; it writes no weights.
+Tests: `tests/test_weight_space.py`, `tests/test_wsp1.py`, `tests/test_wsp2.py`. No language model is used in WSP-0, so its results say nothing about one. In WSP-1
+a model only reads; it writes no weights. In WSP-2 it proposes a change as data; the executor applies it to a copy of a small constructed network.

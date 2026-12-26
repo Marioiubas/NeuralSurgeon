@@ -467,3 +467,22 @@ def test_recheck_and_score_agree(study: Study) -> None:
             assert recheck.is_right(author, q, t, d) == mine
             seen.add((t["part"], mine))
     assert len(seen) == 4
+
+
+def test_committed_study_gives_the_committed_score(tmp_path: Path) -> None:
+    data = recheck.DATA
+    q, t = (json.loads((data / f"wsp2_{n}.json").read_text())["tasks"] for n in ("tasks", "truth"))
+    for name, raw in recheck.archive(data / "wsp2_raw.tar.xz").items():
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_bytes(raw)
+    again = score.score(q, t, json.loads((data / "wsp2_plan.json").read_text()), tmp_path / "raw")
+    then = json.loads((data / "wsp2_score.json").read_text())
+    assert (again["met"], again["numbers"]) == (then["met"], then["numbers"])
+    assert all(again["rows"][arm] == then["rows"][arm] for arm in run.ARMS)
+    r = recheck.main()
+    assert all(r["digests_as_before_the_run"].values()) and r["answers_judged"] == 156
+    # The ordinary program solves least squares, which another machine may round differently.
+    assert not [d for d in r["different"] if not d.startswith("b_solve")] and r["general_search_right_of"]["all"] == [
+        34,
+        36,
+    ]

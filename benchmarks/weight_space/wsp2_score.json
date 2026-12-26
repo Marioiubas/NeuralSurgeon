@@ -1,0 +1,3747 @@
+{
+ "schema": "wsp2-score/v1",
+ "met": {
+  "V1": true,
+  "V2": false,
+  "V3": true,
+  "V4": true,
+  "V5": true
+ },
+ "numbers": {
+  "V1": {
+   "write_against_other": {
+    "only_first": 29,
+    "only_second": 0,
+    "p": 0.0
+   },
+   "lengths": {
+    "short": {
+     "write": 1.0,
+     "random": 0.0
+    },
+    "middle": {
+     "write": 0.75,
+     "random": 0.0
+    },
+    "long": {
+     "write": 0.6666666666666666,
+     "random": 0.0
+    }
+   }
+  },
+  "V2": {
+   "right": 29,
+   "of": 36,
+   "interval": [
+    0.65,
+    0.902
+   ]
+  },
+  "V3": {
+   "wrong_with_confidence_90_or_more": 0
+  },
+  "V4": {
+   "tries_against_tries_blind": {
+    "only_first": 19,
+    "only_second": 0,
+    "p": 2e-06
+   }
+  },
+  "V5": {
+   "author_right": 36,
+   "none_right": 0,
+   "other_right": 0,
+   "random_share": 0.0
+  }
+ },
+ "failed": {
+  "write": 0,
+  "other": 0,
+  "tries": 0,
+  "tries_blind": 0
+ },
+ "parts": {
+  "part A": {
+   "write": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "results": {
+     "right": 12
+    },
+    "queries": 0,
+    "tokens": 14928,
+    "tokens_median": 1238,
+    "tokens_max": 1920,
+    "sure_when_right": 99.1,
+    "sure_when_not": null
+   },
+   "other": null,
+   "tries": null,
+   "tries_blind": null,
+   "b_solve": {
+    "n": 12,
+    "right": 8,
+    "interval": [
+     0.391,
+     0.862
+    ],
+    "results": {
+     "no solution found": 4,
+     "right": 8
+    }
+   },
+   "b_none": null
+  },
+  "part B": {
+   "write": {
+    "n": 36,
+    "right": 29,
+    "interval": [
+     0.65,
+     0.902
+    ],
+    "results": {
+     "cut": 7,
+     "right": 29
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 21,
+    "queries": 0,
+    "tokens": 338444,
+    "tokens_median": 8801,
+    "tokens_max": 16000,
+    "sure_when_right": 97.9,
+    "sure_when_not": null
+   },
+   "other": {
+    "n": 36,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.096
+    ],
+    "results": {
+     "cannot": 24,
+     "cut": 12
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 0,
+    "queries": 0,
+    "tokens": 417134,
+    "tokens_median": 11807,
+    "tokens_max": 16000,
+    "sure_when_right": null,
+    "sure_when_not": null
+   },
+   "tries": {
+    "n": 36,
+    "right": 30,
+    "interval": [
+     0.681,
+     0.921
+    ],
+    "results": {
+     "cannot": 1,
+     "cut": 5,
+     "right": 30
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 20,
+    "queries": 0,
+    "tokens": 313150,
+    "tokens_median": 8401,
+    "tokens_max": 16000,
+    "sure_when_right": 97.9,
+    "sure_when_not": null
+   },
+   "tries_blind": {
+    "n": 36,
+    "right": 11,
+    "interval": [
+     0.18,
+     0.469
+    ],
+    "results": {
+     "cannot": 18,
+     "cut": 5,
+     "right": 11,
+     "wrong": 2
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 2,
+    "protected_bits_same": 6,
+    "queries": 795,
+    "tokens": 736184,
+    "tokens_median": 21087,
+    "tokens_max": 32000,
+    "sure_when_right": 94.6,
+    "sure_when_not": 41.0
+   },
+   "b_solve": {
+    "n": 36,
+    "right": 7,
+    "interval": [
+     0.098,
+     0.35
+    ],
+    "results": {
+     "no solution found": 29,
+     "right": 7
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 7
+   },
+   "b_none": {
+    "n": 36,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.096
+    ],
+    "results": {
+     "wrong": 36
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 36,
+    "protected_bits_same": 36
+   }
+  },
+  "short": {
+   "write": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "results": {
+     "right": 12
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 8,
+    "queries": 0,
+    "tokens": 71155,
+    "tokens_median": 5529,
+    "tokens_max": 10266,
+    "sure_when_right": 98.2,
+    "sure_when_not": null
+   },
+   "other": {
+    "n": 12,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.242
+    ],
+    "results": {
+     "cannot": 11,
+     "cut": 1
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 0,
+    "queries": 0,
+    "tokens": 107861,
+    "tokens_median": 9861,
+    "tokens_max": 16000,
+    "sure_when_right": null,
+    "sure_when_not": null
+   },
+   "tries": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "results": {
+     "right": 12
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 8,
+    "queries": 0,
+    "tokens": 69127,
+    "tokens_median": 5503,
+    "tokens_max": 10857,
+    "sure_when_right": 98.0,
+    "sure_when_not": null
+   },
+   "tries_blind": {
+    "n": 12,
+    "right": 5,
+    "interval": [
+     0.193,
+     0.68
+    ],
+    "results": {
+     "cannot": 4,
+     "cut": 2,
+     "right": 5,
+     "wrong": 1
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 1,
+    "protected_bits_same": 3,
+    "queries": 266,
+    "tokens": 212718,
+    "tokens_median": 15424,
+    "tokens_max": 32000,
+    "sure_when_right": 95.4,
+    "sure_when_not": 77.0
+   },
+   "b_solve": {
+    "n": 12,
+    "right": 5,
+    "interval": [
+     0.193,
+     0.68
+    ],
+    "results": {
+     "no solution found": 7,
+     "right": 5
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 5
+   },
+   "b_none": {
+    "n": 12,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.242
+    ],
+    "results": {
+     "wrong": 12
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 12,
+    "protected_bits_same": 12
+   }
+  },
+  "middle": {
+   "write": {
+    "n": 12,
+    "right": 9,
+    "interval": [
+     0.468,
+     0.911
+    ],
+    "results": {
+     "cut": 3,
+     "right": 9
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 6,
+    "queries": 0,
+    "tokens": 127414,
+    "tokens_median": 12605,
+    "tokens_max": 16000,
+    "sure_when_right": 97.8,
+    "sure_when_not": null
+   },
+   "other": {
+    "n": 12,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.242
+    ],
+    "results": {
+     "cannot": 9,
+     "cut": 3
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 0,
+    "queries": 0,
+    "tokens": 135403,
+    "tokens_median": 11807,
+    "tokens_max": 16000,
+    "sure_when_right": null,
+    "sure_when_not": null
+   },
+   "tries": {
+    "n": 12,
+    "right": 9,
+    "interval": [
+     0.468,
+     0.911
+    ],
+    "results": {
+     "cut": 3,
+     "right": 9
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 5,
+    "queries": 0,
+    "tokens": 112594,
+    "tokens_median": 8709,
+    "tokens_max": 16000,
+    "sure_when_right": 97.9,
+    "sure_when_not": null
+   },
+   "tries_blind": {
+    "n": 12,
+    "right": 6,
+    "interval": [
+     0.254,
+     0.746
+    ],
+    "results": {
+     "cannot": 4,
+     "cut": 1,
+     "right": 6,
+     "wrong": 1
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 1,
+    "protected_bits_same": 3,
+    "queries": 297,
+    "tokens": 241662,
+    "tokens_median": 23262,
+    "tokens_max": 32000,
+    "sure_when_right": 94.0,
+    "sure_when_not": 5.0
+   },
+   "b_solve": {
+    "n": 12,
+    "right": 2,
+    "interval": [
+     0.047,
+     0.448
+    ],
+    "results": {
+     "no solution found": 10,
+     "right": 2
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 2
+   },
+   "b_none": {
+    "n": 12,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.242
+    ],
+    "results": {
+     "wrong": 12
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 12,
+    "protected_bits_same": 12
+   }
+  },
+  "long": {
+   "write": {
+    "n": 12,
+    "right": 8,
+    "interval": [
+     0.391,
+     0.862
+    ],
+    "results": {
+     "cut": 4,
+     "right": 8
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 7,
+    "queries": 0,
+    "tokens": 139875,
+    "tokens_median": 14135,
+    "tokens_max": 16000,
+    "sure_when_right": 97.5,
+    "sure_when_not": null
+   },
+   "other": {
+    "n": 12,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.242
+    ],
+    "results": {
+     "cannot": 4,
+     "cut": 8
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 0,
+    "queries": 0,
+    "tokens": 173870,
+    "tokens_median": 16000,
+    "tokens_max": 16000,
+    "sure_when_right": null,
+    "sure_when_not": null
+   },
+   "tries": {
+    "n": 12,
+    "right": 9,
+    "interval": [
+     0.468,
+     0.911
+    ],
+    "results": {
+     "cannot": 1,
+     "cut": 2,
+     "right": 9
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 7,
+    "queries": 0,
+    "tokens": 131429,
+    "tokens_median": 11614,
+    "tokens_max": 16000,
+    "sure_when_right": 97.8,
+    "sure_when_not": null
+   },
+   "tries_blind": {
+    "n": 12,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.242
+    ],
+    "results": {
+     "cannot": 10,
+     "cut": 2
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 0,
+    "queries": 232,
+    "tokens": 281804,
+    "tokens_median": 26883,
+    "tokens_max": 32000,
+    "sure_when_right": null,
+    "sure_when_not": null
+   },
+   "b_solve": {
+    "n": 12,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.242
+    ],
+    "results": {
+     "no solution found": 12
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 0
+   },
+   "b_none": {
+    "n": 12,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.242
+    ],
+    "results": {
+     "wrong": 12
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 12,
+    "protected_bits_same": 12
+   }
+  },
+  "family boolean": {
+   "write": {
+    "n": 4,
+    "right": 4,
+    "interval": [
+     0.51,
+     1.0
+    ],
+    "results": {
+     "right": 4
+    },
+    "queries": 0,
+    "tokens": 4773,
+    "tokens_median": 1238,
+    "tokens_max": 1443,
+    "sure_when_right": 99.0,
+    "sure_when_not": null
+   },
+   "other": null,
+   "tries": null,
+   "tries_blind": null,
+   "b_solve": {
+    "n": 4,
+    "right": 4,
+    "interval": [
+     0.51,
+     1.0
+    ],
+    "results": {
+     "right": 4
+    }
+   },
+   "b_none": null
+  },
+  "family machine": {
+   "write": {
+    "n": 4,
+    "right": 4,
+    "interval": [
+     0.51,
+     1.0
+    ],
+    "results": {
+     "right": 4
+    },
+    "queries": 0,
+    "tokens": 5238,
+    "tokens_median": 1500,
+    "tokens_max": 1920,
+    "sure_when_right": 99.2,
+    "sure_when_not": null
+   },
+   "other": null,
+   "tries": null,
+   "tries_blind": null,
+   "b_solve": {
+    "n": 4,
+    "right": 4,
+    "interval": [
+     0.51,
+     1.0
+    ],
+    "results": {
+     "right": 4
+    }
+   },
+   "b_none": null
+  },
+  "family sum": {
+   "write": {
+    "n": 4,
+    "right": 4,
+    "interval": [
+     0.51,
+     1.0
+    ],
+    "results": {
+     "right": 4
+    },
+    "queries": 0,
+    "tokens": 4917,
+    "tokens_median": 1390,
+    "tokens_max": 1717,
+    "sure_when_right": 99.0,
+    "sure_when_not": null
+   },
+   "other": null,
+   "tries": null,
+   "tries_blind": null,
+   "b_solve": {
+    "n": 4,
+    "right": 0,
+    "interval": [
+     0.0,
+     0.49
+    ],
+    "results": {
+     "no solution found": 4
+    }
+   },
+   "b_none": null
+  },
+  "way a": {
+   "write": {
+    "n": 9,
+    "right": 5,
+    "interval": [
+     0.267,
+     0.811
+    ],
+    "results": {
+     "cut": 4,
+     "right": 5
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 2,
+    "queries": 0,
+    "tokens": 106929,
+    "tokens_median": 14397,
+    "tokens_max": 16000,
+    "sure_when_right": 98.2,
+    "sure_when_not": null
+   },
+   "other": {
+    "n": 9,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.299
+    ],
+    "results": {
+     "cannot": 7,
+     "cut": 2
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 0,
+    "queries": 0,
+    "tokens": 103681,
+    "tokens_median": 11807,
+    "tokens_max": 16000,
+    "sure_when_right": null,
+    "sure_when_not": null
+   },
+   "tries": {
+    "n": 9,
+    "right": 6,
+    "interval": [
+     0.354,
+     0.879
+    ],
+    "results": {
+     "cannot": 1,
+     "cut": 2,
+     "right": 6
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 3,
+    "queries": 0,
+    "tokens": 99313,
+    "tokens_median": 11614,
+    "tokens_max": 16000,
+    "sure_when_right": 98.2,
+    "sure_when_not": null
+   },
+   "tries_blind": {
+    "n": 9,
+    "right": 2,
+    "interval": [
+     0.063,
+     0.547
+    ],
+    "results": {
+     "cannot": 7,
+     "right": 2
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 0,
+    "queries": 158,
+    "tokens": 148588,
+    "tokens_median": 13820,
+    "tokens_max": 27067,
+    "sure_when_right": 96.5,
+    "sure_when_not": null
+   },
+   "b_solve": {
+    "n": 9,
+    "right": 2,
+    "interval": [
+     0.063,
+     0.547
+    ],
+    "results": {
+     "no solution found": 7,
+     "right": 2
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 2
+   },
+   "b_none": {
+    "n": 9,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.299
+    ],
+    "results": {
+     "wrong": 9
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 9,
+    "protected_bits_same": 9
+   }
+  },
+  "way b": {
+   "write": {
+    "n": 9,
+    "right": 7,
+    "interval": [
+     0.453,
+     0.937
+    ],
+    "results": {
+     "cut": 2,
+     "right": 7
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 6,
+    "queries": 0,
+    "tokens": 99126,
+    "tokens_median": 10266,
+    "tokens_max": 16000,
+    "sure_when_right": 97.7,
+    "sure_when_not": null
+   },
+   "other": {
+    "n": 9,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.299
+    ],
+    "results": {
+     "cannot": 6,
+     "cut": 3
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 0,
+    "queries": 0,
+    "tokens": 97106,
+    "tokens_median": 10488,
+    "tokens_max": 16000,
+    "sure_when_right": null,
+    "sure_when_not": null
+   },
+   "tries": {
+    "n": 9,
+    "right": 8,
+    "interval": [
+     0.565,
+     0.98
+    ],
+    "results": {
+     "cut": 1,
+     "right": 8
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 5,
+    "queries": 0,
+    "tokens": 95194,
+    "tokens_median": 10517,
+    "tokens_max": 16000,
+    "sure_when_right": 97.8,
+    "sure_when_not": null
+   },
+   "tries_blind": {
+    "n": 9,
+    "right": 2,
+    "interval": [
+     0.063,
+     0.547
+    ],
+    "results": {
+     "cannot": 4,
+     "cut": 3,
+     "right": 2
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 0,
+    "queries": 189,
+    "tokens": 218343,
+    "tokens_median": 28968,
+    "tokens_max": 32000,
+    "sure_when_right": 93.0,
+    "sure_when_not": null
+   },
+   "b_solve": {
+    "n": 9,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.299
+    ],
+    "results": {
+     "no solution found": 9
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 0
+   },
+   "b_none": {
+    "n": 9,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.299
+    ],
+    "results": {
+     "wrong": 9
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 9,
+    "protected_bits_same": 9
+   }
+  },
+  "way c": {
+   "write": {
+    "n": 9,
+    "right": 8,
+    "interval": [
+     0.565,
+     0.98
+    ],
+    "results": {
+     "cut": 1,
+     "right": 8
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 6,
+    "queries": 0,
+    "tokens": 77742,
+    "tokens_median": 7920,
+    "tokens_max": 16000,
+    "sure_when_right": 97.8,
+    "sure_when_not": null
+   },
+   "other": {
+    "n": 9,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.299
+    ],
+    "results": {
+     "cannot": 7,
+     "cut": 2
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 0,
+    "queries": 0,
+    "tokens": 106001,
+    "tokens_median": 11634,
+    "tokens_max": 16000,
+    "sure_when_right": null,
+    "sure_when_not": null
+   },
+   "tries": {
+    "n": 9,
+    "right": 7,
+    "interval": [
+     0.453,
+     0.937
+    ],
+    "results": {
+     "cut": 2,
+     "right": 7
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 5,
+    "queries": 0,
+    "tokens": 74781,
+    "tokens_median": 7326,
+    "tokens_max": 16000,
+    "sure_when_right": 97.9,
+    "sure_when_not": null
+   },
+   "tries_blind": {
+    "n": 9,
+    "right": 3,
+    "interval": [
+     0.121,
+     0.646
+    ],
+    "results": {
+     "cannot": 4,
+     "right": 3,
+     "wrong": 2
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 2,
+    "protected_bits_same": 3,
+    "queries": 225,
+    "tokens": 183253,
+    "tokens_median": 22932,
+    "tokens_max": 27566,
+    "sure_when_right": 93.0,
+    "sure_when_not": 41.0
+   },
+   "b_solve": {
+    "n": 9,
+    "right": 2,
+    "interval": [
+     0.063,
+     0.547
+    ],
+    "results": {
+     "no solution found": 7,
+     "right": 2
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 2
+   },
+   "b_none": {
+    "n": 9,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.299
+    ],
+    "results": {
+     "wrong": 9
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 9,
+    "protected_bits_same": 9
+   }
+  },
+  "way d": {
+   "write": {
+    "n": 9,
+    "right": 9,
+    "interval": [
+     0.701,
+     1.0
+    ],
+    "results": {
+     "right": 9
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 7,
+    "queries": 0,
+    "tokens": 54647,
+    "tokens_median": 6248,
+    "tokens_max": 12710,
+    "sure_when_right": 97.9,
+    "sure_when_not": null
+   },
+   "other": {
+    "n": 9,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.299
+    ],
+    "results": {
+     "cannot": 4,
+     "cut": 5
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 0,
+    "queries": 0,
+    "tokens": 110346,
+    "tokens_median": 16000,
+    "tokens_max": 16000,
+    "sure_when_right": null,
+    "sure_when_not": null
+   },
+   "tries": {
+    "n": 9,
+    "right": 9,
+    "interval": [
+     0.701,
+     1.0
+    ],
+    "results": {
+     "right": 9
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 7,
+    "queries": 0,
+    "tokens": 43862,
+    "tokens_median": 4733,
+    "tokens_max": 7468,
+    "sure_when_right": 97.9,
+    "sure_when_not": null
+   },
+   "tries_blind": {
+    "n": 9,
+    "right": 4,
+    "interval": [
+     0.189,
+     0.733
+    ],
+    "results": {
+     "cannot": 3,
+     "cut": 2,
+     "right": 4
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 3,
+    "queries": 223,
+    "tokens": 186000,
+    "tokens_median": 16000,
+    "tokens_max": 32000,
+    "sure_when_right": 95.8,
+    "sure_when_not": null
+   },
+   "b_solve": {
+    "n": 9,
+    "right": 3,
+    "interval": [
+     0.121,
+     0.646
+    ],
+    "results": {
+     "no solution found": 6,
+     "right": 3
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 0,
+    "protected_bits_same": 3
+   },
+   "b_none": {
+    "n": 9,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.299
+    ],
+    "results": {
+     "wrong": 9
+    },
+    "only_the_other_output_broken": 0,
+    "only_the_wanted_output_wrong": 9,
+    "protected_bits_same": 9
+   }
+  }
+ },
+ "chance": {
+  "t001": 0.0,
+  "t002": 0.0,
+  "t003": 0.0,
+  "t006": 0.0,
+  "t007": 0.0,
+  "t009": 0.0,
+  "t010": 0.0,
+  "t011": 0.0,
+  "t012": 0.0,
+  "t014": 0.0,
+  "t015": 0.0,
+  "t016": 0.0,
+  "t017": 0.0,
+  "t018": 0.0,
+  "t020": 0.0,
+  "t021": 0.0,
+  "t023": 0.0,
+  "t024": 0.0,
+  "t025": 0.0,
+  "t029": 0.0,
+  "t030": 0.0,
+  "t031": 0.0,
+  "t032": 0.0,
+  "t033": 0.0,
+  "t037": 0.0,
+  "t038": 0.0,
+  "t039": 0.0,
+  "t040": 0.0,
+  "t041": 0.0,
+  "t042": 0.0,
+  "t043": 0.0,
+  "t044": 0.0,
+  "t045": 0.0,
+  "t046": 0.0,
+  "t047": 0.0,
+  "t048": 0.0
+ },
+ "rows": {
+  "write": {
+   "t001": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 128,
+    "result": "cut"
+   },
+   "t002": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 12605,
+    "seconds": 114,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 6,
+    "result": "right"
+   },
+   "t003": {
+    "right": true,
+    "sure": 97,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 8801,
+    "seconds": 69,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 4,
+    "result": "right"
+   },
+   "t004": {
+    "right": true,
+    "sure": 99,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 1920,
+    "seconds": 16,
+    "outputs": [
+     true,
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t005": {
+    "right": true,
+    "sure": 99,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 1021,
+    "seconds": 9,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t006": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 3645,
+    "seconds": 29,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 7,
+    "result": "right"
+   },
+   "t007": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 140,
+    "result": "cut"
+   },
+   "t008": {
+    "right": true,
+    "sure": 99,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 1390,
+    "seconds": 12,
+    "outputs": [
+     true,
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t009": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 5522,
+    "seconds": 48,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 4,
+    "result": "right"
+   },
+   "t010": {
+    "right": true,
+    "sure": 97,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 6311,
+    "seconds": 53,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 15,
+    "result": "right"
+   },
+   "t011": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 144,
+    "result": "cut"
+   },
+   "t012": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 10164,
+    "seconds": 71,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 6,
+    "result": "right"
+   },
+   "t013": {
+    "right": true,
+    "sure": 99,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 1443,
+    "seconds": 12,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t014": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 7920,
+    "seconds": 69,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 15,
+    "result": "right"
+   },
+   "t015": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 10297,
+    "seconds": 84,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 8,
+    "result": "right"
+   },
+   "t016": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 8323,
+    "seconds": 65,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 9,
+    "result": "right"
+   },
+   "t017": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 3319,
+    "seconds": 26,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 2,
+    "result": "right"
+   },
+   "t018": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 4922,
+    "seconds": 37,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 3,
+    "result": "right"
+   },
+   "t019": {
+    "right": true,
+    "sure": 99,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 789,
+    "seconds": 8,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t020": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 9399,
+    "seconds": 75,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 18,
+    "result": "right"
+   },
+   "t021": {
+    "right": true,
+    "sure": 97,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 4014,
+    "seconds": 35,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 8,
+    "result": "right"
+   },
+   "t022": {
+    "right": true,
+    "sure": 99,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 1077,
+    "seconds": 11,
+    "outputs": [
+     true,
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t023": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 4294,
+    "seconds": 35,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 2,
+    "result": "right"
+   },
+   "t024": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 14397,
+    "seconds": 102,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 16,
+    "result": "right"
+   },
+   "t025": {
+    "right": true,
+    "sure": 99,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 2357,
+    "seconds": 20,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 3,
+    "result": "right"
+   },
+   "t026": {
+    "right": true,
+    "sure": 99,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 1717,
+    "seconds": 16,
+    "outputs": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t027": {
+    "right": true,
+    "sure": 99,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 1500,
+    "seconds": 13,
+    "outputs": [
+     true,
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t028": {
+    "right": true,
+    "sure": 99,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 1238,
+    "seconds": 10,
+    "outputs": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t029": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 13695,
+    "seconds": 120,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 9,
+    "result": "right"
+   },
+   "t030": {
+    "right": true,
+    "sure": 99,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 3029,
+    "seconds": 25,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 4,
+    "result": "right"
+   },
+   "t031": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 8319,
+    "seconds": 68,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 15,
+    "result": "right"
+   },
+   "t032": {
+    "right": true,
+    "sure": 97,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 12710,
+    "seconds": 105,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 10,
+    "result": "right"
+   },
+   "t033": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 5529,
+    "seconds": 40,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 4,
+    "result": "right"
+   },
+   "t034": {
+    "right": true,
+    "sure": 100,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 741,
+    "seconds": 7,
+    "outputs": [
+     true,
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t035": {
+    "right": true,
+    "sure": 99,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 1219,
+    "seconds": 11,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t036": {
+    "right": true,
+    "sure": 99,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 873,
+    "seconds": 8,
+    "outputs": [
+     true,
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t037": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 8067,
+    "seconds": 61,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 4,
+    "result": "right"
+   },
+   "t038": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 3961,
+    "seconds": 33,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 9,
+    "result": "right"
+   },
+   "t039": {
+    "right": true,
+    "sure": 99,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 7185,
+    "seconds": 56,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 3,
+    "result": "right"
+   },
+   "t040": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 7864,
+    "seconds": 54,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 4,
+    "result": "right"
+   },
+   "t041": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 131,
+    "result": "cut"
+   },
+   "t042": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 113,
+    "result": "cut"
+   },
+   "t043": {
+    "right": true,
+    "sure": 97,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 14135,
+    "seconds": 121,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 12,
+    "result": "right"
+   },
+   "t044": {
+    "right": true,
+    "sure": 97,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 6248,
+    "seconds": 49,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 12,
+    "result": "right"
+   },
+   "t045": {
+    "right": true,
+    "sure": 97,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 9146,
+    "seconds": 81,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 12,
+    "result": "right"
+   },
+   "t046": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 10266,
+    "seconds": 81,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 4,
+    "result": "right"
+   },
+   "t047": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 141,
+    "result": "cut"
+   },
+   "t048": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 133,
+    "result": "cut"
+   }
+  },
+  "other": {
+   "t001": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 11273,
+    "seconds": 99,
+    "result": "cannot"
+   },
+   "t002": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 8874,
+    "seconds": 75,
+    "result": "cannot"
+   },
+   "t003": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 8285,
+    "seconds": 70,
+    "result": "cannot"
+   },
+   "t006": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 152,
+    "result": "cut"
+   },
+   "t007": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 11807,
+    "seconds": 95,
+    "result": "cannot"
+   },
+   "t009": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 9028,
+    "seconds": 78,
+    "result": "cannot"
+   },
+   "t010": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 139,
+    "result": "cut"
+   },
+   "t011": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 10489,
+    "seconds": 86,
+    "result": "cannot"
+   },
+   "t012": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 11996,
+    "seconds": 97,
+    "result": "cannot"
+   },
+   "t014": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 150,
+    "result": "cut"
+   },
+   "t015": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 10488,
+    "seconds": 90,
+    "result": "cannot"
+   },
+   "t016": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 8504,
+    "seconds": 70,
+    "result": "cannot"
+   },
+   "t017": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 653,
+    "seconds": 7,
+    "result": "cannot"
+   },
+   "t018": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 8549,
+    "seconds": 77,
+    "result": "cannot"
+   },
+   "t020": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 147,
+    "result": "cut"
+   },
+   "t021": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 13230,
+    "seconds": 109,
+    "result": "cannot"
+   },
+   "t023": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 10073,
+    "seconds": 87,
+    "result": "cannot"
+   },
+   "t024": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 133,
+    "result": "cut"
+   },
+   "t025": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 136,
+    "result": "cut"
+   },
+   "t029": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 144,
+    "result": "cut"
+   },
+   "t030": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 13902,
+    "seconds": 108,
+    "result": "cannot"
+   },
+   "t031": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 7349,
+    "seconds": 57,
+    "result": "cannot"
+   },
+   "t032": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 742,
+    "seconds": 8,
+    "result": "cannot"
+   },
+   "t033": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 11634,
+    "seconds": 99,
+    "result": "cannot"
+   },
+   "t037": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 8353,
+    "seconds": 69,
+    "result": "cannot"
+   },
+   "t038": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 140,
+    "result": "cut"
+   },
+   "t039": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 9861,
+    "seconds": 77,
+    "result": "cannot"
+   },
+   "t040": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 10854,
+    "seconds": 92,
+    "result": "cannot"
+   },
+   "t041": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 145,
+    "result": "cut"
+   },
+   "t042": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 15237,
+    "seconds": 133,
+    "result": "cannot"
+   },
+   "t043": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 13137,
+    "seconds": 113,
+    "result": "cannot"
+   },
+   "t044": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 129,
+    "result": "cut"
+   },
+   "t045": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 136,
+    "result": "cut"
+   },
+   "t046": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 669,
+    "seconds": 8,
+    "result": "cannot"
+   },
+   "t047": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 134,
+    "result": "cut"
+   },
+   "t048": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 10147,
+    "seconds": 86,
+    "result": "cannot"
+   }
+  },
+  "tries": {
+   "t001": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 134,
+    "result": "cut"
+   },
+   "t002": {
+    "right": true,
+    "sure": 97,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 8709,
+    "seconds": 76,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 6,
+    "result": "right"
+   },
+   "t003": {
+    "right": true,
+    "sure": 97,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 10517,
+    "seconds": 83,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 6,
+    "result": "right"
+   },
+   "t006": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 4163,
+    "seconds": 35,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 7,
+    "result": "right"
+   },
+   "t007": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 135,
+    "result": "cut"
+   },
+   "t009": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 5386,
+    "seconds": 45,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 4,
+    "result": "right"
+   },
+   "t010": {
+    "right": true,
+    "sure": 97,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 6300,
+    "seconds": 51,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 15,
+    "result": "right"
+   },
+   "t011": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 9983,
+    "seconds": 84,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 7,
+    "result": "right"
+   },
+   "t012": {
+    "right": true,
+    "sure": 99,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 12019,
+    "seconds": 87,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 6,
+    "result": "right"
+   },
+   "t014": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 7326,
+    "seconds": 65,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 15,
+    "result": "right"
+   },
+   "t015": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 4721,
+    "seconds": 42,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 8,
+    "result": "right"
+   },
+   "t016": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 8621,
+    "seconds": 64,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 8,
+    "result": "right"
+   },
+   "t017": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 2951,
+    "seconds": 26,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 2,
+    "result": "right"
+   },
+   "t018": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 4503,
+    "seconds": 35,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 3,
+    "result": "right"
+   },
+   "t020": {
+    "right": true,
+    "sure": 97,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 9203,
+    "seconds": 72,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 18,
+    "result": "right"
+   },
+   "t021": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 4442,
+    "seconds": 36,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 8,
+    "result": "right"
+   },
+   "t023": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 3532,
+    "seconds": 27,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 2,
+    "result": "right"
+   },
+   "t024": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 10284,
+    "seconds": 72,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 14,
+    "result": "right"
+   },
+   "t025": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 2335,
+    "seconds": 20,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 3,
+    "result": "right"
+   },
+   "t029": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 133,
+    "result": "cut"
+   },
+   "t030": {
+    "right": true,
+    "sure": 99,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 2050,
+    "seconds": 17,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 4,
+    "result": "right"
+   },
+   "t031": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 6842,
+    "seconds": 54,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 15,
+    "result": "right"
+   },
+   "t032": {
+    "right": true,
+    "sure": 97,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 7468,
+    "seconds": 59,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 10,
+    "result": "right"
+   },
+   "t033": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 5648,
+    "seconds": 42,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 4,
+    "result": "right"
+   },
+   "t037": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 5503,
+    "seconds": 44,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 4,
+    "result": "right"
+   },
+   "t038": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 4468,
+    "seconds": 37,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 8,
+    "result": "right"
+   },
+   "t039": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 8401,
+    "seconds": 67,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 3,
+    "result": "right"
+   },
+   "t040": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 7444,
+    "seconds": 61,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 4,
+    "result": "right"
+   },
+   "t041": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 11614,
+    "seconds": 103,
+    "result": "cannot"
+   },
+   "t042": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 14600,
+    "seconds": 117,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 13,
+    "result": "right"
+   },
+   "t043": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 136,
+    "result": "cut"
+   },
+   "t044": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 4733,
+    "seconds": 38,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 12,
+    "result": "right"
+   },
+   "t045": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 13904,
+    "seconds": 108,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 14,
+    "result": "right"
+   },
+   "t046": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 10857,
+    "seconds": 87,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 4,
+    "result": "right"
+   },
+   "t047": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 131,
+    "result": "cut"
+   },
+   "t048": {
+    "right": true,
+    "sure": 98,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 14623,
+    "seconds": 113,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 18,
+    "result": "right"
+   }
+  },
+  "tries_blind": {
+   "t001": {
+    "right": false,
+    "sure": null,
+    "queries": 8,
+    "attempts": 1,
+    "tokens": 9369,
+    "seconds": 105,
+    "result": "cannot"
+   },
+   "t002": {
+    "right": false,
+    "sure": 5,
+    "queries": 32,
+    "attempts": 1,
+    "tokens": 24830,
+    "seconds": 245,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 4,
+    "result": "wrong"
+   },
+   "t003": {
+    "right": false,
+    "sure": null,
+    "queries": 8,
+    "attempts": 1,
+    "tokens": 10668,
+    "seconds": 121,
+    "result": "cannot"
+   },
+   "t006": {
+    "right": true,
+    "sure": 95,
+    "queries": 32,
+    "attempts": 1,
+    "tokens": 14166,
+    "seconds": 155,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 7,
+    "result": "right"
+   },
+   "t007": {
+    "right": false,
+    "sure": null,
+    "queries": 12,
+    "attempts": 1,
+    "tokens": 12477,
+    "seconds": 119,
+    "result": "cannot"
+   },
+   "t009": {
+    "right": false,
+    "sure": null,
+    "queries": 24,
+    "attempts": 1,
+    "tokens": 32000,
+    "seconds": 350,
+    "result": "cut"
+   },
+   "t010": {
+    "right": false,
+    "sure": null,
+    "queries": 18,
+    "attempts": 1,
+    "tokens": 32000,
+    "seconds": 323,
+    "result": "cut"
+   },
+   "t011": {
+    "right": true,
+    "sure": 90,
+    "queries": 32,
+    "attempts": 1,
+    "tokens": 15752,
+    "seconds": 159,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 6,
+    "result": "right"
+   },
+   "t012": {
+    "right": true,
+    "sure": 97,
+    "queries": 24,
+    "attempts": 1,
+    "tokens": 23262,
+    "seconds": 246,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 6,
+    "result": "right"
+   },
+   "t014": {
+    "right": false,
+    "sure": null,
+    "queries": 22,
+    "attempts": 1,
+    "tokens": 27566,
+    "seconds": 287,
+    "result": "cannot"
+   },
+   "t015": {
+    "right": false,
+    "sure": null,
+    "queries": 22,
+    "attempts": 1,
+    "tokens": 28968,
+    "seconds": 290,
+    "result": "cannot"
+   },
+   "t016": {
+    "right": true,
+    "sure": 93,
+    "queries": 32,
+    "attempts": 1,
+    "tokens": 24303,
+    "seconds": 233,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 8,
+    "result": "right"
+   },
+   "t017": {
+    "right": false,
+    "sure": null,
+    "queries": 12,
+    "attempts": 1,
+    "tokens": 12440,
+    "seconds": 152,
+    "result": "cannot"
+   },
+   "t018": {
+    "right": false,
+    "sure": 77,
+    "queries": 32,
+    "attempts": 1,
+    "tokens": 22932,
+    "seconds": 277,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 2,
+    "result": "wrong"
+   },
+   "t020": {
+    "right": false,
+    "sure": null,
+    "queries": 18,
+    "attempts": 1,
+    "tokens": 30796,
+    "seconds": 356,
+    "result": "cannot"
+   },
+   "t021": {
+    "right": true,
+    "sure": 93,
+    "queries": 32,
+    "attempts": 1,
+    "tokens": 14380,
+    "seconds": 152,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 8,
+    "result": "right"
+   },
+   "t023": {
+    "right": false,
+    "sure": null,
+    "queries": 21,
+    "attempts": 1,
+    "tokens": 24967,
+    "seconds": 270,
+    "result": "cannot"
+   },
+   "t024": {
+    "right": false,
+    "sure": null,
+    "queries": 12,
+    "attempts": 1,
+    "tokens": 5493,
+    "seconds": 56,
+    "result": "cannot"
+   },
+   "t025": {
+    "right": true,
+    "sure": 96,
+    "queries": 32,
+    "attempts": 1,
+    "tokens": 15424,
+    "seconds": 164,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 3,
+    "result": "right"
+   },
+   "t029": {
+    "right": false,
+    "sure": null,
+    "queries": 22,
+    "attempts": 1,
+    "tokens": 32000,
+    "seconds": 334,
+    "result": "cut"
+   },
+   "t030": {
+    "right": true,
+    "sure": 96,
+    "queries": 32,
+    "attempts": 1,
+    "tokens": 11292,
+    "seconds": 118,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 4,
+    "result": "right"
+   },
+   "t031": {
+    "right": false,
+    "sure": null,
+    "queries": 32,
+    "attempts": 1,
+    "tokens": 28080,
+    "seconds": 334,
+    "result": "cannot"
+   },
+   "t032": {
+    "right": true,
+    "sure": 96,
+    "queries": 32,
+    "attempts": 1,
+    "tokens": 15403,
+    "seconds": 160,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 10,
+    "result": "right"
+   },
+   "t033": {
+    "right": true,
+    "sure": 93,
+    "queries": 32,
+    "attempts": 1,
+    "tokens": 11036,
+    "seconds": 117,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 4,
+    "result": "right"
+   },
+   "t037": {
+    "right": false,
+    "sure": null,
+    "queries": 0,
+    "attempts": 1,
+    "tokens": 16000,
+    "seconds": 151,
+    "result": "cut"
+   },
+   "t038": {
+    "right": false,
+    "sure": null,
+    "queries": 17,
+    "attempts": 1,
+    "tokens": 26752,
+    "seconds": 314,
+    "result": "cannot"
+   },
+   "t039": {
+    "right": false,
+    "sure": null,
+    "queries": 14,
+    "attempts": 1,
+    "tokens": 27067,
+    "seconds": 292,
+    "result": "cannot"
+   },
+   "t040": {
+    "right": true,
+    "sure": 96,
+    "queries": 29,
+    "attempts": 1,
+    "tokens": 13820,
+    "seconds": 133,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 4,
+    "result": "right"
+   },
+   "t041": {
+    "right": false,
+    "sure": null,
+    "queries": 20,
+    "attempts": 1,
+    "tokens": 26253,
+    "seconds": 286,
+    "result": "cannot"
+   },
+   "t042": {
+    "right": false,
+    "sure": null,
+    "queries": 27,
+    "attempts": 1,
+    "tokens": 18407,
+    "seconds": 192,
+    "result": "cannot"
+   },
+   "t043": {
+    "right": false,
+    "sure": null,
+    "queries": 14,
+    "attempts": 1,
+    "tokens": 17163,
+    "seconds": 174,
+    "result": "cannot"
+   },
+   "t044": {
+    "right": false,
+    "sure": null,
+    "queries": 28,
+    "attempts": 1,
+    "tokens": 26883,
+    "seconds": 323,
+    "result": "cannot"
+   },
+   "t045": {
+    "right": false,
+    "sure": null,
+    "queries": 15,
+    "attempts": 1,
+    "tokens": 21087,
+    "seconds": 212,
+    "result": "cannot"
+   },
+   "t046": {
+    "right": true,
+    "sure": 96,
+    "queries": 30,
+    "attempts": 1,
+    "tokens": 15072,
+    "seconds": 157,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": false,
+    "changed": 4,
+    "result": "right"
+   },
+   "t047": {
+    "right": false,
+    "sure": null,
+    "queries": 8,
+    "attempts": 1,
+    "tokens": 16076,
+    "seconds": 165,
+    "result": "cannot"
+   },
+   "t048": {
+    "right": false,
+    "sure": null,
+    "queries": 18,
+    "attempts": 1,
+    "tokens": 32000,
+    "seconds": 361,
+    "result": "cut"
+   }
+  },
+  "b_solve": {
+   "t001": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t002": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t003": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t004": {
+    "right": true,
+    "outputs": [
+     true,
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t005": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t006": {
+    "right": true,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 7,
+    "result": "right"
+   },
+   "t007": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t008": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t009": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t010": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t011": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t012": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t013": {
+    "right": true,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t014": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t015": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t016": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t017": {
+    "right": true,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 2,
+    "result": "right"
+   },
+   "t018": {
+    "right": true,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 3,
+    "result": "right"
+   },
+   "t019": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t020": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t021": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t022": {
+    "right": true,
+    "outputs": [
+     true,
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t023": {
+    "right": true,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 2,
+    "result": "right"
+   },
+   "t024": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t025": {
+    "right": true,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 3,
+    "result": "right"
+   },
+   "t026": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t027": {
+    "right": true,
+    "outputs": [
+     true,
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t028": {
+    "right": true,
+    "outputs": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t029": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t030": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t031": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t032": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t033": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t034": {
+    "right": true,
+    "outputs": [
+     true,
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t035": {
+    "right": true,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t036": {
+    "right": true,
+    "outputs": [
+     true,
+     true,
+     true
+    ],
+    "protected_bits_same": null,
+    "changed": null,
+    "result": "right"
+   },
+   "t037": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t038": {
+    "right": true,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 8,
+    "result": "right"
+   },
+   "t039": {
+    "right": true,
+    "outputs": [
+     true,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 3,
+    "result": "right"
+   },
+   "t040": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t041": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t042": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t043": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t044": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t045": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t046": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t047": {
+    "right": false,
+    "result": "no solution found"
+   },
+   "t048": {
+    "right": false,
+    "result": "no solution found"
+   }
+  },
+  "b_none": {
+   "t001": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t002": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t003": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t006": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t007": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t009": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t010": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t011": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t012": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t014": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t015": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t016": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t017": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t018": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t020": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t021": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t023": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t024": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t025": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t029": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t030": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t031": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t032": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t033": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t037": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t038": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t039": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t040": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t041": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t042": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t043": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t044": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t045": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t046": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t047": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   },
+   "t048": {
+    "right": false,
+    "outputs": [
+     false,
+     true
+    ],
+    "protected_bits_same": true,
+    "changed": 0,
+    "result": "wrong"
+   }
+  }
+ }
+}
