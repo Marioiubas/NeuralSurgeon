@@ -392,3 +392,22 @@ def test_recheck_and_score_agree(study: Study) -> None:
     q, _ = some(study, "R", 1, 1)
     places = scan.scan(q, 1)
     assert recheck.same_scan(author, q, places) and not recheck.same_scan(author, q, list(places)[1:])
+
+
+def test_committed_study_gives_the_committed_score(tmp_path: Path) -> None:
+    data = recheck.DATA
+    q, t, s = (json.loads((data / f"wsp3_{n}.json").read_text())["tasks"] for n in ("tasks", "truth", "scan"))
+    for name, raw in recheck.archive(data / "wsp3_raw.tar.xz").items():
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_bytes(raw)
+    again = score.score(q, t, s, json.loads((data / "wsp3_plan.json").read_text()), tmp_path / "raw")
+    then = json.loads((data / "wsp3_score.json").read_text())
+    assert (again["met"], again["numbers"]) == (then["met"], then["numbers"])
+    assert all(again["rows"][arm] == then["rows"][arm] for arm in run.ARMS)
+    r = recheck.main()
+    assert all(r["digests_as_before_the_run"].values()) and r["answers_judged"] == 168 and not r["different"]
+    later = json.loads((data / "wsp3_after_run.json").read_text())
+    task = next(x for x in q if x["id"] == later["id"])
+    assert score.judge({"arm": "read", "attempts": [attempt(later["patch"])]}, task, {"group": "R", "undo": {}})[
+        "right"
+    ]

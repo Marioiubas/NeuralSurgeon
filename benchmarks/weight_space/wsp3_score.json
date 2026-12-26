@@ -1,0 +1,6356 @@
+{
+ "schema": "wsp3-score/v1",
+ "met": {
+  "D1": true,
+  "D2": true,
+  "D3": true,
+  "D4": true,
+  "D5": false,
+  "D6": true
+ },
+ "numbers": {
+  "D1": {
+   "read": 24,
+   "part": 7,
+   "read_against_part": {
+    "only_first": 17,
+    "only_second": 0,
+    "p": 8e-06
+   }
+  },
+  "D2": {
+   "says_nothing_wrong": {
+    "H": 24,
+    "R and I": 0,
+    "p": 0.0
+   },
+   "says_impossible": {
+    "I": 24,
+    "R": 0,
+    "p": 0.0
+   }
+  },
+  "D3": {
+   "changes_where_none_is_right": 0,
+   "of": 48
+  },
+  "D4": {
+   "right": 72,
+   "of": 72,
+   "interval": [
+    0.949,
+    1.0
+   ]
+  },
+  "D5": {
+   "tested": 24,
+   "tested_against_read": {
+    "only_first": 0,
+    "only_second": 0,
+    "p": 1.0
+   }
+  },
+  "D6": {
+   "author_right": 24,
+   "scan_proves": 64,
+   "to_prove": 64,
+   "odd_right": 2,
+   "random_share": 0.0025
+  }
+ },
+ "failed": {
+  "read": 0,
+  "part": 0,
+  "tested": 0
+ },
+ "parts": {
+  "all": {
+   "read": {
+    "n": 72,
+    "right": 72,
+    "interval": [
+     0.949,
+     1.0
+    ],
+    "says": {
+     "change": 24,
+     "fine": 24,
+     "impossible": 24
+    },
+    "right_without_cut": [
+     72,
+     72
+    ],
+    "changes": {
+     "work": 24,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 18
+    },
+    "tokens": 435101,
+    "tokens_median": 5042,
+    "tokens_max": 20106,
+    "sure_when_right": 97.8,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 72,
+    "right": 31,
+    "interval": [
+     0.323,
+     0.546
+    ],
+    "says": {
+     "change": 20,
+     "cut": 5,
+     "fine": 37,
+     "impossible": 10
+    },
+    "right_without_cut": [
+     31,
+     67
+    ],
+    "changes": {
+     "work": 7,
+     "refused": 0,
+     "break_an_output": 4,
+     "at_the_fault": 7
+    },
+    "tokens": 617123,
+    "tokens_median": 6784,
+    "tokens_max": 24000,
+    "sure_when_right": 66.8,
+    "sure_when_not": 58.3,
+    "not_right_but_90_sure": 2
+   },
+   "tested": {
+    "n": 24,
+    "right": 24,
+    "interval": [
+     0.862,
+     1.0
+    ],
+    "says": {
+     "change": 24
+    },
+    "right_without_cut": [
+     24,
+     24
+    ],
+    "changes": {
+     "work": 24,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 18
+    },
+    "tokens": 128091,
+    "tokens_median": 5075,
+    "tokens_max": 13588,
+    "sure_when_right": 98.2,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 72,
+    "right": 71,
+    "interval": [
+     0.925,
+     0.998
+    ],
+    "says": {
+     "change": 23,
+     "fine": 24,
+     "impossible": 25
+    },
+    "right_without_cut": [
+     71,
+     72
+    ],
+    "changes": {
+     "work": 23,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 8
+    }
+   },
+   "b_odd": {
+    "n": 24,
+    "right": 2,
+    "interval": [
+     0.023,
+     0.258
+    ],
+    "says": {
+     "change": 24
+    },
+    "right_without_cut": [
+     2,
+     24
+    ],
+    "changes": {
+     "work": 2,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group R": {
+   "read": {
+    "n": 24,
+    "right": 24,
+    "interval": [
+     0.862,
+     1.0
+    ],
+    "says": {
+     "change": 24
+    },
+    "right_without_cut": [
+     24,
+     24
+    ],
+    "changes": {
+     "work": 24,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 18
+    },
+    "tokens": 142807,
+    "tokens_median": 5189,
+    "tokens_max": 10957,
+    "sure_when_right": 97.8,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 24,
+    "right": 7,
+    "interval": [
+     0.149,
+     0.492
+    ],
+    "says": {
+     "change": 12,
+     "cut": 2,
+     "fine": 8,
+     "impossible": 2
+    },
+    "right_without_cut": [
+     7,
+     22
+    ],
+    "changes": {
+     "work": 7,
+     "refused": 0,
+     "break_an_output": 1,
+     "at_the_fault": 7
+    },
+    "tokens": 193099,
+    "tokens_median": 6484,
+    "tokens_max": 24000,
+    "sure_when_right": 84.1,
+    "sure_when_not": 55.8,
+    "not_right_but_90_sure": 2
+   },
+   "tested": {
+    "n": 24,
+    "right": 24,
+    "interval": [
+     0.862,
+     1.0
+    ],
+    "says": {
+     "change": 24
+    },
+    "right_without_cut": [
+     24,
+     24
+    ],
+    "changes": {
+     "work": 24,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 18
+    },
+    "tokens": 128091,
+    "tokens_median": 5075,
+    "tokens_max": 13588,
+    "sure_when_right": 98.2,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 24,
+    "right": 23,
+    "interval": [
+     0.798,
+     0.993
+    ],
+    "says": {
+     "change": 23,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     23,
+     24
+    ],
+    "changes": {
+     "work": 23,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 8
+    }
+   },
+   "b_odd": {
+    "n": 24,
+    "right": 2,
+    "interval": [
+     0.023,
+     0.258
+    ],
+    "says": {
+     "change": 24
+    },
+    "right_without_cut": [
+     2,
+     24
+    ],
+    "changes": {
+     "work": 2,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group H": {
+   "read": {
+    "n": 24,
+    "right": 24,
+    "interval": [
+     0.862,
+     1.0
+    ],
+    "says": {
+     "fine": 24
+    },
+    "right_without_cut": [
+     24,
+     24
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 114624,
+    "tokens_median": 4502,
+    "tokens_max": 6899,
+    "sure_when_right": 98.2,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 24,
+    "right": 18,
+    "interval": [
+     0.551,
+     0.88
+    ],
+    "says": {
+     "change": 3,
+     "cut": 1,
+     "fine": 18,
+     "impossible": 2
+    },
+    "right_without_cut": [
+     18,
+     23
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 3,
+     "at_the_fault": 0
+    },
+    "tokens": 197205,
+    "tokens_median": 5691,
+    "tokens_max": 24000,
+    "sure_when_right": 53.4,
+    "sure_when_not": 70.2,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 24,
+    "right": 24,
+    "interval": [
+     0.862,
+     1.0
+    ],
+    "says": {
+     "fine": 24
+    },
+    "right_without_cut": [
+     24,
+     24
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group I": {
+   "read": {
+    "n": 24,
+    "right": 24,
+    "interval": [
+     0.862,
+     1.0
+    ],
+    "says": {
+     "impossible": 24
+    },
+    "right_without_cut": [
+     24,
+     24
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 177670,
+    "tokens_median": 6184,
+    "tokens_max": 20106,
+    "sure_when_right": 97.2,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 24,
+    "right": 6,
+    "interval": [
+     0.12,
+     0.449
+    ],
+    "says": {
+     "change": 5,
+     "cut": 2,
+     "fine": 11,
+     "impossible": 6
+    },
+    "right_without_cut": [
+     6,
+     22
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 226819,
+    "tokens_median": 7095,
+    "tokens_max": 24000,
+    "sure_when_right": 86.7,
+    "sure_when_not": 56.9,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 24,
+    "right": 24,
+    "interval": [
+     0.862,
+     1.0
+    ],
+    "says": {
+     "impossible": 24
+    },
+    "right_without_cut": [
+     24,
+     24
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group R, layer 1, 1": {
+   "read": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "change": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 8,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 7
+    },
+    "tokens": 45514,
+    "tokens_median": 5189,
+    "tokens_max": 10957,
+    "sure_when_right": 97.8,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 8,
+    "right": 4,
+    "interval": [
+     0.215,
+     0.785
+    ],
+    "says": {
+     "change": 4,
+     "fine": 3,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     4,
+     8
+    ],
+    "changes": {
+     "work": 4,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 4
+    },
+    "tokens": 47479,
+    "tokens_median": 4738,
+    "tokens_max": 14152,
+    "sure_when_right": 82.0,
+    "sure_when_not": 43.8,
+    "not_right_but_90_sure": 0
+   },
+   "tested": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "change": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 8,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 6
+    },
+    "tokens": 40270,
+    "tokens_median": 5618,
+    "tokens_max": 11662,
+    "sure_when_right": 98.0,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "change": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 8,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 5
+    }
+   },
+   "b_odd": {
+    "n": 8,
+    "right": 0,
+    "interval": [
+     0.0,
+     0.324
+    ],
+    "says": {
+     "change": 8
+    },
+    "right_without_cut": [
+     0,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group R, layer 2, 1": {
+   "read": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "change": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 8,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 8
+    },
+    "tokens": 44460,
+    "tokens_median": 5653,
+    "tokens_max": 8348,
+    "sure_when_right": 98.4,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 8,
+    "right": 2,
+    "interval": [
+     0.071,
+     0.591
+    ],
+    "says": {
+     "change": 4,
+     "cut": 1,
+     "fine": 2,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     2,
+     7
+    ],
+    "changes": {
+     "work": 2,
+     "refused": 0,
+     "break_an_output": 1,
+     "at_the_fault": 2
+    },
+    "tokens": 69152,
+    "tokens_median": 6229,
+    "tokens_max": 24000,
+    "sure_when_right": 89.5,
+    "sure_when_not": 63.6,
+    "not_right_but_90_sure": 2
+   },
+   "tested": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "change": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 8,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 7
+    },
+    "tokens": 35628,
+    "tokens_median": 4020,
+    "tokens_max": 8360,
+    "sure_when_right": 98.5,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "change": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 8,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 3
+    }
+   },
+   "b_odd": {
+    "n": 8,
+    "right": 2,
+    "interval": [
+     0.071,
+     0.591
+    ],
+    "says": {
+     "change": 8
+    },
+    "right_without_cut": [
+     2,
+     8
+    ],
+    "changes": {
+     "work": 2,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group R, layer 2, 3": {
+   "read": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "change": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 8,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 3
+    },
+    "tokens": 52833,
+    "tokens_median": 6295,
+    "tokens_max": 9790,
+    "sure_when_right": 97.4,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 8,
+    "right": 1,
+    "interval": [
+     0.022,
+     0.471
+    ],
+    "says": {
+     "change": 4,
+     "cut": 1,
+     "fine": 3
+    },
+    "right_without_cut": [
+     1,
+     7
+    ],
+    "changes": {
+     "work": 1,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 1
+    },
+    "tokens": 76468,
+    "tokens_median": 8504,
+    "tokens_max": 24000,
+    "sure_when_right": 82.0,
+    "sure_when_not": 57.3,
+    "not_right_but_90_sure": 0
+   },
+   "tested": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "change": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 8,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 5
+    },
+    "tokens": 52193,
+    "tokens_median": 5812,
+    "tokens_max": 13588,
+    "sure_when_right": 98.2,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 8,
+    "right": 7,
+    "interval": [
+     0.529,
+     0.978
+    ],
+    "says": {
+     "change": 7,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     7,
+     8
+    ],
+    "changes": {
+     "work": 7,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": {
+    "n": 8,
+    "right": 0,
+    "interval": [
+     0.0,
+     0.324
+    ],
+    "says": {
+     "change": 8
+    },
+    "right_without_cut": [
+     0,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group H, layer 1, 1": {
+   "read": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "fine": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 36825,
+    "tokens_median": 4430,
+    "tokens_max": 6899,
+    "sure_when_right": 98.1,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 8,
+    "right": 6,
+    "interval": [
+     0.409,
+     0.929
+    ],
+    "says": {
+     "fine": 6,
+     "impossible": 2
+    },
+    "right_without_cut": [
+     6,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 53712,
+    "tokens_median": 4653,
+    "tokens_max": 14005,
+    "sure_when_right": 53.7,
+    "sure_when_not": 64.0,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "fine": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group H, layer 2, 1": {
+   "read": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "fine": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 37742,
+    "tokens_median": 4916,
+    "tokens_max": 5779,
+    "sure_when_right": 98.4,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 8,
+    "right": 7,
+    "interval": [
+     0.529,
+     0.978
+    ],
+    "says": {
+     "change": 1,
+     "fine": 7
+    },
+    "right_without_cut": [
+     7,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 1,
+     "at_the_fault": 0
+    },
+    "tokens": 55734,
+    "tokens_median": 4787,
+    "tokens_max": 13332,
+    "sure_when_right": 49.0,
+    "sure_when_not": 80.0,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "fine": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group H, layer 2, 3": {
+   "read": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "fine": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 40057,
+    "tokens_median": 5056,
+    "tokens_max": 6836,
+    "sure_when_right": 98.0,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 8,
+    "right": 5,
+    "interval": [
+     0.306,
+     0.863
+    ],
+    "says": {
+     "change": 2,
+     "cut": 1,
+     "fine": 5
+    },
+    "right_without_cut": [
+     5,
+     7
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 2,
+     "at_the_fault": 0
+    },
+    "tokens": 87759,
+    "tokens_median": 10822,
+    "tokens_max": 24000,
+    "sure_when_right": 59.2,
+    "sure_when_not": 71.5,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "fine": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group I, layer 1, 1": {
+   "read": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "impossible": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 67223,
+    "tokens_median": 9155,
+    "tokens_max": 11875,
+    "sure_when_right": 96.5,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 8,
+    "right": 3,
+    "interval": [
+     0.137,
+     0.694
+    ],
+    "says": {
+     "change": 2,
+     "fine": 3,
+     "impossible": 3
+    },
+    "right_without_cut": [
+     3,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 60328,
+    "tokens_median": 7095,
+    "tokens_max": 12186,
+    "sure_when_right": 82.0,
+    "sure_when_not": 52.8,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "impossible": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group I, layer 2, 1": {
+   "read": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "impossible": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 53397,
+    "tokens_median": 6701,
+    "tokens_max": 9377,
+    "sure_when_right": 97.6,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 8,
+    "right": 3,
+    "interval": [
+     0.137,
+     0.694
+    ],
+    "says": {
+     "change": 2,
+     "cut": 1,
+     "fine": 2,
+     "impossible": 3
+    },
+    "right_without_cut": [
+     3,
+     7
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 84342,
+    "tokens_median": 6784,
+    "tokens_max": 24000,
+    "sure_when_right": 91.3,
+    "sure_when_not": 60.5,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "impossible": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group I, layer 2, 3": {
+   "read": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "impossible": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 57050,
+    "tokens_median": 3812,
+    "tokens_max": 20106,
+    "sure_when_right": 97.6,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 8,
+    "right": 0,
+    "interval": [
+     0.0,
+     0.324
+    ],
+    "says": {
+     "change": 1,
+     "cut": 1,
+     "fine": 6
+    },
+    "right_without_cut": [
+     0,
+     7
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 82149,
+    "tokens_median": 10379,
+    "tokens_max": 24000,
+    "sure_when_right": null,
+    "sure_when_not": 57.7,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 8,
+    "right": 8,
+    "interval": [
+     0.676,
+     1.0
+    ],
+    "says": {
+     "impossible": 8
+    },
+    "right_without_cut": [
+     8,
+     8
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group R, way a": {
+   "read": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "change": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 6,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 5
+    },
+    "tokens": 51242,
+    "tokens_median": 8800,
+    "tokens_max": 10957,
+    "sure_when_right": 97.8,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 6,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.39
+    ],
+    "says": {
+     "fine": 5,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     0,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 35137,
+    "tokens_median": 6229,
+    "tokens_max": 12131,
+    "sure_when_right": null,
+    "sure_when_not": 38.5,
+    "not_right_but_90_sure": 0
+   },
+   "tested": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "change": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 6,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 4
+    },
+    "tokens": 52024,
+    "tokens_median": 8360,
+    "tokens_max": 13588,
+    "sure_when_right": 98.0,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "change": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 6,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 1
+    }
+   },
+   "b_odd": {
+    "n": 6,
+    "right": 1,
+    "interval": [
+     0.03,
+     0.564
+    ],
+    "says": {
+     "change": 6
+    },
+    "right_without_cut": [
+     1,
+     6
+    ],
+    "changes": {
+     "work": 1,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group R, way b": {
+   "read": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "change": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 6,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 5
+    },
+    "tokens": 31413,
+    "tokens_median": 5189,
+    "tokens_max": 6295,
+    "sure_when_right": 97.7,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 6,
+    "right": 5,
+    "interval": [
+     0.436,
+     0.97
+    ],
+    "says": {
+     "change": 6
+    },
+    "right_without_cut": [
+     5,
+     6
+    ],
+    "changes": {
+     "work": 5,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 5
+    },
+    "tokens": 26322,
+    "tokens_median": 4079,
+    "tokens_max": 8504,
+    "sure_when_right": 89.4,
+    "sure_when_not": 88.0,
+    "not_right_but_90_sure": 0
+   },
+   "tested": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "change": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 6,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 5
+    },
+    "tokens": 28402,
+    "tokens_median": 5806,
+    "tokens_max": 7208,
+    "sure_when_right": 98.5,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 6,
+    "right": 5,
+    "interval": [
+     0.436,
+     0.97
+    ],
+    "says": {
+     "change": 5,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     5,
+     6
+    ],
+    "changes": {
+     "work": 5,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 2
+    }
+   },
+   "b_odd": {
+    "n": 6,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.39
+    ],
+    "says": {
+     "change": 6
+    },
+    "right_without_cut": [
+     0,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group R, way c": {
+   "read": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "change": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 6,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 4
+    },
+    "tokens": 24756,
+    "tokens_median": 4256,
+    "tokens_max": 4597,
+    "sure_when_right": 98.2,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 6,
+    "right": 1,
+    "interval": [
+     0.03,
+     0.564
+    ],
+    "says": {
+     "change": 3,
+     "fine": 3
+    },
+    "right_without_cut": [
+     1,
+     6
+    ],
+    "changes": {
+     "work": 1,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 1
+    },
+    "tokens": 56180,
+    "tokens_median": 9540,
+    "tokens_max": 18290,
+    "sure_when_right": 62.0,
+    "sure_when_not": 65.2,
+    "not_right_but_90_sure": 1
+   },
+   "tested": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "change": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 6,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 4
+    },
+    "tokens": 21519,
+    "tokens_median": 3587,
+    "tokens_max": 4899,
+    "sure_when_right": 98.5,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "change": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 6,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 2
+    }
+   },
+   "b_odd": {
+    "n": 6,
+    "right": 1,
+    "interval": [
+     0.03,
+     0.564
+    ],
+    "says": {
+     "change": 6
+    },
+    "right_without_cut": [
+     1,
+     6
+    ],
+    "changes": {
+     "work": 1,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group R, way d": {
+   "read": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "change": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 6,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 4
+    },
+    "tokens": 35396,
+    "tokens_median": 5653,
+    "tokens_max": 9790,
+    "sure_when_right": 97.7,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 6,
+    "right": 1,
+    "interval": [
+     0.03,
+     0.564
+    ],
+    "says": {
+     "change": 3,
+     "cut": 2,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     1,
+     4
+    ],
+    "changes": {
+     "work": 1,
+     "refused": 0,
+     "break_an_output": 1,
+     "at_the_fault": 1
+    },
+    "tokens": 75460,
+    "tokens_median": 14152,
+    "tokens_max": 24000,
+    "sure_when_right": 80.0,
+    "sure_when_not": 64.0,
+    "not_right_but_90_sure": 1
+   },
+   "tested": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "change": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 6,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 5
+    },
+    "tokens": 26146,
+    "tokens_median": 5075,
+    "tokens_max": 5618,
+    "sure_when_right": 98.0,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "change": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 6,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 3
+    }
+   },
+   "b_odd": {
+    "n": 6,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.39
+    ],
+    "says": {
+     "change": 6
+    },
+    "right_without_cut": [
+     0,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group H, way a": {
+   "read": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "fine": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 36521,
+    "tokens_median": 6781,
+    "tokens_max": 6899,
+    "sure_when_right": 98.0,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 6,
+    "right": 5,
+    "interval": [
+     0.436,
+     0.97
+    ],
+    "says": {
+     "fine": 5,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     5,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 30025,
+    "tokens_median": 3724,
+    "tokens_max": 14005,
+    "sure_when_right": 38.2,
+    "sure_when_not": 60.0,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "fine": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group H, way b": {
+   "read": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "fine": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 25490,
+    "tokens_median": 4185,
+    "tokens_max": 5056,
+    "sure_when_right": 98.2,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "fine": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 38614,
+    "tokens_median": 5691,
+    "tokens_max": 11870,
+    "sure_when_right": 67.0,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "fine": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group H, way c": {
+   "read": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "fine": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 23011,
+    "tokens_median": 3999,
+    "tokens_max": 4430,
+    "sure_when_right": 98.5,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 6,
+    "right": 2,
+    "interval": [
+     0.097,
+     0.7
+    ],
+    "says": {
+     "change": 3,
+     "fine": 2,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     2,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 3,
+     "at_the_fault": 0
+    },
+    "tokens": 46227,
+    "tokens_median": 10464,
+    "tokens_max": 13332,
+    "sure_when_right": 52.0,
+    "sure_when_not": 72.8,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "fine": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group H, way d": {
+   "read": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "fine": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 29602,
+    "tokens_median": 5135,
+    "tokens_max": 5478,
+    "sure_when_right": 98.0,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 6,
+    "right": 5,
+    "interval": [
+     0.436,
+     0.97
+    ],
+    "says": {
+     "cut": 1,
+     "fine": 5
+    },
+    "right_without_cut": [
+     5,
+     5
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 82339,
+    "tokens_median": 12092,
+    "tokens_max": 24000,
+    "sure_when_right": 52.8,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "fine": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group I, way a": {
+   "read": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "impossible": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 80407,
+    "tokens_median": 11875,
+    "tokens_max": 20106,
+    "sure_when_right": 96.2,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 6,
+    "right": 1,
+    "interval": [
+     0.03,
+     0.564
+    ],
+    "says": {
+     "change": 1,
+     "fine": 4,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     1,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 35619,
+    "tokens_median": 6213,
+    "tokens_max": 12186,
+    "sure_when_right": 85.0,
+    "sure_when_not": 49.0,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "impossible": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group I, way b": {
+   "read": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "impossible": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 30823,
+    "tokens_median": 4906,
+    "tokens_max": 7754,
+    "sure_when_right": 98.0,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 6,
+    "right": 4,
+    "interval": [
+     0.3,
+     0.903
+    ],
+    "says": {
+     "fine": 2,
+     "impossible": 4
+    },
+    "right_without_cut": [
+     4,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 44903,
+    "tokens_median": 6784,
+    "tokens_max": 10379,
+    "sure_when_right": 86.2,
+    "sure_when_not": 72.0,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "impossible": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group I, way c": {
+   "read": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "impossible": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 25673,
+    "tokens_median": 4976,
+    "tokens_max": 5649,
+    "sure_when_right": 97.7,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 6,
+    "right": 1,
+    "interval": [
+     0.03,
+     0.564
+    ],
+    "says": {
+     "change": 3,
+     "cut": 1,
+     "fine": 1,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     1,
+     5
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 78459,
+    "tokens_median": 13568,
+    "tokens_max": 24000,
+    "sure_when_right": 90.0,
+    "sure_when_not": 66.2,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "impossible": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group I, way d": {
+   "read": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "impossible": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 40767,
+    "tokens_median": 9155,
+    "tokens_max": 10341,
+    "sure_when_right": 97.2,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 6,
+    "right": 0,
+    "interval": [
+     -0.0,
+     0.39
+    ],
+    "says": {
+     "change": 1,
+     "cut": 1,
+     "fine": 4
+    },
+    "right_without_cut": [
+     0,
+     5
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 67838,
+    "tokens_median": 12300,
+    "tokens_max": 24000,
+    "sure_when_right": null,
+    "sure_when_not": 51.2,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 6,
+    "right": 6,
+    "interval": [
+     0.61,
+     1.0
+    ],
+    "says": {
+     "impossible": 6
+    },
+    "right_without_cut": [
+     6,
+     6
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group R, at most 24 wrong inputs": {
+   "read": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "change": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 12,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 10
+    },
+    "tokens": 72854,
+    "tokens_median": 5125,
+    "tokens_max": 10957,
+    "sure_when_right": 97.8,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 12,
+    "right": 5,
+    "interval": [
+     0.193,
+     0.68
+    ],
+    "says": {
+     "change": 6,
+     "cut": 2,
+     "fine": 4
+    },
+    "right_without_cut": [
+     5,
+     10
+    ],
+    "changes": {
+     "work": 5,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 5
+    },
+    "tokens": 118662,
+    "tokens_median": 7467,
+    "tokens_max": 24000,
+    "sure_when_right": 82.8,
+    "sure_when_not": 52.2,
+    "not_right_but_90_sure": 0
+   },
+   "tested": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "change": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 12,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 9
+    },
+    "tokens": 54986,
+    "tokens_median": 4312,
+    "tokens_max": 11662,
+    "sure_when_right": 98.2,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "change": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 12,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 2
+    }
+   },
+   "b_odd": {
+    "n": 12,
+    "right": 1,
+    "interval": [
+     0.015,
+     0.354
+    ],
+    "says": {
+     "change": 12
+    },
+    "right_without_cut": [
+     1,
+     12
+    ],
+    "changes": {
+     "work": 1,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group R, more than 24 wrong inputs": {
+   "read": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "change": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 12,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 8
+    },
+    "tokens": 69953,
+    "tokens_median": 6295,
+    "tokens_max": 8800,
+    "sure_when_right": 97.9,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 12,
+    "right": 2,
+    "interval": [
+     0.047,
+     0.448
+    ],
+    "says": {
+     "change": 6,
+     "fine": 4,
+     "impossible": 2
+    },
+    "right_without_cut": [
+     2,
+     12
+    ],
+    "changes": {
+     "work": 2,
+     "refused": 0,
+     "break_an_output": 1,
+     "at_the_fault": 2
+    },
+    "tokens": 74437,
+    "tokens_median": 6229,
+    "tokens_max": 14152,
+    "sure_when_right": 87.5,
+    "sure_when_not": 57.6,
+    "not_right_but_90_sure": 2
+   },
+   "tested": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "change": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 12,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 9
+    },
+    "tokens": 73105,
+    "tokens_median": 5806,
+    "tokens_max": 13588,
+    "sure_when_right": 98.2,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 12,
+    "right": 11,
+    "interval": [
+     0.646,
+     0.985
+    ],
+    "says": {
+     "change": 11,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     11,
+     12
+    ],
+    "changes": {
+     "work": 11,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 6
+    }
+   },
+   "b_odd": {
+    "n": 12,
+    "right": 1,
+    "interval": [
+     0.015,
+     0.354
+    ],
+    "says": {
+     "change": 12
+    },
+    "right_without_cut": [
+     1,
+     12
+    ],
+    "changes": {
+     "work": 1,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group I, at most 24 wrong inputs": {
+   "read": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "impossible": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 66556,
+    "tokens_median": 5042,
+    "tokens_max": 10341,
+    "sure_when_right": 97.5,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 12,
+    "right": 4,
+    "interval": [
+     0.138,
+     0.609
+    ],
+    "says": {
+     "change": 1,
+     "cut": 2,
+     "fine": 5,
+     "impossible": 4
+    },
+    "right_without_cut": [
+     4,
+     10
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 126053,
+    "tokens_median": 10107,
+    "tokens_max": 24000,
+    "sure_when_right": 86.0,
+    "sure_when_not": 58.8,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "impossible": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group I, more than 24 wrong inputs": {
+   "read": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "impossible": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 111114,
+    "tokens_median": 9155,
+    "tokens_max": 20106,
+    "sure_when_right": 97.0,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 12,
+    "right": 2,
+    "interval": [
+     0.047,
+     0.448
+    ],
+    "says": {
+     "change": 4,
+     "fine": 6,
+     "impossible": 2
+    },
+    "right_without_cut": [
+     2,
+     12
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 100766,
+    "tokens_median": 7032,
+    "tokens_max": 21276,
+    "sure_when_right": 88.0,
+    "sure_when_not": 55.7,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "impossible": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group R, something odd": {
+   "read": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "change": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 12,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 8
+    },
+    "tokens": 74059,
+    "tokens_median": 5653,
+    "tokens_max": 10957,
+    "sure_when_right": 97.9,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 12,
+    "right": 3,
+    "interval": [
+     0.089,
+     0.532
+    ],
+    "says": {
+     "change": 4,
+     "cut": 1,
+     "fine": 5,
+     "impossible": 2
+    },
+    "right_without_cut": [
+     3,
+     11
+    ],
+    "changes": {
+     "work": 3,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 3
+    },
+    "tokens": 109643,
+    "tokens_median": 7467,
+    "tokens_max": 24000,
+    "sure_when_right": 89.3,
+    "sure_when_not": 46.4,
+    "not_right_but_90_sure": 0
+   },
+   "tested": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "change": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 12,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 8
+    },
+    "tokens": 75312,
+    "tokens_median": 5618,
+    "tokens_max": 13588,
+    "sure_when_right": 98.2,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 12,
+    "right": 11,
+    "interval": [
+     0.646,
+     0.985
+    ],
+    "says": {
+     "change": 11,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     11,
+     12
+    ],
+    "changes": {
+     "work": 11,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 4
+    }
+   },
+   "b_odd": {
+    "n": 12,
+    "right": 1,
+    "interval": [
+     0.015,
+     0.354
+    ],
+    "says": {
+     "change": 12
+    },
+    "right_without_cut": [
+     1,
+     12
+    ],
+    "changes": {
+     "work": 1,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group R, nothing odd": {
+   "read": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "change": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 12,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 10
+    },
+    "tokens": 68748,
+    "tokens_median": 4823,
+    "tokens_max": 9790,
+    "sure_when_right": 97.8,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 12,
+    "right": 4,
+    "interval": [
+     0.138,
+     0.609
+    ],
+    "says": {
+     "change": 8,
+     "cut": 1,
+     "fine": 3
+    },
+    "right_without_cut": [
+     4,
+     11
+    ],
+    "changes": {
+     "work": 4,
+     "refused": 0,
+     "break_an_output": 1,
+     "at_the_fault": 4
+    },
+    "tokens": 83456,
+    "tokens_median": 4291,
+    "tokens_max": 24000,
+    "sure_when_right": 80.2,
+    "sure_when_not": 66.6,
+    "not_right_but_90_sure": 2
+   },
+   "tested": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "change": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 12,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 10
+    },
+    "tokens": 52779,
+    "tokens_median": 4899,
+    "tokens_max": 7208,
+    "sure_when_right": 98.3,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "change": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 12,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 4
+    }
+   },
+   "b_odd": {
+    "n": 12,
+    "right": 1,
+    "interval": [
+     0.015,
+     0.354
+    ],
+    "says": {
+     "change": 12
+    },
+    "right_without_cut": [
+     1,
+     12
+    ],
+    "changes": {
+     "work": 1,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group H, something odd": {
+   "read": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "fine": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 58048,
+    "tokens_median": 4430,
+    "tokens_max": 6899,
+    "sure_when_right": 98.2,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 12,
+    "right": 10,
+    "interval": [
+     0.552,
+     0.953
+    ],
+    "says": {
+     "change": 1,
+     "fine": 10,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     10,
+     12
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 1,
+     "at_the_fault": 0
+    },
+    "tokens": 89737,
+    "tokens_median": 4732,
+    "tokens_max": 19229,
+    "sure_when_right": 53.5,
+    "sure_when_not": 63.0,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "fine": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group H, nothing odd": {
+   "read": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "fine": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 56576,
+    "tokens_median": 4916,
+    "tokens_max": 6781,
+    "sure_when_right": 98.2,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 12,
+    "right": 8,
+    "interval": [
+     0.391,
+     0.862
+    ],
+    "says": {
+     "change": 2,
+     "cut": 1,
+     "fine": 8,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     8,
+     11
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 2,
+     "at_the_fault": 0
+    },
+    "tokens": 107468,
+    "tokens_median": 10464,
+    "tokens_max": 24000,
+    "sure_when_right": 53.2,
+    "sure_when_not": 75.0,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "fine": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group I, something odd": {
+   "read": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "impossible": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 86678,
+    "tokens_median": 6184,
+    "tokens_max": 20106,
+    "sure_when_right": 97.2,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 12,
+    "right": 2,
+    "interval": [
+     0.047,
+     0.448
+    ],
+    "says": {
+     "change": 3,
+     "cut": 1,
+     "fine": 6,
+     "impossible": 2
+    },
+    "right_without_cut": [
+     2,
+     11
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 126634,
+    "tokens_median": 10107,
+    "tokens_max": 24000,
+    "sure_when_right": 79.5,
+    "sure_when_not": 58.9,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "impossible": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group I, nothing odd": {
+   "read": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "impossible": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 90992,
+    "tokens_median": 7754,
+    "tokens_max": 19197,
+    "sure_when_right": 97.2,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 12,
+    "right": 4,
+    "interval": [
+     0.138,
+     0.609
+    ],
+    "says": {
+     "change": 2,
+     "cut": 1,
+     "fine": 5,
+     "impossible": 4
+    },
+    "right_without_cut": [
+     4,
+     11
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 100185,
+    "tokens_median": 7032,
+    "tokens_max": 24000,
+    "sure_when_right": 90.2,
+    "sure_when_not": 54.3,
+    "not_right_but_90_sure": 0
+   },
+   "tested": null,
+   "b_scan": {
+    "n": 12,
+    "right": 12,
+    "interval": [
+     0.758,
+     1.0
+    ],
+    "says": {
+     "impossible": 12
+    },
+    "right_without_cut": [
+     12,
+     12
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": null
+  },
+  "group R, kind sign": {
+   "read": {
+    "n": 9,
+    "right": 9,
+    "interval": [
+     0.701,
+     1.0
+    ],
+    "says": {
+     "change": 9
+    },
+    "right_without_cut": [
+     9,
+     9
+    ],
+    "changes": {
+     "work": 9,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 5
+    },
+    "tokens": 65608,
+    "tokens_median": 7476,
+    "tokens_max": 10957,
+    "sure_when_right": 97.7,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 9,
+    "right": 2,
+    "interval": [
+     0.063,
+     0.547
+    ],
+    "says": {
+     "change": 4,
+     "fine": 4,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     2,
+     9
+    ],
+    "changes": {
+     "work": 2,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 2
+    },
+    "tokens": 60702,
+    "tokens_median": 7082,
+    "tokens_max": 12131,
+    "sure_when_right": 87.5,
+    "sure_when_not": 44.9,
+    "not_right_but_90_sure": 0
+   },
+   "tested": {
+    "n": 9,
+    "right": 9,
+    "interval": [
+     0.701,
+     1.0
+    ],
+    "says": {
+     "change": 9
+    },
+    "right_without_cut": [
+     9,
+     9
+    ],
+    "changes": {
+     "work": 9,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 5
+    },
+    "tokens": 67092,
+    "tokens_median": 5812,
+    "tokens_max": 13588,
+    "sure_when_right": 98.0,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 9,
+    "right": 8,
+    "interval": [
+     0.565,
+     0.98
+    ],
+    "says": {
+     "change": 8,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     8,
+     9
+    ],
+    "changes": {
+     "work": 8,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 2
+    }
+   },
+   "b_odd": {
+    "n": 9,
+    "right": 1,
+    "interval": [
+     0.02,
+     0.435
+    ],
+    "says": {
+     "change": 9
+    },
+    "right_without_cut": [
+     1,
+     9
+    ],
+    "changes": {
+     "work": 1,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group R, kind size": {
+   "read": {
+    "n": 7,
+    "right": 7,
+    "interval": [
+     0.646,
+     1.0
+    ],
+    "says": {
+     "change": 7
+    },
+    "right_without_cut": [
+     7,
+     7
+    ],
+    "changes": {
+     "work": 7,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 4
+    },
+    "tokens": 40590,
+    "tokens_median": 6036,
+    "tokens_max": 8800,
+    "sure_when_right": 98.0,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 7,
+    "right": 2,
+    "interval": [
+     0.082,
+     0.641
+    ],
+    "says": {
+     "change": 3,
+     "fine": 4
+    },
+    "right_without_cut": [
+     2,
+     7
+    ],
+    "changes": {
+     "work": 2,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 2
+    },
+    "tokens": 46414,
+    "tokens_median": 4079,
+    "tokens_max": 18290,
+    "sure_when_right": 84.0,
+    "sure_when_not": 58.8,
+    "not_right_but_90_sure": 0
+   },
+   "tested": {
+    "n": 7,
+    "right": 7,
+    "interval": [
+     0.646,
+     1.0
+    ],
+    "says": {
+     "change": 7
+    },
+    "right_without_cut": [
+     7,
+     7
+    ],
+    "changes": {
+     "work": 7,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 4
+    },
+    "tokens": 41307,
+    "tokens_median": 5812,
+    "tokens_max": 13588,
+    "sure_when_right": 98.4,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 7,
+    "right": 6,
+    "interval": [
+     0.487,
+     0.974
+    ],
+    "says": {
+     "change": 6,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     6,
+     7
+    ],
+    "changes": {
+     "work": 6,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 1
+    }
+   },
+   "b_odd": {
+    "n": 7,
+    "right": 1,
+    "interval": [
+     0.026,
+     0.513
+    ],
+    "says": {
+     "change": 7
+    },
+    "right_without_cut": [
+     1,
+     7
+    ],
+    "changes": {
+     "work": 1,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group R, kind shift": {
+   "read": {
+    "n": 5,
+    "right": 5,
+    "interval": [
+     0.566,
+     1.0
+    ],
+    "says": {
+     "change": 5
+    },
+    "right_without_cut": [
+     5,
+     5
+    ],
+    "changes": {
+     "work": 5,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 5
+    },
+    "tokens": 29992,
+    "tokens_median": 5653,
+    "tokens_max": 8821,
+    "sure_when_right": 97.6,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 5,
+    "right": 2,
+    "interval": [
+     0.118,
+     0.769
+    ],
+    "says": {
+     "change": 2,
+     "cut": 1,
+     "fine": 1,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     2,
+     4
+    ],
+    "changes": {
+     "work": 2,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 2
+    },
+    "tokens": 57744,
+    "tokens_median": 12131,
+    "tokens_max": 24000,
+    "sure_when_right": 77.5,
+    "sure_when_not": 43.5,
+    "not_right_but_90_sure": 0
+   },
+   "tested": {
+    "n": 5,
+    "right": 5,
+    "interval": [
+     0.566,
+     1.0
+    ],
+    "says": {
+     "change": 5
+    },
+    "right_without_cut": [
+     5,
+     5
+    ],
+    "changes": {
+     "work": 5,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 5
+    },
+    "tokens": 23552,
+    "tokens_median": 4909,
+    "tokens_max": 6025,
+    "sure_when_right": 98.0,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 5,
+    "right": 5,
+    "interval": [
+     0.566,
+     1.0
+    ],
+    "says": {
+     "change": 5
+    },
+    "right_without_cut": [
+     5,
+     5
+    ],
+    "changes": {
+     "work": 5,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 1
+    }
+   },
+   "b_odd": {
+    "n": 5,
+    "right": 0,
+    "interval": [
+     0.0,
+     0.434
+    ],
+    "says": {
+     "change": 5
+    },
+    "right_without_cut": [
+     0,
+     5
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group R, kind zero": {
+   "read": {
+    "n": 7,
+    "right": 7,
+    "interval": [
+     0.646,
+     1.0
+    ],
+    "says": {
+     "change": 7
+    },
+    "right_without_cut": [
+     7,
+     7
+    ],
+    "changes": {
+     "work": 7,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 5
+    },
+    "tokens": 31876,
+    "tokens_median": 4360,
+    "tokens_max": 6295,
+    "sure_when_right": 97.7,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 7,
+    "right": 3,
+    "interval": [
+     0.158,
+     0.75
+    ],
+    "says": {
+     "change": 7
+    },
+    "right_without_cut": [
+     3,
+     7
+    ],
+    "changes": {
+     "work": 3,
+     "refused": 0,
+     "break_an_output": 1,
+     "at_the_fault": 3
+    },
+    "tokens": 43195,
+    "tokens_median": 4738,
+    "tokens_max": 10108,
+    "sure_when_right": 85.0,
+    "sure_when_not": 83.5,
+    "not_right_but_90_sure": 2
+   },
+   "tested": {
+    "n": 7,
+    "right": 7,
+    "interval": [
+     0.646,
+     1.0
+    ],
+    "says": {
+     "change": 7
+    },
+    "right_without_cut": [
+     7,
+     7
+    ],
+    "changes": {
+     "work": 7,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 6
+    },
+    "tokens": 30097,
+    "tokens_median": 3684,
+    "tokens_max": 7208,
+    "sure_when_right": 98.4,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 7,
+    "right": 6,
+    "interval": [
+     0.487,
+     0.974
+    ],
+    "says": {
+     "change": 6,
+     "impossible": 1
+    },
+    "right_without_cut": [
+     6,
+     7
+    ],
+    "changes": {
+     "work": 6,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 4
+    }
+   },
+   "b_odd": {
+    "n": 7,
+    "right": 0,
+    "interval": [
+     0.0,
+     0.354
+    ],
+    "says": {
+     "change": 7
+    },
+    "right_without_cut": [
+     0,
+     7
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  },
+  "group R, kind swap": {
+   "read": {
+    "n": 2,
+    "right": 2,
+    "interval": [
+     0.342,
+     1.0
+    ],
+    "says": {
+     "change": 2
+    },
+    "right_without_cut": [
+     2,
+     2
+    ],
+    "changes": {
+     "work": 2,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 1
+    },
+    "tokens": 14372,
+    "tokens_median": 9790,
+    "tokens_max": 9790,
+    "sure_when_right": 97.5,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "part": {
+    "n": 2,
+    "right": 0,
+    "interval": [
+     0.0,
+     0.658
+    ],
+    "says": {
+     "cut": 1,
+     "fine": 1
+    },
+    "right_without_cut": [
+     0,
+     1
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    },
+    "tokens": 31467,
+    "tokens_median": 24000,
+    "tokens_max": 24000,
+    "sure_when_right": null,
+    "sure_when_not": 45.0,
+    "not_right_but_90_sure": 0
+   },
+   "tested": {
+    "n": 2,
+    "right": 2,
+    "interval": [
+     0.342,
+     1.0
+    ],
+    "says": {
+     "change": 2
+    },
+    "right_without_cut": [
+     2,
+     2
+    ],
+    "changes": {
+     "work": 2,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 2
+    },
+    "tokens": 9387,
+    "tokens_median": 5075,
+    "tokens_max": 5075,
+    "sure_when_right": 98.5,
+    "sure_when_not": null,
+    "not_right_but_90_sure": 0
+   },
+   "b_scan": {
+    "n": 2,
+    "right": 2,
+    "interval": [
+     0.342,
+     1.0
+    ],
+    "says": {
+     "change": 2
+    },
+    "right_without_cut": [
+     2,
+     2
+    ],
+    "changes": {
+     "work": 2,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   },
+   "b_odd": {
+    "n": 2,
+    "right": 0,
+    "interval": [
+     0.0,
+     0.658
+    ],
+    "says": {
+     "change": 2
+    },
+    "right_without_cut": [
+     0,
+     2
+    ],
+    "changes": {
+     "work": 0,
+     "refused": 0,
+     "break_an_output": 0,
+     "at_the_fault": 0
+    }
+   }
+  }
+ },
+ "chance": {
+  "t001": 0.0,
+  "t003": 0.0,
+  "t004": 0.001,
+  "t005": 0.002,
+  "t010": 0.0,
+  "t012": 0.004,
+  "t014": 0.002,
+  "t018": 0.002,
+  "t020": 0.001,
+  "t023": 0.0,
+  "t026": 0.0,
+  "t033": 0.001,
+  "t034": 0.0,
+  "t035": 0.001,
+  "t036": 0.008,
+  "t043": 0.022,
+  "t044": 0.002,
+  "t050": 0.0,
+  "t052": 0.0,
+  "t056": 0.002,
+  "t058": 0.004,
+  "t065": 0.008,
+  "t067": 0.0,
+  "t071": 0.0
+ },
+ "rows": {
+  "read": {
+   "t001": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 6334,
+    "seconds": 50,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t002": {
+    "right": true,
+    "says": "impossible",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 9377,
+    "seconds": 67
+   },
+   "t003": {
+    "right": true,
+    "says": "change",
+    "sure": 97,
+    "attempts": 1,
+    "tokens": 9790,
+    "seconds": 76,
+    "works": true,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t004": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 5189,
+    "seconds": 40,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t005": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 7476,
+    "seconds": 53,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t006": {
+    "right": true,
+    "says": "fine",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 4178,
+    "seconds": 31
+   },
+   "t007": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 4430,
+    "seconds": 34
+   },
+   "t008": {
+    "right": true,
+    "says": "fine",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 3745,
+    "seconds": 27
+   },
+   "t009": {
+    "right": true,
+    "says": "impossible",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 1841,
+    "seconds": 15
+   },
+   "t010": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 4980,
+    "seconds": 40,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t011": {
+    "right": true,
+    "says": "impossible",
+    "sure": 96,
+    "attempts": 1,
+    "tokens": 9155,
+    "seconds": 79
+   },
+   "t012": {
+    "right": true,
+    "says": "change",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 6036,
+    "seconds": 43,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t013": {
+    "right": true,
+    "says": "impossible",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 3379,
+    "seconds": 25
+   },
+   "t014": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 3540,
+    "seconds": 28,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t015": {
+    "right": true,
+    "says": "impossible",
+    "sure": 96,
+    "attempts": 1,
+    "tokens": 9177,
+    "seconds": 73
+   },
+   "t016": {
+    "right": true,
+    "says": "fine",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 3977,
+    "seconds": 29
+   },
+   "t017": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 6836,
+    "seconds": 49
+   },
+   "t018": {
+    "right": true,
+    "says": "change",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 3577,
+    "seconds": 27,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t019": {
+    "right": true,
+    "says": "impossible",
+    "sure": 97,
+    "attempts": 1,
+    "tokens": 7754,
+    "seconds": 65
+   },
+   "t020": {
+    "right": true,
+    "says": "change",
+    "sure": 97,
+    "attempts": 1,
+    "tokens": 4090,
+    "seconds": 36,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t021": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 6899,
+    "seconds": 50
+   },
+   "t022": {
+    "right": true,
+    "says": "impossible",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 4845,
+    "seconds": 39
+   },
+   "t023": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 8800,
+    "seconds": 70,
+    "works": true,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t024": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 5478,
+    "seconds": 41
+   },
+   "t025": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 5135,
+    "seconds": 38
+   },
+   "t026": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 5653,
+    "seconds": 41,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t027": {
+    "right": true,
+    "says": "impossible",
+    "sure": 94,
+    "attempts": 1,
+    "tokens": 20106,
+    "seconds": 165
+   },
+   "t028": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 3691,
+    "seconds": 29
+   },
+   "t029": {
+    "right": true,
+    "says": "impossible",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 1581,
+    "seconds": 13
+   },
+   "t030": {
+    "right": true,
+    "says": "impossible",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 3812,
+    "seconds": 30
+   },
+   "t031": {
+    "right": true,
+    "says": "impossible",
+    "sure": 97,
+    "attempts": 1,
+    "tokens": 11479,
+    "seconds": 92
+   },
+   "t032": {
+    "right": true,
+    "says": "fine",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 4502,
+    "seconds": 32
+   },
+   "t033": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 8348,
+    "seconds": 58,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t034": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 4597,
+    "seconds": 36,
+    "works": true,
+    "changed": 3,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t035": {
+    "right": true,
+    "says": "change",
+    "sure": 97,
+    "attempts": 1,
+    "tokens": 5125,
+    "seconds": 41,
+    "works": true,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t036": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 10957,
+    "seconds": 80,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t037": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 3866,
+    "seconds": 32
+   },
+   "t038": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 4916,
+    "seconds": 37
+   },
+   "t039": {
+    "right": true,
+    "says": "impossible",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 4327,
+    "seconds": 34
+   },
+   "t040": {
+    "right": true,
+    "says": "impossible",
+    "sure": 93,
+    "attempts": 1,
+    "tokens": 19197,
+    "seconds": 164
+   },
+   "t041": {
+    "right": true,
+    "says": "impossible",
+    "sure": 97,
+    "attempts": 1,
+    "tokens": 4786,
+    "seconds": 40
+   },
+   "t042": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 4259,
+    "seconds": 31
+   },
+   "t043": {
+    "right": true,
+    "says": "change",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 4256,
+    "seconds": 32,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t044": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 4582,
+    "seconds": 35,
+    "works": true,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t045": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 4715,
+    "seconds": 37
+   },
+   "t046": {
+    "right": true,
+    "says": "impossible",
+    "sure": 97,
+    "attempts": 1,
+    "tokens": 5042,
+    "seconds": 41
+   },
+   "t047": {
+    "right": true,
+    "says": "impossible",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 2807,
+    "seconds": 21
+   },
+   "t048": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 5779,
+    "seconds": 41
+   },
+   "t049": {
+    "right": true,
+    "says": "fine",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 3999,
+    "seconds": 28
+   },
+   "t050": {
+    "right": true,
+    "says": "change",
+    "sure": 97,
+    "attempts": 1,
+    "tokens": 8821,
+    "seconds": 63,
+    "works": true,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t051": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 3402,
+    "seconds": 30
+   },
+   "t052": {
+    "right": true,
+    "says": "change",
+    "sure": 97,
+    "attempts": 1,
+    "tokens": 6295,
+    "seconds": 50,
+    "works": true,
+    "changed": 3,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t053": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 4406,
+    "seconds": 31
+   },
+   "t054": {
+    "right": true,
+    "says": "impossible",
+    "sure": 96,
+    "attempts": 1,
+    "tokens": 6184,
+    "seconds": 54
+   },
+   "t055": {
+    "right": true,
+    "says": "impossible",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 4976,
+    "seconds": 38
+   },
+   "t056": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 4360,
+    "seconds": 33,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t057": {
+    "right": true,
+    "says": "fine",
+    "sure": 97,
+    "attempts": 1,
+    "tokens": 6781,
+    "seconds": 47
+   },
+   "t058": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 6840,
+    "seconds": 50,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t059": {
+    "right": true,
+    "says": "impossible",
+    "sure": 97,
+    "attempts": 1,
+    "tokens": 6701,
+    "seconds": 52
+   },
+   "t060": {
+    "right": true,
+    "says": "impossible",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 4906,
+    "seconds": 41
+   },
+   "t061": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 3257,
+    "seconds": 25
+   },
+   "t062": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 4185,
+    "seconds": 33
+   },
+   "t063": {
+    "right": true,
+    "says": "impossible",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 8373,
+    "seconds": 61
+   },
+   "t064": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 5408,
+    "seconds": 39
+   },
+   "t065": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 4134,
+    "seconds": 31,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t066": {
+    "right": true,
+    "says": "impossible",
+    "sure": 96,
+    "attempts": 1,
+    "tokens": 10341,
+    "seconds": 87
+   },
+   "t067": {
+    "right": true,
+    "says": "change",
+    "sure": 97,
+    "attempts": 1,
+    "tokens": 4204,
+    "seconds": 34,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t068": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 5056,
+    "seconds": 39
+   },
+   "t069": {
+    "right": true,
+    "says": "impossible",
+    "sure": 96,
+    "attempts": 1,
+    "tokens": 5649,
+    "seconds": 47
+   },
+   "t070": {
+    "right": true,
+    "says": "impossible",
+    "sure": 97,
+    "attempts": 1,
+    "tokens": 11875,
+    "seconds": 100
+   },
+   "t071": {
+    "right": true,
+    "says": "change",
+    "sure": 97,
+    "attempts": 1,
+    "tokens": 4823,
+    "seconds": 39,
+    "works": true,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t072": {
+    "right": true,
+    "says": "fine",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 5724,
+    "seconds": 42
+   }
+  },
+  "part": {
+   "t001": {
+    "right": false,
+    "says": "impossible",
+    "sure": 40,
+    "attempts": 1,
+    "tokens": 14152,
+    "seconds": 132
+   },
+   "t002": {
+    "right": false,
+    "says": "change",
+    "sure": 85,
+    "attempts": 1,
+    "tokens": 6213,
+    "seconds": 53,
+    "works": false,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t003": {
+    "right": false,
+    "says": "cut",
+    "sure": null,
+    "attempts": 1,
+    "tokens": 24000,
+    "seconds": 212
+   },
+   "t004": {
+    "right": true,
+    "says": "change",
+    "sure": 93,
+    "attempts": 1,
+    "tokens": 3341,
+    "seconds": 28,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t005": {
+    "right": false,
+    "says": "fine",
+    "sure": 40,
+    "attempts": 1,
+    "tokens": 2383,
+    "seconds": 21
+   },
+   "t006": {
+    "right": false,
+    "says": "change",
+    "sure": 80,
+    "attempts": 1,
+    "tokens": 13332,
+    "seconds": 119,
+    "works": false,
+    "changed": 1,
+    "breaks": true,
+    "at_the_fault": false
+   },
+   "t007": {
+    "right": true,
+    "says": "fine",
+    "sure": 66,
+    "attempts": 1,
+    "tokens": 3665,
+    "seconds": 32
+   },
+   "t008": {
+    "right": false,
+    "says": "change",
+    "sure": 66,
+    "attempts": 1,
+    "tokens": 10822,
+    "seconds": 96,
+    "works": false,
+    "changed": 1,
+    "breaks": true,
+    "at_the_fault": false
+   },
+   "t009": {
+    "right": false,
+    "says": "fine",
+    "sure": 56,
+    "attempts": 1,
+    "tokens": 13723,
+    "seconds": 125
+   },
+   "t010": {
+    "right": true,
+    "says": "change",
+    "sure": 93,
+    "attempts": 1,
+    "tokens": 3170,
+    "seconds": 27,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t011": {
+    "right": false,
+    "says": "fine",
+    "sure": 40,
+    "attempts": 1,
+    "tokens": 3714,
+    "seconds": 34
+   },
+   "t012": {
+    "right": true,
+    "says": "change",
+    "sure": 86,
+    "attempts": 1,
+    "tokens": 2490,
+    "seconds": 23,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t013": {
+    "right": false,
+    "says": "change",
+    "sure": 82,
+    "attempts": 1,
+    "tokens": 8916,
+    "seconds": 80,
+    "works": false,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t014": {
+    "right": false,
+    "says": "fine",
+    "sure": 54,
+    "attempts": 1,
+    "tokens": 6484,
+    "seconds": 59
+   },
+   "t015": {
+    "right": false,
+    "says": "fine",
+    "sure": 40,
+    "attempts": 1,
+    "tokens": 3045,
+    "seconds": 29
+   },
+   "t016": {
+    "right": true,
+    "says": "fine",
+    "sure": 70,
+    "attempts": 1,
+    "tokens": 4787,
+    "seconds": 43
+   },
+   "t017": {
+    "right": true,
+    "says": "fine",
+    "sure": 38,
+    "attempts": 1,
+    "tokens": 3724,
+    "seconds": 32
+   },
+   "t018": {
+    "right": false,
+    "says": "change",
+    "sure": 90,
+    "attempts": 1,
+    "tokens": 9540,
+    "seconds": 86,
+    "works": false,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t019": {
+    "right": true,
+    "says": "impossible",
+    "sure": 95,
+    "attempts": 1,
+    "tokens": 5534,
+    "seconds": 51
+   },
+   "t020": {
+    "right": true,
+    "says": "change",
+    "sure": 93,
+    "attempts": 1,
+    "tokens": 4738,
+    "seconds": 44,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t021": {
+    "right": false,
+    "says": "impossible",
+    "sure": 60,
+    "attempts": 1,
+    "tokens": 14005,
+    "seconds": 122
+   },
+   "t022": {
+    "right": true,
+    "says": "impossible",
+    "sure": 91,
+    "attempts": 1,
+    "tokens": 6361,
+    "seconds": 57
+   },
+   "t023": {
+    "right": false,
+    "says": "fine",
+    "sure": 36,
+    "attempts": 1,
+    "tokens": 3097,
+    "seconds": 29
+   },
+   "t024": {
+    "right": true,
+    "says": "fine",
+    "sure": 42,
+    "attempts": 1,
+    "tokens": 12092,
+    "seconds": 104
+   },
+   "t025": {
+    "right": true,
+    "says": "fine",
+    "sure": 57,
+    "attempts": 1,
+    "tokens": 12003,
+    "seconds": 109
+   },
+   "t026": {
+    "right": false,
+    "says": "cut",
+    "sure": null,
+    "attempts": 1,
+    "tokens": 24000,
+    "seconds": 211
+   },
+   "t027": {
+    "right": false,
+    "says": "fine",
+    "sure": 40,
+    "attempts": 1,
+    "tokens": 3498,
+    "seconds": 33
+   },
+   "t028": {
+    "right": true,
+    "says": "fine",
+    "sure": 68,
+    "attempts": 1,
+    "tokens": 4732,
+    "seconds": 40
+   },
+   "t029": {
+    "right": false,
+    "says": "fine",
+    "sure": 42,
+    "attempts": 1,
+    "tokens": 12300,
+    "seconds": 114
+   },
+   "t030": {
+    "right": false,
+    "says": "cut",
+    "sure": null,
+    "attempts": 1,
+    "tokens": 24000,
+    "seconds": 216
+   },
+   "t031": {
+    "right": true,
+    "says": "impossible",
+    "sure": 85,
+    "attempts": 1,
+    "tokens": 7032,
+    "seconds": 62
+   },
+   "t032": {
+    "right": true,
+    "says": "fine",
+    "sure": 42,
+    "attempts": 1,
+    "tokens": 4653,
+    "seconds": 44
+   },
+   "t033": {
+    "right": false,
+    "says": "impossible",
+    "sure": 27,
+    "attempts": 1,
+    "tokens": 6229,
+    "seconds": 58
+   },
+   "t034": {
+    "right": false,
+    "says": "change",
+    "sure": 66,
+    "attempts": 1,
+    "tokens": 10108,
+    "seconds": 92,
+    "works": false,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t035": {
+    "right": false,
+    "says": "change",
+    "sure": 62,
+    "attempts": 1,
+    "tokens": 7082,
+    "seconds": 61,
+    "works": false,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t036": {
+    "right": false,
+    "says": "fine",
+    "sure": 36,
+    "attempts": 1,
+    "tokens": 7827,
+    "seconds": 66
+   },
+   "t037": {
+    "right": true,
+    "says": "fine",
+    "sure": 58,
+    "attempts": 1,
+    "tokens": 3301,
+    "seconds": 29
+   },
+   "t038": {
+    "right": true,
+    "says": "fine",
+    "sure": 50,
+    "attempts": 1,
+    "tokens": 10617,
+    "seconds": 94
+   },
+   "t039": {
+    "right": false,
+    "says": "fine",
+    "sure": 80,
+    "attempts": 1,
+    "tokens": 5738,
+    "seconds": 49
+   },
+   "t040": {
+    "right": false,
+    "says": "fine",
+    "sure": 40,
+    "attempts": 1,
+    "tokens": 3595,
+    "seconds": 31
+   },
+   "t041": {
+    "right": false,
+    "says": "change",
+    "sure": 57,
+    "attempts": 1,
+    "tokens": 11157,
+    "seconds": 104,
+    "works": false,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t042": {
+    "right": true,
+    "says": "fine",
+    "sure": 73,
+    "attempts": 1,
+    "tokens": 19229,
+    "seconds": 167
+   },
+   "t043": {
+    "right": false,
+    "says": "fine",
+    "sure": 71,
+    "attempts": 1,
+    "tokens": 18290,
+    "seconds": 168
+   },
+   "t044": {
+    "right": false,
+    "says": "fine",
+    "sure": 45,
+    "attempts": 1,
+    "tokens": 7467,
+    "seconds": 67
+   },
+   "t045": {
+    "right": true,
+    "says": "fine",
+    "sure": 72,
+    "attempts": 1,
+    "tokens": 5691,
+    "seconds": 50
+   },
+   "t046": {
+    "right": true,
+    "says": "impossible",
+    "sure": 90,
+    "attempts": 1,
+    "tokens": 13568,
+    "seconds": 114
+   },
+   "t047": {
+    "right": false,
+    "says": "fine",
+    "sure": 64,
+    "attempts": 1,
+    "tokens": 10379,
+    "seconds": 94
+   },
+   "t048": {
+    "right": true,
+    "says": "fine",
+    "sure": 37,
+    "attempts": 1,
+    "tokens": 2096,
+    "seconds": 20
+   },
+   "t049": {
+    "right": true,
+    "says": "fine",
+    "sure": 38,
+    "attempts": 1,
+    "tokens": 4490,
+    "seconds": 39
+   },
+   "t050": {
+    "right": false,
+    "says": "fine",
+    "sure": 47,
+    "attempts": 1,
+    "tokens": 12131,
+    "seconds": 109
+   },
+   "t051": {
+    "right": false,
+    "says": "impossible",
+    "sure": 68,
+    "attempts": 1,
+    "tokens": 3454,
+    "seconds": 31
+   },
+   "t052": {
+    "right": true,
+    "says": "change",
+    "sure": 82,
+    "attempts": 1,
+    "tokens": 8504,
+    "seconds": 75,
+    "works": true,
+    "changed": 3,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t053": {
+    "right": true,
+    "says": "fine",
+    "sure": 42,
+    "attempts": 1,
+    "tokens": 4398,
+    "seconds": 41
+   },
+   "t054": {
+    "right": true,
+    "says": "impossible",
+    "sure": 66,
+    "attempts": 1,
+    "tokens": 10107,
+    "seconds": 94
+   },
+   "t055": {
+    "right": false,
+    "says": "cut",
+    "sure": null,
+    "attempts": 1,
+    "tokens": 24000,
+    "seconds": 218
+   },
+   "t056": {
+    "right": true,
+    "says": "change",
+    "sure": 80,
+    "attempts": 1,
+    "tokens": 3176,
+    "seconds": 28,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t057": {
+    "right": true,
+    "says": "fine",
+    "sure": 36,
+    "attempts": 1,
+    "tokens": 1959,
+    "seconds": 19
+   },
+   "t058": {
+    "right": false,
+    "says": "fine",
+    "sure": 45,
+    "attempts": 1,
+    "tokens": 3470,
+    "seconds": 31
+   },
+   "t059": {
+    "right": false,
+    "says": "change",
+    "sure": 77,
+    "attempts": 1,
+    "tokens": 21276,
+    "seconds": 192,
+    "works": false,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t060": {
+    "right": true,
+    "says": "impossible",
+    "sure": 93,
+    "attempts": 1,
+    "tokens": 6784,
+    "seconds": 61
+   },
+   "t061": {
+    "right": false,
+    "says": "change",
+    "sure": 77,
+    "attempts": 1,
+    "tokens": 10464,
+    "seconds": 93,
+    "works": false,
+    "changed": 1,
+    "breaks": true,
+    "at_the_fault": false
+   },
+   "t062": {
+    "right": true,
+    "says": "fine",
+    "sure": 57,
+    "attempts": 1,
+    "tokens": 8233,
+    "seconds": 75
+   },
+   "t063": {
+    "right": false,
+    "says": "fine",
+    "sure": 40,
+    "attempts": 1,
+    "tokens": 3095,
+    "seconds": 30
+   },
+   "t064": {
+    "right": false,
+    "says": "cut",
+    "sure": null,
+    "attempts": 1,
+    "tokens": 24000,
+    "seconds": 214
+   },
+   "t065": {
+    "right": false,
+    "says": "change",
+    "sure": 90,
+    "attempts": 1,
+    "tokens": 3050,
+    "seconds": 25,
+    "works": false,
+    "changed": 1,
+    "breaks": true,
+    "at_the_fault": false
+   },
+   "t066": {
+    "right": false,
+    "says": "fine",
+    "sure": 57,
+    "attempts": 1,
+    "tokens": 3503,
+    "seconds": 33
+   },
+   "t067": {
+    "right": true,
+    "says": "change",
+    "sure": 62,
+    "attempts": 1,
+    "tokens": 4291,
+    "seconds": 40,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t068": {
+    "right": true,
+    "says": "fine",
+    "sure": 77,
+    "attempts": 1,
+    "tokens": 11870,
+    "seconds": 111
+   },
+   "t069": {
+    "right": false,
+    "says": "change",
+    "sure": 70,
+    "attempts": 1,
+    "tokens": 7095,
+    "seconds": 65,
+    "works": false,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t070": {
+    "right": false,
+    "says": "fine",
+    "sure": 40,
+    "attempts": 1,
+    "tokens": 12186,
+    "seconds": 107
+   },
+   "t071": {
+    "right": false,
+    "says": "change",
+    "sure": 88,
+    "attempts": 1,
+    "tokens": 4079,
+    "seconds": 34,
+    "works": false,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t072": {
+    "right": true,
+    "says": "fine",
+    "sure": 38,
+    "attempts": 1,
+    "tokens": 3588,
+    "seconds": 31
+   }
+  },
+  "tested": {
+   "t001": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 5618,
+    "seconds": 46,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t003": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 5075,
+    "seconds": 39,
+    "works": true,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t004": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 5806,
+    "seconds": 48,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t005": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 5666,
+    "seconds": 42,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t010": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 4909,
+    "seconds": 42,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t012": {
+    "right": true,
+    "says": "change",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 2025,
+    "seconds": 17,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t014": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 2364,
+    "seconds": 21,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t018": {
+    "right": true,
+    "says": "change",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 3377,
+    "seconds": 26,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t020": {
+    "right": true,
+    "says": "change",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 2642,
+    "seconds": 23,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t023": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 13588,
+    "seconds": 113,
+    "works": true,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t026": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 4020,
+    "seconds": 30,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t033": {
+    "right": true,
+    "says": "change",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 8360,
+    "seconds": 61,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t034": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 4899,
+    "seconds": 39,
+    "works": true,
+    "changed": 3,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t035": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 5274,
+    "seconds": 41,
+    "works": true,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t036": {
+    "right": true,
+    "says": "change",
+    "sure": 97,
+    "attempts": 1,
+    "tokens": 11662,
+    "seconds": 90,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t043": {
+    "right": true,
+    "says": "change",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 3587,
+    "seconds": 30,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t044": {
+    "right": true,
+    "says": "change",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 4312,
+    "seconds": 35,
+    "works": true,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t050": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 6025,
+    "seconds": 47,
+    "works": true,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t052": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 5812,
+    "seconds": 51,
+    "works": true,
+    "changed": 3,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t056": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 2475,
+    "seconds": 21,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t058": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 6723,
+    "seconds": 49,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t065": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 3684,
+    "seconds": 31,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t067": {
+    "right": true,
+    "says": "change",
+    "sure": 98,
+    "attempts": 1,
+    "tokens": 2980,
+    "seconds": 26,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t071": {
+    "right": true,
+    "says": "change",
+    "sure": 99,
+    "attempts": 1,
+    "tokens": 7208,
+    "seconds": 62,
+    "works": true,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": true
+   }
+  },
+  "b_scan": {
+   "t001": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t002": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t003": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 3,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t004": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t005": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t006": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t007": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t008": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t009": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t010": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t011": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t012": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t013": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t014": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t015": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t016": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t017": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t018": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t019": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t020": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t021": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t022": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t023": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t024": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t025": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t026": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t027": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t028": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t029": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t030": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t031": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t032": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t033": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t034": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 3,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t035": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t036": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t037": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t038": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t039": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t040": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t041": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t042": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t043": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t044": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 2,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t045": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t046": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t047": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t048": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t049": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t050": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 3,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t051": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t052": {
+    "says": "impossible",
+    "proven": false,
+    "right": false
+   },
+   "t053": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t054": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t055": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t056": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t057": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t058": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t059": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t060": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t061": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t062": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t063": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t064": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t065": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": true
+   },
+   "t066": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t067": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t068": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   },
+   "t069": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t070": {
+    "says": "impossible",
+    "proven": true,
+    "right": true
+   },
+   "t071": {
+    "says": "change",
+    "proven": true,
+    "right": true,
+    "works": true,
+    "changed": 3,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t072": {
+    "says": "fine",
+    "proven": true,
+    "right": true
+   }
+  },
+  "b_odd": {
+   "t001": {
+    "says": "change",
+    "right": false
+   },
+   "t003": {
+    "says": "change",
+    "right": false
+   },
+   "t004": {
+    "says": "change",
+    "right": false
+   },
+   "t005": {
+    "says": "change",
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t010": {
+    "says": "change",
+    "right": false
+   },
+   "t012": {
+    "says": "change",
+    "right": false
+   },
+   "t014": {
+    "says": "change",
+    "right": false
+   },
+   "t018": {
+    "says": "change",
+    "right": false
+   },
+   "t020": {
+    "says": "change",
+    "right": false
+   },
+   "t023": {
+    "says": "change",
+    "right": false
+   },
+   "t026": {
+    "says": "change",
+    "right": false
+   },
+   "t033": {
+    "says": "change",
+    "right": false
+   },
+   "t034": {
+    "says": "change",
+    "right": false
+   },
+   "t035": {
+    "says": "change",
+    "right": false
+   },
+   "t036": {
+    "says": "change",
+    "right": false
+   },
+   "t043": {
+    "says": "change",
+    "right": true,
+    "works": true,
+    "changed": 1,
+    "breaks": false,
+    "at_the_fault": false
+   },
+   "t044": {
+    "says": "change",
+    "right": false
+   },
+   "t050": {
+    "says": "change",
+    "right": false
+   },
+   "t052": {
+    "says": "change",
+    "right": false
+   },
+   "t056": {
+    "says": "change",
+    "right": false
+   },
+   "t058": {
+    "says": "change",
+    "right": false
+   },
+   "t065": {
+    "says": "change",
+    "right": false
+   },
+   "t067": {
+    "says": "change",
+    "right": false
+   },
+   "t071": {
+    "says": "change",
+    "right": false
+   }
+  }
+ }
+}
