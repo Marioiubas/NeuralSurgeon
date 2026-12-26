@@ -1,6 +1,6 @@
 # WSP-3: can a language model find a hidden fault, and leave alone what it should not touch?
 
-Date: 2026-12-26. **Registered before any task, study code or model output exists.** The owner said yes to planning and registering it. **Building and running it needs a separate yes.**
+Date: 2026-12-26. **Registered before any task, study code or model output exists.** The owner said yes to planning and registering it. The owner said yes to building and running it as registered on the same day. What was made precise after the trial stands in the [amendment](#amendment-of-2026-12-26) at the end.
 
 **The question:** a small network should compute two given functions. Perhaps it does, perhaps a few numbers are wrong. Given only the weights, can a model tell which, repair what can be repaired, and say so when
 nothing is wrong or when no allowed repair exists?
@@ -121,3 +121,27 @@ So both possible and impossible tasks are easy to make. Not checked yet: the fau
 
 - **The model.** *Proposed: `claude-opus-5-6` with effort high, as in WSP-1 and WSP-2.*
 - **The author of the tasks** would again be of the same model family. *Proposed: go on, and say so.*
+
+## Amendment of 2026-12-26
+
+Written after the trial on practice networks and **before the hidden tasks exist**. The two open points are decided as proposed: `claude-opus-5-6` with effort high, and a separate session of the same model family as author. **No criterion, arm, limit or prompt changes.**
+
+**The trial** (12 conversations, all used; practice tasks made by this repository's own generator):
+
+| Arm | Result |
+|---|---|
+| M-read | 8 of 8 right: 3 repairable, 2 healthy, 3 impossible, with 2,800 to 5,600 tokens each |
+| M-part | 1 of 2 right: a healthy network called healthy (confidence 56), a repairable one repaired wrongly (66) |
+| M-tested | 2 of 2 right |
+
+So the expectation "D4 not met" may be too low. **It stays as written.** The practice networks are tidy, with many round numbers and zeros, and may be easier than the hidden ones. If M-read is right nearly everywhere, D5 cannot be met, because nothing is left to improve.
+
+**Made precise, without changing a criterion:**
+
+- *A change* counts as the answer "change" also if the executor refuses it, or if it changes nothing. For D3 it counts in both cases. Two answers at once, or a change with empty lists, are unreadable.
+- *M-tested* is told that something is wrong, so "nothing is wrong" is not offered to it.
+- *B-scan* works with whole numbers and fractions: for one place, the right values form spans, computed exactly for all real numbers. For three numbers the search tries all pairs and all threes within a row, then others by chance, 30 seconds a task. On two practice studies it was
+  right on 71 and 70 of 72, and on everything that has to be proven.
+- *B-odd:* distance from the median of the tensor, divided by the median distance; the best value comes from the complete scan of that place.
+- *Random changes:* places in the allowed layer, new numbers drawn from the numbers of the same tensor.
+- *The author's evaluator* offers functions with fixed names, among them a complete scan. The two scans are compared place by place.

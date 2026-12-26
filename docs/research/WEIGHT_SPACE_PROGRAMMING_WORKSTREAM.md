@@ -14,7 +14,7 @@ without gradient descent on the target? **The aim is a trustworthy answer, not a
 | Executor | strict check, copy-on-write, replay, exact way back | implemented and tested, not independently reviewed ([code](../../experiments/weight_space)) |
 | WSP-1 | can a model *read* a small network it has never seen? | **done, 4 of 4 criteria met** with one Claude model: 40 of 48 networks read right, the other 8 ran out of tokens, none wrong. It calculates, and it fails where the calculation gets long ([results](wsp/WSP1_RESULTS.md), [registration](wsp/WSP1_REGISTRATION.md)) |
 | WSP-2 | can a model *write* a change into an existing network, because it has read it? | **done, 4 of 5 criteria met** with one Claude model: 29 of 36 changes completely right, 7 out of tokens, none wrong; **not reliable enough** (V2), and an ordinary search gets 34 of 36 ([results](wsp/WSP2_RESULTS.md), [registration](wsp/WSP2_REGISTRATION.md)) |
-| WSP-3 | finding and repairing hidden faults, refusing the impossible | **registered, not built and not run** ([registration](wsp/WSP3_REGISTRATION.md)); building and running needs the owner's yes |
+| WSP-3 | finding and repairing hidden faults, refusing the impossible | **registered, harness built and tried, hidden tasks in work, not run** ([registration](wsp/WSP3_REGISTRATION.md)) |
 | WSP-4 and later | pretrained models, many edits, transfer, business tasks, several machines | proposed |
 | Learned compilers | training of a compiler | on hold: needs the owner's explicit permission to train |
 
