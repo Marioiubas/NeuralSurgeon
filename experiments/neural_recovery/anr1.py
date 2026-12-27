@@ -1,6 +1,7 @@
 """ANR-1: five faults, ten responses, one tiny network (ANR1_REGISTRATION.md).
 
     python anr1.py practice OUT               # seeds 200-204, writes OUT/config.json
+    python anr1.py recorder OUT               # V2 on seeds 200-202, writes OUT/recorder.json
     python anr1.py run OUT SEED [SEED ...]    # writes OUT/raw/SEED.jsonl.gz, 41 runs each
 
 One run = one line: its losses on the validation examples as [steps executed, step of the
@@ -205,6 +206,11 @@ def runs_of(cfg: dict, seed: int):
                 yield {"situations": [k], **one(cfg, seed, fault, SITUATIONS[k][1], r)}
 
 
+def average(five: list) -> float:
+    a, b, c, d, e = five
+    return (a + b + c + d + e) / 5  # not sum(): it rounds differently since Python 3.12
+
+
 def lost(run: dict, clean: dict) -> int | None:
     """Section 4. None = not recovered."""
 
@@ -212,11 +218,11 @@ def lost(run: dict, clean: dict) -> int | None:
         after = [x for x in losses if x[0] > RESPOND]
         for i in range(4, len(after)):
             five = [x[2] for x in after[i - 4 : i + 1]]
-            if None not in five and sum(five) / 5 <= target:
+            if None not in five and average(five) <= target:
                 return after[i][0]
         return None
 
-    target = sum(x[2] for x in clean["losses"][-5:]) / 5
+    target = average([x[2] for x in clean["losses"][-5:]])
     n = needed(run["losses"], target)
     return None if n is None else n - needed(clean["losses"], target)
 
@@ -260,10 +266,24 @@ def _practice(out: Path, pool: ProcessPoolExecutor) -> None:
     (out / "config.json").write_text(json.dumps(cfg, indent=1) + "\n")
 
 
+def recorder(out: Path) -> None:
+    cfg = json.loads((out / "config.json").read_text())
+    jobs = [(cfg, s, f, NEAR, "nothing", r) for s in PRACTICE[:3] for f in (None, "spike") for r in (True, False)]
+    with ProcessPoolExecutor(4) as pool:
+        runs = [f.result() for f in [pool.submit(one, *j) for j in jobs]]
+    same = [
+        a["losses"] == b["losses"] and a["digests"] == b["digests"] for a, b in zip(runs[::2], runs[1::2], strict=True)
+    ]
+    (out / "recorder.json").write_text(json.dumps({"seeds": PRACTICE[:3], "same": same}) + "\n")
+    print("V2:", same)
+
+
 def main() -> None:
     what, out = sys.argv[1], Path(sys.argv[2])
     if what == "practice":
         return practice(out)
+    if what == "recorder":
+        return recorder(out)
     cfg = json.loads((out / "config.json").read_text())
     (out / "raw").mkdir(exist_ok=True)
     for seed in map(int, sys.argv[3:]):

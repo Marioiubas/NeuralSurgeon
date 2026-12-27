@@ -1,6 +1,12 @@
-import sys, math, statistics as st, torch, torch.nn.functional as F, itertools
-from torch import nn
+"""ANR-1, amendment 1: other learning tasks, tried on undisturbed runs only."""
+
+import math
+import statistics as st
 from concurrent.futures import ProcessPoolExecutor
+
+import torch
+import torch.nn.functional as F
+from torch import nn
 
 
 def go(a):
@@ -41,7 +47,10 @@ def go(a):
         return sum(v for s, v in L if k - 100 < s <= k) / 5
 
     tg = sm(A, 2000)
-    f = lambda L: next((k for k, _ in L if k >= 1080 and sm(L, k) <= tg), 4000)
+
+    def f(L):
+        return next((k for k, _ in L if k >= 1080 and sm(L, k) <= tg), 4000)
+
     return a, sm(A, 1000) / tg, sm(A, 1500) / tg, tg, f(C) - f(A)
 
 
@@ -58,7 +67,9 @@ if __name__ == "__main__":
         r = R[i : i + 4]
         print(
             r[0][0][:-1],
-            "1000/2000 %.2f 1500/2000 %.2f end %.3f noise" % tuple(st.median(x[j] for x in r) for j in (1, 2, 3)),
+            "1000/2000 {:.2f} 1500/2000 {:.2f} end {:.3f} noise".format(
+                *(st.median(x[j] for x in r) for j in (1, 2, 3))
+            ),
             [x[4] for x in r],
             flush=True,
         )
