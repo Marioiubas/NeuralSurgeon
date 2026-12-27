@@ -16,6 +16,8 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 ### Fixed
 - `ns.tune.memcheck`: the pre-load memory check now reads parameter counts from the local Hugging Face cache when the Hub is unreachable (offline runs previously skipped the check and recorded `checked: false`).
 - `personalize.codeproof.check_decision`: an intact BLOCK decision record (CodeProof exit code 1) now verifies; only exit code 2 means the record does not verify.
+- `personalize.Registry.add_artifact`: a copy gets its final name only when it is complete, so a process killed while copying no longer makes the same file impossible to add; a stored copy that does not match its digest is replaced.
+- `personalize.Deployments.rollback` undoes the promotions one at a time. It failed when the candidate to return to had itself been reached by a rollback, and on the third rollback in a row. With nothing deployed it raises `LookupError` instead of adding an empty row to the log.
 
 ### Added
 - Personalization Campaign III (experimental research, not a product feature): pre-registered protocol and results for activation patching, activation steering, weight editing (ROME, MEMIT, gated memory) and a fair comparison against prompting, retrieval and LoRA on Qwen2.5-0.5B, with a Qwen2.5-1.5B replication. See `docs/research/CAMPAIGN_III_RESULTS.md`; raw results in `benchmarks/open_models/personalization/2026-12-17-campaign3/`.

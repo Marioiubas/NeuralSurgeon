@@ -83,6 +83,8 @@ together.
 
 **Rollback**
 
+- Rollback undoes the promotion in force. Repeated rollbacks go back one promotion at a
+  time, until nothing is deployed; one more is refused.
 - Rollback re-verifies the previous candidate and compares it with the recorded digest.
   It is a local operation and does not replace IntelligenceOS rollback.
 

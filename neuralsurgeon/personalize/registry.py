@@ -7,6 +7,7 @@ import json
 import os
 import shutil
 import time
+import uuid
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,11 @@ def sha256_file(path: str | Path) -> str:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return "sha256:" + h.hexdigest()
+
+
+def _tmp(path: Path) -> Path:
+    """A temporary name next to ``path``, for this write alone: other processes may be writing too."""
+    return path.with_name(f"{path.name}.{os.getpid()}-{uuid.uuid4().hex[:8]}.tmp")
 
 
 def canonical(obj: Any) -> bytes:
@@ -112,7 +118,7 @@ class Registry:
             if path.read_bytes() != data:
                 raise FileExistsError(f"{path} exists with different content: records are immutable")
             return
-        tmp = path.with_suffix(".tmp")
+        tmp = _tmp(path)
         tmp.write_bytes(data)
         os.replace(tmp, path)
 
@@ -124,12 +130,22 @@ class Registry:
         return BaseIdentity(**strict_load((self.root / "bases" / f"{base_id}.json").read_text()))
 
     def add_artifact(self, path: str | Path) -> str:
+        """Copy a file into the registry and return its digest.
+
+        The copy gets its final name only when it is complete and matches the digest. A stored
+        copy that does not match (altered, or cut off by an older version) is replaced."""
         d = sha256_file(path)
         dest = self.root / "artifacts" / d.replace(":", "_")
-        if not dest.exists():
-            shutil.copyfile(path, dest)
-        if sha256_file(dest) != d:
-            raise OSError(f"artifact copy of {path} does not match its digest")
+        if dest.exists() and sha256_file(dest) == d:
+            return d
+        tmp = _tmp(dest)
+        try:
+            shutil.copyfile(path, tmp)
+            if sha256_file(tmp) != d:
+                raise OSError(f"artifact copy of {path} does not match its digest")
+            os.replace(tmp, dest)
+        finally:
+            tmp.unlink(missing_ok=True)
         return d
 
     def artifact_path(self, digest: str) -> Path:
@@ -219,6 +235,20 @@ class Deployments:
         h = self.history(alias)
         return h[-1]["candidate"] if h else None
 
+    def _stack(self, alias: str) -> list[dict]:
+        """The promotions of ``alias`` still in force, the current one last: a promotion adds
+        one, a rollback takes the last one off."""
+        stack: list[dict] = []
+        for r in self.history(alias):
+            if r["action"] != "rollback":
+                stack.append(r)
+                continue
+            if stack:
+                stack.pop()
+            if r["candidate"] != (stack[-1]["candidate"] if stack else None):
+                raise ValueError(f"{self.log}: a rollback of {alias} does not follow from the promotions before it")
+        return stack
+
     def _append(self, row: dict) -> None:
         with self.log.open("a") as f:
             f.write(canonical(row).decode() + "\n")
@@ -252,25 +282,29 @@ class Deployments:
         return row
 
     def rollback(self, alias: str, approver: str, reason: str) -> dict:
-        """Return ``alias`` to the candidate before the current one, after checking its records still verify.
+        """Undo the promotion in force: ``alias`` returns to the candidate that was deployed before
+        it, after checking that its records still verify. Repeated rollbacks go back one promotion
+        at a time; after the first one is undone nothing is deployed (``current`` is None), and a
+        further rollback raises ``LookupError``.
 
         Local bookkeeping only: in Noetform, IntelligenceOS owns rollback decisions and their
         authorisation; this records one it made."""
-        h = list(self.history(alias))
-        if not h:
-            raise LookupError(f"{alias} has no deployment")
-        prev = h[-1]["previous"]
-        if prev is not None:
-            ident = self.reg.get_candidate(prev)  # complete, canonical, artifacts verify
-            recorded = next(r.get("candidate_digest") for r in reversed(h) if r["candidate"] == prev)
-            if ident.digest != recorded:
+        stack = self._stack(alias)
+        if not stack:
+            raise LookupError(f"{alias} has no deployment to roll back")
+        undone = stack.pop()
+        back = stack[-1] if stack else None
+        if back is not None:
+            ident = self.reg.get_candidate(back["candidate"])  # complete, canonical, artifacts verify
+            if ident.digest != back.get("candidate_digest"):
                 raise OSError("previous candidate's identity changed since it was deployed")
         row = {
             "alias": alias,
-            "candidate": prev,
+            "candidate": back["candidate"] if back else None,
+            "candidate_digest": back["candidate_digest"] if back else None,
             "action": "rollback",
-            "from": h[-1]["candidate"],
-            "previous": h[-2]["previous"] if len(h) > 1 else None,
+            "from": undone["candidate"],
+            "previous": stack[-2]["candidate"] if len(stack) > 1 else None,
             "approver": approver,
             "reason": reason,
             "at": time.time(),
