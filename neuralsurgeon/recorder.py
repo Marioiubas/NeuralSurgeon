@@ -10,6 +10,7 @@ import re
 import sys
 import threading
 import time
+import types
 import weakref
 from collections.abc import Iterable, Iterator
 from datetime import datetime
@@ -214,6 +215,22 @@ PROFILES: dict[str, dict[str, Any]] = {
         memory_every=10,
     ),
 }
+
+
+def _loadable_state(obj: Any) -> dict:
+    """``obj.state_dict()`` in a form that ``torch.load(weights_only=True)`` can read.
+
+    In torch 2.1 the state of ``OneCycleLR`` holds its annealing function. A function is not
+    state: the scheduler that the state is loaded into has its own, so it is left out."""
+
+    def clean(state: dict) -> dict:
+        out = {k: v for k, v in state.items() if not isinstance(v, (types.FunctionType, types.MethodType))}
+        if isinstance(out.get("_schedulers"), list):  # SequentialLR, ChainedScheduler
+            out["_schedulers"] = [clean(s) if isinstance(s, dict) else s for s in out["_schedulers"]]
+        return out
+
+    is_scheduler = hasattr(obj, "optimizer") and (hasattr(obj, "base_lrs") or hasattr(obj, "_schedulers"))
+    return clean(obj.state_dict()) if is_scheduler else obj.state_dict()
 
 
 class Session:
@@ -1310,7 +1327,7 @@ class Session:
                 atomic_save(
                     {
                         "step": step,
-                        "state": {k: o.state_dict() for k, o in self.extra_state.items()},
+                        "state": {k: _loadable_state(o) for k, o in self.extra_state.items()},
                         # what the schedulers wrote into the optimizers (lr, momentum, ...) after the snapshot
                         "param_groups": [
                             [{k: v for k, v in g.items() if k != "params"} for g in o.param_groups]

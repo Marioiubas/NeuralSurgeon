@@ -97,6 +97,35 @@ def test_the_rate_is_right_without_passing_the_scheduler(tmp_path):
     assert o.param_groups[0]["lr"] == want
 
 
+def sequence(o):
+    lrs = torch.optim.lr_scheduler
+    return lrs.SequentialLR(o, [lrs.OneCycleLR(o, 1e-3, total_steps=60), lrs.ConstantLR(o, 0.5)], [20])
+
+
+class HoldsAFunction(torch.optim.lr_scheduler.StepLR):
+    """As OneCycleLR in torch 2.1: the state includes a function."""
+
+    def __init__(self, o):
+        self.anneal_func = self.anneal
+        super().__init__(o, 7, 0.5)
+
+    @staticmethod
+    def anneal(x):
+        return x
+
+    def state_dict(self):
+        return {**super().state_dict(), "anneal_func": self.anneal_func}
+
+
+@pytest.mark.parametrize("make", [sequence, HoldsAFunction])
+def test_a_scheduler_that_keeps_functions_in_its_state_loads_without_trust(tmp_path, monkeypatch, make):
+    monkeypatch.setitem(SCHEDULERS, "it", make)
+    rp = replay(record(tmp_path, "it"), "it")
+    assert [rp.verify(a, b).status for a, b in ((6, 12), (16, 29))] == ["exact"] * 2
+    if make is HoldsAFunction:
+        assert rp.state["s"].anneal_func(3) == 3  # its own function is still there
+
+
 # ------------------------------------------------------------------ T2
 
 
