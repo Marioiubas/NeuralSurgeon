@@ -449,7 +449,8 @@ _STAT = {
 
 TOOLS: dict[str, dict] = {
     "list_runs": {
-        "description": "List recorded training runs (and their replays) with status, steps and finding counts.",
+        "description": "List recorded training runs (and their replays) with status, steps and finding counts. "
+        "analyzed=false: no findings were saved, so zero counts do not mean healthy; get_findings runs the detectors.",
         "schema": {"type": "object", "properties": {}},
     },
     "run_overview": {

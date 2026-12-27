@@ -12,6 +12,7 @@ from pathlib import Path
 
 from .analysis import SEVERITY_RANK, analyze, format_findings
 from .store import UntrustedFileError, list_runs
+from .surgery import live
 
 
 def _no_runs_hint(path) -> str:
@@ -47,6 +48,8 @@ def _cmd_open(a):
 
 def _cmd_analyze(a):
     findings = analyze(a.run)
+    if live(a.run) is not None:
+        print(f"{a.run} is still running: these findings cover its steps so far and are not saved", file=sys.stderr)
     if a.json:
         print(json.dumps(findings, indent=1))
     else:
@@ -124,7 +127,7 @@ def _cmd_ls(a):
         known = (p / "findings.json").exists()
         f = json.loads((p / "findings.json").read_text()) if known else []
         n = {s: sum(x["severity"] == s for x in f) for s in ("error", "warning")}
-        note = "" if known else "  (not analyzed)"
+        note = "" if known else "  (running)" if live(p) is not None else "  (not analyzed)"
         print(f"{p}  steps={meta.get('steps')}  errors={n['error']}  warnings={n['warning']}{note}")
 
 
@@ -285,7 +288,7 @@ def _cmd_mcp(a):
 
 
 def _cmd_surgery(a):
-    from .surgery import OPS, SurgeryError, live, parse_args, send
+    from .surgery import OPS, SurgeryError, parse_args, send
 
     info = live(a.run)
     if a.op is None:

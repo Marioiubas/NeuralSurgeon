@@ -7,6 +7,8 @@ export interface RunSummary {
   created: string | null;
   status: string | null;
   counts: Record<Severity, number>;
+  /** false: no findings were saved, so zero counts mean nothing */
+  analyzed: boolean;
   parent: string | null;
 }
 
