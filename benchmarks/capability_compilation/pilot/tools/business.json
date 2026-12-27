@@ -1,0 +1,1486 @@
+{
+ "name": "Latch Lane Tool Hire",
+ "rules": "Rules for the counter\n\n1. Every calendar day counts, Sundays too. First and last day of a hire both count: Friday to Sunday is three days. 'Days before' and 'days after' are the difference between two dates, whatever the hour.\n2. No hire starts on a Monday and none ends on a Sunday, even after an extension.\n3. Longest hire, extensions included: hand tools 10 days, motor machines 4, heavy machines 2. Trade customers may keep motor machines 6 days. Exactly the limit is allowed.\n4. book: Hand tools and motor machines can start on the day of the message if it arrives before 11:00; 11:00 sharp is too late. Heavy machines are booked at least 3 days before the first day. Nothing is booked more than 30 days before it, or for a past day.\n5. Motor and heavy machines are booked only by people with a safety card. Helpers need none for motor machines, but do for heavy ones.\n6. Whoever owes us more than 20 euros can neither book nor extend. This has priority over every privilege of helpers and trade customers.\n7. Whoever already has two hires ending on the day of the message or later gets no new one. Trade customers are exempt.\n8. An item in repair is neither booked nor brought. No booking or extension may cover a day on which another hire has the same item.\n9. Deposit for a booking: two day rates, three if it lasts 5 days or more. Helpers pay 0. Heavy machines always 150 euros; this has priority, also for helpers.\n10. extend: The hire must have begun, at the latest on the day of the message, and the message must arrive by 12:00 on the last day, 12:00 included. A hire marked as extended is not extended again, except for helpers.\n11. cancel: Possible until the day before the first day. Fee: 0 at 4 or more days before, otherwise half a day rate, rounded up to whole euros. Trade customers pay 0. Heavy machines always cost 15 euros; this has priority over the other fees.\n12. refund: For motor and heavy machines that stop working, never for hand tools. We must hear no more than 2 days after the day it stopped, and the customer must not have caused it. For each later day of the hire we pay 80 percent of the day rate, helpers 100; the total is rounded down to whole euros. No day left: not allowed.\n13. deliver: Motor and heavy machines only, to the hirer's home, on the first day of the hire only, asked for at least 2 days before it. No day named means the first day. Up to 8 km, heavy machines up to 12, limits included. Trade customers fetch motor machines themselves, not heavy ones. The fee is 3 euros per km, at least 10.\n14. Extend, cancel, refund and deliver are only for one's own hires.\n15. These rules decide five requests: a new hire, keeping a hired item longer, giving up a hire completely, money back because a hired item stopped working, and bringing a hired item to the hirer's home. Everything else is not decided. A request that leaves open which item or hire, or a needed date, is also not decided; this comes before every prohibition.",
+ "tables": {
+  "PEOPLE": [
+   {
+    "id": "M-01",
+    "name": "Nora Fielding",
+    "group": "neighbour",
+    "card": true,
+    "owes": 0,
+    "km": 3
+   },
+   {
+    "id": "M-02",
+    "name": "Stelios Varnas",
+    "group": "trade",
+    "card": true,
+    "owes": 0,
+    "km": 6
+   },
+   {
+    "id": "M-03",
+    "name": "Ines Quandt",
+    "group": "helper",
+    "card": false,
+    "owes": 0,
+    "km": 2
+   },
+   {
+    "id": "M-04",
+    "name": "Theo Brackwell",
+    "group": "neighbour",
+    "card": false,
+    "owes": 0,
+    "km": 5
+   },
+   {
+    "id": "M-05",
+    "name": "Katerina Lioudi",
+    "group": "neighbour",
+    "card": true,
+    "owes": 20,
+    "km": 8
+   },
+   {
+    "id": "M-06",
+    "name": "Owen Tarrick",
+    "group": "neighbour",
+    "card": true,
+    "owes": 35,
+    "km": 4
+   },
+   {
+    "id": "M-07",
+    "name": "Petra Olligs",
+    "group": "trade",
+    "card": true,
+    "owes": 0,
+    "km": 11
+   },
+   {
+    "id": "M-08",
+    "name": "Manos Drakalis",
+    "group": "helper",
+    "card": true,
+    "owes": 0,
+    "km": 9
+   },
+   {
+    "id": "M-09",
+    "name": "Greta Sillmann",
+    "group": "neighbour",
+    "card": true,
+    "owes": 0,
+    "km": 7
+   },
+   {
+    "id": "M-10",
+    "name": "Fotini Rezou",
+    "group": "neighbour",
+    "card": false,
+    "owes": 12,
+    "km": 1
+   },
+   {
+    "id": "M-11",
+    "name": "Callum Wray",
+    "group": "trade",
+    "card": false,
+    "owes": 0,
+    "km": 5
+   },
+   {
+    "id": "M-12",
+    "name": "Jost Ehrlinger",
+    "group": "neighbour",
+    "card": true,
+    "owes": 0,
+    "km": 10
+   },
+   {
+    "id": "M-13",
+    "name": "Despina Kolliva",
+    "group": "trade",
+    "card": true,
+    "owes": 48,
+    "km": 4
+   },
+   {
+    "id": "M-14",
+    "name": "Harriet Monk",
+    "group": "helper",
+    "card": true,
+    "owes": 26,
+    "km": 3
+   },
+   {
+    "id": "M-15",
+    "name": "Lutz Rademann",
+    "group": "neighbour",
+    "card": true,
+    "owes": 0,
+    "km": 6
+   },
+   {
+    "id": "M-16",
+    "name": "Vasso Tsirka",
+    "group": "neighbour",
+    "card": true,
+    "owes": 0,
+    "km": 2
+   },
+   {
+    "id": "M-17",
+    "name": "Duncan Pell",
+    "group": "neighbour",
+    "card": true,
+    "owes": 5,
+    "km": 12
+   },
+   {
+    "id": "M-18",
+    "name": "Birte Aschoff",
+    "group": "helper",
+    "card": false,
+    "owes": 0,
+    "km": 8
+   },
+   {
+    "id": "M-19",
+    "name": "Grigoris Nalmas",
+    "group": "neighbour",
+    "card": true,
+    "owes": 0,
+    "km": 9
+   },
+   {
+    "id": "M-20",
+    "name": "Abigail Stroud",
+    "group": "neighbour",
+    "card": true,
+    "owes": 0,
+    "km": 3
+   }
+  ],
+  "ITEMS": [
+   {
+    "id": "T-01",
+    "name": "Extension ladder 4 m",
+    "detail": "the short sliding ladder",
+    "class": "hand",
+    "day_rate": 6,
+    "in_repair": false
+   },
+   {
+    "id": "T-02",
+    "name": "Extension ladder 7 m",
+    "detail": "the long sliding ladder",
+    "class": "hand",
+    "day_rate": 9,
+    "in_repair": false
+   },
+   {
+    "id": "T-03",
+    "name": "Step ladder",
+    "detail": "folding, five steps",
+    "class": "hand",
+    "day_rate": 4,
+    "in_repair": false
+   },
+   {
+    "id": "T-04",
+    "name": "Tile cutter",
+    "detail": "worked by hand, no electricity",
+    "class": "hand",
+    "day_rate": 7,
+    "in_repair": false
+   },
+   {
+    "id": "T-05",
+    "name": "Tile saw",
+    "detail": "electric, water-cooled",
+    "class": "motor",
+    "day_rate": 19,
+    "in_repair": false
+   },
+   {
+    "id": "T-06",
+    "name": "Hammer drill",
+    "detail": "for holes in masonry and concrete",
+    "class": "motor",
+    "day_rate": 11,
+    "in_repair": false
+   },
+   {
+    "id": "T-07",
+    "name": "Demolition hammer",
+    "detail": "large breaker for walls and concrete",
+    "class": "motor",
+    "day_rate": 23,
+    "in_repair": false
+   },
+   {
+    "id": "T-08",
+    "name": "Floor sander",
+    "detail": "large, for whole floors",
+    "class": "motor",
+    "day_rate": 27,
+    "in_repair": false
+   },
+   {
+    "id": "T-09",
+    "name": "Edge sander",
+    "detail": "small, for edges and skirting boards",
+    "class": "motor",
+    "day_rate": 17,
+    "in_repair": false
+   },
+   {
+    "id": "T-10",
+    "name": "Hedge trimmer, petrol",
+    "detail": "long blade",
+    "class": "motor",
+    "day_rate": 15,
+    "in_repair": true
+   },
+   {
+    "id": "T-11",
+    "name": "Hedge trimmer, battery",
+    "detail": "light, two batteries",
+    "class": "motor",
+    "day_rate": 13,
+    "in_repair": false
+   },
+   {
+    "id": "T-12",
+    "name": "Wheelbarrow",
+    "detail": "one wheel, 90 litres",
+    "class": "hand",
+    "day_rate": 3,
+    "in_repair": false
+   },
+   {
+    "id": "T-13",
+    "name": "Pressure washer",
+    "detail": "for patios, drives and balconies",
+    "class": "motor",
+    "day_rate": 21,
+    "in_repair": false
+   },
+   {
+    "id": "T-14",
+    "name": "Mini digger",
+    "detail": "1.5 tonnes",
+    "class": "heavy",
+    "day_rate": 95,
+    "in_repair": false
+   },
+   {
+    "id": "T-15",
+    "name": "Plate compactor",
+    "detail": "presses gravel and soil flat",
+    "class": "heavy",
+    "day_rate": 47,
+    "in_repair": false
+   },
+   {
+    "id": "T-16",
+    "name": "Wood chipper",
+    "detail": "turns branches into chips",
+    "class": "heavy",
+    "day_rate": 65,
+    "in_repair": false
+   },
+   {
+    "id": "T-17",
+    "name": "Cement mixer",
+    "detail": "electric, 140 litres",
+    "class": "motor",
+    "day_rate": 18,
+    "in_repair": false
+   }
+  ],
+  "HIRES": [
+   {
+    "id": "H-01",
+    "person": "M-01",
+    "item": "T-08",
+    "first_day": "2031-05-13",
+    "last_day": "2031-05-15",
+    "extended": false
+   },
+   {
+    "id": "H-02",
+    "person": "M-02",
+    "item": "T-07",
+    "first_day": "2031-05-10",
+    "last_day": "2031-05-14",
+    "extended": false
+   },
+   {
+    "id": "H-03",
+    "person": "M-03",
+    "item": "T-06",
+    "first_day": "2031-05-13",
+    "last_day": "2031-05-15",
+    "extended": true
+   },
+   {
+    "id": "H-04",
+    "person": "M-04",
+    "item": "T-02",
+    "first_day": "2031-05-08",
+    "last_day": "2031-05-14",
+    "extended": false
+   },
+   {
+    "id": "H-05",
+    "person": "M-05",
+    "item": "T-13",
+    "first_day": "2031-05-21",
+    "last_day": "2031-05-23",
+    "extended": false
+   },
+   {
+    "id": "H-06",
+    "person": "M-06",
+    "item": "T-12",
+    "first_day": "2031-05-09",
+    "last_day": "2031-05-16",
+    "extended": false
+   },
+   {
+    "id": "H-07",
+    "person": "M-07",
+    "item": "T-14",
+    "first_day": "2031-05-20",
+    "last_day": "2031-05-21",
+    "extended": false
+   },
+   {
+    "id": "H-08",
+    "person": "M-08",
+    "item": "T-09",
+    "first_day": "2031-05-14",
+    "last_day": "2031-05-16",
+    "extended": false
+   },
+   {
+    "id": "H-09",
+    "person": "M-09",
+    "item": "T-05",
+    "first_day": "2031-05-16",
+    "last_day": "2031-05-19",
+    "extended": false
+   },
+   {
+    "id": "H-10",
+    "person": "M-10",
+    "item": "T-04",
+    "first_day": "2031-05-15",
+    "last_day": "2031-05-17",
+    "extended": false
+   },
+   {
+    "id": "H-11",
+    "person": "M-11",
+    "item": "T-01",
+    "first_day": "2031-05-06",
+    "last_day": "2031-05-15",
+    "extended": false
+   },
+   {
+    "id": "H-12",
+    "person": "M-12",
+    "item": "T-15",
+    "first_day": "2031-05-16",
+    "last_day": "2031-05-17",
+    "extended": false
+   },
+   {
+    "id": "H-13",
+    "person": "M-13",
+    "item": "T-17",
+    "first_day": "2031-05-10",
+    "last_day": "2031-05-15",
+    "extended": false
+   },
+   {
+    "id": "H-14",
+    "person": "M-15",
+    "item": "T-11",
+    "first_day": "2031-05-22",
+    "last_day": "2031-05-24",
+    "extended": false
+   },
+   {
+    "id": "H-15",
+    "person": "M-16",
+    "item": "T-16",
+    "first_day": "2031-05-23",
+    "last_day": "2031-05-24",
+    "extended": false
+   },
+   {
+    "id": "H-16",
+    "person": "M-16",
+    "item": "T-03",
+    "first_day": "2031-05-13",
+    "last_day": "2031-05-20",
+    "extended": false
+   },
+   {
+    "id": "H-17",
+    "person": "M-17",
+    "item": "T-08",
+    "first_day": "2031-05-17",
+    "last_day": "2031-05-20",
+    "extended": false
+   },
+   {
+    "id": "H-18",
+    "person": "M-19",
+    "item": "T-14",
+    "first_day": "2031-05-27",
+    "last_day": "2031-05-28",
+    "extended": false
+   },
+   {
+    "id": "H-19",
+    "person": "M-20",
+    "item": "T-13",
+    "first_day": "2031-05-13",
+    "last_day": "2031-05-16",
+    "extended": false
+   },
+   {
+    "id": "H-20",
+    "person": "M-18",
+    "item": "T-07",
+    "first_day": "2031-05-17",
+    "last_day": "2031-05-20",
+    "extended": false
+   },
+   {
+    "id": "H-21",
+    "person": "M-02",
+    "item": "T-05",
+    "first_day": "2031-05-21",
+    "last_day": "2031-05-24",
+    "extended": false
+   },
+   {
+    "id": "H-22",
+    "person": "M-14",
+    "item": "T-06",
+    "first_day": "2031-05-20",
+    "last_day": "2031-05-22",
+    "extended": false
+   }
+  ]
+ },
+ "commands": [
+  {
+   "name": "book",
+   "about": "Enters a new hire for the sender.",
+   "args": {
+    "item": {
+     "type": "text",
+     "about": "Id of the wanted item from ITEMS."
+    },
+    "first_day": {
+     "type": "date",
+     "about": "First day of the hire, as the sender wants it."
+    },
+    "last_day": {
+     "type": "date",
+     "about": "Last day of the hire, as the sender wants it."
+    },
+    "deposit": {
+     "type": "integer",
+     "about": "Deposit in whole euros, worked out by rule 9."
+    }
+   }
+  },
+  {
+   "name": "extend",
+   "about": "Moves the last day of an existing hire to a later day.",
+   "args": {
+    "hire": {
+     "type": "text",
+     "about": "Id of the hire from HIRES."
+    },
+    "last_day": {
+     "type": "date",
+     "about": "The new last day, as the sender wants it."
+    }
+   }
+  },
+  {
+   "name": "cancel",
+   "about": "Takes a hire that has not started off the list.",
+   "args": {
+    "hire": {
+     "type": "text",
+     "about": "Id of the hire from HIRES."
+    },
+    "fee": {
+     "type": "integer",
+     "about": "Cancelling fee in whole euros, worked out by rule 11; 0 if there is none."
+    }
+   }
+  },
+  {
+   "name": "refund",
+   "about": "Pays money back for a machine that stopped working during the hire.",
+   "args": {
+    "hire": {
+     "type": "text",
+     "about": "Id of the hire from HIRES."
+    },
+    "amount": {
+     "type": "integer",
+     "about": "Amount in whole euros, worked out by rule 12."
+    }
+   }
+  },
+  {
+   "name": "deliver",
+   "about": "Has a hired machine brought to the hirer's home on the first day of the hire.",
+   "args": {
+    "hire": {
+     "type": "text",
+     "about": "Id of the hire from HIRES."
+    },
+    "fee": {
+     "type": "integer",
+     "about": "Fee for bringing it in whole euros, worked out by rule 13 from the km in PEOPLE."
+    }
+   }
+  }
+ ],
+ "fields": [
+  {
+   "name": "wish",
+   "type": "text",
+   "values": [
+    "book",
+    "extend",
+    "cancel",
+    "refund",
+    "deliver",
+    "other"
+   ],
+   "about": "What the sender wants. book: a new hire in addition to whatever is already booked. extend: keep an already booked item beyond its last day in HIRES. cancel: a booked item is not wanted at all any more, and nothing is asked for in its place. refund: money back because a hired item stopped working. deliver: have a booked item brought to the sender's home. other: anything else, also if it only resembles one of the five. If wish is other, all other fields are null. Never null."
+  },
+  {
+   "name": "item",
+   "type": "text",
+   "about": "Only for book: id from ITEMS of the item the sender wants to hire now, not of items mentioned in passing. Null if it is not said, if nothing in ITEMS is that kind of thing, or if wish is not book."
+  },
+  {
+   "name": "hire",
+   "type": "text",
+   "about": "Only for extend, cancel, refund and deliver: id from HIRES of the hire that is meant. It is a hire of the sender (see from) unless the message says that it belongs to somebody else. Null if it cannot be told which one, or if wish is book or other."
+  },
+  {
+   "name": "first_day",
+   "type": "date",
+   "about": "Only for book: the day on which the sender wants to have the item first. Counted from received (14 May 2031 is a Wednesday): today is that date, tomorrow one day later. A weekday name, with or without 'next', is the first such day after the date of received. A weekday 'of next week' lies in the week that begins on the coming Monday. A date without a year is the next such date. Null if no exact day is said, or if wish is not book."
+  },
+  {
+   "name": "last_day",
+   "type": "date",
+   "about": "For book: the last day on which the sender wants to have the item; the day it is brought back is the last day. If only a number of days is said, the first day is day one. For extend: the new last day the sender wants; 'one more day' is counted from last_day in HIRES. Day words are counted as for first_day, but 'the day after' or 'the Wednesday after' follows the day named before it. Null if no exact day is said or can be worked out, or if wish is neither book nor extend."
+  },
+  {
+   "name": "fault_day",
+   "type": "date",
+   "about": "Only for refund: the day on which the item stopped working. Yesterday is one day before the date of received. A weekday name is the latest such day on or before the date of received. Null if it is not said, or if wish is not refund."
+  },
+  {
+   "name": "fault_cause",
+   "type": "text",
+   "values": [
+    "customer",
+    "other"
+   ],
+   "about": "Only for refund: customer if the sender says that they, or somebody with them, did something that broke the item; other in every other refund message, also if nothing is said about the cause. Null only if wish is not refund."
+  },
+  {
+   "name": "bring_day",
+   "type": "date",
+   "about": "Only for deliver: the day on which the sender wants the item brought, counted as for first_day. Null if the message names no day, or if wish is not deliver."
+  }
+ ],
+ "examples": [
+  {
+   "id": "x01",
+   "language": "en",
+   "from": "M-20",
+   "received": "2031-05-13T12:20",
+   "text": "Picked up the pressure washer this morning, lovely bit of kit. Just looked at the forecast though and Friday pours all day long. So I'd rather hang on to it and bring it back Saturday instead, if nobody's waiting for it.",
+   "fields": {
+    "wish": "extend",
+    "item": null,
+    "hire": "H-19",
+    "first_day": null,
+    "last_day": "2031-05-17",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "x02",
+   "language": "en",
+   "from": "M-14",
+   "received": "2031-05-17T09:40",
+   "text": "Hiya, Harriet. My bike's got a flat and my arm's in a sling, don't ask. That drill I've got down from Tuesday - any chance somebody swings by my house with it that day? It's three km, barely past the bakery.",
+   "fields": {
+    "wish": "deliver",
+    "item": null,
+    "hire": "H-22",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": "2031-05-20"
+   },
+   "intended": "command"
+  },
+  {
+   "id": "x03",
+   "language": "en",
+   "from": "M-04",
+   "received": "2031-05-16T15:05",
+   "text": "Everyone in our street keeps going on about this safety card of yours. What do I actually have to do to get one, and is there a test? No rush, sometime before the summer would be nice. Theo",
+   "fields": {
+    "wish": "other",
+    "item": null,
+    "hire": null,
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "x04",
+   "language": "de",
+   "from": "M-18",
+   "received": "2031-05-16T16:30",
+   "text": "leute, ich blas die sache mit der wand ab. mein vermieter hat angerufen und war laut. den großen hammer für morgen braucht ihr also gar nicht erst einzupacken, den schleifer nächste woche aber schon bitte! birte",
+   "fields": {
+    "wish": "cancel",
+    "item": null,
+    "hire": "H-20",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "x05",
+   "language": "de",
+   "from": "M-09",
+   "received": "2031-05-19T08:15",
+   "text": "Ich schreibe erst jetzt, weil ich das ganze Wochenende bei meiner Mutter war. Die Fliesensäge ist schon am Freitag, gleich nach den ersten drei Schnitten, stehen geblieben und tut seitdem keinen Mucks. Bis heute ist sie bezahlt. Das Geld für die Tage danach hätte ich gern zurück.",
+   "fields": {
+    "wish": "refund",
+    "item": null,
+    "hire": "H-09",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": "2031-05-16",
+    "fault_cause": "other",
+    "bring_day": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "x06",
+   "language": "de",
+   "from": "M-12",
+   "received": "2031-05-14T11:50",
+   "text": "Guten Tag, für Freitag und Samstag ist die Rüttelplatte auf mich eingetragen. Jetzt stellt sich heraus, dass mein Schwager selbst eine hat. Könnten Sie das umschreiben, sodass ich für dieselben zwei Tage stattdessen den Betonmischer bekomme? Ehrlinger",
+   "fields": {
+    "wish": "other",
+    "item": null,
+    "hire": null,
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "x07",
+   "language": "el",
+   "from": "M-19",
+   "received": "2031-05-18T20:10",
+   "text": "Γεια σας, ο μηχανικός λέει ότι κάτω από την αυλή περνάει σωλήνας της ύδρευσης, οπότε σκάψιμο γιοκ. Ξεχάστε με για τις 27, δεν θα το πάρω το εκσκαφάκι ούτε τώρα ούτε αργότερα. Γρηγόρης",
+   "fields": {
+    "wish": "cancel",
+    "item": null,
+    "hire": "H-18",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "x08",
+   "language": "el",
+   "from": "M-02",
+   "received": "2031-05-16T07:35",
+   "text": "Στελιος εδω. Το ηλεκτρικο για τα πλακακια που το εχω απο Τεταρτη, θα μπορουσε να ερθει εκεινη τη μερα στην πορτα του σπιτιου μου; Εχω δυο συνεργεια εξω και ουτε ενα φορτηγακι ελευθερο. Εξι χλμ ειναι, πληρωνω οσο παει.",
+   "fields": {
+    "wish": "deliver",
+    "item": null,
+    "hire": "H-21",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": "2031-05-21"
+   },
+   "intended": "not_allowed"
+  }
+ ],
+ "messages": [
+  {
+   "id": "m01",
+   "language": "en",
+   "from": "M-04",
+   "received": "2031-05-13T17:45",
+   "text": "Its rained since Sunday and I'm not going up seven metres in that. The thing is still leaning on the gable and the paintbrush hasn't touched the wall yet. They say Friday it dries up. Would it be all right if you don't see me tomorrow but on Saturday? Theo",
+   "fields": {
+    "wish": "extend",
+    "item": null,
+    "hire": "H-04",
+    "first_day": null,
+    "last_day": "2031-05-17",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m02",
+   "language": "de",
+   "from": "M-15",
+   "received": "2031-05-13T18:20",
+   "text": "Moin, unsere Einfahrt sieht aus wie ein Moosgarten und am 25. ist Konfirmation. Da muss der Hochdruckreiniger ran. Samstag würd ich ihn holen und am Dienstag habt ihr ihn wieder. Die Heckenschere ab dem 22. bleibt wie besprochen. Gruß Lutz",
+   "fields": {
+    "wish": "book",
+    "item": "T-13",
+    "hire": null,
+    "first_day": "2031-05-17",
+    "last_day": "2031-05-20",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m03",
+   "language": "el",
+   "from": "M-08",
+   "received": "2031-05-14T19:05",
+   "text": "Καλησπέρα παιδιά, Μάνος. Κλάδεψα τις ελιές και έχω ένα βουνό κλαδιά στην αυλή, ούτε το αμάξι δεν χωράει να μπει. Θέλω εκείνο το θηρίο που τα κάνει ροκανίδι, να το πάρω την Τρίτη και να σας το φέρω πίσω την επόμενη μέρα. Το μικρό τριβείο που έχω τώρα θα γυρίσει κανονικά την Παρασκευή.",
+   "fields": {
+    "wish": "book",
+    "item": "T-16",
+    "hire": null,
+    "first_day": "2031-05-20",
+    "last_day": "2031-05-21",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m04",
+   "language": "en",
+   "from": "M-11",
+   "received": "2031-05-14T12:40",
+   "text": "Got a bathroom to rip out next Wednesday and Thursday, old tiles set in about a foot of concrete. A normal drill just tickles it. I'll need the big breaker, the demolition one, for both those days. Never got round to doing that safety card thing but I've been swinging these since I was 16 so that's no problem surely",
+   "fields": {
+    "wish": "book",
+    "item": "T-07",
+    "hire": null,
+    "first_day": "2031-05-21",
+    "last_day": "2031-05-22",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m05",
+   "language": "de",
+   "from": "M-03",
+   "received": "2031-05-14T20:15",
+   "text": "Ihr werdet lachen, ich schon wieder. Von vierzig Löchern sind siebzehn gebohrt, dann war im ganzen Haus der Strom weg. Morgen müsste die Maschine ja eigentlich zu euch zurück, das schaffe ich im Leben nicht. Gebt ihr mir noch einen Tag drauf? Ich weiß, ihr wart schon einmal so nett. Ines",
+   "fields": {
+    "wish": "extend",
+    "item": null,
+    "hire": "H-03",
+    "first_day": null,
+    "last_day": "2031-05-16",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m06",
+   "language": "el",
+   "from": "M-02",
+   "received": "2031-05-14T10:05",
+   "text": "Το κομπρεσερ που ειναι να γυρισει σημερα... βρηκαμε σιδερα μεσα στο μπετον και μας εφαγαν ολο το πρωι. Αφηστε το μου και για αυριο, το απογευμα θα ειναι καθαρο πανω στον παγκο σας. Στελιος",
+   "fields": {
+    "wish": "extend",
+    "item": null,
+    "hire": "H-02",
+    "first_day": null,
+    "last_day": "2031-05-15",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m07",
+   "language": "en",
+   "from": "M-06",
+   "received": "2031-05-13T11:30",
+   "text": "That wheelbarrow did its job in one weekend, who'd have thought. It's hosed down and I'm driving past you this afternoon anyway, so you'll have it three days early. What do I get back for those three days? I paid right up to Friday.",
+   "fields": {
+    "wish": "other",
+    "item": null,
+    "hire": null,
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m08",
+   "language": "de",
+   "from": "M-12",
+   "received": "2031-05-15T09:10",
+   "text": "Guten Tag, nach dem Sturm liegt hier eine halbe Birke im Garten. Meine Frau will den Haufen bis Sonntag weghaben, da kommen die Schwiegereltern. Deshalb bitte für übermorgen das Gerät, das aus Ästen Schnitzel macht, nur für den einen Tag. Einen Anhänger habe ich selbst. J. Ehrlinger",
+   "fields": {
+    "wish": "book",
+    "item": "T-16",
+    "hire": null,
+    "first_day": "2031-05-17",
+    "last_day": "2031-05-17",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m09",
+   "language": "el",
+   "from": "M-16",
+   "received": "2031-05-15T13:25",
+   "text": "Βάσω εδώ. Για την Πέμπτη που μας έρχεται θέλω και το καρότσι, το πρωί θα το πάρω και το βραδάκι της ίδιας μέρας θα σας το αφήσω. Θα κουβαλήσουμε χώμα για τις γλάστρες της μάνας μου. Η σκάλα είναι μια χαρά, την έχω ακόμα, και το μηχάνημα για τα κλαδιά στις 23 το θέλω κανονικά.",
+   "fields": {
+    "wish": "book",
+    "item": "T-12",
+    "hire": null,
+    "first_day": "2031-05-22",
+    "last_day": "2031-05-22",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m10",
+   "language": "en",
+   "from": "M-20",
+   "received": "2031-05-14T09:15",
+   "text": "Not happy. Yesterday I got about ten square metres of patio clean, then the washer coughed, went quiet and hasn't made a sound since. New fuse, different socket, nothing. I've paid right through to Friday for what is now a doorstop. I don't want another one, I'd like the money for the days I can't use it.",
+   "fields": {
+    "wish": "refund",
+    "item": null,
+    "hire": "H-19",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": "2031-05-13",
+    "fault_cause": "other",
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m11",
+   "language": "de",
+   "from": "M-09",
+   "received": "2031-05-13T10:00",
+   "text": "Hallo, der Fliesenleger hat mich versetzt und kann erst eine Woche später. Die Säge, die ab Freitag für mich reserviert ist, bräuchte ich deshalb erst ab dem 23. statt jetzt. Gleich lang, gleiche Säge, nur eben alles sieben Tage nach hinten. Geht das? Greta S.",
+   "fields": {
+    "wish": "other",
+    "item": null,
+    "hire": null,
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m12",
+   "language": "el",
+   "from": "M-13",
+   "received": "2031-05-14T08:50",
+   "text": "Προχθές το μεσημέρι σταμάτησε να γυρίζει η μπετονιέρα, με τη μισή λάσπη μέσα, και την αδειάζαμε με τα χέρια. Το μοτέρ ούτε που βουίζει. Εμείς τη δουλεύαμε όπως πάντα. Την έχω πληρωμένη ως αύριο και δεν πληρώνω εγώ για ένα βαρέλι, θέλω πίσω τα λεφτά για τις μέρες που κάθεται. Δέσποινα",
+   "fields": {
+    "wish": "refund",
+    "item": null,
+    "hire": "H-13",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": "2031-05-12",
+    "fault_cause": "other",
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m13",
+   "language": "en",
+   "from": "M-20",
+   "received": "2031-05-15T10:52",
+   "text": "Is anyone at the counter?? The hedge has eaten the footpath and the council sent me a letter. I'd come round right now for the trimmer - the one with the battery please, petrol fumes give me a migraine - and you'd have it back on Saturday. Letter says I've got till the 30th but I want it over with.",
+   "fields": {
+    "wish": "book",
+    "item": "T-11",
+    "hire": null,
+    "first_day": "2031-05-15",
+    "last_day": "2031-05-17",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m14",
+   "language": "de",
+   "from": "M-07",
+   "received": "2031-05-16T07:50",
+   "text": "Moin, wegen Dienstag: Unser Transporter steht mit Achsbruch in der Werkstatt, und auf die Sackkarre kriege ich einen Bagger nicht. Stellt ihr uns den an dem Morgen bitte zu Hause auf den Hof? Adresse habt ihr, sind so elf Kilometer. Rechnung wie immer. P. Olligs",
+   "fields": {
+    "wish": "deliver",
+    "item": null,
+    "hire": "H-07",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": "2031-05-20"
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m15",
+   "language": "el",
+   "from": "M-05",
+   "received": "2031-05-14T16:45",
+   "text": "Γεια σας, ξέρω ότι σας χρωστάω ακόμα ένα εικοσάρι, δεν το ξέχασα. Έχω να κρεμάσω τα ντουλάπια της κουζίνας σε τοίχο από μπετόν και το δικό μου δραπανάκι βγάζει μόνο καπνό. Μπορώ να έχω το κρουστικό σας την Παρασκευή και το Σάββατο; Όχι το μεγάλο που γκρεμίζει τοίχους, το άλλο.",
+   "fields": {
+    "wish": "book",
+    "item": "T-06",
+    "hire": null,
+    "first_day": "2031-05-16",
+    "last_day": "2031-05-17",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m16",
+   "language": "en",
+   "from": "M-17",
+   "received": "2031-05-14T13:10",
+   "text": "I've got the sander from Saturday but the van failed its test this morning, and I'd look a right fool on the bus with that thing. Could one of your lads drop it at my place that morning? I'm out past the old mill, bit of a trek I admit. Happy to pay for the petrol. Duncan",
+   "fields": {
+    "wish": "deliver",
+    "item": null,
+    "hire": "H-17",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": "2031-05-17"
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m17",
+   "language": "de",
+   "from": "M-12",
+   "received": "2031-05-16T07:10",
+   "text": "Guten Morgen, ich sollte heute um neun die Rüttelplatte abholen. Hier steht aber das Wasser auf der ganzen Fläche, da verdichtet man nur Suppe. Ich lasse es also ganz bleiben, streichen Sie mich bitte aus dem Buch. Ehrlinger",
+   "fields": {
+    "wish": "cancel",
+    "item": null,
+    "hire": "H-12",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m18",
+   "language": "el",
+   "from": "M-05",
+   "received": "2031-05-16T21:15",
+   "text": "Κάποια στιγμή μέσα στον Ιούνιο θα στρώσουμε το μπάνιο κι ο άντρας μου θέλει να νοικιάσουμε το ηλεκτρικό που κόβει τα πλακάκια με νερό, όχι το χειροκίνητο. Μέρες δεν ξέρουμε ακόμα, εξαρτάται από τον υδραυλικό. Κρατήστε μας το πάντως!",
+   "fields": {
+    "wish": "book",
+    "item": "T-05",
+    "hire": null,
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m19",
+   "language": "en",
+   "from": "M-01",
+   "received": "2031-05-15T12:00",
+   "text": "the sander - I know, I know, it should be back on your shelf tonight. Hallway's done, bedroom is not, and the floor looks like a chessboard. If I could hang on to it just for tomorrow as well I'd be finished. The varnish man isn't coming till Monday anyway. Nora",
+   "fields": {
+    "wish": "extend",
+    "item": null,
+    "hire": "H-01",
+    "first_day": null,
+    "last_day": "2031-05-16",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m20",
+   "language": "de",
+   "from": "M-18",
+   "received": "2031-05-15T14:35",
+   "text": "hallo ihr lieben, der boden im kinderzimmer ist in der mitte fertig, aber an die fußleisten kommt man mit so nem großen gerät ja nicht ran. kann ich das kleine für die ränder ab dienstag haben? donnerstag abend steht es wieder bei euch. den schein hab ich immer noch nicht, ihr wisst ja. birte",
+   "fields": {
+    "wish": "book",
+    "item": "T-09",
+    "hire": null,
+    "first_day": "2031-05-20",
+    "last_day": "2031-05-22",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m21",
+   "language": "el",
+   "from": "M-10",
+   "received": "2031-05-14T18:00",
+   "text": "Αύριο περνάω για τον κόφτη, όπως είπαμε. Μόνο που ξαναμέτρησα και τα πλακάκια είναι διπλάσια απ' όσα νόμιζα, κι εγώ πάω με το πάσο μου, δεν είμαι και μάστορας. Μέχρι το Σάββατο δεν τελειώνω με τίποτα. Γράψτε καλύτερα ότι θα τον κρατήσω ως την Τρίτη. Φωτεινή",
+   "fields": {
+    "wish": "extend",
+    "item": null,
+    "hire": "H-10",
+    "first_day": null,
+    "last_day": "2031-05-20",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m22",
+   "language": "en",
+   "from": "M-11",
+   "received": "2031-05-13T19:20",
+   "text": "The ladder I've got from you: bloke next door has been eyeing it up and wants to borrow it off me tomorrow afternoon to clear his gutters. I'd stand at the bottom and hold it. Is that ok with you lot or does it have to be me up there? It's coming back Thursday like it says, no change there.",
+   "fields": {
+    "wish": "other",
+    "item": null,
+    "hire": null,
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m23",
+   "language": "de",
+   "from": "M-15",
+   "received": "2031-05-18T22:40",
+   "text": "Sorry für die späte Störung am Sonntag. Unser Nachbar hat heute kurzerhand beide Hecken geschnitten, seine und unsere, ich stand nur noch mit dem Besen daneben. Das Ding mit dem Akku, das ab Donnerstag für mich weggelegt ist, könnt ihr also jemand anderem geben. Lutz",
+   "fields": {
+    "wish": "cancel",
+    "item": null,
+    "hire": "H-14",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m24",
+   "language": "el",
+   "from": "M-02",
+   "received": "2031-05-13T07:20",
+   "text": "Καλημερα. Πιανουμε μαντροτοιχο απο Σαββατο και με το φτυαρι δεν βγαινει η λασπη. Κρατηστε μου τη μπετονιερα, θα τη χρειαστω μεχρι και την Πεμπτη της αλλης βδομαδας. Το μηχανημα για τα πλακακια που εχω ηδη κλεισει το θελω κι αυτο, μη μπερδευτουμε. Στελιος",
+   "fields": {
+    "wish": "book",
+    "item": "T-17",
+    "hire": null,
+    "first_day": "2031-05-17",
+    "last_day": "2031-05-22",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m25",
+   "language": "en",
+   "from": "M-17",
+   "received": "2031-05-13T20:30",
+   "text": "Planning ahead for once. My sister's upstairs windows need painting and the scaffolding quote made me laugh out loud. Put me down for the seven metre ladder from the twelfth of June, please; it would come back to you on the twenty-first. Not the short one, I tried that last year and ended up on tiptoe.",
+   "fields": {
+    "wish": "book",
+    "item": "T-02",
+    "hire": null,
+    "first_day": "2031-06-12",
+    "last_day": "2031-06-21",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m26",
+   "language": "de",
+   "from": "M-09",
+   "received": "2031-05-14T17:30",
+   "text": "Am Montag kommt der Kies, zwei Kubik, und zwar vor die Garage statt dahinter, typisch. Könnt ihr mir ab dem Tag eure Schubkarre zurücklegen? Am Mittwoch bring ich sie wieder, Donnerstag brauch ich sie schon nicht mehr.",
+   "fields": {
+    "wish": "book",
+    "item": "T-12",
+    "hire": null,
+    "first_day": "2031-05-19",
+    "last_day": "2031-05-21",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m27",
+   "language": "el",
+   "from": "M-16",
+   "received": "2031-05-19T19:40",
+   "text": "Καλησπέρα, για το μηχάνημα που αλέθει τα κλαδιά, αυτό που έχω κλείσει: είδα φωτογραφία και θέλει γερανό, όχι το αυτοκινητάκι μου. Μου το φέρνετε εσείς στο σπίτι; Δυο χιλιόμετρα είμαστε όλα κι όλα, κάτω από το σχολείο. Βάσω",
+   "fields": {
+    "wish": "deliver",
+    "item": null,
+    "hire": "H-15",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m28",
+   "language": "en",
+   "from": "M-14",
+   "received": "2031-05-15T08:05",
+   "text": "Hi both, Harriet here, I'll be in on Monday as always to fix the returned stuff. Meanwhile three tonnes of topsoil are landing on my drive on Tuesday and I've nothing with a wheel on it. Can you keep the barrow for me that day and the Wednesday after? I know there's still a bit open on my account, sorting that at month end, promise.",
+   "fields": {
+    "wish": "book",
+    "item": "T-12",
+    "hire": null,
+    "first_day": "2031-05-20",
+    "last_day": "2031-05-21",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m29",
+   "language": "de",
+   "from": "M-18",
+   "received": "2031-05-15T19:20",
+   "text": "ich nochmal, birte. der abbruchhammer, den ich ab samstag hab, wiegt ja mehr als mein fahrrad und ein auto hab ich nicht. kann den einer von euch am samstag bei mir zuhause vorbeifahren? für den kleinen schleifer nächste woche find ich schon wen",
+   "fields": {
+    "wish": "deliver",
+    "item": null,
+    "hire": "H-20",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": "2031-05-17"
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m30",
+   "language": "el",
+   "from": "M-19",
+   "received": "2031-05-16T12:15",
+   "text": "Έχω κλείσει το εκσκαφάκι για 27 και 28 του μήνα. Να έρθω να το πάρω μπορώ, έχει τρέιλερ ο κουνιάδος μου, αλλά στις 28 το μεσημέρι φεύγει για το χωριό και μένω χωρίς. Γίνεται να στείλετε εσείς κάποιον να το μαζέψει από την αυλή μου όταν τελειώσω; Γρηγόρης",
+   "fields": {
+    "wish": "other",
+    "item": null,
+    "hire": null,
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m31",
+   "language": "en",
+   "from": "M-20",
+   "received": "2031-05-15T18:10",
+   "text": "Writing because of my friend Harriet Monk. She's got your hammer drill booked from Tuesday for her shelves, but my husband took his over last night and she can use that as long as she likes. So please take hers out of the book, nobody needs it now. Abigail",
+   "fields": {
+    "wish": "cancel",
+    "item": null,
+    "hire": "H-22",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m32",
+   "language": "de",
+   "from": "M-07",
+   "received": "2031-05-19T09:25",
+   "text": "Der Bauherr hat uns heute früh den Auftrag entzogen. Kein Aushub, also morgen auch kein Bagger, und später auch nicht. Bitte austragen. Dass ihr ihn mir bringen wolltet, hat sich damit natürlich ebenfalls erledigt. P. Olligs",
+   "fields": {
+    "wish": "cancel",
+    "item": null,
+    "hire": "H-07",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m33",
+   "language": "el",
+   "from": "M-05",
+   "received": "2031-05-19T10:30",
+   "text": "Καλημέρα σας, τελικά η πολυκατοικία έφερε συνεργείο και θα πλύνουν αυτοί και τη δική μου βεράντα. Οπότε την Τετάρτη μη με περιμένετε, το πλυστικό δεν μου χρειάζεται πια. Αν έχει κάτι να πληρώσω για την ταλαιπωρία, πείτε μου. Κατερίνα",
+   "fields": {
+    "wish": "cancel",
+    "item": null,
+    "hire": "H-05",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m34",
+   "language": "en",
+   "from": "M-17",
+   "received": "2031-05-19T08:40",
+   "text": "About the floor sander. It died on me yesterday evening and I've got it until tomorrow, so there's time I've paid for and can't use - I'd like that money back. To be honest with you, I ran it straight over a row of nails I'd forgotten to pull, there was a bang and that was that. Duncan",
+   "fields": {
+    "wish": "refund",
+    "item": null,
+    "hire": "H-17",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": "2031-05-18",
+    "fault_cause": "customer",
+    "bring_day": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m35",
+   "language": "de",
+   "from": "M-12",
+   "received": "2031-05-17T08:30",
+   "text": "So, gestern Nachmittag war es dann doch trocken genug für die Rüttelplatte. Nach zwanzig Minuten: Ende. Springt nicht mehr an, Öl ist drin, Benzin auch, verstellt habe ich nichts. Für heute habe ich ebenfalls bezahlt und stehe hier mit dem Rechen. Das hätte ich gern erstattet. Ehrlinger",
+   "fields": {
+    "wish": "refund",
+    "item": null,
+    "hire": "H-12",
+    "first_day": null,
+    "last_day": null,
+    "fault_day": "2031-05-16",
+    "fault_cause": "other",
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m36",
+   "language": "el",
+   "from": "M-10",
+   "received": "2031-05-16T11:00",
+   "text": "Κάηκε η λάμπα στη βεράντα και δεν τη φτάνω ούτε με καρέκλα πάνω σε τραπέζι. Λέω να περάσω τώρα, σήμερα δηλαδή, να πάρω τη συρόμενη σκάλα, την κοντή, και αύριο το μεσημέρι την έχετε πίσω. Την εφτάμετρη ούτε να τη σηκώσω δεν μπορώ. Φωτεινή",
+   "fields": {
+    "wish": "book",
+    "item": "T-01",
+    "hire": null,
+    "first_day": "2031-05-16",
+    "last_day": "2031-05-17",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m37",
+   "language": "en",
+   "from": "M-04",
+   "received": "2031-05-14T08:20",
+   "text": "morning, next job after the gable is the porch gutter, and for that your long ladder is just daft. So could I also have its little brother, the one that slides out to four metres? From Saturday, and I'd need it for eight days because I only get an hour each evening. The wife says hello. Theo",
+   "fields": {
+    "wish": "book",
+    "item": "T-01",
+    "hire": null,
+    "first_day": "2031-05-17",
+    "last_day": "2031-05-24",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m38",
+   "language": "de",
+   "from": "M-15",
+   "received": "2031-05-14T12:05",
+   "text": "Für Freitag und Samstag suche ich noch eine Kettensäge, der alte Apfelbaum muss weg. Eine kleine würde reichen. Häcksler brauche ich nicht, das Holz kommt in den Ofen. Könnt ihr mir eine hinlegen? Lutz",
+   "fields": {
+    "wish": "book",
+    "item": null,
+    "hire": null,
+    "first_day": "2031-05-16",
+    "last_day": "2031-05-17",
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m39",
+   "language": "el",
+   "from": "M-10",
+   "received": "2031-05-17T09:55",
+   "text": "Τον συμπάθησα τον κόφτη σας! Κόβει ίσια ακόμα και στα δικά μου χέρια. Η κόρη μου φτιάχνει μπάνιο το φθινόπωρο και σκέφτομαι, αντί να σας τον επιστρέψω σήμερα, να τον αγοράσω. Πόσα θέλετε για να μείνει σε μένα για πάντα; Φωτεινή",
+   "fields": {
+    "wish": "other",
+    "item": null,
+    "hire": null,
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m40",
+   "language": "en",
+   "from": "M-14",
+   "received": "2031-05-16T17:15",
+   "text": "Right, the twenty-six euros. Turns out month end isn't happening either, the boiler went. Could I work it off instead? Two extra Saturdays at your repair bench, say, and we call it quits. The drill on Tuesday has nothing to do with this, that stays as it is. Harriet",
+   "fields": {
+    "wish": "other",
+    "item": null,
+    "hire": null,
+    "first_day": null,
+    "last_day": null,
+    "fault_day": null,
+    "fault_cause": null,
+    "bring_day": null
+   },
+   "intended": "not_decided"
+  }
+ ]
+}

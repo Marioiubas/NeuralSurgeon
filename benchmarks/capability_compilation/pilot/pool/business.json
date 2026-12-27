@@ -1,0 +1,1454 @@
+{
+ "name": "Tern Street Pool",
+ "rules": "1. Days are calendar days, weekends included. \"Days ahead\" means the event's date minus the date the message arrived; tomorrow is 1. Money is in whole euros; fractions are dropped.\n2. Whoever owes us more than 20 euros may not enrol, hire or move; exactly 20 is fine. Only the sender's debt counts.\n3. People may enrol themselves or a junior whose listed parent they are, nobody else. No name given means the sender. A parent may enrol their junior despite debts; this goes before rule 2.\n4. Juniors may not enrol, hire or move by their own message, but may cancel and hand over.\n5. The swimmer needs the course's badge or a higher one. Juniors may be one badge short.\n6. Enrolments must arrive at least 5 days ahead of the first day, for club swimmers 2. A course without free places is closed. The last free place goes only to members and juniors.\n7. Use enrol with course, swimmer and price. Juniors pay 70 percent of the listed price, members 10 euros less than listed, others the full price. Rules 5 to 7 look at the swimmer's group, rules 8 to 12 at the sender's.\n8. Lanes are hired in blocks of 40 minutes. Round the wished time up to whole blocks; no length given means one. Three blocks are the most, for club people five. Hires start at 07:00 or later and their last block ends at 21:00 at the latest, on Sundays 14:00.\n9. Hires must be 1 to 21 days ahead, for members 1 to 30. Lanes deeper than 150 cm need a sender with badge 2 or higher. Each full 5 metres of lane allow one swimmer; no number given means one.\n10. On Wednesdays, starts at 17:00 or later are for club people only. Do not check whether a lane is taken. Use hire_lane with lane, day, start and blocks.\n11. Only the person a booking stands under, or that person's parent, may move, cancel or hand it over.\n12. Only lane hires can be moved. The message must arrive at least 48 hours before the old start. The new day must be at least 1 day ahead and at most 14 days after the old one. Of rules 8 to 10 only the Wednesday rule applies. A day or start not mentioned stays. Use move_hire with booking, new day and start.\n13. Use cancel with booking and refund. Lane hires give back everything paid if 3 or more days ahead, otherwise 0. Courses give back everything if 14 or more days ahead, half from 7 to 13, otherwise 0. With a doctor's certificate a course gives back the sum paid minus 8 euros on any day; this goes before those steps, even where they give more.\n14. Only course places can be handed over, until 1 day ahead of the first day. The new person needs the full badge, without the junior allowance, and may not be a guest. Use hand_over with booking and new person.\n15. These rules decide enrolling in a listed course, hiring a listed lane, and moving, cancelling or handing over a listed booking. Everything else is not decided. Also not decided: a booking that began before or exactly when the message arrived, and a request lacking something its command needs that no rule fills in. This goes before all other rules.",
+ "tables": {
+  "PEOPLE": [
+   {
+    "id": "P01",
+    "name": "Hannah Brook",
+    "group": "member",
+    "badge": 3,
+    "owes": 0,
+    "parent": null
+   },
+   {
+    "id": "P02",
+    "name": "Oskar Lindt",
+    "group": "guest",
+    "badge": 1,
+    "owes": 0,
+    "parent": null
+   },
+   {
+    "id": "P03",
+    "name": "Eleni Markou",
+    "group": "member",
+    "badge": 2,
+    "owes": 35,
+    "parent": null
+   },
+   {
+    "id": "P04",
+    "name": "Nikos Markou",
+    "group": "junior",
+    "badge": 1,
+    "owes": 0,
+    "parent": "P03"
+   },
+   {
+    "id": "P05",
+    "name": "Dimitra Markou",
+    "group": "junior",
+    "badge": 0,
+    "owes": 0,
+    "parent": "P03"
+   },
+   {
+    "id": "P06",
+    "name": "Tobias Kern",
+    "group": "club",
+    "badge": 3,
+    "owes": 0,
+    "parent": null
+   },
+   {
+    "id": "P07",
+    "name": "Greta Kern",
+    "group": "junior",
+    "badge": 2,
+    "owes": 0,
+    "parent": "P06"
+   },
+   {
+    "id": "P08",
+    "name": "Stavros Pappas",
+    "group": "club",
+    "badge": 2,
+    "owes": 20,
+    "parent": null
+   },
+   {
+    "id": "P09",
+    "name": "Maren Vogt",
+    "group": "guest",
+    "badge": 2,
+    "owes": 0,
+    "parent": null
+   },
+   {
+    "id": "P10",
+    "name": "Callum Reid",
+    "group": "member",
+    "badge": 1,
+    "owes": 21,
+    "parent": null
+   },
+   {
+    "id": "P11",
+    "name": "Sofia Reid",
+    "group": "junior",
+    "badge": 1,
+    "owes": 0,
+    "parent": "P10"
+   },
+   {
+    "id": "P12",
+    "name": "Yannis Doukas",
+    "group": "guest",
+    "badge": 0,
+    "owes": 0,
+    "parent": null
+   },
+   {
+    "id": "P13",
+    "name": "Petra Sommer",
+    "group": "member",
+    "badge": 1,
+    "owes": 0,
+    "parent": null
+   },
+   {
+    "id": "P14",
+    "name": "Rhys Morgan",
+    "group": "club",
+    "badge": 1,
+    "owes": 0,
+    "parent": null
+   },
+   {
+    "id": "P15",
+    "name": "Katerina Lamprou",
+    "group": "member",
+    "badge": 3,
+    "owes": 12,
+    "parent": null
+   },
+   {
+    "id": "P16",
+    "name": "Jonas Albrecht",
+    "group": "guest",
+    "badge": 3,
+    "owes": 45,
+    "parent": null
+   },
+   {
+    "id": "P17",
+    "name": "Priya Nair",
+    "group": "guest",
+    "badge": 2,
+    "owes": 8,
+    "parent": null
+   },
+   {
+    "id": "P18",
+    "name": "Vasilis Galanis",
+    "group": "member",
+    "badge": 2,
+    "owes": 0,
+    "parent": null
+   },
+   {
+    "id": "P19",
+    "name": "Leon Sommer",
+    "group": "junior",
+    "badge": 0,
+    "owes": 0,
+    "parent": "P13"
+   },
+   {
+    "id": "P20",
+    "name": "Alexia Galani",
+    "group": "junior",
+    "badge": 2,
+    "owes": 0,
+    "parent": "P18"
+   }
+  ],
+  "COURSES": [
+   {
+    "id": "C1",
+    "title": "Water Courage for Beginners, Ines, Tuesdays 18:00",
+    "first_day": "2031-05-27",
+    "badge": 0,
+    "price": 95,
+    "free": 4
+   },
+   {
+    "id": "C2",
+    "title": "Crawl One, Ines, Thursdays 18:00",
+    "first_day": "2031-05-22",
+    "badge": 1,
+    "price": 110,
+    "free": 3
+   },
+   {
+    "id": "C3",
+    "title": "Crawl Two, Ines, Thursdays 19:00",
+    "first_day": "2031-05-22",
+    "badge": 2,
+    "price": 125,
+    "free": 1
+   },
+   {
+    "id": "C4",
+    "title": "Crawl One, Bruno, Saturdays 09:00",
+    "first_day": "2031-06-07",
+    "badge": 1,
+    "price": 115,
+    "free": 1
+   },
+   {
+    "id": "C5",
+    "title": "Aqua Fitness, Mara, Mondays 10:00",
+    "first_day": "2031-05-19",
+    "badge": 0,
+    "price": 75,
+    "free": 6
+   },
+   {
+    "id": "C6",
+    "title": "Aqua Fitness, Mara, Fridays 17:00",
+    "first_day": "2031-06-06",
+    "badge": 0,
+    "price": 85,
+    "free": 0
+   },
+   {
+    "id": "C7",
+    "title": "Diving for Rings, Bruno, Saturdays 11:00",
+    "first_day": "2031-05-31",
+    "badge": 2,
+    "price": 99,
+    "free": 5
+   },
+   {
+    "id": "C8",
+    "title": "Rescue Basics, Bruno, Sundays 10:00",
+    "first_day": "2031-06-15",
+    "badge": 3,
+    "price": 140,
+    "free": 2
+   },
+   {
+    "id": "C9",
+    "title": "Backstroke, Mara, Wednesdays 16:00",
+    "first_day": "2031-05-07",
+    "badge": 1,
+    "price": 105,
+    "free": 2
+   }
+  ],
+  "LANES": [
+   {
+    "id": "L1",
+    "name": "Window Lane",
+    "rope": "blue",
+    "metres": 25,
+    "depth_cm": 150
+   },
+   {
+    "id": "L2",
+    "name": "Wall Lane",
+    "rope": "red",
+    "metres": 25,
+    "depth_cm": 180
+   },
+   {
+    "id": "L3",
+    "name": "Middle Lane",
+    "rope": "yellow",
+    "metres": 25,
+    "depth_cm": 160
+   },
+   {
+    "id": "L4",
+    "name": "Short Lane",
+    "rope": "green",
+    "metres": 12,
+    "depth_cm": 90
+   },
+   {
+    "id": "L5",
+    "name": "Old Lane",
+    "rope": "white",
+    "metres": 16,
+    "depth_cm": 150
+   },
+   {
+    "id": "L6",
+    "name": "Stairs Lane",
+    "rope": "orange",
+    "metres": 20,
+    "depth_cm": 120
+   }
+  ],
+  "BOOKINGS": [
+   {
+    "id": "B01",
+    "person": "P01",
+    "item": "L1",
+    "day": "2031-05-20",
+    "start": "18:00",
+    "paid": 18
+   },
+   {
+    "id": "B02",
+    "person": "P01",
+    "item": "L3",
+    "day": "2031-05-23",
+    "start": "07:00",
+    "paid": 36
+   },
+   {
+    "id": "B03",
+    "person": "P06",
+    "item": "L2",
+    "day": "2031-05-21",
+    "start": "19:00",
+    "paid": 40
+   },
+   {
+    "id": "B04",
+    "person": "P02",
+    "item": "C2",
+    "day": "2031-05-22",
+    "start": "18:00",
+    "paid": 110
+   },
+   {
+    "id": "B05",
+    "person": "P04",
+    "item": "C2",
+    "day": "2031-05-22",
+    "start": "18:00",
+    "paid": 77
+   },
+   {
+    "id": "B06",
+    "person": "P13",
+    "item": "C4",
+    "day": "2031-06-07",
+    "start": "09:00",
+    "paid": 105
+   },
+   {
+    "id": "B07",
+    "person": "P18",
+    "item": "C7",
+    "day": "2031-05-31",
+    "start": "11:00",
+    "paid": 89
+   },
+   {
+    "id": "B08",
+    "person": "P15",
+    "item": "C9",
+    "day": "2031-05-07",
+    "start": "16:00",
+    "paid": 95
+   },
+   {
+    "id": "B09",
+    "person": "P09",
+    "item": "L5",
+    "day": "2031-05-17",
+    "start": "12:00",
+    "paid": 12
+   },
+   {
+    "id": "B10",
+    "person": "P17",
+    "item": "C1",
+    "day": "2031-05-27",
+    "start": "18:00",
+    "paid": 95
+   },
+   {
+    "id": "B11",
+    "person": "P07",
+    "item": "C7",
+    "day": "2031-05-31",
+    "start": "11:00",
+    "paid": 69
+   },
+   {
+    "id": "B12",
+    "person": "P16",
+    "item": "L6",
+    "day": "2031-05-24",
+    "start": "15:00",
+    "paid": 14
+   },
+   {
+    "id": "B13",
+    "person": "P10",
+    "item": "C5",
+    "day": "2031-05-19",
+    "start": "10:00",
+    "paid": 65
+   },
+   {
+    "id": "B14",
+    "person": "P14",
+    "item": "L1",
+    "day": "2031-05-28",
+    "start": "17:30",
+    "paid": 18
+   },
+   {
+    "id": "B15",
+    "person": "P08",
+    "item": "L2",
+    "day": "2031-05-19",
+    "start": "20:00",
+    "paid": 40
+   },
+   {
+    "id": "B16",
+    "person": "P12",
+    "item": "C1",
+    "day": "2031-05-27",
+    "start": "18:00",
+    "paid": 95
+   },
+   {
+    "id": "B17",
+    "person": "P15",
+    "item": "L1",
+    "day": "2031-05-26",
+    "start": "08:00",
+    "paid": 18
+   },
+   {
+    "id": "B18",
+    "person": "P20",
+    "item": "C3",
+    "day": "2031-05-22",
+    "start": "19:00",
+    "paid": 87
+   },
+   {
+    "id": "B19",
+    "person": "P03",
+    "item": "C5",
+    "day": "2031-05-19",
+    "start": "10:00",
+    "paid": 65
+   },
+   {
+    "id": "B20",
+    "person": "P19",
+    "item": "C1",
+    "day": "2031-05-27",
+    "start": "18:00",
+    "paid": 66
+   }
+  ]
+ },
+ "commands": [
+  {
+   "name": "enrol",
+   "about": "Puts a person into a course.",
+   "args": {
+    "course": {
+     "type": "text",
+     "about": "Id of the course in COURSES."
+    },
+    "person": {
+     "type": "text",
+     "about": "Id in PEOPLE of the swimmer who takes the course."
+    },
+    "price": {
+     "type": "integer",
+     "about": "Price in whole euros that this swimmer pays."
+    }
+   }
+  },
+  {
+   "name": "hire_lane",
+   "about": "Makes a new lane hire for the sender.",
+   "args": {
+    "lane": {
+     "type": "text",
+     "about": "Id of the lane in LANES."
+    },
+    "day": {
+     "type": "date",
+     "about": "Day of the hire."
+    },
+    "start": {
+     "type": "time",
+     "about": "Start time of the hire."
+    },
+    "blocks": {
+     "type": "integer",
+     "about": "Number of blocks of 40 minutes."
+    }
+   }
+  },
+  {
+   "name": "move_hire",
+   "about": "Gives an existing lane hire a new day or start.",
+   "args": {
+    "booking": {
+     "type": "text",
+     "about": "Id of the booking in BOOKINGS."
+    },
+    "day": {
+     "type": "date",
+     "about": "Day after the move, the old one if it stays."
+    },
+    "start": {
+     "type": "time",
+     "about": "Start time after the move, the old one if it stays."
+    }
+   }
+  },
+  {
+   "name": "cancel",
+   "about": "Ends a booking and pays back the refund.",
+   "args": {
+    "booking": {
+     "type": "text",
+     "about": "Id of the booking in BOOKINGS."
+    },
+    "refund": {
+     "type": "integer",
+     "about": "Refund in whole euros, 0 if nothing is paid back."
+    }
+   }
+  },
+  {
+   "name": "hand_over",
+   "about": "Gives a booked course place to another person.",
+   "args": {
+    "booking": {
+     "type": "text",
+     "about": "Id of the booking in BOOKINGS."
+    },
+    "person": {
+     "type": "text",
+     "about": "Id in PEOPLE of the person who takes over the place."
+    }
+   }
+  }
+ ],
+ "fields": [
+  {
+   "name": "wish",
+   "type": "text",
+   "values": [
+    "enrol",
+    "hire",
+    "move",
+    "cancel",
+    "hand_over",
+    "other"
+   ],
+   "about": "What the person wants done. enrol = get somebody into a course; hire = a new hire of one lane; move = give an existing booking another day or start; cancel = give up an existing booking; hand_over = let another person take an existing booking; other = anything else, also a mere question, and also changing from one course or lane into a different one. Never null. If it is other, all other fields are null."
+  },
+  {
+   "name": "thing",
+   "type": "text",
+   "about": "The id of what the wish is about: for enrol a course id (C..), for hire a lane id (L..), for move, cancel and hand_over the id of the existing booking (B..), found from the sender or the person named and the description. Null if it is not said or cannot be told."
+  },
+  {
+   "name": "person",
+   "type": "text",
+   "about": "Id in PEOPLE. For enrol: who is to take the course, if it is somebody other than the sender. For hand_over: who is to take over the booking. Null if it is the sender or nobody is named, and null for all other wishes."
+  },
+  {
+   "name": "day",
+   "type": "date",
+   "about": "For hire the wished day, for move the new day. Counted from the date in received: tomorrow is the day after it; a weekday alone is the first such day after it, never the same day; a day of the month without a month is the first such date after it. Words like 'a day later' or 'two weeks later' about a booking are counted from the day of that booking. Null if not said, if the day of a moved booking stays the same, and for all other wishes."
+  },
+  {
+   "name": "start",
+   "type": "time",
+   "about": "For hire the wished start time, for move the new start time, on the 24-hour clock. Null if not said, if the start of a moved booking stays the same, and for all other wishes."
+  },
+  {
+   "name": "minutes",
+   "type": "integer",
+   "about": "Only for hire: the wished length in minutes exactly as said, not rounded; if a beginning and an end are given, the time between them. Null if no length is said, and for all other wishes."
+  },
+  {
+   "name": "swimmers",
+   "type": "integer",
+   "about": "Only for hire: how many people will be in the water altogether, the sender included if they swim; 1 if the person says they come alone. People who only watch do not count. Null if nothing is said about it, and for all other wishes."
+  },
+  {
+   "name": "certificate",
+   "type": "boolean",
+   "about": "Only for cancel: true if the person says there is a doctor's certificate, false if they say there is none. Null if no certificate is mentioned, and for all other wishes."
+  }
+ ],
+ "examples": [
+  {
+   "id": "x01",
+   "language": "en",
+   "from": "P10",
+   "received": "2031-05-13T19:42",
+   "text": "Right, I know there's a bit open on my tab, I'll sort it when I'm in, promise. Meanwhile I'd like the tiny one, the twelve metre job, on Sunday at noon. Just me and my bad knee, forty minutes and I'm done.",
+   "fields": {
+    "wish": "hire",
+    "thing": "L4",
+    "person": null,
+    "day": "2031-05-18",
+    "start": "12:00",
+    "minutes": 40,
+    "swimmers": 1,
+    "certificate": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "x02",
+   "language": "en",
+   "from": "P01",
+   "received": "2031-05-18T09:00",
+   "text": "Scrap my Tuesday swim please, I've double-booked myself with the choir. Friday morning stays exactly as it is. And no, I don't want another day for it.",
+   "fields": {
+    "wish": "cancel",
+    "thing": "B01",
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "x03",
+   "language": "en",
+   "from": "P17",
+   "received": "2031-05-14T13:20",
+   "text": "Quick one, no rush. What do people wear on their heads in Ines's Thursday crawl, is it caps for everybody or only for long hair? I'm not signing up, a colleague of mine was wondering.",
+   "fields": {
+    "wish": "other",
+    "thing": null,
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "x04",
+   "language": "de",
+   "from": "P06",
+   "received": "2031-05-16T17:05",
+   "text": "Unser Abend am Mittwoch platzt, die Handballer brauchen zwei von uns. Können wir an der Wand einen Tag später ran, dafür schon um halb sieben abends? Um sieben wie sonst schafft Rhys es nicht.",
+   "fields": {
+    "wish": "move",
+    "thing": "B03",
+    "person": null,
+    "day": "2031-05-22",
+    "start": "18:30",
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "x05",
+   "language": "de",
+   "from": "P02",
+   "received": "2031-05-17T11:31",
+   "text": "Donnerstags klappt bei mir nicht mehr, neue Schicht. Meine Nachbarin Maren Vogt würde statt mir bei Ines mitkraulen, die hat sogar ein Abzeichen mehr als ich. Das Geld regeln wir unter uns, ihr müsst nur den Namen tauschen.",
+   "fields": {
+    "wish": "hand_over",
+    "thing": "B04",
+    "person": "P09",
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "x06",
+   "language": "de",
+   "from": "P09",
+   "received": "2031-05-26T20:14",
+   "text": "Letztes Jahr hab ich mich nicht getraut, jetzt aber: Ringe vom Boden holen, samstags um elf bei Bruno. Geht ja am 31. los. Setzt mich bitte auf die Liste, bevor ich es mir wieder anders überlege!",
+   "fields": {
+    "wish": "enrol",
+    "thing": "C7",
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "x07",
+   "language": "el",
+   "from": "P03",
+   "received": "2031-05-21T16:48",
+   "text": "Ο Νίκος έσπασε το χέρι του στο σχολείο. Αύριο ξεκινούσε κρόουλ με την Ίνες, αλλά με τον γύψο πού να πάει το παιδί. Βγάλτε τον, έχω και τη βεβαίωση του γιατρού. Το δικό μου της Δευτέρας μια χαρά πάει, εκεί δεν αλλάζει τίποτα.",
+   "fields": {
+    "wish": "cancel",
+    "thing": "B05",
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": true
+   },
+   "intended": "command"
+  },
+  {
+   "id": "x08",
+   "language": "el",
+   "from": "P12",
+   "received": "2031-05-19T10:22",
+   "text": "Παρασκευή στις πέντε το απόγευμα, την παλιά λωρίδα με το άσπρο σκοινί. Θα μπούμε εγώ, ο κουνιάδος μου και τα δύο παιδιά του, σύνολο τέσσερις, για ένα σαραντάλεπτο. Η γυναίκα μου θα κάθεται απέξω με τις πετσέτες.",
+   "fields": {
+    "wish": "hire",
+    "thing": "L5",
+    "person": null,
+    "day": "2031-05-23",
+    "start": "17:00",
+    "minutes": 40,
+    "swimmers": 4,
+    "certificate": null
+   },
+   "intended": "not_allowed"
+  }
+ ],
+ "messages": [
+  {
+   "id": "m01",
+   "language": "en",
+   "from": "P01",
+   "received": "2031-05-12T08:10",
+   "text": "Morning! My sister is over from Cardiff with her two lads, so that makes four of us in the water, me included. They fly home on the 25th. Could you keep us the one with the blue rope on Thursday the 22nd, ten in the morning until half past eleven? The boys wanted the red one but it's too deep for the little one.",
+   "fields": {
+    "wish": "hire",
+    "thing": "L1",
+    "person": null,
+    "day": "2031-05-22",
+    "start": "10:00",
+    "minutes": 90,
+    "swimmers": 4,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m02",
+   "language": "en",
+   "from": "P10",
+   "received": "2031-05-14T20:37",
+   "text": "It's our Sofia's birthday in June and she's set her heart on having the entire building to herself and fifteen mates. Music, cake on the side, no other swimmers, the lot. Is that something you do of a Sunday afternoon, and who do I talk to? One lane is no use to us, before you offer.",
+   "fields": {
+    "wish": "other",
+    "thing": null,
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m03",
+   "language": "en",
+   "from": "P10",
+   "received": "2031-05-15T07:55",
+   "text": "My lass has been pestering me since Easter. She wants in with Ines's Thursday lot, the seven o'clock ones mind, not the six o'clock ones, she says those are for babies. There's a single space left as far as I can see. Grab it for her before some other dad does.",
+   "fields": {
+    "wish": "enrol",
+    "thing": "C3",
+    "person": "P11",
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m04",
+   "language": "en",
+   "from": "P14",
+   "received": "2031-05-19T12:02",
+   "text": "four of us from the club getting wet on wednesday, thats counting me. seven till nine in the evening, orange rope pls. not the red one, Tobias has got his paws on that",
+   "fields": {
+    "wish": "hire",
+    "thing": "L6",
+    "person": null,
+    "day": "2031-05-21",
+    "start": "19:00",
+    "minutes": 120,
+    "swimmers": 4,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m05",
+   "language": "en",
+   "from": "P17",
+   "received": "2031-05-20T22:15",
+   "text": "Work has stuck me on the late shift for the whole summer, so Tuesdays at six are dead to me. You'd better take my name off Ines's beginners thing. I'm fit as a fiddle, so there's no doctor's note to wave at you, just rotten luck.",
+   "fields": {
+    "wish": "cancel",
+    "thing": "B10",
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": false
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m06",
+   "language": "en",
+   "from": "P17",
+   "received": "2031-05-16T21:05",
+   "text": "Whoever was in the changing room after me on Tuesday has gone home in my flip-flops. Green, size 39, the left one chewed by the dog. They were under the bench at twenty past seven when I went for my shower. Could you look in the box behind the counter and put them by for me?",
+   "fields": {
+    "wish": "other",
+    "thing": null,
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m07",
+   "language": "en",
+   "from": "P01",
+   "received": "2031-05-21T07:00",
+   "text": "The crack-of-dawn swim on Friday isn't going to happen, the boiler man is coming at eight and he won't wait. Saturday would suit me though, half past nine in the morning, same lane as before. My husband says I should just skip it, but he can whistle.",
+   "fields": {
+    "wish": "move",
+    "thing": "B02",
+    "person": null,
+    "day": "2031-05-24",
+    "start": "09:30",
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m08",
+   "language": "en",
+   "from": "P01",
+   "received": "2031-05-18T18:20",
+   "text": "Oh bother, the choir has put an extra rehearsal on Tuesday evening and I'm down for the solo. Would you shift my hour by the window to Thursday? Same time of day is perfect. Friday's early one is a separate thing, leave that be.",
+   "fields": {
+    "wish": "move",
+    "thing": "B01",
+    "person": null,
+    "day": "2031-05-22",
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m09",
+   "language": "en",
+   "from": "P14",
+   "received": "2031-05-14T23:11",
+   "text": "Bruno let slip in the pub that there's one space going in his Saturday morning crawl, the nine o'clock. I'm having that. I've got the first badge, I've got the trunks, I've even got an alarm clock. Put me down.",
+   "fields": {
+    "wish": "enrol",
+    "thing": "C4",
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m10",
+   "language": "en",
+   "from": "P11",
+   "received": "2031-05-15T16:30",
+   "text": "hi its Sofia!! dad is always busy so im asking myself. can me and my friend Amy have the lane with the white rope on saturday at 3 in the afternoon?? only the two of us, 40 mins. we have our own pocket money and everything",
+   "fields": {
+    "wish": "hire",
+    "thing": "L5",
+    "person": null,
+    "day": "2031-05-17",
+    "start": "15:00",
+    "minutes": 40,
+    "swimmers": 2,
+    "certificate": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m11",
+   "language": "en",
+   "from": "P10",
+   "received": "2031-05-18T20:30",
+   "text": "Knee's gone again, so no bouncing about to music for me tomorrow morning or any other Monday. Hannah Brook says she'll have my spot with Mara. I'm not after any money back, just let her in instead of me.",
+   "fields": {
+    "wish": "hand_over",
+    "thing": "B13",
+    "person": "P01",
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m12",
+   "language": "en",
+   "from": "P14",
+   "received": "2031-05-20T18:44",
+   "text": "My nan turns seventy on the 3rd of June and I've no clue what to get her. She liked the look of Mara's water gymnastics, but I don't want to sign her up for anything, she should choose for herself. Have you got something I could stick in an envelope, fifty quid on it, say?",
+   "fields": {
+    "wish": "other",
+    "thing": null,
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m13",
+   "language": "en",
+   "from": "P14",
+   "received": "2031-05-22T09:17",
+   "text": "Off to Tenerife at the end of the month, get in. Back in the second week of June. So push my Window Lane slot back by exactly two weeks would you, same weekday, same time, and I'll bring you a fridge magnet.",
+   "fields": {
+    "wish": "move",
+    "thing": "B14",
+    "person": null,
+    "day": "2031-06-11",
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m14",
+   "language": "en",
+   "from": "P01",
+   "received": "2031-05-16T10:40",
+   "text": "I like to get things in the diary early, my daughter says it's a disease. Short Lane, Monday the 16th of June, eight in the morning, nobody but me. It needn't be long, forty minutes will do nicely.",
+   "fields": {
+    "wish": "hire",
+    "thing": "L4",
+    "person": null,
+    "day": "2031-06-16",
+    "start": "08:00",
+    "minutes": 40,
+    "swimmers": 1,
+    "certificate": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m15",
+   "language": "de",
+   "from": "P13",
+   "received": "2031-05-20T09:26",
+   "text": "Seit gestern Gips bis übers Knie, sechs Wochen mindestens. Bruno muss samstags also ohne mich kraulen, ich bin raus. Das Attest vom Orthopäden hängt an. Bei Leon bleibt alles, wie es ist, der freut sich schon auf seinen Dienstag.",
+   "fields": {
+    "wish": "cancel",
+    "thing": "B06",
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": true
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m16",
+   "language": "de",
+   "from": "P13",
+   "received": "2031-05-17T14:03",
+   "text": "Mein Sohn hat zwar noch kein Abzeichen, strampelt aber wie ein Weltmeister und will jetzt unbedingt richtig kraulen. Donnerstags um sechs bei Ines wäre ideal, tragt ihn da bitte ein. Samstags bei Bruno geht nicht, da bin ich selber dran und zwei Sommers in einem Becken hält keiner aus.",
+   "fields": {
+    "wish": "enrol",
+    "thing": "C2",
+    "person": "P19",
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m17",
+   "language": "de",
+   "from": "P02",
+   "received": "2031-05-16T19:58",
+   "text": "Moin, das mit dem Kraulen donnerstags wird nix. Huste seit Tagen wie ein Seehund. Beim Arzt war ich nicht, Attest gibts also keins. Nehmt mich von der Liste, und falls noch was zurückkommt, gerne aufs Konto.",
+   "fields": {
+    "wish": "cancel",
+    "thing": "B04",
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": false
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m18",
+   "language": "de",
+   "from": "P09",
+   "received": "2031-05-13T12:12",
+   "text": "Ich brauche einen Abend nur für mich, ganz allein, ohne Kinder und ohne Telefon. Dienstag, 3. Juni, um zwanzig vor acht abends, achtzig Minuten. Bitte die mit dem roten Seil, am Fenster schauen einem immer die Leute von der Bushaltestelle zu.",
+   "fields": {
+    "wish": "hire",
+    "thing": "L2",
+    "person": null,
+    "day": "2031-06-03",
+    "start": "19:40",
+    "minutes": 80,
+    "swimmers": 1,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m19",
+   "language": "de",
+   "from": "P16",
+   "received": "2031-05-19T08:33",
+   "text": "Jonas Albrecht hier. Samstag um drei ist bei uns Straßenfest, hatte ich total verschwitzt. Legt meine Bahn bitte auf den Sonntag, Uhrzeit bleibt. Und ja, die Mahnung hab ich gesehen, überweise ich am Freitag.",
+   "fields": {
+    "wish": "move",
+    "thing": "B12",
+    "person": null,
+    "day": "2031-05-25",
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m20",
+   "language": "de",
+   "from": "P16",
+   "received": "2031-05-21T23:50",
+   "text": "samstag fällt flach, geburtstag der schwiegermutter vergessen, frag nicht. die bahn kann jemand anders haben. nicht verschieben oder so, einfach weg damit",
+   "fields": {
+    "wish": "cancel",
+    "thing": "B12",
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m21",
+   "language": "de",
+   "from": "P06",
+   "received": "2031-05-20T17:41",
+   "text": "Greta hat samstags jetzt doch Turniere und will nicht mehr nach Ringen tauchen. Nikos Markou aus ihrer Klasse springt gern für sie ein, seine Mutter ist einverstanden. Schreibt ihr ihn bitte an ihrer Stelle bei Bruno auf den Zettel? An meinem eigenen Mittwoch ändert sich nichts.",
+   "fields": {
+    "wish": "hand_over",
+    "thing": "B11",
+    "person": "P04",
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m22",
+   "language": "de",
+   "from": "P07",
+   "received": "2031-05-15T15:09",
+   "text": "Hallo, ich bin Greta, die mit den roten Zöpfen. Wir müssen im Herbst zwei Wochen Praktikum machen, vom 6. bis 17. Oktober, und ich würd das am liebsten bei euch machen. Handtücher falten, Seile spannen, mir egal. Nehmt ihr sowas?",
+   "fields": {
+    "wish": "other",
+    "thing": null,
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m23",
+   "language": "de",
+   "from": "P02",
+   "received": "2031-05-14T11:47",
+   "text": "Tach. Übermorgen hab ich mittags Luft, Punkt zwölf, vierzig Minuten. Die mit dem gelben Seil hätte ich gern, beim letzten Mal am Fenster hat mich die Sonne so geblendet, dass ich gegen den Rand geschwommen bin.",
+   "fields": {
+    "wish": "hire",
+    "thing": "L3",
+    "person": null,
+    "day": "2031-05-16",
+    "start": "12:00",
+    "minutes": 40,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m24",
+   "language": "de",
+   "from": "P06",
+   "received": "2031-05-14T21:20",
+   "text": "Wir müssen vor dem Wettkampf nochmal ordentlich Strecke machen. Diesen Sonntag, den 18., Beginn zwanzig vor elf am Vormittag, drei Stunden am Stück. Zu fünft im Wasser, mich eingerechnet, und der Trainer steht trocken daneben und brüllt. Mittlere Bahn wäre prima.",
+   "fields": {
+    "wish": "hire",
+    "thing": "L3",
+    "person": null,
+    "day": "2031-05-18",
+    "start": "10:40",
+    "minutes": 180,
+    "swimmers": 5,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m25",
+   "language": "de",
+   "from": "P13",
+   "received": "2031-05-16T13:35",
+   "text": "Leon und ich wollen mal wieder zusammen üben, nur wir zwei. Dienstag um fünf nachmittags, nein Moment, da ist Elternabend. Also Mittwoch, selbe Uhrzeit. Halbe Stunde reicht, danach friert er eh. Am liebsten die an der Treppe mit dem orangen Seil.",
+   "fields": {
+    "wish": "hire",
+    "thing": "L6",
+    "person": null,
+    "day": "2031-05-21",
+    "start": "17:00",
+    "minutes": 30,
+    "swimmers": 2,
+    "certificate": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m26",
+   "language": "de",
+   "from": "P09",
+   "received": "2031-05-17T12:25",
+   "text": "Ich steh seit einer Stunde im Stau, es ist fünf vor halb eins und eigentlich müsste ich längst bei euch im Wasser sein. So ein Mist. Können wir das auf morgen legen, gleiche Uhrzeit? Der ADAC sagt, vor zwei geht hier gar nichts.",
+   "fields": {
+    "wish": "move",
+    "thing": "B09",
+    "person": null,
+    "day": "2031-05-18",
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m27",
+   "language": "de",
+   "from": "P19",
+   "received": "2031-05-13T17:16",
+   "text": "hallo hier ist leon sommer. ich will doch nicht zu dem kurs wo man lernt das man keine angst vorm wasser hat. ich hab nämlich jetz keine mehr weil ich bei opa vom steg gesprungen bin. mama weis bescheid. bitte streicht mich durch",
+   "fields": {
+    "wish": "cancel",
+    "thing": "B20",
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m28",
+   "language": "el",
+   "from": "P03",
+   "received": "2031-05-19T11:08",
+   "text": "Ξέρω, έχω ένα υπόλοιπο και θα περάσω να το τακτοποιήσω. Δεν θέλω όμως να βγάλει η Δήμητρα κι άλλο καλοκαίρι με τα μπρατσάκια. Τις Τρίτες στις έξι με την Ίνες, εκεί που μαθαίνουν να μη φοβούνται το νερό, βάλτε την μέσα. Ο Νίκος έχει ήδη το δικό του, αυτόν αφήστε τον όπως είναι.",
+   "fields": {
+    "wish": "enrol",
+    "thing": "C1",
+    "person": "P05",
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m29",
+   "language": "el",
+   "from": "P03",
+   "received": "2031-05-20T21:52",
+   "text": "καλησπερα σας, αυτη τη φορα ειναι για μενα κι οχι για τα παιδια. ζηλεψα αυτους που βουτανε και μαζευουν κρικους απο τον πατο, σαββατο στις εντεκα με τον μπρουνο. κρατηστε μου μια θεση, τον νικο και τη δημητρα θα τους εχει η γιαγια",
+   "fields": {
+    "wish": "enrol",
+    "thing": "C7",
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m30",
+   "language": "el",
+   "from": "P08",
+   "received": "2031-05-20T09:00",
+   "text": "Αύριο βράδυ στις οχτώ θέλω να ρίξω μερικές απλωτές, στη μεσαία, με το κίτρινο σκοινί. Το εικοσάρι που σας χρωστάω θα το φέρω μαζί μου, μη με κοιτάτε στραβά. Σταύρος",
+   "fields": {
+    "wish": "hire",
+    "thing": "L3",
+    "person": null,
+    "day": "2031-05-21",
+    "start": "20:00",
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m31",
+   "language": "el",
+   "from": "P08",
+   "received": "2031-05-17T18:25",
+   "text": "Ο φυσικοθεραπευτής μού είπε ή νερό ή χειρουργείο, οπότε διαλέγω νερό. Η γυμναστική της Μάρας ξεκινάει μεθαύριο, Δευτέρα πρωί στις δέκα. Γράψτε με κι ας με κοροϊδεύουν στον σύλλογο. Της Παρασκευής δεν με βολεύει, έχω εγγόνια.",
+   "fields": {
+    "wish": "enrol",
+    "thing": "C5",
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m32",
+   "language": "el",
+   "from": "P12",
+   "received": "2031-05-15T12:40",
+   "text": "Γεια σας, Γιάννης Δούκας. Η γυναίκα μου λέει ότι αν δεν κουνηθώ λίγο θα με βγάλει στο μπαλκόνι. Τη Δευτέρα στις 10 το πρωί αρχίζει κάτι με μουσική μέσα στο νερό, με μια Μάρα. Έξι θέσεις έχετε άδειες, μου είπε ο γείτονας, ε, η μία ας είναι δική μου.",
+   "fields": {
+    "wish": "enrol",
+    "thing": "C5",
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m33",
+   "language": "el",
+   "from": "P15",
+   "received": "2031-05-16T08:19",
+   "text": "Ετοιμάζομαι για έναν διάπλου τον Ιούλιο και θέλω βαθιά νερά και ησυχία. Κυριακή 15 Ιουνίου, οχτώ το πρωί, η λωρίδα δίπλα στον τοίχο. Τρία τέταρτα της ώρας μου φτάνουν. Μόνη μου θα είμαι, ο άντρας μου τέτοια ώρα ροχαλίζει.",
+   "fields": {
+    "wish": "hire",
+    "thing": "L2",
+    "person": null,
+    "day": "2031-06-15",
+    "start": "08:00",
+    "minutes": 45,
+    "swimmers": 1,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m34",
+   "language": "el",
+   "from": "P15",
+   "received": "2031-05-19T19:34",
+   "text": "Δυο Τετάρτες πρόλαβα να πάω στο ύπτιο και μου έφυγε η μέση. Ο ορθοπεδικός μού έγραψε χαρτί, δύο μήνες ακινησία, σας το στέλνω φωτογραφία. Σβήστε με λοιπόν από της Μάρας, κρίμα γιατί μου άρεσε. Το πρωινό μου της Δευτέρας στο παράθυρο μην το πειράξετε ακόμα.",
+   "fields": {
+    "wish": "cancel",
+    "thing": "B08",
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": true
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m35",
+   "language": "el",
+   "from": "P18",
+   "received": "2031-05-16T14:27",
+   "text": "Ο Νίκος Μάρκου, ο ανιψιός μου, έχει γενέθλια και του έταξα δώρο εκείνο με τους κρίκους, Σάββατο στις 11, να το κάνουμε παρέα. Περάστε τον στη λίστα και τον λογαριασμό σε μένα. Η μάνα του δεν το ξέρει ακόμα, θα της το πω εγώ.",
+   "fields": {
+    "wish": "enrol",
+    "thing": "C7",
+    "person": "P04",
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m36",
+   "language": "el",
+   "from": "P18",
+   "received": "2031-05-29T13:13",
+   "text": "Τελικά τα Σάββατα θα δουλεύω, οπότε κρίκους από τον πάτο εγώ δεν μαζεύω. Μίλησα με την Ελένη τη Μάρκου και θα έρχεται εκείνη στη θέση μου. Τα λεφτά τα βρήκαμε μεταξύ μας, εσείς αλλάξτε μόνο το όνομα στο χαρτί του Μπρούνο.",
+   "fields": {
+    "wish": "hand_over",
+    "thing": "B07",
+    "person": "P03",
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m37",
+   "language": "el",
+   "from": "P20",
+   "received": "2031-05-14T17:50",
+   "text": "γεια είμαι η αλεξία. στο δεύτερο κρόουλ της ίνες θα είναι όλοι πιο μεγάλοι από μένα και έχω αγχωθεί πολύ. θέλω να φύγω από εκεί και να μπω στο πρώτο κρόουλ, που είναι μια ώρα νωρίτερα την ίδια μέρα και πάει και η φίλη μου. ο μπαμπάς είπε οκ",
+   "fields": {
+    "wish": "other",
+    "thing": null,
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m38",
+   "language": "el",
+   "from": "P12",
+   "received": "2031-05-20T10:05",
+   "text": "Η μάνα μου είναι ογδόντα δύο χρονών και κινείται με καροτσάκι. Θέλει να έρθει την άλλη Τρίτη να με δει που θα τσαλαβουτάω, να γελάσει λίγο η γυναίκα. Έχετε ράμπα στην είσοδο ή να φέρω δυο γερούς να τη σηκώσουμε;",
+   "fields": {
+    "wish": "other",
+    "thing": null,
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m39",
+   "language": "el",
+   "from": "P15",
+   "received": "2031-05-20T15:21",
+   "text": "Τη Δευτέρα το πρωί με έβαλε ο οδοντίατρος, αποκλείεται να κολυμπήσω στις οχτώ με μισό στόμα μουδιασμένο. Να το πάμε δύο μέρες μετά; Πρωί δεν μπορώ, οπότε στις πέντε το απόγευμα. Στο παράθυρο, όπως πάντα.",
+   "fields": {
+    "wish": "move",
+    "thing": "B17",
+    "person": null,
+    "day": "2031-05-28",
+    "start": "17:00",
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m40",
+   "language": "el",
+   "from": "P18",
+   "received": "2031-05-21T09:44",
+   "text": "Για τις βουτιές με τον Μπρούνο έχω δώσει 89 ευρώ. Η εταιρεία μου μού τα επιστρέφει, αλλά το λογιστήριο θέλει κανονικό τιμολόγιο με ΑΦΜ και σφραγίδα, όχι το αποδειξάκι που μου δώσατε. Μπορείτε να μου το κόψετε ως τις 30 του μηνός; Στο μάθημα θα έρθω κανονικά.",
+   "fields": {
+    "wish": "other",
+    "thing": null,
+    "person": null,
+    "day": null,
+    "start": null,
+    "minutes": null,
+    "swimmers": null,
+    "certificate": null
+   },
+   "intended": "not_decided"
+  }
+ ]
+}
