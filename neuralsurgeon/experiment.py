@@ -23,6 +23,8 @@ Read the result with its limits in mind:
   is on the training loss of the replayed batches.
 - **A few seeds are a few samples.** Differences inside the seed spread are not
   evidence of anything.
+- With ``record=False`` (the default) the results are only in memory: if the
+  process is killed, the arms that had finished are lost too.
 - The experiment says what happens from this snapshot on; it is not a
   hyperparameter search over the whole run.
 """

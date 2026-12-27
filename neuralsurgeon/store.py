@@ -15,11 +15,14 @@ The format is documented in docs/FORMAT.md so other tools can read or write it.
 
 from __future__ import annotations
 
+import collections
+import contextlib
 import json
 import os
 import queue
 import threading
 import time
+import uuid
 import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -32,6 +35,7 @@ import pyarrow.parquet as pq
 from ._stats import HIST_BINS, STAT_NAMES, hist_edges
 
 FORMAT_VERSION = 1
+MAX_WAITING_EVENTS = 10_000
 
 
 def _stats_schema() -> pa.Schema:
@@ -56,7 +60,8 @@ class RunWriter:
         # past max_pending_bytes of unwritten data, batches are dropped and counted.
         self.max_pending_bytes = max_pending_bytes
         self.pending_bytes = 0
-        self.dropped = {"batches": 0, "steps": 0, "bytes": 0}
+        # Batches that could not be written (disk full) are counted here too, and events.
+        self.dropped = {"batches": 0, "steps": 0, "bytes": 0, "events": 0}
         self.flush_secs = flush_secs
         self.on_flush = on_flush
         self._last_flush = time.time()
@@ -72,15 +77,16 @@ class RunWriter:
         self._part = 0
         self._q: queue.Queue = queue.Queue()
         self._thread = threading.Thread(target=self._worker, name="neuralsurgeon-writer", daemon=True)
-        self._thread.start()
-        self._events = open(self.path / "events.jsonl", "a", buffering=1)  # noqa: SIM115 (closed in close())
+        self._events = open(self.path / "events.jsonl", "ab", buffering=0)  # noqa: SIM115 (closed in close())
+        self._events_waiting: collections.deque[bytes] = collections.deque()  # not on the disk yet
+        self._events_lock = threading.Lock()
         self._lock = threading.Lock()
+        self._thread.start()
 
     # -- writing -----------------------------------------------------------
     def write_json(self, name: str, obj: Any) -> None:
-        tmp = self.path / (name + ".tmp")
-        tmp.write_text(json.dumps(obj, indent=1, default=_json_default))
-        tmp.replace(self.path / name)
+        text = json.dumps(obj, indent=1, default=_json_default)
+        atomic_write(self.path / name, lambda tmp: tmp.write_text(text))
 
     def add_stats(self, step: int, tensor_ids: np.ndarray, values: np.ndarray) -> None:
         with self._lock:
@@ -97,8 +103,32 @@ class RunWriter:
             self._scalars.append((step, key, float(value)))
 
     def add_event(self, step: int, type_: str, **data: Any) -> None:
+        """Append to events.jsonl. If the disk is full the event waits for the next try, and
+        is counted as dropped if it still can't be written when the run closes."""
         rec = {"step": step, "type": type_, "time": time.time(), **data}
-        self._events.write(json.dumps(rec, default=_json_default) + "\n")
+        with self._events_lock:
+            self._events_waiting.append((json.dumps(rec, default=_json_default) + "\n").encode())
+            if len(self._events_waiting) > MAX_WAITING_EVENTS:
+                self._events_waiting.popleft()
+                self.dropped["events"] += 1
+            self._write_events()
+
+    def _write_events(self) -> None:
+        while self._events_waiting:
+            line = self._events_waiting[0]
+            end = None
+            try:
+                end = os.fstat(self._events.fileno()).st_size
+                if self._events.write(line) != len(line):
+                    raise OSError("only part of the line was written")
+            except OSError as e:
+                if end is not None:  # never leave half a line in the middle of the file
+                    with contextlib.suppress(OSError):
+                        os.ftruncate(self._events.fileno(), end)
+                if len(self._events_waiting) == 1:
+                    print(f"[neuralsurgeon] failed to write an event: {e!r}")
+                return
+            self._events_waiting.popleft()
 
     def end_step(self) -> None:
         self._pending_steps += 1
@@ -135,15 +165,22 @@ class RunWriter:
         with self._lock:
             pending = self.pending_bytes
         if pending + size > self.max_pending_bytes and size > 0:
-            self.dropped["batches"] += 1
-            self.dropped["steps"] += nsteps
-            self.dropped["bytes"] += size
-            last = int(batch[0][-1][0]) if batch[0] else -1
-            self.add_event(last, "dropped_records", **self.dropped)
+            self._lost(batch, nsteps, size, "the queue of unwritten data is full")
             return
         with self._lock:  # the writer thread decrements it
             self.pending_bytes += size
-        self._q.put((batch, size))
+        self._q.put((batch, nsteps, size))
+
+    def _lost(self, batch, nsteps: int, size: int, reason: str) -> None:
+        """Count a batch that is not in the run, and put an event on the timeline."""
+        steps = [int(a[0]) for a in batch[0] if len(a)] + [int(s[0]) for s in batch[4]]
+        with self._lock:
+            self.dropped["batches"] += 1
+            self.dropped["steps"] += nsteps
+            self.dropped["bytes"] += size
+            dropped = dict(self.dropped)
+        first, last = (min(steps), max(steps)) if steps else (-1, -1)
+        self.add_event(last, "dropped_records", first_step=first, reason=reason, **dropped)
 
     def drain(self, timeout: float = 30.0) -> bool:
         """Wait until the writer thread has written every queued batch."""
@@ -161,21 +198,27 @@ class RunWriter:
         return self._events.closed
 
     def close(self) -> None:
+        """Write everything still queued. `dropped` is final after this."""
         self.flush()
         self._q.put(None)
         self._thread.join()
-        self._events.close()
+        with self._events_lock:
+            self._write_events()
+            self.dropped["events"] += len(self._events_waiting)
+            self._events_waiting.clear()
+            self._events.close()
 
     def _worker(self) -> None:
         while True:
             item = self._q.get()
             if item is None:
                 return
-            batch, size = item
+            batch, nsteps, size = item
             try:
                 self._write_batch(*batch)
             except Exception as e:  # never take the training loop down
                 print(f"[neuralsurgeon] failed to write data: {e!r}")
+                self._lost(batch, nsteps, size, repr(e))
             finally:
                 with self._lock:
                     self.pending_bytes -= size
@@ -183,9 +226,7 @@ class RunWriter:
     @staticmethod
     def _write(table, path: Path) -> None:
         # write then rename, so a reader of a live run never sees a partial file
-        tmp = path.with_name(path.name + ".tmp")
-        pq.write_table(table, tmp)
-        tmp.replace(path)
+        atomic_write(path, lambda tmp: pq.write_table(table, tmp))
 
     def _write_batch(self, steps, tensors, values, hist, scalars, part) -> None:
         name = f"part-{part:05d}.parquet"
@@ -215,13 +256,33 @@ class RunWriter:
             self._write(t, self.path / "scalars" / name)
 
 
+def claim_dir(parent: Path, name: str, inside: str | None = None) -> Path:
+    """Create ``parent/name``, or ``name-2``, ``name-3``, ... if that is taken, and return it.
+
+    Creating the directory is what claims the name, so two processes that start at the
+    same moment never get the same one. With `inside`, the directory claimed is that one
+    in it: ``name`` may exist, ``name/inside`` may not."""
+    i = 1
+    while True:
+        d = Path(parent) / (name if i == 1 else f"{name}-{i}")
+        if inside is not None:
+            d = d / inside
+        d.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            d.mkdir()
+            return d
+        except FileExistsError:
+            i += 1
+
+
 def atomic_write(path: Path, write) -> None:
     """Call ``write(tmp_path)``, then rename the result to ``path``.
 
     A crash leaves either the old file or none, never a truncated one: readers
     (and a later load) only ever see complete files."""
     path = Path(path)
-    tmp = path.with_name(path.name + ".tmp")
+    # a name of its own: another process may be writing the same file
+    tmp = path.with_name(f"{path.name}.{os.getpid()}-{uuid.uuid4().hex[:8]}.tmp")
     try:
         write(tmp)
         tmp.replace(path)
@@ -367,6 +428,54 @@ def _read_parts(folder: Path) -> pa.Table | None:
     if not files:
         return None
     return pa.concat_tables([pq.read_table(f) for f in files])
+
+
+def _in_saved_order(model, opts: list, saved: list[list[str]]) -> list:
+    """The optimizers in the order of the snapshot, found by the names of their parameters."""
+    names = {id(p): n for n, p in model.named_parameters()}
+    left = [(o, [names.get(id(p), "?") for g in o.param_groups for p in g["params"]]) for o in opts]
+    out = []
+    for want in saved:
+        i = next((i for i, (_, have) in enumerate(left) if have == want), None)
+        if i is None:
+            return opts  # other names than in the run: by position, as given
+        out.append(left.pop(i)[0])
+    return out + [o for o, _ in left]
+
+
+def _rates_from_schedulers(step: int, optimizers, state: dict, saved: dict) -> None:
+    """Snapshots written before the sidecar kept ``param_groups``: put the learning rates back
+    from the schedulers' own states, and warn about what those do not say."""
+    left = {k for k, v in saved.items() if isinstance(v, dict) and v.get("_last_lr")}
+    for o in optimizers:
+        mine = {k: obj for k, obj in state.items() if k in left and getattr(obj, "optimizer", None) is o}
+        left -= mine.keys()
+        rates = [list(saved[k]["_last_lr"]) for k in mine]
+        if not rates:
+            continue
+        if any(r != rates[0] for r in rates) or len(rates[0]) != len(o.param_groups):
+            warnings.warn(
+                f"snapshot {step} was written by an older version, and its schedulers {sorted(mine)} do not agree "
+                "on the learning rate: set it yourself before you train on",
+                stacklevel=4,
+            )
+            continue
+        for g, lr in zip(o.param_groups, rates[0]):
+            g["lr"] = lr
+        if any(getattr(obj, "cycle_momentum", False) for obj in mine.values()):
+            warnings.warn(
+                f"snapshot {step} was written by an older version: its learning rate is restored, but the momentum "
+                "that the scheduler sets is that of the step before, so the first step differs from the original run",
+                stacklevel=4,
+            )
+    if left and not any(
+        [g["lr"] for g in o.param_groups] == list(saved[k]["_last_lr"]) for o in optimizers for k in left
+    ):
+        warnings.warn(
+            f"snapshot {step} was written by an older version: the learning rate loaded is that of the step before. "
+            f"Pass the schedulers {sorted(left)} in state= to restore the right one",
+            stacklevel=4,
+        )
 
 
 class Run:
@@ -655,6 +764,16 @@ class Run:
         `model` / `optimizers` / the objects in `state` (schedulers, AMP
         scalers, anything with ``load_state_dict``). Returns the raw snapshot.
 
+        The optimizers get the learning rate, momentum and other group settings
+        that the next step of the run used, as a scheduler registered with
+        ``inspect(state=)`` had left them.
+
+        With several optimizers, pass all of them, with the model or in the
+        order given to ``inspect``. There is a warning when the snapshot may not be that of a
+        whole iteration: the optimizers did not step in the same order every
+        time, an iteration may have gone on with a backward pass after the last
+        step, or an older version wrote it.
+
         Snapshots load with ``torch.load(weights_only=True)``; ``trust=True``
         allows full unpickling, for snapshots written by older versions."""
         steps = self.snapshots()
@@ -674,25 +793,89 @@ class Run:
                 )
                 s = done[-1]
         snap = safe_load(self.path / "snapshots" / f"step-{s:07d}.pt", trust=trust)
+        side = self._snapshot_sidecar(s, trust, needed=bool(state))
         if model is not None:
             model.load_state_dict(self.snapshot_model_state(snap=snap, trust=trust))
-        if optimizers is not None:
-            opts = optimizers if isinstance(optimizers, (list, tuple)) else [optimizers]
-            for o, st in zip(opts, snap["optimizers"]):
-                o.load_state_dict(st)
+        opts = [] if optimizers is None else [optimizers] if hasattr(optimizers, "param_groups") else list(optimizers)
+        if model is not None and snap.get("optimizer_params"):
+            opts = _in_saved_order(model, opts, snap["optimizer_params"])
+        if model is not None or opts:
+            self._warn_about_optimizers(s, snap, side, len(opts))
+        # The snapshot is written inside optimizer.step(), before scheduler.step(): its rates are
+        # those of the step just done. The sidecar has the ones the next step used.
+        groups = side.get("param_groups")
+        for i, (o, st) in enumerate(zip(opts, snap["optimizers"])):
+            if groups is not None and i < len(groups):
+                merged = [{**g, **later} for g, later in zip(st["param_groups"], groups[i])]
+                st = {**st, "param_groups": merged + st["param_groups"][len(merged) :]}
+            o.load_state_dict(st)
+        for i, grads in side.get("grads", snap.get("grads", {})).items():  # what the next backward pass added to
+            if i < len(opts):
+                for j, p in enumerate(p for g in opts[i].param_groups for p in g["params"]):
+                    p.grad = grads[j].to(p.device, copy=True) if j in grads else None
+        saved = {**(snap.get("state") or {}), **side.get("state", {})}
         if state:
-            saved = snap.get("state") or {}
-            sf = self.path / "snapshots" / f"state-{s:07d}.pt"
-            if sf.exists():
-                saved = {**saved, **safe_load(sf, trust=trust)["state"]}
             missing = [k for k in state if k not in saved]
             if missing:
                 raise KeyError(f"snapshot step {s} has no state for {missing} (saved: {sorted(saved)})")
             for k, obj in state.items():
                 obj.load_state_dict(saved[k])
+        if groups is None and opts:
+            _rates_from_schedulers(s, opts, state or {}, saved)
         if restore_rng:
             restore_rng_state(snap["rng"])
         return snap
+
+    def _warn_about_optimizers(self, step: int, snap: dict, side: dict, given: int) -> None:
+        """Say it when going on from this snapshot may differ from the run because of its optimizers."""
+        said = []
+        kinds = sorted({str(e.get("optimizer")) for e in self.events if e.get("type") == "unlisted_optimizer"})
+        if kinds:
+            said.append(
+                f"the run was recorded without its optimizer {', '.join(kinds)}, whose state is not in the "
+                "snapshot and whose last step may be missing: pass every optimizer to inspect()"
+            )
+        saved = len(snap["optimizers"])
+        if given and given != saved:
+            said.append(f"it holds the state of {saved} optimizer(s), and {given} were given")
+        known = side.get("iteration") or snap.get("iteration")
+        differs = any(e.get("type") == "optimizer_order" for e in self.events)
+        if saved > 1 and known is None:
+            said.append(
+                "an older version wrote it when the first optimizer had stepped, so the weights and the state of "
+                "the others may be those of the step before"
+            )
+        elif known is not None and not (known["sure"] or (known["complete"] and not differs)):
+            after = ", ".join(map(str, known["after"])) or "none"
+            said.append(
+                "the optimizers did not step in the same order in every iteration, or the run stopped within this "
+                f"one. The snapshot has the steps up to the next one of the first optimizer (others: {after}): it is "
+                "exact if your loop steps them after the first optimizer, and has a step too many if before it"
+            )
+        if saved > 1 and known is not None:
+            grads = known.get("grads", True)
+            if grads is False or (grads is None and any(e.get("type") == "backward_passes" for e in self.events)):
+                said.append(
+                    "nothing tells whether the backward passes that followed the last step of an optimizer ended this "
+                    "iteration or began the next, or which gradients were left over. If they ended it, the gradients "
+                    "that an optimizer adds up over several iterations, the random state and the buffers are not "
+                    "those of its end"
+                )
+        if said:
+            warnings.warn(f"snapshot {step} may not continue the run exactly: {'; '.join(said)}", stacklevel=3)
+
+    def _snapshot_sidecar(self, step: int, trust: bool, needed: bool) -> dict:
+        """What was written one step after snapshot `step` (see `load_snapshot`), or {}."""
+        f = self.path / "snapshots" / f"state-{step:07d}.pt"
+        if not f.exists():
+            return {}
+        try:
+            return safe_load(f, trust=trust)
+        except UntrustedFileError as e:
+            if needed:
+                raise
+            warnings.warn(f"the learning rate may be that of the step before: {e}", stacklevel=3)
+            return {}
 
     def blackbox(self, trust: bool = False) -> dict | None:
         """The inputs saved when the run first went non-finite, if any."""

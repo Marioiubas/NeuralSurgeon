@@ -87,52 +87,55 @@ def register(
 
     digest = adapter_hash(adapter_dir, meta["base_id"], reg)
     id = "ad_" + digest[:16]
-    existing = reg.get("adapters", id)
-    if existing is not None:
-        return existing
+    with reg.locked():  # reading the highest version and writing the next is one step
+        existing = reg.get("adapters", id)
+        if existing is not None:
+            return existing
 
-    blob = _blob_dir(reg, id)
-    tmp = blob.with_name(blob.name + ".tmp")
-    shutil.rmtree(tmp, ignore_errors=True)
-    tmp.mkdir(parents=True)
-    for f in _files(adapter_dir):
-        shutil.copy2(f, tmp / f.name)
-    shutil.copy2(meta_path, tmp / META_FILE)
-    shutil.rmtree(blob, ignore_errors=True)
-    tmp.rename(blob)
+        blob = _blob_dir(reg, id)
+        tmp = blob.with_name(blob.name + ".tmp")
+        shutil.rmtree(tmp, ignore_errors=True)
+        tmp.mkdir(parents=True)
+        for f in _files(adapter_dir):
+            shutil.copy2(f, tmp / f.name)
+        shutil.copy2(meta_path, tmp / META_FILE)
+        shutil.rmtree(blob, ignore_errors=True)
+        tmp.rename(blob)
 
-    version = None
-    if name is not None:
-        version = 1 + max((r.get("version") or 0 for r in reg.list("adapters") if r.get("name") == name), default=0)
-    m = meta.get("meta", {})
-    findings = meta.get("findings", [])
-    record = {
-        "id": id,
-        "kind": "adapter",
-        "content_hash": digest,
-        "name": name,
-        "version": version,
-        "parent": parent if parent is not None else meta.get("parent_adapter"),
-        "base_id": meta["base_id"],
-        "base_source": m.get("base_source"),
-        "base_revision": m.get("base_revision"),
-        "task": m.get("task", "causal-lm"),
-        "dataset_id": meta.get("dataset_id"),
-        "eval_dataset_id": m.get("eval_dataset_id"),
-        "run_path": meta.get("run_path"),
-        "files": str(blob),
-        "config": meta.get("config", {}),
-        "metrics": {k: meta.get(k) for k in ("steps", "train_loss", "eval_loss", "best_eval_loss", "best_eval_step")},
-        "ok": bool(meta.get("ok", True)),
-        "findings": [
-            {k: f.get(k) for k in ("detector", "severity", "title", "step")}
-            for f in findings
-            if f.get("severity") in ("warning", "error")
-        ],
-        "trainable_params": m.get("trainable_params"),
-        "label_map": meta.get("label_map"),
-    }
-    return reg.put("adapters", record)
+        version = None
+        if name is not None:
+            version = 1 + max((r.get("version") or 0 for r in reg.list("adapters") if r.get("name") == name), default=0)
+        m = meta.get("meta", {})
+        findings = meta.get("findings", [])
+        record = {
+            "id": id,
+            "kind": "adapter",
+            "content_hash": digest,
+            "name": name,
+            "version": version,
+            "parent": parent if parent is not None else meta.get("parent_adapter"),
+            "base_id": meta["base_id"],
+            "base_source": m.get("base_source"),
+            "base_revision": m.get("base_revision"),
+            "task": m.get("task", "causal-lm"),
+            "dataset_id": meta.get("dataset_id"),
+            "eval_dataset_id": m.get("eval_dataset_id"),
+            "run_path": meta.get("run_path"),
+            "files": str(blob),
+            "config": meta.get("config", {}),
+            "metrics": {
+                k: meta.get(k) for k in ("steps", "train_loss", "eval_loss", "best_eval_loss", "best_eval_step")
+            },
+            "ok": bool(meta.get("ok", True)),
+            "findings": [
+                {k: f.get(k) for k in ("detector", "severity", "title", "step")}
+                for f in findings
+                if f.get("severity") in ("warning", "error")
+            ],
+            "trainable_params": m.get("trainable_params"),
+            "label_map": meta.get("label_map"),
+        }
+        return reg.put("adapters", record)
 
 
 def list_adapters(name: str | None = None, registry: Registry | None = None) -> list[dict]:

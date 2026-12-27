@@ -1349,6 +1349,43 @@ def _rank_desync(run: Run):
     return out or None
 
 
+@detector(name="lost_records")
+def _lost_records(run: Run):
+    """Steps, events or snapshots that could not be written, so this record has gaps."""
+    full = getattr(run, "full", run)
+    lost = {k: int(v) for k, v in (full.meta.get("dropped_records") or {}).items()}
+    gaps = [e for e in full.events if e.get("type") == "dropped_records"]
+    snaps = [e for e in full.events if e.get("type") == "snapshot_failed"]
+    parts = [
+        f"{n} {what}{'' if n == 1 else 's'}"
+        for n, what in (
+            (lost.get("steps", 0), "recorded step"),
+            (lost.get("events", 0), "event"),
+            (len(snaps), "snapshot"),
+        )
+        if n
+    ]
+    if not parts and not lost.get("batches"):
+        return None
+    where = [[e["first_step"], e["step"]] for e in gaps if e.get("first_step", -1) >= 0]
+    reasons = sorted({str(e.get("reason") or e.get("error")) for e in [*gaps, *snaps]} - {"None"})
+    steps = [w[0] for w in where] + [e["step"] for e in snaps]
+    return Finding(
+        "lost_records",
+        "warning",
+        "Part of this run was not recorded",
+        summary=f"Not written: {', '.join(parts) or 'some data'}. The training went on, but the other findings "
+        "say nothing about what is missing: a problem in the gap would not show.",
+        step=min(steps) if steps else None,
+        evidence={"dropped_records": lost, "failed_snapshots": len(snaps), "gaps": where[:50], "reasons": reasons[:10]},
+        causes=["The disk is full or failed", "The disk is slower than the data comes in (the queue is bounded)"],
+        fixes=[
+            "Free space, or record to another disk (runs_dir=)",
+            "Record less: profile='light', a larger snapshot_every, a smaller keep_snapshots",
+        ],
+    )
+
+
 @detector(name="memory_pressure")
 def _memory_pressure(run: Run):
     full = getattr(run, "full", run)

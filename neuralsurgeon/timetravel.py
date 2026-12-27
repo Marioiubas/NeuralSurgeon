@@ -29,9 +29,10 @@ replayed: the Trainer owns the loop. See examples/replay.py.
 
 from __future__ import annotations
 
+import contextlib
 import functools
 import math
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -105,7 +106,7 @@ class BisectResult:
 class VerifyResult:
     """How a replay compares with the recorded run."""
 
-    status: str  # exact | within_tolerance | diverged | no_reference
+    status: str  # exact | within_tolerance | diverged | no_reference (nothing was compared)
     start: int
     stop: int
     compared: int
@@ -177,11 +178,10 @@ class Replay:
         cands = [s for s in self.snapshots if s < before]
         if not cands:
             raise ValueError(f"no snapshot before step {before} (snapshots: {self.snapshots})")
-        snap = cands[-1]
-        self.source.load_snapshot(
-            snap, model=self.model, optimizers=self.optimizers, state=self.state, trust=self.trust
+        snap = self.source.load_snapshot(
+            cands[-1], model=self.model, optimizers=self.optimizers, state=self.state, trust=self.trust
         )
-        return snap
+        return int(snap["step"])  # an older one when the newest has no scheduler state
 
     def _step(self, step: int) -> float | None:
         return _loss_value(self.train_step(self.model, self._opt_arg(), self.batch_at(step)))
@@ -208,13 +208,24 @@ class Replay:
         if events:
             from .surgery import Surgeon
 
-            surgeon = Surgeon(self.model, self.optimizers).attach()
-            # interventions made before the snapshot: their effect on weights and
-            # optimizer settings is in the snapshot; hooks need re-installing
-            for st, ev in events:
-                if st <= snap and ev.get("op") != "reinit_apply":
+            surgeon = Surgeon(self.model, self.optimizers, state=self.state).attach()
+            # Interventions made before the snapshot: their effect on weights, optimizer settings
+            # and schedulers is in the snapshot; only their hooks need re-installing. The sidecar is
+            # written after the boundary that follows the snapshot, so its schedulers know that one too.
+            past = [ev for st, ev in events if st <= snap and ev.get("op") != "reinit_apply"]
+            sidecar = (self.source.path / "snapshots" / f"state-{snap:07d}.pt").exists()
+            at_once = [e for e in events if sidecar and e[0] == snap + 1 and e[1].get("op") != "reinit_apply"]
+            events = [e for e in events if e[0] > snap and e not in at_once]
+            with self._schedulers_kept():
+                kept = [
+                    (g, {k: v for k, v in g.items() if k != "params"}) for o in self.optimizers for g in o.param_groups
+                ]
+                for ev in past:
                     surgeon.replay_event(ev)
-            events = [(st, ev) for st, ev in events if st > snap]
+                for g, values in kept:
+                    g.update(values)
+                for _, ev in at_once:
+                    surgeon.replay_event(ev)
 
         def step(s: int) -> float | None:
             if surgeon is not None:
@@ -280,6 +291,22 @@ class Replay:
         return ReplayResult(
             start, stop, losses, Run(rec.path) if rec is not None else None, _describe(changes), went_bad
         )
+
+    @contextlib.contextmanager
+    def _schedulers_kept(self) -> Iterator[None]:
+        """Interventions replayed inside leave the restored schedulers as they are.
+
+        They start from the base rates the run began with, so that a later ``undo`` finds
+        the same earlier values as in the original run."""
+        scheds = [s for s in self.state.values() if hasattr(s, "base_lrs") and hasattr(s, "optimizer")]
+        bases = [list(s.base_lrs) for s in scheds]
+        for s in scheds:
+            s.base_lrs = [g.get("initial_lr", b) for g, b in zip(s.optimizer.param_groups, s.base_lrs)]
+        try:
+            yield
+        finally:
+            for s, b in zip(scheds, bases):
+                s.base_lrs[:] = b
 
     def _surgery_events(self) -> list[tuple[int, dict]]:
         return [
@@ -410,6 +437,12 @@ class Replay:
                     "0-based: the first optimizer step is step 0), and train_step must match the training loop. "
                     "Pass precheck=False to bisect anyway."
                 )
+            if v.status == "no_reference":
+                why = "train_step returned no loss" if v.recorded else "the run recorded no loss for it"
+                notes.append(
+                    f"not checked: whether the replay reproduces the run (step {good + 1}: {why}), so wrong "
+                    "batches would go unnoticed"
+                )
         res = self.run_steps(good + 1, end, record=record, is_bad=is_bad, name=f"bisect-{good + 1}-{end}")
         reproduced = res.went_bad_at is not None
         if not reproduced:
@@ -432,7 +465,9 @@ class Replay:
     def verify(self, start: int, stop: int, *, rtol: float = 0.0, atol: float = 0.0) -> VerifyResult:
         """Replay steps start..stop without changes and compare the losses with
         the recorded ones: ``exact`` (bit-identical), ``within_tolerance``
-        (|a-b| <= atol + rtol*|b| everywhere) or ``diverged``."""
+        (|a-b| <= atol + rtol*|b| everywhere) or ``diverged``. ``no_reference`` means that
+        nothing was compared: the run recorded no loss for these steps, or ``train_step``
+        returned none."""
         rec_steps, rec_vals = self.source.scalar("loss")
         recorded = {int(k): float(v) for k, v in zip(rec_steps, rec_vals) if start <= k <= stop}
         if not recorded:
@@ -454,7 +489,7 @@ class Replay:
                 ok = False
                 if first is None:
                     first = k
-        status = "exact" if exact else ("within_tolerance" if ok else "diverged")
+        status = "no_reference" if n == 0 else "exact" if exact else "within_tolerance" if ok else "diverged"
         return VerifyResult(status, start, stop, n, first, worst, recorded, res.losses)
 
 
