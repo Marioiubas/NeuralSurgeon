@@ -1,9 +1,9 @@
 # Forma Recovery Lab — architecture
 
 Status: **proposed**. This document describes a design built on parts that are
-**implemented**. None of the Recovery Lab experiments has run. No claim is made that the
-interventions recover runs better than conventional practice. That is what the lab
-exists to measure (Campaign IV WS4).
+**implemented**. Two studies on one small network have run since (Campaign IV, WS4 and WS4b); going
+back to a checkpoint was the most reliable response. What comes next is in
+[`NEURAL_RECOVERY_PROGRAM.md`](NEURAL_RECOVERY_PROGRAM.md).
 
 ## Question
 

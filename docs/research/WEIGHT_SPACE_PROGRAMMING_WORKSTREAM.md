@@ -16,10 +16,26 @@ without gradient descent on the target? **The aim is a trustworthy answer, not a
 | WSP-2 | can a model *write* a change into an existing network, because it has read it? | **done, 4 of 5 criteria met** with one Claude model: 29 of 36 changes completely right, 7 out of tokens, none wrong; **not reliable enough** (V2), and an ordinary search gets 34 of 36 ([results](wsp/WSP2_RESULTS.md), [registration](wsp/WSP2_REGISTRATION.md)) |
 | WSP-3 | finding and repairing hidden faults, refusing the impossible | **done, 5 of 6 criteria met** with one Claude model: 72 of 72 right (24 repaired, 24 healthy left alone, 24 impossible named), 31 of 72 with one layer withheld. Whether a test result helps is undecided. **Ordinary code does the same completely**, so the line of small networks is finished ([results](wsp/WSP3_RESULTS.md), [registration](wsp/WSP3_REGISTRATION.md)) |
 | WSP-4 | writing facts into a real language model without a gradient search | **done, 2 of 6 criteria met; the primary one is not.** 25 facts at once: 0.545 right on new wordings, ROME 0.495 (not a proven difference), a prompt with the facts 0.86; only 46% of answers about other companies unchanged. **The line of editing real models ends here** ([results](wsp/WSP4_RESULTS.md), [registration](wsp/WSP4_REGISTRATION.md)) |
-| WSP-5 and later | transfer, business tasks, several machines | proposed |
+| WSP-5 and later | transfer, business tasks, several machines | **not started; closed with the line** (below) |
 | Learned compilers | training of a compiler | on hold: needs the owner's explicit permission to train |
 
 Unchanged: the configuration of record, the 0.90 bar, no fine-tuning, A19 (real e-mails), all promotion gates. Nothing here can promote anything.
+
+## Closed on 2026-12-27
+
+WSP-0 to WSP-4 are finished, and the owner has decided to close the line. All results stay as they are, the negative ones included.
+
+| Learned | How sure |
+|---|---|
+| One Claude model can read, change and repair **small** networks by calculating: 40 of 48, 29 of 36 and 72 of 72 right, none wrong; the rest ran out of tokens | one model, one run each, networks made for the purpose, tasks by the same model family |
+| Ordinary code does all of this as well or better, and for almost nothing | three studies |
+| Facts written into a **real** language model without a gradient search: no proven gain over ROME from 2022, 31.5 points behind a prompt, and more than half of the answers about other companies changed | one method, 50 facts, two sizes of one model family |
+| **Not tested:** a language model as the programmer of a real model | |
+
+- **Spent, never to be used for tuning:** the hidden tasks of WSP-1, WSP-2 and WSP-3 and the 50 facts of WSP-4. A better method needs new tasks and a new registration.
+- **Independent reproduction:** worthwhile first for WSP-4, because it carries the decision to stop. Someone else can check the scoring at once with `wsp4_recheck.py`; running it again needs a computer with the 0.5B model and a few hours. For WSP-1 to WSP-3 new tasks by a person or another model family would say more than a repeat. **None of this has been done.** All checks so far are ours.
+- **Stays in use:** the strict patch executor, as a tested tool that is not independently reviewed.
+- **What comes next** is programming at the level of whole tasks: [`CAPABILITY_COMPILATION_WORKSTREAM.md`](CAPABILITY_COMPILATION_WORKSTREAM.md).
 
 ## What already exists and is used again
 
