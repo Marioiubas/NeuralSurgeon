@@ -239,6 +239,11 @@ whole iteration: the optimizers did not step in the same order every
 time, an iteration may have gone on with a backward pass after the last
 step, or an older version wrote it.
 
+If the run ended early, between ``optimizer.step()`` and
+``scheduler.step()`` (``stop``, ``max_steps``, an error), the missing step
+of a scheduler that stepped after every optimizer step is made here, with
+a warning. For other objects in `state` there is only the warning.
+
 Snapshots load with ``torch.load(weights_only=True)``; ``trust=True``
 allows full unpickling, for snapshots written by older versions.
 

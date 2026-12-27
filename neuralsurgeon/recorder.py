@@ -388,6 +388,11 @@ class Session:
                 raise TypeError(f"state[{k!r}] needs state_dict() and load_state_dict()")
         # AMP loss scalers passed in state=: their update() ends steps the scaler skipped
         self._scalers = [o for o in self.extra_state.values() if _is_grad_scaler(o)]
+        # Did the loop get to scheduler.step() before the run ended? See _unfinished.
+        self._turns = {k: _Turns(o) for k, o in self.extra_state.items()}
+        self._cut = False  # stop or max_steps ended the run inside optimizer.step()
+        self._went_on = False  # a forward or backward pass came after the latest step
+        self._scaler_updated = False
         self._amp_stepped = False  # an optimizer step ran since the last scaler.update()
         self._amp_seen: list[torch.optim.Optimizer] = []  # passed to scaler.step() since then
         self._last_stepped: Any = None
@@ -490,7 +495,7 @@ class Session:
         if self._pending or self._scalars_pending:
             self._end_step(partial=True)  # forward without optimizer step
         self._unpatch_backward()
-        self._flush_extra_state()
+        self._flush_extra_state(self._unfinished(exc))
         if self.surgeon is not None:
             self.surgeon.close()
         for h in self._handles:
@@ -511,6 +516,8 @@ class Session:
         w.close()  # first: what it could not write has to be in meta.json
         try:
             w.write_json("tensors.json", self._tensor_info)
+            # Someone may have analyzed the live run: that must not speak for the whole one.
+            (self.path / "findings.json").unlink(missing_ok=True)
             w.write_json("meta.json", self._meta("error" if exc is not None else "ok", exc))
         except OSError as e:  # the training is done and must not fail here; the run stays "running"
             print(f"[neuralsurgeon] run '{self.name}' is incomplete, its last metadata could not be written: {e!r}")
@@ -588,6 +595,7 @@ class Session:
             if not (hasattr(obj, "state_dict") and hasattr(obj, "load_state_dict")):
                 raise TypeError(f"state[{k!r}] needs state_dict() and load_state_dict()")
             self.extra_state[k] = obj
+            self._turns[k] = _Turns(obj)
             if _is_grad_scaler(obj) and obj not in self._scalers:
                 self._scalers.append(obj)
                 if self._writer is not None and not self._closed:
@@ -855,6 +863,7 @@ class Session:
     def _other_stepped(self, opt: torch.optim.Optimizer) -> None:
         """Another optimizer than the first has stepped (or its scaler skipped the step)."""
         self._passes, self._left_now = 0, {}
+        self._went_on = self._scaler_updated = False
         i = next((i for i, o in enumerate(self.optimizers) if o is opt), None)
         if i is None:  # inspect() was not given any optimizer, and this is a new one
             i = len(self.optimizers)
@@ -981,6 +990,8 @@ class Session:
         """The first optimizer is about to step: whatever came before is complete."""
         if self._window and not closure and self._backwards and self._backwards[1] < len(self._window):
             self._order_differs()  # the last step in the window used the gradients that this one will: `B, A`
+        for t in self._turns.values():
+            t.before_step()
         if self._passes_first is None:  # a closure makes its passes later; without one, some must have been missed
             self._passes_first = self._passes if self._passes or closure else 1
         if closure and self._window is not None and not self._passes and len(self.optimizers) > 1:
@@ -1239,6 +1250,7 @@ class Session:
         """
         if self._closed or self._writer is None:
             return
+        self._scaler_updated = True
         ended, self._skip_ended = self._skip_ended, False
         skipped = not (self._amp_stepped or ended)
         self._amp_stepped = False
@@ -1334,6 +1346,11 @@ class Session:
         self._first_backward = True
         w.end_step()
         self.step_idx += 1
+        if not partial:
+            self._cut = self._went_on = False
+            self._scaler_updated = self._scaler_updated and explicit  # explicit: a step ended by update()
+            for t in self._turns.values():
+                t.after_step()
         self._hook_time += time.perf_counter() - t0
         if (
             loss is not None
@@ -1367,6 +1384,9 @@ class Session:
         self._in_after_step = True
         try:
             self._between_steps(step)
+        except _MaxStepsReached:
+            self._cut = not self._running_late  # late: the loop has begun the next iteration
+            raise
         finally:
             self._in_after_step = False
 
@@ -1437,7 +1457,7 @@ class Session:
                 _ORIG_BACKWARD = None
 
     def _count_backward(self) -> None:
-        self._backward_seen = True
+        self._backward_seen = self._went_on = True
         self._passes += 1
         if self._window is not None:
             n = len(self._window)
@@ -1519,6 +1539,8 @@ class Session:
     def _root_pre_hook(self, module, args, kwargs):
         if "torch._dynamo" in sys.modules:  # a compile may have just happened
             _restore_step_hooks(self.optimizers)
+        if module.training and torch.is_grad_enabled():
+            self._went_on = True
         if self.memory_every:
             self._mem_start(args, kwargs)
         if self.blackbox_steps:
@@ -1699,7 +1721,26 @@ class Session:
         self._frozen_base_written = True
         return keep, ({"file": FROZEN_BASE, "digests": refs} if refs else None)
 
-    def _flush_extra_state(self) -> None:
+    def _unfinished(self, exc: BaseException | None) -> dict:
+        """What the loop had not yet done with the objects in ``state=`` when the run ended.
+
+        ``missing``: scheduler steps, by name, where the scheduler made the same number of them
+        after every optimizer step so far, and the run was cut short before those of the last.
+        ``unknown``: names of objects that the loop may have been about to change. After a normal
+        end that is only a scheduler that always stepped, but not after the last optimizer step:
+        a `break` before scheduler.step(), or a warm-up that was over."""
+        early = self._cut or (exc is not None and not self._went_on)
+        missing: dict[str, int] = {}
+        unknown: list[str] = []
+        for k, t in self._turns.items():
+            n = t.missing()
+            if n and early:
+                missing[k] = n
+            elif n or (n is None and early and not (self._scaler_updated and t.obj in self._scalers)):
+                unknown.append(k)
+        return {**({"missing": missing} if missing else {}), **({"unknown": unknown} if unknown else {})}
+
+    def _flush_extra_state(self, unfinished: dict | None = None) -> None:
         pending = self._pending_extra
         if pending is None:
             return
@@ -1714,6 +1755,7 @@ class Session:
                     {
                         "step": step,
                         **several,
+                        **({"unfinished": unfinished} if unfinished else {}),
                         "state": {k: _loadable_state(o) for k, o in self.extra_state.items()},
                         # what the schedulers wrote into the optimizers (lr, momentum, ...) after the snapshot
                         "param_groups": [
@@ -1874,6 +1916,54 @@ def _is_grad_scaler(obj: Any) -> bool:
 def _any_nonzero(t: torch.Tensor) -> bool:
     v = t.detach()
     return bool((v.coalesce().values() if v.is_sparse else v).any())
+
+
+class _Turns:
+    """How often a scheduler steps between two steps of the optimizer."""
+
+    def __init__(self, obj: Any):
+        self.obj = obj
+        self.start = self._count()
+        self.at: int | None = None  # its count right after the latest optimizer step
+        self.every: int | None = None  # its steps after each optimizer step; None: they vary
+        self.seen = 0
+        self.first = True
+
+    def _count(self) -> int | None:
+        obj = self.obj
+        if not hasattr(obj, "optimizer") and getattr(obj, "_schedulers", None):
+            obj = obj._schedulers[0]  # ChainedScheduler in some versions of torch
+        n = getattr(obj, "last_epoch", None)
+        if n is None and getattr(obj, "_schedulers", None):
+            n = getattr(obj._schedulers[0], "last_epoch", None)
+        return n if isinstance(n, int) else None
+
+    def before_step(self) -> None:
+        n = self._count()
+        if self.first:
+            self.first = False
+            if n != self.start:  # it steps before the optimizer, or by a rule of its own
+                self.start = None
+        if self.at is None or n is None:
+            return
+        steps = n - self.at
+        self.every = steps if self.seen == 0 or steps == self.every else None
+        self.seen += 1
+        self.at = None
+
+    def after_step(self) -> None:
+        self.at = self._count()
+
+    def missing(self) -> int | None:
+        """Steps still to come after the latest optimizer step, None if nothing tells."""
+        n = self._count()
+        if n is None or self.at is None:
+            return None
+        if self.start is None:
+            return None
+        if self.seen >= 2 and self.every:
+            return max(self.every - (n - self.at), 0)
+        return 0 if n > self.at else None
 
 
 class _ScalerHandle:

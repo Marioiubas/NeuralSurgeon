@@ -121,9 +121,11 @@ def _cmd_ls(a):
         return 1
     for p in runs:
         meta = json.loads((p / "meta.json").read_text())
-        f = json.loads((p / "findings.json").read_text()) if (p / "findings.json").exists() else []
+        known = (p / "findings.json").exists()
+        f = json.loads((p / "findings.json").read_text()) if known else []
         n = {s: sum(x["severity"] == s for x in f) for s in ("error", "warning")}
-        print(f"{p}  steps={meta.get('steps')}  errors={n['error']}  warnings={n['warning']}")
+        note = "" if known else "  (not analyzed)"
+        print(f"{p}  steps={meta.get('steps')}  errors={n['error']}  warnings={n['warning']}{note}")
 
 
 def _exit_code(findings, fail_on: str) -> int:

@@ -9,7 +9,7 @@ stats/*.parquet      long format: step, tensor, one column per statistic
 hist/*.parquet       step, tensor, counts (list<float32>); sampled steps only
 scalars/*.parquet    step, key, value (loss, lr, user-logged values)
 events.jsonl         one JSON object per line (mode problems, uncleared grads, interventions, ...)
-findings.json        output of the diagnosis engine
+findings.json        output of the diagnosis engine; missing if the whole run was not analyzed (see below)
 snapshots/step-N.pt  model, optimizer and RNG state at step N
 snapshots/state-N.pt scheduler/scaler state (`state=`) for snapshot N, and the optimizers' param group settings
                      (lr, momentum, ...) that the next step used; written one step later. With several optimizers it is always written,
@@ -39,6 +39,8 @@ A run can be cut off at any point (OOM kill, preemption, Ctrl-C twice):
 
 - Parquet parts, snapshots, the black box, the state sidecar and the JSON files are written to `NAME.<pid>-<random>.tmp` and renamed into place, so a file that exists is complete. Leftover `*.tmp` files of a process that no longer runs can be deleted.
 - `events.jsonl` is written line by line. A torn last line is skipped with a warning; a malformed line anywhere else is an error.
+- `unfinished` in the state sidecar of the last snapshot: the run ended after `optimizer.step()`, before its loop had changed the objects in `state=`. `missing` has the number of steps by scheduler, where it made as many after every optimizer step before; `unknown` lists the objects of which nothing tells. Without the key there is nothing to say.
+- `findings.json` can be written while the run is `running`, by `analyze`, and is about the steps recorded until then. It is removed before the last `meta.json` is written, and an analysis that the end of the run overtakes starts again. So next to a status `ok` or `error` it is about the whole run; if it is missing there, the run was not analyzed (`analyze=False`, a kill, no room), which does not mean that nothing was found.
 - If the newest snapshot has no state sidecar (the run stopped in between), `load_snapshot(state=...)` warns and uses the newest snapshot that has one.
 
 This covers a process that is killed, not a loss of power: nothing is synced to the disk (`fsync`), so after a power failure or a crash of the operating system, files written shortly before may be missing, empty or damaged. Snapshots carry no checksum, so a bit changed later on the disk is usually not noticed when they are loaded.
