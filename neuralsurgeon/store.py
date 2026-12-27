@@ -771,7 +771,8 @@ class Run:
         With several optimizers, pass all of them, with the model or in the
         order given to ``inspect``. There is a warning when the snapshot may not be that of a
         whole iteration: the optimizers did not step in the same order every
-        time, or an older version wrote it.
+        time, an iteration may have gone on with a backward pass after the last
+        step, or an older version wrote it.
 
         Snapshots load with ``torch.load(weights_only=True)``; ``trust=True``
         allows full unpickling, for snapshots written by older versions."""
@@ -808,7 +809,7 @@ class Run:
                 merged = [{**g, **later} for g, later in zip(st["param_groups"], groups[i])]
                 st = {**st, "param_groups": merged + st["param_groups"][len(merged) :]}
             o.load_state_dict(st)
-        for i, grads in side.get("grads", {}).items():  # what the next backward pass added to
+        for i, grads in side.get("grads", snap.get("grads", {})).items():  # what the next backward pass added to
             if i < len(opts):
                 for j, p in enumerate(p for g in opts[i].param_groups for p in g["params"]):
                     p.grad = grads[j].to(p.device, copy=True) if j in grads else None
@@ -851,6 +852,15 @@ class Run:
                 f"one. The snapshot has the steps up to the next one of the first optimizer (others: {after}): it is "
                 "exact if your loop steps them after the first optimizer, and has a step too many if before it"
             )
+        if saved > 1 and known is not None:
+            grads = known.get("grads", True)
+            if grads is False or (grads is None and any(e.get("type") == "backward_passes" for e in self.events)):
+                said.append(
+                    "nothing tells whether the backward passes that followed the last step of an optimizer ended this "
+                    "iteration or began the next, or which gradients were left over. If they ended it, the gradients "
+                    "that an optimizer adds up over several iterations, the random state and the buffers are not "
+                    "those of its end"
+                )
         if said:
             warnings.warn(f"snapshot {step} may not continue the run exactly: {'; '.join(said)}", stacklevel=3)
 

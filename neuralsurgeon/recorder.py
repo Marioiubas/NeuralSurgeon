@@ -340,6 +340,7 @@ class Session:
         # do so is learned from the first iteration; see _open_window.
         self._window: list[int] | None = None  # who stepped after the first optimizer; None: nothing is open
         self._usual: tuple[int, ...] | None = None  # the window of the first iteration
+        self._usual_apart = False  # with a backward pass between its steps
         self._irregular = False  # a later window differed from it
         self._backwards: tuple[int, int] | None = None  # len(window) at its first and last backward pass
         self._backward_seen = False
@@ -349,7 +350,17 @@ class Session:
         self._in_after_step = False
         self._snapped: tuple[int, int, bool] | None = None  # snapshot of the open window: step, len(window), automatic
         self._held: dict | None = None  # gradients that the next backward pass adds to
-        self._iteration: dict = {"complete": True, "sure": True, "after": []}  # what is known of the last window
+        self._iteration: dict = {"complete": True, "sure": True, "after": [], "grads": True}  # of the last window
+        # Backward passes, and the gradients left over at the end of an iteration; see _grads_known.
+        self._passes = 0  # since the latest step of an optimizer
+        self._passes_first: int | None = None  # before the very first step
+        self._passes_differ = False  # there were more or fewer in a later iteration
+        self._passes_beyond = False  # there were more
+        self._left: dict[int, bool] = {}  # by optimizer: has it gradients left over? As in the latest window
+        self._left_now: dict[int, bool] = {}  # the same for the open window
+        self._left_varies = False
+        self._finds_optimizers = False  # inspect() was not given any
+        self._skip_ended = False  # the step that the scaler skipped is counted already
         self._unlisted: set[str] = set()
         self._handles: list[Any] = []
         self._tensor_ids: dict[tuple[str, str], int] = {}
@@ -441,6 +452,7 @@ class Session:
 
         from torch.optim.optimizer import register_optimizer_step_post_hook, register_optimizer_step_pre_hook
 
+        self._finds_optimizers = not self.optimizers
         if self.optimizers:
             for opt in self.optimizers:
                 self._handles.append(opt.register_step_pre_hook(self._opt_pre))
@@ -824,10 +836,16 @@ class Session:
     # window is like the first, which began with the training, it does not either. If they differ,
     # nothing here can tell, for the windows before as well: the snapshot says whether it is `sure`
     # by itself, the event `optimizer_order` that the windows differ, and load_snapshot warns.
+    #
+    # Backward passes after the last step of a window belong to the next iteration, unless this one
+    # goes on after that step: a generator that adds up its gradients and does not step this time.
+    # Then the gradients (and the random state, and the buffers) of the snapshot are not those of
+    # the end. See _grads_known.
 
     def _open_window(self, step: int) -> None:
         """The first optimizer has stepped."""
         self._window, self._snapped, self._held, self._backwards = [], None, None, None
+        self._passes, self._left_now = 0, {}
         if len(self.optimizers) > 1 and self._usual != ():
             self._due = step
             self._keep_early()
@@ -836,6 +854,7 @@ class Session:
 
     def _other_stepped(self, opt: torch.optim.Optimizer) -> None:
         """Another optimizer than the first has stepped (or its scaler skipped the step)."""
+        self._passes, self._left_now = 0, {}
         i = next((i for i, o in enumerate(self.optimizers) if o is opt), None)
         if i is None:  # inspect() was not given any optimizer, and this is a new one
             i = len(self.optimizers)
@@ -847,7 +866,7 @@ class Session:
         if self._due is None:
             if self._snapped is not None:
                 self._keep_early()  # the snapshot will be written again
-        elif tuple(self._window) == self._usual:
+        elif tuple(self._window) == self._usual and self._apart(len(self._window)) == self._usual_apart:
             step, self._due, self._early = self._due, None, None
             self._after_step(step)
         else:
@@ -887,21 +906,87 @@ class Session:
             }
         return out
 
+    def _note_left(self) -> None:
+        """The first backward pass after a step: what it adds to was left over by the iteration before."""
+        if self._snapshot_open():
+            self._held = self._held_grads()
+        for i, o in enumerate(self.optimizers):
+            grads = [p.grad for g in o.param_groups for p in g["params"] if p.grad is not None]
+            if not grads:
+                self._left_now[i] = False
+            elif self._held is not None:
+                self._left_now[i] = bool(self._held[i])
+            elif self._usual is None:  # looking at the values costs time: only in the first window
+                self._left_now[i] = any(map(_any_nonzero, grads))
+
+    def _waiting(self, seq: Iterable[int]) -> bool:
+        """Is there an optimizer that did not step in the window?"""
+        return any(i not in seq and not self._is_primary(o) for i, o in enumerate(self.optimizers))
+
+    def _grads_known(self, seq: tuple[int, ...], exc: bool = False, ended: bool = False) -> bool | None:
+        """Is the end of the window just before the first backward pass that followed its last step?
+
+        The passes before the very first step are what an iteration needs to begin with. If there
+        are more between two iterations, the first of them belong to the older one, or the newer
+        one is longer: nothing tells. None: in doubt only if the event `backward_passes` says that
+        their number varies. Not if all optimizers step together after the passes: that is plain
+        accumulation. ``ended``: with the window, the run has ended.
+        """
+        plain = not (self._waiting(seq) or self._apart(len(seq)))
+        if ended:
+            if self._passes and not (plain or exc):
+                self._passes_vary()  # nothing followed that these passes could have begun
+                return False
+            return False if self._passes_beyond else None if self._passes and not plain else True
+        first = 1 if self._passes_first is None else self._passes_first
+        if self._passes != first:
+            self._passes_vary()
+        if self._passes > first:
+            self._passes_beyond = True
+            return False
+        return True if plain or self._passes < 2 else None
+
+    def _apart(self, steps: int) -> bool:
+        """Did a backward pass come before the last of these steps in the window?"""
+        return self._backwards is not None and self._backwards[0] < steps
+
+    def _passes_vary(self) -> None:
+        if not self._passes_differ:
+            self._passes_differ = True
+            self.emit_event(None, "backward_passes", differs=True)
+
     def _so_far(self) -> dict:
         """What is known of the iteration that a snapshot taken now belongs to."""
         if self._window is None:
             return self._iteration
         seq = tuple(self._window)
-        others = {i for i, o in enumerate(self.optimizers) if not self._is_primary(o)}
-        complete = seq == self._usual and not self._irregular and set(seq) >= others
-        return {"complete": complete, "sure": False, "after": list(seq)}
+        complete = seq == self._usual and not self._irregular and not self._waiting(seq)
+        return {
+            "complete": complete,
+            "sure": False,
+            "after": list(seq),
+            "grads": not (self._passes_beyond or self._left_varies),
+        }
+
+    def _left_so_far(self) -> dict:
+        """The gradients to put in a snapshot: those that will be left over when its iteration ends.
+
+        The loop may be about to clear some of them. It is taken to clear those that it cleared
+        in the iteration before. The sidecar, written later, has what was really left."""
+        if self._window is None:
+            return self._held or {}
+        return {i: g for i, g in self._held_grads().items() if g and self._left.get(i, True)}
 
     def _before_first(self, closure: bool = False) -> None:
         """The first optimizer is about to step: whatever came before is complete."""
         if self._window and not closure and self._backwards and self._backwards[1] < len(self._window):
             self._order_differs()  # the last step in the window used the gradients that this one will: `B, A`
+        if self._passes_first is None:  # a closure makes its passes later; without one, some must have been missed
+            self._passes_first = self._passes if self._passes or closure else 1
+        if closure and self._window is not None and not self._passes and len(self.optimizers) > 1:
+            self._note_left()
         try:
-            self._close_window()
+            self._close_window(closure=closure)
         except _MaxStepsReached:  # the step that has begun does not happen
             for pending in (self._pending, self._hist_pending, self._scalars_pending, self._prev_params):
                 pending.clear()
@@ -909,22 +994,28 @@ class Session:
             raise
         self._flush_extra_state()
 
-    def _close_window(self, complete: bool | None = None, late: bool = True) -> None:
+    def _close_window(
+        self, complete: bool | None = None, late: bool = True, closure: bool = False, exc: bool = False
+    ) -> None:
         if self._window is None:
             return
         seq = tuple(self._window)
+        grads = self._grads_known(seq, exc, ended=not late)
+        for i, left in self._left_now.items():
+            self._left_varies |= self._left.setdefault(i, left) != left
+            self._left[i] = left
         if self._usual is None:
-            self._usual = seq
-        elif seq != self._usual:
+            self._usual, self._usual_apart = seq, self._apart(len(seq))
+        elif seq != self._usual or self._apart(len(seq)) != self._usual_apart:
             self._order_differs()
-        together = self._backward_seen and (self._backwards is None or self._backwards[0] == len(seq))
+        together = self._backward_seen and not self._apart(len(seq))
         sure = not seq or together
         if complete is None:
             complete = sure or not self._irregular
         if self._snapshot_open():
             if self._held is None:  # no backward pass was seen since
                 self._held = self._held_grads()
-                if late:  # but there may have been one: these are not what it found
+                if late and not closure:  # but there may have been one: these are not what it found
                     waiting = any(
                         g for i, g in self._held.items() if i not in seq and not self._is_primary(self.optimizers[i])
                     )
@@ -932,7 +1023,7 @@ class Session:
             if self._due is not None and self._early is None:
                 complete = False
         self._window = None
-        self._iteration = {"complete": complete, "sure": sure and complete, "after": list(seq)}
+        self._iteration = {"complete": complete, "sure": sure and complete, "after": list(seq), "grads": grads}
         snapped = self._snapped
         if self._due is not None:
             step, self._due = self._due, None
@@ -967,7 +1058,7 @@ class Session:
                 self._early = None
             if self._snapped is not None:
                 self._snapped = (self._snapped[0], len(seq), True)  # leave the file as it is
-            self._close_window(complete, late=False)
+            self._close_window(complete, late=False, exc=True)
         else:
             if not seq and self._usual:
                 # `A, B` ends with B. This run ended with A: the order was `B, A`, B left out at first
@@ -1119,7 +1210,7 @@ class Session:
     def _around_scaler_step(self, opt: Any, step: Any) -> Any:
         """``scaler.step(opt)``: an optimizer whose step the scaler skips had its turn as well."""
         known = any(o is opt for o in self.optimizers)
-        if self._closed or not (known or (not self.optimizers and self._owns(opt))):
+        if self._closed or not (known or (self._finds_optimizers and self._owns(opt))):
             return step()
         self._amp_seen.append(opt)
         primary = self._is_primary(opt)
@@ -1127,8 +1218,17 @@ class Session:
             self._before_first()
         self._last_stepped = None
         out = step()
-        if not primary and self._last_stepped is not opt:
+        if self._last_stepped is opt:
+            return out
+        if not primary:
             self._other_stepped(opt)
+        elif len(self.optimizers) > 1:  # count it now, not in update(): the others may step before or after that
+            self._scalars_pending["amp/skipped"] = 1.0
+            self._amp_skipping = self._skip_ended = True
+            try:
+                self._end_step()
+            finally:
+                self._amp_skipping = False
         return out
 
     def _after_scaler_update(self, scaler) -> None:
@@ -1139,7 +1239,8 @@ class Session:
         """
         if self._closed or self._writer is None:
             return
-        skipped = not self._amp_stepped
+        ended, self._skip_ended = self._skip_ended, False
+        skipped = not (self._amp_stepped or ended)
         self._amp_stepped = False
         seen, self._amp_seen = self._amp_seen, []
         if skipped and seen and not any(self._is_primary(o) for o in seen):
@@ -1153,10 +1254,10 @@ class Session:
                 self._end_step(explicit=True)
             finally:
                 self._amp_skipping = False
-        else:
+        elif not ended:
             self._writer.add_scalar(self.step_idx - 1, "amp/skipped", 0.0)
         step = self.step_idx - 1
-        if skipped or step % self.stats_every == 0:
+        if skipped or ended or step % self.stats_every == 0:
             with contextlib.suppress(Exception):
                 self._writer.add_scalar(step, "amp/scale", float(scaler.get_scale()))
 
@@ -1249,7 +1350,14 @@ class Session:
         if partial:
             return
         if explicit:
-            self._iteration = {"complete": True, "sure": True, "after": []}
+            said = not self._amp_skipping  # by the caller; a scaler's update() does not say that much
+            self._iteration = {
+                "complete": True,
+                "sure": said,
+                "after": [],
+                "grads": said or not self._passes_beyond,
+            }
+            self._held = self._held_grads() if len(self.optimizers) > 1 and self._on_schedule(step) else None
             self._after_step(step)
         else:
             self._open_window(step)
@@ -1328,15 +1436,18 @@ class Session:
                     torch.Tensor.backward = _ORIG_BACKWARD  # type: ignore[method-assign]
                 _ORIG_BACKWARD = None
 
-    def _record_backward(self, tensor: torch.Tensor) -> None:
-        if self._loss_kind is None and tensor.grad_fn is not None and self.step_idx < 5:
-            self._loss_kind = _loss_kind(tensor)
+    def _count_backward(self) -> None:
         self._backward_seen = True
+        self._passes += 1
         if self._window is not None:
             n = len(self._window)
             self._backwards = (self._backwards[0] if self._backwards else n, n)
-            if self._held is None and self._snapshot_open():
-                self._held = self._held_grads()
+            if self._passes == 1 and len(self.optimizers) > 1:
+                self._note_left()
+
+    def _record_backward(self, tensor: torch.Tensor) -> None:
+        if self._loss_kind is None and tensor.grad_fn is not None and self.step_idx < 5:
+            self._loss_kind = _loss_kind(tensor)
         v = tensor.detach().float().reshape(())
         for sc in self._scalers:
             # under a GradScaler, backward() gets scaler.scale(loss): record the loss itself
@@ -1495,7 +1606,9 @@ class Session:
         if early is not None:
             model_state.update({k: v for k, v in early["model"].items() if k in model_state})
         several = len(self.optimizers) > 1
-        state = {
+        side = d / f"state-{step:07d}.pt"
+        automatic = self._in_after_step or self._running_late
+        state: dict[str, Any] = {
             "step": step,
             "model": model_state,
             "optimizers": [o.state_dict() for o in self.optimizers],
@@ -1505,17 +1618,25 @@ class Session:
             "rng": early["rng"] if early is not None else capture_rng_state(),
         }
         if several:  # the state sidecar has the last word
-            state["iteration"] = self._so_far()
+            if not automatic:  # by hand: the moment is the caller's, and the passes until now came before it
+                self._passes, self._held, self._left_now = 0, None, {}
+            state["iteration"], state["grads"] = self._so_far(), self._left_so_far()
+            if self._window is not None and not state["grads"].keys() <= self._left.keys():
+                state["iteration"]["grads"] = False  # no iteration has ended yet: they may be cleared
         if frozen_ref is not None:
             state["frozen_base"] = frozen_ref
+        if self._pending_extra is not None and self._pending_extra[0] == step:
+            self._pending_extra = None  # it belongs to the snapshot that this one replaces, as does the file
+        with contextlib.suppress(OSError):
+            side.unlink()
         atomic_save(state, f)
         # Schedulers and AMP scalers are usually stepped right *after*
         # optimizer.step(), which is where this runs. Their state is written
         # just before the next optimizer step (or at close) instead.
         self._flush_extra_state()
         if self.extra_state or several:
-            self._pending_extra = (step, d / f"state-{step:07d}.pt")
-        self._snapped = (step, len(self._window or ()), self._in_after_step or self._running_late)
+            self._pending_extra = (step, side)
+        self._snapped = (step, len(self._window or ()), automatic)
         again = f in self._snapshots
         if again:
             self._snapshots.remove(f)
@@ -1586,7 +1707,9 @@ class Session:
         step, f = pending
         if f.with_name(f.name.replace("state-", "step-")).exists():
             try:
-                several = {"iteration": self._so_far(), "grads": self._held or {}} if len(self.optimizers) > 1 else {}
+                several: dict = {}
+                if len(self.optimizers) > 1 and self._window is None:  # else the snapshot itself knows as much
+                    several = {"iteration": self._iteration, "grads": self._held or {}}
                 atomic_save(
                     {
                         "step": step,
@@ -1616,9 +1739,10 @@ class Session:
 
 def _backward(tensor, *args, **kwargs):
     """Tensor.backward while sessions are open: note scalar losses."""
-    if tensor.numel() == 1 and tensor.is_floating_point():
-        s = current()
-        if s is not None and not s._closed:
+    s = current()
+    if s is not None and not s._closed:
+        s._count_backward()
+        if tensor.numel() == 1 and tensor.is_floating_point():
             s._record_backward(tensor)
     return _ORIG_BACKWARD(tensor, *args, **kwargs)
 

@@ -288,9 +288,11 @@ run.snapshots()  # [1000, 2000, 3000]
 run.load_snapshot(2500, model=model, optimizers=opt)  # loads step 2000 + RNG state
 ```
 
-- **Schedulers and scalers:** pass `inspect(..., state={"sched": scheduler, "scaler": scaler})` so snapshots include LR schedulers, AMP grad scalers and anything else with `state_dict()`. Pass the same dict to `load_snapshot(state=...)` or `Replay(state=...)`. Call `scheduler.step()` after `optimizer.step()`: in the other order, which PyTorch warns about too, resuming is not exact.
+- **Schedulers and scalers:** pass `inspect(..., state={"sched": scheduler, "scaler": scaler})` so snapshots include LR schedulers, AMP grad scalers and anything else with `state_dict()`. Pass the same dict to `load_snapshot(state=...)` or `Replay(state=...)`. Call `scheduler.step()` after `optimizer.step()`: in the other order, which PyTorch warns about too, resuming is not exact. Nor is it if `scheduler.step()` is also called in iterations in which the optimizer does not step (gradients added up over 4 batches, the scheduler stepped after each): the state file has the scheduler's state from just before the next optimizer step.
 - **Settings changed by hand** after `optimizer.step()`, such as the weight decay, are only in the snapshot when `state=` is used (or with several optimizers).
-- **Several optimizers:** pass all of them to `inspect` and to `load_snapshot`. A snapshot is taken when the whole iteration is over, and resuming from it is exact if every iteration has the same steps, or if the optimizers share a backward pass. If an optimizer with a backward pass of its own steps only now and then (a GAN whose generator trains every fifth step), nothing in the recording tells whether its step ended one iteration or began the next. The snapshot counts it with the step before, which is right if your loop steps it after the first optimizer, and `load_snapshot` warns. Snapshots of iterations in which it did not step are not in doubt. One case goes unnoticed: that optimizer comes first in the loop, is left out in the very first iteration only, and the process is killed before the run ends. `load_snapshot` also warns about snapshots of older versions, which held half an iteration.
+- **Gradients that are never cleared** are not saved with one optimizer, so resuming such a training is not exact. With several optimizers they are saved.
+- **Several optimizers:** pass all of them to `inspect` and to `load_snapshot`. A snapshot is taken when the whole iteration is over, and resuming from it is exact if every iteration has the same steps, or if the optimizers share a backward pass. If an optimizer with a backward pass of its own steps only now and then (a GAN whose generator trains every fifth step), nothing in the recording tells whether its step ended one iteration or began the next. The snapshot counts it with the step before, which is right if your loop steps it after the first optimizer, and `load_snapshot` warns. An iteration in which it did not step is not in doubt, unless it had a backward pass all the same (a generator that adds up its gradients over four iterations): nothing tells whether that pass ended the iteration or began the next, so `load_snapshot` warns that the gradients, the random state and the buffers may not be those of the end. Several backward passes and then all the steps are exact, without a warning. Gradients left over from one iteration to the next are saved, also when the process is killed right after it. `load_snapshot` also warns about snapshots of older versions, which held half an iteration.
+- **What goes unnoticed with several optimizers:** the recording compares each iteration with the first one, so a loop whose first iteration differs can mislead it. (1) An optimizer comes first in the loop, but is left out in the very first iteration only, and the process is killed before the run ends. (2) The number of backward passes varies, or gradients are cleared in some iterations only, or the first iterations make no step at all, and a snapshot is loaded from a run that was killed before a later iteration showed it. (3) After all optimizers have stepped together, another backward pass follows, and the first step came after at least as many passes as there are between two later ones: this looks like plain accumulation.
 - **RNG:** snapshots restore torch (CPU and CUDA), Python `random` and NumPy.
 - **Frozen parameters are saved once.** Parameters with `requires_grad=False` (the base model under LoRA or another adapter) go to `snapshots/frozen-base.pt` at the first snapshot, with a SHA-256 per tensor; later snapshots hold the trainable parameters and optimizer state and refer to the base by digest. A frozen tensor edited in place is detected (by its version counter, then its digest) and stored in full in later snapshots. Loading checks every digest and raises `SnapshotIntegrityError` on a mismatch or a missing base file. For SmolLM2-135M with a rank-8 LoRA, a snapshot went from 518.7 MB to 5.5 MB, plus the 513 MB base once ([measurement](https://github.com/Marioiubas/NeuralSurgeon/blob/main/benchmarks/open_models/neurosurgery/2026-12-14-snapshot-size/measure.json)). `snapshot_frozen="every"` keeps the previous behaviour.
 - **Safe loading:** snapshots and black boxes load with `weights_only=True`. The black box stores non-tensor inputs as their `repr`, so it loads safely too. A file that needs full unpickling raises `UntrustedFileError` unless you pass `trust=True`.
@@ -441,17 +443,17 @@ The first pieces of the fine-tuning track ([plan](https://github.com/Marioiubas/
 ```python
 import neuralsurgeon as ns
 
-data = ns.tune.dataset("support_tickets.jsonl")   # also .json, .csv, .tsv, a list of dicts, a HF dataset
-print(data.id, data.rows, data.schema)            # ds_<16 hex digits>, row count, field types
-data.verify()                                     # False once the file changes
+data = ns.tune.dataset("support_tickets.jsonl")  # also .json, .csv, .tsv, a list of dicts, a HF dataset
+print(data.id, data.rows, data.schema)  # ds_<16 hex digits>, row count, field types
+data.verify()  # False once the file changes
 
-base = ns.tune.load_base("Qwen/Qwen2.5-0.5B")     # hub name (pinned to the resolved commit) or a local directory
+base = ns.tune.load_base("Qwen/Qwen2.5-0.5B")  # hub name (pinned to the resolved commit) or a local directory
 print(base.id, base.info.n_params, base.info.revision)
 
 res = ns.tune.lora(base, data, lr=2e-4, epochs=2, name="support-bot")  # recorded and diagnosed
-print(res.ok, res.eval_loss, res.adapter_id, res.version)            # findings are in res.findings
+print(res.ok, res.eval_loss, res.adapter_id, res.version)  # findings are in res.findings
 
-model, base, rec = ns.tune.adapters.load("support-bot")       # latest version; or "support-bot@1", or an ad_ ID
+model, base, rec = ns.tune.adapters.load("support-bot")  # latest version; or "support-bot@1", or an ad_ ID
 ns.tune.adapters.export("support-bot", "export/", merged=True)  # a plain HF model in safetensors
 more = ns.tune.lora(ns.tune.load_base("Qwen/Qwen2.5-0.5B"), new_data, resume_from="support-bot", name="support-bot")
 print(ns.tune.format_lineage(ns.tune.lineage(more.adapter_id)))
