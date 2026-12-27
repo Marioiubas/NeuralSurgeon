@@ -1,6 +1,6 @@
 # ANR-1: is there a choice to make when a training run fails?
 
-Date: 2026-12-27. Status: **registered, nothing built or run.** Building and running need the owner's yes. First study of the [neural recovery program](../../docs/research/NEURAL_RECOVERY_PROGRAM.md).
+Date: 2026-12-27. Status: **approved and being built; the learning task was changed before any fault was measured** ([amendment 1](#11-amendment-1-the-learning-task-before-any-fault-was-measured)). First study of the [neural recovery program](../../docs/research/NEURAL_RECOVERY_PROGRAM.md).
 Everything is invented: one tiny network, trained from zero on this computer. No language model, no stored checkpoint of any model is touched. The result says nothing about large training runs.
 
 **The question:** do different faults need different responses, or is one response good enough for all of them? If one is enough, a system that chooses (ANR-2) is not worth building.
@@ -113,3 +113,19 @@ Order: build with tests → practice → freeze → seeds → part 1 → names c
 
 **Start condition.** The program says ANR-1 starts when Chronos has tested the repairs of the recorder. That is not confirmed. This study does not depend on them: it holds its checkpoints in memory and never resumes a stored run. V1 and V2
 test what it does use.
+
+## 11. Amendment 1: the learning task, before any fault was measured
+
+The first practice ([file](../../benchmarks/neural_recovery/anr1/practice_first.json)) ended at rule 2 of section 5: with none of the three teachers was the network still learning. The loss at step 1,500 was only 0.6 to 1.3% above the loss at
+step 2,000. The registration demands a new design in this case. Seen until then: undisturbed runs, and a handful of single runs on seed 1 to test the program. **No response had been compared with another, and there is no hidden seed yet.**
+
+Those single runs showed a second fault of the design: a run that only got other data from step 985 on "lost" 265 steps. Near the end of learning the loss jitters more than it falls, so the measure was mostly noise.
+
+**Changed:**
+
+- **8 inputs instead of 32. Learning rate 0.0003, teacher with 64 units, both fixed.** Chosen among 12 settings on undisturbed runs only, seeds 200 to 203 ([program](explore_task.py),
+  [output](../../benchmarks/neural_recovery/anr1/explore_task.txt)).
+- **Rules 1 and 2 of section 5 are replaced** by a check on five fresh practice seeds, 205 to 209: the loss at step 1,500 (average of five measurements) must be at least 5% above that at step 2,000, and a run that only gets other data from
+  step 985 on may lose or win at most 50 steps (median of the sizes). If one fails, the study stops again.
+
+**Not changed:** situations, responses, measure, strengths of the faults and how they are chosen, seeds, judgement, consequences.
