@@ -4,6 +4,7 @@ The model has dropout and batch norm, so that a snapshot which takes the random 
 buffers at the wrong moment is found as well."""
 
 import copy
+import shutil
 import warnings
 
 import pytest
@@ -530,3 +531,170 @@ def test_replay_starts_from_the_snapshot_that_was_loaded(tmp_path):
     rp = ns.Replay(tmp_path / "r", m, opts, with_schedulers, lambda k: k, state=schedulers(opts))
     with pytest.warns(UserWarning, match="using snapshot 5"):
         assert rp.verify(11, 14).status == "exact"
+
+
+# ------------------------------------------------------------------ backward passes and gradients left over
+
+
+def own_passes(every=1, passes=(1, 1), clear="start", trail=0, own_each=True):
+    """A backward pass for each optimizer in turn; `opts[1]` steps in every `every`-th iteration only."""
+
+    def step(m, opts, k):
+        for i, o in enumerate(opts):
+            steps = i == 0 or k % every == every - 1
+            if clear == "start" and (i == 0 or k % every == 0):
+                o.zero_grad()
+            for a in range(passes[i] if steps or own_each else 0):
+                forward(m, 100 * k + 10 * i + a).backward()
+            if steps:
+                o.step()
+                if clear == "after":
+                    o.zero_grad()
+        for a in range(trail):
+            forward(m, 100 * k + 90 + a).backward()
+
+    return step
+
+
+@pytest.mark.parametrize("given", [True, False])
+@pytest.mark.parametrize("clear", ["start", "after"])
+@pytest.mark.parametrize("passes", [(1, 1), (2, 1), (1, 3)])
+def test_an_optimizer_that_accumulates_over_several_iterations_is_told(tmp_path, passes, clear, given):
+    """T11. Where it steps, its pass is over; where it does not, nothing tells to which iteration it belongs."""
+    step = own_passes(4, passes, clear)
+    run, want = record(tmp_path, step, given=given)
+    got = outcome(run, want, step)
+    assert "SILENT" not in got.values() and all(got[k] == "told" for k in range(N) if k % 4 != 3)
+
+
+@pytest.mark.parametrize("given", [True, False])
+@pytest.mark.parametrize("clear", ["start", "after", "never"])
+@pytest.mark.parametrize("passes", [(1, 1), (3, 1), (1, 3), (2, 2)])
+def test_accumulation_within_an_iteration_is_exact(tmp_path, passes, clear, given):
+    step = own_passes(1, passes, clear)
+    run, want = record(tmp_path, step, given=given)
+    assert outcome(run, want, step) == dict.fromkeys(range(N), "exact")
+
+
+def shared_passes(m, opts, k):
+    """Two passes for both optimizers; the second one adds up four iterations of them."""
+    opts[0].zero_grad()
+    for a in range(2):
+        forward(m, 100 * k + a).backward()
+    opts[0].step()
+    if k % 4 == 3:
+        opts[1].step()
+        opts[1].zero_grad()
+
+
+def fewer_at_last(m, opts, k):
+    """Plain accumulation; the last batches of an epoch are fewer."""
+    for a in range(1 if k % 5 == 4 else 3):
+        forward(m, 100 * k + a).backward()
+    for o in opts:
+        o.step()
+        o.zero_grad()
+
+
+@pytest.mark.parametrize("step", [shared_passes, fewer_at_last])
+def test_plain_accumulation_needs_no_warning(tmp_path, step):
+    run, want = record(tmp_path, step)
+    assert outcome(run, want, step) == dict.fromkeys(range(N), "exact")
+
+
+@pytest.mark.parametrize("every", [1, 3])
+def test_a_pass_after_the_last_step_is_told(tmp_path, every):
+    step = own_passes(every, clear="after", trail=1)
+    run, want = record(tmp_path, step)
+    assert "SILENT" not in outcome(run, want, step).values()
+
+
+def killed(tmp_path, step, more=lambda k, s: None, **kw):
+    """The state after a whole run, and per iteration what a kill at its end leaves on the disk."""
+    m, opts = setup()
+    kw = {"snapshot_every": 1, "keep_snapshots": 99, "verbose": False, **kw}
+    with ns.inspect(m, opts, run="r", runs_dir=tmp_path, **kw) as s:
+        s._write_live_meta()
+        for k in range(8):
+            step(m, opts, k)
+            more(k, s)
+            shutil.copytree(tmp_path / "r", tmp_path / f"k{k}", ignore=shutil.ignore_patterns("*.tmp"))
+    return full_state(m, opts), {k: ns.open(tmp_path / f"k{k}") for k in range(1, 8)}
+
+
+@pytest.mark.parametrize("step", [both, accumulated, gan, *(own_passes(clear=c) for c in ("start", "after", "never"))])
+def test_the_newest_snapshot_after_a_kill_has_the_gradients_left_over(tmp_path, step):
+    """T12. Without a warning, whether there are any or not."""
+    want, runs = killed(tmp_path, step)
+    for k, run in runs.items():
+        got, told = resume(run, k, step, steps=8)
+        assert same(got, want) and not told, (k, told)
+
+
+@pytest.mark.parametrize("step", [own_passes(4), own_passes(4, clear="after"), own_passes(clear="after", trail=1)])
+def test_after_a_kill_what_is_in_doubt_is_told(tmp_path, step):
+    want, runs = killed(tmp_path, step)
+    for k, run in runs.items():
+        got, told = resume(run, k, step, steps=8)
+        assert same(got, want) or told, k
+
+
+def test_gradients_that_are_not_cleared_every_time_are_told_after_a_kill(tmp_path):
+    def step(m, opts, k):
+        for i, o in enumerate(opts):
+            forward(m, 10 * k + i).backward()
+            o.step()
+            if k % 3:
+                o.zero_grad()
+
+    want, runs = killed(tmp_path, step)
+    del runs[1]  # only one iteration was seen to its end: nothing shows yet that they differ
+    for k, run in runs.items():
+        got, told = resume(run, k, step, steps=8)
+        assert same(got, want) or told, k
+
+
+def test_a_snapshot_by_hand_has_the_gradients_left_over(tmp_path):
+    step = own_passes(clear="after")
+    want, runs = killed(tmp_path, step, lambda k, s: s.save_snapshot(k) if k in (3, 7) else None)
+    assert same(resume(runs[3], 3, step, steps=8)[0], want)
+    # at the end of an iteration in which the generator only accumulates, the caller knows more than the recorder
+    step = own_passes(4)
+    want, runs = killed(tmp_path / "by hand", step, lambda k, s: s.save_snapshot(k), snapshot_every=None)
+    assert outcome(runs[7], want, step, steps=8)[5] == "exact"
+
+
+@pytest.mark.parametrize("given", [True, False])
+@pytest.mark.parametrize("clear", ["start", "after"])
+def test_a_scaler_updated_after_each_optimizer(tmp_path, clear, given):
+    try:
+        scaler_type = torch.amp.GradScaler
+        scaler_type("cpu")
+    except (AttributeError, TypeError):
+        pytest.skip("this version of torch has no GradScaler for the CPU")
+
+    def step(m, opts, k):
+        for i, o in enumerate(opts):
+            if clear == "start":
+                o.zero_grad()
+            step.scaler.scale(forward(m, 10 * k + i)).backward()
+            if (k, i) in ((4, 0), (6, 1), (9, 0), (9, 1)):
+                o.param_groups[0]["params"][0].grad[0] = float("inf")
+            step.scaler.step(o)
+            step.scaler.update()
+            if clear == "after":
+                o.zero_grad()
+
+    def state(m, opts):
+        step.scaler = scaler_type("cpu", init_scale=64.0)
+        return {"scaler": step.scaler}
+
+    m, opts = setup()
+    kw = {"snapshot_every": 1, "keep_snapshots": 99, "verbose": False, "state": state(m, opts)}
+    with ns.inspect(m, opts if given else None, run="r", runs_dir=tmp_path, **kw):
+        for k in range(12):
+            step(m, opts, k)
+    run, want = ns.open(tmp_path / "r"), full_state(m, opts)
+    got = outcome(run, want, step, steps=12, more=state)
+    assert list(got) == list(range(12)) and set(got.values()) == {"exact"}
+    assert [int(s) for s, v in zip(*run.scalar("amp/skipped")) if v] == [4, 9]
