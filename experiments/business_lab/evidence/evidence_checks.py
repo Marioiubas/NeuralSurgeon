@@ -19,8 +19,8 @@ DATA = LAB.parents[1] / "benchmarks" / "business_lab"
 RUN = {"run", "Popen", "call", "check_call", "check_output", "getoutput", "getstatusoutput"}
 #: How the code names the only programs it starts: the engine, git and CodeProof.
 PROGRAMS = {"str(BIZLAB)", "'git'", "binary"}
-#: What the two test harnesses of B6 may start besides, word for word. No model takes part there, so no text of a model
-#: can get into these commands. Every other file keeps the list above.
+#: What the test harnesses of B6, B6b and B6c may start besides, word for word. No text of a model can get into these
+#: commands. Every other file keeps the list above.
 HARNESS = {
     "cluster_database.py": {
         "str(self.bin / program)",  # PostgreSQL's initdb and pg_ctl
@@ -49,6 +49,22 @@ HARNESS = {
     "restart_c.py": {
         "sys.executable",  # the process that serves the model
         "self.mesh.cmesh",
+    },
+    # B6c: `net.on` is `ip netns exec` with the name of one of the harness's own machines. Part B has models, but what
+    # they write stays in the prompts and commands of the lab and gets into none of these.
+    "cut_net.py": {
+        "[str(w) for w in words]",  # `ip` and `ss` with fixed words
+        "'ip'",
+        "*command",  # PostgreSQL's initdb and pg_ctl, on the machine of the database
+        "*net.on(f'worker-{worker}')",  # a worker of ComputeMesh, on its machine
+    },
+    "cut_quick.py": {"*net.on(f'worker-{worker}')"},  # `bizlab desk`
+    "cut_run.py": {
+        "*net.on('coordinator')",  # ComputeMesh's coordinator
+        "self.cmesh",
+        "*net.on(f'worker-{machine}')",  # psql with one fixed question
+        # The process that serves the model starts with `*net.on('database')` and fixed words. This check finds a list
+        # only by its name and takes that `command` for the one that begins with `self.cmesh`.
     },
 }
 #: Rust: the program starts only itself.
