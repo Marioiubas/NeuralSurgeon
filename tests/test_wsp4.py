@@ -281,6 +281,17 @@ def test_interval_holds_the_mean() -> None:
     assert low < sum(v) / len(v) < high and score.interval([]) is None
 
 
+def near(a: Any, b: Any) -> bool:
+    """Equal except for rounding: Python 3.12 and later add floats more exactly than 3.10 and 3.11."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(near(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(near(x, y) for x, y in zip(a, b))
+    if isinstance(a, float) and isinstance(b, float):
+        return abs(a - b) < 1e-12
+    return type(a) is type(b) and a == b
+
+
 def test_committed_study_gives_the_committed_score(tmp_path: Path) -> None:
     data = ROOT / "benchmarks/weight_space"
     kept = json.loads((data / "wsp4_digests.json").read_text())
@@ -292,10 +303,10 @@ def test_committed_study_gives_the_committed_score(tmp_path: Path) -> None:
             (tmp_path / m.name).write_bytes(tar.extractfile(m).read())  # type: ignore[union-attr]
     raws = [json.loads(p.read_text()) for p in sorted(tmp_path.glob("*.json"))]
     then = json.loads((data / "wsp4_score.json").read_text())
-    assert len(raws) == 184 and score.score(facts, raws) == then
+    assert len(raws) == 184 and near(score.score(facts, raws), then)
     assert recheck.compare(recheck.recount(facts, tmp_path), then["criteria"]) == []
     seen = json.loads((data / "wsp4_after_run.json").read_text())
-    assert after.after(facts, raws) == seen
+    assert near(after.after(facts, raws), seen)
     leaks = then["other_companies_given_a_new_fact"]["leaks"]
     assert seen["arms"]["small/circuit/25"]["others_given_a_new_fact"] == leaks == 75
     assert {k: v["met"] for k, v in then["criteria"].items()} == {
