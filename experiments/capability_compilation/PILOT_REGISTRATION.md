@@ -79,3 +79,14 @@ No comparison of `compiled` with `free` is drawn from the pilot, whatever it sho
 - Four businesses are four cases. Percentages over 160 messages look more exact than they are.
 - "Needs a model" means: this compiler with these 8 examples did not manage without one. A person with more examples might.
 - The configuration of record, the 0.90 bar, no fine-tuning, A19 and all promotion gates stay as they are.
+
+## 7. Made more exact while building, before any call
+
+- **Examples count in the same way as messages.** One on which the programs or the reader disagree is left out of the compiler's prompt.
+- **A programmer is told technical errors** on the author's fields (kind of error and line, never what the fields were), at most twice. Two programs that give different answers are never told so.
+- **All arms see the examples**, not only the compiler: `direct`, `free`, and `reference` with the author's fields.
+- **`free`** thinks in a few sentences and then answers, at most 500 tokens. It gets every fourth message.
+- **The 1.5B** replies with at most 300 tokens and reads prompts of at most 12,000 characters. Messages are played eight at a time, as in B5.
+- **Programs** may use only named modules of Python and no files. That is checked before they run, and they run without network under a user of their own.
+- **Limits for one reply:** author 64,000 output tokens, reader 40,000, all others 32,000, thinking included. A cut reply counts as a bad one.
+- Code: [`pilot/`](pilot), tested without any model in `tests/test_capability_pilot.py`.
