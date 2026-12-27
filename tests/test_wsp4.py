@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+import tarfile
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -14,6 +15,7 @@ import pytest
 torch = pytest.importorskip("torch")
 transformers = pytest.importorskip("transformers")
 sys.path[:0] = [str(Path(__file__).parents[1] / "experiments/weight_space/studies/wsp4")]
+import wsp4_after as after  # noqa: E402
 import wsp4_circuit as circuit  # noqa: E402
 import wsp4_model as wm  # noqa: E402
 import wsp4_practice as practice  # noqa: E402
@@ -277,3 +279,30 @@ def test_interval_holds_the_mean() -> None:
     v = [0.0, 0.25, 0.5, 1.0] * 5
     low, high = score.interval(v)
     assert low < sum(v) / len(v) < high and score.interval([]) is None
+
+
+def test_committed_study_gives_the_committed_score(tmp_path: Path) -> None:
+    data = ROOT / "benchmarks/weight_space"
+    kept = json.loads((data / "wsp4_digests.json").read_text())
+    assert hashlib.sha256((data / "wsp4_facts.json").read_bytes()).hexdigest() == kept["author"]["facts.json"]
+    facts = json.loads((data / "wsp4_facts.json").read_text())
+    with tarfile.open(data / "wsp4_raw.tar.xz") as tar:
+        for m in tar.getmembers():
+            assert m.isfile() and Path(m.name).name == m.name
+            (tmp_path / m.name).write_bytes(tar.extractfile(m).read())  # type: ignore[union-attr]
+    raws = [json.loads(p.read_text()) for p in sorted(tmp_path.glob("*.json"))]
+    then = json.loads((data / "wsp4_score.json").read_text())
+    assert len(raws) == 184 and score.score(facts, raws) == then
+    assert recheck.compare(recheck.recount(facts, tmp_path), then["criteria"]) == []
+    seen = json.loads((data / "wsp4_after_run.json").read_text())
+    assert after.after(facts, raws) == seen
+    leaks = then["other_companies_given_a_new_fact"]["leaks"]
+    assert seen["arms"]["small/circuit/25"]["others_given_a_new_fact"] == leaks == 75
+    assert {k: v["met"] for k, v in then["criteria"].items()} == {
+        "W1": "not met",
+        "W2": "not met",
+        "W3": "not met",
+        "W4": "met",
+        "W5": "met",
+        "W6": "not met",
+    }

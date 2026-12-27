@@ -125,3 +125,7 @@ Written by a separate session that saw only the format page. Looked at by counts
 
 **Constants of the middle model** ([all 48 settings](../../../benchmarks/weight_space/wsp4_constants_middle.json)), added while the run of the small model was going and before any of its results was looked at: strength 80, threshold 0.3, weight of text 4, weight of other companies 4. On practice facts: main wording 1.00, new wordings 0.665, general statements unchanged 0.86, perplexity +0.3%, other companies unchanged 0.76.
 **No setting of the middle model met the rule:** none left 90% of the general statements unchanged. The frozen program then takes the setting with the smallest rise in perplexity; this fallback was in the program but had not been written on this page. The middle model is a secondary arm and decides no criterion.
+
+## Outcome
+
+Run once on 2026-12-26/27: W4 and W5 met; W1, W2, W3 and W6 not met. See [`WSP4_RESULTS.md`](WSP4_RESULTS.md).

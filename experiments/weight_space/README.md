@@ -25,7 +25,12 @@ A program, not training, writes or changes the weights of a network. Plan and li
 | `studies/wsp3/wsp3_scan.py` | WSP-3: the ordinary program: exact scan of all single numbers, search for three |
 | `studies/wsp3/wsp3_score.py`, `wsp3_recheck.py` | WSP-3: rule check and score; the same verdicts with the author's evaluator |
 | `studies/wsp3/wsp3_dev.py` | WSP-3: practice tasks, not part of the study |
+| `studies/wsp4/FORMAT.md` | WSP-4: format of the hidden facts, for their author |
+| `studies/wsp4/wsp4_model.py`, `wsp4_circuit.py` | WSP-4: first choices of a real model; new neurons in its last layer by least squares, and the way back |
+| `studies/wsp4/wsp4_practice.py`, `wsp4_run.py` | WSP-4: practice facts and choice of the constants; the run of all arms |
+| `studies/wsp4/wsp4_score.py`, `wsp4_recheck.py`, `wsp4_after.py` | WSP-4: score; the same criteria counted another way; what was looked at after the run |
 | `TASK_FORMAT.md` | The format of the tasks, written before any of them |
 
-Tests: `tests/test_weight_space.py`, `tests/test_wsp1.py`, `tests/test_wsp2.py`, `tests/test_wsp3.py`. No language model is used in WSP-0, so its results say nothing about one. In WSP-1
+Tests: `tests/test_weight_space.py`, `tests/test_wsp1.py`, `tests/test_wsp2.py`, `tests/test_wsp3.py`, `tests/test_wsp4.py`. No language model is used in WSP-0, so its results say nothing about one. In WSP-1
 a model only reads; it writes no weights. In WSP-2 and WSP-3 it proposes a change as data; the executor applies it to a copy of a small constructed network.
+WSP-4 edits a real language model in memory, never its file; an ordinary program does it, and no language model is asked to program. Its result is negative.
