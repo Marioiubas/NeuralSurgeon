@@ -12,11 +12,11 @@ computer** with separated networks. It says nothing about several real machines,
 
 ## The seed
 
-The Go checksum database had @SIZE@ records when this was written. The seed comes from level-0 hash tile
-**@TILE@**, which will hold records @FROM@ to @TO@. None of them exists yet:
+The Go checksum database had 75,029,669 records when this was written. The seed comes from level-0 hash tile
+**293088**, which will hold records 75,030,528 to 75,030,783. None of them exists yet:
 
 ```bash
-curl -sS https://sum.golang.org/tile/8/0/x@A@/@B@ -o tile
+curl -sS https://sum.golang.org/tile/8/0/x293/088 -o tile
 ```
 
 seed = first 12 hexadecimal digits of SHA-256(`b6c-text`), read as a number, where `b6c-text` is
@@ -77,5 +77,7 @@ logs and the list of rounds.
 | Six rounds on a small company | every moment and failure as meant |
 | The store alone, two machines, no cluster (`cut_quick.py`, in CI) | with limits the other machine went on after 5.0 s and the first worker gave up; K5: neither within 15 s |
 | Part A with one ticket in each cell, 4 min | A1 to A6 true at a threshold of 1. `notebook`: 0 repeated effects on 40 tickets, 16 takeovers. `forget`: 12 of 12 tickets with a repeated effect. Longest wait for the lock 4.95 s; K5: 60 s; K4: 6 late entries found |
-@BTRIAL@
+| Part B, `flow`, 9 aimed rounds | 6 takeovers elsewhere after an effect. Three rounds missed, all in M4: the 1.5B had passed the ticket on. 0 repeated effects on 13 tickets |
+| Part B, `free`, 3 aimed rounds | 3 takeovers elsewhere after an effect, 0 repeated effects on 6 tickets |
+| Four cells of part A again, 12 rounds, with the harness corrected | as meant. Before, it waited 60 s for the farewell of attempts that ComputeMesh had killed |
 | Regressions: BL-0, B4, B6 and B6b at their small size, all Rust tests | all true |

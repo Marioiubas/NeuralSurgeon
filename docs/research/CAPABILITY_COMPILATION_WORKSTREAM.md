@@ -1,6 +1,6 @@
 # Neural capability compilation (NCC): plan and review
 
-Date: 2026-12-27. Status: **proposed**. Nothing is built or registered. The direction is the owner's; this page checks it against published work and
+Date: 2026-12-27. Status: **the pilot is registered and built, not run** ([registration](../../experiments/capability_compilation/PILOT_REGISTRATION.md)); everything after it is proposed. The direction is the owner's; this page checks it against published work and
 against what this repository has already measured.
 
 **The question:** given a description of a business task, can a program decide by itself which parts need a language model and which are ordinary code, so that a small
