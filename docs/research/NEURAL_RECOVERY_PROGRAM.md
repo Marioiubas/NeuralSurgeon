@@ -1,6 +1,6 @@
 # Neural recovery (ANR): plan and review
 
-Date: 2026-12-27. Status: **proposed**, next in line after B6c and the first NCC study. It continues the [Forma Recovery Lab](FORMA_RECOVERY_LAB_ARCHITECTURE.md), whose first two studies have run
+Date: 2026-12-27. Status: **ANR-1 is [registered](../../experiments/neural_recovery/ANR1_REGISTRATION.md), nothing built or run**; ANR-2 and ANR-3 are proposed. It continues the [Forma Recovery Lab](FORMA_RECOVERY_LAB_ARCHITECTURE.md), whose first two studies have run
 ([results, WS4 and WS4b](CAMPAIGN_IV_RESULTS.md)).
 
 **The question:** when a training run fails, can a system find out what broke and choose the response that brings it back with the least lost computing, better than simply going back to a checkpoint?
@@ -40,7 +40,7 @@ But that comparison favoured the checkpoint. The fault was known, a clean checkp
 | Step | What | Starts when |
 |---|---|---|
 | **ANR-0** | The tools must be trustworthy: the [Chronos repairs](https://github.com/Marioiubas/NeuralSurgeon/pull/12). Wrong learning rates after a resume and "exact" without a comparison would have made every result here worthless | Chronos has tested them |
-| **ANR-1** | Harder faults, where going back is **not** perfect: the fault began before the oldest checkpoint; the bad data comes again on replay; checkpoints are rare; the cause is unknown. Small networks, fresh seeds. Arms: go back, go back further, lower learning rate, surgery, do nothing | ANR-0 |
+| **ANR-1** | Harder faults, where going back is **not** perfect: the fault began before the oldest checkpoint; the bad data comes again on replay; checkpoints are rare; the cause is unknown. Small networks, fresh seeds. Arms: go back, go back further, lower learning rate, surgery, do nothing | ANR-0. The [registration](../../experiments/neural_recovery/ANR1_REGISTRATION.md) says why it does not depend on it |
 | **ANR-2** | A rule that chooses the response from the detectors' findings, fixed on practice faults, then tested on **kinds of faults it has never seen**. Opponents: always go back; always the best single response; a perfect chooser | ANR-1 finds at least two faults with different best responses. Otherwise there is nothing to choose, and the line ends |
 | **ANR-3** | The same on a small language model trained from zero | a separate yes, because it is training |
 
