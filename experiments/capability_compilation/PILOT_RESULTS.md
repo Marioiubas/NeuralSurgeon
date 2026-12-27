@@ -1,4 +1,4 @@
-# NCC pilot: stopped before its question was answered
+# NCC pilot: failed on its compiler, its question is not answered
 
 Run on 2026-12-27 as registered in [`PILOT_REGISTRATION.md`](PILOT_REGISTRATION.md). Files: [`benchmarks/capability_compilation/pilot/`](../../benchmarks/capability_compilation/pilot/).
 Everything is invented. It says nothing about real customers (A19).
@@ -38,17 +38,19 @@ After the cut replies the next step was started by mistake and stopped at once. 
 The four businesses, their messages and right answers. No compiler saw more than the registered examples, and no arm has answered a message. A second attempt with the same businesses is
 possible if its changes are registered first. The agreement of 160 of 160 has the known weakness: author, programmers and reader are the same model.
 
-## Proposal for a second attempt (not decided, not run)
+## Second attempt, the same day: ended at its first step
 
-Same businesses, messages, prompts, arms and criteria. Only this changes:
+Registered in [`PILOT_SECOND.md`](PILOT_SECOND.md) and approved by the owner. The compiler got 64,000 tokens for the tool hire, twice as many as before. **The reply was cut again, all of it thinking, no program.** By the rule fixed
+before the call the pilot ended there. 64,000 of the approved 1.5 million tokens were used; nothing else was run.
 
-| | Before | Proposed |
-|---|---|---|
-| Limit for one reply of the compiler | 32,000 | 64,000, as for the authors, who needed 42,000 to 52,000 |
-| First step | all eight programs at once | **one program. If it is cut, everything stops there** and the pilot has failed on its compiler, at a cost of at most 64,000 |
-| After a cut reply | asked again, up to twice | not asked again; that program is "none" |
-| Corrections | at most two | at most one |
-| Counting | calls that have ended | a call starts only if its whole limit still fits |
-| Limit | 1 million | at most 1.5 million more: eight programs with one correction (1,024,000) and `direct` (16 replies of at most 29,000) |
+**The pilot has failed on its compiler.** P2, P3 and P4 stay "not measured". This is no answer to whether the tasks need a model.
 
-The 64,000 is again not tried; that is what the first step is for.
+What can be said, from 25 replies without one line of a program:
+
+- One request for a whole program that reads three languages and applies all rules did not end within 32,000 or 64,000 tokens, at this prompt and this setting of effort. Whether 128,000 would be enough is not known.
+- It is not the rules. The programmers wrote `fields → answer` for the same businesses in 4,700 to 5,900 tokens, thinking included, and all eight programs agreed on every message. What differs is that the compiler also has to
+  read the messages. That it gets lost there is a guess: the thinking is not visible.
+- This is a finding about one way to compile. It is not one about compiling.
+
+**Not to be done:** raise the limit once more and hope. If the line goes on, the compiler has to work differently, for example in small steps with a result of its own each: the fields, the rules as a program, the reading.
+That is a new design with its own registration, and it can use the same businesses, because still no arm has answered a message.

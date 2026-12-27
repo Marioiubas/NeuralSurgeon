@@ -1,6 +1,6 @@
 # NCC pilot, second attempt
 
-Date: 2026-12-27. Status: **registered, not run.** Approved by the owner on 2026-12-27, with at most 1.5 million more output tokens. The first attempt ended without a program
+Date: 2026-12-27. Status: **ended at its first step on 2026-12-27: no program** ([results](PILOT_RESULTS.md)). Approved by the owner on 2026-12-27, with at most 1.5 million more output tokens. The first attempt ended without a program
 ([`PILOT_RESULTS.md`](PILOT_RESULTS.md)). No compiler has seen more than the registered examples, no arm has answered a message.
 
 **Everything in [`PILOT_REGISTRATION.md`](PILOT_REGISTRATION.md) holds, except this:**
