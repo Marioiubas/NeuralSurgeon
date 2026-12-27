@@ -1,6 +1,6 @@
 # ANR-1: is there a choice to make when a training run fails?
 
-Date: 2026-12-27. Status: **approved and being built; the learning task was changed before any fault was measured** ([amendment 1](#11-amendment-1-the-learning-task-before-any-fault-was-measured)). First study of the [neural recovery program](../../docs/research/NEURAL_RECOVERY_PROGRAM.md).
+Date: 2026-12-27. Status: **done, R2 and R3 hold** ([results](ANR1_RESULTS.md)). The learning task was changed before any fault was measured ([amendment 1](#11-amendment-1-the-learning-task-before-any-fault-was-measured)). First study of the [neural recovery program](../../docs/research/NEURAL_RECOVERY_PROGRAM.md).
 Everything is invented: one tiny network, trained from zero on this computer. No language model, no stored checkpoint of any model is touched. The result says nothing about large training runs.
 
 **The question:** do different faults need different responses, or is one response good enough for all of them? If one is enough, a system that chooses (ANR-2) is not worth building.
