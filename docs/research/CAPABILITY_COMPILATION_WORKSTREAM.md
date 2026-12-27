@@ -56,10 +56,10 @@ models, but it limits what they say about the need for one.
 | NCC-2 | from examples | published | an arm of NCC-1: rules only, or rules and examples |
 | NCC-3 | routing between models and code | the guard and fixed workflow of B5, by hand | an arm of NCC-1: the program may name the model for each call |
 | NCC-4 | unseen businesses | not found for other rules | **this is the main question and belongs into NCC-1**, not after it |
-| NCC-5 | persistent, recoverable | the notebook of B6b, by hand; B6c registered | later: does a *compiled* program survive the failures of B6c without being told how? Not found elsewhere |
+| NCC-5 | persistent, recoverable | the notebook of B6b, by hand; B6c, which it survived | later: does a *compiled* program survive the failures of B6c without being told how? Not found elsewhere |
 | NCC-6 | improves itself by verified evaluations | | only with fresh tasks for each round and a person's approval. Choosing on tasks already seen is what our rules forbid, and nothing promotes itself |
 | NCC-7 | hardware | WS3 (int8, bf16) | after a useful program exists |
-| NCC-8 | distributed | B6, B6b | after B6c |
+| NCC-8 | distributed | B6, B6b, B6c | later |
 | NCC-9 | learned compilers | | on hold: needs permission to train |
 
 ## First study, to be registered separately

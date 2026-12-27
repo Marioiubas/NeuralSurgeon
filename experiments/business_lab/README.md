@@ -12,7 +12,8 @@ scripted customers ([results](../../docs/research/business_lab/B5_RESULTS.md)). 
 ([results](../../docs/research/business_lab/BL3_RESULTS.md)). BL-3b: the same with other examples in the prompt
 ([results](../../docs/research/business_lab/BL3B_RESULTS.md)). Phase B6: scripted episodes as jobs on several workers
 with real failures, and the tools inside Sandbox ([results](../../docs/research/business_lab/B6_RESULTS.md)). Phase B6b: language models as these workers, with and
-without a notebook of their answers ([results](../../docs/research/business_lab/B6B_RESULTS.md)).
+without a notebook of their answers ([results](../../docs/research/business_lab/B6B_RESULTS.md)). `cut/` does it with machines that lose their network
+([results](../../docs/research/business_lab/B6C_RESULTS.md)).
 
 Everything is synthetic. Results from here are never evidence about real customers; that needs
 real e-mails (protocol amendment A19).

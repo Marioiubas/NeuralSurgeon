@@ -81,3 +81,8 @@ logs and the list of rounds.
 | Part B, `free`, 3 aimed rounds | 3 takeovers elsewhere after an effect, 0 repeated effects on 6 tickets |
 | Four cells of part A again, 12 rounds, with the harness corrected | as meant. Before, it waited 60 s for the farewell of attempts that ComputeMesh had killed |
 | Regressions: BL-0, B4, B6 and B6b at their small size, all Rust tests | all true |
+
+## Added after the run
+
+`flow` has no moment M4: its last answer acts and closes the ticket in one step. The 18 rounds aimed there could not count, and no trial had reached that place.
+See [the results](../../docs/research/business_lab/B6C_RESULTS.md).
