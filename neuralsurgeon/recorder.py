@@ -519,6 +519,9 @@ class Session:
             # Someone may have analyzed the live run: that must not speak for the whole one.
             (self.path / "findings.json").unlink(missing_ok=True)
             w.write_json("meta.json", self._meta("error" if exc is not None else "ok", exc))
+            # Again: an analysis that wrote in between still saw a running run. A later one sees that it ended.
+            with contextlib.suppress(OSError):
+                (self.path / "findings.json").unlink(missing_ok=True)
         except OSError as e:  # the training is done and must not fail here; the run stays "running"
             print(f"[neuralsurgeon] run '{self.name}' is incomplete, its last metadata could not be written: {e!r}")
             return

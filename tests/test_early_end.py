@@ -219,8 +219,7 @@ def test_a_run_that_is_not_analyzed_has_no_findings_file(tmp_path, capsys):
         def look(k):
             if k == 8:
                 s.flush()
-                ns.analyze(tmp_path / "r")
-                assert (tmp_path / "r" / "findings.json").exists()
+                (tmp_path / "r" / "findings.json").write_text("[]")  # as older versions did for a live run
 
         train(m, opts, st, 0, after_all=look)
     assert not (tmp_path / "r" / "findings.json").exists()

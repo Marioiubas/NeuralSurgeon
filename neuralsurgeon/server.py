@@ -99,7 +99,8 @@ class App:
         for p in list_runs(self.root):
             try:
                 meta = json.loads((p / "meta.json").read_text())
-                f = json.loads((p / "findings.json").read_text()) if (p / "findings.json").exists() else []
+                analyzed = (p / "findings.json").exists()
+                f = json.loads((p / "findings.json").read_text()) if analyzed else []
             except Exception:
                 continue
             if meta.get("status") == "running" and live(p) is None:
@@ -115,6 +116,7 @@ class App:
                     "created": meta.get("created"),
                     "status": meta.get("status"),
                     "counts": counts,
+                    "analyzed": analyzed,  # if not, zero counts mean nothing
                 }
             )
         # replays right after their parent, newest parents first
@@ -132,7 +134,7 @@ class App:
     def run(self, q):
         r = self.cache.get(self._run_path(q["id"]))
         info = live(r.path)
-        findings = r.findings() if info is None else self._live_findings(r)
+        findings = r.findings() if info is None and r.analyzed else self._live_findings(r, info is not None)
         kinds: dict[str, int] = {}
         for t in r.tensors:
             kinds[t.kind] = kinds.get(t.kind, 0) + 1
@@ -166,13 +168,13 @@ class App:
     # findings at most this often, on the Run the cache already holds.
     LIVE_FINDINGS_EVERY = 5.0
 
-    def _live_findings(self, r: Run) -> list[dict]:
-        """Detectors on a running run, recomputed when new data arrives (debounced)."""
+    def _live_findings(self, r: Run, is_live: bool = True) -> list[dict]:
+        """Detectors on a run without saved findings, recomputed when new data arrives (debounced if live)."""
         from .analysis import analyze
 
         key = str(r.path)
         hit = self._findings.get(key)
-        if hit is not None and (hit[0] is r or time.monotonic() - hit[2] < self.LIVE_FINDINGS_EVERY):
+        if hit is not None and (hit[0] is r or (is_live and time.monotonic() - hit[2] < self.LIVE_FINDINGS_EVERY)):
             return hit[1]
         try:
             out = analyze(r, write=False)

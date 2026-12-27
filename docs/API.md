@@ -255,6 +255,8 @@ The inputs saved when the run first went non-finite, if any.
 
 Findings saved by the last `analyze` (findings.json); empty if none.
 
+Also empty if the run was not analyzed: see `analyzed`.
+
 #### `.name` (property)
 
 Run name from meta.json, else the directory name.
@@ -262,6 +264,10 @@ Run name from meta.json, else the directory name.
 #### `.num_steps` (property)
 
 Number of recorded steps (last recorded step + 1).
+
+#### `.analyzed` (property)
+
+Whether findings were saved; if not, an empty `findings()` does not mean that nothing is wrong.
 
 ### `ns.list_runs`
 
@@ -285,7 +291,7 @@ Run every detector over a recorded run and return its findings, most severe firs
 
 `path` is a run directory or an already opened `Run` (which is not
 modified). With `write`, the findings are also saved to the run's
-findings.json.
+findings.json, unless the run is still going on: they are about a part of it.
 
 ### `ns.detector`
 

@@ -919,8 +919,15 @@ class Run:
         files = sorted((self.path / "blackbox").glob("*.pt")) if (self.path / "blackbox").exists() else []
         return safe_load(files[0], trust=trust) if files else None
 
+    @property
+    def analyzed(self) -> bool:
+        """Whether findings were saved; if not, an empty `findings()` does not mean that nothing is wrong."""
+        return (self.path / "findings.json").exists()
+
     def findings(self) -> list[dict]:
-        """Findings saved by the last `analyze` (findings.json); empty if none."""
+        """Findings saved by the last `analyze` (findings.json); empty if none.
+
+        Also empty if the run was not analyzed: see `analyzed`."""
         f = self.path / "findings.json"
         return json.loads(f.read_text()) if f.exists() else []
 
