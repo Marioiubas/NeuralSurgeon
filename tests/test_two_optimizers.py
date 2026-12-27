@@ -82,12 +82,13 @@ def second_rarely(m, opts, k):
 
 
 def first_rarely(m, opts, k):
-    """`opts[0]` makes one step, `opts[1]` five: a step of the run is all of that."""
+    """`opts[0]` makes one step, the others five: a step of the run is all of that."""
     backward(m, opts, k)
     opts[0].step()
     for i in range(5):
         backward(m, opts, 100 * k + i)
-        opts[1].step()
+        for o in opts[1:]:
+            o.step()
 
 
 def second_accumulates(m, opts, k):
@@ -113,6 +114,14 @@ def second_first(m, opts, k):
     if k % 3 == 2:
         opts[1].step()
     opts[0].step()
+
+
+def second_first_from_the_second_on(m, opts, k):
+    """The first two iterations look like `opts[0], opts[1]`; the third shows that they were not."""
+    for i in (1, 0):
+        if i == 0 or k % 2:
+            backward(m, opts, k)
+            opts[i].step()
 
 
 def second_first_except_once(m, opts, k):
@@ -186,17 +195,20 @@ def test_resuming_is_exact_when_every_iteration_has_the_same_steps(tmp_path, ste
 
 @pytest.mark.parametrize("given", [True, False])
 @pytest.mark.parametrize(
-    ("step", "told"),
+    ("step", "joins", "told"),
     [
-        # only the snapshots of iterations in which the second optimizer stepped are in doubt
-        (second_rarely, {4, 9, 14, 19}),
-        (second_accumulates, {3, 7, 11, 15, 19, 23}),
-        (second_joins_late, set(range(7, N))),
-        (second_first, {1, 4, 7, 10, 13, 16, 19, 22}),
+        # only the snapshots of iterations in which the second optimizer stepped can be in doubt
+        (second_rarely, 4, {4, 9, 14, 19}),
+        (second_first, 1, {1, 4, 7, 10, 13, 16, 19, 22}),
+        # and they are not if both steps used the same backward pass
+        (second_accumulates, 3, set()),
+        (second_joins_late, 7, set()),
     ],
 )
-def test_what_is_in_doubt_is_told_and_the_rest_is_exact(tmp_path, step, told, given):
+def test_what_is_in_doubt_is_told_and_the_rest_is_exact(tmp_path, step, joins, told, given):
     run, want = record(tmp_path, step, given=given)
+    if not given:  # before its first step the session does not know the second optimizer, nor do the snapshots
+        told = told | set(range(joins))
     assert outcome(run, want, step) == {s: "told" if s in told else "exact" for s in range(N)}
     assert "optimizer_order" in {e["type"] for e in run.events}
 
@@ -208,7 +220,9 @@ def test_a_step_counted_with_the_iteration_before_it_is_exact_after_all(tmp_path
     assert same(got, want) and "after the first" in told[0]
 
 
-@pytest.mark.parametrize("step", [second_first_except_once, now_and_then_without_the_first])
+@pytest.mark.parametrize(
+    "step", [second_first_except_once, second_first_from_the_second_on, now_and_then_without_the_first]
+)
 def test_an_order_that_misleads_never_ends_silently_wrong(tmp_path, step):
     m, opts = setup()
     with ns.inspect(m, opts, run="r", runs_dir=tmp_path, snapshot_every=1, keep_snapshots=99, verbose=False):
@@ -218,7 +232,7 @@ def test_an_order_that_misleads_never_ends_silently_wrong(tmp_path, step):
     m, opts = setup()
     for s in run.snapshots():
         # the steps are counted on the first optimizer: compare with the iteration that had this one
-        at = s if step is second_first_except_once else [k for k in range(N) if k % 4 != 3][s]
+        at = [k for k in range(N) if k % 4 != 3][s] if step is now_and_then_without_the_first else s
         with warnings.catch_warnings(record=True) as told:
             warnings.simplefilter("always")
             run.load_snapshot(s, model=m, optimizers=opts)
@@ -273,7 +287,7 @@ def rp_step(opts):
     return max((float(st["step"]) for st in opts[0].state.values()), default=0)
 
 
-@pytest.mark.parametrize("cmd", [{"op": "lr", "value": 3e-4}, {"op": "lr_scale", "factor": 0.5, "params": "0.*"}])
+@pytest.mark.parametrize("cmd", [{"op": "lr", "value": 3e-4}, {"op": "lr_scale", "value": 0.5, "params": "0.*"}])
 @pytest.mark.parametrize("at", [1, 11, 12])  # 1: before it is known which optimizers there are; 11: after snapshot 10
 def test_replay_with_an_intervention(tmp_path, cmd, at):
     m, opts = setup()
@@ -406,8 +420,8 @@ def test_a_kill_before_the_iteration_is_known_to_be_complete(tmp_path):
             look()
             if k % 3 != 2:
                 opts[1].step()
-                look()
             whole[k] = full_state(m, opts)
+            look()
     assert len(seen) > 10 and all(ok for _, ok in seen), seen
 
 
@@ -437,6 +451,29 @@ def test_older_snapshots_say_what_is_wrong_with_them(tmp_path):
         torch.save(d, f)
     _, told = resume(run, 10, both)
     assert len(told) == 1 and "older version" in told[0] and "optimizer" in told[0]
+
+
+@pytest.mark.parametrize("given", [True, False])
+def test_the_optimizers_may_be_passed_in_another_order(tmp_path, given):
+    """Without optimizers given to inspect(), their order in the snapshot is that of their first steps."""
+
+    def step(m, opts, k):
+        backward(m, opts, k)
+        opts[1].step()
+        opts[0].step()
+
+    run, want = record(tmp_path, step, given=given)
+    assert outcome(run, want, step) == dict.fromkeys(range(N), "exact")
+
+
+def test_gradients_that_are_never_cleared(tmp_path):
+    def step(m, opts, k):
+        forward(m, k).backward()
+        opts[0].step()
+        opts[1].step()
+
+    run, want = record(tmp_path, step)
+    assert outcome(run, want, step) == dict.fromkeys(range(N), "exact")
 
 
 def test_an_optimizer_that_the_session_does_not_know(tmp_path):

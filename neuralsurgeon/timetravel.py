@@ -178,11 +178,10 @@ class Replay:
         cands = [s for s in self.snapshots if s < before]
         if not cands:
             raise ValueError(f"no snapshot before step {before} (snapshots: {self.snapshots})")
-        snap = cands[-1]
-        self.source.load_snapshot(
-            snap, model=self.model, optimizers=self.optimizers, state=self.state, trust=self.trust
+        snap = self.source.load_snapshot(
+            cands[-1], model=self.model, optimizers=self.optimizers, state=self.state, trust=self.trust
         )
-        return snap
+        return int(snap["step"])  # an older one when the newest has no scheduler state
 
     def _step(self, step: int) -> float | None:
         return _loss_value(self.train_step(self.model, self._opt_arg(), self.batch_at(step)))

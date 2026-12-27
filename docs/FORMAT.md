@@ -12,9 +12,18 @@ events.jsonl         one JSON object per line (mode problems, uncleared grads, i
 findings.json        output of the diagnosis engine
 snapshots/step-N.pt  model, optimizer and RNG state at step N
 snapshots/state-N.pt scheduler/scaler state (`state=`) for snapshot N, and the optimizers' param group settings
-                     (lr, momentum, ...) that the next step used; written one step later
+                     (lr, momentum, ...) that the next step used; written one step later. With several optimizers it is always written,
+                     and has `iteration` and `grads` (see below)
 blackbox/*.pt        the inputs of the step that first went non-finite
 ```
+
+## Snapshots with several optimizers
+
+- `optimizer_params` in `step-N.pt` holds the parameter names of each optimizer, so that `load_snapshot` finds the right one in whatever order they are passed.
+- `iteration` is in both files; the sidecar has the last word. `after`: the optimizers (by index) that stepped after the first one did. `complete`: whether these are the steps of a whole iteration, as far as was known. `sure`: whether that holds even if the order of the steps varies in this run, which the event `optimizer_order` says.
+- `grads` in the sidecar holds, per optimizer and parameter index, the gradients that the next backward pass added to.
+- The event `unlisted_optimizer` names an optimizer that trained the model but was not given to `inspect`; `snapshot_skipped` a snapshot that was due when an exception ended the run within an iteration.
+- A snapshot of several optimizers without `iteration` is from an older version: the first optimizer is one step ahead of the others.
 
 ## Versioning
 

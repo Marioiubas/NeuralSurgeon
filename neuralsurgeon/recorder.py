@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import collections
 import contextlib
+import copy
 import functools
 import os
 import re
@@ -334,6 +335,22 @@ class Session:
         self.expect = sorted(set([expect] if isinstance(expect, str) else expect))
         self._writer: RunWriter | None = None
         self._pending_extra: tuple[int, Path] | None = None
+        # Several optimizers. A step is counted when the first of them has stepped, but the
+        # iteration is over, and a snapshot of it whole, only when the others have too. Which ones
+        # do so is learned from the first iteration; see _open_window.
+        self._window: list[int] | None = None  # who stepped after the first optimizer; None: nothing is open
+        self._usual: tuple[int, ...] | None = None  # the window of the first iteration
+        self._irregular = False  # a later window differed from it
+        self._backwards: tuple[int, int] | None = None  # len(window) at its first and last backward pass
+        self._backward_seen = False
+        self._due: int | None = None  # the step whose end (_after_step) is still to come
+        self._early: dict | None = None  # RNG state and buffers from before the next forward pass
+        self._running_late = False  # inside an _after_step that needs _early
+        self._in_after_step = False
+        self._snapped: tuple[int, int, bool] | None = None  # snapshot of the open window: step, len(window), automatic
+        self._held: dict | None = None  # gradients that the next backward pass adds to
+        self._iteration: dict = {"complete": True, "sure": True, "after": []}  # what is known of the last window
+        self._unlisted: set[str] = set()
         self._handles: list[Any] = []
         self._tensor_ids: dict[tuple[str, str], int] = {}
         self._tensor_info: list[dict] = []
@@ -361,6 +378,8 @@ class Session:
         # AMP loss scalers passed in state=: their update() ends steps the scaler skipped
         self._scalers = [o for o in self.extra_state.values() if _is_grad_scaler(o)]
         self._amp_stepped = False  # an optimizer step ran since the last scaler.update()
+        self._amp_seen: list[torch.optim.Optimizer] = []  # passed to scaler.step() since then
+        self._last_stepped: Any = None
         self._amp_skipping = False  # ending a step the scaler skipped (inf/NaN gradients expected)
         self.flush_every = flush_every
         self.stop_raises = stop_raises
@@ -411,7 +430,7 @@ class Session:
         outer = self._outer
         self._handles.append(outer.register_forward_pre_hook(self._root_pre_hook, with_kwargs=True))
         for sc in self._scalers:
-            self._handles.append(_wrap_scaler_update(sc, self))
+            self._handles += _wrap_scaler(sc, self)
         self._handles.append(outer.register_forward_hook(self._root_fwd_hook))
 
         # Probe parameters for the "gradients not cleared" check. Tensor hooks
@@ -420,18 +439,16 @@ class Session:
         for p in probes:
             self._handles.append(p.register_hook(self._make_probe_hook(p)))
 
+        from torch.optim.optimizer import register_optimizer_step_post_hook, register_optimizer_step_pre_hook
+
         if self.optimizers:
             for opt in self.optimizers:
                 self._handles.append(opt.register_step_pre_hook(self._opt_pre))
                 self._handles.append(opt.register_step_post_hook(self._opt_post))
+            self._handles.append(register_optimizer_step_post_hook(self._opt_post_unlisted))
         else:
             # No optimizer given: watch every optimizer, keep the ones that own
             # this model's parameters.
-            from torch.optim.optimizer import (
-                register_optimizer_step_post_hook,
-                register_optimizer_step_pre_hook,
-            )
-
             self._handles.append(register_optimizer_step_pre_hook(self._opt_pre_global))
             self._handles.append(register_optimizer_step_post_hook(self._opt_post_global))
 
@@ -457,8 +474,9 @@ class Session:
         if self._mem_meter is not None:
             self._mem_meter.__exit__(None, None, None)
             self._mem_meter = None
+        self._close_last_window(exc)
         if self._pending or self._scalars_pending:
-            self._end_step()  # partial step (forward without optimizer step)
+            self._end_step(partial=True)  # forward without optimizer step
         self._unpatch_backward()
         self._flush_extra_state()
         if self.surgeon is not None:
@@ -561,7 +579,7 @@ class Session:
             if _is_grad_scaler(obj) and obj not in self._scalers:
                 self._scalers.append(obj)
                 if self._writer is not None and not self._closed:
-                    self._handles.append(_wrap_scaler_update(obj, self))
+                    self._handles += _wrap_scaler(obj, self)
 
     def log(self, **values: float | torch.Tensor) -> None:
         """Log scalar values (loss, accuracy, ...) for the current step."""
@@ -570,7 +588,7 @@ class Session:
 
     def step(self) -> None:
         """End a step manually (inference, or loops without an optimizer)."""
-        self._end_step()
+        self._end_step(explicit=True)
 
     CADENCE = ("stats_every", "hist_every", "weight_every", "update_every")
 
@@ -779,12 +797,193 @@ class Session:
         if self._owns(opt):
             self._opt_post(opt, args, kwargs)
 
+    def _opt_post_unlisted(self, opt, args, kwargs):
+        """An optimizer that `inspect` was not given: snapshots lack its state, which has to be said."""
+        if any(o is opt for o in self.optimizers) or not self._owns(opt):
+            return
+        kind = type(opt).__name__
+        if kind not in self._unlisted:
+            self._unlisted.add(kind)
+            self.emit_event(None, "unlisted_optimizer", optimizer=kind)
+
     def _is_primary(self, opt) -> bool:
         if self._primary_opt is None:
             self._primary_opt = weakref.ref(opt)
             if not self.optimizers:
                 self.optimizers = [opt]
         return self._primary_opt() is opt
+
+    # Where an iteration ends, with several optimizers. The first optimizer's step ends the step of
+    # the run; everything up to its next one is the window of that step. Only then is it certain
+    # which optimizers stepped in it, but by then the next forward pass has moved the random state
+    # and the buffers. So: when the window is that of the first iteration, _after_step runs right
+    # there; otherwise it runs late, with a copy of what a forward pass changes.
+    #
+    # A step in the window may also belong to the next iteration (`B, A` rather than `A, B`). It does
+    # not if no backward pass came between it and the first optimizer's step. Otherwise, if every
+    # window is like the first, which began with the training, it does not either. If they differ,
+    # nothing here can tell, for the windows before as well: the snapshot says whether it is `sure`
+    # by itself, the event `optimizer_order` that the windows differ, and load_snapshot warns.
+
+    def _open_window(self, step: int) -> None:
+        """The first optimizer has stepped."""
+        self._window, self._snapped, self._held, self._backwards = [], None, None, None
+        if len(self.optimizers) > 1 and self._usual != ():
+            self._due = step
+            self._keep_early()
+        else:
+            self._after_step(step)
+
+    def _other_stepped(self, opt: torch.optim.Optimizer) -> None:
+        """Another optimizer than the first has stepped (or its scaler skipped the step)."""
+        i = next((i for i, o in enumerate(self.optimizers) if o is opt), None)
+        if i is None:  # inspect() was not given any optimizer, and this is a new one
+            i = len(self.optimizers)
+            self.optimizers.append(opt)
+        if self._window is None:
+            return
+        self._window.append(i)
+        self._held = None
+        if self._due is None:
+            if self._snapped is not None:
+                self._keep_early()  # the snapshot will be written again
+        elif tuple(self._window) == self._usual:
+            step, self._due, self._early = self._due, None, None
+            self._after_step(step)
+        else:
+            self._keep_early()
+
+    def _keep_early(self) -> None:
+        """Copy what the next forward pass changes: the random state, and all in the model but parameters."""
+        due = self._snapped is not None or self._on_schedule(self._due)
+        if not (due or self._usual is None or self._irregular):
+            self._early = None  # the usual case: the other optimizers are about to step
+            return
+        params = {p.data_ptr() for p in self.model.parameters() if p.numel()}
+        rest = {
+            k: v.detach().clone() if isinstance(v, torch.Tensor) else copy.deepcopy(v)
+            for k, v in self.model.state_dict().items()
+            if not (isinstance(v, torch.Tensor) and v.numel() and v.data_ptr() in params)
+        }
+        self._early = {"rng": capture_rng_state(), "model": rest}
+
+    def _snapshot_open(self) -> bool:
+        if len(self.optimizers) < 2:
+            return False
+        return self._snapped is not None or self._on_schedule(self._due)
+
+    def _on_schedule(self, step: int | None) -> bool:
+        return step is not None and bool(self.snapshot_every) and step % (self.snapshot_every or 1) == 0
+
+    def _held_grads(self) -> dict:
+        """What the next backward pass adds to: the gradients that are not cleared by then."""
+        out: dict[int, dict[int, torch.Tensor]] = {}
+        for i, o in enumerate(self.optimizers):
+            ps = [p for g in o.param_groups for p in g["params"]]
+            out[i] = {
+                j: p.grad.detach().cpu().clone()
+                for j, p in enumerate(ps)
+                if p.grad is not None and _any_nonzero(p.grad)
+            }
+        return out
+
+    def _so_far(self) -> dict:
+        """What is known of the iteration that a snapshot taken now belongs to."""
+        if self._window is None:
+            return self._iteration
+        seq = tuple(self._window)
+        others = {i for i, o in enumerate(self.optimizers) if not self._is_primary(o)}
+        complete = seq == self._usual and not self._irregular and set(seq) >= others
+        return {"complete": complete, "sure": False, "after": list(seq)}
+
+    def _before_first(self, closure: bool = False) -> None:
+        """The first optimizer is about to step: whatever came before is complete."""
+        if self._window and not closure and self._backwards and self._backwards[1] < len(self._window):
+            self._order_differs()  # the last step in the window used the gradients that this one will: `B, A`
+        try:
+            self._close_window()
+        except _MaxStepsReached:  # the step that has begun does not happen
+            for pending in (self._pending, self._hist_pending, self._scalars_pending, self._prev_params):
+                pending.clear()
+            self._bwd_loss = None
+            raise
+        self._flush_extra_state()
+
+    def _close_window(self, complete: bool | None = None, late: bool = True) -> None:
+        if self._window is None:
+            return
+        seq = tuple(self._window)
+        if self._usual is None:
+            self._usual = seq
+        elif seq != self._usual:
+            self._order_differs()
+        together = self._backward_seen and (self._backwards is None or self._backwards[0] == len(seq))
+        sure = not seq or together
+        if complete is None:
+            complete = sure or not self._irregular
+        if self._snapshot_open():
+            if self._held is None:  # no backward pass was seen since
+                self._held = self._held_grads()
+                if late:  # but there may have been one: these are not what it found
+                    waiting = any(
+                        g for i, g in self._held.items() if i not in seq and not self._is_primary(self.optimizers[i])
+                    )
+                    complete, self._held = complete and not waiting, None
+            if self._due is not None and self._early is None:
+                complete = False
+        self._window = None
+        self._iteration = {"complete": complete, "sure": sure and complete, "after": list(seq)}
+        snapped = self._snapped
+        if self._due is not None:
+            step, self._due = self._due, None
+            self._running_late = True
+            try:
+                if late:
+                    self._after_step(step)
+                elif self._on_schedule(step):
+                    self._try_snapshot(step)
+            finally:
+                self._running_late = False
+                self._early = None
+        elif snapped is not None and len(seq) > snapped[1]:  # taken before this window was complete
+            step, _, automatic = snapped
+            self._running_late = True
+            if not automatic or not self._try_snapshot(step):
+                self._iteration.update(complete=False, sure=False)
+            self._running_late = False
+            self._early = None
+
+    def _close_last_window(self, exc: BaseException | None) -> None:
+        """The run ends: is the iteration of the last step complete?"""
+        if self._window is None:
+            return
+        seq = tuple(self._window)
+        if exc is not None:
+            complete = seq == self._usual and not (seq and self._irregular)
+            if not complete:
+                if self._on_schedule(self._due):
+                    self.emit_event(self._due, "snapshot_skipped", reason="the run ended within the iteration")
+                self._due = None  # half an iteration: the snapshot before it is worth more
+                self._early = None
+            if self._snapped is not None:
+                self._snapped = (self._snapped[0], len(seq), True)  # leave the file as it is
+            self._close_window(complete, late=False)
+        else:
+            if not seq and self._usual:
+                # `A, B` ends with B. This run ended with A: the order was `B, A`, B left out at first
+                self._order_differs()
+            self._close_window(late=False)
+
+    def _order_differs(self) -> None:
+        if self._irregular:
+            return
+        self._irregular = True
+        self.emit_event(None, "optimizer_order", differs=True)
+        if self.verbose and self.snapshot_every:
+            print(
+                "[neuralsurgeon] the optimizers do not step in the same order in every iteration: some snapshots "
+                "may hold a step too many (load_snapshot says which)"
+            )
 
     def _opt_pre(self, opt, args, kwargs):
         # optimizer.step(closure) (Lightning, LBFGS) runs forward and backward
@@ -797,6 +996,8 @@ class Session:
                 if a is not opt and callable(a):
                     closure, pos = a, i
                     break
+        if self._is_primary(opt):
+            self._before_first(closure is not None)
         if closure is not None:
 
             def wrapped():
@@ -812,8 +1013,6 @@ class Session:
 
     def _collect_grads(self, opt):
         t0 = time.perf_counter()
-        self._is_primary(opt)
-        self._flush_extra_state()
         if self.surgeon is not None:
             self.surgeon.before_step(opt)
         if self.step_idx % self.stats_every:
@@ -910,9 +1109,27 @@ class Session:
         if primary and self._mem_pending:
             self._mem_finish()
         self._hook_time += time.perf_counter() - t0
+        self._last_stepped = opt
         if primary:
             self._amp_stepped = True
             self._end_step()
+        else:
+            self._other_stepped(opt)
+
+    def _around_scaler_step(self, opt: Any, step: Any) -> Any:
+        """``scaler.step(opt)``: an optimizer whose step the scaler skips had its turn as well."""
+        known = any(o is opt for o in self.optimizers)
+        if self._closed or not (known or (not self.optimizers and self._owns(opt))):
+            return step()
+        self._amp_seen.append(opt)
+        primary = self._is_primary(opt)
+        if primary:
+            self._before_first()
+        self._last_stepped = None
+        out = step()
+        if not primary and self._last_stepped is not opt:
+            self._other_stepped(opt)
+        return out
 
     def _after_scaler_update(self, scaler) -> None:
         """Called after GradScaler.update(): record the scale, and end a skipped step.
@@ -924,13 +1141,16 @@ class Session:
             return
         skipped = not self._amp_stepped
         self._amp_stepped = False
+        seen, self._amp_seen = self._amp_seen, []
+        if skipped and seen and not any(self._is_primary(o) for o in seen):
+            return  # an update() for the other optimizers only: the step has been counted
         if skipped:
             if not (self._pending or self._bwd_loss is not None or self._scalars_pending):
                 return  # update() without any backward since the last step: nothing to end
             self._scalars_pending["amp/skipped"] = 1.0
             self._amp_skipping = True
             try:
-                self._end_step()
+                self._end_step(explicit=True)
             finally:
                 self._amp_skipping = False
         else:
@@ -976,11 +1196,15 @@ class Session:
                 same = (lab == input_ids.detach().reshape(-1)) & ~ign
                 p["labels/same_as_input"] = same.sum() / valid
 
-    def _end_step(self) -> None:
-        t0 = time.perf_counter()
+    def _end_step(self, *, explicit: bool = False, partial: bool = False) -> None:
+        """Record the step. ``explicit``: the iteration is known to be over. ``partial``: at the
+        end of the run, what was recorded of a step that no optimizer finished."""
         w = self._writer
         if w is None:
             return
+        if explicit:
+            self._close_window()
+        t0 = time.perf_counter()
         step = self.step_idx
         if self._pending:
             tids = np.array([p[0] for p in self._pending])
@@ -1022,6 +1246,23 @@ class Session:
             self._dump_blackbox(step, "loss")
             if self.halt_on_nonfinite:
                 raise NonFiniteError(f"loss is not finite at step {step}")
+        if partial:
+            return
+        if explicit:
+            self._iteration = {"complete": True, "sure": True, "after": []}
+            self._after_step(step)
+        else:
+            self._open_window(step)
+
+    def _after_step(self, step: int) -> None:
+        """Between two iterations: snapshot, watch, interventions, and the reasons to stop."""
+        self._in_after_step = True
+        try:
+            self._between_steps(step)
+        finally:
+            self._in_after_step = False
+
+    def _between_steps(self, step: int) -> None:
         if self.snapshot_every and step % self.snapshot_every == 0:
             self._try_snapshot(step)
         if self.watch is not None and step > 0 and step % self.watch["every"] == 0:
@@ -1090,6 +1331,12 @@ class Session:
     def _record_backward(self, tensor: torch.Tensor) -> None:
         if self._loss_kind is None and tensor.grad_fn is not None and self.step_idx < 5:
             self._loss_kind = _loss_kind(tensor)
+        self._backward_seen = True
+        if self._window is not None:
+            n = len(self._window)
+            self._backwards = (self._backwards[0] if self._backwards else n, n)
+            if self._held is None and self._snapshot_open():
+                self._held = self._held_grads()
         v = tensor.detach().float().reshape(())
         for sc in self._scalers:
             # under a GradScaler, backward() gets scaler.scale(loss): record the loss itself
@@ -1221,12 +1468,14 @@ class Session:
             if self.verbose:
                 print(f"[neuralsurgeon] could not write black box: {e!r}")
 
-    def _try_snapshot(self, step: int) -> None:
+    def _try_snapshot(self, step: int) -> bool:
         """`save_snapshot`, but a snapshot that can't be written doesn't end the training."""
         try:
             self.save_snapshot(step)
         except Exception as e:  # OSError, or RuntimeError from torch.save
             self._snapshot_failed(step, e)
+            return False
+        return True
 
     def _snapshot_failed(self, step: int, e: Exception) -> None:
         print(f"[neuralsurgeon] could not write the snapshot of step {step}: {e!r}")
@@ -1242,12 +1491,21 @@ class Session:
         d.mkdir(exist_ok=True)
         f = d / f"step-{step:07d}.pt"
         model_state, frozen_ref = self._snapshot_model_state(d)
+        early = self._early if self._running_late else None
+        if early is not None:
+            model_state.update({k: v for k, v in early["model"].items() if k in model_state})
+        several = len(self.optimizers) > 1
         state = {
             "step": step,
             "model": model_state,
             "optimizers": [o.state_dict() for o in self.optimizers],
-            "rng": capture_rng_state(),
+            "optimizer_params": [
+                [self._param_name.get(id(p), "?") for g in o.param_groups for p in g["params"]] for o in self.optimizers
+            ],
+            "rng": early["rng"] if early is not None else capture_rng_state(),
         }
+        if several:  # the state sidecar has the last word
+            state["iteration"] = self._so_far()
         if frozen_ref is not None:
             state["frozen_base"] = frozen_ref
         atomic_save(state, f)
@@ -1255,15 +1513,19 @@ class Session:
         # optimizer.step(), which is where this runs. Their state is written
         # just before the next optimizer step (or at close) instead.
         self._flush_extra_state()
-        if self.extra_state:
+        if self.extra_state or several:
             self._pending_extra = (step, d / f"state-{step:07d}.pt")
+        self._snapped = (step, len(self._window or ()), self._in_after_step or self._running_late)
+        again = f in self._snapshots
+        if again:
+            self._snapshots.remove(f)
         self._snapshots.append(f)
         while len(self._snapshots) > self.keep_snapshots:
             old = self._snapshots.pop(0)
             with contextlib.suppress(OSError):
                 old.unlink()
                 old.with_name(old.name.replace("step-", "state-")).unlink()
-        if self._writer is not None:
+        if self._writer is not None and not again:
             self._writer.add_event(step, "snapshot", file=f"snapshots/{f.name}")
         return f
 
@@ -1324,9 +1586,11 @@ class Session:
         step, f = pending
         if f.with_name(f.name.replace("state-", "step-")).exists():
             try:
+                several = {"iteration": self._so_far(), "grads": self._held or {}} if len(self.optimizers) > 1 else {}
                 atomic_save(
                     {
                         "step": step,
+                        **several,
                         "state": {k: _loadable_state(o) for k, o in self.extra_state.items()},
                         # what the schedulers wrote into the optimizers (lr, momentum, ...) after the snapshot
                         "param_groups": [
@@ -1483,30 +1747,42 @@ def _is_grad_scaler(obj: Any) -> bool:
     return type(obj).__name__ == "GradScaler" and callable(getattr(obj, "update", None)) and hasattr(obj, "get_scale")
 
 
-class _ScalerHandle:
-    """Removes the update() wrapper again (a hook-handle lookalike for Session._handles)."""
+def _any_nonzero(t: torch.Tensor) -> bool:
+    v = t.detach()
+    return bool((v.coalesce().values() if v.is_sparse else v).any())
 
-    def __init__(self, scaler: Any, wrapper: Any):
-        self.scaler, self.wrapper = scaler, wrapper
+
+class _ScalerHandle:
+    """Removes a method wrapper again (a hook-handle lookalike for Session._handles)."""
+
+    def __init__(self, scaler: Any, name: str, wrapper: Any):
+        self.scaler, self.name, self.wrapper = scaler, name, wrapper
+        setattr(scaler, name, wrapper)
 
     def remove(self) -> None:
-        if self.scaler.__dict__.get("update") is self.wrapper:
-            del self.scaler.update
+        if self.scaler.__dict__.get(self.name) is self.wrapper:
+            delattr(self.scaler, self.name)
 
 
-def _wrap_scaler_update(scaler: Any, session: Session) -> _ScalerHandle:
-    orig = scaler.update
+def _wrap_scaler(scaler: Any, session: Session) -> list[_ScalerHandle]:
+    """Follow ``scaler.step(optimizer)`` and ``scaler.update()``."""
+    orig_step, orig_update = scaler.step, scaler.update
     ref = weakref.ref(session)
 
+    def step(optimizer: Any, *args: Any, **kwargs: Any) -> Any:
+        s = ref()
+        if s is None:
+            return orig_step(optimizer, *args, **kwargs)
+        return s._around_scaler_step(optimizer, lambda: orig_step(optimizer, *args, **kwargs))
+
     def update(*args: Any, **kwargs: Any) -> Any:
-        out = orig(*args, **kwargs)
+        out = orig_update(*args, **kwargs)
         s = ref()
         if s is not None:
             s._after_scaler_update(scaler)
         return out
 
-    scaler.update = update
-    return _ScalerHandle(scaler, update)
+    return [_ScalerHandle(scaler, "step", step), _ScalerHandle(scaler, "update", update)]
 
 
 def log_labels(labels: torch.Tensor, input_ids: torch.Tensor | None = None, ignore_index: int = -100) -> None:

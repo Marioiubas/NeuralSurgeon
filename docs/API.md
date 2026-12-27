@@ -233,6 +233,11 @@ The optimizers get the learning rate, momentum and other group settings
 that the next step of the run used, as a scheduler registered with
 ``inspect(state=)`` had left them.
 
+With several optimizers, pass all of them, with the model or in the
+order given to ``inspect``. There is a warning when the snapshot may not be that of a
+whole iteration: the optimizers did not step in the same order every
+time, or an older version wrote it.
+
 Snapshots load with ``torch.load(weights_only=True)``; ``trust=True``
 allows full unpickling, for snapshots written by older versions.
 

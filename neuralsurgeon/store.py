@@ -430,6 +430,19 @@ def _read_parts(folder: Path) -> pa.Table | None:
     return pa.concat_tables([pq.read_table(f) for f in files])
 
 
+def _in_saved_order(model, opts: list, saved: list[list[str]]) -> list:
+    """The optimizers in the order of the snapshot, found by the names of their parameters."""
+    names = {id(p): n for n, p in model.named_parameters()}
+    left = [(o, [names.get(id(p), "?") for g in o.param_groups for p in g["params"]]) for o in opts]
+    out = []
+    for want in saved:
+        i = next((i for i, (_, have) in enumerate(left) if have == want), None)
+        if i is None:
+            return opts  # other names than in the run: by position, as given
+        out.append(left.pop(i)[0])
+    return out + [o for o, _ in left]
+
+
 def _rates_from_schedulers(step: int, optimizers, state: dict, saved: dict) -> None:
     """Snapshots written before the sidecar kept ``param_groups``: put the learning rates back
     from the schedulers' own states, and warn about what those do not say."""
@@ -755,6 +768,11 @@ class Run:
         that the next step of the run used, as a scheduler registered with
         ``inspect(state=)`` had left them.
 
+        With several optimizers, pass all of them, with the model or in the
+        order given to ``inspect``. There is a warning when the snapshot may not be that of a
+        whole iteration: the optimizers did not step in the same order every
+        time, or an older version wrote it.
+
         Snapshots load with ``torch.load(weights_only=True)``; ``trust=True``
         allows full unpickling, for snapshots written by older versions."""
         steps = self.snapshots()
@@ -777,7 +795,11 @@ class Run:
         side = self._snapshot_sidecar(s, trust, needed=bool(state))
         if model is not None:
             model.load_state_dict(self.snapshot_model_state(snap=snap, trust=trust))
-        opts = [] if optimizers is None else optimizers if isinstance(optimizers, (list, tuple)) else [optimizers]
+        opts = [] if optimizers is None else [optimizers] if hasattr(optimizers, "param_groups") else list(optimizers)
+        if model is not None and snap.get("optimizer_params"):
+            opts = _in_saved_order(model, opts, snap["optimizer_params"])
+        if model is not None or opts:
+            self._warn_about_optimizers(s, snap, side, len(opts))
         # The snapshot is written inside optimizer.step(), before scheduler.step(): its rates are
         # those of the step just done. The sidecar has the ones the next step used.
         groups = side.get("param_groups")
@@ -786,6 +808,10 @@ class Run:
                 merged = [{**g, **later} for g, later in zip(st["param_groups"], groups[i])]
                 st = {**st, "param_groups": merged + st["param_groups"][len(merged) :]}
             o.load_state_dict(st)
+        for i, grads in side.get("grads", {}).items():  # what the next backward pass added to
+            if i < len(opts):
+                for j, p in enumerate(p for g in opts[i].param_groups for p in g["params"]):
+                    p.grad = grads[j].to(p.device, copy=True) if j in grads else None
         saved = {**(snap.get("state") or {}), **side.get("state", {})}
         if state:
             missing = [k for k in state if k not in saved]
@@ -798,6 +824,35 @@ class Run:
         if restore_rng:
             restore_rng_state(snap["rng"])
         return snap
+
+    def _warn_about_optimizers(self, step: int, snap: dict, side: dict, given: int) -> None:
+        """Say it when going on from this snapshot may differ from the run because of its optimizers."""
+        said = []
+        kinds = sorted({str(e.get("optimizer")) for e in self.events if e.get("type") == "unlisted_optimizer"})
+        if kinds:
+            said.append(
+                f"the run was recorded without its optimizer {', '.join(kinds)}, whose state is not in the "
+                "snapshot and whose last step may be missing: pass every optimizer to inspect()"
+            )
+        saved = len(snap["optimizers"])
+        if given and given != saved:
+            said.append(f"it holds the state of {saved} optimizer(s), and {given} were given")
+        known = side.get("iteration") or snap.get("iteration")
+        differs = any(e.get("type") == "optimizer_order" for e in self.events)
+        if saved > 1 and known is None:
+            said.append(
+                "an older version wrote it when the first optimizer had stepped, so the weights and the state of "
+                "the others may be those of the step before"
+            )
+        elif known is not None and not (known["sure"] or (known["complete"] and not differs)):
+            after = ", ".join(map(str, known["after"])) or "none"
+            said.append(
+                "the optimizers did not step in the same order in every iteration, or the run stopped within this "
+                f"one. The snapshot has the steps up to the next one of the first optimizer (others: {after}): it is "
+                "exact if your loop steps them after the first optimizer, and has a step too many if before it"
+            )
+        if said:
+            warnings.warn(f"snapshot {step} may not continue the run exactly: {'; '.join(said)}", stacklevel=3)
 
     def _snapshot_sidecar(self, step: int, trust: bool, needed: bool) -> dict:
         """What was written one step after snapshot `step` (see `load_snapshot`), or {}."""
