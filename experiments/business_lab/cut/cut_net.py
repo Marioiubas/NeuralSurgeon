@@ -80,6 +80,17 @@ class Net:
     def unmute(self, worker: int) -> None:
         run(*self.on("database"), "ip", "route", "del", "blackhole", f"10.2.0.{10 + worker}")
 
+    def runs(self, worker: int, words: list[str]) -> bool:
+        """Is a program with these last arguments still running on the machine? Killed ones leave no message."""
+        pids = subprocess.run(["ip", "netns", "pids", self.name(f"worker-{worker}")], capture_output=True, text=True)
+        for pid in pids.stdout.split():
+            try:
+                if Path(f"/proc/{pid}/cmdline").read_text().split("\0")[:-1][-len(words) :] == words:
+                    return True
+            except OSError:
+                pass
+        return False
+
     def forget(self, worker: int, port: int) -> None:
         """The database's end of one connection is gone, with everything that was still to be sent."""
         run(*self.on("database"), "ss", "-K", "-tn", "dst", f"10.2.0.{10 + worker}", "dport", "=", port)

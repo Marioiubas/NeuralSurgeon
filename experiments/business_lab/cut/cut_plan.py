@@ -26,7 +26,7 @@ CONTROLS = {
     "K5": (("M1", "X1"), ("M1", "X2"), ("M1", "X1"), ("M1", "X2")),
 }
 MODEL_CELLS = [(m, x) for m in MOMENTS[1:] for x in FAILURES[:3]]
-MODEL_AIMED = {"flow": 36, "free": 18}
+MODEL_AIMED = {"flow": 54, "free": 18}
 MODEL_TICKETS = {"flow": 120, "free": 30}
 SYSTEMS = ("flow", "free")
 

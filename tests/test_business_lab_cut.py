@@ -38,7 +38,7 @@ def test_the_plan_is_the_registered_one():
 
 def test_the_plan_with_models_is_the_registered_one():
     plan = cut_plan.part_b(CHOICE, EPISODES[:300], 7, False)
-    for system, (aimed, tickets) in {"flow": (36, 120), "free": (18, 30)}.items():
+    for system, (aimed, tickets) in {"flow": (54, 120), "free": (18, 30)}.items():
         rounds = plan[system]
         assert len(rounds) == aimed and sum(1 + len(r["beside"]) for r in rounds) == tickets
         assert set(Counter((r["moment"], r["failure"]) for r in rounds).values()) == {aimed // 9}

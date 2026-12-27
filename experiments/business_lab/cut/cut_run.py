@@ -265,7 +265,13 @@ class Run:
         pulse = Pulse(net, (machine + 1) % WORKERS, self.db.remote(self.database), self.head["run"])
         others = [self.submit(e) for e in r["beside"]]
         taken = self.file(episode, ".taken.at")
-        gone = self.file(episode, ".gone").exists
+        old = ["cut_worker.py", self.system, str(self.index[episode])]
+        old[0] = str(self.base / "lab/cut" / old[0])
+
+        def gone() -> bool:
+            """It said so, or it was killed: ComputeMesh ends a worker's tasks after 20 s without the coordinator."""
+            return self.file(episode, ".gone").exists() or not net.runs(machine, old)
+
         if failure in ("X1", "X2", "X3"):
             if failure == "X3":
                 out["taken"] = wait_for(lambda: taken.exists() or self.ended(episode), to_end)
@@ -273,6 +279,7 @@ class Run:
                 out["old_alive"] = not gone()
                 go.touch()
                 out["old_gone"] = wait_for(gone, to_go)
+                out["old_killed"] = not self.file(episode, ".gone").exists()
                 note("old_gone")
                 self.file(episode, ".taken.go").touch()
             out["ended_elsewhere"] = wait_for(lambda: self.ended(episode), to_end)
@@ -287,6 +294,7 @@ class Run:
         elif failure == "X2":
             go.touch()
             out["old_gone"] = wait_for(gone, to_go)
+            out["old_killed"] = not self.file(episode, ".gone").exists()
             note("old_gone")
         if self.arm == "K5":  # nobody would ever let go
             idle = "state = 'idle in transaction' and datname = current_database() and pid <> pg_backend_pid()"
