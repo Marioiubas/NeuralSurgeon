@@ -443,6 +443,36 @@ def _in_saved_order(model, opts: list, saved: list[list[str]]) -> list:
     return out + [o for o, _ in left]
 
 
+def _finish_iteration(step: int, unfinished: dict, state: dict, saved: dict) -> None:
+    """The run ended before its loop called scheduler.step(): do that now, or say that it may be missing."""
+    unknown = list(unfinished.get("unknown", ()))
+    done = []
+    for k, n in unfinished.get("missing", {}).items():
+        if k not in state:
+            unknown.append(k)
+            continue
+        try:
+            for _ in range(n):
+                state[k].step()
+            done.append(k)
+        except Exception:  # step() wants an argument (ReduceLROnPlateau), or its schedule is over
+            state[k].load_state_dict(saved[k])
+            unknown.append(k)
+    said = []
+    if done:
+        said.append(
+            f"{', '.join(done)} had not made the step that followed every optimizer step before; it is made now, so do "
+            "not call scheduler.step() for it again. If your loop would not have made it this time, load an older "
+            "snapshot"
+        )
+    if unknown:
+        said.append(
+            f"nothing tells whether your loop was about to change {', '.join(unknown)} (scheduler.step(), "
+            "scaler.update(), ...). If it was, do that once before you train on, or load an older snapshot"
+        )
+    warnings.warn(f"the run ended early, it seems, right after optimizer step {step}: {'; '.join(said)}", stacklevel=3)
+
+
 def _rates_from_schedulers(step: int, optimizers, state: dict, saved: dict) -> None:
     """Snapshots written before the sidecar kept ``param_groups``: put the learning rates back
     from the schedulers' own states, and warn about what those do not say."""
@@ -774,6 +804,11 @@ class Run:
         time, an iteration may have gone on with a backward pass after the last
         step, or an older version wrote it.
 
+        If the run ended early, between ``optimizer.step()`` and
+        ``scheduler.step()`` (``stop``, ``max_steps``, an error), the missing step
+        of a scheduler that stepped after every optimizer step is made here, with
+        a warning. For other objects in `state` there is only the warning.
+
         Snapshots load with ``torch.load(weights_only=True)``; ``trust=True``
         allows full unpickling, for snapshots written by older versions."""
         steps = self.snapshots()
@@ -820,6 +855,8 @@ class Run:
                 raise KeyError(f"snapshot step {s} has no state for {missing} (saved: {sorted(saved)})")
             for k, obj in state.items():
                 obj.load_state_dict(saved[k])
+        if side.get("unfinished") and (state or opts):
+            _finish_iteration(s, side["unfinished"], state or {}, saved)
         if groups is None and opts:
             _rates_from_schedulers(s, opts, state or {}, saved)
         if restore_rng:

@@ -1448,6 +1448,7 @@ def analyze(path: str | Path | Run, write: bool = True) -> list[dict]:
     modified). With `write`, the findings are also saved to the run's
     findings.json.
     """
+    given = path
     full = path if isinstance(path, Run) else Run(path)
     path = full.path
     bad = full.first_nonfinite_step()
@@ -1488,10 +1489,17 @@ def analyze(path: str | Path | Run, write: bool = True) -> list[dict]:
         )
     )
     out = [f.to_dict() for f in findings]
+    if write and full.meta.get("status") == "running" and _status(path) != "running":
+        # The run ended while we looked at a part of it: our findings must not speak for all of it.
+        return out if isinstance(given, Run) else analyze(path)
     if write:
         text = json.dumps(out, indent=1, default=_jd)
         atomic_write(Path(path) / "findings.json", lambda tmp: tmp.write_text(text))
     return out
+
+
+def _status(path: Path) -> str | None:
+    return json.loads((path / "meta.json").read_text()).get("status")
 
 
 def _jd(o):
