@@ -191,6 +191,29 @@ def test_all_steps_with_written_replies(tmp_path, monkeypatch):
     assert not report["passed"]["P1"]  # one business is not four
 
 
+def test_no_call_starts_that_might_break_the_limit(tmp_path, monkeypatch):
+    monkeypatch.setattr(ncc_run, "MOST_TOKENS", 200_000)
+    monkeypatch.setattr(ncc_run.time, "sleep", lambda s: None)
+    status = ["cut"]
+
+    def call(prompt, limit):
+        assert ncc_run.BUDGET.running == limit == 64_000
+        return {"status": status[0], "reply": "", "tokens": limit if status[0] == "cut" else 7, "input_tokens": 1}
+
+    monkeypatch.setattr(ncc_run.wsp2_run, "call", call)
+    shop = ncc_run.Business(tmp_path, "tools")
+    shop.business, shop.right = business(), {m["id"]: None for m in say.both(business())}
+    shop.compile("compiled", None)  # a cut reply is not asked for again
+    assert [p.name for p in (tmp_path / "tools/calls").iterdir()] == ["compiled-0.json"]
+    assert (tmp_path / "tools/compiled.py").read_text() == "" and ncc_run.spent(tmp_path) == 64_000
+    status[0] = "failed"  # charged in full, so only two more fit
+    with pytest.raises(SystemExit):
+        shop.ask("compiled-1", "x")
+    assert ncc_run.spent(tmp_path) == 192_000 and ncc_run.BUDGET.running == 0
+    with pytest.raises(SystemExit):
+        shop.ask("direct-m01", "x")
+
+
 def test_what_follows_is_the_registered_rule():
     good = {"P1": True, "P2": True, "P3": True, "P4": True}
     assert "as good" in ncc_score.follows(good, 0.80, 0.84)

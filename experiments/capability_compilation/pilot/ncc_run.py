@@ -1,7 +1,8 @@
 """The steps of the pilot (`PILOT_REGISTRATION.md`). What is already there is not asked for again.
 
     python ncc_run.py write OUT      authors, programmers, readers; then the messages that count
-    python ncc_run.py compile OUT    both compiled programs, with two corrections each, and `direct`
+    python ncc_run.py first OUT      one compiled program; if its reply is cut, the pilot ends here
+    python ncc_run.py compile OUT    both compiled programs, with one correction each, and `direct`
     python ncc_run.py play OUT       compiled, compiled-without-model, reference, on all messages
     python ncc_run.py free OUT       the 4B on ten messages of each business
 
@@ -13,6 +14,7 @@ from __future__ import annotations
 import copy
 import json
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -27,11 +29,34 @@ from ncc_program import play, refused  # noqa: E402
 
 Json = dict[str, Any]
 wsp2_run.SYSTEM = say.SYSTEM
-MOST_TOKENS = 900_000
-LIMIT = {"author": 64_000, "reader": 40_000}
+MOST_TOKENS = 1_500_000  # of the second attempt (PILOT_SECOND.md)
+LIMIT = {"author": 64_000, "reader": 40_000, "compiled": 64_000, "direct": 29_000}
 OTHER = 32_000
-TRIES, CORRECTIONS, TEN = 3, 2, 10
+TRIES, CORRECTIONS, TEN = 3, 1, 10
 ARMS = {"compiled": True, "compiled-without-model": False}
+
+
+FIRST = ("tools", "compiled")
+
+
+class Budget:
+    """A call may start only if its whole limit still fits beside what is used and what is running."""
+
+    def __init__(self) -> None:
+        self.lock, self.running = threading.Lock(), 0
+
+    def start(self, out: Path, limit: int) -> None:
+        with self.lock:
+            if spent(out) + self.running + limit > MOST_TOKENS:
+                raise SystemExit("the limit of tokens is reached")
+            self.running += limit
+
+    def end(self, limit: int) -> None:
+        with self.lock:
+            self.running -= limit
+
+
+BUDGET = Budget()
 
 
 class Business:
@@ -44,14 +69,19 @@ class Business:
         path = self.folder / "calls" / f"{name}.json"
         if not path.exists():
             tries: list[Json] = []
+            limit = LIMIT.get(name.partition("-")[0], OTHER)
             for wait in (0, 30, 120):
                 time.sleep(wait)
-                if spent(self.out) > MOST_TOKENS:
-                    raise SystemExit("the limit of tokens is reached")
-                tries.append(wsp2_run.call(prompt, LIMIT.get(name.partition("-")[0], OTHER)))
+                BUDGET.start(self.out, limit)
+                try:
+                    tries.append(wsp2_run.call(prompt, limit))
+                    if tries[-1]["status"] == "failed":  # nobody knows for certain what it has used
+                        tries[-1]["charged"] = limit
+                    self.keep(f"calls/{name}.json", {"prompt": prompt, "tries": tries})
+                finally:
+                    BUDGET.end(limit)
                 if tries[-1]["status"] != "failed":
                     break
-            self.keep(f"calls/{name}.json", {"prompt": prompt, "tries": tries})
             print(self.trade, name, tries[-1]["status"], sum(t["tokens"] for t in tries), "tokens", flush=True)
         last = json.loads(path.read_text())["tries"][-1]
         return last["reply"] if last["status"] == "replied" else None
@@ -144,7 +174,10 @@ class Business:
         code: str | None = None
         examples = [m for m in b["examples"] if self.right[m["id"]]]
         for n in range(1 + CORRECTIONS):
-            new = code_of(self.ask(f"{arm}-{n}", prompt) or "")
+            reply = self.ask(f"{arm}-{n}", prompt)
+            if reply is None:  # cut: asked again it would most likely end in the same way
+                break
+            new = code_of(reply)
             why = refused(new, "answer") if new else "there was no complete program in your reply"
             code = new or code
             if why:
@@ -225,7 +258,7 @@ class Business:
 
 def spent(out: Path) -> int:
     calls = [json.loads(p.read_text()) for p in out.glob("*/calls/*.json")]
-    return sum(t["tokens"] for c in calls for t in c["tries"])
+    return sum(max(t["tokens"], t.get("charged", 0)) for c in calls for t in c["tries"])
 
 
 def main() -> None:
@@ -238,6 +271,12 @@ def main() -> None:
         return
     for b in all_of:
         b.ready()
+    if step == "first":
+        trade, arm = FIRST
+        b = next(b for b in all_of if b.trade == trade)
+        reply = b.ask(f"{arm}-0", say.compiler(b.business, b.right, ARMS[arm]))
+        print("go on" if reply and code_of(reply) else "stop: no program", flush=True)
+        return
     from ncc_local import Local
 
     local = Local("large", 500) if step == "free" else Local("small", 300)

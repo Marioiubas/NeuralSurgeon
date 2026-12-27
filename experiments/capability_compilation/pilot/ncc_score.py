@@ -116,16 +116,23 @@ def main() -> None:
     part = share(sum(c["count"] for c in clear.values()), all_messages)
     rate = {a: sums[a]["right_share"] if a in sums else None for a in ARMS}
     without, compiled, direct = rate["compiled-without-model"], rate["compiled"], rate["direct"]
+    # A program that never came to be: its messages count as errors, but nothing is said about needing a model.
+    none = [f"{f.name} {a}" for f in folders for a in ARMS[:2] if not (f / f"{a}.py").read_text().strip()]
+    if none:
+        without = None
     passed = {
         "P1": len(clear) == 4
         and part >= CLEAR
         and all(c["count"] / c["messages"] >= CLEAR_EACH for c in clear.values()),
-        "P2": None not in (without, compiled) and without <= MOST_WITHOUT and compiled >= without + BETTER,
+        "P2": None
+        if none
+        else None not in (without, compiled) and without <= MOST_WITHOUT and compiled >= without + BETTER,
         "P3": direct is not None and direct >= SOLVABLE,
         "P4": "compiled" in sums and sums["compiled"]["valid_share"] >= RUNS,
     }
     report = {
         "passed": passed,
+        "programs_missing": none,
         "follows": follows(passed, without, compiled),
         "clear_share": part,
         "clear": clear,
