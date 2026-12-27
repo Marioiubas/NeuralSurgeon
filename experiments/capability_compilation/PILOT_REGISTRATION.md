@@ -1,6 +1,6 @@
 # NCC pilot: are the practice tasks fit for a study of compiling?
 
-Date: 2026-12-27. Status: **registered, nothing written or run**. Start and use of tokens were agreed by the owner on 2026-12-27 (plan:
+Date: 2026-12-27. Status: **run on 2026-12-27 and stopped at the token limit, P2 to P4 not measured** ([`PILOT_RESULTS.md`](PILOT_RESULTS.md)). Start and use of tokens were agreed by the owner on 2026-12-27 (plan:
 [`CAPABILITY_COMPILATION_WORKSTREAM.md`](../../docs/research/CAPABILITY_COMPILATION_WORKSTREAM.md)). Everything is invented. It says nothing about real customers (A19).
 
 **The pilot does not ask whether compiling is better.** It asks whether the tasks could show it. Above all: does their language need a model? Its four

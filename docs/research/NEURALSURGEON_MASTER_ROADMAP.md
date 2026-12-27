@@ -85,7 +85,7 @@ Hard rules for every subsystem:
 
 ### Order from 2026-12-27
 
-1. WSP closed. 2. Chronos repairs, merged. 3. B6c, done ([results](business_lab/B6C_RESULTS.md)). 4. NCC pilot. 5. ANR-1. 6. Connection to IntelligenceOS, once there is something worth connecting;
+1. WSP closed. 2. Chronos repairs, merged. 3. B6c, done ([results](business_lab/B6C_RESULTS.md)). 4. NCC pilot, stopped at its token limit without an answer ([results](../../experiments/capability_compilation/PILOT_RESULTS.md)). 5. ANR-1. 6. Connection to IntelligenceOS, once there is something worth connecting;
 until then the interfaces in [`NOETFORM_INTERFACE_NOTES.md`](NOETFORM_INTERFACE_NOTES.md) are enough. The shares below are older than this order.
 
 ### Suggested effort allocation

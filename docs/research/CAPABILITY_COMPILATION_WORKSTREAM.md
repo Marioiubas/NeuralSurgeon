@@ -1,6 +1,6 @@
 # Neural capability compilation (NCC): plan and review
 
-Date: 2026-12-27. Status: **the pilot is registered and built, not run** ([registration](../../experiments/capability_compilation/PILOT_REGISTRATION.md)); everything after it is proposed. The direction is the owner's; this page checks it against published work and
+Date: 2026-12-27. Status: **the pilot was stopped at its token limit before its question was answered** ([results](../../experiments/capability_compilation/PILOT_RESULTS.md)); everything after it is proposed. The direction is the owner's; this page checks it against published work and
 against what this repository has already measured.
 
 **The question:** given a description of a business task, can a program decide by itself which parts need a language model and which are ordinary code, so that a small
@@ -90,7 +90,7 @@ This does not replace A19.
 
 **Isolation:** the compiler must not see this repository, which contains a finished workflow. It runs as in WSP, without tools and without files.
 
-**Needs from the owner:** permission for tokens of a Claude model, for writing the tasks and for compiling. My rough estimate, not measured: under 1 million output tokens for the pilot, about 4 million for the study.
+**Needs from the owner:** permission for tokens of a Claude model, for writing the tasks and for compiling. My first estimate, under 1 million output tokens for the pilot and about 4 million for the study, was wrong: the pilot used 1 million without one finished program. There is no new estimate for the study.
 
 ## Unchanged
 
