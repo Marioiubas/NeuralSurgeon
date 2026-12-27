@@ -15,7 +15,7 @@ Overhead per profile is measured in [BENCHMARKS.md](BENCHMARKS.md).
 
 ## Detector coverage
 
-Measured with the bug zoo (`neuralsurgeon zoo --profile P`, 200 steps per case) on CPU at commits 65e2520 and e612ee2; the label, mixed-precision and overfitting detectors (last five rows) were measured the same way on 2026-12-08, when they were added. "Pass" means the case passed under strict scoring: the expected detector ranked first, and nothing unexplained fired. Every healthy control (13 of them) stayed clean under all three profiles.
+Measured with the bug zoo (`neuralsurgeon zoo --profile P`, 200 steps per case) on CPU at commits 65e2520 and e612ee2; the label, mixed-precision and overfitting detectors were measured the same way on 2026-12-08, when they were added, and `lost_records` on 2026-12-27. "Pass" means the case passed under strict scoring: the expected detector ranked first, and nothing unexplained fired. Every healthy control (13 of them) stayed clean under all three profiles.
 
 | Detector | Reads | `light` | `standard` | `full` | Zoo case |
 |---|---|---|---|---|---|
@@ -42,6 +42,7 @@ Measured with the bug zoo (`neuralsurgeon zoo --profile P`, 200 steps per case) 
 | `loss_dynamics` | loss | not measured: fires only as a side effect in the zoo | | | none |
 | `update_ratio` (experimental) | updates (3+ samples: 300+ steps under `light`) | not measured | | | none |
 | `activation_growth` (experimental) | activation statistics (20+ samples: 200+ steps under `light`) | not measured | | | none |
+| `lost_records` | `dropped_records` in `meta.json`, events | pass | pass | pass | `disk_full` |
 | `memory_pressure` | CUDA memory | not measured (no GPU) | | | none |
 | `rank_desync` (experimental) | gradient and weight statistics across ranks | tested in `tests/test_distributed.py`, not per profile | | | none |
 

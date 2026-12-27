@@ -69,6 +69,7 @@ import torch
 from torch import nn
 
 from . import _stats as S
+from .store import atomic_write
 
 OPS = (
     "lr",
@@ -136,8 +137,10 @@ class Surgeon:
         poll_interval: float = 0.25,
         heartbeat_interval: float = 1.0,
         dist=None,
+        state: dict | None = None,
     ):
         self.model = model
+        self.state = state  # schedulers, when there is no session to take them from (Replay)
         self.dist = dist  # distributed.DistContext: commands go through rank 0 to every rank
         self.session = session
         self._optimizers = (
@@ -349,9 +352,9 @@ class Surgeon:
         if not cid or self.control_dir is None:
             return
         out = self.control_dir / "outbox" / cid
-        tmp = out.with_name(cid + ".tmp")
-        tmp.write_text(json.dumps(res, default=str))
-        tmp.replace(out)
+        text = json.dumps(res, default=str)
+        with contextlib.suppress(OSError):  # a full disk must not end the training
+            atomic_write(out, lambda tmp: tmp.write_text(text))
 
     def pause_for_review(self, step: int, findings: list[dict], *, timeout: float, on_timeout: str) -> None:
         """Hold training at this boundary because the watch found something.
@@ -455,10 +458,9 @@ class Surgeon:
             "paused": self.paused,
             "review": self.review if self.paused else None,
         }
-        f = self.control_dir / "live.json"
-        tmp = f.with_name("live.json.tmp")
-        tmp.write_text(json.dumps(data, default=str))
-        tmp.replace(f)
+        text = json.dumps(data, default=str)
+        with contextlib.suppress(OSError):  # a full disk must not end the training
+            atomic_write(self.control_dir / "live.json", lambda tmp: tmp.write_text(text))
 
     # ----------------------------------------------------------------- apply
     def apply(self, cmd: dict, *, replay: bool = False, extra: dict | None = None) -> dict:
@@ -611,8 +613,8 @@ class Surgeon:
         return True, {"prev": old, "schedulers_rescaled": len(rescaled)}
 
     def _schedulers(self) -> list:
-        """LR schedulers registered with the session (``state=`` / ``add_state``)."""
-        objs = getattr(self.session, "extra_state", None) or {}
+        """LR schedulers registered with the session (``state=`` / ``add_state``) or the replay."""
+        objs = getattr(self.session, "extra_state", None) or self.state or {}
         return [o for o in objs.values() if hasattr(o, "base_lrs") and hasattr(o, "optimizer")]
 
     def _op_lr(self, iv, prev=None, replay=False):

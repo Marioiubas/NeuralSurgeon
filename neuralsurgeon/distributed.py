@@ -21,6 +21,8 @@ import warnings
 from datetime import timedelta
 from pathlib import Path
 
+from .store import claim_dir
+
 _SESSIONS = itertools.count()
 LEAD_STEPS = 2  # commands apply this many step boundaries after rank 0 reads them
 _JOIN_TIMEOUT = float(os.environ.get("NEURALSURGEON_DIST_TIMEOUT", "30"))
@@ -109,12 +111,7 @@ def setup(runs_dir: Path, name: str, slug: str) -> tuple[Path | None, str, DistC
     problem = None
     if store is not None:
         if rank == 0:
-            group = runs_dir / slug
-            i = 1
-            while group.exists():
-                i += 1
-                group = runs_dir / f"{slug}-{i}"
-            group.mkdir(parents=True, exist_ok=True)
+            group = claim_dir(runs_dir, slug)
             store.set(f"{prefix}/group", json.dumps({"path": str(group.resolve()), "name": name}))
         else:
             try:
@@ -132,10 +129,10 @@ def setup(runs_dir: Path, name: str, slug: str) -> tuple[Path | None, str, DistC
                     "group directory or synchronized surgery."
                 )
                 warnings.warn(problem, stacklevel=3)
-    if group is None:
-        group = runs_dir / slug
     ctx = DistContext(rank, ws, store, prefix)
     ctx.problem = problem
+    if group is None:  # uncoordinated: the first group in which this rank's directory is free
+        return claim_dir(runs_dir, slug, inside=f"rank-{rank}"), name, ctx
     return group / f"rank-{rank}", name, ctx
 
 
