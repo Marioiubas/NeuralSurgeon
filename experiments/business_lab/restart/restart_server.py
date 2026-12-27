@@ -1,6 +1,6 @@
 """Part C: one process that serves the model to all tasks. Prompts that wait at the same time share a batch.
 
-    python restart_server.py SYSTEM SEED PORT LOG
+    python restart_server.py SYSTEM SEED PORT LOG [ADDRESS]
 
 One JSON line in, one out. LOG gets a line when a prompt comes in and one when its answer has gone out.
 """
@@ -23,7 +23,7 @@ Waiting = tuple[Prompt, "queue.Queue[Json]"]
 
 
 def main() -> None:
-    system, seed, port, log = sys.argv[1:]
+    system, seed, port, log, *address = sys.argv[1:]
     out, one = Path(log).open("a"), threading.Lock()  # noqa: SIM115 -- open as long as the process lives
 
     def write(row: Json) -> None:
@@ -56,7 +56,7 @@ def main() -> None:
         allow_reuse_address = daemon_threads = True
         request_queue_size = 64
 
-    server = Server(("127.0.0.1", int(port)), Client)
+    server = Server((address[0] if address else "127.0.0.1", int(port)), Client)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     write({"ready": system})
     while True:

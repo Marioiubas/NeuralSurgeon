@@ -11,13 +11,10 @@ Nothing is counted here (`cluster_count.py`), and no token is stored.
 from __future__ import annotations
 
 import contextlib
-import fcntl
 import json
 import os
 import shutil
 import signal
-import socket
-import struct
 import subprocess
 import sys
 import tempfile
@@ -29,6 +26,7 @@ from typing import Any
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[3])]
 import cluster_faults as faults  # noqa: E402
 from cluster_database import Database  # noqa: E402
+from cluster_process import children, loopback_up  # noqa: E402
 
 from neuralsurgeon.personalize import computemesh  # noqa: E402
 
@@ -37,30 +35,6 @@ TASK_USER = 64110  # no account, no rights
 PORT = 17878
 LIMIT_S = 600  # for one run
 SLOTS = 2
-
-
-def loopback_up() -> None:
-    names = {n for _, n in socket.if_nameindex()}
-    if names != {"lo"}:
-        raise SystemExit(f"run this in a network namespace of its own; interfaces here: {sorted(names)}")
-    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
-        fcntl.ioctl(s, 0x8914, struct.pack("16sh", b"lo", 0x1 | 0x40))  # SIOCSIFFLAGS: up, running
-
-
-def children(pid: int) -> list[int]:
-    """All processes that `pid` started, directly or not."""
-    parent = {}
-    for p in Path("/proc").iterdir():
-        try:
-            if p.name.isdigit():
-                parent[int(p.name)] = int((p / "stat").read_text().rsplit(")", 1)[1].split()[1])
-        except OSError:
-            continue
-    out, new = [], [pid]
-    while new:
-        new = [c for c, q in parent.items() if q in new]
-        out += new
-    return out
 
 
 def task_of(pid: int) -> int | None:

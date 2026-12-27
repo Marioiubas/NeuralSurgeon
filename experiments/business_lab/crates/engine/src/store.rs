@@ -3,8 +3,10 @@
 //! A command runs inside one transaction that locks its run: read what other workers added,
 //! decide, append, commit. Two workers therefore never decide on the same old state.
 
+use std::time::Duration;
+
 use bizlab_log::{Body, Event, FormatError, Origin};
-use postgres::{Client, NoTls, Transaction};
+use postgres::{Client, Config, NoTls, Transaction};
 
 use crate::command::Command;
 use crate::engine::{Engine, Error, Session};
@@ -86,12 +88,35 @@ fn insert(tx: &mut Transaction<'_>, run: &str, events: &[Event]) -> Result<(), S
     Ok(())
 }
 
+/// What the database does with a worker that it no longer hears. An open transaction holds the lock of the whole run, and
+/// with the settings as they come a machine that has lost its network keeps it for two hours (`B6C_REGISTRATION.md`).
+/// The last four concern connections over a network and do nothing on a local socket.
+const LIMITS: &str = "set idle_in_transaction_session_timeout = '5s'; set tcp_keepalives_idle = 3;
+    set tcp_keepalives_interval = 1; set tcp_keepalives_count = 3; set tcp_user_timeout = '6s'";
+/// After so long without a sign of life from the database a worker gives up. A worker that waits for the lock hears it.
+const SILENCE: Duration = Duration::from_secs(10);
+
 pub struct Store {
     client: Client,
 }
 
 impl Store {
     pub fn connect(url: &str) -> Result<Self, StoreError> {
+        let mut config: Config = url.parse()?;
+        config
+            .connect_timeout(SILENCE / 2)
+            .tcp_user_timeout(SILENCE)
+            .keepalives_idle(Duration::from_secs(3))
+            .keepalives_interval(Duration::from_secs(1))
+            .keepalives_retries(7);
+        let mut client = config.connect(NoTls)?;
+        client.batch_execute(LIMITS)?;
+        Ok(Self { client })
+    }
+
+    /// Planted fault K5: the store as it was before.
+    #[cfg(feature = "planted-bugs")]
+    pub fn connect_without_limits(url: &str) -> Result<Self, StoreError> {
         Ok(Self { client: Client::connect(url, NoTls)? })
     }
 
@@ -196,6 +221,16 @@ impl Worker {
         action: impl FnOnce(&mut Engine, &mut Transaction<'_>) -> Result<T, StoreError>,
         crash: Option<Crash>,
     ) -> Result<T, StoreError> {
+        self.locked_until(action, |_| {}, crash)
+    }
+
+    /// Like [`Worker::locked`]; `last` runs when everything is written and only the commit is missing.
+    pub fn locked_until<T>(
+        &mut self,
+        action: impl FnOnce(&mut Engine, &mut Transaction<'_>) -> Result<T, StoreError>,
+        last: impl FnOnce(&T),
+        crash: Option<Crash>,
+    ) -> Result<T, StoreError> {
         // Taken out, and put back only after the commit: a state that is ahead of the
         // database is never used again.
         let mut engine = self.engine.take().unwrap_or_else(|| Engine::new(&self.run));
@@ -212,6 +247,7 @@ impl Worker {
         }
         let answer = action(&mut engine, &mut tx)?;
         insert(&mut tx, &self.run, &engine.take_events())?;
+        last(&answer);
         if crash == Some(Crash::BeforeCommit) {
             std::process::abort();
         }

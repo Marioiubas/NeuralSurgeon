@@ -43,8 +43,8 @@ const USAGE: &str = "usage:
                                                          (K1, K2 need --features planted-bugs)
   bizlab judge <out.json> <seed> <n> [small] -- <log>..  B6: the evaluator and the calm run on finished runs
   bizlab open-cards <seed> <n> [small]                   B6b: what the customers of the open tickets know
-  bizlab desk <run> <goals.jsonl> [K4]                   B6b: tools and notebook for workers that are models, over
-                                                         standard input and output (K4 needs --features planted-bugs)
+  bizlab desk <run> <goals.jsonl> [K4|K5]                B6b: tools and notebook for workers that are models, over
+                                                         standard input and output (K4, K5 need --features planted-bugs)
   bizlab marks <out.json> <seed> <n> [small] -- <log>..  B6b: the evaluator on every ticket of finished runs
   bizlab mcp <private.json> <log-dir>                    B6: the tools of support for the next ticket, as MCP server
   bizlab calls <private.json> <n>                        B6: what the script asks these tools

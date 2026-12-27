@@ -163,6 +163,10 @@ jobs:
       - name: B6b notebook on one database, played by a script, without a model
         # the build with planted faults comes from the BL-0 step
         run: sudo -E env "PATH=$PATH" restart/quick.sh
+      - name: B6c machines that lose their network, without a cluster
+        run: |
+          sudo -E env "PATH=$PATH" BIZLAB="$PWD/target/release/bizlab" \
+            BIZLAB_PLANTED="$PWD/target/planted/release/bizlab" unshare -n python3 cut/cut_quick.py
       - name: Conversations through the engine, without a model
         # The other jobs do not build the engine, so this test is skipped there. No torch here.
         run: |
@@ -171,7 +175,8 @@ jobs:
             ../../tests/test_business_lab_customers.py ../../tests/test_business_lab_employees.py \
             ../../tests/test_business_lab_evidence.py ../../tests/test_business_lab_study.py \
             ../../tests/test_business_lab_shops.py ../../tests/test_business_lab_example.py \
-            ../../tests/test_business_lab_cluster.py ../../tests/test_business_lab_restart.py
+            ../../tests/test_business_lab_cluster.py ../../tests/test_business_lab_restart.py \
+            ../../tests/test_business_lab_cut.py
 
   package:
     runs-on: ubuntu-latest

@@ -5,9 +5,11 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::{BufRead, Write};
+use std::path::{Path, PathBuf};
+use std::time::Duration;
 
 use bizlab_engine::notebook::{self, Entry};
-use bizlab_engine::store::{Store, Worker};
+use bizlab_engine::store::{Store, StoreError, Worker};
 use bizlab_engine::{Command, Engine, Session};
 use bizlab_eval::{Audit, score};
 use bizlab_log::{Body, Goal};
@@ -24,8 +26,17 @@ enum Request {
     /// A new attempt takes the ticket. `text` is the customer's first message, written only if there is none.
     Open { url: String, episode: String, text: String },
     /// One command, and in the same transaction what the customer or the manager says to it. `answers` is what the
-    /// customer says to the first question and to every later one.
-    Tool { url: String, episode: String, lease: i64, key: String, command: Command, answers: [String; 2] },
+    /// customer says to the first question and to every later one. With `pause`, the test of `B6C_REGISTRATION.md`
+    /// stops here if the command has an effect and only its commit is missing.
+    Tool {
+        url: String,
+        episode: String,
+        lease: i64,
+        key: String,
+        command: Command,
+        answers: [String; 2],
+        pause: Option<PathBuf>,
+    },
     /// An entry of the notebook.
     Note { url: String, lease: i64, entry: Entry },
 }
@@ -39,12 +50,33 @@ struct Desks {
     workers: BTreeMap<String, Worker>,
     /// Planted fault K4: entries are written without looking at the lease.
     always: bool,
+    /// Planted fault K5: a connection without limits.
+    endless: bool,
+}
+
+#[cfg(feature = "planted-bugs")]
+fn connect(url: &str, endless: bool) -> Result<Store, StoreError> {
+    if endless { Store::connect_without_limits(url) } else { Store::connect(url) }
+}
+
+#[cfg(not(feature = "planted-bugs"))]
+fn connect(url: &str, _: bool) -> Result<Store, StoreError> {
+    Store::connect(url)
+}
+
+/// Writes `<place>.at` and waits for `<place>.go`.
+fn wait_at(place: &Path) {
+    if std::fs::write(place.with_extension("at"), "").is_ok() {
+        while !place.with_extension("go").exists() {
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    }
 }
 
 impl Desks {
     fn worker(&mut self, url: &str) -> Result<&mut Worker, Failure> {
         if !self.workers.contains_key(url) {
-            let mut store = Store::connect(url)?;
+            let mut store = connect(url, self.endless)?;
             if self.start.is_none() {
                 let events = store.events(&self.run, 0)?;
                 let opened =
@@ -89,13 +121,17 @@ impl Desks {
                     None,
                 )?)
             }
-            Request::Tool { url, episode, lease, key, command, answers } => {
+            Request::Tool { url, episode, lease, key, command, answers, pause } => {
                 let goal = self.goal(&episode)?;
                 if let Err(e) = bizlab_log::digest(&command) {
                     return Ok(json!({"error": e.to_string()})); // a text that no event can hold
                 }
                 let who = session(&goal, lease);
-                Ok(self.worker(&url)?.locked(
+                let effect = matches!(
+                    command,
+                    Command::ReturnOpen { .. } | Command::ExchangeOpen { .. } | Command::Reorder { .. }
+                );
+                Ok(self.worker(&url)?.locked_until(
                     |engine, tx| {
                         let repeated = engine.state.answers.contains_key(&key);
                         let reply = engine.execute(&who, &key, &command)?;
@@ -134,6 +170,11 @@ impl Desks {
                         }
                         Ok(answer)
                     },
+                    |answer| {
+                        if let Some(place) = pause.filter(|_| effect && answer["ok"] == true) {
+                            wait_at(&place);
+                        }
+                    },
                     None,
                 )?)
             }
@@ -158,13 +199,14 @@ pub fn serve(
     input: impl BufRead,
     mut out: impl Write,
 ) -> Result<(), Failure> {
-    let always = match control {
-        [] => false,
-        ["K4"] if cfg!(feature = "planted-bugs") => true,
+    let (always, endless) = match control {
+        [] => (false, false),
+        ["K4"] if cfg!(feature = "planted-bugs") => (true, false),
+        ["K5"] if cfg!(feature = "planted-bugs") => (false, true),
         _ => return Err(Failure(format!("no control {control:?} in this build"))),
     };
     let goals = read_goals(goals)?.into_iter().map(|g| (g.episode.clone(), g)).collect();
-    let mut desks = Desks { run: run.to_owned(), goals, start: None, workers: BTreeMap::new(), always };
+    let mut desks = Desks { run: run.to_owned(), goals, start: None, workers: BTreeMap::new(), always, endless };
     for line in input.lines() {
         let answer = match serde_json::from_str::<Request>(&line?) {
             Ok(request) => desks.answer(request)?,
