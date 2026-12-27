@@ -820,6 +820,25 @@ def _amp_bad(model, opt, steps):
     _amp_loop(model, opt, steps, weight=1e6)
 
 
+@case(
+    "disk_full",
+    "lost_records",
+    "A correct run whose disk is full for a third of the training: that part of the record is missing.",
+)(_healthy_make)
+def _disk_full(model, opt, steps):
+    session = ns.current()
+    assert session is not None and session._writer is not None
+    write = session._writer._write_batch
+
+    def full_disk(st, tensors, values, hist, scalars, part):
+        if any(steps // 3 <= s < 2 * steps // 3 for s, _, _ in scalars):
+            raise OSError(28, "No space left on device")
+        write(st, tensors, values, hist, scalars, part)
+
+    session._writer._write_batch = full_disk  # type: ignore[method-assign]
+    _standard_loop(model, opt, steps)
+
+
 def run_case(
     name: str,
     runs_dir: str | Path = "runs/zoo",

@@ -11,7 +11,8 @@ scalars/*.parquet    step, key, value (loss, lr, user-logged values)
 events.jsonl         one JSON object per line (mode problems, uncleared grads, interventions, ...)
 findings.json        output of the diagnosis engine
 snapshots/step-N.pt  model, optimizer and RNG state at step N
-snapshots/state-N.pt scheduler/scaler state (`state=`) for snapshot N, written one step later
+snapshots/state-N.pt scheduler/scaler state (`state=`) for snapshot N, and the optimizers' param group settings
+                     (lr, momentum, ...) that the next step used; written one step later
 blackbox/*.pt        the inputs of the step that first went non-finite
 ```
 
@@ -27,8 +28,19 @@ blackbox/*.pt        the inputs of the step that first went non-finite
 
 A run can be cut off at any point (OOM kill, preemption, Ctrl-C twice):
 
-- Parquet parts, snapshots, the black box, the state sidecar and `findings.json` are written to `NAME.tmp` and renamed into place, so a file that exists is complete. Leftover `*.tmp` files can be deleted.
-- `events.jsonl` is line-buffered. A torn last line is skipped with a warning; a malformed line anywhere else is an error.
+- Parquet parts, snapshots, the black box, the state sidecar and the JSON files are written to `NAME.<pid>-<random>.tmp` and renamed into place, so a file that exists is complete. Leftover `*.tmp` files of a process that no longer runs can be deleted.
+- `events.jsonl` is written line by line. A torn last line is skipped with a warning; a malformed line anywhere else is an error.
 - If the newest snapshot has no state sidecar (the run stopped in between), `load_snapshot(state=...)` warns and uses the newest snapshot that has one.
+
+This covers a process that is killed, not a loss of power: nothing is synced to the disk (`fsync`), so after a power failure or a crash of the operating system, files written shortly before may be missing, empty or damaged. Snapshots carry no checksum, so a bit changed later on the disk is usually not noticed when they are loaded.
+
+## Data that could not be written
+
+Recording never ends a training because the disk is full or too slow. What is lost is in the record instead:
+
+- `dropped_records` in `meta.json` counts the `batches`, `steps` and `bytes` that are not in the run, and the `events` that could not be written. `steps` counts training steps; a batch that failed halfway counts as lost, although some of its Parquet files may exist.
+- Each lost batch has a `dropped_records` event with its steps (`first_step` to `step`) and the reason; each snapshot or sidecar that failed has a `snapshot_failed` event.
+- `analyze` reports any of these as a `lost_records` finding of severity warning.
+- If the last `meta.json` cannot be written, the run keeps the status `running`; it is never `ok`.
 
 Snapshots and black boxes load with `torch.load(weights_only=True)`; see [SECURITY.md](../SECURITY.md).

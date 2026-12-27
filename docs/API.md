@@ -229,6 +229,10 @@ Load the snapshot at `step` (or the latest one at or before it) into
 `model` / `optimizers` / the objects in `state` (schedulers, AMP
 scalers, anything with ``load_state_dict``). Returns the raw snapshot.
 
+The optimizers get the learning rate, momentum and other group settings
+that the next step of the run used, as a scheduler registered with
+``inspect(state=)`` had left them.
+
 Snapshots load with ``torch.load(weights_only=True)``; ``trust=True``
 allows full unpickling, for snapshots written by older versions.
 
@@ -357,7 +361,9 @@ than search with the wrong data.
 
 Replay steps start..stop without changes and compare the losses with
 the recorded ones: ``exact`` (bit-identical), ``within_tolerance``
-(|a-b| <= atol + rtol*|b| everywhere) or ``diverged``.
+(|a-b| <= atol + rtol*|b| everywhere) or ``diverged``. ``no_reference`` means that
+nothing was compared: the run recorded no loss for these steps, or ``train_step``
+returned none.
 
 ### `class ns.VerifyResult`
 
@@ -583,6 +589,13 @@ Content-addressed records of base models and dataset versions.
 
 ``Registry()`` uses the default home; pass ``root`` (the home directory)
 to keep a project-local registry.
+
+#### `.locked() -> 'Iterator[None]'`
+
+Hold the registry for this thread: no other thread or process changes it meanwhile.
+
+For changes that depend on what is there, such as the next version of a name. May be
+nested. On a file system without locks only the threads of this process are kept out.
 
 #### `.put(kind: 'str', record: 'dict') -> 'dict'`
 

@@ -21,7 +21,16 @@ import torch
 from torch import nn
 
 from . import _stats as S
-from .store import FORMAT_VERSION, FROZEN_BASE, RunWriter, atomic_save, capture_rng_state, safe_load, tensor_digest
+from .store import (
+    FORMAT_VERSION,
+    FROZEN_BASE,
+    RunWriter,
+    atomic_save,
+    capture_rng_state,
+    claim_dir,
+    safe_load,
+    tensor_digest,
+)
 
 if TYPE_CHECKING:
     from .surgery import Surgeon
@@ -267,23 +276,6 @@ class Session:
             self.optimizers = [optimizer]
         else:
             self.optimizers = list(optimizer)
-        runs_dir = Path(runs_dir or os.environ.get("NEURALSURGEON_RUNS", "runs"))
-        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-        name = run or f"{type(model).__name__}-{stamp}"
-        from . import distributed as D
-
-        # data-parallel: one run per rank under a directory the ranks agree on
-        dpath, name, self.dist = D.setup(runs_dir, name, _slug(name))
-        if dpath is not None:
-            path = dpath
-        else:
-            path = runs_dir / _slug(name)
-            i = 1
-            while path.exists():
-                i += 1
-                path = runs_dir / f"{_slug(name)}-{i}"
-        self.path = path
-        self.name = name
         self.stats_every: int = max(1, int(pick(stats_every, "stats_every")))
         self.capture: set[str] = set(pick(capture, "capture"))
         if self.compiled and capture is None:
@@ -362,6 +354,20 @@ class Session:
         # layout ('first'/'last') of the last Conv/Linear/... seen in this forward pass,
         # to find the channel dim of activations (see _stats.channel_dim_for)
         self._layout: str | None = None
+
+        # Last, so that a refused argument leaves no directory behind
+        runs_dir = Path(runs_dir or os.environ.get("NEURALSURGEON_RUNS", "runs"))
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        name = run or f"{type(model).__name__}-{stamp}"
+        from . import distributed as D
+
+        # data-parallel: one run per rank under a directory the ranks agree on
+        dpath, name, self.dist = D.setup(runs_dir, name, _slug(name))
+        if dpath is not None:
+            self.path = dpath
+        else:
+            self.path = claim_dir(runs_dir, _slug(name))
+        self.name = name
 
     # ------------------------------------------------------------------ setup
     def start(self) -> Session:
@@ -455,13 +461,21 @@ class Session:
         for type_, f in self._flags.items():
             w.add_event(f["step"], type_, count=f["count"], last_step=f["last_step"], **f["data"])
         self._finalize_tensor_order()
-        w.write_json("tensors.json", self._tensor_info)
-        w.write_json("meta.json", self._meta("error" if exc is not None else "ok", exc))
-        w.close()
+        w.close()  # first: what it could not write has to be in meta.json
+        try:
+            w.write_json("tensors.json", self._tensor_info)
+            w.write_json("meta.json", self._meta("error" if exc is not None else "ok", exc))
+        except OSError as e:  # the training is done and must not fail here; the run stays "running"
+            print(f"[neuralsurgeon] run '{self.name}' is incomplete, its last metadata could not be written: {e!r}")
+            return
         if self.analyze_on_exit:
             from .analysis import analyze, format_findings
 
-            findings = analyze(self.path)
+            try:
+                findings = analyze(self.path)
+            except OSError as e:
+                print(f"[neuralsurgeon] could not write findings.json: {e!r}")
+                findings = analyze(self.path, write=False)
             if self.verbose:
                 print(
                     format_findings(
@@ -607,6 +621,8 @@ class Session:
         if self.verbose:
             for b in brief:
                 print(f"[neuralsurgeon] watch, step {step}: {b['severity']}: {b['title']}")
+        if all(f.get("detector") == "lost_records" for f in new) and not watch["detectors"]:
+            return  # says something about the recording, not the training: no reason to hold it
         if watch["pause"] and self.surgeon is not None and not self.surgeon.paused:
             self.surgeon.pause_for_review(step, brief, timeout=watch["timeout"], on_timeout=watch["on_timeout"])
 
@@ -990,14 +1006,14 @@ class Session:
             if self.halt_on_nonfinite:
                 raise NonFiniteError(f"loss is not finite at step {step}")
         if self.snapshot_every and step % self.snapshot_every == 0:
-            self.save_snapshot(step)
+            self._try_snapshot(step)
         if self.watch is not None and step > 0 and step % self.watch["every"] == 0:
             self._watch_check(step)
         if self.surgeon is not None:
             self.surgeon.boundary(self.step_idx)
             if self.surgeon.stop_requested and self.stop_raises:
                 if not (self.snapshot_every and step % self.snapshot_every == 0):
-                    self.save_snapshot(step)
+                    self._try_snapshot(step)
                 if self.verbose:
                     print(f"[neuralsurgeon] stopped by request after step {step}")
                 raise StopTraining(f"stopped by request after step {step}")
@@ -1188,6 +1204,20 @@ class Session:
             if self.verbose:
                 print(f"[neuralsurgeon] could not write black box: {e!r}")
 
+    def _try_snapshot(self, step: int) -> None:
+        """`save_snapshot`, but a snapshot that can't be written doesn't end the training."""
+        try:
+            self.save_snapshot(step)
+        except Exception as e:  # OSError, or RuntimeError from torch.save
+            self._snapshot_failed(step, e)
+
+    def _snapshot_failed(self, step: int, e: Exception) -> None:
+        print(f"[neuralsurgeon] could not write the snapshot of step {step}: {e!r}")
+        if not self._frozen_base_written:
+            self._frozen_seen.clear()  # nothing on the disk to refer to: write the base again next time
+        if self._writer is not None:
+            self._writer.add_event(step, "snapshot_failed", error=repr(e))
+
     def save_snapshot(self, step: int | None = None) -> Path:
         """Save model + optimizer + RNG state, for resuming or replaying from here."""
         step = self.step_idx if step is None else step
@@ -1276,7 +1306,21 @@ class Session:
         self._pending_extra = None
         step, f = pending
         if f.with_name(f.name.replace("state-", "step-")).exists():
-            atomic_save({"step": step, "state": {k: o.state_dict() for k, o in self.extra_state.items()}}, f)
+            try:
+                atomic_save(
+                    {
+                        "step": step,
+                        "state": {k: o.state_dict() for k, o in self.extra_state.items()},
+                        # what the schedulers wrote into the optimizers (lr, momentum, ...) after the snapshot
+                        "param_groups": [
+                            [{k: v for k, v in g.items() if k != "params"} for g in o.param_groups]
+                            for o in self.optimizers
+                        ],
+                    },
+                    f,
+                )
+            except Exception as e:  # as in _try_snapshot
+                self._snapshot_failed(step, e)
 
     def _finalize_tensor_order(self) -> None:
         for info in self._tensor_info:

@@ -22,7 +22,7 @@ with inspect(model, optimizer=opt):
 
 **Status: pre-release.** Licensed under [Apache-2.0](https://github.com/Marioiubas/NeuralSurgeon/blob/main/LICENSE). No version is on PyPI yet; release candidates go to TestPyPI first. Until 0.1.0 is out, install from a clone.
 
-- **Core:** recording, 25 detectors, the CLI and `check`, the local UI, the black box, snapshots, time travel (exact replay, bisect to the first bad step), checkpoint diff, and Lightning / Hugging Face integrations.
+- **Core:** recording, 26 detectors, the CLI and `check`, the local UI, the black box, snapshots, time travel (exact replay, bisect to the first bad step), checkpoint diff, and Lightning / Hugging Face integrations.
 - **Experimental, with no stability promise yet:** live surgery, `experiment()`, DDP recording, the memory forecast, and surgery through MCP.
 
 See [docs/ROADMAP.md](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/ROADMAP.md) for what comes next.
@@ -76,6 +76,7 @@ Supported: Python 3.10–3.13, torch 2.1 or newer, NumPy 1.24+, pyarrow 14+. CI 
 | `ignored_labels` | Nearly every target label is `ignore_index` (-100): a masking bug leaves almost nothing to learn from |
 | `padding_in_loss` | One token (usually padding) dominates the targets and nothing is ignored: the model is trained to predict padding |
 | `unshifted_labels` | Labels equal the inputs at the same positions and the loss collapses to ~0: the model copies its input instead of predicting the next token |
+| `lost_records` | Steps, events or snapshots that could not be written (disk full or too slow), so the record has gaps |
 | `memory_pressure` | GPU memory peak above 90% of the device, with the breakdown of where it goes |
 | `rank_desync` | DDP replicas whose gradients or weights differ: gradients not averaged, or ranks out of sync (experimental) |
 
@@ -100,6 +101,7 @@ def residual_growth(run):
 
 ```
 PASS  healthy                    expected=nothing                    clean
+PASS  lr_schedule_jump           expected=lr_jump                    caught
 PASS  exploding_lr               expected=exploding_gradients        caught
 PASS  vanishing_sigmoid          expected=vanishing_gradients        caught
 PASS  dead_relu                  expected=dead_units                 caught
@@ -132,10 +134,11 @@ PASS  healthy_padding_masked     expected=nothing                    clean
 PASS  labels_all_masked          expected=ignored_labels             caught
 PASS  healthy_amp                expected=nothing                    clean
 PASS  amp_huge_loss_weight       expected=amp_scale                  caught
+PASS  disk_full                  expected=lost_records               caught
 
-bugs caught as the top finding, no unexplained warnings: 20/20
+bugs caught as the top finding, no unexplained warnings: 22/22
 healthy controls with no warnings: 13/13
-33/33 passed under strict scoring
+35/35 passed under strict scoring
 ```
 
 When a pattern is intended, declare it: `inspect(..., expect=["repeated_batch"])` (for example, when overfitting one batch on purpose) reports that detector's findings as info, marked "(expected)", instead of warnings. The zoo is small and synthetic: passing it shows the detectors work on clear cases, not that they have no false positives on real models.
@@ -325,7 +328,7 @@ print(ns.timetravel.compare(fix, clip))
 ```
 
 - **Bisect** reports more than a step: `reproduced` (the replay hit the recorded failure), `monotone` (no snapshot after the first bad one looked healthy again), the `interval` it narrowed down, and notes. If the failure doesn't reproduce, it says so; it doesn't guess.
-- **Verify** checks a replay against the recording: `rp.verify(100, 200)` returns `exact`, `within_tolerance` (with `rtol`/`atol`), `diverged` (with the first mismatching step), or `no_reference`.
+- **Verify** checks a replay against the recording: `rp.verify(100, 200)` returns `exact`, `within_tolerance` (with `rtol`/`atol`), `diverged` (with the first mismatching step), or `no_reference` (nothing was compared: no recorded loss for these steps, or `train_step` returns none).
 
 `changes` takes `lr`, `lr_scale`, `clip_grad_norm`, `freeze` (parameter-name prefixes), `weight_decay`, or `fn(model, optimizers)` returning an undo function. Each replay is recorded at full detail (histograms every step, exact NaN counts) as a child run under `runs/my-run/replays/`, so it shows up in the UI next to the original. Replay without changes reproduces the original losses bit-for-bit on CPU; on GPU this needs deterministic kernels.
 

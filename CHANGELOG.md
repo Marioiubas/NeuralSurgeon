@@ -17,6 +17,13 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - `ns.tune.memcheck`: the pre-load memory check now reads parameter counts from the local Hugging Face cache when the Hub is unreachable (offline runs previously skipped the check and recorded `checked: false`).
 - `personalize.codeproof.check_decision`: an intact BLOCK decision record (CodeProof exit code 1) now verifies; only exit code 2 means the record does not verify.
 
+- Resuming or replaying from a snapshot with a learning-rate scheduler (`state=`) is exact. The snapshot holds the rates from before `scheduler.step()`, so training went on with a wrong learning rate (and momentum, for `OneCycleLR`), for one step or to the end of the run. The state sidecar now keeps the param group settings. For older snapshots the rate is put back from the scheduler's state, with a warning where that is not enough.
+- `Replay` with both a scheduler and an `lr` intervention: the intervention rescales the scheduler as it did in the run; before, the replay diverged at the next scheduler step.
+- `Replay.verify` returns `no_reference`, not `exact`, when it compared nothing. `bisect` adds a note when its first check compared nothing.
+- Data that could not be written (disk full, or the queue full) is counted in `dropped_records`, also for the last batch, and a run with gaps gets a `lost_records` warning (new detector, zoo case `disk_full`). A full disk no longer ends the training through an event, a snapshot or the final metadata; a snapshot that failed leaves a `snapshot_failed` event.
+- Two processes that start a run of the same name at the same moment get different directories: creating the directory claims the name. The same for the group directory of a distributed run.
+- Two processes that register adapters at the same moment no longer fail on a shared temporary file, and get different versions of the name: the registry is locked across processes.
+
 ### Added
 - Personalization Campaign III (experimental research, not a product feature): pre-registered protocol and results for activation patching, activation steering, weight editing (ROME, MEMIT, gated memory) and a fair comparison against prompting, retrieval and LoRA on Qwen2.5-0.5B, with a Qwen2.5-1.5B replication. See `docs/research/CAMPAIGN_III_RESULTS.md`; raw results in `benchmarks/open_models/personalization/2026-12-17-campaign3/`.
 - MCP: `run_overview` serves the run's training settings (`config`) and fine-tuning metadata (`tune`), so an agent can compare what it sees with what was configured. `--policy` works without `--allow-surgery`: proposals are checked against it (`policy_allows`, `surgery_enabled` in each proposal).
