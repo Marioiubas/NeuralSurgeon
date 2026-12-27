@@ -1446,8 +1446,10 @@ def analyze(path: str | Path | Run, write: bool = True) -> list[dict]:
 
     `path` is a run directory or an already opened `Run` (which is not
     modified). With `write`, the findings are also saved to the run's
-    findings.json.
+    findings.json, unless the run is still going on: they are about a part of it.
     """
+    from .surgery import live
+
     given = path
     full = path if isinstance(path, Run) else Run(path)
     path = full.path
@@ -1489,13 +1491,22 @@ def analyze(path: str | Path | Run, write: bool = True) -> list[dict]:
         )
     )
     out = [f.to_dict() for f in findings]
-    if write and full.meta.get("status") == "running" and _status(path) != "running":
-        # The run ended while we looked at a part of it: our findings must not speak for all of it.
-        return out if isinstance(given, Run) else analyze(path)
-    if write:
+    if not write:
+        return out
+    # Findings about a part of a run must not speak for all of it, so none are saved for a live
+    # run. One without a heartbeat was killed, or is only busy: then it can end at any moment here.
+    partial = full.meta.get("status") == "running"
+    if partial and _status(path) == "running" and live(path) is not None:
+        return out
+    file = Path(path) / "findings.json"
+    if not partial or _status(path) == "running":
         text = json.dumps(out, indent=1, default=_jd)
-        atomic_write(Path(path) / "findings.json", lambda tmp: tmp.write_text(text))
-    return out
+        atomic_write(file, lambda tmp: tmp.write_text(text))
+        if not partial or _status(path) == "running":
+            return out  # if the run ends from here on, it removes the file
+        file.unlink(missing_ok=True)
+    whole = analyze(path)
+    return out if isinstance(given, Run) else whole
 
 
 def _status(path: Path) -> str | None:

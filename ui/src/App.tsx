@@ -53,6 +53,7 @@ export function App() {
               {r.counts.error > 0 && <span className="badge" style={{ background: SEVERITY_COLOR.error }}>{r.counts.error}</span>}
               {r.counts.warning > 0 && <span className="badge" style={{ background: SEVERITY_COLOR.warning }}>{r.counts.warning}</span>}
               {r.status === "running" ? <span className="live-dot">● live</span>
+                : !r.analyzed ? <span className="muted" title="No findings were saved for this run. Open it to run the detectors.">not analyzed</span>
                 : r.counts.error + r.counts.warning === 0 && <span className="ok">✔</span>}
             </div>
           </div>
