@@ -249,7 +249,7 @@ class Coordinator:
 
     def go_on(self, thread, kill_after=False):
         """Lets a thread go on until its next step, its end or an empty queue. With `kill_after`, only until its step is
-        done. Returns whether that was so."""
+        over. Returns whether it is."""
         p = thread.process
         step, thread.at = thread.at, None
         if step:
@@ -294,9 +294,14 @@ class Coordinator:
                 if known:
                     thread.at = here
                     return True
-                if kill_after and here != step:
+                if kill_after and here != step and self.is_over(thread):
                     return True
             thread.answer()
+
+    def is_over(self, thread):
+        """Whether the step is over when the thread asks for a file of no step. One call on a file is over then. A step
+        that worker.py announces may use such files itself, and is over when the next step comes."""
+        return thread.asked[0] != "step"
 
     def take_note(self, p, note):
         p.notes.append(dict(note, tick=self.now))
@@ -328,11 +333,11 @@ class Coordinator:
         return None
 
     def names(self, s, when, here):
-        """Whether a fault names this step."""
+        """Whether a fault, or the end of a full disk, names this step."""
         return s.get(when) == here[0] and s.get("number") in (None, here[1])
 
     def strike(self, s, thread, when, here):
-        p = thread.process
+        p, number = thread.process, s.get("number")
         self.struck.append(
             {
                 "fault": s["number_of"],
@@ -341,8 +346,8 @@ class Coordinator:
                 "node": p.node,
                 "command": p.number,
                 "when": when,
-                "step": s[when],  # what the scenario says, and not what the coordinator saw
-                "number": s.get("number", here[1]),
+                "step": s.get(when, here[0]),  # what the scenario says, and not what the coordinator saw
+                "number": here[1] if number is None else number,
                 "ticks": s.get("ticks"),
                 "thread": thread.name,
                 "done": len(self.steps),
@@ -361,18 +366,16 @@ class Coordinator:
             self.strike(s, thread, "before", here)
             self.push(self.now + s["ticks"], thread)
             return
-        room = self.take(
-            self.rooms, lambda r: r["node"] == p.node and r["until"] == here[0] and r["n"] in (None, here[1])
-        )
+        room = self.take(self.rooms, lambda r: r["node"] == p.node and self.names(r, "before", here))
         s = self.take(self.strikes, lambda s: s["kind"] == "full" and due(s) and self.names(s, "before", here))
         if room:
             self.set_full(False)
-            self.strike(dict(room, before=here[0], number=here[1], kind="room"), thread, "before", here)
+            self.strike(room, thread, "before", here)
         if s:
             self.set_full(True)
             if "until" in s:
-                until = {"node": p.node, "until": s["until"], "n": s.get("until_number"), "number_of": s["number_of"]}
-                self.rooms.append(until)
+                until = {"before": s["until"], "number": s.get("until_number"), "number_of": s["number_of"]}
+                self.rooms.append(dict(until, kind="room", node=p.node))
             self.strike(s, thread, "before", here)
         kill = lambda when: lambda s: s["kind"] == "kill" and due(s) and self.names(s, when, here)  # noqa: E731
         if s := self.take(self.strikes, kill("before")):

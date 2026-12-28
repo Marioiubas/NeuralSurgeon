@@ -16,17 +16,18 @@ It is a test of an implementation on one host. It is no observation of productio
 
 ## Use
 
-Linux on x86-64 or arm64, gcc, and Python 3.12 or later with torch, numpy and pyarrow. A CPU is enough.
+Linux (tried on x86-64), gcc, and Python 3.12 or later with torch, numpy and pyarrow. A CPU is enough.
 
 ```sh
 tests/chronos-run/build.sh 6f4e202 /tmp/build                    # the pinned source, and gate.c compiled
 python tests/chronos-run/harness.py /tmp/build /tmp/runs         # each scenario of that commit once
 python tests/chronos-run/harness.py /tmp/build /tmp/runs t3-gap --runs 3
+python tests/chronos-run/harness.py /tmp/build /tmp/runs --known # all that is known at this commit; another result is an error
 python tests/chronos-run/harness.py /tmp/build /tmp/runs t1-cosine --any-pin    # a scenario that names another commit
 python tests/chronos-run/check_harness.py /tmp/build /tmp/check  # the harness itself
 ```
 
-The exit status is 1 if a run did not happen as its scenario says, or if two runs of a scenario had different steps. A broken property is a result, and not an error of the harness.
+The exit status is 1 if a run did not happen as its scenario says, if two runs of a scenario had different steps or results, or with `--known` if a result is not the known one. A broken property is a result, and not an error of the harness.
 
 ## What it does
 
@@ -39,10 +40,13 @@ The exit status is 1 if a run did not happen as its scenario says, or if two run
 | `checks.py` | Reads what is on the disk after each step, and holds the eight checks against it |
 | `harness.py` | Runs scenarios and writes what happened |
 | `scenarios/` | 39 scenarios, byte for byte as in Chronos |
+| `known.json` | What Chronos's models give for them at each commit: 35, 34 and 37 of the 39. The others name a step that the commit does not have. One is left out because the model is wrong there: `t18-late-error` at `6f4e202`, where closing a run also ends the step that was cut short |
 
 ## When a run counts
 
-Only if every fault struck, and struck where the scenario says. The coordinator places a fault by what a thread asks. `witness.py` then compares the scenario with evidence of another kind: the words with which the thread asked, the calls that `gate.c` logged, the files as they lay there at that moment (an empty temporary file before a write, a complete one before a rename), the step that the training loop had reached, the process's exit status, and that nothing came from a killed process afterwards. The disk has to have been full for exactly the writes between the two named steps.
+Only if every fault struck, and struck where the scenario says. The coordinator places a fault by what a thread asks. `witness.py` then compares the scenario with evidence of another kind: the words with which the thread asked, the calls that `gate.c` logged, the files as they lay there at that moment (an empty temporary file before a write, a complete one before a rename), the step that the training loop had reached, the process's exit status, and that nothing came from a killed process afterwards. A fault may not come before its time, nor at a second occasion if there was a first. The disk has to have been full for exactly the writes between the two named steps.
+
+A step ends when it has done all it does. If it is one call on a file, a kill "after" it comes at the next call. If it is more than that, such as a line in `events.jsonl` or a step of the optimizer with its heartbeat, the kill comes when the next step begins.
 
 It also has to be true that recording does not change a training: the same training runs once more without NeuralSurgeon, and every step of a training that was not resumed has the same learning rate, the same random state and the same weights, bit for bit.
 
@@ -52,18 +56,18 @@ Otherwise the run is `inconclusive`, with the reason, and none of its results co
 
 | Check | It fails if |
 |---|---|
-| `n1` | A file has its final name and cannot be read whole |
-| `n2` | A resumed training has another learning rate, random state, batch or weights than the uninterrupted one, and no warning says so |
+| `n1` | A file cannot be read whole at the moment at which it gets its final name |
+| `n2` | A resumed training has another learning rate, random state, batch or weights than the uninterrupted one. At `1c74c4f` the rate, and with it the weights, may be a call of the scheduler behind if a warning says so, or if the loop was left by `break` within two steps, as NeuralSurgeon's README says |
 | `n3` | A resume does not use the newest complete snapshot, or does not say that it uses an older one |
 | `n4` | A run that has ended lacks steps that its `meta.json` does not count |
-| `n5` | A run has findings, or has none, from an analysis that did not see all steps |
+| `n5` | A run has findings, or has none, from an analysis that did not see all steps, and no `lost_records` finding says so |
 | `n6` | Two trainings record in one directory |
 | `n7` | An adapter that was reported as registered is not in the registry, or two have the same name and version |
 | `n8` | A registered adapter's files are not there, or are another's |
 
 ## The scenarios are known ones
 
-All 39 had a result before this harness existed. It repeats them, so none of what it finds here is a discovery.
+All 39 had a result before this harness existed. CI compares each one with it, so none of what it finds here is a discovery.
 
 | Scenarios | What was known |
 |---|---|
@@ -83,6 +87,10 @@ Each run has a folder: `observation.json` in the format `chronos-observation/1`,
 - A tick is a second on the processes' clock, so NeuralSurgeon writes its heartbeat at every step. At `6f4e202` a heartbeat that finds a full disk ends the training with an error. Chronos's model of that commit has no heartbeat. For its three scenarios with a full disk a tick is therefore a millisecond, as short as a training step, and no heartbeat is due. `--tick 1` shows the other case. The later commits do not have this fault, and there a tick is always a second.
 - The files that the model does not know (`control/`, `hist/`, `blackbox/`, and `tensors.json` during a training) are written and get no step of their own. On a full disk they fail too.
 - The digest of an adapter's small configuration file is in the cache from the start, because the scenarios speak of the digest of the weights.
+- A "full" disk fails each write as a whole. Creating, renaming and removing files still works, and no write is cut in half.
+- The wall clock says 2027, and the times of files are the real ones.
+- Ctrl-C is a `KeyboardInterrupt` that the scheduler raises at one exact place, and no signal.
+- If a resume is killed while it loads, its choice of a snapshot is judged by the file that it opened. Whether it would have said that this is an older one cannot be known.
 - A power failure is not a kill: what the system had not yet written to the disk is not lost here.
 - `judge` follows Chronos's reading of how IntelligenceOS judges a run. It is not IntelligenceOS.
 - One device, one process for each training, and no GPU.

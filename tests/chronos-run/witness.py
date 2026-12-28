@@ -7,6 +7,7 @@ process was held, and which step the training loop had reached. A run in which t
 """
 
 import errno
+import json
 import re
 
 TEMPORARY = r"(\.\d+-[0-9a-f]{8})?\.tmp"
@@ -54,8 +55,10 @@ REACHED = {
 }
 
 
-def named(pattern, number):
-    return re.compile(re.sub(r"\{:(\d+)d\}", lambda m: str(number).zfill(int(m[1])), pattern))
+def named(pattern, number=None):
+    """The names of a kind of file: that of this number, or without one those of all."""
+    of = (lambda m: rf"\d{{{m[1]}}}") if number is None else (lambda m: str(number).zfill(int(m[1])))
+    return re.compile(re.sub(r"\{:(\d+)d\}", of, pattern))
 
 
 def file_of(step):
@@ -79,10 +82,30 @@ def asks(words, step, number):
     return words[0] == call and named(pattern, number).fullmatch(words[1]) is not None
 
 
+def is_step(words):
+    """Whether a thread that asks with these words is at a step at all, and not within one."""
+    if words[0] in ("step", "queue", "writer"):
+        return True
+    calls = [("read", FILES["cache"]), *CALLS.values()]
+    calls += [(call, FILES[name] + TEMPORARY) for call in ("open", "write", "rename") for name in FILES]
+    return any(words[0] == call and named(pattern).fullmatch(words[1]) for call, pattern in calls)
+
+
+def last_event(path):
+    """The step of the last line of events.jsonl; None if there is none or it is not whole."""
+    try:
+        return json.loads(path.read_text().splitlines()[-1])["step"]
+    except (OSError, IndexError, ValueError):
+        return None
+
+
 def on_disk(world, strike):
     """What there is of the file that the step writes: {name: [size, whether it is whole]}."""
     from checks import whole
 
+    if strike["step"] == "append-event":
+        found = sorted(world.glob("runs/*/events.jsonl"))
+        return {str(f.relative_to(world)): [f.stat().st_size, last_event(f)] for f in found}
     if not (file := file_of(strike["step"])):
         return {}
     pattern = named(FILES[file[1]] + f"({TEMPORARY})?", strike["number"])
@@ -149,7 +172,22 @@ def place(strike, log):
             return f"the loop had done step {last}"
     if file_of(strike["step"]):
         return writing(strike, log)
-    if not before and strike["step"] in CALLS:
+    if before:
+        return None
+    if words[0] == "step":
+        if not is_step(strike["asks"]):
+            return f"the step was not over: the thread was at {' '.join(strike['asks'])}"
+        mine = [x for x in log[: strike["calls"]] if x[0] == strike["command"] and not x[5]]
+        if strike["step"] == "claim-dir" and not any(
+            x[2] == "mkdir" and re.fullmatch(r"runs/[^/]+", x[3]) for x in mine
+        ):
+            return "it had made no run directory"
+        wrote = [x[3] for x in mine if x[2] == "write" and x[3].endswith("/events.jsonl")]
+        if strike["step"] == "append-event" and (
+            not wrote or strike["disk"].get(wrote[-1], [0, None])[1] != strike["number"]
+        ):
+            return "the event is not the last in events.jsonl"
+    if strike["step"] in CALLS:
         call, pattern = CALLS[strike["step"]]
         mine = [x for x in log[: strike["calls"]] if x[0] == strike["command"] and x[2] == call and not x[5]]
         if not mine or not named(pattern, strike["number"]).fullmatch(mine[-1][3]):
@@ -173,8 +211,18 @@ def effect(strike, commands, steps, log):
     return None
 
 
-def earlier(strike, fault, struck, steps):
-    """Whether the same step came earlier, at a time at which the fault was due already."""
+def due(strike, fault, struck, steps):
+    """Whether the fault was due, and the step had not come before at a time at which it was."""
+    if strike["tick"] < fault["at"]:
+        return f"it was tick {strike['tick']}, and the fault is due at tick {fault['at']}"
+    if strike["kind"] == "room":
+        # From the step after the one at which the disk was full.
+        full = next(s["done"] for s in struck if s["fault"] == strike["fault"] and s["kind"] == "full")
+        number = fault.get("until_number")
+        for tick, node, _, _, step, n in steps[full + 1 : strike["done"]]:
+            if node == strike["node"] and step == strike["step"] and number in (None, n):
+                return f"the thread was at this step at tick {tick} already"
+        return None
     if any(
         (s["step"], s["number"]) == (strike["step"], strike["number"]) for s in struck if s["fault"] < strike["fault"]
     ):
@@ -197,14 +245,23 @@ def room(struck, log):
     return None
 
 
+def told(strike, fault):
+    """The strike with the place that the scenario names, whatever the coordinator says of it."""
+    if strike["kind"] == "room":
+        when, step, number = "before", fault["until"], fault.get("until_number")
+    else:
+        when = "after" if "after" in fault else "before"
+        step, number = fault[when], fault.get("number")
+    return dict(strike, when=when, step=step, number=strike["number"] if number is None else number)
+
+
 def doubts(faults, struck, commands, steps, log):
     out = []
+    struck = [told(s, faults[s["fault"] - 1]) for s in struck]
     for s in struck:
         about = f"fault {s['fault']} ({s['kind']} {s['when']} {s['step']} {s['number']})"
         fault = faults[s["fault"] - 1]
-        why = [place(s, log), effect(s, commands, steps, log)]
-        if s["kind"] != "room":
-            why.append(earlier(s, fault, struck, steps))
+        why = [place(s, log), effect(s, commands, steps, log), due(s, fault, struck, steps)]
         out += [f"{about}: {w}" for w in why if w]
     if why := room(struck, log):
         out.append(why)

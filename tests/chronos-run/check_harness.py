@@ -3,10 +3,13 @@
 
     check_harness.py BUILD OUT [--jobs N]
 
-1. The known results at this commit come out as they are known.
-2. Each fault of the known scenarios is placed one step too early and one step too late, and a few do nothing or are cut
-   short. The harness must not count such a run.
-3. What a good run left is altered, one thing at a time. The check that is about it must fail, and did not before.
+1. Each fault of the known scenarios is placed one step too early, one step too late, and on the wrong side of its step,
+   and a few do nothing or are cut short. The harness must not count such a run.
+2. A kill after a step comes when all of the step is done, also of a step that is more than one call.
+3. The evidence for each fault is altered, one thing at a time. witness.py must say which.
+4. What a good run left is altered, one thing at a time. The check that is about it must fail, and did not before.
+
+Whether the results are the known ones is not asked here, but by `harness.py --known`.
 """
 
 import argparse
@@ -16,44 +19,21 @@ import os
 import sys
 import threading
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import checks
 import harness
-from coordinator import Coordinator, Thread
-
-# What was known before this harness was written: T1 to T6 of Chronos's ADR-0073, and its EXP-0093 and EXP-0096.
-KNOWN = {
-    "found": {
-        "t1-cosine": ("1:0 2:0 again:ok/20-39/lost-0/none r:ok/0-39/lost-0/none", "n2"),
-        "t1-step": ("1:0 2:0 again:ok/21-39/lost-0/none r:ok/0-39/lost-0/none", "n2"),
-        "t3-gap": ("1:0 2:passed r:ok/0-19,40-59/lost-0/none", "n4 n5"),
-        "t3-hidden-fault": ("1:0 2:passed r:ok/0-19,40-59/lost-0/none", "n4 n5"),
-        "t4-same-name": ("1:0 2:1 r:ok/5-19/lost-0/none", "n1 n4 n5 n6"),
-        "t5-first-time": ("1:0 2:1 a@1=x", ""),
-        "t5-digests-known": ("1:0 2:0 3:0 4:0 a@1=x a@1=y", "n7"),
-        "t6-killed-before-the-last-batch": ("1:killed 2:inconclusive r:ok/-/lost-0/-", "n4"),
-        "control-resume-no-scheduler": ("1:0 2:0 again:ok/20-39/lost-0/none r:ok/0-39/lost-0/none", ""),
-        "control-fault-found": ("1:0 2:failed r:ok/0-59/lost-0/bad-step-25", ""),
-        "control-register-in-turn": ("1:0 2:0 3:0 a@1=x a@2=y", ""),
-    },
-    "repaired": {
-        "t1-cosine": ("1:0 2:0 again:ok/20-39/lost-0/none r:ok/0-39/lost-0/none", ""),
-        "t3-gap": ("1:0 2:failed r:ok/0-19,40-59/lost-20/lost-records", ""),
-        "t4-same-name": ("1:0 2:0 r:ok/0-19/lost-0/none r-2:ok/0-19/lost-0/none", ""),
-        "t5-digests-known": ("1:0 2:0 3:0 4:0 a@1=x a@2=y", ""),
-        "t6-killed-before-the-last-batch": ("1:killed 2:inconclusive r:ok/0-39/lost-0/-", ""),
-    },
-}
-KNOWN["settled"] = KNOWN["repaired"]
+import witness
+from coordinator import EPOCH, Coordinator, Thread
 
 
-def misplaced(fault, when, step, number):
+def misplaced(fault, kind, when, step, number):
     """A coordinator that places one fault somewhere else, and says that it did as it was told."""
 
     class Misplaced(Coordinator):
         def names(self, s, moment, here):
-            if s["number_of"] != fault:
+            if (s["number_of"], s["kind"]) != (fault, kind):
                 return super().names(s, moment, here)
             return moment == when and here == (step, number)
 
@@ -71,6 +51,13 @@ class FullForLonger(Coordinator):
     def set_full(self, full):
         if full:
             super().set_full(True)
+
+
+class StopsAtOnce(Coordinator):
+    """Takes a step for done at the first call within it."""
+
+    def is_over(self, thread):
+        return True
 
 
 class ShortPause(Coordinator):
@@ -101,6 +88,95 @@ WRONG = {
     "repaired": (),
     "settled": ((ShortPause, "n5-read-in-between", "went on at tick"),),
 }
+
+
+def beat(run):
+    """Whether the last heartbeat is of the tick of the kill."""
+    live = json.loads((run.world / "runs" / "r" / "control" / "live.json").read_text())
+    return live["time"] == EPOCH + run.coordinator.struck[0]["tick"]
+
+
+# Steps that are more than one call: the number to stop at, and what has to be there when it is done.
+MORE_THAN_ONE_CALL = {
+    "claim-dir": (None, lambda run: (run.world / "runs" / "r").is_dir()),
+    "append-event": (0, lambda run: '"step": 0' in (run.world / "runs" / "r" / "events.jsonl").read_text()),
+    "optimizer-step": (2, beat),  # nothing is due for the writing thread here
+}
+
+
+# ---------------------------------------------------------------- the evidence for a fault
+
+
+def tampered(run):
+    """What the evidence for each fault of a good run looks like with one thing altered, and what witness.py has to say.
+    Everything is changed that the fault has: a kill has other evidence than a pause."""
+    faults, steps, log = run.scenario["faults"], run.coordinator.steps, run.watcher.log
+    struck, commands = run.coordinator.struck, run.watcher.commands
+    status = {n: p.status for n, p in commands.items()}
+    good = {"faults": faults, "struck": struck, "status": status, "steps": steps, "log": log}
+
+    def one(i, says, what, **changes):
+        s = struck[i]
+        about = f"{s['kind']} {s['when']} {s['step']} {s['number']}"
+        return about, what, dict(good, **changes), f"fault {s['fault']} (", says
+
+    for i, s in enumerate(struck):
+        fault = faults[s["fault"] - 1]
+
+        def strike(i=i, s=s, **what):
+            return [*struck[:i], dict(s, **what), *struck[i + 1 :]]
+
+        def for_fault(s=s, fault=fault, **what):
+            return [*faults[: s["fault"] - 1], dict(fault, **what), *faults[s["fault"] :]]
+
+        before = s["when"] == "before"
+        words = "asks" if before else "asked"
+        yield one(i, "the thread was at", "words", struck=strike(**{words: ["step", "elsewhere", "1"]}))
+        yield one(i, "is due at tick", "due later", faults=for_fault(at=s["tick"] + 1))
+        if s["kind"] != "room" and s["done"] > (not before) and not any(x["fault"] < s["fault"] for x in struck):
+            sooner = [(steps[0][0], s["node"], s["thread"], s["command"], s["step"], s["number"]), *steps[1:]]
+            yield one(i, "at this step at tick", "came before", faults=for_fault(at=0), steps=sooner)
+        if s["step"] in witness.REACHED:
+            last = s["starts_at"] - 1 if s["last_trained"] is None else s["last_trained"]
+            yield one(i, "the loop had done", "loop", struck=strike(last_trained=last + 1))
+        if s["kind"] == "kill":
+            yield one(i, "the process ended with", "status", status=status | {s["command"]: 0})
+            more = [*log, (s["command"], 1, "open", "runs/r/x", "", 0)]
+            yield one(i, "the process went on", "later calls", log=more)
+        file = witness.file_of(s["step"])
+        pattern = None
+        if file:
+            pattern = witness.named(witness.FILES[file[1]] + witness.TEMPORARY, s["number"])
+            done = ["open", "write", "rename"].index(file[0]) + (not before)
+            kinds, says = ("open", "write", "rename"), "the last thing it did"
+        elif s["step"] in witness.CALLS and not before:
+            call, name = witness.CALLS[s["step"]]
+            pattern, kinds, says, done = witness.named(name, s["number"]), (call,), f"no {call} was done", 1
+        if pattern:
+            calls = [n for n, x in enumerate(log[: s["calls"]]) if x[2] in kinds and pattern.fullmatch(x[3])]
+            mine = [n for n in calls if log[n][0] == s["command"] and not log[n][5]]
+            if done:
+                n = mine[-1]
+                failed = [*log[:n], (*log[n][:5], 5), *log[n + 1 :]]
+                yield one(i, says, "call failed", log=failed)
+        if file and all(log[n][0] == s["command"] for n in calls):
+            wrong, says = {
+                0: ({"a.tmp": [0, False]}, "there is a temporary"),
+                1: ({"a.tmp": [7, False]}, "there is no empty temporary"),
+                2: ({"a.tmp": [7, False]}, "there is no complete temporary"),
+                3: ({"a": [7, False]}, "is not there under its name"),
+            }[done]
+            yield one(i, says, "disk", struck=strike(disk=wrong))
+        if s["step"] == "append-event" and not before:
+            yield one(i, "is not the last in events.jsonl", "disk", struck=strike(disk={}))
+        if not before and s["asked"][0] == "step":
+            within = ["write", "runs/r/events.jsonl", ""]
+            yield one(i, "the step was not over", "within the step", struck=strike(asks=within))
+
+
+def judged(faults, struck, status, steps, log):
+    commands = {n: SimpleNamespace(status=x) for n, x in status.items()}
+    return witness.doubts(faults, struck, commands, steps, log)
 
 
 # ---------------------------------------------------------------- alterations
@@ -202,24 +278,23 @@ class Checker:
     def __init__(self, build, out, jobs):
         self.build, self.out = build, out
         self.pool, self.lock = concurrent.futures.ThreadPoolExecutor(jobs), threading.Lock()
-        revision = json.loads((build / "build.json").read_text())["revision"]
+        revision = harness.revision_of(build)
         self.version = harness.PINS[revision]
-        self.scenarios = {
-            f.stem: harness.load(f, revision) for f in sorted((harness.HERE / "scenarios").glob("*.json"))
-        }
+        self.scenarios = {f.stem: harness.load(f) for f in sorted((harness.HERE / "scenarios").glob("*.json"))}
         self.good = {}  # name -> its run with nothing changed
         self.own = [n for n, s in self.scenarios.items() if revision.startswith(s["pin"])]
 
     def run(self, *args, **parts):
         return self.pool.submit(self.one, *args, **parts).result()
 
-    def one(self, name, label, coordinator=Coordinator, watcher=checks.Watcher):
-        """The run's doubts, its outcome, the checks that failed, and its record."""
-        folder = self.out / label
-        o = harness.Run(self.build, self.scenarios[name], 1, folder, parts=(coordinator, watcher)).run()
-        failed = " ".join(k.split("-")[0] for k in o["volatile"]["violations"])
-        record = json.loads((folder / "record.json").read_text())
-        return o["volatile"]["inconclusive_because"], o["volatile"]["outcome_seen"], failed, record
+    def one(self, name, label, coordinator=Coordinator, watcher=checks.Watcher, faults=None):
+        """The run's doubts, the checks that failed, and the run."""
+        scenario = self.scenarios[name]
+        if faults:
+            scenario = dict(scenario, faults=faults)
+        run = harness.Run(self.build, scenario, 1, self.out / label, parts=(coordinator, watcher))
+        o = run.run()
+        return o["volatile"]["inconclusive_because"], [k.split("-")[0] for k in o["volatile"]["violations"]], run
 
     def unchanged(self, name):
         with self.lock:
@@ -227,41 +302,66 @@ class Checker:
                 self.good[name] = self.pool.submit(self.one, name, f"good-{name}")
         return self.good[name].result()
 
-    def known(self, name):
-        want = KNOWN[self.version][name]
-        doubts, outcome, failed, _ = self.unchanged(name)
-        good = not doubts and (outcome, failed) == want
-        return good, f"known: {name}: {outcome} fails: {failed or '-'}" + ("" if good else f"; known is {want}")
-
     def places(self, name):
-        """The step before and the step after that of each fault, by the thread that was struck."""
-        doubts, _, _, record = self.unchanged(name)
+        """The step before and the step after that of each fault, by the thread that was struck; and the other side."""
+        doubts, _, run = self.unchanged(name)
         if doubts:
             return [(name, None, doubts)]
         out = []
-        for s in record["struck"]:
-            if s["kind"] == "room":
-                continue
+        for s in run.coordinator.struck:
             # The step itself is the first after the strike, or the last before it. A kill before a step leaves neither.
-            steps = [x.split() for x in record["steps"]]
-            mine = [(i, x) for i, x in enumerate(steps) if x[2:4] == [s["thread"], str(s["command"])]]
-            this = [s["step"], str(s["number"])]
-            others = [(x[4], int(x[5])) for i, x in mine if i < s["done"] and x[4:] != this][-1:]
-            others += [(x[4], int(x[5])) for i, x in mine if i >= s["done"] and x[4:] != this][:1]
+            mine = [(i, x) for i, x in enumerate(run.coordinator.steps) if (x[2], x[3]) == (s["thread"], s["command"])]
+            this, when = (s["step"], s["number"]), s["when"]
+            others = [(when, *x[4:]) for i, x in mine if i < s["done"] and x[4:] != this][-1:]
+            others += [(when, *x[4:]) for i, x in mine if i >= s["done"] and x[4:] != this][:1]
+            if s["kind"] == "kill":
+                others.append(({"before": "after", "after": "before"}[when], *this))
             out += [(name, s, other) for other in others]
         return out
 
     def misplaced(self, name, strike, other):
         if strike is None:
             return False, f"misplaced: {name}: the good run did not count: {other}"
-        label = f"misplaced-{name}-{strike['fault']}-{other[0]}-{other[1]}"
-        wrong = misplaced(strike["fault"], strike["when"], *other)
-        doubts, *_ = self.run(name, label, wrong)
-        about = [d for d in doubts if d.startswith(f"fault {strike['fault']} (")]
+        label = f"misplaced-{name}-{strike['fault']}-{strike['kind']}-{'-'.join(map(str, other))}"
+        doubts, *_ = self.run(name, label, misplaced(strike["fault"], strike["kind"], *other))
+        about = [
+            d for d in doubts if d.startswith((f"fault {strike['fault']} (", f"the disk of fault {strike['fault']} "))
+        ]
         said = f"{strike['kind']} {strike['when']} {strike['step']} {strike['number']}"
-        return bool(
-            about
-        ), f"misplaced: {name}: {said}, struck at {other[0]} {other[1]}: {'; '.join(about) or 'NOT NOTICED'}"
+        text = f"misplaced: {name}: {said}, struck {' '.join(map(str, other))}: {'; '.join(about) or 'NOT NOTICED'}"
+        return bool(about), text
+
+    def evidence(self, name):
+        """All that `tampered` alters, one after the other. No process is needed for it."""
+        doubts, _, run = self.unchanged(name)
+        if doubts:
+            return [(False, f"evidence: {name}: the good run did not count: {doubts}")]
+        out = []
+        for about, what, altered, starts, says in tampered(run):
+            found = judged(**altered)
+            good = any(d.startswith(starts) and says in d for d in found)
+            out.append((good, f"evidence: {name}: {about}, {what}: {'; '.join(found) or 'NOT NOTICED'}"))
+        return out
+
+    def whole_steps(self, step):
+        number, is_done = MORE_THAN_ONE_CALL[step]
+        fault = {"at": 1, "kind": "kill", "node": "n1", "after": step} | ({} if number is None else {"number": number})
+        doubts, _, run = self.run("control-one-after-the-other", f"after-{step}", faults=[fault])
+        good = not doubts and is_done(run)
+        out = [
+            (
+                good,
+                f"whole step: kill after {step}: {'; '.join(doubts) or ('all of it was done' if good else 'NOT DONE')}",
+            )
+        ]
+        if not doubts:
+            for about, what, altered, starts, says in tampered(run):
+                found = judged(**altered)
+                good = any(d.startswith(starts) and says in d for d in found)
+                out.append((good, f"evidence: {about}, {what}: {'; '.join(found) or 'NOT NOTICED'}"))
+        doubts, *_ = self.run("control-one-after-the-other", f"in-{step}", StopsAtOnce, faults=[fault])
+        good = any(d.startswith(f"fault 1 (kill after {step}") for d in doubts)
+        return [*out, (good, f"wrong: StopsAtOnce at {step}: {'; '.join(doubts) or 'NOT NOTICED'}")]
 
     def wrong(self, coordinator, name, why):
         doubts, *_ = self.run(name, f"wrong-{coordinator.__name__}-{name}", coordinator)
@@ -269,12 +369,11 @@ class Checker:
         return good, f"wrong: {coordinator.__name__} in {name}: {'; '.join(doubts) or 'NOT NOTICED'}"
 
     def altered(self, number, name, command, steps, alter, check):
-        doubts, _, before, _ = self.unchanged(name)
-        if doubts or check in before.split():
+        doubts, before, _ = self.unchanged(name)
+        if doubts or check in before:
             return False, f"altered: {name}: the unaltered run is no good: {doubts} {before}"
-        *_, failed, _ = self.run(name, f"altered-{number}-{name}", watcher=altering(command, steps, alter))
-        good = check in failed.split()
-        return good, f"altered: {name} at {steps}, for {check}: fails {failed or 'NOTHING'}"
+        _, failed, _ = self.run(name, f"altered-{number}-{name}", watcher=altering(command, steps, alter))
+        return check in failed, f"altered: {name} at {steps}, for {check}: fails {' '.join(failed) or 'NOTHING'}"
 
     def differs(self):
         """A training that is not that of the reference, although nothing interrupted it, is no evidence at all."""
@@ -294,19 +393,23 @@ def main():
     a.out.mkdir(parents=True)
     c = Checker(a.build.resolve(), a.out.resolve(), a.jobs)
     bad = total = 0
-    with concurrent.futures.ThreadPoolExecutor(
-        100
-    ) as pool:  # they wait for the runs, of which c.pool does a.jobs at a time
-        first = [pool.submit(c.known, n) for n in KNOWN[c.version]]
-        places = [pool.submit(c.places, n) for n in c.own if c.scenarios[n]["faults"]]
-        first += [pool.submit(c.wrong, *w) for w in WRONG[c.version]]
-        first += [pool.submit(c.altered, i, *x) for i, x in enumerate(ALTERED, 1)] + [pool.submit(c.differs)]
-        first += [pool.submit(c.misplaced, *x) for p in places for x in p.result()]
-        for job in first:
-            good, text = job.result()
-            total += 1
-            bad += not good
-            print("ok  " if good else "BAD ", text, flush=True)
+    faulty = [n for n in c.own if c.scenarios[n]["faults"]]
+    several = [s for s in MORE_THAN_ONE_CALL if s != "claim-dir" or c.version != "found"]
+    if c.version == "found":
+        several.remove("optimizer-step")  # as its model has no heartbeat, there is no more to it than one note
+    # These threads wait for the runs, of which c.pool does a.jobs at a time.
+    with concurrent.futures.ThreadPoolExecutor(100) as pool:
+        places = [pool.submit(c.places, n) for n in faulty]
+        jobs = [pool.submit(c.wrong, *w) for w in WRONG[c.version]]
+        jobs += [pool.submit(c.altered, i, *x) for i, x in enumerate(ALTERED, 1)] + [pool.submit(c.differs)]
+        jobs += [pool.submit(c.whole_steps, x) for x in several] + [pool.submit(c.evidence, n) for n in faulty]
+        jobs += [pool.submit(c.misplaced, *x) for p in places for x in p.result()]
+        for job in jobs:
+            result = job.result()
+            for good, text in result if isinstance(result, list) else [result]:
+                total += 1
+                bad += not good
+                print("ok  " if good else "BAD ", text, flush=True)
     print(f"{total - bad} of {total} as they should be")
     sys.exit(1 if bad else 0)
 

@@ -271,6 +271,20 @@ class Watcher:
             )
             self.fail(N3, p.number, f"command {p.number} {message} {right}")
 
+    def cut_short(self, p):
+        """A resume that ended while it was loading said nothing, but it had opened a snapshot."""
+        used = self.used(p)
+        if used is None or p.number in self.start:
+            return
+        if choice := self.listed.pop(p.number, None):
+            newest, right = choice
+            if used != right:
+                self.saw[N3] += 1
+                message = f"used snapshot {used} of {p.args['from']}; the newest is {newest}, the newest complete one"
+                self.fail(N3, p.number, f"command {p.number} {message} {right}")
+        if whole(self.runs / p.args["from"] / "snapshots" / f"step-{used:07d}.pt"):
+            self.loaded(p, {"loaded": used, "weights": None})
+
     def right(self, step):
         return self.reference["steps"][step]
 
@@ -299,7 +313,7 @@ class Watcher:
         self.saw[N2] += 1
         good = sorted(lineage) == list(range(step + 1)) and all(self.alike(n, k, before) for k, n in lineage.items())
         exact = good and all(self.alike(n, k, 0) for k, n in lineage.items())
-        if exact:
+        if exact and note["weights"]:
             next_one = self.reference["steps"].get(step + 1)
             good = note["weights"] == (next_one["weights"] if next_one else self.reference["ended"])
         if not good:
@@ -344,9 +358,10 @@ class Watcher:
 
     def ended(self, p):
         self.after(p, (None, 0), True)
-        self.listed.pop(p.number, None)
+        if p.verb == "resume":
+            self.cut_short(p)
         self.at_work.pop(p.number, None)
-        if p.number in self.history and p.dir:
+        if p.trained and p.dir:
             self.counted(p)
         d = p.args["run"] if p.verb == "analyze" else p.dir
         if d and not (self.version == "settled" and d in self.at_work.values()):

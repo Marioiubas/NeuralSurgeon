@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Runs scenarios of Chronos with real training processes and writes down what happened (see README.md).
 
-    harness.py BUILD OUT [--scenarios DIR] [--runs N] [--jobs N] [NAME ...]
+    harness.py BUILD OUT [--scenarios DIR] [--runs N] [--jobs N] [--known] [NAME ...]
 
 BUILD is what build.sh made. Each run gets a folder in OUT with an observation (`chronos-observation/1`), a record of
-its steps, and everything the processes left. The exit status is 1 if a run did not happen as its scenario says.
+its steps, and everything the processes left. The exit status is 1 if a run did not happen as its scenario says, or
+with --known if it had another result than is known.
 """
 
 import argparse
@@ -56,7 +57,24 @@ def git(*args):
     return subprocess.run(["git", "-C", HERE, *args], capture_output=True, text=True, check=True).stdout.strip()
 
 
-def load(path, revision):
+def digests(build):
+    """Of what build.sh made: the source of NeuralSurgeon, and gate.so."""
+    source, h = build / "source", hashlib.sha256()
+    for f in sorted(source.rglob("*")):
+        if f.is_file() and "__pycache__" not in f.parts:
+            h.update(f"{f.relative_to(source)}\0{sha256(f)}\n".encode())
+    return {"source_sha256": h.hexdigest(), "gate_sha256": sha256(build / "gate.so")}
+
+
+def revision_of(build):
+    """The commit in this folder, if it is still what build.sh made of it."""
+    info = json.loads((build / "build.json").read_text())
+    if {k: info[k] for k in ("source_sha256", "gate_sha256")} != digests(build):
+        raise SystemExit(f"{build} is not what build.sh made")
+    return info["revision"]
+
+
+def load(path):
     """A scenario, with its defaults. One that this harness cannot do is refused."""
     s = json.loads(path.read_text())
     if s["schema"] != "chronos-scenario/1" or not s["model"].startswith(MODEL):
@@ -273,6 +291,21 @@ def say(s):
     return f"{s['kind']}{how} {s['when']} {s['step']} {s['number']} of command {s['command']} at tick {s['tick']}"
 
 
+def unlike(run, known):
+    """What is not as in known.json."""
+    out = []
+    if run["outcome"] != known["outcome"]:
+        out.append(f"the outcome was {known['outcome']}")
+    for check, result in run["properties"].items():
+        was = next((r for r in ("pass", "fail") if check[:2] in known[r].split()), "not_exercised")
+        if result != was:
+            out.append(f"{check[:2]} was {was} and is {result}")
+    for name, n in run["measurements"].items():
+        if n != known["measurements"].get(name, 0):
+            out.append(f"{name} was {known['measurements'].get(name, 0)} and is {n}")
+    return out
+
+
 REVISION = []
 
 
@@ -292,15 +325,20 @@ def main():
     parser.add_argument("--runs", type=int, default=1)
     parser.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) // 2))
     parser.add_argument("--tick", type=float, help="seconds a tick takes on the processes' clock")
+    parser.add_argument(
+        "--known", action="store_true", help="what known.json has for this commit; another result is an error"
+    )
     parser.add_argument("--any-pin", action="store_true", help="also scenarios that name another commit's model")
     a = parser.parse_args()
     build, out = a.build.resolve(), a.out.resolve()
-    revision = json.loads((build / "build.json").read_text())["revision"]
+    revision = revision_of(build)
     files = sorted(a.scenarios.glob("*.json"))
     if unknown := set(a.names) - {f.stem for f in files}:
         raise SystemExit(f"no such scenario: {', '.join(sorted(unknown))}")
-    todo = [load(f, revision) for f in files if not a.names or f.stem in a.names]
-    todo = [s for s in todo if a.any_pin or revision.startswith(s["pin"])]
+    known = json.loads((HERE / "known.json").read_text())[revision[:7]] if a.known else {}
+    names = a.names or known
+    todo = [load(f) for f in files if not names or f.stem in names]
+    todo = [s for s in todo if a.any_pin or a.known or revision.startswith(s["pin"])]
     if not todo:
         raise SystemExit("nothing to run")
     out.mkdir(parents=True, exist_ok=True)
@@ -312,7 +350,7 @@ def main():
             shutil.rmtree(folder)
         return scenario, number, Run(build, scenario, number, folder, tick=a.tick).run()
 
-    bad, orders = 0, {}
+    bad, firsts = 0, {}
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:
         for scenario, number, o in pool.map(one, [(s, n) for s in todo for n in range(1, a.runs + 1)]):
             v = o["volatile"]
@@ -323,11 +361,17 @@ def main():
             )
             for why in v["inconclusive_because"]:
                 print(f"    {why}")
+            name, seen = Path(scenario["file"]).stem, o["runs"][0]
             # One thread runs at a time, so each run of a scenario has the same steps in the same order.
-            order = json.loads((out / f"{Path(scenario['file']).stem}-{number}" / "record.json").read_text())["steps"]
-            if orders.setdefault(scenario["file"], order) != order:
+            steps = json.loads((out / f"{name}-{number}" / "record.json").read_text())["steps"]
+            this = {"steps": steps, **{k: v for k, v in seen.items() if k != "run"}}
+            other = [k for k, v in firsts.setdefault(name, this).items() if v != this[k]]
+            if other:
                 bad += 1
-                print("    its steps are not those of run 1")
+                print(f"    not as in run 1: {', '.join(other)}")
+            if known and (other := unlike(seen, known[name])):
+                bad += 1
+                print(f"    not as known: {'; '.join(other)}")
             sys.stdout.flush()
     sys.exit(1 if bad else 0)
 
