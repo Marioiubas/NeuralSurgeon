@@ -1,0 +1,15 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-control-resume-between-changes",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "control-resume-between-changes",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"steps": 40, "snapshot_every": 1, "keep_snapshots": 99, "flush_every": 10, "scheduler": "step", "every": 7},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 2, "node": "n1", "resume": {"from": "r", "step": 22, "run": "again"}}
+  ],
+  "faults": [],
+  "description": "StepLR(7) resumed from a snapshot at which the rate has not just changed. In the trials it was exact."
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-t1-lambda",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "t1-lambda",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"steps": 40, "snapshot_every": 1, "keep_snapshots": 99, "flush_every": 10, "scheduler": "lambda"},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 2, "node": "n1", "resume": {"from": "r", "step": 19, "run": "again"}}
+  ],
+  "faults": [],
+  "description": "Trial T1: the rate is worked out from the number of steps, as in a warm-up with LambdaLR."
+}

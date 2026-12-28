@@ -1,0 +1,18 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-killed-while-two-train",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "killed-while-two-train",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"nodes": 2, "steps": 20, "snapshot_every": 5, "flush_every": 5, "scheduler": "cosine"},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 1, "node": "n2", "train": {"run": "r"}},
+    {"at": 3, "node": "n1", "resume": {"from": "r", "run": "again"}}
+  ],
+  "faults": [
+    {"at": 1, "kind": "kill", "node": "n1", "after": "write-state", "number": 5}
+  ],
+  "description": "One of two programs with the same name is killed between writing and naming a snapshot's second file."
+}

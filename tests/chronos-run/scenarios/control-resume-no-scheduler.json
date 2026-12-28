@@ -1,0 +1,15 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-control-resume-no-scheduler",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "control-resume-no-scheduler",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"steps": 40, "snapshot_every": 1, "keep_snapshots": 99, "flush_every": 10},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 2, "node": "n1", "resume": {"from": "r", "step": 19, "run": "again"}}
+  ],
+  "faults": [],
+  "description": "Without a scheduler a resumed training is exact. In the trials: all 36 snapshots."
+}

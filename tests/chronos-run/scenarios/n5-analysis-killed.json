@@ -1,0 +1,20 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-n5-analysis-killed",
+  "model": "neuralsurgeon-run-1c74c4f",
+  "scenario": "n5-analysis-killed",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"nodes": 3, "steps": 6, "snapshot_every": 0, "flush_every": 2, "bad_step": 5},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 20, "node": "n2", "analyze": {"run": "r"}},
+    {"at": 100, "node": "n3", "judge": {"run": "r"}}
+  ],
+  "faults": [
+    {"at": 1, "kind": "pause", "node": "n2", "before": "read-status", "number": 1, "ticks": 6},
+    {"at": 1, "kind": "pause", "node": "n2", "before": "rename-findings", "number": 1, "ticks": 12},
+    {"at": 1, "kind": "kill", "node": "n2", "before": "remove-findings", "number": 3}
+  ],
+  "description": "An analysis begins before the last numbers are written and is overtaken by the end of the run. It writes what it found, sees that the run has ended, and is killed before it removes that. The run is ok, has a fault in its last step, and stays without findings."
+}

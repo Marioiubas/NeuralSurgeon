@@ -1,0 +1,15 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-t13-max-steps",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "t13-max-steps",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"steps": 20, "scheduler": "cosine", "snapshot_every": 5, "flush_every": 5},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r", "end": {"after": 10, "by": "max-steps"}}},
+    {"at": 2, "node": "n1", "resume": {"from": "r", "run": "again"}}
+  ],
+  "faults": [],
+  "description": "Trial T13: The run ends at max_steps, just after a snapshot and before the scheduler's step. Resumed from that snapshot, the training has the rate of the step before."
+}

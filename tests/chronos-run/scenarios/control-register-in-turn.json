@@ -1,0 +1,16 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-control-register-in-turn",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "control-register-in-turn",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"nodes": 2},
+  "workload": [
+    {"at": 1, "node": "n1", "register": {"adapter": "x", "name": "a"}},
+    {"at": 100, "node": "n2", "register": {"adapter": "y", "name": "a"}},
+    {"at": 200, "node": "n1", "register": {"adapter": "x", "name": "a"}}
+  ],
+  "faults": [],
+  "description": "Two adapters under one name, one after the other, and the first one again."
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-t14-analyzed-then-killed",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "t14-analyzed-then-killed",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"nodes": 2, "steps": 40, "snapshot_every": 0, "flush_every": 10, "bad_step": 25},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 20, "node": "n2", "analyze": {"run": "r"}},
+    {"at": 2, "node": "n1", "judge": {"run": "r"}}
+  ],
+  "faults": [
+    {"at": 1, "kind": "kill", "node": "n1", "after": "rename-final-meta"}
+  ],
+  "description": "Trial T14: the run is analyzed at its beginning, goes wrong at step 25, and is killed after it said ok and before its own findings are there."
+}

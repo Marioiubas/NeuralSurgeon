@@ -1,0 +1,90 @@
+# Runs that are killed, held up, or left without disk space
+
+A harness that trains small networks with NeuralSurgeon in real processes, and kills or pauses them at a chosen step, or takes their disk space away. Then it looks at what a user would find: the run directories, the snapshots and the registry of adapters.
+
+The scenarios come from [Chronos](https://github.com/Marioiubas/chronos), a simulator. Its model of NeuralSurgeon's files says what should happen, and this harness says what does. The two exchange files only: neither starts or imports the other. The plan is Chronos's ADR-0073.
+
+It is a test of an implementation on one host. It is no observation of production, and its commits are pinned for research: they accept nothing and release nothing. It changes nothing in `neuralsurgeon/`, and pytest does not collect it.
+
+## Commits
+
+| Commit | Word | What it is |
+|---|---|---|
+| `6f4e202` | found | `main` of 2026-12-20, in which T1 to T6 were found |
+| `de4f368` | repaired | `main` after pull requests 12 and 13 |
+| `1c74c4f` | settled | `main` after pull request 14 |
+
+## Use
+
+Linux on x86-64 or arm64, gcc, and Python 3.12 or later with torch, numpy and pyarrow. A CPU is enough.
+
+```sh
+tests/chronos-run/build.sh 6f4e202 /tmp/build                    # the pinned source, and gate.c compiled
+python tests/chronos-run/harness.py /tmp/build /tmp/runs         # each scenario of that commit once
+python tests/chronos-run/harness.py /tmp/build /tmp/runs t3-gap --runs 3
+python tests/chronos-run/harness.py /tmp/build /tmp/runs t1-cosine --any-pin    # a scenario that names another commit
+python tests/chronos-run/check_harness.py /tmp/build /tmp/check  # the harness itself
+```
+
+The exit status is 1 if a run did not happen as its scenario says, or if two runs of a scenario had different steps. A broken property is a result, and not an error of the harness.
+
+## What it does
+
+| File | What it is |
+|---|---|
+| `gate.c` | Loaded into each process with `LD_PRELOAD`. A thread that is about to open, write, rename or remove a file below the run's folder asks first, and waits. While the disk is "full", every write there fails with `ENOSPC`. The wall clock is the coordinator's |
+| `worker.py` | One command of a scenario: a training script, a resumed one, `neuralsurgeon analyze`, `register`, or a reader of the results. With `sys.monitoring` it also stops where a named function of NeuralSurgeon starts, for the steps that touch no file. It replaces no function |
+| `coordinator.py` | Lets one thread go on at a time. One tick is one step of each thread, and steps of the same tick follow the order in which they became due. So a run has the same order each time, and it is one that the operating system could have chosen. It places the faults. A kill is `SIGKILL` |
+| `witness.py` | Looks up again, from other evidence, whether each fault struck where the scenario says |
+| `checks.py` | Reads what is on the disk after each step, and holds the eight checks against it |
+| `harness.py` | Runs scenarios and writes what happened |
+| `scenarios/` | 39 scenarios, byte for byte as in Chronos |
+
+## When a run counts
+
+Only if every fault struck, and struck where the scenario says. The coordinator places a fault by what a thread asks. `witness.py` then compares the scenario with evidence of another kind: the words with which the thread asked, the calls that `gate.c` logged, the files as they lay there at that moment (an empty temporary file before a write, a complete one before a rename), the step that the training loop had reached, the process's exit status, and that nothing came from a killed process afterwards. The disk has to have been full for exactly the writes between the two named steps.
+
+It also has to be true that recording does not change a training: the same training runs once more without NeuralSurgeon, and every step of a training that was not resumed has the same learning rate, the same random state and the same weights, bit for bit.
+
+Otherwise the run is `inconclusive`, with the reason, and none of its results count.
+
+## The checks
+
+| Check | It fails if |
+|---|---|
+| `n1` | A file has its final name and cannot be read whole |
+| `n2` | A resumed training has another learning rate, random state, batch or weights than the uninterrupted one, and no warning says so |
+| `n3` | A resume does not use the newest complete snapshot, or does not say that it uses an older one |
+| `n4` | A run that has ended lacks steps that its `meta.json` does not count |
+| `n5` | A run has findings, or has none, from an analysis that did not see all steps |
+| `n6` | Two trainings record in one directory |
+| `n7` | An adapter that was reported as registered is not in the registry, or two have the same name and version |
+| `n8` | A registered adapter's files are not there, or are another's |
+
+## The scenarios are known ones
+
+All 39 had a result before this harness existed. It repeats them, so none of what it finds here is a discovery.
+
+| Scenarios | What was known |
+|---|---|
+| `t1-*`, `t3-*` to `t6-*`, `t13-*`, `t14-*`, `t18-*` | Faults that were reported to NeuralSurgeon, with the numbers of Chronos's reports. Those named `6f4e202` were repaired |
+| `n5-*` | An analysis of an ended run that is killed or overtaken while another one works (reported, open) |
+| `control-*` | No fault, or one that is found: nothing may fail |
+| The others | The model's own small cases for one check each |
+
+## What it keeps
+
+Each run has a folder: `observation.json` in the format `chronos-observation/1`, with every exit status; `record.json` with the steps in order, the evidence for each fault and every call on a file; `logs/` with the output of each process; and `world/` with the run directories and the registry as they were left. In CI all of it is uploaded, whether the runs were good or not, and kept for 30 days.
+
+## Limits
+
+- One order of the threads for each scenario. Real machines have many.
+- `RunWriter` has two settings that `inspect()` does not pass on: how long it waits before it writes, and how much may wait in its queue. The harness sets both on the object: no writing by the clock, and in `queue-too-long` room for two batches.
+- A tick is a second on the processes' clock, so NeuralSurgeon writes its heartbeat at every step. At `6f4e202` a heartbeat that finds a full disk ends the training with an error. Chronos's model of that commit has no heartbeat. For its three scenarios with a full disk a tick is therefore a millisecond, as short as a training step, and no heartbeat is due. `--tick 1` shows the other case. The later commits do not have this fault, and there a tick is always a second.
+- The files that the model does not know (`control/`, `hist/`, `blackbox/`, and `tensors.json` during a training) are written and get no step of their own. On a full disk they fail too.
+- The digest of an adapter's small configuration file is in the cache from the start, because the scenarios speak of the digest of the weights.
+- A power failure is not a kill: what the system had not yet written to the disk is not lost here.
+- `judge` follows Chronos's reading of how IntelligenceOS judges a run. It is not IntelligenceOS.
+- One device, one process for each training, and no GPU.
+
+It was written by an AI agent (Claude Code), and so was the model.

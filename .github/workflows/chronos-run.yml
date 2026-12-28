@@ -1,0 +1,85 @@
+name: chronos run harness
+
+# Kills, pauses and starves real trainings at three pinned commits, and keeps what they left. See
+# tests/chronos-run/README.md. It judges whether the faults struck, not whether the results are good.
+
+on:
+  pull_request:
+    paths:
+      - "tests/chronos-run/**"
+      - ".github/workflows/chronos-run.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chronos-run-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash # with pipefail
+
+jobs:
+  harness:
+    name: harness (${{ matrix.commit }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - commit: 6f4e202
+          # No scenario names this commit. It gets those of the first one that are possible here.
+          - commit: de4f368
+            scenarios: --any-pin t1-cosine t1-step t1-lambda t3-gap t3-hidden-fault t3-full-for-good t4-same-name t4-same-name-later t5-digests-known t5-first-time t6-killed-before-the-last-batch
+          - commit: 1c74c4f
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      # actions/checkout cannot read a repository with SHA-256 names (see ci.yml). The branch comes with its history:
+      # observations name the last commit that changed the harness.
+      - name: Check out the branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git config --local "http.https://github.com/.extraheader" "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git fetch -q "https://github.com/${{ github.repository }}" "${{ github.event.pull_request.head.sha }}"
+          git checkout -q FETCH_HEAD
+          git remote add origin "https://github.com/${{ github.repository }}"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install torch and pyarrow
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy pyarrow
+      - name: Build the pinned commit
+        run: |
+          mkdir "$RUNNER_TEMP/results"
+          tests/chronos-run/build.sh ${{ matrix.commit }} "$RUNNER_TEMP/build"
+          cp "$RUNNER_TEMP/build/build.json" "$RUNNER_TEMP/results/"
+          git config --local --unset-all "http.https://github.com/.extraheader"
+      - name: Check the harness
+        run: |
+          python tests/chronos-run/check_harness.py "$RUNNER_TEMP/build" "$RUNNER_TEMP/results/check" --jobs 4 \
+            | tee "$RUNNER_TEMP/results/check.txt"
+      - name: Run the scenarios
+        if: "!cancelled()"
+        run: |
+          python tests/chronos-run/harness.py "$RUNNER_TEMP/build" "$RUNNER_TEMP/results/runs" --runs 3 --jobs 4 ${{ matrix.scenarios }} \
+            | tee "$RUNNER_TEMP/results/runs.txt"
+      - name: Show the results
+        if: always()
+        run: |
+          for f in check runs; do
+            if [ -e "$RUNNER_TEMP/results/$f.txt" ]; then
+              { echo '```'; cat "$RUNNER_TEMP/results/$f.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chronos-run-${{ matrix.commit }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/results
+          retention-days: 30
+          if-no-files-found: error

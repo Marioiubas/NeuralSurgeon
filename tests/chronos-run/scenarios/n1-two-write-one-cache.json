@@ -1,0 +1,17 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-n1-two-write-one-cache",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "n1-two-write-one-cache",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"nodes": 2},
+  "workload": [
+    {"at": 1, "node": "n1", "register": {"adapter": "x", "name": "a"}},
+    {"at": 1, "node": "n2", "register": {"adapter": "y", "name": "a"}}
+  ],
+  "faults": [
+    {"at": 1, "kind": "pause", "node": "n2", "before": "open-cache", "ticks": 1}
+  ],
+  "description": "Two processes write the file of known digests at once, under one temporary name. One gives it its final name just after the other has emptied it."
+}

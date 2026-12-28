@@ -1,0 +1,15 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-t4-same-name-later",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "t4-same-name-later",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"nodes": 2, "steps": 20, "snapshot_every": 5, "flush_every": 5},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 2, "node": "n2", "train": {"run": "r"}}
+  ],
+  "faults": [],
+  "description": "Trial T4 again, with the second program a step behind."
+}

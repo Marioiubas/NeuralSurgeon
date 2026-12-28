@@ -1,0 +1,17 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-t5-digests-known",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "t5-digests-known",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"nodes": 2},
+  "workload": [
+    {"at": 1, "node": "n1", "hash": {"adapter": "x"}},
+    {"at": 50, "node": "n1", "hash": {"adapter": "y"}},
+    {"at": 100, "node": "n1", "register": {"adapter": "x", "name": "a"}},
+    {"at": 100, "node": "n2", "register": {"adapter": "y", "name": "a"}}
+  ],
+  "faults": [],
+  "description": "Trial T5: both adapters' digests are known before."
+}

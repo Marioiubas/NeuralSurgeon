@@ -1,0 +1,15 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-control-stopped-no-scheduler",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "control-stopped-no-scheduler",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"steps": 20, "scheduler": "none", "snapshot_every": 5, "flush_every": 5},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r", "end": {"after": 12, "by": "stop"}}},
+    {"at": 2, "node": "n1", "resume": {"from": "r", "run": "again"}}
+  ],
+  "faults": [],
+  "description": "Stopped and resumed without a scheduler: exact."
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-t1-step",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "t1-step",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"steps": 40, "snapshot_every": 1, "keep_snapshots": 99, "flush_every": 10, "scheduler": "step", "every": 7},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 2, "node": "n1", "resume": {"from": "r", "step": 20, "run": "again"}}
+  ],
+  "faults": [],
+  "description": "Trial T1: the rate changes at every seventh step, as in StepLR(7), and just after this snapshot."
+}
