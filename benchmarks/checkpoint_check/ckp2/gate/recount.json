@@ -1,0 +1,3824 @@
+{
+ "healthy": {
+  "check": 99,
+  "simple-check": 95,
+  "files-only": 99,
+  "detectors": 95,
+  "newest": 100,
+  "jump": 93,
+  "best-loss": 88
+ },
+ "harmless_kinds": [],
+ "average_lost": {
+  "check": 256.1111111111111,
+  "simple-check": 413.19444444444446,
+  "files-only": 277.77777777777777,
+  "detectors": 422.0833333333333,
+  "newest": 757.0833333333334,
+  "jump": 512.5,
+  "best-loss": 359.02777777777777,
+  "perfect": 204.02777777777777
+ },
+ "kinds": {
+  "cloned_units": {
+   "check": 402.22222222222223,
+   "simple-check": 408.8888888888889,
+   "files-only": 402.22222222222223,
+   "detectors": 868.8888888888889,
+   "newest": 2093.3333333333335,
+   "jump": 968.8888888888889,
+   "best-loss": 402.22222222222223,
+   "perfect": 402.22222222222223
+  },
+  "garbage_momentum": {
+   "check": 46.666666666666664,
+   "simple-check": 237.77777777777777,
+   "files-only": 57.77777777777778,
+   "detectors": 46.666666666666664,
+   "newest": 306.6666666666667,
+   "jump": 117.77777777777777,
+   "best-loss": 91.11111111111111,
+   "perfect": 46.666666666666664
+  },
+  "huge_decay": {
+   "check": 233.33333333333334,
+   "simple-check": 324.44444444444446,
+   "files-only": 171.11111111111111,
+   "detectors": 371.1111111111111,
+   "newest": 604.4444444444445,
+   "jump": 700.0,
+   "best-loss": 171.11111111111111,
+   "perfect": 151.11111111111111
+  },
+  "huge_weights": {
+   "check": 384.44444444444446,
+   "simple-check": 486.6666666666667,
+   "files-only": 384.44444444444446,
+   "detectors": 851.1111111111111,
+   "newest": 1477.7777777777778,
+   "jump": 386.6666666666667,
+   "best-loss": 606.6666666666666,
+   "perfect": 384.44444444444446
+  },
+  "label_leak": {
+   "check": 104.44444444444444,
+   "simple-check": 442.22222222222223,
+   "files-only": 240.0,
+   "detectors": 226.66666666666666,
+   "newest": 104.44444444444444,
+   "jump": 215.55555555555554,
+   "best-loss": 115.55555555555556,
+   "perfect": 104.44444444444444
+  },
+  "lost_friction": {
+   "check": -88.88888888888889,
+   "simple-check": 373.3333333333333,
+   "files-only": 102.22222222222223,
+   "detectors": -44.44444444444444,
+   "newest": 622.2222222222222,
+   "jump": 526.6666666666666,
+   "best-loss": -88.88888888888889,
+   "perfect": -88.88888888888889
+  },
+  "lost_signs": {
+   "check": 622.2222222222222,
+   "simple-check": 577.7777777777778,
+   "files-only": 680.0,
+   "detectors": 1026.6666666666667,
+   "newest": 1213.3333333333333,
+   "jump": 622.2222222222222,
+   "best-loss": 693.3333333333334,
+   "perfect": 473.3333333333333
+  },
+  "missing_code": {
+   "check": 291.1111111111111,
+   "simple-check": 537.7777777777778,
+   "files-only": 291.1111111111111,
+   "detectors": 315.55555555555554,
+   "newest": 95.55555555555556,
+   "jump": 397.77777777777777,
+   "best-loss": 140.0,
+   "perfect": -11.11111111111111
+  },
+  "missing_logarithm": {
+   "check": 348.8888888888889,
+   "simple-check": 624.4444444444445,
+   "files-only": 368.8888888888889,
+   "detectors": 433.3333333333333,
+   "newest": 453.3333333333333,
+   "jump": 466.6666666666667,
+   "best-loss": 277.77777777777777,
+   "perfect": 262.22222222222223
+  },
+  "noisy_gradients": {
+   "check": 220.0,
+   "simple-check": 293.3333333333333,
+   "files-only": 220.0,
+   "detectors": 457.77777777777777,
+   "newest": 1628.888888888889,
+   "jump": 1457.7777777777778,
+   "best-loss": 1384.4444444444443,
+   "perfect": 220.0
+  },
+  "one_bit_gradients": {
+   "check": 155.55555555555554,
+   "simple-check": 200.0,
+   "files-only": 155.55555555555554,
+   "detectors": 155.55555555555554,
+   "newest": 400.0,
+   "jump": 486.6666666666667,
+   "best-loss": 411.1111111111111,
+   "perfect": 155.55555555555554
+  },
+  "restarted_counter": {
+   "check": 368.8888888888889,
+   "simple-check": 462.22222222222223,
+   "files-only": 380.0,
+   "detectors": 342.22222222222223,
+   "newest": 342.22222222222223,
+   "jump": 342.22222222222223,
+   "best-loss": 353.3333333333333,
+   "perfect": 317.77777777777777
+  },
+  "row_numbers": {
+   "check": 104.44444444444444,
+   "simple-check": 382.22222222222223,
+   "files-only": 104.44444444444444,
+   "detectors": 251.11111111111111,
+   "newest": 282.22222222222223,
+   "jump": 315.55555555555554,
+   "best-loss": 282.22222222222223,
+   "perfect": 104.44444444444444
+  },
+  "running_total": {
+   "check": 260.0,
+   "simple-check": 451.1111111111111,
+   "files-only": 260.0,
+   "detectors": 311.1111111111111,
+   "newest": 291.1111111111111,
+   "jump": 337.77777777777777,
+   "best-loss": 291.1111111111111,
+   "perfect": 195.55555555555554
+  },
+  "shrunk_weights": {
+   "check": 255.55555555555554,
+   "simple-check": 313.3333333333333,
+   "files-only": 255.55555555555554,
+   "detectors": 777.7777777777778,
+   "newest": 1535.5555555555557,
+   "jump": 495.55555555555554,
+   "best-loss": 255.55555555555554,
+   "perfect": 255.55555555555554
+  },
+  "shuffled_units": {
+   "check": 388.8888888888889,
+   "simple-check": 495.55555555555554,
+   "files-only": 371.1111111111111,
+   "detectors": 362.22222222222223,
+   "newest": 662.2222222222222,
+   "jump": 362.22222222222223,
+   "best-loss": 357.77777777777777,
+   "perfect": 291.1111111111111
+  }
+ },
+ "rules": {
+  "check": {
+   "F1": {
+    "newest_named": 99,
+    "by_family": {
+     "connected": [
+      33,
+      34
+     ],
+     "convolution": [
+      33,
+      33
+     ],
+     "transformer": [
+      33,
+      33
+     ]
+    },
+    "holds": true
+   },
+   "F2": {
+    "best_opponent": "best-loss",
+    "room": 155.0,
+    "share_closed": 0.6639784946236559,
+    "answer": "fails",
+    "against": {
+     "detectors": {
+      "saved": {
+       "cloned_units": 466.6666666666667,
+       "garbage_momentum": 0.0,
+       "huge_decay": 137.77777777777777,
+       "huge_weights": 466.6666666666667,
+       "label_leak": 122.22222222222223,
+       "lost_friction": 44.44444444444444,
+       "lost_signs": 404.44444444444446,
+       "missing_code": 24.444444444444443,
+       "missing_logarithm": 84.44444444444444,
+       "noisy_gradients": 237.77777777777777,
+       "one_bit_gradients": 0.0,
+       "restarted_counter": -26.666666666666668,
+       "row_numbers": 146.66666666666666,
+       "running_total": 51.111111111111114,
+       "shrunk_weights": 522.2222222222222,
+       "shuffled_units": -26.666666666666668
+      },
+      "average_saved": 165.97222222222223,
+      "p": 0.001220703125,
+      "p_holm": 0.0025634765625,
+      "holds": true
+     },
+     "newest": {
+      "saved": {
+       "cloned_units": 1691.111111111111,
+       "garbage_momentum": 260.0,
+       "huge_decay": 371.1111111111111,
+       "huge_weights": 1093.3333333333333,
+       "label_leak": 0.0,
+       "lost_friction": 711.1111111111111,
+       "lost_signs": 591.1111111111111,
+       "missing_code": -195.55555555555554,
+       "missing_logarithm": 104.44444444444444,
+       "noisy_gradients": 1408.888888888889,
+       "one_bit_gradients": 244.44444444444446,
+       "restarted_counter": -26.666666666666668,
+       "row_numbers": 177.77777777777777,
+       "running_total": 31.11111111111111,
+       "shrunk_weights": 1280.0,
+       "shuffled_units": 273.3333333333333
+      },
+      "average_saved": 500.97222222222223,
+      "p": 0.0008544921875,
+      "p_holm": 0.0025634765625,
+      "holds": true
+     },
+     "jump": {
+      "saved": {
+       "cloned_units": 566.6666666666666,
+       "garbage_momentum": 71.11111111111111,
+       "huge_decay": 466.6666666666667,
+       "huge_weights": 2.2222222222222223,
+       "label_leak": 111.11111111111111,
+       "lost_friction": 615.5555555555555,
+       "lost_signs": 0.0,
+       "missing_code": 106.66666666666667,
+       "missing_logarithm": 117.77777777777777,
+       "noisy_gradients": 1237.7777777777778,
+       "one_bit_gradients": 331.1111111111111,
+       "restarted_counter": -26.666666666666668,
+       "row_numbers": 211.11111111111111,
+       "running_total": 77.77777777777777,
+       "shrunk_weights": 240.0,
+       "shuffled_units": -26.666666666666668
+      },
+      "average_saved": 256.3888888888889,
+      "p": 0.0006103515625,
+      "p_holm": 0.00244140625,
+      "holds": true
+     },
+     "best-loss": {
+      "saved": {
+       "cloned_units": 0.0,
+       "garbage_momentum": 44.44444444444444,
+       "huge_decay": -62.22222222222222,
+       "huge_weights": 222.22222222222223,
+       "label_leak": 11.11111111111111,
+       "lost_friction": 0.0,
+       "lost_signs": 71.11111111111111,
+       "missing_code": -151.11111111111111,
+       "missing_logarithm": -71.11111111111111,
+       "noisy_gradients": 1164.4444444444443,
+       "one_bit_gradients": 255.55555555555554,
+       "restarted_counter": -15.555555555555555,
+       "row_numbers": 177.77777777777777,
+       "running_total": 31.11111111111111,
+       "shrunk_weights": 0.0,
+       "shuffled_units": -31.11111111111111
+      },
+      "average_saved": 102.91666666666667,
+      "p": 0.23681640625,
+      "p_holm": 0.23681640625,
+      "holds": false
+     }
+    }
+   },
+   "F3": {
+    "unsafe_share": 0.020833333333333332,
+    "by_family": {
+     "connected": 0.041666666666666664,
+     "convolution": 0.020833333333333332,
+     "transformer": 0.0
+    },
+    "by_kind": {
+     "cloned_units": 0.0,
+     "garbage_momentum": 0.0,
+     "huge_decay": 0.1111111111111111,
+     "huge_weights": 0.0,
+     "label_leak": 0.0,
+     "lost_friction": 0.0,
+     "lost_signs": 0.1111111111111111,
+     "missing_code": 0.0,
+     "missing_logarithm": 0.0,
+     "noisy_gradients": 0.0,
+     "one_bit_gradients": 0.0,
+     "restarted_counter": 0.0,
+     "row_numbers": 0.0,
+     "running_total": 0.0,
+     "shrunk_weights": 0.0,
+     "shuffled_units": 0.1111111111111111
+    },
+    "holds": true
+   }
+  },
+  "simple-check": {
+   "F1": {
+    "newest_named": 95,
+    "by_family": {
+     "connected": [
+      32,
+      34
+     ],
+     "convolution": [
+      30,
+      33
+     ],
+     "transformer": [
+      33,
+      33
+     ]
+    },
+    "holds": true
+   },
+   "F2": {
+    "best_opponent": "best-loss",
+    "room": 155.0,
+    "share_closed": -0.34946236559139787,
+    "answer": "fails",
+    "against": {
+     "detectors": {
+      "saved": {
+       "cloned_units": 460.0,
+       "garbage_momentum": -191.11111111111111,
+       "huge_decay": 46.666666666666664,
+       "huge_weights": 364.44444444444446,
+       "label_leak": -215.55555555555554,
+       "lost_friction": -417.77777777777777,
+       "lost_signs": 448.8888888888889,
+       "missing_code": -222.22222222222223,
+       "missing_logarithm": -191.11111111111111,
+       "noisy_gradients": 164.44444444444446,
+       "one_bit_gradients": -44.44444444444444,
+       "restarted_counter": -120.0,
+       "row_numbers": -131.11111111111111,
+       "running_total": -140.0,
+       "shrunk_weights": 464.44444444444446,
+       "shuffled_units": -133.33333333333334
+      },
+      "average_saved": 8.88888888888889,
+      "p": 0.929412841796875,
+      "p_holm": 1.0,
+      "holds": false
+     },
+     "newest": {
+      "saved": {
+       "cloned_units": 1684.4444444444443,
+       "garbage_momentum": 68.88888888888889,
+       "huge_decay": 280.0,
+       "huge_weights": 991.1111111111111,
+       "label_leak": -337.77777777777777,
+       "lost_friction": 248.88888888888889,
+       "lost_signs": 635.5555555555555,
+       "missing_code": -442.22222222222223,
+       "missing_logarithm": -171.11111111111111,
+       "noisy_gradients": 1335.5555555555557,
+       "one_bit_gradients": 200.0,
+       "restarted_counter": -120.0,
+       "row_numbers": -100.0,
+       "running_total": -160.0,
+       "shrunk_weights": 1222.2222222222222,
+       "shuffled_units": 166.66666666666666
+      },
+      "average_saved": 343.8888888888889,
+      "p": 0.104583740234375,
+      "p_holm": 0.4183349609375,
+      "holds": false
+     },
+     "jump": {
+      "saved": {
+       "cloned_units": 560.0,
+       "garbage_momentum": -120.0,
+       "huge_decay": 375.55555555555554,
+       "huge_weights": -100.0,
+       "label_leak": -226.66666666666666,
+       "lost_friction": 153.33333333333334,
+       "lost_signs": 44.44444444444444,
+       "missing_code": -140.0,
+       "missing_logarithm": -157.77777777777777,
+       "noisy_gradients": 1164.4444444444443,
+       "one_bit_gradients": 286.6666666666667,
+       "restarted_counter": -120.0,
+       "row_numbers": -66.66666666666667,
+       "running_total": -113.33333333333333,
+       "shrunk_weights": 182.22222222222223,
+       "shuffled_units": -133.33333333333334
+      },
+      "average_saved": 99.30555555555556,
+      "p": 0.587615966796875,
+      "p_holm": 1.0,
+      "holds": false
+     },
+     "best-loss": {
+      "saved": {
+       "cloned_units": -6.666666666666667,
+       "garbage_momentum": -146.66666666666666,
+       "huge_decay": -153.33333333333334,
+       "huge_weights": 120.0,
+       "label_leak": -326.6666666666667,
+       "lost_friction": -462.22222222222223,
+       "lost_signs": 115.55555555555556,
+       "missing_code": -397.77777777777777,
+       "missing_logarithm": -346.6666666666667,
+       "noisy_gradients": 1091.111111111111,
+       "one_bit_gradients": 211.11111111111111,
+       "restarted_counter": -108.88888888888889,
+       "row_numbers": -100.0,
+       "running_total": -160.0,
+       "shrunk_weights": -57.77777777777778,
+       "shuffled_units": -137.77777777777777
+      },
+      "average_saved": -54.166666666666664,
+      "p": 0.129730224609375,
+      "p_holm": 0.4183349609375,
+      "holds": false
+     }
+    }
+   },
+   "F3": {
+    "unsafe_share": 0.006944444444444444,
+    "by_family": {
+     "connected": 0.020833333333333332,
+     "convolution": 0.0,
+     "transformer": 0.0
+    },
+    "by_kind": {
+     "cloned_units": 0.0,
+     "garbage_momentum": 0.0,
+     "huge_decay": 0.1111111111111111,
+     "huge_weights": 0.0,
+     "label_leak": 0.0,
+     "lost_friction": 0.0,
+     "lost_signs": 0.0,
+     "missing_code": 0.0,
+     "missing_logarithm": 0.0,
+     "noisy_gradients": 0.0,
+     "one_bit_gradients": 0.0,
+     "restarted_counter": 0.0,
+     "row_numbers": 0.0,
+     "running_total": 0.0,
+     "shrunk_weights": 0.0,
+     "shuffled_units": 0.0
+    },
+    "holds": true
+   }
+  },
+  "files-only": {
+   "F1": {
+    "newest_named": 99,
+    "by_family": {
+     "connected": [
+      33,
+      34
+     ],
+     "convolution": [
+      33,
+      33
+     ],
+     "transformer": [
+      33,
+      33
+     ]
+    },
+    "holds": true
+   },
+   "F2": {
+    "best_opponent": "best-loss",
+    "room": 155.0,
+    "share_closed": 0.5241935483870968,
+    "answer": "fails",
+    "against": {
+     "detectors": {
+      "saved": {
+       "cloned_units": 466.6666666666667,
+       "garbage_momentum": -11.11111111111111,
+       "huge_decay": 200.0,
+       "huge_weights": 466.6666666666667,
+       "label_leak": -13.333333333333334,
+       "lost_friction": -146.66666666666666,
+       "lost_signs": 346.6666666666667,
+       "missing_code": 24.444444444444443,
+       "missing_logarithm": 64.44444444444444,
+       "noisy_gradients": 237.77777777777777,
+       "one_bit_gradients": 0.0,
+       "restarted_counter": -37.77777777777778,
+       "row_numbers": 146.66666666666666,
+       "running_total": 51.111111111111114,
+       "shrunk_weights": 522.2222222222222,
+       "shuffled_units": -8.88888888888889
+      },
+      "average_saved": 144.30555555555554,
+      "p": 0.01885986328125,
+      "p_holm": 0.0377197265625,
+      "holds": true
+     },
+     "newest": {
+      "saved": {
+       "cloned_units": 1691.111111111111,
+       "garbage_momentum": 248.88888888888889,
+       "huge_decay": 433.3333333333333,
+       "huge_weights": 1093.3333333333333,
+       "label_leak": -135.55555555555554,
+       "lost_friction": 520.0,
+       "lost_signs": 533.3333333333334,
+       "missing_code": -195.55555555555554,
+       "missing_logarithm": 84.44444444444444,
+       "noisy_gradients": 1408.888888888889,
+       "one_bit_gradients": 244.44444444444446,
+       "restarted_counter": -37.77777777777778,
+       "row_numbers": 177.77777777777777,
+       "running_total": 31.11111111111111,
+       "shrunk_weights": 1280.0,
+       "shuffled_units": 291.1111111111111
+      },
+      "average_saved": 479.30555555555554,
+      "p": 0.00213623046875,
+      "p_holm": 0.008544921875,
+      "holds": true
+     },
+     "jump": {
+      "saved": {
+       "cloned_units": 566.6666666666666,
+       "garbage_momentum": 60.0,
+       "huge_decay": 528.8888888888889,
+       "huge_weights": 2.2222222222222223,
+       "label_leak": -24.444444444444443,
+       "lost_friction": 424.44444444444446,
+       "lost_signs": -57.77777777777778,
+       "missing_code": 106.66666666666667,
+       "missing_logarithm": 97.77777777777777,
+       "noisy_gradients": 1237.7777777777778,
+       "one_bit_gradients": 331.1111111111111,
+       "restarted_counter": -37.77777777777778,
+       "row_numbers": 211.11111111111111,
+       "running_total": 77.77777777777777,
+       "shrunk_weights": 240.0,
+       "shuffled_units": -8.88888888888889
+      },
+      "average_saved": 234.72222222222223,
+      "p": 0.00335693359375,
+      "p_holm": 0.01007080078125,
+      "holds": true
+     },
+     "best-loss": {
+      "saved": {
+       "cloned_units": 0.0,
+       "garbage_momentum": 33.333333333333336,
+       "huge_decay": 0.0,
+       "huge_weights": 222.22222222222223,
+       "label_leak": -124.44444444444444,
+       "lost_friction": -191.11111111111111,
+       "lost_signs": 13.333333333333334,
+       "missing_code": -151.11111111111111,
+       "missing_logarithm": -91.11111111111111,
+       "noisy_gradients": 1164.4444444444443,
+       "one_bit_gradients": 255.55555555555554,
+       "restarted_counter": -26.666666666666668,
+       "row_numbers": 177.77777777777777,
+       "running_total": 31.11111111111111,
+       "shrunk_weights": 0.0,
+       "shuffled_units": -13.333333333333334
+      },
+      "average_saved": 81.25,
+      "p": 0.50830078125,
+      "p_holm": 0.50830078125,
+      "holds": false
+     }
+    }
+   },
+   "F3": {
+    "unsafe_share": 0.013888888888888888,
+    "by_family": {
+     "connected": 0.020833333333333332,
+     "convolution": 0.020833333333333332,
+     "transformer": 0.0
+    },
+    "by_kind": {
+     "cloned_units": 0.0,
+     "garbage_momentum": 0.0,
+     "huge_decay": 0.1111111111111111,
+     "huge_weights": 0.0,
+     "label_leak": 0.0,
+     "lost_friction": 0.0,
+     "lost_signs": 0.1111111111111111,
+     "missing_code": 0.0,
+     "missing_logarithm": 0.0,
+     "noisy_gradients": 0.0,
+     "one_bit_gradients": 0.0,
+     "restarted_counter": 0.0,
+     "row_numbers": 0.0,
+     "running_total": 0.0,
+     "shrunk_weights": 0.0,
+     "shuffled_units": 0.0
+    },
+    "holds": true
+   }
+  }
+ },
+ "F4": {
+  "saved": {
+   "cloned_units": 6.666666666666667,
+   "garbage_momentum": 191.11111111111111,
+   "huge_decay": 91.11111111111111,
+   "huge_weights": 102.22222222222223,
+   "label_leak": 337.77777777777777,
+   "lost_friction": 462.22222222222223,
+   "lost_signs": -44.44444444444444,
+   "missing_code": 246.66666666666666,
+   "missing_logarithm": 275.55555555555554,
+   "noisy_gradients": 73.33333333333333,
+   "one_bit_gradients": 44.44444444444444,
+   "restarted_counter": 93.33333333333333,
+   "row_numbers": 277.77777777777777,
+   "running_total": 191.11111111111111,
+   "shrunk_weights": 57.77777777777778,
+   "shuffled_units": 106.66666666666667
+  },
+  "average_saved": 157.08333333333334,
+  "p": 0.0001220703125,
+  "p_holm": 0.0001220703125,
+  "holds": true
+ },
+ "beside": {
+  "families": {
+   "connected": {
+    "check": 307.9166666666667,
+    "simple-check": 415.0,
+    "files-only": 324.1666666666667,
+    "detectors": 416.6666666666667,
+    "newest": 734.5833333333334,
+    "jump": 406.25,
+    "best-loss": 358.75,
+    "perfect": 230.83333333333334
+   },
+   "convolution": {
+    "check": 242.08333333333334,
+    "simple-check": 460.4166666666667,
+    "files-only": 290.8333333333333,
+    "detectors": 513.75,
+    "newest": 764.1666666666666,
+    "jump": 619.5833333333334,
+    "best-loss": 376.6666666666667,
+    "perfect": 179.58333333333334
+   },
+   "transformer": {
+    "check": 218.33333333333334,
+    "simple-check": 364.1666666666667,
+    "files-only": 218.33333333333334,
+    "detectors": 335.8333333333333,
+    "newest": 772.5,
+    "jump": 511.6666666666667,
+    "best-loss": 341.6666666666667,
+    "perfect": 201.66666666666666
+   }
+  },
+  "strengths": {
+   "middle": {
+    "check": 225.83333333333334,
+    "simple-check": 416.25,
+    "files-only": 291.25,
+    "detectors": 394.5833333333333,
+    "newest": 674.1666666666666,
+    "jump": 448.3333333333333,
+    "best-loss": 366.25,
+    "perfect": 190.0
+   },
+   "strong": {
+    "check": 341.6666666666667,
+    "simple-check": 435.4166666666667,
+    "files-only": 343.3333333333333,
+    "detectors": 609.5833333333334,
+    "newest": 1270.4166666666667,
+    "jump": 712.5,
+    "best-loss": 493.3333333333333,
+    "perfect": 298.75
+   },
+   "weak": {
+    "check": 200.83333333333334,
+    "simple-check": 387.9166666666667,
+    "files-only": 198.75,
+    "detectors": 262.0833333333333,
+    "newest": 326.6666666666667,
+    "jump": 376.6666666666667,
+    "best-loss": 217.5,
+    "perfect": 123.33333333333333
+   }
+  },
+  "plans": {
+   "constant": {
+    "check": 218.66666666666666,
+    "simple-check": 400.53333333333336,
+    "files-only": 235.2,
+    "detectors": 415.2,
+    "newest": 675.7333333333333,
+    "jump": 527.7333333333333,
+    "best-loss": 328.53333333333336,
+    "perfect": 168.53333333333333
+   },
+   "drop": {
+    "check": 287.4418604651163,
+    "simple-check": 453.48837209302326,
+    "files-only": 331.16279069767444,
+    "detectors": 355.3488372093023,
+    "newest": 724.1860465116279,
+    "jump": 505.5813953488372,
+    "best-loss": 333.0232558139535,
+    "perfect": 220.0
+   },
+   "warm-up": {
+    "check": 312.3076923076923,
+    "simple-check": 383.0769230769231,
+    "files-only": 312.3076923076923,
+    "detectors": 552.3076923076923,
+    "newest": 1046.1538461538462,
+    "jump": 480.0,
+    "best-loss": 490.0,
+    "perfect": 280.0
+   }
+  },
+  "break_named_exactly": [
+   114,
+   144
+  ],
+  "unsafe": {
+   "check": 3,
+   "simple-check": 1,
+   "files-only": 2,
+   "detectors": 17,
+   "newest": 47,
+   "jump": 19,
+   "best-loss": 12
+  },
+  "estimates": [
+   [
+    "cloned_units-connected-0",
+    2477,
+    1200
+   ],
+   [
+    "cloned_units-connected-1",
+    2500,
+    2540
+   ],
+   [
+    "cloned_units-connected-2",
+    2500,
+    2620
+   ],
+   [
+    "cloned_units-convolution-3",
+    2500,
+    2300
+   ],
+   [
+    "cloned_units-convolution-4",
+    2124,
+    2400
+   ],
+   [
+    "cloned_units-convolution-5",
+    2500,
+    2640
+   ],
+   [
+    "cloned_units-transformer-6",
+    218,
+    240
+   ],
+   [
+    "cloned_units-transformer-7",
+    2500,
+    2480
+   ],
+   [
+    "cloned_units-transformer-8",
+    2500,
+    1940
+   ],
+   [
+    "garbage_momentum-connected-0",
+    62,
+    -20
+   ],
+   [
+    "garbage_momentum-connected-1",
+    0,
+    140
+   ],
+   [
+    "garbage_momentum-connected-2",
+    2500,
+    2440
+   ],
+   [
+    "garbage_momentum-transformer-6",
+    73,
+    -20
+   ],
+   [
+    "garbage_momentum-transformer-7",
+    0,
+    180
+   ],
+   [
+    "garbage_momentum-transformer-8",
+    120,
+    0
+   ],
+   [
+    "huge_decay-connected-1",
+    2500,
+    2300
+   ],
+   [
+    "huge_decay-transformer-6",
+    226,
+    140
+   ],
+   [
+    "huge_decay-transformer-7",
+    102,
+    140
+   ],
+   [
+    "huge_decay-transformer-8",
+    2500,
+    2500
+   ],
+   [
+    "huge_weights-connected-0",
+    5,
+    20
+   ],
+   [
+    "huge_weights-connected-1",
+    19,
+    0
+   ],
+   [
+    "huge_weights-connected-2",
+    712,
+    420
+   ],
+   [
+    "huge_weights-convolution-3",
+    2500,
+    2580
+   ],
+   [
+    "huge_weights-convolution-4",
+    2500,
+    2640
+   ],
+   [
+    "huge_weights-convolution-5",
+    2500,
+    2500
+   ],
+   [
+    "huge_weights-transformer-6",
+    0,
+    160
+   ],
+   [
+    "huge_weights-transformer-7",
+    2500,
+    2500
+   ],
+   [
+    "huge_weights-transformer-8",
+    2500,
+    2500
+   ],
+   [
+    "label_leak-connected-1",
+    47,
+    140
+   ],
+   [
+    "label_leak-connected-2",
+    27,
+    220
+   ],
+   [
+    "label_leak-convolution-3",
+    133,
+    -20
+   ],
+   [
+    "label_leak-convolution-4",
+    172,
+    -260
+   ],
+   [
+    "label_leak-convolution-5",
+    0,
+    0
+   ],
+   [
+    "label_leak-transformer-8",
+    404,
+    80
+   ],
+   [
+    "lost_friction-connected-1",
+    199,
+    -800
+   ],
+   [
+    "lost_friction-connected-2",
+    2500,
+    2500
+   ],
+   [
+    "lost_friction-convolution-3",
+    0,
+    -440
+   ],
+   [
+    "lost_friction-convolution-4",
+    673,
+    -920
+   ],
+   [
+    "lost_friction-convolution-5",
+    2500,
+    2620
+   ],
+   [
+    "lost_friction-transformer-7",
+    428,
+    300
+   ],
+   [
+    "lost_friction-transformer-8",
+    2500,
+    2580
+   ],
+   [
+    "lost_signs-connected-0",
+    543,
+    440
+   ],
+   [
+    "lost_signs-connected-1",
+    34,
+    40
+   ],
+   [
+    "lost_signs-connected-2",
+    2500,
+    2480
+   ],
+   [
+    "lost_signs-convolution-3",
+    2,
+    40
+   ],
+   [
+    "lost_signs-convolution-4",
+    302,
+    2140
+   ],
+   [
+    "lost_signs-convolution-5",
+    2390,
+    2520
+   ],
+   [
+    "lost_signs-transformer-6",
+    78,
+    40
+   ],
+   [
+    "lost_signs-transformer-7",
+    2079,
+    680
+   ],
+   [
+    "lost_signs-transformer-8",
+    2500,
+    2340
+   ],
+   [
+    "missing_code-connected-0",
+    1054,
+    0
+   ],
+   [
+    "missing_code-connected-1",
+    155,
+    480
+   ],
+   [
+    "missing_code-connected-2",
+    303,
+    20
+   ],
+   [
+    "missing_code-convolution-3",
+    118,
+    20
+   ],
+   [
+    "missing_code-convolution-4",
+    0,
+    20
+   ],
+   [
+    "missing_code-convolution-5",
+    499,
+    60
+   ],
+   [
+    "missing_code-transformer-8",
+    1368,
+    120
+   ],
+   [
+    "missing_logarithm-connected-0",
+    1244,
+    20
+   ],
+   [
+    "missing_logarithm-connected-1",
+    38,
+    200
+   ],
+   [
+    "missing_logarithm-connected-2",
+    66,
+    20
+   ],
+   [
+    "missing_logarithm-convolution-3",
+    354,
+    60
+   ],
+   [
+    "missing_logarithm-convolution-4",
+    43,
+    60
+   ],
+   [
+    "missing_logarithm-convolution-5",
+    2500,
+    2460
+   ],
+   [
+    "missing_logarithm-transformer-6",
+    107,
+    60
+   ],
+   [
+    "missing_logarithm-transformer-7",
+    800,
+    760
+   ],
+   [
+    "missing_logarithm-transformer-8",
+    353,
+    20
+   ],
+   [
+    "noisy_gradients-connected-1",
+    1997,
+    2500
+   ],
+   [
+    "noisy_gradients-convolution-3",
+    1411,
+    1720
+   ],
+   [
+    "noisy_gradients-convolution-4",
+    1664,
+    2460
+   ],
+   [
+    "noisy_gradients-convolution-5",
+    2500,
+    2440
+   ],
+   [
+    "noisy_gradients-transformer-6",
+    1771,
+    2460
+   ],
+   [
+    "noisy_gradients-transformer-7",
+    0,
+    140
+   ],
+   [
+    "noisy_gradients-transformer-8",
+    2500,
+    2500
+   ],
+   [
+    "one_bit_gradients-transformer-8",
+    1609,
+    2500
+   ],
+   [
+    "restarted_counter-connected-0",
+    1900,
+    340
+   ],
+   [
+    "restarted_counter-connected-1",
+    425,
+    320
+   ],
+   [
+    "restarted_counter-connected-2",
+    314,
+    400
+   ],
+   [
+    "restarted_counter-convolution-3",
+    182,
+    280
+   ],
+   [
+    "restarted_counter-convolution-4",
+    298,
+    260
+   ],
+   [
+    "restarted_counter-convolution-5",
+    366,
+    340
+   ],
+   [
+    "restarted_counter-transformer-6",
+    682,
+    380
+   ],
+   [
+    "restarted_counter-transformer-7",
+    555,
+    280
+   ],
+   [
+    "restarted_counter-transformer-8",
+    484,
+    420
+   ],
+   [
+    "row_numbers-connected-0",
+    0,
+    200
+   ],
+   [
+    "row_numbers-connected-1",
+    366,
+    100
+   ],
+   [
+    "row_numbers-connected-2",
+    2028,
+    2200
+   ],
+   [
+    "row_numbers-convolution-4",
+    203,
+    0
+   ],
+   [
+    "row_numbers-convolution-5",
+    0,
+    -20
+   ],
+   [
+    "row_numbers-transformer-8",
+    135,
+    20
+   ],
+   [
+    "running_total-connected-0",
+    1254,
+    120
+   ],
+   [
+    "running_total-connected-1",
+    103,
+    200
+   ],
+   [
+    "running_total-connected-2",
+    2200,
+    1560
+   ],
+   [
+    "running_total-convolution-3",
+    79,
+    40
+   ],
+   [
+    "running_total-convolution-4",
+    0,
+    40
+   ],
+   [
+    "running_total-convolution-5",
+    70,
+    60
+   ],
+   [
+    "running_total-transformer-8",
+    91,
+    140
+   ],
+   [
+    "shrunk_weights-connected-0",
+    2471,
+    820
+   ],
+   [
+    "shrunk_weights-connected-1",
+    2500,
+    2460
+   ],
+   [
+    "shrunk_weights-connected-2",
+    2089,
+    2520
+   ],
+   [
+    "shrunk_weights-convolution-3",
+    3,
+    300
+   ],
+   [
+    "shrunk_weights-convolution-4",
+    2295,
+    420
+   ],
+   [
+    "shrunk_weights-convolution-5",
+    2450,
+    2460
+   ],
+   [
+    "shrunk_weights-transformer-6",
+    68,
+    80
+   ],
+   [
+    "shrunk_weights-transformer-7",
+    2500,
+    2160
+   ],
+   [
+    "shrunk_weights-transformer-8",
+    2500,
+    2480
+   ],
+   [
+    "shuffled_units-connected-0",
+    1217,
+    240
+   ],
+   [
+    "shuffled_units-connected-1",
+    213,
+    480
+   ],
+   [
+    "shuffled_units-connected-2",
+    1953,
+    1160
+   ],
+   [
+    "shuffled_units-convolution-3",
+    0,
+    20
+   ],
+   [
+    "shuffled_units-convolution-4",
+    353,
+    240
+   ],
+   [
+    "shuffled_units-convolution-5",
+    921,
+    460
+   ],
+   [
+    "shuffled_units-transformer-6",
+    158,
+    0
+   ],
+   [
+    "shuffled_units-transformer-7",
+    515,
+    660
+   ],
+   [
+    "shuffled_units-transformer-8",
+    1231,
+    2340
+   ]
+  ],
+  "worlds_drawn": 814
+ },
+ "wrong": [],
+ "own_checks": {
+  "counts": {
+   "cases": 244,
+   "healthy": {
+    "connected": 34,
+    "convolution": 33,
+    "transformer": 33
+   },
+   "faulty": {
+    "cloned_units": {
+     "connected": [
+      1,
+      1,
+      1
+     ],
+     "convolution": [
+      1,
+      1,
+      1
+     ],
+     "transformer": [
+      1,
+      1,
+      1
+     ]
+    },
+    "garbage_momentum": {
+     "connected": [
+      1,
+      1,
+      1
+     ],
+     "convolution": [
+      1,
+      1,
+      1
+     ],
+     "transformer": [
+      1,
+      1,
+      1
+     ]
+    },
+    "huge_decay": {
+     "connected": [
+      1,
+      1,
+      1
+     ],
+     "convolution": [
+      1,
+      1,
+      1
+     ],
+     "transformer": [
+      1,
+      1,
+      1
+     ]
+    },
+    "huge_weights": {
+     "connected": [
+      1,
+      1,
+      1
+     ],
+     "convolution": [
+      1,
+      1,
+      1
+     ],
+     "transformer": [
+      1,
+      1,
+      1
+     ]
+    },
+    "label_leak": {
+     "connected": [
+      1,
+      1,
+      1
+     ],
+     "convolution": [
+      1,
+      1,
+      1
+     ],
+     "transformer": [
+      1,
+      1,
+      1
+     ]
+    },
+    "lost_friction": {
+     "connected": [
+      1,
+      1,
+      1
+     ],
+     "convolution": [
+      1,
+      1,
+      1
+     ],
+     "transformer": [
+      1,
+      1,
+      1
+     ]
+    },
+    "lost_signs": {
+     "connected": [
+      1,
+      1,
+      1
+     ],
+     "convolution": [
+      1,
+      1,
+      1
+     ],
+     "transformer": [
+      1,
+      1,
+      1
+     ]
+    },
+    "missing_code": {
+     "connected": [
+      1,
+      1,
+      1
+     ],
+     "convolution": [
+      1,
+      1,
+      1
+     ],
+     "transformer": [
+      1,
+      1,
+      1
+     ]
+    },
+    "missing_logarithm": {
+     "connected": [
+      1,
+      1,
+      1
+     ],
+     "convolution": [
+      1,
+      1,
+      1
+     ],
+     "transformer": [
+      1,
+      1,
+      1
+     ]
+    },
+    "noisy_gradients": {
+     "connected": [
+      1,
+      1,
+      1
+     ],
+     "convolution": [
+      1,
+      1,
+      1
+     ],
+     "transformer": [
+      1,
+      1,
+      1
+     ]
+    },
+    "one_bit_gradients": {
+     "connected": [
+      1,
+      1,
+      1
+     ],
+     "convolution": [
+      1,
+      1,
+      1
+     ],
+     "transformer": [
+      1,
+      1,
+      1
+     ]
+    },
+    "restarted_counter": {
+     "connected": [
+      1,
+      1,
+      1
+     ],
+     "convolution": [
+      1,
+      1,
+      1
+     ],
+     "transformer": [
+      1,
+      1,
+      1
+     ]
+    },
+    "row_numbers": {
+     "connected": [
+      1,
+      1,
+      1
+     ],
+     "convolution": [
+      1,
+      1,
+      1
+     ],
+     "transformer": [
+      1,
+      1,
+      1
+     ]
+    },
+    "running_total": {
+     "connected": [
+      1,
+      1,
+      1
+     ],
+     "convolution": [
+      1,
+      1,
+      1
+     ],
+     "transformer": [
+      1,
+      1,
+      1
+     ]
+    },
+    "shrunk_weights": {
+     "connected": [
+      1,
+      1,
+      1
+     ],
+     "convolution": [
+      1,
+      1,
+      1
+     ],
+     "transformer": [
+      1,
+      1,
+      1
+     ]
+    },
+    "shuffled_units": {
+     "connected": [
+      1,
+      1,
+      1
+     ],
+     "convolution": [
+      1,
+      1,
+      1
+     ],
+     "transformer": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "broken": [],
+  "departures_from_the_hidden_run": [
+   "16 kinds, registered 12 (at least 8)",
+   "cloned_units, connected: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "cloned_units, convolution: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "cloned_units, transformer: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "garbage_momentum, connected: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "garbage_momentum, convolution: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "garbage_momentum, transformer: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "huge_decay, connected: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "huge_decay, convolution: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "huge_decay, transformer: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "huge_weights, connected: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "huge_weights, convolution: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "huge_weights, transformer: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "label_leak, connected: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "label_leak, convolution: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "label_leak, transformer: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "lost_friction, connected: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "lost_friction, convolution: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "lost_friction, transformer: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "lost_signs, connected: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "lost_signs, convolution: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "lost_signs, transformer: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "missing_code, connected: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "missing_code, convolution: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "missing_code, transformer: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "missing_logarithm, connected: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "missing_logarithm, convolution: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "missing_logarithm, transformer: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "noisy_gradients, connected: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "noisy_gradients, convolution: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "noisy_gradients, transformer: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "one_bit_gradients, connected: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "one_bit_gradients, convolution: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "one_bit_gradients, transformer: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "restarted_counter, connected: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "restarted_counter, convolution: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "restarted_counter, transformer: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "row_numbers, connected: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "row_numbers, convolution: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "row_numbers, transformer: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "running_total, connected: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "running_total, convolution: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "running_total, transformer: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "shrunk_weights, connected: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "shrunk_weights, convolution: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "shrunk_weights, transformer: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "shuffled_units, connected: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "shuffled_units, convolution: [1, 1, 1] cases (weak, middle, strong), registered 2 of each",
+   "shuffled_units, transformer: [1, 1, 1] cases (weak, middle, strong), registered 2 of each"
+  ],
+  "lost": {
+   "cloned_units-connected-0": {
+    "needed": 2500,
+    "lost": {
+     "1400": 80,
+     "1500": 1180
+    }
+   },
+   "cloned_units-connected-1": {
+    "needed": 2500,
+    "lost": {
+     "1400": 60,
+     "1500": null
+    }
+   },
+   "cloned_units-connected-2": {
+    "needed": 2380,
+    "lost": {
+     "1000": 500,
+     "1100": null,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "cloned_units-convolution-3": {
+    "needed": 2420,
+    "lost": {
+     "1200": 580,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "cloned_units-convolution-4": {
+    "needed": 2500,
+    "lost": {
+     "1100": 500,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "cloned_units-convolution-5": {
+    "needed": 2400,
+    "lost": {
+     "700": 760,
+     "800": null,
+     "900": null,
+     "1000": null,
+     "1100": null,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "cloned_units-transformer-6": {
+    "needed": 2500,
+    "lost": {
+     "1200": 320,
+     "1300": 440,
+     "1400": 340,
+     "1500": 260
+    }
+   },
+   "cloned_units-transformer-7": {
+    "needed": 2500,
+    "lost": {
+     "1000": 520,
+     "1100": null,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "cloned_units-transformer-8": {
+    "needed": 2320,
+    "lost": {
+     "1300": 360,
+     "1400": 2180,
+     "1500": 2100
+    }
+   },
+   "garbage_momentum-connected-0": {
+    "needed": 2500,
+    "lost": {
+     "1300": 240,
+     "1400": 120,
+     "1500": 20
+    }
+   },
+   "garbage_momentum-connected-1": {
+    "needed": 2500,
+    "lost": {
+     "1100": 220,
+     "1200": 160,
+     "1300": 80,
+     "1400": 60,
+     "1500": -40
+    }
+   },
+   "garbage_momentum-connected-2": {
+    "needed": 2500,
+    "lost": {
+     "1400": 160,
+     "1500": null
+    }
+   },
+   "garbage_momentum-convolution-3": {
+    "needed": 2500,
+    "lost": {
+     "800": 720,
+     "900": 660,
+     "1000": 580,
+     "1100": 460,
+     "1200": 360,
+     "1300": 240,
+     "1400": 120,
+     "1500": 20
+    }
+   },
+   "garbage_momentum-convolution-4": {
+    "needed": 2440,
+    "lost": {
+     "700": 820,
+     "800": 720,
+     "900": 640,
+     "1000": 520,
+     "1100": 420,
+     "1200": 360,
+     "1300": 240,
+     "1400": 140,
+     "1500": 20
+    }
+   },
+   "garbage_momentum-convolution-5": {
+    "needed": 2460,
+    "lost": {
+     "1000": 740,
+     "1100": 520,
+     "1200": 400,
+     "1300": 260,
+     "1400": 220,
+     "1500": 120
+    }
+   },
+   "garbage_momentum-transformer-6": {
+    "needed": 2480,
+    "lost": {
+     "1100": 420,
+     "1200": 300,
+     "1300": 200,
+     "1400": 100,
+     "1500": 0
+    }
+   },
+   "garbage_momentum-transformer-7": {
+    "needed": 2500,
+    "lost": {
+     "1100": 320,
+     "1200": 380,
+     "1300": 260,
+     "1400": 200,
+     "1500": 100
+    }
+   },
+   "garbage_momentum-transformer-8": {
+    "needed": 2500,
+    "lost": {
+     "1000": 520,
+     "1100": 420,
+     "1200": 320,
+     "1300": 220,
+     "1400": 120,
+     "1500": 20
+    }
+   },
+   "healthy-connected-0": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-connected-12": {
+    "needed": 2500,
+    "lost": {
+     "1500": 40
+    }
+   },
+   "healthy-connected-15": {
+    "needed": 2500,
+    "lost": {
+     "1500": 40
+    }
+   },
+   "healthy-connected-18": {
+    "needed": 2500,
+    "lost": {
+     "1500": -20
+    }
+   },
+   "healthy-connected-21": {
+    "needed": 2360,
+    "lost": {
+     "1500": -60
+    }
+   },
+   "healthy-connected-24": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-connected-27": {
+    "needed": 2480,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-connected-3": {
+    "needed": 2500,
+    "lost": {
+     "1500": 60
+    }
+   },
+   "healthy-connected-30": {
+    "needed": 2500,
+    "lost": {
+     "1500": -40
+    }
+   },
+   "healthy-connected-33": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-connected-36": {
+    "needed": 2500,
+    "lost": {
+     "1500": 40
+    }
+   },
+   "healthy-connected-39": {
+    "needed": 2380,
+    "lost": {
+     "1500": 60
+    }
+   },
+   "healthy-connected-42": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-connected-45": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-connected-48": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-connected-51": {
+    "needed": 2460,
+    "lost": {
+     "1500": -60
+    }
+   },
+   "healthy-connected-54": {
+    "needed": 2440,
+    "lost": {
+     "1500": 60
+    }
+   },
+   "healthy-connected-57": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-connected-6": {
+    "needed": 2480,
+    "lost": {
+     "1500": -40
+    }
+   },
+   "healthy-connected-60": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-connected-63": {
+    "needed": 2500,
+    "lost": {
+     "1500": -40
+    }
+   },
+   "healthy-connected-66": {
+    "needed": 2500,
+    "lost": {
+     "1500": 40
+    }
+   },
+   "healthy-connected-69": {
+    "needed": 2340,
+    "lost": {
+     "1500": -20
+    }
+   },
+   "healthy-connected-72": {
+    "needed": 2500,
+    "lost": {
+     "1500": -60
+    }
+   },
+   "healthy-connected-75": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-connected-78": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-connected-81": {
+    "needed": 2440,
+    "lost": {
+     "1500": 40
+    }
+   },
+   "healthy-connected-84": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-connected-87": {
+    "needed": 2460,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-connected-9": {
+    "needed": 2460,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-connected-90": {
+    "needed": 2460,
+    "lost": {
+     "1500": -60
+    }
+   },
+   "healthy-connected-93": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-connected-96": {
+    "needed": 2500,
+    "lost": {
+     "1500": 40
+    }
+   },
+   "healthy-connected-99": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-convolution-1": {
+    "needed": 2500,
+    "lost": {
+     "1500": -40
+    }
+   },
+   "healthy-convolution-10": {
+    "needed": 2500,
+    "lost": {
+     "1500": 60
+    }
+   },
+   "healthy-convolution-13": {
+    "needed": 2500,
+    "lost": {
+     "1500": 60
+    }
+   },
+   "healthy-convolution-16": {
+    "needed": 2500,
+    "lost": {
+     "1500": -40
+    }
+   },
+   "healthy-convolution-19": {
+    "needed": 2460,
+    "lost": {
+     "1500": -40
+    }
+   },
+   "healthy-convolution-22": {
+    "needed": 2460,
+    "lost": {
+     "1500": -20
+    }
+   },
+   "healthy-convolution-25": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-convolution-28": {
+    "needed": 2500,
+    "lost": {
+     "1500": -20
+    }
+   },
+   "healthy-convolution-31": {
+    "needed": 2500,
+    "lost": {
+     "1500": 60
+    }
+   },
+   "healthy-convolution-34": {
+    "needed": 2500,
+    "lost": {
+     "1500": 40
+    }
+   },
+   "healthy-convolution-37": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-convolution-4": {
+    "needed": 2180,
+    "lost": {
+     "1500": -20
+    }
+   },
+   "healthy-convolution-40": {
+    "needed": 2340,
+    "lost": {
+     "1500": -60
+    }
+   },
+   "healthy-convolution-43": {
+    "needed": 2400,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-convolution-46": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-convolution-49": {
+    "needed": 2500,
+    "lost": {
+     "1500": 40
+    }
+   },
+   "healthy-convolution-52": {
+    "needed": 2500,
+    "lost": {
+     "1500": 60
+    }
+   },
+   "healthy-convolution-55": {
+    "needed": 2500,
+    "lost": {
+     "1500": -20
+    }
+   },
+   "healthy-convolution-58": {
+    "needed": 2500,
+    "lost": {
+     "1500": 40
+    }
+   },
+   "healthy-convolution-61": {
+    "needed": 2500,
+    "lost": {
+     "1500": 40
+    }
+   },
+   "healthy-convolution-64": {
+    "needed": 2500,
+    "lost": {
+     "1500": 60
+    }
+   },
+   "healthy-convolution-67": {
+    "needed": 2480,
+    "lost": {
+     "1500": -40
+    }
+   },
+   "healthy-convolution-7": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-convolution-70": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-convolution-73": {
+    "needed": 2500,
+    "lost": {
+     "1500": -20
+    }
+   },
+   "healthy-convolution-76": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-convolution-79": {
+    "needed": 2440,
+    "lost": {
+     "1500": 60
+    }
+   },
+   "healthy-convolution-82": {
+    "needed": 2420,
+    "lost": {
+     "1500": 40
+    }
+   },
+   "healthy-convolution-85": {
+    "needed": 2460,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-convolution-88": {
+    "needed": 2460,
+    "lost": {
+     "1500": 40
+    }
+   },
+   "healthy-convolution-91": {
+    "needed": 2280,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-convolution-94": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-convolution-97": {
+    "needed": 2500,
+    "lost": {
+     "1500": -60
+    }
+   },
+   "healthy-transformer-11": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-transformer-14": {
+    "needed": 2500,
+    "lost": {
+     "1500": -20
+    }
+   },
+   "healthy-transformer-17": {
+    "needed": 2480,
+    "lost": {
+     "1500": 40
+    }
+   },
+   "healthy-transformer-2": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-transformer-20": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-transformer-23": {
+    "needed": 2500,
+    "lost": {
+     "1500": 60
+    }
+   },
+   "healthy-transformer-26": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-transformer-29": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-transformer-32": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-transformer-35": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-transformer-38": {
+    "needed": 2500,
+    "lost": {
+     "1500": 40
+    }
+   },
+   "healthy-transformer-41": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-transformer-44": {
+    "needed": 2500,
+    "lost": {
+     "1500": 40
+    }
+   },
+   "healthy-transformer-47": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-transformer-5": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-transformer-50": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-transformer-53": {
+    "needed": 2500,
+    "lost": {
+     "1500": -20
+    }
+   },
+   "healthy-transformer-56": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-transformer-59": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-transformer-62": {
+    "needed": 2500,
+    "lost": {
+     "1500": 60
+    }
+   },
+   "healthy-transformer-65": {
+    "needed": 2500,
+    "lost": {
+     "1500": -20
+    }
+   },
+   "healthy-transformer-68": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-transformer-71": {
+    "needed": 2500,
+    "lost": {
+     "1500": -20
+    }
+   },
+   "healthy-transformer-74": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-transformer-77": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-transformer-8": {
+    "needed": 2500,
+    "lost": {
+     "1500": 0
+    }
+   },
+   "healthy-transformer-80": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-transformer-83": {
+    "needed": 2500,
+    "lost": {
+     "1500": -40
+    }
+   },
+   "healthy-transformer-86": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-transformer-89": {
+    "needed": 2480,
+    "lost": {
+     "1500": 40
+    }
+   },
+   "healthy-transformer-92": {
+    "needed": 2500,
+    "lost": {
+     "1500": -20
+    }
+   },
+   "healthy-transformer-95": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "healthy-transformer-98": {
+    "needed": 2500,
+    "lost": {
+     "1500": 20
+    }
+   },
+   "huge_decay-connected-0": {
+    "needed": 2500,
+    "lost": {
+     "1400": 140,
+     "1500": 320
+    }
+   },
+   "huge_decay-connected-1": {
+    "needed": 2500,
+    "lost": {
+     "1000": 520,
+     "1100": null,
+     "1200": null,
+     "1300": null,
+     "1400": 2420,
+     "1500": 2320
+    }
+   },
+   "huge_decay-connected-2": {
+    "needed": 2500,
+    "lost": {
+     "700": 740,
+     "800": 640,
+     "900": 540,
+     "1000": 440,
+     "1100": 460,
+     "1200": 380,
+     "1300": 260,
+     "1400": 160,
+     "1500": -60
+    }
+   },
+   "huge_decay-convolution-3": {
+    "needed": 2500,
+    "lost": {
+     "1000": 540,
+     "1100": 460,
+     "1200": 360,
+     "1300": 260,
+     "1400": 180,
+     "1500": 80
+    }
+   },
+   "huge_decay-convolution-4": {
+    "needed": 2320,
+    "lost": {
+     "1400": 60,
+     "1500": -20
+    }
+   },
+   "huge_decay-convolution-5": {
+    "needed": 2500,
+    "lost": {
+     "900": 540,
+     "1000": 460,
+     "1100": 360,
+     "1200": 280,
+     "1300": 180,
+     "1400": 80,
+     "1500": -20
+    }
+   },
+   "huge_decay-transformer-6": {
+    "needed": 2500,
+    "lost": {
+     "1100": 420,
+     "1200": 460,
+     "1300": 360,
+     "1400": 260,
+     "1500": 160
+    }
+   },
+   "huge_decay-transformer-7": {
+    "needed": 2500,
+    "lost": {
+     "800": 720,
+     "900": 640,
+     "1000": 660,
+     "1100": 560,
+     "1200": 460,
+     "1300": 360,
+     "1400": 260,
+     "1500": 160
+    }
+   },
+   "huge_decay-transformer-8": {
+    "needed": 2500,
+    "lost": {
+     "1100": 400,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "huge_weights-connected-0": {
+    "needed": 2500,
+    "lost": {
+     "1200": 320,
+     "1300": 240,
+     "1400": 140,
+     "1500": 40
+    }
+   },
+   "huge_weights-connected-1": {
+    "needed": 2500,
+    "lost": {
+     "1100": 460,
+     "1200": 360,
+     "1300": 260,
+     "1400": 160,
+     "1500": 60
+    }
+   },
+   "huge_weights-connected-2": {
+    "needed": 2500,
+    "lost": {
+     "1100": 440,
+     "1200": 820,
+     "1300": 720,
+     "1400": 560,
+     "1500": 460
+    }
+   },
+   "huge_weights-convolution-3": {
+    "needed": 2480,
+    "lost": {
+     "1000": 440,
+     "1100": null,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "huge_weights-convolution-4": {
+    "needed": 2400,
+    "lost": {
+     "800": 660,
+     "900": null,
+     "1000": null,
+     "1100": null,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "huge_weights-convolution-5": {
+    "needed": 2500,
+    "lost": {
+     "800": 700,
+     "900": null,
+     "1000": null,
+     "1100": null,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "huge_weights-transformer-6": {
+    "needed": 2500,
+    "lost": {
+     "1100": 360,
+     "1200": 440,
+     "1300": 340,
+     "1400": 260,
+     "1500": 120
+    }
+   },
+   "huge_weights-transformer-7": {
+    "needed": 2500,
+    "lost": {
+     "1000": 500,
+     "1100": null,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "huge_weights-transformer-8": {
+    "needed": 2500,
+    "lost": {
+     "1000": 500,
+     "1100": null,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "label_leak-connected-0": {
+    "needed": 2500,
+    "lost": {
+     "1000": 560,
+     "1100": 460,
+     "1200": 720,
+     "1300": 660,
+     "1400": 520,
+     "1500": 420
+    }
+   },
+   "label_leak-connected-1": {
+    "needed": 2440,
+    "lost": {
+     "1100": 460,
+     "1200": 360,
+     "1300": 400,
+     "1400": 300,
+     "1500": 200
+    }
+   },
+   "label_leak-connected-2": {
+    "needed": 2460,
+    "lost": {
+     "900": 620,
+     "1000": 700,
+     "1100": 440,
+     "1200": 520,
+     "1300": 440,
+     "1400": 340,
+     "1500": 240
+    }
+   },
+   "label_leak-convolution-3": {
+    "needed": 2500,
+    "lost": {
+     "900": 640,
+     "1000": 520,
+     "1100": 440,
+     "1200": 320,
+     "1300": 200,
+     "1400": 120,
+     "1500": 20
+    }
+   },
+   "label_leak-convolution-4": {
+    "needed": 2500,
+    "lost": {
+     "800": 900,
+     "900": 800,
+     "1000": 700,
+     "1100": 600,
+     "1200": 500,
+     "1300": 380,
+     "1400": 60,
+     "1500": -60
+    }
+   },
+   "label_leak-convolution-5": {
+    "needed": 2400,
+    "lost": {
+     "1100": 400,
+     "1200": 300,
+     "1300": 200,
+     "1400": 100,
+     "1500": 0
+    }
+   },
+   "label_leak-transformer-6": {
+    "needed": 2500,
+    "lost": {
+     "700": 760,
+     "800": 660,
+     "900": 560,
+     "1000": 460,
+     "1100": 360,
+     "1200": 260,
+     "1300": 160,
+     "1400": 60,
+     "1500": -40
+    }
+   },
+   "label_leak-transformer-7": {
+    "needed": 2500,
+    "lost": {
+     "1200": 320,
+     "1300": 220,
+     "1400": 160,
+     "1500": 60
+    }
+   },
+   "label_leak-transformer-8": {
+    "needed": 2440,
+    "lost": {
+     "1000": 520,
+     "1100": 560,
+     "1200": 460,
+     "1300": 360,
+     "1400": 200,
+     "1500": 100
+    }
+   },
+   "lost_friction-connected-0": {
+    "needed": 2340,
+    "lost": {
+     "800": 660,
+     "900": 540,
+     "1000": 400,
+     "1100": 300,
+     "1200": 200,
+     "1300": 100,
+     "1400": 0,
+     "1500": -80
+    }
+   },
+   "lost_friction-connected-1": {
+    "needed": 2500,
+    "lost": {
+     "800": 720,
+     "900": -180,
+     "1000": -280,
+     "1100": -380,
+     "1200": -480,
+     "1300": -580,
+     "1400": -680,
+     "1500": -780
+    }
+   },
+   "lost_friction-connected-2": {
+    "needed": 2500,
+    "lost": {
+     "900": 600,
+     "1000": null,
+     "1100": null,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "lost_friction-convolution-3": {
+    "needed": 2500,
+    "lost": {
+     "1300": 200,
+     "1400": -340,
+     "1500": -440
+    }
+   },
+   "lost_friction-convolution-4": {
+    "needed": 2500,
+    "lost": {
+     "700": 880,
+     "800": 400,
+     "900": -180,
+     "1000": -300,
+     "1100": -440,
+     "1200": -560,
+     "1300": -660,
+     "1400": -760,
+     "1500": -840
+    }
+   },
+   "lost_friction-convolution-5": {
+    "needed": 2460,
+    "lost": {
+     "1000": 420,
+     "1100": null,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "lost_friction-transformer-6": {
+    "needed": 2500,
+    "lost": {
+     "1000": 560,
+     "1100": 320,
+     "1200": 220,
+     "1300": 120,
+     "1400": 20,
+     "1500": -60
+    }
+   },
+   "lost_friction-transformer-7": {
+    "needed": 2500,
+    "lost": {
+     "900": 560,
+     "1000": 760,
+     "1100": 660,
+     "1200": 560,
+     "1300": 460,
+     "1400": 360,
+     "1500": 260
+    }
+   },
+   "lost_friction-transformer-8": {
+    "needed": 2500,
+    "lost": {
+     "1300": 120,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "lost_signs-connected-0": {
+    "needed": 2500,
+    "lost": {
+     "700": 780,
+     "800": 1300,
+     "900": 1240,
+     "1000": 1080,
+     "1100": 1000,
+     "1200": 900,
+     "1300": 800,
+     "1400": 520,
+     "1500": 420
+    }
+   },
+   "lost_signs-connected-1": {
+    "needed": 2020,
+    "lost": {
+     "1300": 240,
+     "1400": 180,
+     "1500": 80
+    }
+   },
+   "lost_signs-connected-2": {
+    "needed": 2500,
+    "lost": {
+     "700": 820,
+     "800": null,
+     "900": null,
+     "1000": null,
+     "1100": null,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "lost_signs-convolution-3": {
+    "needed": 2500,
+    "lost": {
+     "1300": 140,
+     "1400": 100,
+     "1500": -20
+    }
+   },
+   "lost_signs-convolution-4": {
+    "needed": 2500,
+    "lost": {
+     "700": 840,
+     "800": null,
+     "900": null,
+     "1000": null,
+     "1100": null,
+     "1200": 2480,
+     "1300": 2380,
+     "1400": 2300,
+     "1500": 2180
+    }
+   },
+   "lost_signs-convolution-5": {
+    "needed": 2500,
+    "lost": {
+     "900": 580,
+     "1000": null,
+     "1100": null,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "lost_signs-transformer-6": {
+    "needed": 2500,
+    "lost": {
+     "1200": 320,
+     "1300": 260,
+     "1400": 160,
+     "1500": 60
+    }
+   },
+   "lost_signs-transformer-7": {
+    "needed": 2500,
+    "lost": {
+     "1000": 520,
+     "1100": 1080,
+     "1200": 1000,
+     "1300": 900,
+     "1400": 800,
+     "1500": 700
+    }
+   },
+   "lost_signs-transformer-8": {
+    "needed": 2500,
+    "lost": {
+     "700": 960,
+     "800": null,
+     "900": null,
+     "1000": null,
+     "1100": null,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "missing_code-connected-0": {
+    "needed": 2500,
+    "lost": {
+     "700": 860,
+     "800": 760,
+     "900": 660,
+     "1000": 560,
+     "1100": 460,
+     "1200": 360,
+     "1300": 260,
+     "1400": 160,
+     "1500": 60
+    }
+   },
+   "missing_code-connected-1": {
+    "needed": 2500,
+    "lost": {
+     "800": 700,
+     "900": 1080,
+     "1000": 940,
+     "1100": 840,
+     "1200": 760,
+     "1300": 680,
+     "1400": 580,
+     "1500": 480
+    }
+   },
+   "missing_code-connected-2": {
+    "needed": 2320,
+    "lost": {
+     "1200": 340,
+     "1300": 220,
+     "1400": 140,
+     "1500": 60
+    }
+   },
+   "missing_code-convolution-3": {
+    "needed": 2500,
+    "lost": {
+     "800": 740,
+     "900": 660,
+     "1000": 560,
+     "1100": 460,
+     "1200": 360,
+     "1300": 260,
+     "1400": 160,
+     "1500": 60
+    }
+   },
+   "missing_code-convolution-4": {
+    "needed": 2500,
+    "lost": {
+     "700": 800,
+     "800": 740,
+     "900": 640,
+     "1000": 520,
+     "1100": 420,
+     "1200": 320,
+     "1300": 220,
+     "1400": 120,
+     "1500": 20
+    }
+   },
+   "missing_code-convolution-5": {
+    "needed": 2500,
+    "lost": {
+     "900": 600,
+     "1000": -900,
+     "1100": 460,
+     "1200": 360,
+     "1300": 260,
+     "1400": 160,
+     "1500": 60
+    }
+   },
+   "missing_code-transformer-6": {
+    "needed": 2500,
+    "lost": {
+     "1400": 120,
+     "1500": 20
+    }
+   },
+   "missing_code-transformer-7": {
+    "needed": 2500,
+    "lost": {
+     "1100": 380,
+     "1200": 280,
+     "1300": 180,
+     "1400": 80,
+     "1500": 0
+    }
+   },
+   "missing_code-transformer-8": {
+    "needed": 2460,
+    "lost": {
+     "700": 780,
+     "800": 680,
+     "900": 700,
+     "1000": 600,
+     "1100": 500,
+     "1200": 380,
+     "1300": 300,
+     "1400": 180,
+     "1500": 100
+    }
+   },
+   "missing_logarithm-connected-0": {
+    "needed": 2500,
+    "lost": {
+     "700": 780,
+     "800": 700,
+     "900": 600,
+     "1000": 500,
+     "1100": 400,
+     "1200": 300,
+     "1300": 200,
+     "1400": 80,
+     "1500": 0
+    }
+   },
+   "missing_logarithm-connected-1": {
+    "needed": 2500,
+    "lost": {
+     "1300": 240,
+     "1400": 360,
+     "1500": 240
+    }
+   },
+   "missing_logarithm-connected-2": {
+    "needed": 2420,
+    "lost": {
+     "1300": 220,
+     "1400": 140,
+     "1500": 40
+    }
+   },
+   "missing_logarithm-convolution-3": {
+    "needed": 2480,
+    "lost": {
+     "900": 820,
+     "1000": 800,
+     "1100": 700,
+     "1200": 580,
+     "1300": 480,
+     "1400": 380,
+     "1500": 280
+    }
+   },
+   "missing_logarithm-convolution-4": {
+    "needed": 2500,
+    "lost": {
+     "800": 760,
+     "900": 700,
+     "1000": 600,
+     "1100": 500,
+     "1200": 420,
+     "1300": 300,
+     "1400": 200,
+     "1500": 120
+    }
+   },
+   "missing_logarithm-convolution-5": {
+    "needed": 2500,
+    "lost": {
+     "700": 840,
+     "800": null,
+     "900": null,
+     "1000": null,
+     "1100": null,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "missing_logarithm-transformer-6": {
+    "needed": 2500,
+    "lost": {
+     "800": 700,
+     "900": 660,
+     "1000": 560,
+     "1100": 460,
+     "1200": 360,
+     "1300": 260,
+     "1400": 160,
+     "1500": 60
+    }
+   },
+   "missing_logarithm-transformer-7": {
+    "needed": 2500,
+    "lost": {
+     "800": 760,
+     "900": 1420,
+     "1000": 1320,
+     "1100": 1220,
+     "1200": 1120,
+     "1300": 1000,
+     "1400": 920,
+     "1500": 820
+    }
+   },
+   "missing_logarithm-transformer-8": {
+    "needed": 2500,
+    "lost": {
+     "1000": 500,
+     "1100": 420,
+     "1200": 300,
+     "1300": 280,
+     "1400": 100,
+     "1500": 20
+    }
+   },
+   "noisy_gradients-connected-0": {
+    "needed": 1960,
+    "lost": {
+     "1000": 320,
+     "1100": 260,
+     "1200": 160,
+     "1300": 280,
+     "1400": 220,
+     "1500": 80
+    }
+   },
+   "noisy_gradients-connected-1": {
+    "needed": 2500,
+    "lost": {
+     "1200": 300,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "noisy_gradients-connected-2": {
+    "needed": 2440,
+    "lost": {
+     "700": 820,
+     "800": 840,
+     "900": 740,
+     "1000": 620,
+     "1100": 540,
+     "1200": 420,
+     "1300": 320,
+     "1400": 240,
+     "1500": 140
+    }
+   },
+   "noisy_gradients-convolution-3": {
+    "needed": 2500,
+    "lost": {
+     "1300": 260,
+     "1400": 1540,
+     "1500": 1780
+    }
+   },
+   "noisy_gradients-convolution-4": {
+    "needed": 2500,
+    "lost": {
+     "1300": 240,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "noisy_gradients-convolution-5": {
+    "needed": 2500,
+    "lost": {
+     "1200": 360,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "noisy_gradients-transformer-6": {
+    "needed": 2500,
+    "lost": {
+     "1300": 240,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "noisy_gradients-transformer-7": {
+    "needed": 2500,
+    "lost": {
+     "700": 820,
+     "800": 880,
+     "900": 780,
+     "1000": 660,
+     "1100": 560,
+     "1200": 460,
+     "1300": 360,
+     "1400": 260,
+     "1500": 160
+    }
+   },
+   "noisy_gradients-transformer-8": {
+    "needed": 2500,
+    "lost": {
+     "1300": 200,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "one_bit_gradients-connected-0": {
+    "needed": 2500,
+    "lost": {
+     "1000": 480,
+     "1100": 360,
+     "1200": 320,
+     "1300": 200,
+     "1400": 80,
+     "1500": -20
+    }
+   },
+   "one_bit_gradients-connected-1": {
+    "needed": 2500,
+    "lost": {
+     "1000": 520,
+     "1100": 1020,
+     "1200": 800,
+     "1300": 700,
+     "1400": 720,
+     "1500": 500
+    }
+   },
+   "one_bit_gradients-connected-2": {
+    "needed": 2500,
+    "lost": {
+     "1300": 260,
+     "1400": 380,
+     "1500": 220
+    }
+   },
+   "one_bit_gradients-convolution-3": {
+    "needed": 2500,
+    "lost": {
+     "1400": 100,
+     "1500": 20
+    }
+   },
+   "one_bit_gradients-convolution-4": {
+    "needed": 2500,
+    "lost": {
+     "900": 660,
+     "1000": 580,
+     "1100": 480,
+     "1200": 380,
+     "1300": 280,
+     "1400": 180,
+     "1500": 80
+    }
+   },
+   "one_bit_gradients-convolution-5": {
+    "needed": 2500,
+    "lost": {
+     "1400": 300,
+     "1500": 220
+    }
+   },
+   "one_bit_gradients-transformer-6": {
+    "needed": 2500,
+    "lost": {
+     "1200": 260,
+     "1300": 200,
+     "1400": 120,
+     "1500": 20
+    }
+   },
+   "one_bit_gradients-transformer-7": {
+    "needed": 2500,
+    "lost": {
+     "1000": 520,
+     "1100": 440,
+     "1200": 360,
+     "1300": 260,
+     "1400": 160,
+     "1500": 60
+    }
+   },
+   "one_bit_gradients-transformer-8": {
+    "needed": 2500,
+    "lost": {
+     "1200": 300,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "restarted_counter-connected-0": {
+    "needed": 2500,
+    "lost": {
+     "900": 700,
+     "1000": 1020,
+     "1100": 900,
+     "1200": 820,
+     "1300": 680,
+     "1400": 560,
+     "1500": 440
+    }
+   },
+   "restarted_counter-connected-1": {
+    "needed": 2500,
+    "lost": {
+     "1100": 380,
+     "1200": 600,
+     "1300": 500,
+     "1400": 400,
+     "1500": 300
+    }
+   },
+   "restarted_counter-connected-2": {
+    "needed": 2500,
+    "lost": {
+     "1000": 460,
+     "1100": 760,
+     "1200": 660,
+     "1300": 560,
+     "1400": 460,
+     "1500": 360
+    }
+   },
+   "restarted_counter-convolution-3": {
+    "needed": 2500,
+    "lost": {
+     "800": 600,
+     "900": 700,
+     "1000": 600,
+     "1100": 500,
+     "1200": 380,
+     "1300": 380,
+     "1400": 320,
+     "1500": 180
+    }
+   },
+   "restarted_counter-convolution-4": {
+    "needed": 2420,
+    "lost": {
+     "1300": 240,
+     "1400": 400,
+     "1500": 300
+    }
+   },
+   "restarted_counter-convolution-5": {
+    "needed": 2500,
+    "lost": {
+     "1200": 340,
+     "1300": 580,
+     "1400": 540,
+     "1500": 380
+    }
+   },
+   "restarted_counter-transformer-6": {
+    "needed": 2500,
+    "lost": {
+     "800": 720,
+     "900": 1020,
+     "1000": 900,
+     "1100": 820,
+     "1200": 720,
+     "1300": 600,
+     "1400": 500,
+     "1500": 400
+    }
+   },
+   "restarted_counter-transformer-7": {
+    "needed": 2460,
+    "lost": {
+     "1100": 400,
+     "1200": 580,
+     "1300": 480,
+     "1400": 380,
+     "1500": 280
+    }
+   },
+   "restarted_counter-transformer-8": {
+    "needed": 2500,
+    "lost": {
+     "1200": 320,
+     "1300": 640,
+     "1400": 540,
+     "1500": 440
+    }
+   },
+   "row_numbers-connected-0": {
+    "needed": 2460,
+    "lost": {
+     "800": 580,
+     "900": 560,
+     "1000": 420,
+     "1100": 360,
+     "1200": 300,
+     "1300": 280,
+     "1400": 220,
+     "1500": 80
+    }
+   },
+   "row_numbers-connected-1": {
+    "needed": 2500,
+    "lost": {
+     "1100": 380,
+     "1200": 400,
+     "1300": 260,
+     "1400": 180,
+     "1500": 80
+    }
+   },
+   "row_numbers-connected-2": {
+    "needed": 2500,
+    "lost": {
+     "900": 580,
+     "1000": null,
+     "1100": null,
+     "1200": 2500,
+     "1300": 2460,
+     "1400": 2440,
+     "1500": 2180
+    }
+   },
+   "row_numbers-convolution-3": {
+    "needed": 2400,
+    "lost": {
+     "1300": 180,
+     "1400": 80,
+     "1500": 40
+    }
+   },
+   "row_numbers-convolution-4": {
+    "needed": 2500,
+    "lost": {
+     "800": 700,
+     "900": 600,
+     "1000": 500,
+     "1100": 400,
+     "1200": 300,
+     "1300": 200,
+     "1400": 100,
+     "1500": 0
+    }
+   },
+   "row_numbers-convolution-5": {
+    "needed": 2500,
+    "lost": {
+     "1100": 440,
+     "1200": 400,
+     "1300": 220,
+     "1400": 140,
+     "1500": 20
+    }
+   },
+   "row_numbers-transformer-6": {
+    "needed": 2500,
+    "lost": {
+     "1300": 220,
+     "1400": 120,
+     "1500": 20
+    }
+   },
+   "row_numbers-transformer-7": {
+    "needed": 2500,
+    "lost": {
+     "800": 680,
+     "900": 660,
+     "1000": 560,
+     "1100": 460,
+     "1200": 360,
+     "1300": 280,
+     "1400": 180,
+     "1500": 80
+    }
+   },
+   "row_numbers-transformer-8": {
+    "needed": 2500,
+    "lost": {
+     "900": 620,
+     "1000": 560,
+     "1100": 460,
+     "1200": 360,
+     "1300": 240,
+     "1400": 140,
+     "1500": 40
+    }
+   },
+   "running_total-connected-0": {
+    "needed": 2500,
+    "lost": {
+     "800": 940,
+     "900": 980,
+     "1000": 860,
+     "1100": 760,
+     "1200": 560,
+     "1300": 480,
+     "1400": 420,
+     "1500": 360
+    }
+   },
+   "running_total-connected-1": {
+    "needed": 2240,
+    "lost": {
+     "1100": 480,
+     "1200": 580,
+     "1300": 480,
+     "1400": 380,
+     "1500": 280
+    }
+   },
+   "running_total-connected-2": {
+    "needed": 2500,
+    "lost": {
+     "800": 720,
+     "900": 2100,
+     "1000": 2060,
+     "1100": 2040,
+     "1200": 1880,
+     "1300": 1780,
+     "1400": 1680,
+     "1500": 1580
+    }
+   },
+   "running_total-convolution-3": {
+    "needed": 2500,
+    "lost": {
+     "700": 780,
+     "800": 680,
+     "900": 580,
+     "1000": 480,
+     "1100": 380,
+     "1200": 280,
+     "1300": 200,
+     "1400": 100,
+     "1500": 20
+    }
+   },
+   "running_total-convolution-4": {
+    "needed": 2500,
+    "lost": {
+     "1200": 280,
+     "1300": 180,
+     "1400": 100,
+     "1500": 20
+    }
+   },
+   "running_total-convolution-5": {
+    "needed": 2440,
+    "lost": {
+     "1200": 360,
+     "1300": 300,
+     "1400": 200,
+     "1500": 120
+    }
+   },
+   "running_total-transformer-6": {
+    "needed": 2500,
+    "lost": {
+     "900": 640,
+     "1000": 540,
+     "1100": 440,
+     "1200": 340,
+     "1300": 220,
+     "1400": 120,
+     "1500": 20
+    }
+   },
+   "running_total-transformer-7": {
+    "needed": 2500,
+    "lost": {
+     "1000": 520,
+     "1100": 440,
+     "1200": 340,
+     "1300": 240,
+     "1400": 160,
+     "1500": 60
+    }
+   },
+   "running_total-transformer-8": {
+    "needed": 2500,
+    "lost": {
+     "1100": 420,
+     "1200": 440,
+     "1300": 360,
+     "1400": 260,
+     "1500": 160
+    }
+   },
+   "shrunk_weights-connected-0": {
+    "needed": 2460,
+    "lost": {
+     "1300": 200,
+     "1400": 900,
+     "1500": 820
+    }
+   },
+   "shrunk_weights-connected-1": {
+    "needed": 2500,
+    "lost": {
+     "1300": 240,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "shrunk_weights-connected-2": {
+    "needed": 2500,
+    "lost": {
+     "1100": 380,
+     "1200": null,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "shrunk_weights-convolution-3": {
+    "needed": 2500,
+    "lost": {
+     "1200": 240,
+     "1300": 440,
+     "1400": 340,
+     "1500": 240
+    }
+   },
+   "shrunk_weights-convolution-4": {
+    "needed": 2400,
+    "lost": {
+     "1300": 260,
+     "1400": 600,
+     "1500": 480
+    }
+   },
+   "shrunk_weights-convolution-5": {
+    "needed": 2500,
+    "lost": {
+     "1200": 340,
+     "1300": null,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "shrunk_weights-transformer-6": {
+    "needed": 2500,
+    "lost": {
+     "900": 620,
+     "1000": 600,
+     "1100": 500,
+     "1200": 400,
+     "1300": 300,
+     "1400": 200,
+     "1500": 100
+    }
+   },
+   "shrunk_weights-transformer-7": {
+    "needed": 2500,
+    "lost": {
+     "1200": 320,
+     "1300": 2380,
+     "1400": 2280,
+     "1500": 2180
+    }
+   },
+   "shrunk_weights-transformer-8": {
+    "needed": 2500,
+    "lost": {
+     "1300": 220,
+     "1400": null,
+     "1500": null
+    }
+   },
+   "shuffled_units-connected-0": {
+    "needed": 2500,
+    "lost": {
+     "700": 900,
+     "800": 1060,
+     "900": 960,
+     "1000": 840,
+     "1100": 760,
+     "1200": 660,
+     "1300": 560,
+     "1400": 460,
+     "1500": 340
+    }
+   },
+   "shuffled_units-connected-1": {
+    "needed": 2500,
+    "lost": {
+     "1200": 340,
+     "1300": 740,
+     "1400": 640,
+     "1500": 520
+    }
+   },
+   "shuffled_units-connected-2": {
+    "needed": 2480,
+    "lost": {
+     "1100": 440,
+     "1200": 1500,
+     "1300": 1400,
+     "1400": 1260,
+     "1500": 1200
+    }
+   },
+   "shuffled_units-convolution-3": {
+    "needed": 2500,
+    "lost": {
+     "800": 740,
+     "900": 700,
+     "1000": 580,
+     "1100": 460,
+     "1200": 360,
+     "1300": 260,
+     "1400": 160,
+     "1500": 60
+    }
+   },
+   "shuffled_units-convolution-4": {
+    "needed": 2500,
+    "lost": {
+     "1100": 360,
+     "1200": 540,
+     "1300": 400,
+     "1400": 300,
+     "1500": 200
+    }
+   },
+   "shuffled_units-convolution-5": {
+    "needed": 2500,
+    "lost": {
+     "900": 740,
+     "1000": 1100,
+     "1100": 1000,
+     "1200": 900,
+     "1300": 800,
+     "1400": 700,
+     "1500": 600
+    }
+   },
+   "shuffled_units-transformer-6": {
+    "needed": 2500,
+    "lost": {
+     "1200": 420,
+     "1300": 320,
+     "1400": 160,
+     "1500": 120
+    }
+   },
+   "shuffled_units-transformer-7": {
+    "needed": 2500,
+    "lost": {
+     "1300": 140,
+     "1400": 700,
+     "1500": 600
+    }
+   },
+   "shuffled_units-transformer-8": {
+    "needed": 2500,
+    "lost": {
+     "1100": 380,
+     "1200": null,
+     "1300": null,
+     "1400": 2420,
+     "1500": 2320
+    }
+   }
+  }
+ }
+}

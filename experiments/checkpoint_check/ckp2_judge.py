@@ -57,7 +57,8 @@ def compare(kinds: dict, harmful: list, form: str, rivals: tuple) -> dict:
     out = {}
     for rival in rivals:
         saved = {k: kinds[k][rival] - kinds[k][form] for k in harmful}
-        p = wilcoxon_exact(list(saved.values()))["p"]
+        # Averages are floats: without rounding, equal savings would not share their rank.
+        p = wilcoxon_exact([round(v, 6) for v in saved.values()])["p"]
         out[rival] = {"average_saved": mean(saved.values()), "saved": saved, "p": p}
     for rival, p in holm({r: t["p"] for r, t in out.items()}).items():
         out[rival] |= {"p_holm": p, "holds": out[rival]["average_saved"] > 0 and p < 0.05}

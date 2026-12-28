@@ -110,3 +110,10 @@ def test_one_family_alone_can_fail():
     check = judge.judge(cases, healthy)["rules"]["check"]
     assert check["F1"]["newest_named"] == 96 and not check["F1"]["holds"]
     assert check["F3"]["unsafe_share"] < 0.1 and not check["F3"]["holds"]
+
+
+def test_equal_savings_share_their_rank_although_they_are_floats():
+    third = 1400 / 3
+    kinds = {"a": {"x": 0.0, "y": third}, "b": {"x": third + 1000, "y": 1000.0}, "c": {"x": 1.0, "y": 0.0}}
+    assert (third + 1000) - 1000 != third  # equal savings, unequal floats
+    assert judge.compare(kinds, list(kinds), "y", ("x",))["x"]["p"] == 1.0  # 0.75 if they are ranked apart
