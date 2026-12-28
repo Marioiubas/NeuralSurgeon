@@ -3,7 +3,7 @@
 Plan: [ANR2_REGISTRATION.md](../../../experiments/neural_recovery/ANR2_REGISTRATION.md). Everything is invented; no real data.
 
 - `healthy.json`: what healthy practice runs look like (seeds 200 to 209). `doctor` compares with it.
-- `gate/`, and later `hidden/`: `raw/<known|new|healthy>/<seed>.jsonl.gz`.
+- `gate/` (practice, seeds 210 to 309) and `hidden/` ([results](../../../experiments/neural_recovery/ANR2_RESULTS.md)): `raw/<known|new|healthy>/<seed>.jsonl.gz`.
 
 ## Format of the raw files
 

@@ -1,6 +1,6 @@
 # Neural recovery (ANR): plan and review
 
-Date: 2026-12-27. Status: **ANR-1 is done: there is a choice to make** ([results](../../experiments/neural_recovery/ANR1_RESULTS.md)). **ANR-2 is [registered](../../experiments/neural_recovery/ANR2_REGISTRATION.md), nothing built or run.** ANR-3 is proposed. It continues the [Forma Recovery Lab](FORMA_RECOVERY_LAB_ARCHITECTURE.md), whose first two studies have run
+Date: 2026-12-28. Status: **the line has ended after ANR-2.** ANR-1: there is a choice to make ([results](../../experiments/neural_recovery/ANR1_RESULTS.md)). ANR-2: a program can choose well on faults it has never seen, but saves only 43 steps against a simple habit; the plan asked for 100 ([results](../../experiments/neural_recovery/ANR2_RESULTS.md)). ANR-3 is not proposed. It continues the [Forma Recovery Lab](FORMA_RECOVERY_LAB_ARCHITECTURE.md), whose first two studies have run
 ([results, WS4 and WS4b](CAMPAIGN_IV_RESULTS.md)).
 
 **The question:** when a training run fails, can a system find out what broke and choose the response that brings it back with the least lost computing, better than simply going back to a checkpoint?
@@ -29,7 +29,7 @@ But that comparison favoured the checkpoint. The fault was known, a clean checkp
 | Aim | What exists | Verdict |
 |---|---|---|
 | Find the cause | detectors, bisection, exact replay | detectors find *that* and *where*. Cause needs a replay with the suspect removed; this can be done now |
-| Predict which response helps | nothing | **the main question** (ANR-2). A fixed table from fault to response already failed on two of three faults |
+| Predict which response helps | nothing | **the main question**, answered for a small world by [ANR-2](../../experiments/neural_recovery/ANR2_RESULTS.md): better than habits, but by too little. A fixed table from fault to response already failed on two of three faults |
 | Compare counterfactual paths | `Replay` with changes | exists for own training loops, repaired in the report below |
 | Waste less computing | measured in WS4 | must include the cost of the diagnosis and of failed tries |
 | Optimizer, data, numerical, distributed faults | the first three | distributed only after B6c, and in small |
@@ -42,7 +42,7 @@ But that comparison favoured the checkpoint. The fault was known, a clean checkp
 | **ANR-0** | The tools must be trustworthy: the [Chronos repairs](https://github.com/Marioiubas/NeuralSurgeon/pull/12). Wrong learning rates after a resume and "exact" without a comparison would have made every result here worthless | Chronos has tested them |
 | **ANR-1** | Harder faults, where going back is **not** perfect: the fault began before the oldest checkpoint; the bad data comes again on replay; checkpoints are rare; the cause is unknown. Small networks, fresh seeds. Arms: go back, go back further, lower learning rate, surgery, do nothing | ANR-0. The [registration](../../experiments/neural_recovery/ANR1_REGISTRATION.md) says why it does not depend on it |
 | **ANR-2** | A rule that chooses the response from the detectors' findings, fixed on practice faults, then tested on **kinds of faults it has never seen**. Opponents: always go back; always the best single response; a perfect chooser | ANR-1 finds at least two faults with different best responses. Otherwise there is nothing to choose, and the line ends |
-| **ANR-3** | The same on a small language model trained from zero | a separate yes, because it is training |
+| **ANR-3** | The same on a small language model trained from zero | not proposed: ANR-2 did not reach its bar |
 
 WS4 and WS4b did not need the old runs to be repeated: they used an in-memory checkpoint and a fixed schedule and never resumed from a stored run with a scheduler. That was read in their code, not tested again.
 
