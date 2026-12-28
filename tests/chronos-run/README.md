@@ -11,8 +11,8 @@ It is a test of an implementation on one host. It is no observation of productio
 | Commit | Word | What it is |
 |---|---|---|
 | `6f4e202` | found | `main` of 2026-12-20, in which T1 to T6 were found |
-| `de4f368` | repaired | `main` after pull requests 12 and 13 |
-| `1c74c4f` | settled | `main` after pull request 14 |
+| `de4f368` | repaired | `main` after pull request 12 |
+| `1c74c4f` | settled | `main` after pull requests 13 and 14 |
 
 ## Use
 
@@ -40,7 +40,7 @@ The exit status is 1 if a run did not happen as its scenario says, if two runs o
 | `checks.py` | Reads what is on the disk after each step, and holds the eight checks against it |
 | `harness.py` | Runs scenarios and writes what happened |
 | `scenarios/` | 39 scenarios, byte for byte as in Chronos |
-| `known.json` | What Chronos's models give for them at each commit: 35, 34 and 37 of the 39. Of the others, three name a step that the commit does not have, or in two a fault cannot strike there. One is left out because the model is wrong there: `t18-late-error` at `6f4e202`, where closing a run also ends the step that was cut short |
+| `known.json` | What Chronos's models give for them at each commit: 35, 34 and 37 of the 39. Of the others, three name a step that the older two commits do not have, and in two the fault cannot strike at the later two. One is left out because the model is wrong there: `t18-late-error` at `6f4e202`, where closing a run also ends the step that was cut short |
 
 ## When a run counts
 
