@@ -2,7 +2,7 @@
 
 Plan: [CKP1_REGISTRATION.md](../../../experiments/checkpoint_check/CKP1_REGISTRATION.md). Everything is invented; no real data.
 
-`gate/` (practice) and later `hidden/`: `seeds.json` (case → seed) and `raw/<kind>-<number>.json.gz`, one case each. Kind `healthy` has no fault. The number modulo 3 is the strength: 0 weak, 1 middle, 2 strong.
+`gate/` (practice) and `hidden/` ([results](../../../experiments/checkpoint_check/CKP1_RESULTS.md)): `seeds.json` (case → seed) and `raw/<kind>-<number>.json.gz`, one case each. Kind `healthy` has no fault. The number modulo 3 is the strength: 0 weak, 1 middle, 2 strong.
 
 | Field | |
 |---|---|
