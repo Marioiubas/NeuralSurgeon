@@ -157,6 +157,17 @@ def writing(strike, log):
     return None
 
 
+def no_event(strike, log):
+    """The event is on the disk, or there was no room for it."""
+    mine = [x for x in log[: strike["calls"]] if x[0] == strike["command"] and x[3].endswith("/events.jsonl")]
+    wrote = [x for x in mine if x[2] == "write"]
+    if wrote and wrote[-1][5] == errno.ENOSPC:
+        return None
+    if not wrote or strike["disk"].get(wrote[-1][3], [0, None])[1] != strike["number"]:
+        return "the event is not the last in events.jsonl"
+    return None
+
+
 def place(strike, log):
     """Why this strike was not where the scenario says; None if it was."""
     before = strike["when"] == "before"
@@ -182,11 +193,8 @@ def place(strike, log):
             x[2] == "mkdir" and re.fullmatch(r"runs/[^/]+", x[3]) for x in mine
         ):
             return "it had made no run directory"
-        wrote = [x[3] for x in mine if x[2] == "write" and x[3].endswith("/events.jsonl")]
-        if strike["step"] == "append-event" and (
-            not wrote or strike["disk"].get(wrote[-1], [0, None])[1] != strike["number"]
-        ):
-            return "the event is not the last in events.jsonl"
+        if strike["step"] == "append-event" and (why := no_event(strike, log)):
+            return why
     if strike["step"] in CALLS:
         call, pattern = CALLS[strike["step"]]
         mine = [x for x in log[: strike["calls"]] if x[0] == strike["command"] and x[2] == call and not x[5]]
@@ -228,8 +236,12 @@ def due(strike, fault, struck, steps):
     ):
         return None
     name, number = strike["step"], fault.get("number")
-    for tick, node, _, _, step, n in steps[: strike["done"]]:
+    for i, (tick, node, thread, command, step, n) in enumerate(steps[: strike["done"]]):
         own = strike["when"] == "after" and (tick, n) == (strike["tick"], strike["number"])
+        if strike["when"] == "after" and not own:
+            # A lock that another process had: the thread comes to the same step again, so it was not done.
+            then = next((s for s in steps[i + 1 : strike["done"]] if (s[2], s[3]) == (thread, command)), None)
+            own = then is not None and then[4:] == (step, n)
         if node == strike["node"] and tick >= fault["at"] and step == name and number in (None, n) and not own:
             return f"the thread was at this step at tick {tick} already"
     return None

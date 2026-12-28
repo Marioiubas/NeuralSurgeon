@@ -337,6 +337,8 @@ def main():
         raise SystemExit(f"no such scenario: {', '.join(sorted(unknown))}")
     known = json.loads((HERE / "known.json").read_text())[revision[:7]] if a.known else {}
     names = a.names or known
+    if a.known and (other := set(names) - set(known)):
+        raise SystemExit(f"not known at {revision[:7]}: {', '.join(sorted(other))}")
     todo = [load(f) for f in files if not names or f.stem in names]
     todo = [s for s in todo if a.any_pin or a.known or revision.startswith(s["pin"])]
     if not todo:

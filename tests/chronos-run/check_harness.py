@@ -136,6 +136,11 @@ def tampered(run):
         if s["kind"] != "room" and s["done"] > (not before) and not any(x["fault"] < s["fault"] for x in struck):
             sooner = [(steps[0][0], s["node"], s["thread"], s["command"], s["step"], s["number"]), *steps[1:]]
             yield one(i, "at this step at tick", "came before", faults=for_fault(at=0), steps=sooner)
+        if s["kind"] == "room":
+            full = next(x["done"] for x in struck if x["fault"] == s["fault"] and x["kind"] == "full")
+            again = (steps[full + 1][0], s["node"], s["thread"], s["command"], s["step"], s["number"])
+            twice = [*steps[: full + 1], again, *steps[full + 2 :]]
+            yield one(i, "at this step at tick", "came before", steps=twice)
         if s["step"] in witness.REACHED:
             last = s["starts_at"] - 1 if s["last_trained"] is None else s["last_trained"]
             yield one(i, "the loop had done", "loop", struck=strike(last_trained=last + 1))
@@ -172,6 +177,10 @@ def tampered(run):
         if not before and s["asked"][0] == "step":
             within = ["write", "runs/r/events.jsonl", ""]
             yield one(i, "the step was not over", "within the step", struck=strike(asks=within))
+
+
+# How many cases that makes. With fewer, something is missing in the tables of witness.py.
+CASES = {"found": 96, "repaired": 20, "settled": 45}
 
 
 def judged(faults, struck, status, steps, log):
@@ -404,12 +413,17 @@ def main():
         jobs += [pool.submit(c.altered, i, *x) for i, x in enumerate(ALTERED, 1)] + [pool.submit(c.differs)]
         jobs += [pool.submit(c.whole_steps, x) for x in several] + [pool.submit(c.evidence, n) for n in faulty]
         jobs += [pool.submit(c.misplaced, *x) for p in places for x in p.result()]
+        cases = 0
         for job in jobs:
             result = job.result()
             for good, text in result if isinstance(result, list) else [result]:
+                cases += text.startswith("evidence: ")
                 total += 1
                 bad += not good
                 print("ok  " if good else "BAD ", text, flush=True)
+        total, good = total + 1, cases == CASES[c.version]
+        bad += not good
+        print("ok  " if good else "BAD ", f"{cases} pieces of evidence were altered, of {CASES[c.version]}")
     print(f"{total - bad} of {total} as they should be")
     sys.exit(1 if bad else 0)
 

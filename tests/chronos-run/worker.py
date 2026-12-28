@@ -171,8 +171,14 @@ class Interrupt:
 
 def training():
     """The model, the optimizer and the scheduler of every training. The same seed gives the same ones."""
+    import random
+
+    import numpy
     import torch
 
+    # A snapshot has the state of these two as well. Without a seed its length would be another one each time.
+    random.seed(20261228)
+    numpy.random.seed(20261228)
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     torch.manual_seed(20261228)

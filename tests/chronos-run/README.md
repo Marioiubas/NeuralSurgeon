@@ -40,7 +40,7 @@ The exit status is 1 if a run did not happen as its scenario says, if two runs o
 | `checks.py` | Reads what is on the disk after each step, and holds the eight checks against it |
 | `harness.py` | Runs scenarios and writes what happened |
 | `scenarios/` | 39 scenarios, byte for byte as in Chronos |
-| `known.json` | What Chronos's models give for them at each commit: 35, 34 and 37 of the 39. The others name a step that the commit does not have. One is left out because the model is wrong there: `t18-late-error` at `6f4e202`, where closing a run also ends the step that was cut short |
+| `known.json` | What Chronos's models give for them at each commit: 35, 34 and 37 of the 39. Of the others, three name a step that the commit does not have, or in two a fault cannot strike there. One is left out because the model is wrong there: `t18-late-error` at `6f4e202`, where closing a run also ends the step that was cut short |
 
 ## When a run counts
 
@@ -93,6 +93,7 @@ Each run has a folder: `observation.json` in the format `chronos-observation/1`,
 - If a resume is killed while it loads, its choice of a snapshot is judged by the file that it opened. Whether it would have said that this is an older one cannot be known.
 - A power failure is not a kill: what the system had not yet written to the disk is not lost here.
 - `judge` follows Chronos's reading of how IntelligenceOS judges a run. It is not IntelligenceOS.
+- The training seeds Python's and numpy's random generators as well as torch's. A snapshot holds the state of all three, so without that its length differs from run to run. At `6f4e202`, where two trainings can write one temporary file, a shorter file over a longer one leaves a damaged snapshot: it happened in one of three runs before the seeds were set. `meta.json` still has a measured time in it, so its length can differ too. No known scenario depends on it. If one did, its runs would differ, and the harness says so.
 - One device, one process for each training, and no GPU.
 
 It was written by an AI agent (Claude Code), and so was the model.
