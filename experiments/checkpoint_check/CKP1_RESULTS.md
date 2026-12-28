@@ -56,6 +56,8 @@ No kind was harmless, so none left K2.
 A check of checkpoints may be **proposed** as an experimental function of NeuralSurgeon. It would only report, never go back by itself. **It needs its own yes; nothing under `neuralsurgeon/` was changed.** It would be new code with its own tests: this program is written for small fully connected
 networks with Adam, a record of loss and gradient size for every step, and a known plan of the learning rate.
 
+That proposal, with its own test, is [CKP-2](CKP2_REGISTRATION.md).
+
 ## Seen afterwards; not tested
 
 - Going back whenever a break is seen, without estimating the damage, would have cost 454 steps: still less than every habit, and 71 more than `check`. The estimate helps, but finding the break does most of the work.
