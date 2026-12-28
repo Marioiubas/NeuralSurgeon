@@ -1,6 +1,6 @@
 # Neural recovery (ANR): plan and review
 
-Date: 2026-12-27. Status: **ANR-1 is done: there is a choice to make** ([results](../../experiments/neural_recovery/ANR1_RESULTS.md)). ANR-2 may now be planned; it and ANR-3 are proposed. It continues the [Forma Recovery Lab](FORMA_RECOVERY_LAB_ARCHITECTURE.md), whose first two studies have run
+Date: 2026-12-27. Status: **ANR-1 is done: there is a choice to make** ([results](../../experiments/neural_recovery/ANR1_RESULTS.md)). **ANR-2 is [registered](../../experiments/neural_recovery/ANR2_REGISTRATION.md), nothing built or run.** ANR-3 is proposed. It continues the [Forma Recovery Lab](FORMA_RECOVERY_LAB_ARCHITECTURE.md), whose first two studies have run
 ([results, WS4 and WS4b](CAMPAIGN_IV_RESULTS.md)).
 
 **The question:** when a training run fails, can a system find out what broke and choose the response that brings it back with the least lost computing, better than simply going back to a checkpoint?
