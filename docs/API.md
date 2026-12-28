@@ -293,6 +293,10 @@ Run every detector over a recorded run and return its findings, most severe firs
 modified). With `write`, the findings are also saved to the run's
 findings.json, unless the run is still going on: they are about a part of it.
 
+The findings are about the steps recorded when `path` was read. For a `Run`
+opened while it was going on, that stays so after the run has ended; pass
+its path to analyze all of it.
+
 ### `ns.detector`
 
 ```python

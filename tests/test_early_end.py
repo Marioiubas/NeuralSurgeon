@@ -207,6 +207,66 @@ def test_a_scaler_that_was_not_updated_is_told(tmp_path, ends):
     assert any("ended early" in str(w.message) for w in said) == (ends == "max_steps")
 
 
+@pytest.mark.parametrize("updated", [True, False])
+@pytest.mark.parametrize("last", [0, 5])
+def test_a_scaler_is_told_if_an_error_after_another_forward_pass_came_before_its_update(tmp_path, updated, last):
+    try:
+        scaler = torch.amp.GradScaler("cpu", init_scale=8.0)
+    except (AttributeError, TypeError):
+        pytest.skip("this version of torch has no GradScaler for the CPU")
+    m, (o,), _ = setup(MAKES["cosine"])
+    with (
+        contextlib.suppress(RuntimeError),
+        ns.inspect(m, o, run="r", runs_dir=tmp_path, snapshot_every=1, verbose=False, state={"a": scaler}),
+    ):
+        for k in range(8):
+            o.zero_grad()
+            scaler.scale(m(torch.randn(4, 8)).square().mean()).backward()
+            scaler.step(o)
+            if k == last and not updated:
+                m(torch.zeros(2, 8))
+                raise RuntimeError
+            scaler.update()
+            if k == last:
+                m(torch.zeros(2, 8))
+                raise RuntimeError
+    with warnings.catch_warnings(record=True) as said:
+        warnings.simplefilter("always")
+        ns.open(tmp_path / "r").load_snapshot(model=m, optimizers=o, state={"a": scaler})
+    assert any("ended early" in str(w.message) for w in said) == (not updated)
+
+
+class Average:
+    """An object of the user's own in ``state=``, which nothing can be said about."""
+
+    def state_dict(self):
+        return {"n": 1}
+
+    def load_state_dict(self, sd):
+        pass
+
+
+@pytest.mark.parametrize("last", [0, 5])
+def test_an_error_in_the_next_iteration_says_nothing_about_other_objects(tmp_path, last):
+    m, opts, st = setup(MAKES["cosine"])
+    state = {**st, "average": Average()}
+
+    def fail(k):
+        if k == last:
+            m(torch.zeros(2, 8))
+            raise RuntimeError
+
+    with (
+        contextlib.suppress(RuntimeError),
+        ns.inspect(m, opts, run="r", runs_dir=tmp_path, snapshot_every=1, verbose=False, state=state),
+    ):
+        train(m, opts, st, 0, after_all=fail)
+    with warnings.catch_warnings(record=True) as said:
+        warnings.simplefilter("always")
+        ns.open(tmp_path / "r").load_snapshot(model=m, optimizers=opts, state=state)
+    assert not [w for w in said if "ended early" in str(w.message)]
+
+
 # ------------------------------------------------------------------ findings
 
 

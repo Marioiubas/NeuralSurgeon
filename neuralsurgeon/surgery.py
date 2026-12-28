@@ -193,7 +193,7 @@ class Surgeon:
             self._handles.append(opt.register_step_post_hook(lambda o, a, k: self.after_step(o)))
         return self
 
-    def close(self) -> None:
+    def close(self, *, keep_heartbeat: bool = False) -> None:
         for iv in list(self.active.values()):
             if iv.op in ("fp32",) and iv.undo is not None:
                 with contextlib.suppress(Exception):
@@ -206,6 +206,10 @@ class Surgeon:
             with contextlib.suppress(Exception):
                 h.remove()
         self._handles.clear()
+        if not keep_heartbeat:
+            self.end_heartbeat()
+
+    def end_heartbeat(self) -> None:
         if self.control_dir is not None:
             with contextlib.suppress(OSError):
                 (self.control_dir / "live.json").unlink()

@@ -10,7 +10,7 @@ import runpy
 import sys
 from pathlib import Path
 
-from .analysis import SEVERITY_RANK, analyze, format_findings
+from .analysis import SEVERITY_RANK, _status, analyze, format_findings
 from .store import UntrustedFileError, list_runs
 from .surgery import live
 
@@ -47,13 +47,25 @@ def _cmd_open(a):
 
 
 def _cmd_analyze(a):
+    meta = Path(a.run) / "meta.json"
+    was_running = meta.exists() and _status(meta.parent) == "running"
     findings = analyze(a.run)
-    if live(a.run) is not None:
+    running = was_running and _status(meta.parent) == "running"
+    if was_running and not running:  # it ended meanwhile: the findings may be about a part of it
+        findings = analyze(a.run)
+    header = f"{a.run} (steps recorded so far):" if running else f"{a.run}:"
+    if running and live(a.run) is not None:
         print(f"{a.run} is still running: these findings cover its steps so far and are not saved", file=sys.stderr)
+    elif running:
+        print(
+            f"{a.run} has not ended and shows no sign of life: it was killed, or is busy. "
+            "These findings cover the steps recorded so far",
+            file=sys.stderr,
+        )
     if a.json:
         print(json.dumps(findings, indent=1))
     else:
-        print(format_findings(findings, header=f"{a.run}:", run=a.run))
+        print(format_findings(findings, header=header, run=a.run))
     return _exit_code(findings, a.fail_on)
 
 

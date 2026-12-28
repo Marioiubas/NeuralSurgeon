@@ -28,6 +28,9 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - `findings.json` of a run that has ended is about the whole run. Before, one written by `analyze` during the run stayed if the last analysis could not be made or written, and could say that nothing was found. `neuralsurgeon ls` marks runs without the file as not analyzed.
 - `analyze` does not save its findings for a run that is still going on, so an analysis that finishes just as the run ends can no longer leave findings about a part of it. It still returns and prints them.
 - The run list of the UI and the MCP tool `list_runs` say when a run was not analyzed (`analyzed`), instead of showing it like a healthy one; opening such a run, `run_overview` and `get_findings` run the detectors. New: `Run.analyzed`.
+- A run keeps its heartbeat until its last `meta.json` is written. Before, an analysis while the run was being closed could save findings about a part of it, which stayed if one of the two was killed right then.
+- An error after another forward pass and before `scheduler.step()`, within the first two iterations, is no longer silent when the run is resumed; nor is one before `scaler.update()`, at any length.
+- `neuralsurgeon analyze` analyzes again if the run ended meanwhile, so `--fail-on` cannot pass a run because of its first part; and it says when the findings are about the steps recorded so far, for a killed run too.
 - With several optimizers, surgery, `stop` and `max_steps` take effect after the whole iteration, not between two optimizers; a scheduler's state is saved after its step; and an AMP scaler that skips one of them, or is updated once for each, no longer shifts the step count.
 - A run that ends within a step (a forward pass without `optimizer.step()`) no longer writes a snapshot for that step.
 - `Replay` starts from the snapshot that was loaded when `load_snapshot` went back to an older one; before, it left out the steps in between.
