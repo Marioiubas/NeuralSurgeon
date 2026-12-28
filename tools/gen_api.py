@@ -24,6 +24,7 @@ SECTIONS = [
     ("Recording", ["inspect", "Session", "log", "step", "current", "NonFiniteError", "StopTraining"]),
     ("Reading runs", ["open", "Run", "list_runs"]),
     ("Diagnosis", ["analyze", "detector", "Finding"]),
+    ("Which snapshot is still good (experimental)", ["check_snapshots", "SnapshotReport"]),
     ("Time travel", ["Replay", "VerifyResult", "BisectResult"]),
     ("Experiments (experimental)", ["experiment", "ExperimentResult"]),
     ("Checkpoint diff", ["diff", "DiffReport"]),

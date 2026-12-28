@@ -324,6 +324,40 @@ Finding(detector: 'str', severity: 'str', title: 'str', summary: 'str' = '', ste
 
 JSON-ready dict, with a stable `id` built from detector, location and step.
 
+## Which snapshot is still good (experimental)
+
+### `ns.check_snapshots`
+
+```python
+ns.check_snapshots(run: 'Run | str | Path', model: 'nn.Module | None' = None, batches: 'Iterable | None' = None, loss_fn: 'Callable[[nn.Module, Any], torch.Tensor] | None' = None, *, trust: 'bool' = False) -> 'SnapshotReport'
+```
+
+Experimental: which stored snapshot is the newest that is safe to go back to?
+
+With the run alone it checks the books of Adam and AdamW and looks for jumps. With `model`,
+`batches` (examples, best not from the training data) and ``loss_fn(model, batch)`` it also
+looks at each snapshot's loss and layers, on a copy of the model. It only reports: your model,
+the run and the random state stay as they are.
+
+Record with ``profile="standard"`` or ``"full"``, and with `keep_snapshots` high enough: it
+looks back no further than the oldest snapshot. It cannot see a fault that began before that
+one, and a fault that goes on makes every estimate worthless. Tested on small networks with
+invented faults only.
+
+### `class ns.SnapshotReport`
+
+Fields: `run, advice, go_back_to, reason, before_break, break_, damage, snapshots, not_checked`
+
+What :func:`check_snapshots` found. ``print`` it, or use :meth:`to_dict`.
+
+``advice`` is ``"go on"``, ``"go back"`` (to ``go_back_to``) or ``"cannot tell"`` (see
+``reason``). ``damage`` is an estimate, in training steps. "Go on" means that no break was
+found, or none that is worth the steps thrown away. It does not mean that the run is healthy.
+
+#### `.to_dict() -> 'dict'`
+
+JSON-ready dict. A number that is missing or not finite is None.
+
 ## Time travel
 
 ### `class ns.Replay`

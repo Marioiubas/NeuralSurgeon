@@ -11,6 +11,7 @@ from .analysis import Finding, analyze, detector
 from .diff import DiffReport, diff
 from .experiment import ExperimentResult, experiment
 from .recorder import NonFiniteError, Session, StopTraining, current, inspect, log, log_labels, step
+from .snapshots import SnapshotReport, check_snapshots
 from .store import Run, UnsupportedFormatError, list_runs
 from .timetravel import BisectResult, Replay, ReplayMismatchError, VerifyResult
 
@@ -47,6 +48,8 @@ __all__ = [
     "experiment",
     "ExperimentResult",
     "StopTraining",
+    "check_snapshots",
+    "SnapshotReport",
     "surgery",
     "tune",
 ]

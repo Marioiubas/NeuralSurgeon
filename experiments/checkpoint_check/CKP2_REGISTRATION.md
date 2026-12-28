@@ -1,6 +1,6 @@
 # CKP-2: a check of stored checkpoints as an experimental function
 
-Date: 2026-12-28. Status: **registered, nothing built or run.** Building and running need the owner's yes.
+Date: 2026-12-28. Status: **registered; the owner approved building and running on the same day.**
 
 [CKP-1](CKP1_RESULTS.md) allowed to *propose* such a function. This is the proposal, with the test it has to pass first. Everything is invented and runs on one computer.
 
@@ -9,7 +9,7 @@ Date: 2026-12-28. Status: **registered, nothing built or run.** Building and run
 ## 1. What the user gets
 
 ```python
-report = ns.check_snapshots("runs/my-run")                                     # from the files alone
+report = ns.check_snapshots("runs/my-run")  # from the files alone
 report = ns.check_snapshots("runs/my-run", model, batches=held, loss_fn=loss)  # sees more
 ```
 
