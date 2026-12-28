@@ -62,7 +62,7 @@ class View:
     def __init__(self, case: Case):
         self.record = [list(z) for z in case.record]
         self.held = copy.deepcopy(case.held)
-        self.settings = {k: v for k, v in case.world.cfg.items()}
+        self.settings = dict(case.world.cfg.items())
         self.exam = tuple(t.clone() for t in case.world.exam)
 
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import itertools
 import math
 import random
 
@@ -51,7 +52,7 @@ def planned_lr(cfg: dict, step: int) -> float:
 def network(cfg: dict) -> nn.Sequential:
     sizes = [cfg["inputs"]] + [cfg["units"]] * cfg["layers"]
     parts: list = []
-    for a, b in zip(sizes, sizes[1:], strict=False):
+    for a, b in itertools.pairwise(sizes):
         parts += [nn.Linear(a, b), ACT[cfg["act"]]()]
     return nn.Sequential(*parts, nn.Linear(sizes[-1], cfg["classes"]))
 

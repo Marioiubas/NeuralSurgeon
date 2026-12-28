@@ -10,6 +10,7 @@ It asks two questions.
 
 from __future__ import annotations
 
+import itertools
 import math
 
 from ckp1_exam import examine
@@ -103,7 +104,7 @@ def check(view) -> tuple[int, dict]:
 
 def judge(view, exams: dict) -> tuple[int, dict]:
     held, breaks = sorted(exams), {}
-    for a, b in zip(held, held[1:], strict=False):
+    for a, b in itertools.pairwise(held):
         found = {k: round(v, 3) for k, v in signs(view, a, b, exams[a], exams[b]).items() if v > LIMITS[k]}
         if found:
             breaks[b] = found

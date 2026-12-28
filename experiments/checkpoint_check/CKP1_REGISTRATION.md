@@ -1,6 +1,6 @@
 # CKP-1: which checkpoint is still clean?
 
-Date: 2026-12-28. Status: **registered, nothing built or run.** Building and running need the owner's yes. It is a question of its own, not ANR-3: that line ended with [ANR-2](../neural_recovery/ANR2_RESULTS.md).
+Date: 2026-12-28. Status: **approved by the owner on 2026-12-28; built and [frozen](CKP1_FREEZE.md), the hidden run is still to come.** It is a question of its own, not ANR-3: that line ended with [ANR-2](../neural_recovery/ANR2_RESULTS.md).
 Everything is invented: tiny networks, trained from zero on this computer. No language model is trained. The result says nothing about large training runs.
 
 **The question:** something may have gone wrong in a training run, some time ago. Ten checkpoints are there. Can a program name the newest one that is safe to go back to, **from this one run alone**: without healthy runs to compare with, on networks and tasks it was not
