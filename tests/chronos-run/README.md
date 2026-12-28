@@ -85,7 +85,7 @@ Each run has a folder: `observation.json` in the format `chronos-observation/1`,
 - One order of the threads for each scenario. Real machines have many.
 - `RunWriter` has two settings that `inspect()` does not pass on: how long it waits before it writes, and how much may wait in its queue. The harness sets both on the object: no writing by the clock, and in `queue-too-long` room for two batches.
 - A tick is a second on the processes' clock, so NeuralSurgeon writes its heartbeat at every step. At `6f4e202` a heartbeat that finds a full disk ends the training with an error. Chronos's model of that commit has no heartbeat. For its three scenarios with a full disk a tick is therefore a millisecond, as short as a training step, and no heartbeat is due. `--tick 1` shows the other case. The later commits do not have this fault, and there a tick is always a second.
-- The files that the model does not know (`control/`, `hist/`, `blackbox/`, and `tensors.json` during a training) are written and get no step of their own. On a full disk they fail too.
+- The files that the model does not know (`control/`, `hist/`, `blackbox/`, and `tensors.json` during a training) are written and get no step of their own. `n1` fails if one of them is damaged, and does not count them otherwise. On a full disk they fail too.
 - The digest of an adapter's small configuration file is in the cache from the start, because the scenarios speak of the digest of the weights.
 - A "full" disk fails each write as a whole. Creating, renaming and removing files still works, and no write is cut in half.
 - The wall clock says 2027, and the times of files are the real ones.

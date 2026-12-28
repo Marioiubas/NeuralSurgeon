@@ -200,7 +200,9 @@ class Watcher:
         path = self.world / to
         if path.is_dir() or not path.exists():
             return
-        self.saw[N1] += 1
+        # The scenarios do not know every file. A damaged one is a fault all the same, and a whole one counts for nothing.
+        kinds = [pattern for name, pattern in witness.FILES.items() if name != "tensors"]
+        self.saw[N1] += any(witness.named(pattern).fullmatch(to) for pattern in kinds)
         if not whole(path):
             self.fail(N1, to, f"{to} is not complete")
         elif path.parent == self.registry / "adapters":
