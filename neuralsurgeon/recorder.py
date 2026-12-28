@@ -393,6 +393,7 @@ class Session:
         self._cut = False  # stop or max_steps ended the run inside optimizer.step()
         self._went_on = False  # a forward or backward pass came after the latest step
         self._scaler_updated = False
+        self._scaler_used = False  # update() was called at least once
         self._amp_stepped = False  # an optimizer step ran since the last scaler.update()
         self._amp_seen: list[torch.optim.Optimizer] = []  # passed to scaler.step() since then
         self._last_stepped: Any = None
@@ -497,7 +498,9 @@ class Session:
         self._unpatch_backward()
         self._flush_extra_state(self._unfinished(exc))
         if self.surgeon is not None:
-            self.surgeon.close()
+            # The heartbeat stays until meta.json says that the run has ended: without it, an
+            # analysis would take the run for a dead one and save findings about a part of it.
+            self.surgeon.close(keep_heartbeat=True)
         for h in self._handles:
             with contextlib.suppress(Exception):
                 h.remove()
@@ -516,6 +519,8 @@ class Session:
         w.close()  # first: what it could not write has to be in meta.json
         try:
             w.write_json("tensors.json", self._tensor_info)
+            if self.surgeon is not None:
+                self.surgeon.heartbeat()  # the last one may be old: a long evaluation, a slow disk
             # Someone may have analyzed the live run: that must not speak for the whole one.
             (self.path / "findings.json").unlink(missing_ok=True)
             w.write_json("meta.json", self._meta("error" if exc is not None else "ok", exc))
@@ -525,6 +530,9 @@ class Session:
         except OSError as e:  # the training is done and must not fail here; the run stays "running"
             print(f"[neuralsurgeon] run '{self.name}' is incomplete, its last metadata could not be written: {e!r}")
             return
+        finally:
+            if self.surgeon is not None:
+                self.surgeon.end_heartbeat()
         if self.analyze_on_exit:
             from .analysis import analyze, format_findings
 
@@ -1253,7 +1261,7 @@ class Session:
         """
         if self._closed or self._writer is None:
             return
-        self._scaler_updated = True
+        self._scaler_updated = self._scaler_used = True
         ended, self._skip_ended = self._skip_ended, False
         skipped = not (self._amp_stepped or ended)
         self._amp_stepped = False
@@ -1731,7 +1739,9 @@ class Session:
         after every optimizer step so far, and the run was cut short before those of the last.
         ``unknown``: names of objects that the loop may have been about to change. After a normal
         end that is only a scheduler that always stepped, but not after the last optimizer step:
-        a `break` before scheduler.step(), or a warm-up that was over."""
+        a `break` before scheduler.step(), or a warm-up that was over. After an error in what looks
+        like the next iteration, it is also a scheduler that has not stepped yet within the first two
+        iterations, and a gradient scaler whose update() is missing."""
         early = self._cut or (exc is not None and not self._went_on)
         missing: dict[str, int] = {}
         unknown: list[str] = []
@@ -1739,8 +1749,16 @@ class Session:
             n = t.missing()
             if n and early:
                 missing[k] = n
-            elif n or (n is None and early and not (self._scaler_updated and t.obj in self._scalers)):
+            elif n:
                 unknown.append(k)
+            elif n is None:
+                if t.obj in self._scalers:
+                    used = self._scaler_used or self.step_idx - self.start_step <= 2
+                    in_doubt = not self._scaler_updated and (early or (exc is not None and used))
+                else:
+                    in_doubt = early or (exc is not None and t.too_new())
+                if in_doubt:
+                    unknown.append(k)
         return {**({"missing": missing} if missing else {}), **({"unknown": unknown} if unknown else {})}
 
     def _flush_extra_state(self, unfinished: dict | None = None) -> None:
@@ -1956,6 +1974,10 @@ class _Turns:
 
     def after_step(self) -> None:
         self.at = self._count()
+
+    def too_new(self) -> bool:
+        """It is a scheduler, and there were too few iterations to know when it steps."""
+        return self.seen < 2 and self.at is not None
 
     def missing(self) -> int | None:
         """Steps still to come after the latest optimizer step, None if nothing tells."""
