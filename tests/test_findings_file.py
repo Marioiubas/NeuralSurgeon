@@ -121,3 +121,49 @@ def test_the_ui_does_not_keep_the_findings_of_the_live_run_when_it_has_ended(tmp
     assert app.run({"id": "r"})["findings"] == []
     t.until(60).s.close()
     assert any(f["detector"] == "nonfinite" for f in app.run({"id": "r"})["findings"])
+
+
+def test_a_run_that_was_busy_for_long_beats_again_before_it_ends(tmp_path, monkeypatch):
+    """Without a heartbeat an analysis would take the closing run for a dead one, and write."""
+    t = Training(tmp_path, analyze=False).until(30).looks_dead()
+    writer, write, there = t.s._writer, t.s._writer.write_json, []
+
+    def last(name, obj):
+        if name == "meta.json":
+            ns.analyze(t.path)
+            there.append(t.file.exists())
+        write(name, obj)
+
+    monkeypatch.setattr(writer, "write_json", last)
+    t.s.close()
+    assert there == [False] and not (t.path / "control" / "live.json").exists()
+
+
+def test_a_run_whose_last_metadata_finds_no_room_does_not_look_live(tmp_path, monkeypatch):
+    t = Training(tmp_path).until(50)
+
+    def no_room(name, obj):
+        raise OSError(28, "No space left on device")
+
+    monkeypatch.setattr(t.s._writer, "write_json", no_room)
+    t.s.close()
+    assert not (t.path / "control" / "live.json").exists()
+    ns.analyze(t.path)
+    assert "nonfinite" in t.file.read_text()
+
+
+def test_the_command_line_says_when_findings_are_about_the_steps_so_far(tmp_path, capsys):
+    t = Training(tmp_path).until(30)
+    main(["analyze", str(t.path)])
+    out = capsys.readouterr()
+    assert "so far" in out.out and "still running" in out.err
+    t.looks_dead()
+    main(["analyze", str(t.path)])
+    out = capsys.readouterr()
+    assert "so far" in out.out and "killed" in out.err
+    main(["analyze", str(t.path), "--json"])
+    assert json.loads(capsys.readouterr().out) == []
+    t.s.close()
+    main(["analyze", str(t.path)])
+    out = capsys.readouterr()
+    assert "so far" not in out.out and not out.err

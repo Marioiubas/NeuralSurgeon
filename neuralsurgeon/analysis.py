@@ -1447,6 +1447,10 @@ def analyze(path: str | Path | Run, write: bool = True) -> list[dict]:
     `path` is a run directory or an already opened `Run` (which is not
     modified). With `write`, the findings are also saved to the run's
     findings.json, unless the run is still going on: they are about a part of it.
+
+    The findings are about the steps recorded when `path` was read. For a `Run`
+    opened while it was going on, that stays so after the run has ended; pass
+    its path to analyze all of it.
     """
     from .surgery import live
 
