@@ -1,7 +1,7 @@
 # CKP-1: the new faults
 
 Written by a separate AI session after the freeze (`4d45411`), from [`CKP1_FAULT_BRIEF.md`](CKP1_FAULT_BRIEF.md) and `ckp1_faults.py` alone. Its tool calls were checked: it opened nothing else. It used 155,000 model tokens (200,000 were allowed). Its file was taken over
-unchanged, except for the order and spacing of the imports.
+unchanged, except that one unused import was removed.
 
 `ckp1_faulttest.py` tried every kind at every strength in six practice worlds: no fault of construction in any of the 14 ([`kinds.json`](../../benchmarks/checkpoint_check/ckp1/hidden/kinds.json)). The test says nothing about harm or about `check`, and `check` was not run on them. The first 12 are used.
 
