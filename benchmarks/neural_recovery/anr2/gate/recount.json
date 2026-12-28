@@ -1,0 +1,431 @@
+{
+ "D1": true,
+ "D2": null,
+ "D3": null,
+ "broken": [],
+ "checks": {
+  "W1 losses": 30,
+  "W1 lost": 30,
+  "W1 start": 30,
+  "W2 early": 40,
+  "W2 late": 40,
+  "case": 1080,
+  "choices": 1800,
+  "compared with the result": 36,
+  "complete": 20,
+  "file": 330,
+  "healthy digests": 100,
+  "held": 360,
+  "lost of responses": 1100,
+  "lost of systems": 540,
+  "steps": 6050,
+  "wasted of systems": 540
+ },
+ "choices": {
+  "healthy": {
+   "healthy early doctor": {
+    "nothing": 100
+   },
+   "healthy early simple": {
+    "repair": 100
+   },
+   "healthy early try": {
+    "back-new": 24,
+    "repair": 76
+   }
+  },
+  "known": {
+   "data early doctor": {
+    "back-new": 10
+   },
+   "data early simple": {
+    "back-new": 10
+   },
+   "data early try": {
+    "back-new": 10
+   },
+   "data late doctor": {
+    "repair": 10
+   },
+   "data late simple": {
+    "repair": 10
+   },
+   "data late try": {
+    "repair": 10
+   },
+   "memory early doctor": {
+    "back-new": 10
+   },
+   "memory early simple": {
+    "repair": 10
+   },
+   "memory early try": {
+    "back-new": 3,
+    "repair": 7
+   },
+   "memory late doctor": {
+    "repair": 10
+   },
+   "memory late simple": {
+    "repair": 10
+   },
+   "memory late try": {
+    "back-new": 5,
+    "repair": 5
+   },
+   "spike early doctor": {
+    "back-new": 10
+   },
+   "spike early simple": {
+    "back-new": 10
+   },
+   "spike early try": {
+    "back-new": 10
+   },
+   "spike late doctor": {
+    "reinit": 10
+   },
+   "spike late simple": {
+    "repair": 10
+   },
+   "spike late try": {
+    "repair": 10
+   },
+   "units early doctor": {
+    "back-new": 10
+   },
+   "units early simple": {
+    "back-new": 10
+   },
+   "units early try": {
+    "back-new": 10
+   },
+   "units late doctor": {
+    "reinit": 10
+   },
+   "units late simple": {
+    "repair": 10
+   },
+   "units late try": {
+    "repair": 10
+   }
+  }
+ },
+ "differences": [],
+ "healthy": {
+  "cases": 100,
+  "systems": {
+   "doctor": {
+    "average_lost": 0.0,
+    "nothing": 100
+   },
+   "simple": {
+    "average_lost": 111.2,
+    "nothing": 0
+   },
+   "try": {
+    "average_lost": 199.32,
+    "nothing": 0
+   }
+  }
+ },
+ "known": {
+  "D2": {
+   "against": {
+    "best_single": {
+     "average_saved": 329.2,
+     "holds": false,
+     "p": 0.125,
+     "p_holm": 0.375
+    },
+    "simple": {
+     "average_saved": 53.55,
+     "holds": false,
+     "p": 0.25,
+     "p_holm": 0.375
+    },
+    "try": {
+     "average_saved": 236.5375,
+     "holds": false,
+     "p": 0.125,
+     "p_holm": 0.375
+    }
+   },
+   "holds": false
+  },
+  "D3": {
+   "holds": true,
+   "of": 4,
+   "right": 4,
+   "worse_by": {
+    "data": 0.0,
+    "memory": -23.2,
+    "spike": -56.0,
+    "units": -135.0
+   }
+  },
+  "average_lost": {
+   "back": 1112.6875,
+   "back-far": 1249.475,
+   "back-new": 891.4125,
+   "doctor": 159.8,
+   "lr-cut": 1699.5,
+   "nothing": 1671.25,
+   "perfect": 142.8,
+   "reinit": 899.75,
+   "repair": 489.0,
+   "repair-cut": 563.75,
+   "reset": 928.25,
+   "restart": 1105.425,
+   "simple": 213.35,
+   "try": 396.3375
+  },
+  "best_single": "repair",
+  "forms": {
+   "data early": {
+    "average_lost": {
+     "back": 1893.8,
+     "back-far": 2003.0,
+     "back-new": 95.2,
+     "doctor": 95.2,
+     "lr-cut": 1804.0,
+     "nothing": 1842.0,
+     "perfect": 95.2,
+     "reinit": 1638.0,
+     "repair": 986.0,
+     "repair-cut": 1054.0,
+     "reset": 1032.0,
+     "restart": 1043.2,
+     "simple": 95.2,
+     "try": 195.2
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1850.0
+   },
+   "data late": {
+    "average_lost": {
+     "back": 2024.6,
+     "back-far": 2052.0,
+     "back-new": 1977.0,
+     "doctor": 358.0,
+     "lr-cut": 2002.0,
+     "nothing": 1978.0,
+     "perfect": 358.0,
+     "reinit": 1504.0,
+     "repair": 358.0,
+     "repair-cut": 408.0,
+     "reset": 386.0,
+     "restart": 1131.1,
+     "simple": 358.0,
+     "try": 458.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1980.0
+   },
+   "memory early": {
+    "average_lost": {
+     "back": 49.6,
+     "back-far": 249.6,
+     "back-new": 99.6,
+     "doctor": 99.6,
+     "lr-cut": 1770.0,
+     "nothing": 1730.0,
+     "perfect": 49.6,
+     "reinit": 1320.0,
+     "repair": 146.0,
+     "repair-cut": 216.0,
+     "reset": 160.0,
+     "restart": 1105.6,
+     "simple": 146.0,
+     "try": 222.3
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1690.0
+   },
+   "memory late": {
+    "average_lost": {
+     "back": 1874.1,
+     "back-far": 2023.7,
+     "back-new": 1870.1,
+     "doctor": 448.0,
+     "lr-cut": 1840.0,
+     "nothing": 1822.0,
+     "perfect": 448.0,
+     "reinit": 1498.0,
+     "repair": 448.0,
+     "repair-cut": 526.0,
+     "reset": 478.0,
+     "restart": 1120.5,
+     "simple": 448.0,
+     "try": 1235.6
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1790.0
+   },
+   "spike early": {
+    "average_lost": {
+     "back": 46.2,
+     "back-far": 246.2,
+     "back-new": 84.2,
+     "doctor": 84.2,
+     "lr-cut": 1350.0,
+     "nothing": 1306.0,
+     "perfect": 46.2,
+     "reinit": 702.0,
+     "repair": 694.0,
+     "repair-cut": 778.0,
+     "reset": 808.0,
+     "restart": 1112.2,
+     "simple": 84.2,
+     "try": 184.2
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1410.0
+   },
+   "spike late": {
+    "average_lost": {
+     "back": 903.9,
+     "back-far": 1103.9,
+     "back-new": 875.9,
+     "doctor": 100.0,
+     "lr-cut": 918.0,
+     "nothing": 840.0,
+     "perfect": 100.0,
+     "reinit": 100.0,
+     "repair": 212.0,
+     "repair-cut": 298.0,
+     "reset": 574.0,
+     "restart": 1139.9,
+     "simple": 212.0,
+     "try": 312.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 780.0
+   },
+   "units early": {
+    "average_lost": {
+     "back": 65.4,
+     "back-far": 265.4,
+     "back-new": 113.4,
+     "doctor": 113.4,
+     "lr-cut": 1868.0,
+     "nothing": 1826.0,
+     "perfect": 65.4,
+     "reinit": 456.0,
+     "repair": 818.0,
+     "repair-cut": 922.0,
+     "reset": 1938.0,
+     "restart": 1081.4,
+     "simple": 113.4,
+     "try": 213.4
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1960.0
+   },
+   "units late": {
+    "average_lost": {
+     "back": 2043.9,
+     "back-far": 2052.0,
+     "back-new": 2015.9,
+     "doctor": -20.0,
+     "lr-cut": 2044.0,
+     "nothing": 2026.0,
+     "perfect": -20.0,
+     "reinit": -20.0,
+     "repair": 250.0,
+     "repair-cut": 308.0,
+     "reset": 2050.0,
+     "restart": 1109.5,
+     "simple": 250.0,
+     "try": 350.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 2000.0
+   }
+  },
+  "harmless": [],
+  "kinds": {
+   "data": {
+    "back": 1959.2,
+    "back-far": 2027.5,
+    "back-new": 1036.1,
+    "doctor": 226.6,
+    "lr-cut": 1903.0,
+    "nothing": 1910.0,
+    "perfect": 226.6,
+    "reinit": 1571.0,
+    "repair": 672.0,
+    "repair-cut": 731.0,
+    "reset": 709.0,
+    "restart": 1087.15,
+    "simple": 226.6,
+    "try": 326.6
+   },
+   "memory": {
+    "back": 961.85,
+    "back-far": 1136.65,
+    "back-new": 984.85,
+    "doctor": 273.8,
+    "lr-cut": 1805.0,
+    "nothing": 1776.0,
+    "perfect": 248.8,
+    "reinit": 1409.0,
+    "repair": 297.0,
+    "repair-cut": 371.0,
+    "reset": 319.0,
+    "restart": 1113.05,
+    "simple": 297.0,
+    "try": 728.95
+   },
+   "spike": {
+    "back": 475.05,
+    "back-far": 675.05,
+    "back-new": 480.05,
+    "doctor": 92.1,
+    "lr-cut": 1134.0,
+    "nothing": 1073.0,
+    "perfect": 73.1,
+    "reinit": 401.0,
+    "repair": 453.0,
+    "repair-cut": 538.0,
+    "reset": 691.0,
+    "restart": 1126.05,
+    "simple": 148.1,
+    "try": 248.1
+   },
+   "units": {
+    "back": 1054.65,
+    "back-far": 1158.7,
+    "back-new": 1064.65,
+    "doctor": 46.7,
+    "lr-cut": 1956.0,
+    "nothing": 1926.0,
+    "perfect": 22.7,
+    "reinit": 218.0,
+    "repair": 534.0,
+    "repair-cut": 615.0,
+    "reset": 1994.0,
+    "restart": 1095.45,
+    "simple": 181.7,
+    "try": 281.7
+   }
+  },
+  "seeds": [
+   210,
+   211,
+   212,
+   213,
+   214,
+   215,
+   216,
+   217,
+   218,
+   219
+  ],
+  "share_of_the_gap_closed": 0.7590361445783133
+ },
+ "notes": [
+  "result: D2: not judged here (no raw files), there: missing",
+  "result: D3: not judged here (no raw files), there: missing"
+ ]
+}

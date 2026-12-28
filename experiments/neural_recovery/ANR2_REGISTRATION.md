@@ -1,6 +1,6 @@
 # ANR-2: can a system choose the right response to a fault it has never seen?
 
-Date: 2026-12-28. Status: **registered, nothing built or run.** Building and running need the owner's yes. It follows [ANR-1](ANR1_RESULTS.md), which showed that there is something to choose when the right answer is known.
+Date: 2026-12-28. Status: **approved by the owner on 2026-12-28 and being built.** It follows [ANR-1](ANR1_RESULTS.md), which showed that there is something to choose when the right answer is known.
 Everything is invented: the same tiny network, trained from zero on this computer. No language model is trained. The result says nothing about large training runs.
 
 **The question:** a run is not going well, or perhaps it is. Nobody says what happened. Can a fixed program look at the run, choose one of ten responses and lose fewer steps than simple habits, **on kinds of faults that did not exist when it was written?**
