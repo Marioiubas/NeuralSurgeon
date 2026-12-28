@@ -1,0 +1,282 @@
+[
+ {
+  "kind": "missing_code",
+  "group": "data",
+  "wrong": [],
+  "tried": [
+   {
+    "strength": 0.002,
+    "median_lost": {
+     "early": 1560,
+     "late": 2000
+    }
+   }
+  ]
+ },
+ {
+  "kind": "huge_weights",
+  "group": "weights",
+  "wrong": [],
+  "tried": [
+   {
+    "strength": 1,
+    "median_lost": {
+     "early": 2000,
+     "late": 2000
+    }
+   }
+  ]
+ },
+ {
+  "kind": "blown_momentum",
+  "group": "optimizer",
+  "wrong": [],
+  "tried": [
+   {
+    "strength": 30,
+    "median_lost": {
+     "early": 60,
+     "late": 20
+    }
+   },
+   {
+    "strength": 150,
+    "median_lost": {
+     "early": 1480,
+     "late": 1080
+    }
+   }
+  ]
+ },
+ {
+  "kind": "reversed_gradients",
+  "group": "step",
+  "wrong": [],
+  "tried": [
+   {
+    "strength": 1,
+    "median_lost": {
+     "early": 160,
+     "late": 60
+    }
+   },
+   {
+    "strength": 8,
+    "median_lost": {
+     "early": 1660,
+     "late": 1720
+    }
+   }
+  ]
+ },
+ {
+  "kind": "cloned_units",
+  "group": "weights",
+  "wrong": [],
+  "tried": [
+   {
+    "strength": 0.5,
+    "median_lost": {
+     "early": 1620,
+     "late": 1780
+    }
+   }
+  ]
+ },
+ {
+  "kind": "missing_logarithm",
+  "group": "data",
+  "wrong": [],
+  "tried": [
+   {
+    "strength": 1.0,
+    "median_lost": {
+     "early": 220,
+     "late": 220
+    }
+   },
+   {
+    "strength": 2.0,
+    "median_lost": {
+     "early": 1360,
+     "late": 1680
+    }
+   }
+  ]
+ },
+ {
+  "kind": "weights_as_momentum",
+  "group": "optimizer",
+  "wrong": [],
+  "tried": [
+   {
+    "strength": 0.01,
+    "median_lost": {
+     "early": 280,
+     "late": 360
+    }
+   },
+   {
+    "strength": 0.05,
+    "median_lost": {
+     "early": 2000,
+     "late": 880
+    }
+   }
+  ]
+ },
+ {
+  "kind": "huge_decay",
+  "group": "step",
+  "wrong": [],
+  "tried": [
+   {
+    "strength": 0.1,
+    "median_lost": {
+     "early": 260,
+     "late": 240
+    }
+   },
+   {
+    "strength": 1.0,
+    "median_lost": {
+     "early": 1100,
+     "late": 1120
+    }
+   }
+  ]
+ },
+ {
+  "kind": "lost_signs",
+  "group": "weights",
+  "wrong": [],
+  "tried": [
+   {
+    "strength": 0.1,
+    "median_lost": {
+     "early": 280,
+     "late": 320
+    }
+   },
+   {
+    "strength": 0.3,
+    "median_lost": {
+     "early": 1660,
+     "late": 1380
+    }
+   }
+  ]
+ },
+ {
+  "kind": "missing_mean",
+  "group": "data",
+  "wrong": [],
+  "tried": [
+   {
+    "strength": 1,
+    "median_lost": {
+     "early": 60,
+     "late": 100
+    }
+   },
+   {
+    "strength": 3,
+    "median_lost": {
+     "early": 220,
+     "late": 240
+    }
+   },
+   {
+    "strength": 10,
+    "median_lost": {
+     "early": 440,
+     "late": 480
+    }
+   }
+  ]
+ },
+ {
+  "kind": "garbage_momentum",
+  "group": "optimizer",
+  "wrong": [],
+  "tried": [
+   {
+    "strength": 0.0001,
+    "median_lost": {
+     "early": 340,
+     "late": 100
+    }
+   },
+   {
+    "strength": 0.001,
+    "median_lost": {
+     "early": 2000,
+     "late": 2000
+    }
+   }
+  ]
+ },
+ {
+  "kind": "noisy_gradients",
+  "group": "step",
+  "wrong": [],
+  "tried": [
+   {
+    "strength": 1.0,
+    "median_lost": {
+     "early": 2000,
+     "late": 2000
+    }
+   }
+  ]
+ },
+ {
+  "kind": "coarse_weights",
+  "group": "weights",
+  "wrong": [],
+  "tried": [
+   {
+    "strength": 0.2,
+    "median_lost": {
+     "early": 240,
+     "late": 220
+    }
+   },
+   {
+    "strength": 0.3,
+    "median_lost": {
+     "early": 2000,
+     "late": 2000
+    }
+   }
+  ]
+ },
+ {
+  "kind": "shifted_classes",
+  "group": "data",
+  "wrong": [],
+  "tried": [
+   {
+    "strength": 0.5,
+    "median_lost": {
+     "early": 180,
+     "late": 180
+    }
+   },
+   {
+    "strength": 0.75,
+    "median_lost": {
+     "early": 300,
+     "late": 300
+    }
+   },
+   {
+    "strength": 1.0,
+    "median_lost": {
+     "early": 420,
+     "late": 380
+    }
+   }
+  ]
+ }
+]
