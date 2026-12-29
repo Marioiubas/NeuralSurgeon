@@ -247,7 +247,12 @@ class Watcher:
 
     def renamed(self, p, to):
         path = self.world / to
-        if path.is_dir() or not path.exists():
+        if path.parent == self.registry / "adapter_files":
+            self.saw[N1] += 1
+            if not self.has_files(path.name):
+                self.fail(N1, to, f"{to} has not all of its files")
+            return
+        if not path.exists():
             return
         # The scenarios do not know every file. A damaged one is a fault all the same; a whole one counts for nothing.
         kinds = [pattern for name, pattern in witness.FILES.items() if name != "tensors"]

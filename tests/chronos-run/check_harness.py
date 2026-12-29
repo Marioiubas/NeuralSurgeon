@@ -356,6 +356,8 @@ ALTERED = (
     ("control-one-after-the-other", 2, "join", without("runs/r-2/scalars/part-*.parquet"), "n4"),
     ("control-one-after-the-other", 2, "analyze", unseen, "n5"),
     ("control-two-names", 2, "make-dir claim-dir", joins, "n6"),
+    ("control-register-in-turn", 2, "rename-copy", without("home/registry/adapter_files/*/*.safetensors"), "n1"),
+    ("control-register-in-turn", 2, "rename-copy", without("home/registry/adapter_files/*/neuralsurgeon.json"), "n1"),
     ("control-register-in-turn", 2, "rename-record", same_version, "n7"),
     ("control-register-in-turn", 2, "rename-record", without("home/registry/adapters/*.json"), "n7"),
     ("control-register-in-turn", 2, "rename-record", without("home/registry/adapter_files/*/*.safetensors"), "n8"),

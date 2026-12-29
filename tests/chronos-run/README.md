@@ -59,7 +59,7 @@ Otherwise the run is `inconclusive`, with the reason, and none of its results co
 
 | Check | It fails if |
 |---|---|
-| `n1` | A file cannot be read whole at the moment at which it gets its final name |
+| `n1` | A file cannot be read whole at the moment at which it gets its final name, or the copy of an adapter does not have all of its files then |
 | `n2` | A resumed training has another learning rate, random state, batch or weights than the uninterrupted one. Since `1c74c4f` the rate, and with it the weights, may be a call of the scheduler behind if a warning says so, or if the loop was left by `break` within two steps, as NeuralSurgeon's README says. At `afa2700` also after Ctrl-C within `scheduler.step()`, which its README names since then. Until its rate differs, a training has to have the right weights, bit for bit; after that they are not compared. |
 | `n3` | A resume does not use the newest complete snapshot, or does not say that it uses an older one |
 | `n4` | A run that has ended lacks steps that its `meta.json` does not count |
