@@ -62,7 +62,7 @@ Bold: more than 35 steps better than the other of the two. Below zero: the run w
 ## What follows, as registered
 
 - **No function.** `ns.check_snapshots` and the command `neuralsurgeon snapshots` are removed from this branch; they never were on `main`. The code is kept with the study, as [`ckp2_snapshots.py`](ckp2_snapshots.py). The simple form is no way out: its F2 does not hold either.
-- **The recommendation is the habit:** compare the stored snapshots on the same held-out examples and go back to the one with the lowest loss. That needs no new method. With the limits named here, it is a recommendation from small invented worlds.
+- **The recommendation is the habit:** compare the stored snapshots on the same held-out examples and go back to the one with the lowest loss. That needs no new method. With the limits named here, it is a recommendation from small invented worlds. The owner agreed to a short tip in the README ("Which snapshot to go back to").
 - The function is not improved on these faults and tried again. They have now been seen.
 
 ## Is it valid?
