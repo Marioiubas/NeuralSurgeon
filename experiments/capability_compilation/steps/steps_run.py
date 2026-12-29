@@ -76,6 +76,8 @@ def call(text: str, limit: int, effort: str) -> Json:
             clock.cancel()
             if p.poll() is None and out["status"] != "replied":
                 p.kill()
+    names = {m: "writer model" if m.startswith(wsp2_run.MODEL) else "ANOTHER MODEL" for m in out["models"]}
+    out["models"] = sorted(set(names.values()))  # the records name no model
     return out | {"seconds": round(time.time() - began), "limit": limit, "effort": effort}
 
 
