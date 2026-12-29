@@ -1,0 +1,21 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-t20-end-stands-still",
+  "model": "neuralsurgeon-run-afa2700",
+  "scenario": "t20-end-stands-still",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"nodes": 3, "steps": 6, "snapshot_every": 0, "flush_every": 2, "bad_step": 5},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 18, "node": "n2", "analyze": {"run": "r"}},
+    {"at": 150, "node": "n3", "judge": {"run": "r"}}
+  ],
+  "faults": [
+    {"at": 1, "kind": "pause", "node": "n1", "before": "open-final-meta", "number": 6, "ticks": 40},
+    {"at": 1, "kind": "pause", "node": "n2", "before": "read-status", "number": 1, "ticks": 35},
+    {"at": 1, "kind": "pause", "node": "n2", "before": "rename-findings", "number": 1, "ticks": 30},
+    {"at": 1, "kind": "kill", "node": "n2", "before": "remove-findings", "number": 3}
+  ],
+  "description": "A run comes to its last heartbeat in time and then stands still for longer than one lasts, before it writes that it is over. An analysis that read the numbers before the last ones were written takes it for a dead run, and saves after it ended. It is killed before it removes that. The run is ok, has a fault in its last step, and its findings name none. docs/FORMAT.md names this only for a run that comes to its end without a heartbeat."
+}

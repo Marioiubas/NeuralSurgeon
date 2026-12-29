@@ -1,6 +1,6 @@
 name: chronos run harness
 
-# Kills, pauses and starves real trainings at three pinned commits, and keeps what they left. See
+# Kills, pauses and starves real trainings at four pinned commits, and keeps what they left. See
 # tests/chronos-run/README.md. It fails if a fault did not strike where it should, or if a known result changes. Some of
 # the known results are faults of NeuralSurgeon: those do not fail it.
 
@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        commit: [6f4e202, de4f368, 1c74c4f]
+        commit: [6f4e202, de4f368, 1c74c4f, afa2700]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:

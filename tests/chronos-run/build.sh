@@ -14,7 +14,8 @@ out=$(cd "$2" && pwd)
 git -C "$here" cat-file -e "$pin^{commit}" 2>/dev/null || git -C "$here" fetch -q --depth 1 origin "$pin"
 mkdir "$out/source"
 # git archive and not a worktree: nothing is left behind in the clone.
-git -C "$(git -C "$here" rev-parse --show-toplevel)" archive --format=tar "$pin" neuralsurgeon | tar -x -C "$out/source"
+git -C "$(git -C "$here" rev-parse --show-toplevel)" archive --format=tar -o "$out/source.tar" "$pin" neuralsurgeon
+tar -x -C "$out/source" -f "$out/source.tar"
 [ -f "$out/source/neuralsurgeon/store.py" ]
 gcc -std=gnu11 -Wall -Wextra -Werror -O2 -shared -fPIC -o "$out/gate.so" "$here/gate.c" -ldl
 "$python" -B - "$pin" "$out" "$here" <<'PY'

@@ -1,0 +1,19 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-n5-slow-run-read-in-between",
+  "model": "neuralsurgeon-run-afa2700",
+  "scenario": "n5-slow-run-read-in-between",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"nodes": 3, "steps": 6, "snapshot_every": 0, "flush_every": 2, "bad_step": 5},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 44, "node": "n2", "analyze": {"run": "r"}},
+    {"at": 77, "node": "n3", "judge": {"run": "r"}}
+  ],
+  "faults": [
+    {"at": 1, "kind": "pause", "node": "n1", "before": "open-stats", "number": 2, "ticks": 40},
+    {"at": 1, "kind": "pause", "node": "n2", "before": "rename-findings", "number": 1, "ticks": 27}
+  ],
+  "description": "The last numbers of a run take longer to write than a heartbeat lasts, and an analysis takes it for a dead one. The run goes on and ends before the analysis writes what it found. It will remove that and start again, but someone reads the run before it does, and passes it: the moment that docs/FORMAT.md names."
+}

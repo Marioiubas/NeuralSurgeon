@@ -74,6 +74,7 @@ class Process:
         self.waiting = {}  # connections that nobody has asked for yet
         self.puts = self.gets = 0
         self.closing = False
+        self.ending = False  # it is closing, and has written tensors.json
         self.dir = None  # the run directory it records in
         self.first = 0  # the step its loop starts with
         self.trained = {}
@@ -103,6 +104,7 @@ class Process:
 class Coordinator:
     def __init__(self, scenario, version, world, folder, start, watcher, tick):
         self.scenario, self.version, self.world, self.folder = scenario, version, world, folder
+        self.settled = version in ("settled", "kept")
         self.tick = tick  # how many seconds the processes' wall clock shows for a tick
         self.start_process, self.watcher = start, watcher
         self.heap, self.sequence, self.now = [], 0, 0
@@ -206,9 +208,13 @@ class Coordinator:
         if inside == "meta.json":
             return (f"{call}-{'final-meta' if p.closing else 'meta'}", self.meta_number(p))
         if inside == "tensors.json":
-            return (f"{call}-tensors", 1) if p.closing and self.version == "settled" else None
+            p.ending = p.closing and call == "rename"
+            return (f"{call}-tensors", 1) if p.closing and self.settled else None
         if inside == "findings.json":
             return (f"{call}-findings", p.analyses)
+        if inside == "control/live.json" and self.version == "kept":
+            # Only the last one is a step of its own. The others come within a step of the training.
+            return ("heartbeat", 1) if p.ending else None
         if m := re.match(r"(stats|scalars)/part-(\d+)\.parquet$", inside):
             return (f"{call}-{m[1]}", int(m[2]))
         if m := re.match(r"snapshots/(step|state)-(\d+)\.pt$", inside):
@@ -237,7 +243,7 @@ class Coordinator:
         if (m := re.match(r"snapshots/state-(\d+)\.pt$", inside)) and p.removed == int(m[1]):
             # Without a scheduler there is never such a file, and the attempt is no step.
             return ("remove-state", p.removed) if self.scenario["cluster"]["scheduler"] != "none" else None
-        if self.version == "settled":
+        if self.settled:
             if inside == "findings.json":
                 p.findings_removed += 1
                 return ("remove-findings", 3 if p.verb == "analyze" else p.findings_removed)

@@ -34,6 +34,7 @@ CALLS = {
     "remove-state": ("unlink", FILES["state"]),
     "remove-findings": ("unlink", FILES["findings"]),
     "remove-heartbeat": ("unlink", RUN + r"control/live\.json"),
+    "heartbeat": ("open", RUN + r"control/live\.json" + TEMPORARY),
     "make-copy": ("mkdir", COPY + r"\.tmp"),
     "fill-copy": ("open", COPY + r"\.tmp/.+"),
     "rename-copy": ("rename", COPY + r"\.tmp"),
@@ -86,7 +87,8 @@ def is_step(words):
     """Whether a thread that asks with these words is at a step at all, and not within one."""
     if words[0] in ("step", "queue", "writer"):
         return True
-    calls = [("read", FILES["cache"]), *CALLS.values()]
+    # Most heartbeats come within a step of the training. The one that is a step follows the rename of tensors.json.
+    calls = [("read", FILES["cache"]), *(call for step, call in CALLS.items() if step != "heartbeat")]
     calls += [(call, FILES[name] + TEMPORARY) for call in ("open", "write", "rename") for name in FILES]
     return any(words[0] == call and named(pattern).fullmatch(words[1]) for call, pattern in calls)
 
@@ -168,12 +170,33 @@ def no_event(strike, log):
     return None
 
 
-def place(strike, log):
+def no_heartbeat(strike, log):
+    """It has its name, or there was no room for it."""
+    mine = [x for x in log[: strike["calls"]] if x[0] == strike["command"] and "/control/live.json" in x[3]]
+    if mine and (mine[-1][2:3] == ("rename",) or any(x[5] == errno.ENOSPC for x in mine[-2:])):
+        return None
+    return "the heartbeat was not over"
+
+
+def not_the_last(strike, steps, log):
+    """Most heartbeats are part of a step of the training. The one that is a step comes when the writing thread is done,
+    and right after tensors.json."""
+    mine = [x for x in log[: strike["calls"]] if x[0] == strike["command"] and x[2] in ("open", "write", "rename")]
+    others = [x[3] for x in mine if "/control/live.json" not in x[3]]
+    joined = any(s[3:5] == (strike["command"], "join") for s in steps[: strike["done"]])
+    if joined and others and named(FILES["tensors"] + TEMPORARY).fullmatch(others[-1]):
+        return None
+    return "it was not the last heartbeat of the run"
+
+
+def place(strike, steps, log):
     """Why this strike was not where the scenario says; None if it was."""
     before = strike["when"] == "before"
     words = strike["asks"] if before else strike["asked"]
     if not asks(words, strike["step"], strike["number"]):
         return f"the thread was at {' '.join(words)}"
+    if strike["step"] == "heartbeat" and (why := not_the_last(strike, steps, log)):
+        return why
     reached = REACHED.get(strike["step"])
     if reached is not None:
         last, wanted = strike["last_trained"], strike["number"] + reached
@@ -195,6 +218,8 @@ def place(strike, log):
             return "it had made no run directory"
         if strike["step"] == "append-event" and (why := no_event(strike, log)):
             return why
+    if strike["step"] == "heartbeat" and (why := no_heartbeat(strike, log)):
+        return why
     if strike["step"] in CALLS:
         call, pattern = CALLS[strike["step"]]
         mine = [x for x in log[: strike["calls"]] if x[0] == strike["command"] and x[2] == call and not x[5]]
@@ -273,7 +298,7 @@ def doubts(faults, struck, commands, steps, log):
     for s in struck:
         about = f"fault {s['fault']} ({s['kind']} {s['when']} {s['step']} {s['number']})"
         fault = faults[s["fault"] - 1]
-        why = [place(s, log), effect(s, commands, steps, log), due(s, fault, struck, steps)]
+        why = [place(s, steps, log), effect(s, commands, steps, log), due(s, fault, struck, steps)]
         out += [f"{about}: {w}" for w in why if w]
     if why := room(struck, log):
         out.append(why)

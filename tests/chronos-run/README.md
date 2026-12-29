@@ -13,6 +13,7 @@ It is a test of an implementation on one host. It is no observation of productio
 | `6f4e202` | found | `main` of 2026-12-20, in which T1 to T6 were found |
 | `de4f368` | repaired | `main` after pull request 12 |
 | `1c74c4f` | settled | `main` after pull requests 13 and 14 |
+| `afa2700` | kept | `main` after pull request 15: the heartbeat is kept until the run has ended |
 
 ## Use
 
@@ -39,8 +40,8 @@ The exit status is 1 if a run did not happen as its scenario says, if two runs o
 | `witness.py` | Looks up again, from other evidence, whether each fault struck where the scenario says |
 | `checks.py` | Reads what is on the disk after each step, and holds the eight checks against it |
 | `harness.py` | Runs scenarios and writes what happened |
-| `scenarios/` | 39 scenarios, byte for byte as in Chronos |
-| `known.json` | What Chronos's models give for them at each commit: 35, 34 and 37 of the 39. Of the others, three name a step that the older two commits do not have, and in two the fault cannot strike at the later two. One is left out because the model is wrong there: `t18-late-error` at `6f4e202`, where closing a run also ends the step that was cut short |
+| `scenarios/` | 46 scenarios, byte for byte as in Chronos |
+| `known.json` | What Chronos's models give for them at each commit: 36, 36, 44 and 43 of the 47. The others name a step that the commit does not have, or a fault that cannot strike there. Two are left out because the model is wrong there: `t18-late-error` and `t18-late-error-later` at `6f4e202`, where closing a run also ends the step that was cut short |
 
 ## When a run counts
 
@@ -57,33 +58,37 @@ Otherwise the run is `inconclusive`, with the reason, and none of its results co
 | Check | It fails if |
 |---|---|
 | `n1` | A file cannot be read whole at the moment at which it gets its final name |
-| `n2` | A resumed training has another learning rate, random state, batch or weights than the uninterrupted one. At `1c74c4f` the rate, and with it the weights, may be a call of the scheduler behind if a warning says so, or if the loop was left by `break` within two steps, as NeuralSurgeon's README says |
+| `n2` | A resumed training has another learning rate, random state, batch or weights than the uninterrupted one. Since `1c74c4f` the rate, and with it the weights, may be a call of the scheduler behind if a warning says so, or if the loop was left by `break` within two steps, as NeuralSurgeon's README says. At `afa2700` also after Ctrl-C within `scheduler.step()`, which its README names since then. Until its rate differs, a training has to have the right weights, bit for bit; after that they are not compared. |
 | `n3` | A resume does not use the newest complete snapshot, or does not say that it uses an older one |
 | `n4` | A run that has ended lacks steps that its `meta.json` does not count |
-| `n5` | A run has findings, or has none, from an analysis that did not see all steps, and no `lost_records` finding says so |
+| `n5` | A run has findings, or has none, from an analysis that did not see all steps, and no `lost_records` finding says so. At `afa2700` one moment is excused, and counted as `partial_findings_excused`: the one that `docs/FORMAT.md` names. The run came to its last heartbeat without having had one for more than 15 seconds, and the analysis had found it like that, or did right after. The time is the one in `control/live.json`. A last heartbeat that found the disk full counts as one. A run that leaves it out is not excused, and neither is one that had it in time and stood still only after it. What was saved may stay only if the one who had to remove it was killed before that: the run what was saved before its end, the analysis what it saved later or left there when it saw the end |
 | `n6` | Two trainings record in one directory |
 | `n7` | An adapter that was reported as registered is not in the registry, or two have the same name and version |
 | `n8` | A registered adapter's files are not there, or are another's |
 
 ## The scenarios are known ones
 
-All 39 had a result before this harness existed. CI compares each one with it, so none of what it finds here is a discovery.
+All 47 have a result that Chronos's models gave, and 39 of them had it before this harness existed. The five `n5-slow-run-*` show the moment that `docs/FORMAT.md` names since `afa2700`, and the two `t20-*` what is beside it. `t18-late-error-later` is `t18-late-error` with more steps before the error. CI compares each one with it, so none of what it finds here is a discovery.
 
 | Scenarios | What was known |
 |---|---|
 | `t1-*`, `t3-*` to `t6-*`, `t13-*`, `t14-*`, `t18-*` | Faults that were reported to NeuralSurgeon, with the numbers of Chronos's reports. Those named `6f4e202` were repaired |
-| `n5-*` | An analysis of an ended run that is killed or overtaken while another one works (reported, open) |
+| `n5-*` | An analysis that the end of the run overtakes, and a kill just then. Reported, and repaired at `afa2700` for a run that still says that it goes on |
+| `t20-*` | An analysis takes a run for dead that was only busy, and saves when that run has ended. In `t20-run-goes-on` the run has a heartbeat again in between. In `t20-end-stands-still` it had its last one in time and stood still only then. `docs/FORMAT.md` names neither, so `n5` fails |
 | `control-*` | No fault, or one that is found: nothing may fail |
 | The others | The model's own small cases for one check each |
 
 ## What it keeps
 
-Each run has a folder: `observation.json` in the format `chronos-observation/1`, with every exit status; `record.json` with the steps in order, the evidence for each fault and every call on a file; `logs/` with the output of each process; and `world/` with the run directories and the registry as they were left. In CI all of it is uploaded, whether the runs were good or not, and kept for 30 days.
+Each run has a folder: `observation.json` in the format `chronos-observation/1`, with every exit status and the digests of what ran; `record.json` with the steps in order, the evidence for each fault and every call on a file; `logs/` with the output of each process; and `world/` with the run directories and the registry as they were left. In CI all of it is uploaded, whether the runs were good or not, and kept for 30 days.
 
 ## Limits
 
 - One order of the threads for each scenario. Real machines have many.
 - `RunWriter` has two settings that `inspect()` does not pass on: how long it waits before it writes, and how much may wait in its queue. The harness sets both on the object: no writing by the clock, and in `queue-too-long` room for two batches.
+- `neuralsurgeon analyze` looks at a run's status for itself since `afa2700`. The harness counts those two looks as numbers 4 and 5 of `read-status`, after the three within the analysis.
+- A command that fails has the result 1 here, whatever its own exit status is, because the model does not tell them apart. `neuralsurgeon analyze` ends with 2 after an error; that number is among the `exit_statuses` of `observation.json`.
+- NeuralSurgeon is Python and has no binary. What the observation calls `binary_sha256` is the digest of a list with one line for each source file: its name, a zero byte and its SHA-256. `archive_sha256` is that of `source.tar`, as `git archive` made it. Both are computed again before each use, and a build whose `source/` has other files in it is refused.
 - A tick is a second on the processes' clock, so NeuralSurgeon writes its heartbeat at every step. At `6f4e202` a heartbeat that finds a full disk ends the training with an error. Chronos's model of that commit has no heartbeat. For its three scenarios with a full disk a tick is therefore a millisecond, as short as a training step, and no heartbeat is due. `--tick 1` shows the other case. The later commits do not have this fault, and there a tick is always a second.
 - The files that the model does not know (`control/`, `hist/`, `blackbox/`, and `tensors.json` during a training) are written and get no step of their own. `n1` fails if one of them is damaged, and does not count them otherwise. On a full disk they fail too.
 - The digest of an adapter's small configuration file is in the cache from the start, because the scenarios speak of the digest of the weights.

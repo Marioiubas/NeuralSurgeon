@@ -9,6 +9,7 @@ holds the thread there until the coordinator lets it go on. Files are held in th
 A few settings of `RunWriter` that `inspect()` does not pass on are set on the object: see `settle`.
 """
 
+import contextlib
 import ctypes
 import hashlib
 import json
@@ -56,7 +57,7 @@ def watch():
     import shutil
     import threading
 
-    from neuralsurgeon import analysis, distributed, recorder, store
+    from neuralsurgeon import analysis, cli, distributed, recorder, store
     from neuralsurgeon.tune import adapters, registry
 
     mon, tool = sys.monitoring, 4
@@ -119,6 +120,12 @@ def watch():
         if f.f_back.f_code is adapters.register.__code__:
             step("clear-copy" if str(f.f_locals["path"]).endswith(".tmp") else "remove-files")
 
+    def status(f):
+        if f.f_back.f_code is not cli._cmd_analyze.__code__:
+            step("read-status", nth("read-status"))
+        else:  # the command itself looks, before the analysis and after it
+            step("read-status", 3 + nth("the command's look"))
+
     def os_lock(f):
         number = 1 if under(f, registry.Registry.file_hash.__code__) else 2
         step("lock" if f.f_locals["on"] else "unlock", number)
@@ -144,8 +151,8 @@ def watch():
         starts[store.claim_dir] = lambda f: step("claim-dir")
         starts[writer._write_events] = write_events
         starts[registry._os_lock] = os_lock
-    if ORDER["version"] == "settled":
-        starts[analysis._status] = lambda f: step("read-status", nth("read-status"))
+    if ORDER["version"] in ("settled", "kept"):
+        starts[analysis._status] = status
     on_start = {fn.__code__: do for fn, do in starts.items()}
 
     def started(code, _):
@@ -315,6 +322,23 @@ def reference():
     model, opt, sched = training()
     loop(model, opt, sched, 0, None)
     note(ended=weights(model))
+    if sched is not None:
+        for n in range(1, SET["steps"]):
+            note(lost=n, rates=without_call(n))
+
+
+def without_call(lost):
+    """The learning rate of each step, if this call of the scheduler counts and changes nothing: Ctrl-C within it."""
+    _, opt, sched = training()
+    rates = []
+    for call in range(1, SET["steps"] + 1):
+        rates.append(opt.param_groups[0]["lr"].hex())
+        opt.step()
+        Interrupt.now = call == lost
+        with contextlib.suppress(KeyboardInterrupt):
+            sched.step()
+    Interrupt.now = False
+    return rates
 
 
 # ---------------------------------------------------------------- the other commands
@@ -326,7 +350,8 @@ def analyze():
 
     code = main(["analyze", str(RUNS / ARGS["run"])])
     if code:
-        raise SystemExit(code)
+        note(status=code)
+        raise SystemExit(1)  # the scenario only says that it failed; its own status is in the observation
 
 
 def adapter():

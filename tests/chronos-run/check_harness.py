@@ -8,6 +8,8 @@
 2. A kill after a step comes when all of the step is done, also of a step that is more than one call.
 3. The evidence for each fault is altered, one thing at a time. witness.py must say which.
 4. What a good run left is altered, one thing at a time. The check that is about it must fail, and did not before.
+5. NeuralSurgeon itself is altered, in a copy: it leaves out the last heartbeat of a run, or findings about a part. n5
+   must fail.
 
 Whether the results are the known ones is not asked here, but by `harness.py --known`.
 """
@@ -16,6 +18,7 @@ import argparse
 import concurrent.futures
 import json
 import os
+import shutil
 import sys
 import threading
 from pathlib import Path
@@ -59,6 +62,10 @@ class StopsAtOnce(Coordinator):
     def is_over(self, thread):
         return True
 
+    def meaning(self, p, words):
+        here = super().meaning(p, words)
+        return None if here == ("heartbeat", 1) and words[0] != "open" else here
+
 
 class ShortPause(Coordinator):
     def push(self, due, what):
@@ -76,6 +83,14 @@ class ReadsWrongly(Coordinator):
         return here
 
 
+class AnyHeartbeat(Coordinator):
+    """Takes each heartbeat for the last one."""
+
+    def meaning(self, p, words):
+        here = super().meaning(p, words)
+        return ("heartbeat", 1) if here is None and "/control/live.json" in words[1] else here
+
+
 WRONG = {
     "found": (
         (NoRoomEver, "t3-gap", "did not say so"),
@@ -87,13 +102,22 @@ WRONG = {
     ),
     "repaired": (),
     "settled": ((ShortPause, "n5-read-in-between", "went on at tick"),),
+    "kept": (
+        (ShortPause, "n5-slow-run-read-in-between", "went on at tick"),
+        (AnyHeartbeat, "n5-slow-run-old-heartbeat", "not the last heartbeat"),
+    ),
 }
 
 
-def beat(run):
-    """Whether the last heartbeat is of the tick of the kill."""
+def beat(run, before=0):
+    """Whether the last heartbeat says the tick of the kill, or one `before` it."""
     live = json.loads((run.world / "runs" / "r" / "control" / "live.json").read_text())
-    return live["time"] == EPOCH + run.coordinator.struck[0]["tick"]
+    return live["time"] == EPOCH + run.coordinator.struck[0]["tick"] - before
+
+
+def last_beat(run):
+    """The one while the run ends takes the time before it asks for its file, so within the step before."""
+    return beat(run, before=1)
 
 
 # Steps that are more than one call: the number to stop at, and what has to be there when it is done.
@@ -101,6 +125,7 @@ MORE_THAN_ONE_CALL = {
     "claim-dir": (None, lambda run: (run.world / "runs" / "r").is_dir()),
     "append-event": (0, lambda run: '"step": 0' in (run.world / "runs" / "r" / "events.jsonl").read_text()),
     "optimizer-step": (2, beat),  # nothing is due for the writing thread here
+    "heartbeat": (None, last_beat),
 }
 
 
@@ -172,6 +197,11 @@ def tampered(run):
                 3: ({"a": [7, False]}, "is not there under its name"),
             }[done]
             yield one(i, says, "disk", struck=strike(disk=wrong))
+        if s["step"] == "heartbeat":
+            other = [(*x[:4], "x", x[5]) if x[4] == "join" else x for x in steps]
+            yield one(i, "not the last heartbeat", "still writing", steps=other)
+            other = [(*x[:3], x[3].replace("tensors", "x"), *x[4:]) for x in log]
+            yield one(i, "not the last heartbeat", "no tensors", log=other)
         if s["step"] == "append-event" and not before:
             yield one(i, "is not the last in events.jsonl", "disk", struck=strike(disk={}))
         if not before and s["asked"][0] == "step":
@@ -180,7 +210,7 @@ def tampered(run):
 
 
 # How many cases that makes. With fewer, something is missing in the tables of witness.py.
-CASES = {"found": 96, "repaired": 20, "settled": 45}
+CASES = {"found": 96, "repaired": 20, "settled": 45, "kept": 115}
 
 
 def judged(faults, struck, status, steps, log):
@@ -216,6 +246,14 @@ def trained(**what):
     return do
 
 
+def a_call_lost(w, p):
+    """The rate is that after a Ctrl-C within the scheduler's last call before the snapshot. There was none."""
+    folder = w.runs / p.args["from"] / "snapshots"
+    state = checks.read_pt(folder / f"state-{w.start[p.number]:07d}.pt")["state"]["scheduler"]
+    note = p.notes[-1]
+    note["rate"] = w.reference["lost"][state["last_epoch"]][note["trained"]]
+
+
 def other_weights(w, p):
     next(n for n in p.notes if "loaded" in n)["weights"] = "0" * 16
 
@@ -235,6 +273,46 @@ def unseen(w, p):
 
 def joins(w, p):
     p.dir = "r"
+
+
+def fresh(w, p):
+    w.beats["r"] = w.clock()
+
+
+def later(w, p):
+    """The last heartbeat before the end says another time when the harness looks. The analysis finds the real one."""
+    if max(p.trained, default=0) < w.scenario["cluster"]["steps"] - 1:
+        return False
+    path = w.world / "runs/r/control/live.json"
+    text = path.read_text()
+    path.write_text(json.dumps(dict(json.loads(text), time=json.loads(text)["time"] + 60)))
+    return lambda: path.write_text(text)
+
+
+def looked_for_findings(w, p):
+    """One more call in the log: it removed findings, and yet they are there."""
+    with open(p.log, "a") as f:
+        f.write("1\tunlink\truns/r/findings.json\t\t0\n")
+
+
+def stays(w, p):
+    """The last analysis of three saves what the first one found, about a part, and nobody was killed."""
+    if p.analyses < 3:
+        return False
+
+    def do():
+        (w.world / "runs/r/findings.json").write_text("[]")
+        w.seen[2] = {1: {0, 1}}
+
+    return do
+
+
+def saved_later(w, p):
+    w.late.add(2)
+
+
+def no_last_beat(w, p):
+    w.ending.discard(p.number)
 
 
 def same_version(w, p):
@@ -263,19 +341,83 @@ ALTERED = (
     ("control-register-in-turn", 2, "rename-record", without("home/registry/adapter_files/*/neuralsurgeon.json"), "n8"),
 )
 
+# What is asked only since these commits.
+ALTERED_SINCE = {
+    # There t18-interrupt breaks n2 as it is.
+    "settled": (("t13-too-short", 2, "load-state", no_warnings, "n2"),),
+    "kept": (
+        ("t18-interrupt", 2, "optimizer-step", trained(rate=(0.5).hex()), "n2"),
+        ("t13-too-short", 2, "load-state", no_warnings, "n2"),
+        ("t18-late-error", 2, "load-state", no_warnings, "n2"),
+        # Findings about a part of a run that had a heartbeat are not the ones that FORMAT.md excuses.
+        ("n5-slow-run-read-in-between", 2, "read-status", fresh, "n5"),
+        ("n5-slow-run-analysis-killed", 2, "read-status", fresh, "n5"),
+        ("n5-slow-run-killed", 2, "read-status", fresh, "n5"),
+        ("n5-slow-run-analysis-killed", 1, "rename-meta", later, "n5"),
+        ("n5-slow-run-analysis-killed", 2, "rename-findings", looked_for_findings, "n5"),
+        ("n5-slow-run-read-in-between", 2, "rename-findings", stays, "n5"),
+        # Not the one who had to remove them was killed.
+        ("n5-slow-run-killed", 1, "rename-final-meta", saved_later, "n5"),
+        ("n5-slow-run-analysis-killed", 1, "rename-tensors", no_last_beat, "n5"),
+        ("t18-late-error-later", 2, "load-state", no_warnings, "n2"),
+        # The first step with another rate still has the right weights.
+        ("t18-interrupt", 2, "optimizer-step", trained(weights="0" * 16), "n2"),
+        ("t18-late-error-later", 2, "optimizer-step", a_call_lost, "n2"),
+    ),
+}
+
+
+# The writing thread stands still for longer than a heartbeat lasts, and the analysis looks when the run would have had
+# its last one.
+LOOKS_LATE = [
+    {"at": 1, "kind": "pause", "node": "n1", "before": "rename-stats", "number": 2, "ticks": 40},
+    {"at": 1, "kind": "pause", "node": "n2", "before": "read-status", "number": 1, "ticks": 19},
+    {"at": 1, "kind": "pause", "node": "n2", "before": "rename-findings", "number": 1, "ticks": 30},
+    {"at": 1, "kind": "kill", "node": "n2", "before": "remove-findings", "number": 3},
+]
+
+
+# As in n5-slow-run-killed, but the analysis looks at the run once more only when that has ended. Then it has to remove
+# what it saved, and that the run was killed is no excuse.
+SEES_THE_END = [
+    {"at": 1, "kind": "pause", "node": "n1", "before": "open-stats", "number": 2, "ticks": 40},
+    {"at": 1, "kind": "pause", "node": "n2", "before": "rename-findings", "number": 1, "ticks": 22},
+    {"at": 1, "kind": "pause", "node": "n2", "before": "read-status", "number": 3, "ticks": 10},
+    {"at": 1, "kind": "kill", "node": "n1", "before": "remove-findings", "number": 2},
+]
+NO_LAST_BEAT = (("recorder.py", "self.surgeon.heartbeat()  # the last one", "pass  # the last one"),)
+LEAVES_THEM = (
+    (
+        "analysis.py",
+        'if not partial or _status(path) == "running":\n            return out',
+        "_status(path)\n        return out",
+    ),
+    ("cli.py", "if was_running and not running:", "if False:"),
+)
+# (name of the copy, what is changed in it, scenario, faults if they are others)
+BROKEN = (
+    ("no-last-beat", NO_LAST_BEAT, "n5-slow-run-analysis-killed", None),
+    ("no-last-beat-looks-late", NO_LAST_BEAT, "n5-slow-run-analysis-killed", LOOKS_LATE),
+    ("leaves-them", LEAVES_THEM, "n5-slow-run-killed", SEES_THE_END),
+)
+
 
 def altering(command, steps, alter):
-    """A watcher that finds one thing altered, once."""
+    """A watcher that finds one thing altered, once. `alter` may say that it is too early, with False, or give what
+    makes it undone when the watcher has looked."""
 
     class Altering(checks.Watcher):
         done = False
 
         def follow(self, p):
             did = {t.last[0] for t in (p.main, p.writer) if t and t.last}
+            undo = None
             if not self.done and p.number == command and did & set(steps.split()):
-                self.done = True
-                alter(self, p)  # if there is nothing to alter this raises, and the check stops
+                undo = alter(self, p)  # if there is nothing to alter this raises, and the check stops
+                self.done = undo is not False
             super().follow(p)
+            if undo:
+                undo()
 
     return Altering
 
@@ -296,12 +438,12 @@ class Checker:
     def run(self, *args, **parts):
         return self.pool.submit(self.one, *args, **parts).result()
 
-    def one(self, name, label, coordinator=Coordinator, watcher=checks.Watcher, faults=None):
+    def one(self, name, label, coordinator=Coordinator, watcher=checks.Watcher, faults=None, build=None):
         """The run's doubts, the checks that failed, and the run."""
         scenario = self.scenarios[name]
         if faults:
             scenario = dict(scenario, faults=faults)
-        run = harness.Run(self.build, scenario, 1, self.out / label, parts=(coordinator, watcher))
+        run = harness.Run(build or self.build, scenario, 1, self.out / label, parts=(coordinator, watcher))
         o = run.run()
         return o["volatile"]["inconclusive_because"], [k.split("-")[0] for k in o["volatile"]["violations"]], run
 
@@ -384,6 +526,20 @@ class Checker:
         _, failed, _ = self.run(name, f"altered-{number}-{name}", watcher=altering(command, steps, alter))
         return check in failed, f"altered: {name} at {steps}, for {check}: fails {' '.join(failed) or 'NOTHING'}"
 
+    def broken(self, label, changes, name, faults):
+        """A copy of NeuralSurgeon that breaks n5. The same faults break nothing in the real one."""
+        build = self.out / label
+        shutil.copytree(self.build, build)
+        for file, line, other in changes:
+            path = build / "source/neuralsurgeon" / file
+            before, found, after = path.read_text().partition(line)
+            assert found and line not in after, (file, line)
+            path.write_text(before + other + after)
+        doubts, real, _ = self.run(name, f"real-{label}", faults=faults)
+        more, failed, _ = self.run(name, f"broken-{label}", faults=faults, build=build)
+        good = not doubts and not more and not real and failed == ["n5"]
+        return good, f"altered: NeuralSurgeon, {label}: {doubts + more or ''} fails {' '.join(failed) or 'NOTHING'}"
+
     def differs(self):
         """A training that is not that of the reference, although nothing interrupted it, is no evidence at all."""
         doubts, *_ = self.run(
@@ -403,14 +559,17 @@ def main():
     c = Checker(a.build.resolve(), a.out.resolve(), a.jobs)
     bad = total = 0
     faulty = [n for n in c.own if c.scenarios[n]["faults"]]
-    several = [s for s in MORE_THAN_ONE_CALL if s != "claim-dir" or c.version != "found"]
-    if c.version == "found":
-        several.remove("optimizer-step")  # as its model has no heartbeat, there is no more to it than one note
+    # The model of the first commit has no heartbeat, so there a step of the optimizer is no more than one note.
+    since = {"claim-dir": ("repaired", "settled", "kept"), "heartbeat": ("kept",)}
+    since["optimizer-step"] = since["claim-dir"]
+    several = [s for s in MORE_THAN_ONE_CALL if c.version in since.get(s, WRONG)]
+    altered = ALTERED + ALTERED_SINCE.get(c.version, ())
     # These threads wait for the runs, of which c.pool does a.jobs at a time.
     with concurrent.futures.ThreadPoolExecutor(100) as pool:
         places = [pool.submit(c.places, n) for n in faulty]
         jobs = [pool.submit(c.wrong, *w) for w in WRONG[c.version]]
-        jobs += [pool.submit(c.altered, i, *x) for i, x in enumerate(ALTERED, 1)] + [pool.submit(c.differs)]
+        jobs += [pool.submit(c.altered, i, *x) for i, x in enumerate(altered, 1)] + [pool.submit(c.differs)]
+        jobs += [pool.submit(c.broken, *b) for b in BROKEN] if c.version == "kept" else []
         jobs += [pool.submit(c.whole_steps, x) for x in several] + [pool.submit(c.evidence, n) for n in faulty]
         jobs += [pool.submit(c.misplaced, *x) for p in places for x in p.result()]
         cases = 0

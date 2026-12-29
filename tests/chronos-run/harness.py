@@ -24,13 +24,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import checks  # noqa: E402
 import witness  # noqa: E402
-from coordinator import Coordinator, Doubt, Process  # noqa: E402
+from coordinator import EPOCH, Coordinator, Doubt, Process  # noqa: E402
 
 # Pins for research only. They accept nothing. The word says which steps the source has.
 PINS = {
     "6f4e202382d7b98fb6249fb90953b52b5bff42d5471436ad369a3bf9d4aab941": "found",
     "de4f3687d6dcc5035ac9fdf4fbbe1f4e749a066bc4fac85b3dbc1972eff77eb4": "repaired",
     "1c74c4f7d6024c1297a49c81cb1db77612b20c1a022ec23918d7931c6322f0af": "settled",
+    "afa2700607fc973e22392ae176049125bf2dc26c5e097710320e804e12c0b590": "kept",
 }
 MODEL = "neuralsurgeon-run-"
 BASE = "bm_0000000000000000"
@@ -58,18 +59,22 @@ def git(*args):
 
 
 def digests(build):
-    """Of what build.sh made: the source of NeuralSurgeon, and gate.so."""
+    """Of what build.sh made: the source of NeuralSurgeon, the archive that it came in, and gate.so. The first is that
+    of a list with a line for each file: its name, a zero byte and its SHA-256."""
     source, h = build / "source", hashlib.sha256()
     for f in sorted(source.rglob("*")):
-        if f.is_file() and "__pycache__" not in f.parts:
+        if "__pycache__" in f.parts:
+            raise SystemExit(f"{f} is not from the commit, and Python would use it")
+        if f.is_file():
             h.update(f"{f.relative_to(source)}\0{sha256(f)}\n".encode())
-    return {"source_sha256": h.hexdigest(), "gate_sha256": sha256(build / "gate.so")}
+    archive, gate = sha256(build / "source.tar"), sha256(build / "gate.so")
+    return {"source_sha256": h.hexdigest(), "archive_sha256": archive, "gate_sha256": gate}
 
 
 def revision_of(build):
     """The commit in this folder, if it is still what build.sh made of it."""
     info = json.loads((build / "build.json").read_text())
-    if {k: info[k] for k in ("source_sha256", "gate_sha256")} != digests(build):
+    if any(info.get(k) != v for k, v in digests(build).items()):
         raise SystemExit(f"{build} is not what build.sh made")
     return info["revision"]
 
@@ -95,8 +100,8 @@ class Run:
         self.info = json.loads((build / "build.json").read_text())
         self.version = PINS[self.info["revision"]]
         self.parts = parts  # check_harness.py has its own
-        # NeuralSurgeon writes its heartbeat once a second and takes a run as alive for 15 s. The model of the settled
-        # commit says that these are 15 ticks. At the found commit a heartbeat on a full disk ends the training, and its
+        # NeuralSurgeon writes its heartbeat once a second and takes a run as alive for 15 s. The models of the later
+        # commits say that these are 15 ticks. At the found commit a heartbeat on a full disk ends the training, and its
         # model has no heartbeat; so there a tick is as short as a training step, and none is due (see README.md).
         full = any(f["kind"] == "full" for f in scenario["faults"])
         self.tick = tick or (0.001 if self.version == "found" and full else 1)
@@ -187,7 +192,8 @@ class Run:
             raise Doubt("the uninterrupted training without NeuralSurgeon failed")
         notes = [json.loads(line) for line in (self.folder / "logs" / "reference.jsonl").read_text().splitlines()]
         self.right["steps"].update({n["trained"]: n for n in notes if "trained" in n})
-        self.right["ended"] = notes[-1]["ended"]
+        self.right["ended"] = next(n["ended"] for n in notes if "ended" in n)
+        self.right["lost"] = {n["lost"]: n["rates"] for n in notes if "lost" in n}
 
     # ------------------------------------------------------------ the run
 
@@ -204,7 +210,7 @@ class Run:
         self.coordinator = c = coordinator(
             self.scenario, self.version, self.world, self.folder, self.start, w, self.tick
         )
-        w.now = lambda: c.now
+        w.now, w.clock = (lambda: c.now), (lambda: EPOCH + int(c.now * c.tick))
         try:
             if reference:
                 self.reference(reference)
@@ -263,7 +269,8 @@ class Run:
                 "inconclusive_because": doubts,
                 "outcome_seen": outcome,
                 "violations": {k: v for k, v in w.failed.items() if v},
-                "exit_statuses": {str(p.number): p.status for p in c.processes},
+                # That of `neuralsurgeon analyze` itself, where the process of this harness ends with 1.
+                "exit_statuses": {str(p.number): getattr(p, "own_status", p.status) for p in c.processes},
                 "ticks": c.now,
                 "elapsed_ms": int(elapsed * 1000),
                 "host": {
@@ -271,7 +278,12 @@ class Run:
                     "python": platform.python_version(),
                     "torch": self.info["torch"],
                 },
-                "binaries": {"gate_sha256": self.info["gate_sha256"], "source_sha256": self.info["source_sha256"]},
+                # The names are those of Chronos's campaigns. The program is Python: see `digests`.
+                "binary": {
+                    "binary_sha256": self.info["source_sha256"],
+                    "archive_sha256": self.info["archive_sha256"],
+                },
+                "gate_sha256": self.info["gate_sha256"],
             },
         }
         (self.folder / "observation.json").write_text(json.dumps(observation, indent=1) + "\n")

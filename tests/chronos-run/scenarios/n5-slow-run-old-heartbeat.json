@@ -1,0 +1,21 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-n5-slow-run-old-heartbeat",
+  "model": "neuralsurgeon-run-afa2700",
+  "scenario": "n5-slow-run-old-heartbeat",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"nodes": 3, "steps": 6, "snapshot_every": 0, "flush_every": 2, "bad_step": 5},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 12, "node": "n2", "analyze": {"run": "r"}},
+    {"at": 250, "node": "n3", "judge": {"run": "r"}}
+  ],
+  "faults": [
+    {"at": 1, "kind": "pause", "node": "n1", "before": "heartbeat", "number": 1, "ticks": 40},
+    {"at": 1, "kind": "pause", "node": "n2", "before": "read-status", "number": 1, "ticks": 58},
+    {"at": 1, "kind": "pause", "node": "n2", "before": "rename-findings", "number": 1, "ticks": 20},
+    {"at": 1, "kind": "kill", "node": "n2", "before": "remove-findings", "number": 3}
+  ],
+  "description": "The run stands still between the look at the clock for its last heartbeat and the writing of it. So that heartbeat is there and already too old. An analysis that read the numbers before the last ones were written then takes the run for a dead one. It is killed before it removes what it saved."
+}

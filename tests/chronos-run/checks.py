@@ -11,7 +11,9 @@ import json
 import re
 
 import witness
+from coordinator import IN_RUN, TEMPORARY, Doubt
 
+FRESH = 15  # seconds: NeuralSurgeon takes a run as alive for so long after a heartbeat
 CHECKS = (
     "n1-final-name-is-complete",
     "n2-resumed-as-uninterrupted",
@@ -74,6 +76,7 @@ def read_pt(path):
 class Watcher:
     def __init__(self, scenario, version, world, adapters, reference):
         self.scenario, self.version, self.world = scenario, version, world
+        self.settled, self.kept = version in ("settled", "kept"), version == "kept"
         self.scheduler = scenario["cluster"].get("scheduler", "none")
         self.adapters = adapters  # id -> (word, folder)
         self.reference = reference
@@ -81,13 +84,21 @@ class Watcher:
         self.saw = [0] * len(CHECKS)
         self.failed = {c: [] for c in CHECKS}
         self.said = set()
-        self.now = lambda: 0
+        self.now = self.clock = lambda: 0  # in ticks, and as the processes see it
         self.commands = {}  # those that started
         self.wrote = {}  # inode -> the command that wrote this file last
         self.owner = {}
         self.history = {}  # command -> its lineage's steps
         self.made_by, self.start = {}, {}
         self.behind, self.untold, self.told = {}, set(), set()
+        self.lost = {}  # command -> calls of the scheduler that were counted and may have changed nothing
+        self.beats = {}  # run directory -> the time in its last heartbeat
+        self.looked = {}  # analyses that rightly found a run without a fresh heartbeat, and which
+        self.ending = set()  # commands whose writing thread is done. What they beat now is the last heartbeat
+        self.last_beat = set()  # those that wrote it, or had no room for it, and came to it without a fresh one
+        self.late = set()  # analyses that saved their findings after the run had ended, or saw that it had
+        self.swept = set()  # who has looked for findings to remove after the run had ended
+        self.excused = 0
         self.listed = {}
         self.seen, self.found_by = {}, {}
         self.reported = {}
@@ -159,8 +170,14 @@ class Watcher:
             self.seen[p.number] = {c: self.rows(d, c) for c in self.history}
         if here[0] == "list-snapshots" and self.scheduler != "none":
             self.listed[p.number] = self.to_choose(p)
-        if here[0] == "read-findings" and self.version == "settled":
-            self.all_seen(p.args["run"])
+        if here[0] == "read-findings" and self.settled:
+            self.all_seen(p.args["run"], stays=False)
+        # When the run last said that it goes on, and not whether that is still there: a run that takes it away before
+        # it has ended is what was repaired as T17.
+        if here[0] == "read-status" and self.has_ended(p.args["run"]):
+            self.late.add(p.number)
+        elif here == ("read-status", 1) and self.still(p.args["run"]):
+            self.looked[p.number] = p.args["run"]
 
     def after(self, p, here, done):
         """A step is done, or was tried. Every process is held."""
@@ -168,6 +185,8 @@ class Watcher:
         for note in p.notes:
             self.take(p, note)
         p.notes.clear()
+        if here[0] == "join":
+            self.ending.add(p.number)
         if here[0] in ("make-dir", "claim-dir") and p.dir:
             self.saw[N6] += 1
             self.at_work[p.number] = p.dir
@@ -184,8 +203,12 @@ class Watcher:
     def follow(self, p):
         for tid, call, name, to, error in p.log_lines():
             self.log.append((p.number, tid, call, name, to, error))
+            self.heartbeats(p, call, name, to, error)
             # A second training of the same name finds the directory there, and at the first pin goes on in it.
             joined = call == "mkdir" and error == errno.EEXIST and self.version == "found"
+            of = IN_RUN.match(name)
+            if call == "unlink" and of and of[2] == "findings.json" and self.has_ended(of[1]):
+                self.swept.add(p.number)
             if error and not joined:
                 continue
             path = self.world / name
@@ -195,6 +218,31 @@ class Watcher:
                 self.wrote[path.stat().st_ino] = p.number
             if call == "rename":
                 self.renamed(p, to)
+
+    def still(self, d):
+        """Whether this run has not said for longer than an analysis waits that it goes on."""
+        return self.clock() - self.beats.get(d, 0) > FRESH
+
+    def has_ended(self, d):
+        return (self.meta(d) or {"status": "running"})["status"] != "running"
+
+    def heartbeats(self, p, call, name, to, error):
+        m = IN_RUN.match(TEMPORARY.sub("", name))
+        if not m or m[2] != "control/live.json" or not (call == "rename" or (call == "write" and error)):
+            return
+        d = m[1]
+        # A run that had a heartbeat shortly before its last one was only busy when it was found still. FORMAT.md does
+        # not name that, nor one that came to its last one in time and stood still only then. One that leaves it out is
+        # excused nothing.
+        if p.number in self.ending:
+            self.ending.discard(p.number)
+            if self.still(d):
+                self.last_beat.add(p.number)
+            else:
+                self.looked = {n: of for n, of in self.looked.items() if of != d}
+        if not error:
+            # The time in it, as NeuralSurgeon reads it: it may have been old when the file got its name.
+            self.beats[d] = (read_json(self.world / to) or {}).get("time", 0)
 
     def renamed(self, p, to):
         path = self.world / to
@@ -215,6 +263,7 @@ class Watcher:
             self.still_there()
         elif path.name == "findings.json":
             self.found_by[path.parent.name] = p.number
+            (self.late.add if self.has_ended(path.parent.name) else self.late.discard)(p.number)
 
     def still_there(self):
         there = [(r["id"], r["name"], r["version"]) for r in self.records()]
@@ -235,6 +284,8 @@ class Watcher:
             p.registered = note["registered"]
         elif "judged" in note:
             p.verdict = note["judged"]
+        elif "status" in note:
+            p.own_status = note["status"]
 
     # ------------------------------------------------------------ n2 and n3
 
@@ -290,9 +341,14 @@ class Watcher:
     def right(self, step):
         return self.reference["steps"][step]
 
-    def alike(self, note, step, behind):
-        """Whether a step had what the uninterrupted training's had; its rate may be behind by so many calls."""
-        rates = [self.right(step - c)["rate"] for c in range(min(behind, step) + 1)]
+    def alike(self, note, step, behind, lost=()):
+        """Whether a step had what the uninterrupted training's had. Its rate may be behind by so many calls of the
+        scheduler, and those in `lost` may have changed nothing."""
+        late = range(min(behind, step) + 1)
+        rates = [self.right(step - c)["rate"] for c in late]
+        if len(lost) > 1:
+            raise Doubt("two calls of the scheduler were interrupted, and this harness knows the rates for one")
+        rates += [self.reference["lost"][n][step - c] for n in lost for c in late]
         return note["random"] == self.right(step)["random"] and note["rate"] in rates
 
     def loaded(self, p, note):
@@ -305,15 +361,20 @@ class Watcher:
         self.history[p.number] = dict(lineage)
         before = self.behind.get(by, 0)
         end = maker.args.get("end") or {}
-        settled = self.version == "settled"
         few = len(maker.trained) <= 2
-        left = settled and end.get("by") == "break" and end["after"] == step and few
+        left = self.settled and end.get("by") == "break" and end["after"] == step and few
         self.behind[p.number] = self.behind.get(p.number, 0) + before + int(left)
         state = read_pt(self.runs / d / "snapshots" / f"state-{step:07d}.pt")
         if state and state.get("unfinished"):
             self.untold.add(p.number)
+        lost = self.lost.get(by, set())
+        self.lost[p.number] = set(lost)
+        if self.kept and state and end.get("by") == "interrupt" and end["after"] == step:
+            self.lost[p.number].add(state["state"]["scheduler"]["last_epoch"])
         self.saw[N2] += 1
-        good = sorted(lineage) == list(range(step + 1)) and all(self.alike(n, k, before) for k, n in lineage.items())
+        good = sorted(lineage) == list(range(step + 1)) and all(
+            self.alike(n, k, before, lost) for k, n in lineage.items()
+        )
         exact = good and all(self.alike(n, k, 0) for k, n in lineage.items())
         if exact and note["weights"]:
             next_one = self.reference["steps"].get(step + 1)
@@ -325,7 +386,8 @@ class Watcher:
             self.fail(N2, p.number, message)
         if p.number in self.told and getattr(p, "unknown", False):
             self.behind[p.number] += 1
-            if end.get("by") != "break" and len(maker.trained) > 2:
+            untold = ("break", "late-error") if self.kept else ("break",)
+            if end.get("by") not in untold and len(maker.trained) > 2:
                 message = "is told that nothing tells whether a scheduler step is missing, after"
                 self.fail(N2, p.number, f"command {p.number} {message} {len(maker.trained)} steps")
 
@@ -344,8 +406,9 @@ class Watcher:
         if p.number in self.untold and p.number not in self.told:
             self.fail(N2, p.number, f"command {p.number} goes on from a loop that was cut short, and is not told")
         self.untold.discard(p.number)
-        wrong = skipped or not self.alike(note, step, self.behind[p.number])
-        if not wrong and all(self.alike(n, k, 0) for k, n in mine.items()):
+        wrong = skipped or not self.alike(note, step, self.behind[p.number], self.lost[p.number])
+        # A step is noted before it changes the weights, so its own rate has no part in them.
+        if not wrong and all(self.alike(n, k, 0) for k, n in mine.items() if k != step):
             wrong = note["weights"] != self.right(step)["weights"]
         if wrong:
             has, right = (f"rate {float.fromhex(n['rate']):.6g}" for n in (note, self.right(step)))
@@ -366,7 +429,7 @@ class Watcher:
         if p.trained and p.dir:
             self.counted(p)
         d = p.args["run"] if p.verb == "analyze" else p.dir
-        if d and not (self.version == "settled" and d in self.at_work.values()):
+        if d and not (self.settled and d in self.at_work.values()):
             self.all_seen(d)
         if p.status == 0 and getattr(p, "registered", None):
             self.saw[N7] += 1
@@ -384,12 +447,20 @@ class Watcher:
             message = f"the numbers of {len(missing)} steps ({ranges(missing)}) are missing from {p.dir}"
             self.fail(N4, p.dir, f"{message}, and its meta.json counts {counted}")
 
-    def all_seen(self, d):
+    def excuses(self, analysis, run, stays):
+        """Whether this analysis may have saved findings about a part of the run of this command (FORMAT.md, since
+        `afa2700`): it found the run without a heartbeat for longer than one lasts, and the run came to its last one
+        like that. They may only stay if the one who had to remove them was killed before that: the run what was saved
+        before its end, the analysis what it saved later or left there when it saw the end."""
+        removes = analysis if analysis in self.late else run
+        cut = self.commands[removes].status == -9 and removes not in self.swept
+        return self.kept and analysis in self.looked and run in self.last_beat and (cut or not stays)
+
+    def all_seen(self, d, stays=True):
         meta, findings = self.meta(d), self.findings(d)
         if meta is None or findings is None:
             return
-        settled = self.version == "settled"
-        asked = meta["status"] != "running" if settled else meta["status"] == "ok" and not findings
+        asked = meta["status"] != "running" if self.settled else meta["status"] == "ok" and not findings
         if not asked or d not in self.found_by:
             return
         self.saw[N5] += 1
@@ -398,7 +469,9 @@ class Watcher:
         unseen = done - self.seen.get(self.found_by[d], {}).get(by, set())
         if any(f["detector"] == "lost_records" for f in findings):
             unseen &= self.rows(d, by)
-        if unseen:
+        if unseen and self.excuses(self.found_by[d], by, stays):
+            self.excused += 1
+        elif unseen:
             has = "has findings" if findings else "has no findings"
             message = f"{d} is {meta['status']} and {has}, and its detectors never saw {len(unseen)} steps"
             self.fail(N5, d, f"{message} ({ranges(unseen)})")
@@ -448,6 +521,7 @@ class Watcher:
             "adapters_registered": len(records),
             "adapters_without_files_at_the_end": sum(not self.has_files(r["id"]) for r in records),
             "faults_not_struck": faults_not_struck,
+            **({"partial_findings_excused": self.excused} if self.kept else {}),
         }
 
     def struck(self, p, thread, strike):
