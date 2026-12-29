@@ -93,6 +93,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - `neuralsurgeon.store.json_safe()`: replaces NaN and infinities with None so reports parse under strict JSON.
 
 ### Changed
+- `personalize` (experimental): code written for the earlier version has to be adapted. `Deployments.promote(alias, verified)` takes only a `VerifiedPromotion` from `verify_promotion`, which checks a signed CodeProof decision and an approval signed by a trusted person who did not produce the candidate; `Approval` is gone. `planner` reads quality only from signed evidence and refuses missing or invalid costs. `computemesh.submit` returns the answer as a `dict` and job numbers are integers.
 - `neuralsurgeon ls` and `open` on a missing or empty directory print its absolute path and where the integrations write runs (`ls` exits 1); `open` on a busy port prints one line suggesting `--port 0` instead of a traceback. The README notes SSH port forwarding.
 - CI: pushes run only on `main` and agent branches (other branches are tested through their PR), Python 3.11 joins the matrix, and ruff and mypy are installed from the `dev` extra so ruff is pinned in one place (pre-commit uses the same install).
 - README leads with a one-minute `check` tour and an accurate status; experimental areas (live surgery, `experiment()`, DDP recording, memory forecast, MCP surgery) are labelled in the README, VISION and API reference. VISION states which phase gates are unmet. A test keeps the README detector table in sync with the detectors.
