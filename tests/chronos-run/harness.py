@@ -88,6 +88,9 @@ def load(path):
         raise SystemExit(f"{path.name}: steps of different lengths and lost messages are not for this harness")
     s["cluster"] = {**DEFAULTS, **s.get("cluster", {})}
     s.setdefault("faults", [])
+    ends = [e["by"] for w in s["workload"] for v in ("train", "resume") if (e := w.get(v, {}).get("end"))]
+    if "interrupt" in ends and s["cluster"]["scheduler"] == "none":
+        raise SystemExit(f"{path.name}: Ctrl-C comes within a call of the scheduler here, and there is no scheduler")
     s["file"], s["sha256"], s["pin"] = path.name, sha256(path), s["model"].removeprefix(MODEL)
     return s
 
@@ -232,6 +235,7 @@ class Run:
             out.append(f"the disk of fault {r['number_of']} never had room again")
         c, w = self.coordinator, self.watcher
         out += witness.doubts(self.scenario["faults"], c.struck, w.commands, c.steps, w.log)
+        out += went_on(w.commands)
         if most := self.queue_bytes():
             long, sizes = self.scenario["cluster"]["queue"], sorted(filter(None, self.watcher.batches[1:]))
             if sum(sizes[-long:]) > most or sum(sizes[: long + 1]) <= most:
@@ -296,6 +300,16 @@ class Run:
         (self.folder / "record.json").write_text(json.dumps(record, indent=1) + "\n")
         (self.folder / "shared").unlink()
         return observation
+
+
+def went_on(commands):
+    """Trainings that did not end where their scenario ends them."""
+    ends = {n: p.args["end"]["after"] for n, p in commands.items() if p.args.get("end")}
+    return [
+        f"command {n} trained on after step {after}, where its scenario ends it"
+        for n, after in ends.items()
+        if after in commands[n].trained and max(commands[n].trained) > after
+    ]
 
 
 def say(s):

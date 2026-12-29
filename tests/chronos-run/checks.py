@@ -100,6 +100,7 @@ class Watcher:
         self.swept = set()  # who has looked for findings to remove after the run had ended
         self.excused = 0
         self.listed = {}
+        self.warned = {}  # command -> what it has said while it loads
         self.seen, self.found_by = {}, {}
         self.reported = {}
         self.at_work = {}
@@ -274,6 +275,8 @@ class Watcher:
     def take(self, p, note):
         if "trained" in note:
             self.stepped(p, note)
+        elif "warning" in note:
+            self.warned.setdefault(p.number, []).append(note["warning"])
         elif "warnings" in note:
             self.chosen(p, note["warnings"])
         elif "loaded" in note:
@@ -310,10 +313,13 @@ class Watcher:
         if early:
             self.told.add(p.number)
             p.unknown = "nothing tells whether your loop" in early[0]
+        self.choice(p, self.used(p), warnings)
+
+    def choice(self, p, used, warnings):
         if not (choice := self.listed.pop(p.number, None)):
             return
         newest, right = choice
-        used, said = self.used(p), any("has no saved scheduler/scaler state" in w for w in warnings)
+        said = any("has no saved scheduler/scaler state" in w for w in warnings)
         wrong = used != right or said != (right != newest)
         if wrong or right != newest:
             self.saw[N3] += 1
@@ -325,17 +331,15 @@ class Watcher:
             self.fail(N3, p.number, f"command {p.number} {message} {right}")
 
     def cut_short(self, p):
-        """A resume that ended while it was loading said nothing, but it had opened a snapshot."""
-        used = self.used(p)
-        if used is None or p.number in self.start:
+        """A resume that ended while it was loading. It has chosen a snapshot when it asks for the file, and has said by
+        then if that is an older one."""
+        if p.number in self.start:
             return
-        if choice := self.listed.pop(p.number, None):
-            newest, right = choice
-            if used != right:
-                self.saw[N3] += 1
-                message = f"used snapshot {used} of {p.args['from']}; the newest is {newest}, the newest complete one"
-                self.fail(N3, p.number, f"command {p.number} {message} {right}")
-        if whole(self.runs / p.args["from"] / "snapshots" / f"step-{used:07d}.pt"):
+        used, here = self.used(p), p.main.at or (None, 0)
+        asked = here[1] if used is None and here[0] == "load-snapshot" else used
+        if asked is not None:
+            self.choice(p, asked, self.warned.get(p.number, []))
+        if used is not None and whole(self.runs / p.args["from"] / "snapshots" / f"step-{used:07d}.pt"):
             self.loaded(p, {"loaded": used, "weights": None})
 
     def right(self, step):

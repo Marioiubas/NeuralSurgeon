@@ -10,7 +10,9 @@
 3. The evidence for each fault is altered, one thing at a time. witness.py must say which.
 4. What a good run left is altered, one thing at a time. The check that is about it must fail, and did not before.
 5. NeuralSurgeon itself is altered, in a copy: it leaves out the last heartbeat of a run, or findings about a part. n5
-   must fail.
+   must fail. Or it does not listen to a `stop`: then the run must not count.
+6. A resume is killed when it has chosen a snapshot and before it has opened one. n3 must be judged all the same.
+7. A scenario that cannot happen is refused.
 
 Whether the results are the known ones is not asked here, but by `harness.py --known`.
 """
@@ -276,6 +278,15 @@ def a_warning(w, p):
     next(n for n in p.notes if "warnings" in n)["warnings"] = ["snapshot 9 has no saved scheduler/scaler state"]
 
 
+def silent(w, p):
+    p.notes[:] = [n for n in p.notes if "warning" not in n]
+
+
+def newest_is_complete(w, p):
+    newest, _ = w.listed[p.number]
+    w.listed[p.number] = newest, newest
+
+
 def unseen(w, p):
     for steps in w.seen[p.number].values():
         steps.discard(max(steps, default=None))
@@ -404,12 +415,20 @@ LEAVES_THEM = (
     ),
     ("cli.py", "if was_running and not running:", "if False:"),
 )
+DEAF = (("surgery.py", "if now - self._last_poll >= self.poll_interval:", "if False:"),)
 # (name of the copy, what is changed in it, scenario, faults if they are others)
 BROKEN = (
     ("no-last-beat", NO_LAST_BEAT, "n5-slow-run-analysis-killed", None),
     ("no-last-beat-looks-late", NO_LAST_BEAT, "n5-slow-run-analysis-killed", LOOKS_LATE),
     ("leaves-them", LEAVES_THEM, "n5-slow-run-killed", SEES_THE_END),
 )
+
+
+# The second training is killed when it has chosen a snapshot, before it has opened it.
+CHOSEN = [
+    {"at": 1, "kind": "kill", "node": "n1", "before": "open-state", "number": 10},
+    {"at": 2, "kind": "kill", "node": "n1", "after": "list-snapshots", "number": 1},
+]
 
 
 def altering(command, steps, alter):
@@ -574,8 +593,7 @@ class Checker:
         _, failed, _ = self.run(name, f"altered-{number}-{name}", watcher=altering(command, steps, alter))
         return check in failed, f"altered: {name} at {steps}, for {check}: fails {' '.join(failed) or 'NOTHING'}"
 
-    def broken(self, label, changes, name, faults):
-        """A copy of NeuralSurgeon that breaks n5. The same faults break nothing in the real one."""
+    def copy(self, label, changes):
         build = self.out / label
         shutil.copytree(self.build, build)
         for file, line, other in changes:
@@ -583,10 +601,42 @@ class Checker:
             before, found, after = path.read_text().partition(line)
             assert found and line not in after, (file, line)
             path.write_text(before + other + after)
+        return build
+
+    def broken(self, label, changes, name, faults):
+        """A copy of NeuralSurgeon that breaks n5. The same faults break nothing in the real one."""
+        build = self.copy(label, changes)
         doubts, real, _ = self.run(name, f"real-{label}", faults=faults)
         more, failed, _ = self.run(name, f"broken-{label}", faults=faults, build=build)
         good = not doubts and not more and not real and failed == ["n5"]
         return good, f"altered: NeuralSurgeon, {label}: {doubts + more or ''} fails {' '.join(failed) or 'NOTHING'}"
+
+    def deaf(self):
+        """A training that goes on where its scenario ends it. No fault of the scenario tells."""
+        name = "control-stopped-no-scheduler"
+        doubts, *_ = self.unchanged(name)
+        more, *_ = self.run(name, "broken-deaf", build=self.copy("deaf", DEAF))
+        good = not doubts and any("trained on after step" in d for d in more)
+        return good, f"altered: NeuralSurgeon, deaf to a stop: {'; '.join(doubts + more) or 'NOT NOTICED'}"
+
+    def chosen(self, alter):
+        name, label = "fallback-without-state", f"chosen-{alter.__name__ if alter else 'unaltered'}"
+        watcher = altering(2, "list-snapshots", alter) if alter else checks.Watcher
+        doubts, failed, run = self.run(name, label, watcher=watcher, faults=CHOSEN)
+        good = not doubts and run.watcher.result(checks.N3) == ("fail" if alter else "pass")
+        return good, f"altered: killed when it has chosen, {label}: fails {' '.join(failed + doubts) or 'NOTHING'}"
+
+    def refused(self):
+        """Ctrl-C within a call of the scheduler, where there is none."""
+        scenario = json.loads((harness.HERE / "scenarios/control-stopped-no-scheduler.json").read_text())
+        next(w["train"] for w in scenario["workload"] if "train" in w)["end"]["by"] = "interrupt"
+        path = self.out / "impossible.json"
+        path.write_text(json.dumps(scenario))
+        try:
+            harness.load(path)
+        except SystemExit as e:
+            return "there is no scheduler" in str(e), f"refused: {e}"
+        return False, "refused: an interrupt without a scheduler: NOT NOTICED"
 
     def differs(self):
         """A training that is not that of the reference, although nothing interrupted it, is no evidence at all."""
@@ -618,6 +668,8 @@ def main():
         jobs = [pool.submit(c.wrong, *w) for w in WRONG[c.version]]
         jobs += [pool.submit(c.altered, i, *x) for i, x in enumerate(altered, 1)] + [pool.submit(c.differs)]
         jobs += [pool.submit(c.broken, *b) for b in BROKEN] if c.version == "kept" else []
+        jobs += [pool.submit(c.deaf), pool.submit(c.refused)]
+        jobs += [pool.submit(c.chosen, x) for x in (None, silent, newest_is_complete)]
         jobs += [pool.submit(c.whole_steps, x) for x in several] + [pool.submit(c.evidence, n) for n in faulty]
         # The first commit writes nothing more after a write of the recorded numbers that failed.
         no_room = NO_ROOM[:3] if c.version == "found" else NO_ROOM

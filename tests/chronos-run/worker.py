@@ -262,11 +262,13 @@ def loop(model, opt, sched, first, end, surgery=None, session=None):
 
 
 def settle(session, batch_bytes):
-    """What `inspect()` does not pass on to `RunWriter`: no flush by the clock, and how much may wait in the queue."""
+    """What `inspect()` does not pass on: no flush by the clock, how much may wait in the queue, and a look for commands
+    before every step, however short a tick is. Else a `stop` is not seen for a quarter of a second."""
     w = session._writer
     w.flush_secs = 0
     if batch_bytes:
         w.max_pending_bytes = batch_bytes
+    session.surgeon.poll_interval = 0
 
 
 def record(model, opt, sched, first=0):
@@ -302,8 +304,15 @@ def resume():
 
     model, opt, sched = training()
     step("list-snapshots")
-    with warnings.catch_warnings(record=True) as said:
+    said = []
+
+    def show(message, *_, **__):
+        said.append(str(message))
+        note(warning=str(message))  # at once: this process may be killed before it has loaded anything
+
+    with warnings.catch_warnings():
         warnings.simplefilter("always")
+        warnings.showwarning = show
         try:
             snap = Run(RUNS / ARGS["from"]).load_snapshot(
                 ARGS.get("step"),
@@ -312,7 +321,7 @@ def resume():
                 state={"scheduler": sched} if sched is not None else None,
             )
         finally:
-            note(warnings=[str(w.message) for w in said])
+            note(warnings=said)
     note(loaded=snap["step"], weights=weights(model))
     record(model, opt, sched, snap["step"] + 1)
 

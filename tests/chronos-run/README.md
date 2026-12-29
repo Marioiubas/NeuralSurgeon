@@ -51,6 +51,8 @@ A step ends when it has done all it does. If it is one call on a file, a kill "a
 
 It also has to be true that recording does not change a training: the same training runs once more without NeuralSurgeon, and every step of a training that was not resumed has the same learning rate, the same random state and the same weights, bit for bit.
 
+And a training must not have gone on where its scenario ends it, by `stop` for example.
+
 Otherwise the run is `inconclusive`, with the reason, and none of its results count.
 
 ## The checks
@@ -85,7 +87,7 @@ Each run has a folder: `observation.json` in the format `chronos-observation/1`,
 ## Limits
 
 - One order of the threads for each scenario. Real machines have many.
-- `RunWriter` has two settings that `inspect()` does not pass on: how long it waits before it writes, and how much may wait in its queue. The harness sets both on the object: no writing by the clock, and in `queue-too-long` room for two batches.
+- Three settings are ones that `inspect()` does not pass on: how long `RunWriter` waits before it writes, how much may wait in its queue, and how often a training looks for commands such as `stop`. The harness sets them on the object: no writing by the clock, in `queue-too-long` room for two batches, and a look before every step. With a tick of a second NeuralSurgeon looks that often by itself.
 - `neuralsurgeon analyze` looks at a run's status for itself since `afa2700`. The harness counts those two looks as numbers 4 and 5 of `read-status`, after the three within the analysis.
 - A command that fails has the result 1 here, whatever its own exit status is, because the model does not tell them apart. `neuralsurgeon analyze` ends with 2 after an error; that number is among the `exit_statuses` of `observation.json`.
 - NeuralSurgeon is Python and has no binary. What the observation calls `binary_sha256` is the digest of a list with one line for each source file: its name, a zero byte and its SHA-256. `archive_sha256` is that of `source.tar`, as `git archive` made it. Both are computed again before each use, and a build whose `source/` has other files in it is refused.
@@ -95,8 +97,8 @@ Each run has a folder: `observation.json` in the format `chronos-observation/1`,
 - The digest of an adapter's small configuration file is in the cache from the start, because the scenarios speak of the digest of the weights.
 - A "full" disk fails each write as a whole. Creating, renaming and removing files still works, and no write is cut in half.
 - The wall clock says 2027, and the times of files are the real ones.
-- Ctrl-C is a `KeyboardInterrupt` that the scheduler raises at one exact place, and no signal.
-- If a resume is killed while it loads, its choice of a snapshot is judged by the file that it opened. Whether it would have said that this is an older one cannot be known.
+- Ctrl-C is a `KeyboardInterrupt` that the scheduler raises at one exact place, and no signal. A scenario that asks for it without a scheduler is refused.
+- If a resume is killed while it loads, its choice of a snapshot is judged by the file that it opened or was about to open, and by what it had said by then.
 - A power failure is not a kill: what the system had not yet written to the disk is not lost here.
 - `judge` follows Chronos's reading of how IntelligenceOS judges a run. It is not IntelligenceOS.
 - The training seeds Python's and numpy's random generators as well as torch's. A snapshot holds the state of all three, so without that its length differs from run to run. At `6f4e202`, where two trainings can write one temporary file, a shorter file over a longer one leaves a damaged snapshot: it happened in one of three runs before the seeds were set. `meta.json` still has a measured time in it, so its length can differ too. No known scenario depends on it. If one did, its runs would differ, and the harness says so.
