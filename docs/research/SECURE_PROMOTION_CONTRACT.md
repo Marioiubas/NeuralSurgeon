@@ -79,7 +79,9 @@ together.
 - `Deployments.promote(alias, verified)` accepts nothing else. It re-checks the alias,
   checks replay against the log again, and re-reads the candidate. It then appends a
   record holding the candidate, the decision digest, the policy, the approver, the request
-  digest and the checks performed.
+  digest and the checks performed. Reading the log, deciding and writing happen under a file
+  lock (`deployments.lock`), so two promotions at the same time cannot use one request twice.
+  On a file system without locks the promotion fails.
 
 **Rollback**
 
@@ -107,6 +109,8 @@ keys.
 
 - The approver name is not inside the CodeProof attestation's signed message. Binding a
   name to a key is done by the trust anchors. An upstream change is proposed.
+- Two rollbacks at the same time count as two: they go back two promotions. A rollback does
+  not say which promotion it means to undo.
 - Replay protection is per registry. Across hosts it needs an authoritative log, which
   should be IntelligenceOS.
 - Approving a candidate is an **approval to deploy a candidate**. It is not an assurance

@@ -20,6 +20,7 @@ import contextlib
 import json
 import os
 import queue
+import sys
 import threading
 import time
 import uuid
@@ -296,6 +297,28 @@ def atomic_save(obj: Any, path: Path) -> None:
     import torch
 
     atomic_write(path, lambda tmp: torch.save(obj, tmp))
+
+
+def os_lock(f, on: bool) -> bool:
+    """Take or release the operating system's lock on an open file; False if someone else has it.
+
+    The system releases it when a process dies, so a killed process never blocks the others."""
+    if sys.platform == "win32":
+        import msvcrt
+
+        f.seek(0)
+        try:
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK if on else msvcrt.LK_UNLCK, 1)
+        except OSError:
+            return False
+        return True
+    import fcntl
+
+    try:
+        fcntl.flock(f, (fcntl.LOCK_EX | fcntl.LOCK_NB) if on else fcntl.LOCK_UN)
+    except BlockingIOError:
+        return False
+    return True
 
 
 class UntrustedFileError(RuntimeError):

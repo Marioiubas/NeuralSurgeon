@@ -5,6 +5,8 @@ import os
 import signal
 import subprocess
 import sys
+import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -92,9 +94,9 @@ class Alias:
         self.ids = {n: self.reg.add_candidate(c) for n, c in self.cands.items()}
         self.n = 0
 
-    def promote(self, name):
+    def verified(self, name):
         self.n += 1
-        v = VerifiedPromotion(
+        return VerifiedPromotion(
             alias="x",
             candidate_id=self.ids[name],
             candidate_digest=self.cands[name].digest,
@@ -107,7 +109,9 @@ class Alias:
             checks=(),
             _token=promotion._TOKEN,
         )
-        return self.dep.promote("x", v)
+
+    def promote(self, name):
+        return self.dep.promote("x", self.verified(name))
 
     def rollback(self):
         return self.dep.rollback("x", "owner", "r")
@@ -183,3 +187,84 @@ def test_t9_a_log_that_contradicts_itself_is_refused(tmp_path):
     a.dep.log.write_text("".join(json.dumps(r) + "\n" for r in rows))
     with pytest.raises(ValueError, match="does not follow"):
         a.rollback()
+
+
+# ------------------------------------------------------------------ at the same time
+
+
+def together(a, monkeypatch, *calls):
+    """Run the calls at the same time, each between its reading and its writing; what each returned or raised."""
+    whole = a.reg.get_candidate
+    monkeypatch.setattr(a.reg, "get_candidate", lambda c: (time.sleep(0.2), whole(c))[1])
+    out = [None] * len(calls)
+
+    def run(i, call):
+        try:
+            out[i] = call()
+        except Exception as e:
+            out[i] = e
+
+    threads = [threading.Thread(target=run, args=c) for c in enumerate(calls)]
+    [t.start() for t in threads]
+    [t.join() for t in threads]
+    return out
+
+
+def test_one_request_is_used_once_even_at_the_same_time(tmp_path, monkeypatch):
+    a = Alias(tmp_path)
+    v = a.verified("A")
+    out = together(a, monkeypatch, *[lambda: Deployments(a.reg).promote("x", v)] * 3)
+    assert sorted(type(x).__name__ for x in out) == ["PromotionRefused", "PromotionRefused", "dict"]
+    assert len(a.dep.history("x")) == 1
+
+
+def test_changes_at_the_same_time_leave_a_log_that_can_be_rolled_back(tmp_path, monkeypatch):
+    a = Alias(tmp_path)
+    a.do("ABC")
+    back = [lambda: Deployments(a.reg).rollback("x", "owner", "r")] * 2
+    out = together(a, monkeypatch, *back, lambda: Deployments(a.reg).promote("x", a.verified("B")))
+    assert all(isinstance(x, dict) for x in out)
+    rows = a.dep.history("x")
+    assert len(rows) == 6 and all(rows[i]["from"] == rows[i - 1]["candidate"] for i in range(3, 6) if "from" in rows[i])
+    for _ in range(4 - 2):
+        a.rollback()
+    assert a.dep.current("x") is None
+
+
+HOLDS = """import sys, time
+from neuralsurgeon.personalize import Deployments, Registry
+with Deployments(Registry(sys.argv[1]))._locked():
+    print("held", flush=True)
+    time.sleep(600)
+"""
+
+
+@pytest.mark.skipif(os.name == "nt", reason="needs SIGKILL")
+def test_another_process_waits_and_a_killed_one_does_not_block(tmp_path):
+    a = Alias(tmp_path)
+    a.do("AB")
+    with subprocess.Popen([sys.executable, "-c", HOLDS, str(a.reg.root)], stdout=subprocess.PIPE, text=True) as p:
+        try:
+            assert p.stdout.readline() == "held\n"
+            t = threading.Thread(target=a.rollback)
+            t.start()
+            t.join(0.5)
+            assert t.is_alive() and len(a.dep.history("x")) == 2  # it waits
+        finally:
+            p.kill()
+        t.join(30)
+    assert not t.is_alive() and a.dep.current("x") == a.ids["A"]
+
+
+def test_without_file_locks_nothing_is_written(tmp_path, monkeypatch):
+    a = Alias(tmp_path)
+    a.do("AB")
+
+    def none(f, on):
+        raise OSError("no locks here")
+
+    monkeypatch.setattr("neuralsurgeon.personalize.registry.os_lock", none)
+    for call in (a.rollback, lambda: a.promote("C")):
+        with pytest.raises(OSError, match="no locks"):
+            call()
+    assert len(a.dep.history("x")) == 2

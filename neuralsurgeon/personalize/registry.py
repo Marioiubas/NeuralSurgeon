@@ -2,15 +2,19 @@
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import os
 import shutil
 import time
 import uuid
+from collections.abc import Iterator
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
+
+from ..store import os_lock
 
 KINDS = ("prompt", "retrieval", "steering", "weight_delta", "gated_memory", "adapter", "hybrid", "none")
 
@@ -225,6 +229,19 @@ class Deployments:
         self.reg = registry
         self.log = registry.root / "deployments.jsonl"
 
+    @contextlib.contextmanager
+    def _locked(self) -> Iterator[None]:
+        """Reading the log, deciding and writing are one step: no other process or thread writes meanwhile.
+
+        A file system without locks raises ``OSError``, so nothing is written unprotected."""
+        with open(self.reg.root / "deployments.lock", "a+b") as f:
+            while not os_lock(f, True):
+                time.sleep(0.01)
+            try:
+                yield
+            finally:
+                os_lock(f, False)
+
     def history(self, alias: str) -> list[dict]:
         if not self.log.exists():
             return []
@@ -270,16 +287,17 @@ class Deployments:
             raise TypeError("promote() takes a VerifiedPromotion from verify_promotion()")
         if verified.alias != alias:
             raise PromotionRefused([f"verified promotion is for alias {verified.alias!r}"])
-        if verified.request_digest in self.used_requests():
-            raise PromotionRefused(["this promotion request was already used"])
-        self.reg.get_candidate(verified.candidate_id)  # still complete and intact now
-        row = verified.record() | {
-            "action": "promote",
-            "previous": self.current(alias),
-            "at": time.time(),
-        }
-        self._append(row)
-        return row
+        with self._locked():
+            if verified.request_digest in self.used_requests():
+                raise PromotionRefused(["this promotion request was already used"])
+            self.reg.get_candidate(verified.candidate_id)  # still complete and intact now
+            row = verified.record() | {
+                "action": "promote",
+                "previous": self.current(alias),
+                "at": time.time(),
+            }
+            self._append(row)
+            return row
 
     def rollback(self, alias: str, approver: str, reason: str) -> dict:
         """Undo the promotion in force: ``alias`` returns to the candidate that was deployed before
@@ -289,25 +307,26 @@ class Deployments:
 
         Local bookkeeping only: in Noetform, IntelligenceOS owns rollback decisions and their
         authorisation; this records one it made."""
-        stack = self._stack(alias)
-        if not stack:
-            raise LookupError(f"{alias} has no deployment to roll back")
-        undone = stack.pop()
-        back = stack[-1] if stack else None
-        if back is not None:
-            ident = self.reg.get_candidate(back["candidate"])  # complete, canonical, artifacts verify
-            if ident.digest != back.get("candidate_digest"):
-                raise OSError("previous candidate's identity changed since it was deployed")
-        row = {
-            "alias": alias,
-            "candidate": back["candidate"] if back else None,
-            "candidate_digest": back["candidate_digest"] if back else None,
-            "action": "rollback",
-            "from": undone["candidate"],
-            "previous": stack[-2]["candidate"] if len(stack) > 1 else None,
-            "approver": approver,
-            "reason": reason,
-            "at": time.time(),
-        }
-        self._append(row)
-        return row
+        with self._locked():
+            stack = self._stack(alias)
+            if not stack:
+                raise LookupError(f"{alias} has no deployment to roll back")
+            undone = stack.pop()
+            back = stack[-1] if stack else None
+            if back is not None:
+                ident = self.reg.get_candidate(back["candidate"])  # complete, canonical, artifacts verify
+                if ident.digest != back.get("candidate_digest"):
+                    raise OSError("previous candidate's identity changed since it was deployed")
+            row = {
+                "alias": alias,
+                "candidate": back["candidate"] if back else None,
+                "candidate_digest": back["candidate_digest"] if back else None,
+                "action": "rollback",
+                "from": undone["candidate"],
+                "previous": stack[-2]["candidate"] if len(stack) > 1 else None,
+                "approver": approver,
+                "reason": reason,
+                "at": time.time(),
+            }
+            self._append(row)
+            return row
