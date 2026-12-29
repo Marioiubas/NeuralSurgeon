@@ -40,14 +40,14 @@ The exit status is 1 if a run did not happen as its scenario says, if two runs o
 | `witness.py` | Looks up again, from other evidence, whether each fault struck where the scenario says |
 | `checks.py` | Reads what is on the disk after each step, and holds the eight checks against it |
 | `harness.py` | Runs scenarios and writes what happened |
-| `scenarios/` | 46 scenarios, byte for byte as in Chronos |
+| `scenarios/` | 47 scenarios, byte for byte as in Chronos |
 | `known.json` | What Chronos's models give for them at each commit: 36, 36, 44 and 43 of the 47. The others name a step that the commit does not have, or a fault that cannot strike there. Two are left out because the model is wrong there: `t18-late-error` and `t18-late-error-later` at `6f4e202`, where closing a run also ends the step that was cut short |
 
 ## When a run counts
 
 Only if every fault struck, and struck where the scenario says. The coordinator places a fault by what a thread asks. `witness.py` then compares the scenario with evidence of another kind: the words with which the thread asked, the calls that `gate.c` logged, the files as they lay there at that moment (an empty temporary file before a write, a complete one before a rename), the step that the training loop had reached, the process's exit status, and that nothing came from a killed process afterwards. A fault may not come before its time, nor at a second occasion if there was a first. The disk has to have been full for exactly the writes between the two named steps.
 
-A step ends when it has done all it does. If it is one call on a file, a kill "after" it comes at the next call. If it is more than that, such as a line in `events.jsonl` or a step of the optimizer with its heartbeat, the kill comes when the next step begins.
+A step ends when it has done all it does. If it is one call on a file, a kill "after" it comes at the next call. That is so too if the disk is full: the write has failed, and its file, with nothing in it, is still to be removed. If it is more than that, such as a line in `events.jsonl` or a step of the optimizer with its heartbeat, the kill comes when the next step begins.
 
 It also has to be true that recording does not change a training: the same training runs once more without NeuralSurgeon, and every step of a training that was not resumed has the same learning rate, the same random state and the same weights, bit for bit.
 
@@ -89,8 +89,9 @@ Each run has a folder: `observation.json` in the format `chronos-observation/1`,
 - `neuralsurgeon analyze` looks at a run's status for itself since `afa2700`. The harness counts those two looks as numbers 4 and 5 of `read-status`, after the three within the analysis.
 - A command that fails has the result 1 here, whatever its own exit status is, because the model does not tell them apart. `neuralsurgeon analyze` ends with 2 after an error; that number is among the `exit_statuses` of `observation.json`.
 - NeuralSurgeon is Python and has no binary. What the observation calls `binary_sha256` is the digest of a list with one line for each source file: its name, a zero byte and its SHA-256. `archive_sha256` is that of `source.tar`, as `git archive` made it. Both are computed again before each use, and a build whose `source/` has other files in it is refused.
-- A tick is a second on the processes' clock, so NeuralSurgeon writes its heartbeat at every step. At `6f4e202` a heartbeat that finds a full disk ends the training with an error. Chronos's model of that commit has no heartbeat. For its three scenarios with a full disk a tick is therefore a millisecond, as short as a training step, and no heartbeat is due. `--tick 1` shows the other case. The later commits do not have this fault, and there a tick is always a second.
+- A tick is a second on the processes' clock, so NeuralSurgeon writes its heartbeat at every step. At `6f4e202` a heartbeat that finds a full disk ends the training with an error. Chronos's model of that commit has no heartbeat. For its three scenarios with a full disk a tick is therefore a millisecond, as short as a training step. Then a training has only its first heartbeat, before its first step. A training that starts while the disk is full ends with that error all the same, and the model does not know it, so such a scenario is not for `6f4e202`. `--tick 1` shows the other case. The later commits do not have this fault, and there a tick is always a second.
 - The files that the model does not know (`control/`, `hist/`, `blackbox/`, and `tensors.json` during a training) are written and get no step of their own. `n1` fails if one of them is damaged, and does not count them otherwise. On a full disk they fail too.
+- A kill after `make-dir`, at `6f4e202`, does not count: that step may be several calls, and the kill would come after the first one. No scenario asks for it.
 - The digest of an adapter's small configuration file is in the cache from the start, because the scenarios speak of the digest of the weights.
 - A "full" disk fails each write as a whole. Creating, renaming and removing files still works, and no write is cut in half.
 - The wall clock says 2027, and the times of files are the real ones.

@@ -102,7 +102,7 @@ class Run:
         self.parts = parts  # check_harness.py has its own
         # NeuralSurgeon writes its heartbeat once a second and takes a run as alive for 15 s. The models of the later
         # commits say that these are 15 ticks. At the found commit a heartbeat on a full disk ends the training, and its
-        # model has no heartbeat; so there a tick is as short as a training step, and none is due (see README.md).
+        # model has no heartbeat; so there a tick is as short as a training step, and only the first is due (README.md).
         full = any(f["kind"] == "full" for f in scenario["faults"])
         self.tick = tick or (0.001 if self.version == "found" and full else 1)
         self.world = folder / "world"

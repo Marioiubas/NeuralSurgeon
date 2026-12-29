@@ -140,14 +140,20 @@ def writing(strike, log):
     done = order.index(call) - (strike["when"] == "before")
     pattern = named(FILES[name] + TEMPORARY, strike["number"])
     calls = [x for x in log[: strike["calls"]] if pattern.fullmatch(x[3]) and x[2] in order]
-    mine = [x for x in calls if x[0] == strike["command"] and not x[5]]
+    # A write that found no room is the end of this file: the program takes it away and does not rename it.
+    no_room = [x for x in calls if x[2] == "write" and x[5] == errno.ENOSPC]
+    mine = [x for x in calls if x[0] == strike["command"] and (not x[5] or x in no_room)]
     last = mine[-1][2] if mine else ""
-    if last != order[done] and not (done == 0 and last == "rename"):
+    failed = bool(mine) and mine[-1] in no_room
+    if last != order[done] and not (done == 0 and (last == "rename" or failed)):
         return f"the last thing it did to its {name} was {last or 'nothing'}"
     if any(x[0] != strike["command"] for x in calls):
         return None  # two commands write one file here: what is on the disk is not one command's
     temporary = [v for k, v in strike["disk"].items() if k.endswith(".tmp")]
     final = [v for k, v in strike["disk"].items() if not k.endswith(".tmp")]
+    if failed and done == 2:
+        # It may be there still: its removal is the next call.
+        return f"there is something in the temporary {name}" if any(v[0] for v in temporary) else None
     if done == 0 and temporary:
         return f"there is a temporary {name} already"
     if done == 1 and [v[0] for v in temporary] != [0]:
@@ -222,7 +228,9 @@ def place(strike, steps, log):
         return why
     if strike["step"] in CALLS:
         call, pattern = CALLS[strike["step"]]
-        mine = [x for x in log[: strike["calls"]] if x[0] == strike["command"] and x[2] == call and not x[5]]
+        # What is not there is removed too.
+        fine = (0, errno.ENOENT) if call == "unlink" else (0,)
+        mine = [x for x in log[: strike["calls"]] if x[0] == strike["command"] and x[2] == call and x[5] in fine]
         if not mine or not named(pattern, strike["number"]).fullmatch(mine[-1][3]):
             return f"no {call} was done"
     return None

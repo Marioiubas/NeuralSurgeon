@@ -5,7 +5,8 @@
 
 1. Each fault of the known scenarios is placed one step too early, one step too late, and on the wrong side of its step,
    and a few do nothing or are cut short. The harness must not count such a run.
-2. A kill after a step comes when all of the step is done, also of a step that is more than one call.
+2. A kill after a step comes when all of the step is done, also of a step that is more than one call, of a write that
+   finds no room, and of a removal that finds nothing.
 3. The evidence for each fault is altered, one thing at a time. witness.py must say which.
 4. What a good run left is altered, one thing at a time. The check that is about it must fail, and did not before.
 5. NeuralSurgeon itself is altered, in a copy: it leaves out the last heartbeat of a run, or findings about a part. n5
@@ -127,6 +128,15 @@ MORE_THAN_ONE_CALL = {
     "optimizer-step": (2, beat),  # nothing is due for the writing thread here
     "heartbeat": (None, last_beat),
 }
+
+
+# A kill after each of these writes, which finds no room; and one before the next file of the same kind.
+NO_ROOM = (
+    ("write-stats", 1, "after", "write-stats", 1),
+    ("write-snapshot", 10, "after", "write-snapshot", 10),
+    ("write-final-meta", 20, "after", "write-final-meta", 20),
+    ("write-stats", 0, "before", "open-stats", 1),
+)
 
 
 # ---------------------------------------------------------------- the evidence for a fault
@@ -514,6 +524,44 @@ class Checker:
         good = any(d.startswith(f"fault 1 (kill after {step}") for d in doubts)
         return [*out, (good, f"wrong: StopsAtOnce at {step}: {'; '.join(doubts) or 'NOT NOTICED'}")]
 
+    def no_room(self, write, number, when, step, n):
+        full = {"at": 1, "kind": "full", "node": "n1", "before": write, "number": number}
+        kill = {"at": 1, "kind": "kill", "node": "n1", when: step, "number": n}
+        label = f"no-room-{write}-{number}-{when}-{step}"
+        doubts, _, run = self.run("control-one-after-the-other", label, faults=[full, kill])
+        about = f"no room: {write} {number}, then a kill {when} {step} {n}"
+        if doubts:
+            return [(False, f"{about}: {'; '.join(doubts)}")]
+        out = [(True, f"{about}: it counts")]
+        # The same with something in the file, or with a write that had room, or with a write that never was.
+        log, struck = run.watcher.log, run.coordinator.struck
+        file = witness.named(witness.FILES[witness.file_of(write)[1]] + witness.TEMPORARY, number)
+        # A buffered file tries once more when it is closed.
+        calls = log[: struck[1]["calls"]]
+        failed = [x[2] == "write" and bool(x[5]) and bool(file.fullmatch(x[3])) for x in calls]
+        path = log[failed.index(True)][3]
+
+        def with_calls(change):
+            return [change(x) if f else x for x, f in zip(calls, failed)] + log[len(calls) :]
+
+        status = {k: p.status for k, p in run.watcher.commands.items()}
+        for what, changes in {
+            "something in the file": {"struck": [struck[0], dict(struck[1], disk={path: [7, False]})]},
+            "it had room": {"log": with_calls(lambda x: (*x[:5], 0))},
+            "no write": {"log": with_calls(lambda x: (*x[:2], "read", *x[3:]))},
+        }.items():
+            if when == "before" and what != "it had room":
+                continue  # nothing is asked of the file before
+            evidence = {"faults": run.scenario["faults"], "struck": struck, "status": status, "log": log}
+            found = judged(**{**evidence, "steps": run.coordinator.steps, **changes})
+            out.append((bool(found), f"{about}, {what}: {'; '.join(found) or 'NOT NOTICED'}"))
+        return out
+
+    def nothing_to_remove(self):
+        fault = {"at": 1, "kind": "kill", "node": "n1", "after": "remove-findings", "number": 1}
+        doubts, *_ = self.run("control-one-after-the-other", "nothing-to-remove", faults=[fault])
+        return not doubts, f"whole step: kill after remove-findings 1, of none: {'; '.join(doubts) or 'it counts'}"
+
     def wrong(self, coordinator, name, why):
         doubts, *_ = self.run(name, f"wrong-{coordinator.__name__}-{name}", coordinator)
         good = any(why in d for d in doubts)
@@ -571,6 +619,10 @@ def main():
         jobs += [pool.submit(c.altered, i, *x) for i, x in enumerate(altered, 1)] + [pool.submit(c.differs)]
         jobs += [pool.submit(c.broken, *b) for b in BROKEN] if c.version == "kept" else []
         jobs += [pool.submit(c.whole_steps, x) for x in several] + [pool.submit(c.evidence, n) for n in faulty]
+        # The first commit writes nothing more after a write of the recorded numbers that failed.
+        no_room = NO_ROOM[:3] if c.version == "found" else NO_ROOM
+        jobs += [pool.submit(c.no_room, *x) for x in no_room]
+        jobs += [pool.submit(c.nothing_to_remove)] if c.version in ("settled", "kept") else []
         jobs += [pool.submit(c.misplaced, *x) for p in places for x in p.result()]
         cases = 0
         for job in jobs:
