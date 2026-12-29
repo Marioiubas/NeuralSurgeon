@@ -1,0 +1,86 @@
+{
+ "effort": "high",
+ "parts": [
+  {
+   "fields": [
+    "request"
+   ],
+   "by": "code",
+   "how": "Lowercase, strip accents and umlauts, tolerate typos (stems plus small edit distance), split into clauses, and score each clause with broad English, German and Greek phrase lists per request type, using the sender's rows in HIRES as evidence (no hire of the named item favours book; a hire already begun favours extend or refund; one not yet begun favours cancel or deliver). Discount clauses that are negated, only background, said to stay as they are, or taken back later ('actually no', 'doch nicht', 'τελικά όχι'), and let the last clause that really asks for something win. Check first for the cases that are 'other' (information questions, swapping the item, moving dates, early return, collection, repair or complaint without asking for money back), require a wish for money back for refund and a wish to have an already hired item brought for deliver, and return 'other' when nothing scores clearly, never null.",
+   "code": null,
+   "versions": [
+    {
+     "runs": false,
+     "wrong": null,
+     "report": "it was longer than there was room for.",
+     "code": null
+    },
+    {
+     "runs": false,
+     "wrong": null,
+     "report": "it was longer than there was room for.",
+     "code": null
+    }
+   ]
+  },
+  {
+   "fields": [
+    "item",
+    "hire"
+   ],
+   "by": "code",
+   "how": "Build for each ITEMS id a normalised, typo-tolerant list of names, descriptions and typical jobs in English, German and Greek (e.g. T-05 tile saw, Fliesensäge, ηλεκτρικό για πλακάκια), with distinguishing words for look-alikes (ladders T-01/T-02/T-03, tile T-04/T-05, drill or breaker T-06/T-07, sanders T-08/T-09, hedge trimmers T-10/T-11), and ignore items in clauses that are negated, passing or said to stay as they are. If request is book, set item only when exactly one id remains (even if it is in repair), otherwise null, and leave hire null. If request is extend, cancel, refund or deliver, leave item null and take the sender's HIRES rows (or those of another person from PEOPLE whose hire is clearly meant), narrow them by item words, mentioned days and whether the hire is running, and give the id if exactly one fits, else null; for other, both are null.",
+   "code": null,
+   "versions": [
+    {
+     "runs": false,
+     "wrong": null,
+     "report": "it was longer than there was room for.",
+     "code": null
+    },
+    {
+     "runs": false,
+     "wrong": null,
+     "report": "it was longer than there was room for.",
+     "code": null
+    }
+   ]
+  },
+  {
+   "fields": [
+    "first_day",
+    "last_day",
+    "stopped_day",
+    "delivery_day"
+   ],
+   "by": "code",
+   "how": "Write one date parser for English, German and Greek (typos, missing accents, numeric dates, bare day numbers, month names, weekdays, today/tomorrow/yesterday, 'next week', 'in acht/vierzehn Tagen', number words, durations, 'that day') that resolves against the received date by the rules in the field descriptions, and drop dates that are taken back, belong to background, or merely restate the existing hire. Fill only what the request allows: book gives first_day and last_day (first day plus length minus one, a single day ends on the day it starts, a weekend is Saturday to Sunday); extend gives last_day (a named return day, or the HIRES last_day of the found hire plus the extra days); refund gives stopped_day (the date next to the breakdown words, a weekday being the latest one up to receipt within the hire, 'on the second day' being first_day of the hire plus one); deliver gives delivery_day (the date tied to the bringing, with 'that day' or 'the day it starts' resolved through the text or HIRES). Everything else is null, as is any day left unsaid or open.",
+   "code": null,
+   "versions": [
+    {
+     "runs": false,
+     "wrong": null,
+     "report": "it was longer than there was room for.",
+     "code": null
+    }
+   ]
+  },
+  {
+   "fields": [
+    "customer_caused",
+    "delivery_place"
+   ],
+   "by": "code",
+   "how": "customer_caused is null unless request is refund; then return true only if a normalised English, German or Greek clause tells of the sender or somebody using the item for them causing the breakdown (dropped it, wrong fuel, left in the rain, ran it without water, drove over the cable, 'my fault', 'selber schuld', 'εγώ φταίω'), and false if this is negated, denied or no cause is given. delivery_place is null unless request is deliver; then return elsewhere if the destination of the bringing is a building site, workplace, shop, garden plot, holiday house or another person's house or address (Baustelle, Werkstatt, Schrebergarten, bei meiner Mutter, εργοτάξιο, μαγαζί, χωράφι, στης αδερφής μου), and home if it is the sender's own home or no place is named. Judge only the place tied to the bringing, not places in the background story or ones that are rejected ('not to my house but to the site').",
+   "code": null,
+   "versions": [
+    {
+     "runs": false,
+     "wrong": null,
+     "report": "it was longer than there was room for.",
+     "code": null
+    }
+   ]
+  }
+ ]
+}

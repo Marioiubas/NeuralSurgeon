@@ -1,0 +1,86 @@
+{
+ "effort": "medium",
+ "parts": [
+  {
+   "fields": [
+    "request"
+   ],
+   "by": "code",
+   "how": "Lowercase the message, strip accents and umlauts (also accept ae/oe/ue and small typos), split it into clauses, and score each clause with weighted English, German and Greek stem and phrase lists per request value, using the sender's rows in HIRES as extra evidence (no hire makes book or other likelier, a hire that has already started makes extend or refund possible). Discount clauses that are negated, in passing, said to stay as they are, or taken back by a later 'actually/doch nicht/doch lieber/τελικά/άκυρο', and give more weight to wishes and questions such as 'could I/könnte ich/θα μπορούσα' and to later clauses. Check the 'other' patterns before the rest (swap to another item, move to other dates, early return, collection, repair or complaint without asking for money back, pure questions on price, card or availability), choose cancel only if nothing replaces the hire and refund only if money back is wanted for a breakdown, and return other if no score is clear.",
+   "code": null,
+   "versions": [
+    {
+     "runs": false,
+     "wrong": null,
+     "report": "it was longer than there was room for.",
+     "code": null
+    },
+    {
+     "runs": false,
+     "wrong": null,
+     "report": "it was longer than there was room for.",
+     "code": null
+    }
+   ]
+  },
+  {
+   "fields": [
+    "item",
+    "hire"
+   ],
+   "by": "code",
+   "how": "Build for each ITEMS id a list of English, German and Greek names, colloquial words, descriptions and typical jobs (e.g. Rüttelplatte, εκσκαφάκι, 'big breaker', 'branches into chips'), match them on accent-stripped, typo-tolerant text, and ignore mentions that are negated, taken back, or said to stay as they are. If request is book, set item only when exactly one id remains after distinguishing words (short/long, petrol/battery, hand/electric, large/small) are applied, else null, and do not reject an item because it is in repair or already hired; hire is null. If request is extend, cancel, refund or deliver, item is null and hire comes from the HIRES rows of the sender (or of another person in PEOPLE whose hire is clearly meant, with names matched in Greek script too), filtered by matched item and by mentioned days against first_day and last_day, giving the id if exactly one row fits and null otherwise; for other, both are null.",
+   "code": null,
+   "versions": [
+    {
+     "runs": false,
+     "wrong": null,
+     "report": "it was longer than there was room for.",
+     "code": null
+    },
+    {
+     "runs": false,
+     "wrong": null,
+     "report": "it was longer than there was room for.",
+     "code": null
+    }
+   ]
+  },
+  {
+   "fields": [
+    "first_day",
+    "last_day",
+    "stopped_day",
+    "delivery_day"
+   ],
+   "by": "code",
+   "how": "Write one trilingual date parser relative to the received date (today, tomorrow, yesterday, weekdays, 'next week' as the following Monday-to-Sunday week, 'in acht Tagen' = 7 days, 'in vierzehn Tagen' = 14, day numbers with or without month, number words, durations, 'on the second day' with the first day of the hire as day one), and drop dates that are negated, corrected later or belong to a side story. By request, fill only: book gives first_day and last_day (first_day + length - 1, a single day ends the day it starts, null if open); extend gives last_day as the named return day or the HIRES last_day of the found hire plus the extra days; refund gives stopped_day from the date nearest the breakdown words, a weekday being the latest one up to receipt that lies within the hire; deliver gives delivery_day from the date tied to the bringing, with 'that day' or 'the day it starts' resolved to the day referred to or the first_day of the hire. A bare weekday for book, extend or deliver is the next one strictly after receipt; set every field to null that does not belong to the request or whose day is not said.",
+   "code": null,
+   "versions": [
+    {
+     "runs": false,
+     "wrong": null,
+     "report": "it was longer than there was room for.",
+     "code": null
+    }
+   ]
+  },
+  {
+   "fields": [
+    "customer_caused",
+    "delivery_place"
+   ],
+   "by": "code",
+   "how": "customer_caused is null unless request is refund; then return true if accent-stripped English, German or Greek patterns show that the sender or someone using the item for them caused the breakdown (dropped it, wrong fuel, left in the rain, drove over the cable, forgot water or oil, 'my fault/meine Schuld/εγώ φταίω'), and false if such a cause is denied ('not my fault', 'didn't drop it', 'nichts falsch gemacht', 'δεν φταίω') or none is told. delivery_place is null unless request is deliver; then return elsewhere if the destination tied to the bringing words is a building site, workplace, shop, garden plot, holiday house or another person's house (Baustelle, Werkstatt, Schrebergarten, 'bei meiner Mutter', οικοδομή, εργοτάξιο, μαγαζί, χωράφι, 'στης αδερφής μου'), and home if it is the sender's own home or no place is named. Ignore places that appear only in the story, are negated, or are replaced later in the message.",
+   "code": null,
+   "versions": [
+    {
+     "runs": false,
+     "wrong": null,
+     "report": "it was longer than there was room for.",
+     "code": null
+    }
+   ]
+  }
+ ]
+}

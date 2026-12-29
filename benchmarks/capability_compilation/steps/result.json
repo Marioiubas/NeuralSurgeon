@@ -1,0 +1,320 @@
+{
+ "practice": {
+  "complete": false,
+  "effort": null,
+  "rounds": 2
+ },
+ "passed": {
+  "S1": false,
+  "S2": null,
+  "S3": false,
+  "P2": null,
+  "P3": null,
+  "P4": null
+ },
+ "follows": "the line ends: it could not compile these tasks in steps either",
+ "complete": [],
+ "frames": [
+  "tools"
+ ],
+ "cut_calls_of_the_compiler": [
+  21,
+  30
+ ],
+ "criteria_arms": {
+  "compiled": null,
+  "compiled-without-model": null
+ },
+ "arms": {
+  "compiled": null,
+  "compiled-without-model": null,
+  "strong-reader": null,
+  "reference": null,
+  "direct": null,
+  "free": null
+ },
+ "arms_without_the_practice_business": {
+  "compiled": null,
+  "compiled-without-model": null,
+  "strong-reader": null,
+  "reference": null,
+  "direct": null,
+  "free": null
+ },
+ "by_business": {
+  "compiled": {},
+  "compiled-without-model": {},
+  "strong-reader": {},
+  "reference": {},
+  "direct": {},
+  "free": {}
+ },
+ "parts": {
+  "tools": {
+   "compiled": [
+    {
+     "fields": [
+      "request"
+     ],
+     "by": "model",
+     "there": true,
+     "versions": [
+      {
+       "runs": true,
+       "wrong_on_examples": 2
+      }
+     ]
+    },
+    {
+     "fields": [
+      "item",
+      "hire"
+     ],
+     "by": "code",
+     "there": false,
+     "versions": [
+      {
+       "runs": false,
+       "wrong_on_examples": null
+      },
+      {
+       "runs": false,
+       "wrong_on_examples": null
+      }
+     ]
+    },
+    {
+     "fields": [
+      "first_day",
+      "last_day",
+      "stopped_day",
+      "delivery_day"
+     ],
+     "by": "model",
+     "there": false,
+     "versions": [
+      {
+       "runs": false,
+       "wrong_on_examples": null
+      },
+      {
+       "runs": false,
+       "wrong_on_examples": null
+      }
+     ]
+    },
+    {
+     "fields": [
+      "customer_caused",
+      "delivery_place"
+     ],
+     "by": "model",
+     "there": true,
+     "versions": [
+      {
+       "runs": true,
+       "wrong_on_examples": 1
+      }
+     ]
+    }
+   ],
+   "compiled-without-model": [
+    {
+     "fields": [
+      "request"
+     ],
+     "by": "code",
+     "there": false,
+     "versions": [
+      {
+       "runs": false,
+       "wrong_on_examples": null
+      },
+      {
+       "runs": false,
+       "wrong_on_examples": null
+      }
+     ]
+    },
+    {
+     "fields": [
+      "item",
+      "hire"
+     ],
+     "by": "code",
+     "there": false,
+     "versions": [
+      {
+       "runs": false,
+       "wrong_on_examples": null
+      },
+      {
+       "runs": false,
+       "wrong_on_examples": null
+      }
+     ]
+    },
+    {
+     "fields": [
+      "first_day",
+      "last_day",
+      "stopped_day",
+      "delivery_day"
+     ],
+     "by": "code",
+     "there": false,
+     "versions": [
+      {
+       "runs": false,
+       "wrong_on_examples": null
+      }
+     ]
+    },
+    {
+     "fields": [
+      "customer_caused",
+      "delivery_place"
+     ],
+     "by": "code",
+     "there": false,
+     "versions": [
+      {
+       "runs": false,
+       "wrong_on_examples": null
+      }
+     ]
+    }
+   ]
+  },
+  "pool": {
+   "compiled": [],
+   "compiled-without-model": []
+  },
+  "bikes": {
+   "compiled": [],
+   "compiled-without-model": []
+  },
+  "gardens": {
+   "compiled": [],
+   "compiled-without-model": []
+  }
+ },
+ "tokens": {
+  "1 fields": {
+   "calls": 1,
+   "charged": 4384,
+   "input": 8027,
+   "longest": 4384,
+   "output": 4384,
+   "replied": 1,
+   "thinking": 2347
+  },
+  "2 rules": {
+   "calls": 1,
+   "charged": 5611,
+   "input": 8030,
+   "longest": 5611,
+   "output": 5611,
+   "replied": 1,
+   "thinking": 2590
+  },
+  "3 plan": {
+   "calls": 4,
+   "charged": 6540,
+   "input": 32124,
+   "longest": 1867,
+   "output": 6540,
+   "replied": 4,
+   "thinking": 1008
+  },
+  "3 plan, compiled": {
+   "calls": 2,
+   "charged": 3359,
+   "input": 16208,
+   "longest": 1867,
+   "output": 3359,
+   "replied": 2,
+   "thinking": 661
+  },
+  "3 plan, compiled-without-model": {
+   "calls": 2,
+   "charged": 3181,
+   "input": 15916,
+   "longest": 1609,
+   "output": 3181,
+   "replied": 2,
+   "thinking": 347
+  },
+  "4 parts": {
+   "calls": 16,
+   "charged": 188761,
+   "cut": 14,
+   "input": 151931,
+   "longest": 12000,
+   "output": 188761,
+   "replied": 2,
+   "thinking": 115845
+  },
+  "4 parts, compiled": {
+   "calls": 8,
+   "charged": 92761,
+   "cut": 6,
+   "input": 75927,
+   "longest": 12000,
+   "output": 92761,
+   "replied": 2,
+   "thinking": 56054
+  },
+  "4 parts, compiled-without-model": {
+   "calls": 8,
+   "charged": 96000,
+   "cut": 8,
+   "input": 76004,
+   "longest": 12000,
+   "output": 96000,
+   "thinking": 59791
+  },
+  "4b corrections": {
+   "calls": 8,
+   "charged": 94257,
+   "cut": 7,
+   "input": 76072,
+   "longest": 12000,
+   "output": 94257,
+   "replied": 1,
+   "thinking": 49719
+  },
+  "4b corrections, compiled": {
+   "calls": 4,
+   "charged": 46257,
+   "cut": 3,
+   "input": 38002,
+   "longest": 12000,
+   "output": 46257,
+   "replied": 1,
+   "thinking": 29363
+  },
+  "4b corrections, compiled-without-model": {
+   "calls": 4,
+   "charged": 48000,
+   "cut": 4,
+   "input": 38070,
+   "longest": 12000,
+   "output": 48000,
+   "thinking": 20356
+  },
+  "all": {
+   "calls": 30,
+   "output": 299553,
+   "charged": 299553,
+   "input": 276184
+  }
+ },
+ "local": {
+  "local-practice": {
+   "answers": 17,
+   "cpu_seconds": 198,
+   "seconds": 95
+  }
+ }
+}
