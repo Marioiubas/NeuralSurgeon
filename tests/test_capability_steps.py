@@ -270,7 +270,7 @@ def test_the_prompts_name_no_business():
     for trade in ("tools", "pool", "bikes", "gardens"):
         b = json.loads((run.OLD / trade / "business.json").read_text())
         names = {c["name"] for c in b["commands"]} | {t.lower() for t in b["tables"]}
-        assert not names & (words), trade
+        assert not names - {"people"} & words, trade  # people: an ordinary word
         assert b["name"].lower() not in source
 
 
