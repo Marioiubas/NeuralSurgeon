@@ -125,7 +125,7 @@ def best_loss(view) -> tuple[int, dict]:
 
 
 def ours(view, which: str = "check") -> tuple[int, dict]:
-    from neuralsurgeon.snapshots import check_snapshots
+    from ckp2_snapshots import check_snapshots
 
     sees = {} if which == "files-only" else {"model": view.model, "batches": view.batches, "loss_fn": view.loss}
     report = check_snapshots(view.path, **sees).to_dict()

@@ -1,0 +1,122 @@
+{
+ "largest_class_of_the_broken_cases": {
+  "labels_filled_with_zero-connected-2": 1.0,
+  "misaligned_labels-convolution-12": 0.997314453125,
+  "misaligned_labels-convolution-13": 1.0
+ },
+ "worlds_with_a_largest_class_of_95_percent_or_more": {
+  "connected": [
+   10,
+   106
+  ],
+  "convolution": [
+   25,
+   105
+  ],
+  "transformer": [
+   0,
+   105
+  ]
+ },
+ "answers": {
+  "all": {
+   "cases": 216,
+   "average_lost": {
+    "check": 205.75757575757575,
+    "simple-check": 358.0808080808081,
+    "files-only": 237.27272727272728,
+    "detectors": 361.31313131313135,
+    "newest": 586.969696969697,
+    "jump": 358.98989898989896,
+    "best-loss": 204.04040404040404,
+    "perfect": 143.43434343434345
+   },
+   "room": 60.606060606060595,
+   "share_closed": -0.028333333333333207,
+   "F2": "nothing to win",
+   "p_best_loss": 0.9658203125,
+   "F3": true,
+   "F4": true
+  },
+  "without the cases that break V1": {
+   "cases": 213,
+   "average_lost": {
+    "check": 209.0738265002971,
+    "simple-check": 358.6452762923351,
+    "files-only": 236.6198752228164,
+    "detectors": 362.08481877599525,
+    "newest": 589.9532085561498,
+    "jump": 356.6532976827094,
+    "best-loss": 207.0395127748069,
+    "perfect": 145.67290552584672
+   },
+   "room": 61.36660724896018,
+   "share_closed": -0.03315017428350112,
+   "F2": "nothing to win",
+   "p_best_loss": 0.9658203125,
+   "F3": true,
+   "F4": true
+  },
+  "largest class below 95%": {
+   "cases": 192,
+   "average_lost": {
+    "check": 220.48472116119174,
+    "simple-check": 357.5262286732875,
+    "files-only": 252.70664629488158,
+    "detectors": 374.6033231474408,
+    "newest": 623.8491851285969,
+    "jump": 356.33549783549785,
+    "best-loss": 222.75872167048638,
+    "perfect": 161.1793990323402
+   },
+   "room": 61.57932263814618,
+   "share_closed": 0.03692798835507125,
+   "F2": "nothing to win",
+   "p_best_loss": 0.865234375,
+   "F3": true,
+   "F4": true
+  },
+  "largest class below 90%": {
+   "cases": 179,
+   "average_lost": {
+    "check": 216.2025082760377,
+    "simple-check": 352.70409982174687,
+    "files-only": 239.24688057040999,
+    "detectors": 365.06538069773364,
+    "newest": 605.4442959001783,
+    "jump": 346.0463458110517,
+    "best-loss": 217.27826585179525,
+    "perfect": 152.00585688820982
+   },
+   "room": 65.27240896358543,
+   "share_closed": 0.016481046016820274,
+   "F2": "nothing to win",
+   "p_best_loss": 0.845703125,
+   "F3": true,
+   "F4": true
+  }
+ },
+ "steps_thrown_away_on_healthy_runs": {
+  "check": 0,
+  "simple-check": 25,
+  "files-only": 0,
+  "detectors": 9,
+  "newest": 0,
+  "jump": 59,
+  "best-loss": 15
+ },
+ "faulty_cases_100_steps_or_more_worse_than_perfect": {
+  "check": 27,
+  "simple-check": 89,
+  "files-only": 33,
+  "detectors": 55,
+  "newest": 68,
+  "jump": 54,
+  "best-loss": 33
+ },
+ "check_against_best_loss_case_by_case": {
+  "better": 25,
+  "worse": 16,
+  "equal": 175
+ }
+}

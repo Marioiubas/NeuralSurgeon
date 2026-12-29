@@ -69,14 +69,6 @@ def _cmd_analyze(a):
     return _exit_code(findings, a.fail_on)
 
 
-def _cmd_snapshots(a):
-    from .snapshots import check_snapshots
-
-    report = check_snapshots(a.run)
-    print(json.dumps(report.to_dict(), indent=1) if a.json else report)
-    return 0
-
-
 def _fmt_dataset(r: dict) -> str:
     schema = ", ".join(f"{k}: {'|'.join(t)}" for k, t in r["schema"].items())
     lines = [f"{r['id']}  {r['rows']} rows  ({r['format']}) {r['source']}", f"  schema: {schema}"]
@@ -368,11 +360,6 @@ def main(argv=None) -> int:
     an.add_argument("--json", action="store_true")
     an.add_argument("--fail-on", choices=["info", "warning", "error", "never"], default="never")
     an.set_defaults(fn=_cmd_analyze)
-
-    sn = sub.add_parser("snapshots", help="experimental: which snapshot is still good, from the run's files alone")
-    sn.add_argument("run")
-    sn.add_argument("--json", action="store_true")
-    sn.set_defaults(fn=_cmd_snapshots)
 
     ls = sub.add_parser("ls", help="list runs")
     ls.add_argument("path", nargs="?", default=os.environ.get("NEURALSURGEON_RUNS", "runs"))

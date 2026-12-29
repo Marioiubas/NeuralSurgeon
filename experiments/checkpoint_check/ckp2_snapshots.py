@@ -1,4 +1,4 @@
-"""Experimental: which stored snapshot of a recorded run is still good?
+"""CKP-2: which stored snapshot of a recorded run is still good? Not part of NeuralSurgeon (CKP2_RESULTS.md).
 
 ``check_snapshots`` reads a run directory and reports. It loads nothing into your model, writes
 nothing, and never goes back by itself. How it was tested: ``experiments/checkpoint_check``.
@@ -25,8 +25,8 @@ import numpy as np
 import torch
 from torch import nn
 
-from .store import Run, capture_rng_state, restore_rng_state, safe_load
-from .surgery import live
+from neuralsurgeon.store import Run, capture_rng_state, restore_rng_state, safe_load
+from neuralsurgeon.surgery import live
 
 # Beyond this it is a sign of a break. Set on practice runs of small networks.
 LIMITS = {
@@ -436,7 +436,7 @@ def _open(run: Run | str | Path) -> Run:
 
 def _own_copy(model: nn.Module, first: dict) -> nn.Module:
     """A copy to look at the snapshots with. The model itself is never touched."""
-    from .recorder import current
+    from neuralsurgeon.recorder import current
 
     if current() is not None:
         raise CannotTell("a recording is going on; it would record the examples too")

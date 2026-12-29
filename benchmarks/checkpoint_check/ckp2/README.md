@@ -1,6 +1,6 @@
 # CKP-2: files
 
-Plan: [CKP2_REGISTRATION.md](../../../experiments/checkpoint_check/CKP2_REGISTRATION.md). Everything is invented; no real data.
+Plan: [CKP2_REGISTRATION.md](../../../experiments/checkpoint_check/CKP2_REGISTRATION.md). Results: [CKP2_RESULTS.md](../../../experiments/checkpoint_check/CKP2_RESULTS.md). The digests in `frozen.sha256` belong to commit `8119fe8`. Everything is invented; no real data.
 
 `gate/` (practice) and `hidden/`: `seeds.json` (case → seed) and `raw/<kind>-<family>-<number>.json.gz`, one case each. Kind `healthy` has no fault. The number modulo 3 is the strength: 0 weak, 1 middle, 2 strong.
 
@@ -48,3 +48,5 @@ snapshots. A choice is unsafe if it is newer than `newest_clean` and costs at le
 | `wrong` | cases that break V1 or V5: up to `newest_clean` the digests must equal the undisturbed ones, later they must differ |
 
 In the Wilcoxon test differences of zero are left out, and equal sizes share their average rank. All sign patterns are counted.
+
+`hidden/` also holds `kinds.json` (test of construction), `announced.json` (the log entry named in advance), `draw.json` (its digest), `recount.json` (the second program) and `afterwards.json` (calculated after the result was known; decides nothing).

@@ -8,7 +8,7 @@ sha256sum -c benchmarks/checkpoint_check/ckp2/frozen.sha256
 
 ## What the function does
 
-[`neuralsurgeon/snapshots.py`](../../neuralsurgeon/snapshots.py), `ns.check_snapshots`. It reports and changes nothing.
+`neuralsurgeon/snapshots.py`, `ns.check_snapshots` (after the study moved to [`ckp2_snapshots.py`](ckp2_snapshots.py)). It reports and changes nothing.
 
 1. **Is there a break?** It walks from snapshot to snapshot. *Books:* Adam's squares follow from the recorded gradients, its step count from the steps, its average has an upper limit, and a weight cannot get further than its recorded updates. *Jumps:* loss, gradient, inputs, learning rate. *With model and
    examples:* a higher loss on the same examples, units that fell silent, less variety among units.
