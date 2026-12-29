@@ -1,6 +1,6 @@
 # NCC pilot, new design: compiling in small steps
 
-Date: 2026-12-29. Status: **registered, nothing built, no model asked.** Building and running need the owner's approval, with at most **1.5 million output tokens** of the Claude model.
+Date: 2026-12-29. Status: **run on 2026-12-29, failed in practice** ([`STEPS_RESULTS.md`](STEPS_RESULTS.md)). Below this line nothing was changed since the registration. The owner approved at most **1.5 million output tokens** of the Claude model.
 The first design failed on its compiler in two attempts ([`PILOT_RESULTS.md`](PILOT_RESULTS.md)): 25 replies of 32,000 or 64,000 tokens, all thinking, no line of a program. Everything is invented. It says nothing about real customers (A19).
 
 **The question is the pilot's, still open:** do these messages need a model? Before it comes a smaller one: **can this compiler produce a program at all, if it never has to do more than one thing at a time?**

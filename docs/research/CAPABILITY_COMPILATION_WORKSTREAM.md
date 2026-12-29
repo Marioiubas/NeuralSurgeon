@@ -1,6 +1,6 @@
 # Neural capability compilation (NCC): plan and review
 
-Date: 2026-12-27. Status: **the pilot failed on its compiler in two attempts; its question is not answered** ([results](../../experiments/capability_compilation/PILOT_RESULTS.md)). **A new design that compiles in small steps is registered, not built** ([`STEPS_REGISTRATION.md`](../../experiments/capability_compilation/STEPS_REGISTRATION.md), 2026-12-29); everything after it is proposed. The direction is the owner's; this page checks it against published work and
+Date: 2026-12-27. Status: **closed on 2026-12-29 without an answer.** The pilot failed on its compiler, first in one piece ([results](../../experiments/capability_compilation/PILOT_RESULTS.md)), then in small steps ([results](../../experiments/capability_compilation/STEPS_RESULTS.md)); as registered, no third design follows. Everything below that was only proposed stays undone. The direction is the owner's; this page checks it against published work and
 against what this repository has already measured.
 
 **The question:** given a description of a business task, can a program decide by itself which parts need a language model and which are ordinary code, so that a small

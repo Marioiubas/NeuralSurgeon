@@ -55,4 +55,4 @@ What can be said, from 25 replies without one line of a program:
 **Not to be done:** raise the limit once more and hope. If the line goes on, the compiler has to work differently, for example in small steps with a result of its own each: the fields, the rules as a program, the reading.
 That is a new design with its own registration, and it can use the same businesses, because still no arm has answered a message.
 
-**Added on 2026-12-29:** that design is registered in [`STEPS_REGISTRATION.md`](STEPS_REGISTRATION.md). Nothing above was changed.
+**Added on 2026-12-29:** that design is registered in [`STEPS_REGISTRATION.md`](STEPS_REGISTRATION.md). Nothing above was changed. It failed too, and the line ended: [`STEPS_RESULTS.md`](STEPS_RESULTS.md).
