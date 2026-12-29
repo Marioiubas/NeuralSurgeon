@@ -1,0 +1,17 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-t3-gap",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "t3-gap",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"steps": 60, "snapshot_every": 0, "flush_every": 10},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 2, "node": "n1", "judge": {"run": "r"}}
+  ],
+  "faults": [
+    {"at": 1, "kind": "full", "node": "n1", "before": "write-stats", "number": 2, "until": "write-stats", "until_number": 4}
+  ],
+  "description": "Trial T3: the disk is full while the numbers of steps 20 to 39 are to be written, and has room again after that."
+}

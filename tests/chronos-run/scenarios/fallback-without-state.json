@@ -1,0 +1,17 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-fallback-without-state",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "fallback-without-state",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"steps": 20, "scheduler": "cosine", "snapshot_every": 5, "flush_every": 5},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 2, "node": "n1", "resume": {"from": "r", "run": "again"}}
+  ],
+  "faults": [
+    {"at": 1, "kind": "kill", "node": "n1", "before": "open-state", "number": 10}
+  ],
+  "description": "Killed between a snapshot and its second file: the one before it is used, and it is said."
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-t13-too-short",
+  "model": "neuralsurgeon-run-1c74c4f",
+  "scenario": "t13-too-short",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"steps": 20, "scheduler": "cosine", "snapshot_every": 1, "flush_every": 5, "keep_snapshots": 99},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r", "end": {"after": 1, "by": "max-steps"}}},
+    {"at": 2, "node": "n1", "resume": {"from": "r", "run": "again"}}
+  ],
+  "faults": [],
+  "description": "The run ends after two steps. Nothing tells whether the loop calls its scheduler every time, so that the resumed training goes on with another rate, and is warned."
+}

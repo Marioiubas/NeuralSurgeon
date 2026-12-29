@@ -1,0 +1,21 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-n5-slow-run-twice",
+  "model": "neuralsurgeon-run-afa2700",
+  "scenario": "n5-slow-run-twice",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"nodes": 3, "steps": 6, "snapshot_every": 0, "flush_every": 2, "bad_step": 5},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 32, "node": "n2", "analyze": {"run": "r"}},
+    {"at": 250, "node": "n3", "judge": {"run": "r"}}
+  ],
+  "faults": [
+    {"at": 1, "kind": "pause", "node": "n1", "before": "queue-batch", "number": 1, "ticks": 40},
+    {"at": 1, "kind": "pause", "node": "n1", "before": "open-stats", "number": 2, "ticks": 40},
+    {"at": 1, "kind": "pause", "node": "n2", "before": "rename-findings", "number": 1, "ticks": 110},
+    {"at": 1, "kind": "kill", "node": "n2", "before": "remove-findings", "number": 3}
+  ],
+  "description": "A run stands still, and an analysis takes it for a dead one. It has a heartbeat again, and then its last numbers take longer to write than a heartbeat lasts. So it comes to its end without a fresh one, just while the analysis is about to save, which is killed before it removes that: the moment that docs/FORMAT.md names, as in n5-slow-run-analysis-killed."
+}

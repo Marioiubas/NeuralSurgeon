@@ -1,0 +1,15 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-t5-first-time",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "t5-first-time",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"nodes": 2},
+  "workload": [
+    {"at": 1, "node": "n1", "register": {"adapter": "x", "name": "a"}},
+    {"at": 1, "node": "n2", "register": {"adapter": "y", "name": "a"}}
+  ],
+  "faults": [],
+  "description": "Trial T5: two processes register an adapter at once, and neither one's digests are known yet."
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-t1-cosine",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "t1-cosine",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"steps": 40, "snapshot_every": 1, "keep_snapshots": 99, "flush_every": 10, "scheduler": "cosine"},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 2, "node": "n1", "resume": {"from": "r", "step": 19, "run": "again"}}
+  ],
+  "faults": [],
+  "description": "Trial T1: the rate is made from the one before it, as in CosineAnnealingLR. The snapshot has the rate from before the scheduler's step."
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-control-analyzed-while-training",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "control-analyzed-while-training",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"nodes": 2, "steps": 40, "snapshot_every": 0, "flush_every": 10, "bad_step": 25},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 20, "node": "n2", "analyze": {"run": "r"}},
+    {"at": 2, "node": "n1", "judge": {"run": "r"}}
+  ],
+  "faults": [],
+  "description": "A run is analyzed while it goes on; at its end its own findings take the place of the old ones."
+}

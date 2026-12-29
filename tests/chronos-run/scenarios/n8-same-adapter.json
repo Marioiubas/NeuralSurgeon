@@ -1,0 +1,19 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-n8-same-adapter",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "n8-same-adapter",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"nodes": 2},
+  "workload": [
+    {"at": 1, "node": "n1", "hash": {"adapter": "x"}},
+    {"at": 50, "node": "n1", "register": {"adapter": "x", "name": "a"}},
+    {"at": 50, "node": "n2", "register": {"adapter": "x", "name": "a"}}
+  ],
+  "faults": [
+    {"at": 50, "kind": "pause", "node": "n2", "before": "clear-copy", "ticks": 50},
+    {"at": 50, "kind": "kill", "node": "n2", "after": "remove-files"}
+  ],
+  "description": "Two processes register the same adapter. The second had looked before the first was done, and is killed when it has removed the files to put its own there."
+}

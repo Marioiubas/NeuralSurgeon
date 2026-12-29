@@ -1,0 +1,17 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-queue-too-long",
+  "model": "neuralsurgeon-run-6f4e202",
+  "scenario": "queue-too-long",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"steps": 20, "snapshot_every": 0, "flush_every": 2, "queue": 2},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 2, "node": "n1", "judge": {"run": "r"}}
+  ],
+  "faults": [
+    {"at": 1, "kind": "pause", "node": "n1", "before": "write-stats", "number": 1, "ticks": 12}
+  ],
+  "description": "The writing thread stands still, and more numbers wait than may. Both commits count what they drop."
+}

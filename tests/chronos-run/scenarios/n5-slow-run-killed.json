@@ -1,0 +1,20 @@
+{
+  "schema": "chronos-scenario/1",
+  "name": "neuralsurgeon-n5-slow-run-killed",
+  "model": "neuralsurgeon-run-afa2700",
+  "scenario": "n5-slow-run-killed",
+  "seed": 1,
+  "conditions": {"jitter": 0, "loss": 0},
+  "cluster": {"nodes": 3, "steps": 6, "snapshot_every": 0, "flush_every": 2, "bad_step": 5},
+  "workload": [
+    {"at": 1, "node": "n1", "train": {"run": "r"}},
+    {"at": 44, "node": "n2", "analyze": {"run": "r"}},
+    {"at": 100, "node": "n3", "judge": {"run": "r"}}
+  ],
+  "faults": [
+    {"at": 1, "kind": "pause", "node": "n1", "before": "open-stats", "number": 2, "ticks": 40},
+    {"at": 1, "kind": "pause", "node": "n2", "before": "rename-findings", "number": 1, "ticks": 22},
+    {"at": 1, "kind": "kill", "node": "n1", "before": "remove-findings", "number": 2}
+  ],
+  "description": "As in n5-slow-run-read-in-between, but the analysis writes just before the run's last meta.json, and the run is killed before it looks for findings to remove once more."
+}
