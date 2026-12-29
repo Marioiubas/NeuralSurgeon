@@ -1,0 +1,1874 @@
+[
+ {
+  "id": "tr-A-55",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to swap 5 x Basalt hammocks from order HO-48200. Thanks, Yara Nassar (+47 555 64717)",
+  "expected": {
+   "order": "HO-48200",
+   "sku": "HOS-4537",
+   "quantity": 5,
+   "action": "exchange"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Yara Nassar"
+ },
+ {
+  "id": "tr-A-43",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to reorder 6 x ember compass from order HO-14336. Thanks, Leona Pirelli (+47 555 89473)",
+  "expected": {
+   "order": "HO-14336",
+   "sku": "HOS-4054",
+   "quantity": 6,
+   "action": "reorder"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Leona Pirelli"
+ },
+ {
+  "id": "tr-B-71",
+  "business": "B",
+  "email": "Hello, regarding BK961887 I need to send back sesame ladle, quantity 3. Leona Pirelli / +47 555 89473",
+  "expected": {
+   "ticket": "BK961887",
+   "item_code": "BW-SQ62",
+   "count": 3,
+   "request": "refund"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Leona Pirelli"
+ },
+ {
+  "id": "tr-A-5",
+  "business": "A",
+  "email": "Order HO-58859: please order again 9 glacier stove. - Petra Lind, tel +47 555 44597",
+  "expected": {
+   "order": "HO-58859",
+   "sku": "HOS-7099",
+   "quantity": 9,
+   "action": "reorder"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Petra Lind"
+ },
+ {
+  "id": "tr-B-31",
+  "business": "B",
+  "email": "Order BK187486: please exchange 5 pearl whisk. - Leona Pirelli, tel +47 555 89473",
+  "expected": {
+   "ticket": "BK187486",
+   "item_code": "BW-KV72",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Leona Pirelli"
+ },
+ {
+  "id": "tr-A-56",
+  "business": "A",
+  "email": "Hello, regarding HO-08527 I need to swap Lichen hammock, quantity five. Ezra Quinn / +47 555 16468",
+  "expected": {
+   "order": "HO-08527",
+   "sku": "HOS-2197",
+   "quantity": 5,
+   "action": "exchange"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Ezra Quinn"
+ },
+ {
+  "id": "tr-A-50",
+  "business": "A",
+  "email": "Order HO-16363: please order again 7 polar stove. - Cyrus Amini, tel +47 555 19830",
+  "expected": {
+   "order": "HO-16363",
+   "sku": "HOS-8093",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Cyrus Amini"
+ },
+ {
+  "id": "tr-A-24",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to reorder 3 x Lichen tents from order HO-84882. Thanks, Selma Aydin (+47 555 99766)",
+  "expected": {
+   "order": "HO-84882",
+   "sku": "HOS-4426",
+   "quantity": 3,
+   "action": "reorder"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Selma Aydin"
+ },
+ {
+  "id": "tr-A-10",
+  "business": "A",
+  "email": "Hello, regarding HO-63034 I need to reorder lichen backpack, quantity 8. Jonas Berg / +47 555 20524",
+  "expected": {
+   "order": "HO-63034",
+   "sku": "HOS-3628",
+   "quantity": 8,
+   "action": "reorder"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Jonas Berg"
+ },
+ {
+  "id": "tr-A-48",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to return 1 x Lichen tent from order HO-83594. Thanks, Mira Sato (+47 555 47030)",
+  "expected": {
+   "order": "HO-83594",
+   "sku": "HOS-4426",
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Mira Sato"
+ },
+ {
+  "id": "tr-B-51",
+  "business": "B",
+  "email": "Yara Nassar here. Can I exchange 3 of the Sesame colander? It was order BK690421. Call me on +47 555 64717.",
+  "expected": {
+   "ticket": "BK690421",
+   "item_code": "BW-ML52",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Yara Nassar"
+ },
+ {
+  "id": "tr-B-22",
+  "business": "B",
+  "email": "Hello, regarding BK524385 I need to swap copper teapot, quantity 1. Ines Moreau / +47 555 94880",
+  "expected": {
+   "ticket": "BK524385",
+   "item_code": "BW-JA07",
+   "count": 1,
+   "request": "replace"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Ines Moreau"
+ },
+ {
+  "id": "tr-B-11",
+  "business": "B",
+  "email": "Mateo Rossi here. Can I swap 6 of the Pearl colanders? It was order BK300857. Call me on +47 555 23203.",
+  "expected": {
+   "ticket": "BK300857",
+   "item_code": "BW-DD58",
+   "count": 6,
+   "request": "replace"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Mateo Rossi"
+ },
+ {
+  "id": "tr-A-19",
+  "business": "A",
+  "email": "Hello, regarding HO-63184 I need to send back Ember compass, quantity 2. Lena Kraus / +47 555 36642",
+  "expected": {
+   "order": "HO-63184",
+   "sku": "HOS-4054",
+   "quantity": 2,
+   "action": "return"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Lena Kraus"
+ },
+ {
+  "id": "tr-A-57",
+  "business": "A",
+  "email": "Elin Strand here. Can I exchange 5 of the Ember backpacks? It was order HO-76556. Call me on +47 555 50914.",
+  "expected": {
+   "order": "HO-76556",
+   "sku": "HOS-5027",
+   "quantity": 5,
+   "action": "exchange"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Elin Strand"
+ },
+ {
+  "id": "tr-A-66",
+  "business": "A",
+  "email": "Order HO-34028: please send back 7 Ember hammock. - Lena Kraus, tel +47 555 36642",
+  "expected": {
+   "order": "HO-34028",
+   "sku": "HOS-2360",
+   "quantity": 7,
+   "action": "return"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Lena Kraus"
+ },
+ {
+  "id": "tr-B-14",
+  "business": "B",
+  "email": "Ezra Quinn here. Can I order again 1 of the Marble ladle? It was order BK806882. Call me on +47 555 16468.",
+  "expected": {
+   "ticket": "BK806882",
+   "item_code": "BW-JD29",
+   "count": 1,
+   "request": "restock"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Ezra Quinn"
+ },
+ {
+  "id": "tr-A-23",
+  "business": "A",
+  "email": "Hello, regarding HO-83165 I need to exchange Ember lanterns, quantity three. Ravi Choudry / +47 555 44007",
+  "expected": {
+   "order": "HO-83165",
+   "sku": "HOS-4470",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Ravi Choudry"
+ },
+ {
+  "id": "tr-B-4",
+  "business": "B",
+  "email": "Hi Brightwell Kitchens, I'd like to return 5 x Olive whisks from order BK860074. Thanks, Greta Holm (+47 555 18840)",
+  "expected": {
+   "ticket": "BK860074",
+   "item_code": "BW-EQ41",
+   "count": 5,
+   "request": "refund"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Greta Holm"
+ },
+ {
+  "id": "tr-A-6",
+  "business": "A",
+  "email": "Yara Nassar here. Can I send back 9 of the Polar compass? It was order HO-84391. Call me on +47 555 64717.",
+  "expected": {
+   "order": "HO-84391",
+   "sku": "HOS-3711",
+   "quantity": 9,
+   "action": "return"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Yara Nassar"
+ },
+ {
+  "id": "tr-B-53",
+  "business": "B",
+  "email": "Felix Novak here. Can I exchange 4 of the Olive graters? It was order BK291639. Call me on +47 555 51851.",
+  "expected": {
+   "ticket": "BK291639",
+   "item_code": "BW-JW47",
+   "count": 4,
+   "request": "replace"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Felix Novak"
+ },
+ {
+  "id": "tr-B-13",
+  "business": "B",
+  "email": "Hi Brightwell Kitchens, I'd like to swap five x olive colander from order BK520896. Thanks, Nils Haugen (+47 555 85509)",
+  "expected": {
+   "ticket": "BK520896",
+   "item_code": "BW-JR15",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Nils Haugen"
+ },
+ {
+  "id": "tr-A-11",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to reorder four x fjord lantern from order HO-12336. Thanks, Noor Haddad (+47 555 38537)",
+  "expected": {
+   "order": "HO-12336",
+   "sku": "HOS-9750",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Noor Haddad"
+ },
+ {
+  "id": "tr-A-40",
+  "business": "A",
+  "email": "Hello, regarding HO-38829 I need to reorder lichen stove, quantity 8. Bram Visser / +47 555 31164",
+  "expected": {
+   "order": "HO-38829",
+   "sku": "HOS-1179",
+   "quantity": 8,
+   "action": "reorder"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Bram Visser"
+ },
+ {
+  "id": "tr-B-9",
+  "business": "B",
+  "email": "Order BK237384: please send back three olive teapot. - Oskar Lund, tel +47 555 59060",
+  "expected": {
+   "ticket": "BK237384",
+   "item_code": "BW-KE73",
+   "count": 3,
+   "request": "refund"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Oskar Lund"
+ },
+ {
+  "id": "tr-A-39",
+  "business": "A",
+  "email": "Ines Moreau here. Can I send back three of the basalt backpack? It was order HO-23931. Call me on +47 555 94880.",
+  "expected": {
+   "order": "HO-23931",
+   "sku": "HOS-3527",
+   "quantity": 3,
+   "action": "return"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Ines Moreau"
+ },
+ {
+  "id": "tr-B-32",
+  "business": "B",
+  "email": "Hello, regarding BK766538 I need to swap Copper skillet, quantity nine. Ravi Choudry / +47 555 44007",
+  "expected": {
+   "ticket": "BK766538",
+   "item_code": "BW-YW35",
+   "count": 9,
+   "request": "replace"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Ravi Choudry"
+ },
+ {
+  "id": "tr-A-52",
+  "business": "A",
+  "email": "Tove Ek here. Can I reorder 7 of the Polar backpacks? It was order HO-47409. Call me on +47 555 18081.",
+  "expected": {
+   "order": "HO-47409",
+   "sku": "HOS-5920",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Tove Ek"
+ },
+ {
+  "id": "tr-A-71",
+  "business": "A",
+  "email": "Hello, regarding HO-46656 I need to return Ember lantern, quantity six. Olu Mensah / +47 555 31915",
+  "expected": {
+   "order": "HO-46656",
+   "sku": "HOS-4470",
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Olu Mensah"
+ },
+ {
+  "id": "tr-B-69",
+  "business": "B",
+  "email": "Malik Osei here. Can I reorder 7 of the cinder colander? It was order BK090826. Call me on +47 555 43717.",
+  "expected": {
+   "ticket": "BK090826",
+   "item_code": "BW-JF88",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Malik Osei"
+ },
+ {
+  "id": "tr-A-7",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to return 6 x Basalt hammock from order HO-46830. Thanks, Ingrid Vale (+47 555 90862)",
+  "expected": {
+   "order": "HO-46830",
+   "sku": "HOS-4537",
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Ingrid Vale"
+ },
+ {
+  "id": "tr-A-64",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to reorder 4 x Lichen stove from order HO-90283. Thanks, Greta Holm (+47 555 18840)",
+  "expected": {
+   "order": "HO-90283",
+   "sku": "HOS-1179",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Greta Holm"
+ },
+ {
+  "id": "tr-A-29",
+  "business": "A",
+  "email": "Ingrid Vale here. Can I reorder 4 of the glacier stove? It was order HO-06160. Call me on +47 555 90862.",
+  "expected": {
+   "order": "HO-06160",
+   "sku": "HOS-7099",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Ingrid Vale"
+ },
+ {
+  "id": "tr-B-15",
+  "business": "B",
+  "email": "Hi Brightwell Kitchens, I'd like to send back three x marble colander from order BK987790. Thanks, Bram Visser (+47 555 31164)",
+  "expected": {
+   "ticket": "BK987790",
+   "item_code": "BW-YP71",
+   "count": 3,
+   "request": "refund"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Bram Visser"
+ },
+ {
+  "id": "tr-B-28",
+  "business": "B",
+  "email": "Order BK881600: please exchange one Olive whisk. - Aiko Brandt, tel +47 555 70269",
+  "expected": {
+   "ticket": "BK881600",
+   "item_code": "BW-EQ41",
+   "count": 1,
+   "request": "replace"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Aiko Brandt"
+ },
+ {
+  "id": "tr-B-63",
+  "business": "B",
+  "email": "Hello, regarding BK475070 I need to swap marble colander, quantity 1. Petra Lind / +47 555 44597",
+  "expected": {
+   "ticket": "BK475070",
+   "item_code": "BW-YP71",
+   "count": 1,
+   "request": "replace"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Petra Lind"
+ },
+ {
+  "id": "tr-A-2",
+  "business": "A",
+  "email": "Order HO-55641: please order again 9 Polar stove. - Theo Laurent, tel +47 555 51224",
+  "expected": {
+   "order": "HO-55641",
+   "sku": "HOS-8093",
+   "quantity": 9,
+   "action": "reorder"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Theo Laurent"
+ },
+ {
+  "id": "tr-A-41",
+  "business": "A",
+  "email": "Hello, regarding HO-80011 I need to exchange polar hammock, quantity two. Olu Mensah / +47 555 31915",
+  "expected": {
+   "order": "HO-80011",
+   "sku": "HOS-6096",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Olu Mensah"
+ },
+ {
+  "id": "tr-B-65",
+  "business": "B",
+  "email": "Oskar Lund here. Can I return 9 of the Cinder teapot? It was order BK996397. Call me on +47 555 59060.",
+  "expected": {
+   "ticket": "BK996397",
+   "item_code": "BW-CG65",
+   "count": 9,
+   "request": "refund"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Oskar Lund"
+ },
+ {
+  "id": "tr-B-50",
+  "business": "B",
+  "email": "Order BK906630: please return 6 Copper colander. - Mateo Rossi, tel +47 555 23203",
+  "expected": {
+   "ticket": "BK906630",
+   "item_code": "BW-LR27",
+   "count": 6,
+   "request": "refund"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Mateo Rossi"
+ },
+ {
+  "id": "tr-B-1",
+  "business": "B",
+  "email": "Hi Brightwell Kitchens, I'd like to reorder 7 x sesame skillet from order BK176914. Thanks, Ada Kowalski (+47 555 25289)",
+  "expected": {
+   "ticket": "BK176914",
+   "item_code": "BW-UG83",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Ada Kowalski"
+ },
+ {
+  "id": "tr-A-38",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to order again 4 x Fjord stoves from order HO-03895. Thanks, Malik Osei (+47 555 43717)",
+  "expected": {
+   "order": "HO-03895",
+   "sku": "HOS-5682",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Malik Osei"
+ },
+ {
+  "id": "tr-B-19",
+  "business": "B",
+  "email": "Tomas Reyes here. Can I swap 3 of the Sesame teapots? It was order BK751577. Call me on +47 555 44100.",
+  "expected": {
+   "ticket": "BK751577",
+   "item_code": "BW-ZY91",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Tomas Reyes"
+ },
+ {
+  "id": "tr-A-21",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to swap 3 x Glacier tents from order HO-96868. Thanks, Ada Kowalski (+47 555 25289)",
+  "expected": {
+   "order": "HO-96868",
+   "sku": "HOS-1895",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Ada Kowalski"
+ },
+ {
+  "id": "tr-A-13",
+  "business": "A",
+  "email": "Selma Aydin here. Can I return eight of the Fjord backpack? It was order HO-03890. Call me on +47 555 99766.",
+  "expected": {
+   "order": "HO-03890",
+   "sku": "HOS-1351",
+   "quantity": 8,
+   "action": "return"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Selma Aydin"
+ },
+ {
+  "id": "tr-A-30",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to return five x Polar compass from order HO-62818. Thanks, Lena Kraus (+47 555 36642)",
+  "expected": {
+   "order": "HO-62818",
+   "sku": "HOS-3711",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Lena Kraus"
+ },
+ {
+  "id": "tr-B-41",
+  "business": "B",
+  "email": "Hello, regarding BK421125 I need to return Cinder teapot, quantity 2. Cyrus Amini / +47 555 19830",
+  "expected": {
+   "ticket": "BK421125",
+   "item_code": "BW-CG65",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Cyrus Amini"
+ },
+ {
+  "id": "tr-B-23",
+  "business": "B",
+  "email": "Hello, regarding BK892069 I need to reorder Sesame ladle, quantity 2. Hugo Ferreira / +47 555 42686",
+  "expected": {
+   "ticket": "BK892069",
+   "item_code": "BW-SQ62",
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Hugo Ferreira"
+ },
+ {
+  "id": "tr-B-57",
+  "business": "B",
+  "email": "Hugo Ferreira here. Can I order again 1 of the Olive teapot? It was order BK958227. Call me on +47 555 42686.",
+  "expected": {
+   "ticket": "BK958227",
+   "item_code": "BW-KE73",
+   "count": 1,
+   "request": "restock"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Hugo Ferreira"
+ },
+ {
+  "id": "tr-A-1",
+  "business": "A",
+  "email": "Order HO-83059: please return seven Lichen lanterns. - Lena Kraus, tel +47 555 36642",
+  "expected": {
+   "order": "HO-83059",
+   "sku": "HOS-8591",
+   "quantity": 7,
+   "action": "return"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Lena Kraus"
+ },
+ {
+  "id": "tr-B-38",
+  "business": "B",
+  "email": "Hi Brightwell Kitchens, I'd like to swap 6 x Marble ladle from order BK740354. Thanks, Lena Kraus (+47 555 36642)",
+  "expected": {
+   "ticket": "BK740354",
+   "item_code": "BW-JD29",
+   "count": 6,
+   "request": "replace"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Lena Kraus"
+ },
+ {
+  "id": "tr-A-14",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to send back one x fjord stove from order HO-33043. Thanks, Hugo Ferreira (+47 555 42686)",
+  "expected": {
+   "order": "HO-33043",
+   "sku": "HOS-5682",
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Hugo Ferreira"
+ },
+ {
+  "id": "tr-B-5",
+  "business": "B",
+  "email": "Hi Brightwell Kitchens, I'd like to exchange 4 x Olive graters from order BK722023. Thanks, Aiko Brandt (+47 555 70269)",
+  "expected": {
+   "ticket": "BK722023",
+   "item_code": "BW-JW47",
+   "count": 4,
+   "request": "replace"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Aiko Brandt"
+ },
+ {
+  "id": "tr-B-62",
+  "business": "B",
+  "email": "Hello, regarding BK998881 I need to order again marble ladle, quantity 6. Ines Moreau / +47 555 94880",
+  "expected": {
+   "ticket": "BK998881",
+   "item_code": "BW-JD29",
+   "count": 6,
+   "request": "restock"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Ines Moreau"
+ },
+ {
+  "id": "tr-B-35",
+  "business": "B",
+  "email": "Hello, regarding BK091541 I need to send back pearl colander, quantity 4. Ingrid Vale / +47 555 90862",
+  "expected": {
+   "ticket": "BK091541",
+   "item_code": "BW-DD58",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Ingrid Vale"
+ },
+ {
+  "id": "tr-A-61",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to order again 3 x fjord backpack from order HO-51965. Thanks, Ezra Quinn (+47 555 16468)",
+  "expected": {
+   "order": "HO-51965",
+   "sku": "HOS-1351",
+   "quantity": 3,
+   "action": "reorder"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Ezra Quinn"
+ },
+ {
+  "id": "tr-B-3",
+  "business": "B",
+  "email": "Order BK420590: please order again seven Sesame colanders. - Tove Ek, tel +47 555 18081",
+  "expected": {
+   "ticket": "BK420590",
+   "item_code": "BW-ML52",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Tove Ek"
+ },
+ {
+  "id": "tr-A-69",
+  "business": "A",
+  "email": "Cyrus Amini here. Can I send back 1 of the Glacier tent? It was order HO-81906. Call me on +47 555 19830.",
+  "expected": {
+   "order": "HO-81906",
+   "sku": "HOS-1895",
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Cyrus Amini"
+ },
+ {
+  "id": "tr-B-37",
+  "business": "B",
+  "email": "Order BK660140: please exchange five Olive colander. - Jonas Berg, tel +47 555 20524",
+  "expected": {
+   "ticket": "BK660140",
+   "item_code": "BW-JR15",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Jonas Berg"
+ },
+ {
+  "id": "tr-B-66",
+  "business": "B",
+  "email": "Order BK097856: please exchange nine Pearl grater. - Nils Haugen, tel +47 555 85509",
+  "expected": {
+   "ticket": "BK097856",
+   "item_code": "BW-KK36",
+   "count": 9,
+   "request": "replace"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Nils Haugen"
+ },
+ {
+  "id": "tr-B-12",
+  "business": "B",
+  "email": "Hi Brightwell Kitchens, I'd like to return one x pearl ladle from order BK050212. Thanks, Mira Sato (+47 555 47030)",
+  "expected": {
+   "ticket": "BK050212",
+   "item_code": "BW-WR13",
+   "count": 1,
+   "request": "refund"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Mira Sato"
+ },
+ {
+  "id": "tr-A-28",
+  "business": "A",
+  "email": "Order HO-56377: please exchange two Polar backpacks. - Hugo Ferreira, tel +47 555 42686",
+  "expected": {
+   "order": "HO-56377",
+   "sku": "HOS-5920",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Hugo Ferreira"
+ },
+ {
+  "id": "tr-A-12",
+  "business": "A",
+  "email": "Hello, regarding HO-78495 I need to return ember stove, quantity 9. Rory Gallagher / +47 555 25854",
+  "expected": {
+   "order": "HO-78495",
+   "sku": "HOS-6808",
+   "quantity": 9,
+   "action": "return"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Rory Gallagher"
+ },
+ {
+  "id": "tr-A-9",
+  "business": "A",
+  "email": "Order HO-49025: please reorder four ember backpack. - Nils Haugen, tel +47 555 85509",
+  "expected": {
+   "order": "HO-49025",
+   "sku": "HOS-5027",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Nils Haugen"
+ },
+ {
+  "id": "tr-B-52",
+  "business": "B",
+  "email": "Olu Mensah here. Can I swap 5 of the Olive whisks? It was order BK588159. Call me on +47 555 31915.",
+  "expected": {
+   "ticket": "BK588159",
+   "item_code": "BW-EQ41",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Olu Mensah"
+ },
+ {
+  "id": "tr-A-3",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to send back 9 x Fjord hammocks from order HO-48645. Thanks, Yara Nassar (+47 555 64717)",
+  "expected": {
+   "order": "HO-48645",
+   "sku": "HOS-1302",
+   "quantity": 9,
+   "action": "return"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Yara Nassar"
+ },
+ {
+  "id": "tr-A-18",
+  "business": "A",
+  "email": "Nils Haugen here. Can I exchange 9 of the Ember hammock? It was order HO-90543. Call me on +47 555 85509.",
+  "expected": {
+   "order": "HO-90543",
+   "sku": "HOS-2360",
+   "quantity": 9,
+   "action": "exchange"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Nils Haugen"
+ },
+ {
+  "id": "tr-A-4",
+  "business": "A",
+  "email": "Order HO-47306: please send back 8 Polar backpack. - Ingrid Vale, tel +47 555 90862",
+  "expected": {
+   "order": "HO-47306",
+   "sku": "HOS-5920",
+   "quantity": 8,
+   "action": "return"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Ingrid Vale"
+ },
+ {
+  "id": "tr-B-21",
+  "business": "B",
+  "email": "Hi Brightwell Kitchens, I'd like to send back nine x cinder colander from order BK780895. Thanks, Nils Haugen (+47 555 85509)",
+  "expected": {
+   "ticket": "BK780895",
+   "item_code": "BW-JF88",
+   "count": 9,
+   "request": "refund"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Nils Haugen"
+ },
+ {
+  "id": "tr-B-64",
+  "business": "B",
+  "email": "Hello, regarding BK681848 I need to return marble grater, quantity six. Leona Pirelli / +47 555 89473",
+  "expected": {
+   "ticket": "BK681848",
+   "item_code": "BW-VG93",
+   "count": 6,
+   "request": "refund"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Leona Pirelli"
+ },
+ {
+  "id": "tr-B-24",
+  "business": "B",
+  "email": "Order BK533985: please reorder 9 Marble skillet. - Hugo Ferreira, tel +47 555 42686",
+  "expected": {
+   "ticket": "BK533985",
+   "item_code": "BW-RK29",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Hugo Ferreira"
+ },
+ {
+  "id": "tr-B-47",
+  "business": "B",
+  "email": "Hello, regarding BK152705 I need to return Sesame ladles, quantity six. Oskar Lund / +47 555 59060",
+  "expected": {
+   "ticket": "BK152705",
+   "item_code": "BW-SQ62",
+   "count": 6,
+   "request": "refund"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Oskar Lund"
+ },
+ {
+  "id": "tr-B-67",
+  "business": "B",
+  "email": "Hi Brightwell Kitchens, I'd like to order again 4 x Sesame teapot from order BK418192. Thanks, Rory Gallagher (+47 555 25854)",
+  "expected": {
+   "ticket": "BK418192",
+   "item_code": "BW-ZY91",
+   "count": 4,
+   "request": "restock"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Rory Gallagher"
+ },
+ {
+  "id": "tr-A-70",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to reorder 9 x glacier compass from order HO-48393. Thanks, Selma Aydin (+47 555 99766)",
+  "expected": {
+   "order": "HO-48393",
+   "sku": "HOS-1144",
+   "quantity": 9,
+   "action": "reorder"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Selma Aydin"
+ },
+ {
+  "id": "tr-B-61",
+  "business": "B",
+  "email": "Hi Brightwell Kitchens, I'd like to return two x Olive colander from order BK640306. Thanks, Olu Mensah (+47 555 31915)",
+  "expected": {
+   "ticket": "BK640306",
+   "item_code": "BW-JR15",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Olu Mensah"
+ },
+ {
+  "id": "tr-A-34",
+  "business": "A",
+  "email": "Order HO-73704: please return 1 Lichen backpack. - Aiko Brandt, tel +47 555 70269",
+  "expected": {
+   "order": "HO-73704",
+   "sku": "HOS-3628",
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Aiko Brandt"
+ },
+ {
+  "id": "tr-A-59",
+  "business": "A",
+  "email": "Rory Gallagher here. Can I reorder 7 of the fjord lantern? It was order HO-59384. Call me on +47 555 25854.",
+  "expected": {
+   "order": "HO-59384",
+   "sku": "HOS-9750",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Rory Gallagher"
+ },
+ {
+  "id": "tr-B-54",
+  "business": "B",
+  "email": "Ada Kowalski here. Can I reorder 5 of the Olive ladle? It was order BK595044. Call me on +47 555 25289.",
+  "expected": {
+   "ticket": "BK595044",
+   "item_code": "BW-SM20",
+   "count": 5,
+   "request": "restock"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Ada Kowalski"
+ },
+ {
+  "id": "tr-B-40",
+  "business": "B",
+  "email": "Hello, regarding BK139749 I need to return Marble grater, quantity 2. Ezra Quinn / +47 555 16468",
+  "expected": {
+   "ticket": "BK139749",
+   "item_code": "BW-VG93",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Ezra Quinn"
+ },
+ {
+  "id": "tr-B-36",
+  "business": "B",
+  "email": "Hello, regarding BK650874 I need to reorder Pearl ladle, quantity five. Yara Nassar / +47 555 64717",
+  "expected": {
+   "ticket": "BK650874",
+   "item_code": "BW-WR13",
+   "count": 5,
+   "request": "restock"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Yara Nassar"
+ },
+ {
+  "id": "tr-B-68",
+  "business": "B",
+  "email": "Ingrid Vale here. Can I send back 2 of the pearl skillet? It was order BK786349. Call me on +47 555 90862.",
+  "expected": {
+   "ticket": "BK786349",
+   "item_code": "BW-VN78",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Ingrid Vale"
+ },
+ {
+  "id": "tr-A-65",
+  "business": "A",
+  "email": "Ada Kowalski here. Can I order again seven of the polar hammock? It was order HO-43784. Call me on +47 555 25289.",
+  "expected": {
+   "order": "HO-43784",
+   "sku": "HOS-6096",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Ada Kowalski"
+ },
+ {
+  "id": "tr-B-20",
+  "business": "B",
+  "email": "Hi Brightwell Kitchens, I'd like to order again 6 x Pearl skillet from order BK199190. Thanks, Jonas Berg (+47 555 20524)",
+  "expected": {
+   "ticket": "BK199190",
+   "item_code": "BW-VN78",
+   "count": 6,
+   "request": "restock"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Jonas Berg"
+ },
+ {
+  "id": "tr-A-37",
+  "business": "A",
+  "email": "Ada Kowalski here. Can I swap 1 of the Fjord backpack? It was order HO-80925. Call me on +47 555 25289.",
+  "expected": {
+   "order": "HO-80925",
+   "sku": "HOS-1351",
+   "quantity": 1,
+   "action": "exchange"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Ada Kowalski"
+ },
+ {
+  "id": "tr-A-63",
+  "business": "A",
+  "email": "Noor Haddad here. Can I reorder 2 of the Basalt backpack? It was order HO-58290. Call me on +47 555 38537.",
+  "expected": {
+   "order": "HO-58290",
+   "sku": "HOS-3527",
+   "quantity": 2,
+   "action": "reorder"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Noor Haddad"
+ },
+ {
+  "id": "tr-B-6",
+  "business": "B",
+  "email": "Order BK892793: please order again 1 olive ladle. - Leona Pirelli, tel +47 555 89473",
+  "expected": {
+   "ticket": "BK892793",
+   "item_code": "BW-SM20",
+   "count": 1,
+   "request": "restock"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Leona Pirelli"
+ },
+ {
+  "id": "tr-B-17",
+  "business": "B",
+  "email": "Order BK507373: please reorder nine Cinder teapot. - Lena Kraus, tel +47 555 36642",
+  "expected": {
+   "ticket": "BK507373",
+   "item_code": "BW-CG65",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Lena Kraus"
+ },
+ {
+  "id": "tr-B-34",
+  "business": "B",
+  "email": "Hello, regarding BK111518 I need to send back Copper whisks, quantity 8. Tomas Reyes / +47 555 44100",
+  "expected": {
+   "ticket": "BK111518",
+   "item_code": "BW-EP14",
+   "count": 8,
+   "request": "refund"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Tomas Reyes"
+ },
+ {
+  "id": "tr-B-8",
+  "business": "B",
+  "email": "Hello, regarding BK933008 I need to send back copper skillet, quantity 1. Yara Nassar / +47 555 64717",
+  "expected": {
+   "ticket": "BK933008",
+   "item_code": "BW-YW35",
+   "count": 1,
+   "request": "refund"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Yara Nassar"
+ },
+ {
+  "id": "tr-B-2",
+  "business": "B",
+  "email": "Hello, regarding BK339661 I need to order again copper colander, quantity 9. Leona Pirelli / +47 555 89473",
+  "expected": {
+   "ticket": "BK339661",
+   "item_code": "BW-LR27",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Leona Pirelli"
+ },
+ {
+  "id": "tr-A-58",
+  "business": "A",
+  "email": "Hello, regarding HO-07526 I need to send back lichen backpack, quantity six. Rory Gallagher / +47 555 25854",
+  "expected": {
+   "order": "HO-07526",
+   "sku": "HOS-3628",
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Rory Gallagher"
+ },
+ {
+  "id": "tr-B-60",
+  "business": "B",
+  "email": "Sanne Dijk here. Can I exchange 3 of the Pearl ladles? It was order BK734578. Call me on +47 555 68318.",
+  "expected": {
+   "ticket": "BK734578",
+   "item_code": "BW-WR13",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Sanne Dijk"
+ },
+ {
+  "id": "tr-B-18",
+  "business": "B",
+  "email": "Hello, regarding BK704554 I need to order again pearl grater, quantity 3. Ravi Choudry / +47 555 44007",
+  "expected": {
+   "ticket": "BK704554",
+   "item_code": "BW-KK36",
+   "count": 3,
+   "request": "restock"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Ravi Choudry"
+ },
+ {
+  "id": "tr-B-26",
+  "business": "B",
+  "email": "Ada Kowalski here. Can I send back seven of the copper colander? It was order BK124188. Call me on +47 555 25289.",
+  "expected": {
+   "ticket": "BK124188",
+   "item_code": "BW-LR27",
+   "count": 7,
+   "request": "refund"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Ada Kowalski"
+ },
+ {
+  "id": "tr-A-35",
+  "business": "A",
+  "email": "Selma Aydin here. Can I reorder eight of the fjord lantern? It was order HO-02277. Call me on +47 555 99766.",
+  "expected": {
+   "order": "HO-02277",
+   "sku": "HOS-9750",
+   "quantity": 8,
+   "action": "reorder"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Selma Aydin"
+ },
+ {
+  "id": "tr-A-33",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to exchange two x Ember backpack from order HO-24865. Thanks, Theo Laurent (+47 555 51224)",
+  "expected": {
+   "order": "HO-24865",
+   "sku": "HOS-5027",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Theo Laurent"
+ },
+ {
+  "id": "tr-B-33",
+  "business": "B",
+  "email": "Hi Brightwell Kitchens, I'd like to reorder 1 x olive teapot from order BK774695. Thanks, Malik Osei (+47 555 43717)",
+  "expected": {
+   "ticket": "BK774695",
+   "item_code": "BW-KE73",
+   "count": 1,
+   "request": "restock"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Malik Osei"
+ },
+ {
+  "id": "tr-B-49",
+  "business": "B",
+  "email": "Order BK341576: please exchange eight Sesame skillets. - Malik Osei, tel +47 555 43717",
+  "expected": {
+   "ticket": "BK341576",
+   "item_code": "BW-UG83",
+   "count": 8,
+   "request": "replace"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Malik Osei"
+ },
+ {
+  "id": "tr-B-16",
+  "business": "B",
+  "email": "Hello, regarding BK869045 I need to reorder Marble grater, quantity six. Ines Moreau / +47 555 94880",
+  "expected": {
+   "ticket": "BK869045",
+   "item_code": "BW-VG93",
+   "count": 6,
+   "request": "restock"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Ines Moreau"
+ },
+ {
+  "id": "tr-A-20",
+  "business": "A",
+  "email": "Greta Holm here. Can I return 1 of the glacier lantern? It was order HO-29076. Call me on +47 555 18840.",
+  "expected": {
+   "order": "HO-29076",
+   "sku": "HOS-2693",
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Greta Holm"
+ },
+ {
+  "id": "tr-A-25",
+  "business": "A",
+  "email": "Hello, regarding HO-22404 I need to send back lichen lantern, quantity seven. Aiko Brandt / +47 555 70269",
+  "expected": {
+   "order": "HO-22404",
+   "sku": "HOS-8591",
+   "quantity": 7,
+   "action": "return"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Aiko Brandt"
+ },
+ {
+  "id": "tr-A-53",
+  "business": "A",
+  "email": "Hello, regarding HO-83472 I need to send back glacier stove, quantity 7. Ada Kowalski / +47 555 25289",
+  "expected": {
+   "order": "HO-83472",
+   "sku": "HOS-7099",
+   "quantity": 7,
+   "action": "return"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Ada Kowalski"
+ },
+ {
+  "id": "tr-B-48",
+  "business": "B",
+  "email": "Order BK289135: please send back 1 Marble skillet. - Ingrid Vale, tel +47 555 90862",
+  "expected": {
+   "ticket": "BK289135",
+   "item_code": "BW-RK29",
+   "count": 1,
+   "request": "refund"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Ingrid Vale"
+ },
+ {
+  "id": "tr-A-51",
+  "business": "A",
+  "email": "Order HO-55393: please return 7 fjord hammock. - Mateo Rossi, tel +47 555 23203",
+  "expected": {
+   "order": "HO-55393",
+   "sku": "HOS-1302",
+   "quantity": 7,
+   "action": "return"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Mateo Rossi"
+ },
+ {
+  "id": "tr-B-0",
+  "business": "B",
+  "email": "Order BK812037: please return 6 Marble skillet. - Olu Mensah, tel +47 555 31915",
+  "expected": {
+   "ticket": "BK812037",
+   "item_code": "BW-RK29",
+   "count": 6,
+   "request": "refund"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Olu Mensah"
+ },
+ {
+  "id": "tr-B-70",
+  "business": "B",
+  "email": "Ines Moreau here. Can I exchange 2 of the Copper teapot? It was order BK978376. Call me on +47 555 94880.",
+  "expected": {
+   "ticket": "BK978376",
+   "item_code": "BW-JA07",
+   "count": 2,
+   "request": "replace"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Ines Moreau"
+ },
+ {
+  "id": "tr-A-62",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to return 9 x Fjord stoves from order HO-63350. Thanks, Jonas Berg (+47 555 20524)",
+  "expected": {
+   "order": "HO-63350",
+   "sku": "HOS-5682",
+   "quantity": 9,
+   "action": "return"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Jonas Berg"
+ },
+ {
+  "id": "tr-B-29",
+  "business": "B",
+  "email": "Order BK375212: please return 9 olive grater. - Noor Haddad, tel +47 555 38537",
+  "expected": {
+   "ticket": "BK375212",
+   "item_code": "BW-JW47",
+   "count": 9,
+   "request": "refund"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Noor Haddad"
+ },
+ {
+  "id": "tr-A-26",
+  "business": "A",
+  "email": "Noor Haddad here. Can I reorder eight of the Polar stoves? It was order HO-93319. Call me on +47 555 38537.",
+  "expected": {
+   "order": "HO-93319",
+   "sku": "HOS-8093",
+   "quantity": 8,
+   "action": "reorder"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Noor Haddad"
+ },
+ {
+  "id": "tr-A-47",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to return 9 x Ember lanterns from order HO-04385. Thanks, Elin Strand (+47 555 50914)",
+  "expected": {
+   "order": "HO-04385",
+   "sku": "HOS-4470",
+   "quantity": 9,
+   "action": "return"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Elin Strand"
+ },
+ {
+  "id": "tr-B-58",
+  "business": "B",
+  "email": "Hi Brightwell Kitchens, I'd like to send back 8 x Copper whisk from order BK461050. Thanks, Tove Ek (+47 555 18081)",
+  "expected": {
+   "ticket": "BK461050",
+   "item_code": "BW-EP14",
+   "count": 8,
+   "request": "refund"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Tove Ek"
+ },
+ {
+  "id": "tr-A-44",
+  "business": "A",
+  "email": "Order HO-40070: please swap 5 glacier lantern. - Felix Novak, tel +47 555 51851",
+  "expected": {
+   "order": "HO-40070",
+   "sku": "HOS-2693",
+   "quantity": 5,
+   "action": "exchange"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Felix Novak"
+ },
+ {
+  "id": "tr-A-42",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to order again 5 x Ember hammocks from order HO-07677. Thanks, Jonas Berg (+47 555 20524)",
+  "expected": {
+   "order": "HO-07677",
+   "sku": "HOS-2360",
+   "quantity": 5,
+   "action": "reorder"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Jonas Berg"
+ },
+ {
+  "id": "tr-A-22",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to reorder 1 x Glacier compass from order HO-62411. Thanks, Bram Visser (+47 555 31164)",
+  "expected": {
+   "order": "HO-62411",
+   "sku": "HOS-1144",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Bram Visser"
+ },
+ {
+  "id": "tr-A-45",
+  "business": "A",
+  "email": "Greta Holm here. Can I reorder 1 of the Glacier tent? It was order HO-92395. Call me on +47 555 18840.",
+  "expected": {
+   "order": "HO-92395",
+   "sku": "HOS-1895",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Greta Holm"
+ },
+ {
+  "id": "tr-A-68",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to send back three x Glacier lanterns from order HO-04721. Thanks, Elin Strand (+47 555 50914)",
+  "expected": {
+   "order": "HO-04721",
+   "sku": "HOS-2693",
+   "quantity": 3,
+   "action": "return"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Elin Strand"
+ },
+ {
+  "id": "tr-B-45",
+  "business": "B",
+  "email": "Hello, regarding BK415426 I need to swap Cinder colanders, quantity 5. Felix Novak / +47 555 51851",
+  "expected": {
+   "ticket": "BK415426",
+   "item_code": "BW-JF88",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Felix Novak"
+ },
+ {
+  "id": "tr-B-43",
+  "business": "B",
+  "email": "Ingrid Vale here. Can I exchange 1 of the Sesame teapot? It was order BK035129. Call me on +47 555 90862.",
+  "expected": {
+   "ticket": "BK035129",
+   "item_code": "BW-ZY91",
+   "count": 1,
+   "request": "replace"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Ingrid Vale"
+ },
+ {
+  "id": "tr-A-8",
+  "business": "A",
+  "email": "Order HO-93425: please order again 6 lichen hammock. - Mateo Rossi, tel +47 555 23203",
+  "expected": {
+   "order": "HO-93425",
+   "sku": "HOS-2197",
+   "quantity": 6,
+   "action": "reorder"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Mateo Rossi"
+ },
+ {
+  "id": "tr-B-42",
+  "business": "B",
+  "email": "Order BK786140: please order again two Pearl grater. - Rory Gallagher, tel +47 555 25854",
+  "expected": {
+   "ticket": "BK786140",
+   "item_code": "BW-KK36",
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Rory Gallagher"
+ },
+ {
+  "id": "tr-B-27",
+  "business": "B",
+  "email": "Hello, regarding BK160105 I need to order again Sesame colander, quantity 5. Ines Moreau / +47 555 94880",
+  "expected": {
+   "ticket": "BK160105",
+   "item_code": "BW-ML52",
+   "count": 5,
+   "request": "restock"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Ines Moreau"
+ },
+ {
+  "id": "tr-A-32",
+  "business": "A",
+  "email": "Mateo Rossi here. Can I reorder 1 of the Lichen hammock? It was order HO-55356. Call me on +47 555 23203.",
+  "expected": {
+   "order": "HO-55356",
+   "sku": "HOS-2197",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Mateo Rossi"
+ },
+ {
+  "id": "tr-B-10",
+  "business": "B",
+  "email": "Aiko Brandt here. Can I return seven of the Copper whisks? It was order BK187632. Call me on +47 555 70269.",
+  "expected": {
+   "ticket": "BK187632",
+   "item_code": "BW-EP14",
+   "count": 7,
+   "request": "refund"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Aiko Brandt"
+ },
+ {
+  "id": "tr-B-46",
+  "business": "B",
+  "email": "Order BK665758: please return 4 Copper teapot. - Aiko Brandt, tel +47 555 70269",
+  "expected": {
+   "ticket": "BK665758",
+   "item_code": "BW-JA07",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Aiko Brandt"
+ },
+ {
+  "id": "tr-B-44",
+  "business": "B",
+  "email": "Ada Kowalski here. Can I exchange 9 of the pearl skillet? It was order BK819574. Call me on +47 555 25289.",
+  "expected": {
+   "ticket": "BK819574",
+   "item_code": "BW-VN78",
+   "count": 9,
+   "request": "replace"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Ada Kowalski"
+ },
+ {
+  "id": "tr-A-36",
+  "business": "A",
+  "email": "Order HO-05758: please return 7 ember stove. - Oskar Lund, tel +47 555 59060",
+  "expected": {
+   "order": "HO-05758",
+   "sku": "HOS-6808",
+   "quantity": 7,
+   "action": "return"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Oskar Lund"
+ },
+ {
+  "id": "tr-B-30",
+  "business": "B",
+  "email": "Hello, regarding BK729044 I need to exchange olive ladle, quantity 7. Ada Kowalski / +47 555 25289",
+  "expected": {
+   "ticket": "BK729044",
+   "item_code": "BW-SM20",
+   "count": 7,
+   "request": "replace"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Ada Kowalski"
+ },
+ {
+  "id": "tr-A-46",
+  "business": "A",
+  "email": "Order HO-76425: please exchange six Glacier compass. - Oskar Lund, tel +47 555 59060",
+  "expected": {
+   "order": "HO-76425",
+   "sku": "HOS-1144",
+   "quantity": 6,
+   "action": "exchange"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Oskar Lund"
+ },
+ {
+  "id": "tr-A-17",
+  "business": "A",
+  "email": "Hi Halvorsen Outdoor, I'd like to order again 3 x Polar hammocks from order HO-07888. Thanks, Elin Strand (+47 555 50914)",
+  "expected": {
+   "order": "HO-07888",
+   "sku": "HOS-6096",
+   "quantity": 3,
+   "action": "reorder"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Elin Strand"
+ },
+ {
+  "id": "tr-A-67",
+  "business": "A",
+  "email": "Order HO-23510: please send back 7 Ember compasses. - Hugo Ferreira, tel +47 555 42686",
+  "expected": {
+   "order": "HO-23510",
+   "sku": "HOS-4054",
+   "quantity": 7,
+   "action": "return"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Hugo Ferreira"
+ },
+ {
+  "id": "tr-A-54",
+  "business": "A",
+  "email": "Order HO-59778: please order again 3 polar compass. - Yara Nassar, tel +47 555 64717",
+  "expected": {
+   "order": "HO-59778",
+   "sku": "HOS-3711",
+   "quantity": 3,
+   "action": "reorder"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Yara Nassar"
+ },
+ {
+  "id": "tr-A-31",
+  "business": "A",
+  "email": "Hello, regarding HO-78092 I need to return basalt hammock, quantity 1. Cyrus Amini / +47 555 19830",
+  "expected": {
+   "order": "HO-78092",
+   "sku": "HOS-4537",
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Cyrus Amini"
+ },
+ {
+  "id": "tr-A-0",
+  "business": "A",
+  "email": "Hello, regarding HO-72705 I need to swap Lichen tent, quantity 5. Tove Ek / +47 555 18081",
+  "expected": {
+   "order": "HO-72705",
+   "sku": "HOS-4426",
+   "quantity": 5,
+   "action": "exchange"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Tove Ek"
+ },
+ {
+  "id": "tr-A-15",
+  "business": "A",
+  "email": "Order HO-64456: please send back 1 basalt backpack. - Yara Nassar, tel +47 555 64717",
+  "expected": {
+   "order": "HO-64456",
+   "sku": "HOS-3527",
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Yara Nassar"
+ },
+ {
+  "id": "tr-B-7",
+  "business": "B",
+  "email": "Order BK864043: please reorder five Pearl whisk. - Ezra Quinn, tel +47 555 16468",
+  "expected": {
+   "ticket": "BK864043",
+   "item_code": "BW-KV72",
+   "count": 5,
+   "request": "restock"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Ezra Quinn"
+ },
+ {
+  "id": "tr-B-59",
+  "business": "B",
+  "email": "Order BK811089: please swap 2 Pearl colander. - Petra Lind, tel +47 555 44597",
+  "expected": {
+   "ticket": "BK811089",
+   "item_code": "BW-DD58",
+   "count": 2,
+   "request": "replace"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Petra Lind"
+ },
+ {
+  "id": "tr-A-49",
+  "business": "A",
+  "email": "Yara Nassar here. Can I swap 4 of the Lichen lantern? It was order HO-34199. Call me on +47 555 64717.",
+  "expected": {
+   "order": "HO-34199",
+   "sku": "HOS-8591",
+   "quantity": 4,
+   "action": "exchange"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Yara Nassar"
+ },
+ {
+  "id": "tr-B-25",
+  "business": "B",
+  "email": "Order BK210257: please return 7 Sesame skillet. - Noor Haddad, tel +47 555 38537",
+  "expected": {
+   "ticket": "BK210257",
+   "item_code": "BW-UG83",
+   "count": 7,
+   "request": "refund"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Noor Haddad"
+ },
+ {
+  "id": "tr-A-27",
+  "business": "A",
+  "email": "Order HO-32778: please reorder 4 fjord hammock. - Tove Ek, tel +47 555 18081",
+  "expected": {
+   "order": "HO-32778",
+   "sku": "HOS-1302",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Tove Ek"
+ },
+ {
+  "id": "tr-A-60",
+  "business": "A",
+  "email": "Hello, regarding HO-52662 I need to send back ember stove, quantity 5. Noor Haddad / +47 555 38537",
+  "expected": {
+   "order": "HO-52662",
+   "sku": "HOS-6808",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "Hello, regarding {order} I need to {verb} {product}, quantity {qty}. {name} / {phone}",
+  "name": "Noor Haddad"
+ },
+ {
+  "id": "tr-B-39",
+  "business": "B",
+  "email": "Ravi Choudry here. Can I reorder 1 of the Marble colander? It was order BK717549. Call me on +47 555 44007.",
+  "expected": {
+   "ticket": "BK717549",
+   "item_code": "BW-YP71",
+   "count": 1,
+   "request": "restock"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Ravi Choudry"
+ },
+ {
+  "id": "tr-B-56",
+  "business": "B",
+  "email": "Greta Holm here. Can I exchange 3 of the Copper skillets? It was order BK488090. Call me on +47 555 18840.",
+  "expected": {
+   "ticket": "BK488090",
+   "item_code": "BW-YW35",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "{name} here. Can I {verb} {qty} of the {product}? It was order {order}. Call me on {phone}.",
+  "name": "Greta Holm"
+ },
+ {
+  "id": "tr-B-55",
+  "business": "B",
+  "email": "Hi Brightwell Kitchens, I'd like to reorder 8 x Pearl whisk from order BK771221. Thanks, Ezra Quinn (+47 555 16468)",
+  "expected": {
+   "ticket": "BK771221",
+   "item_code": "BW-KV72",
+   "count": 8,
+   "request": "restock"
+  },
+  "template": "Hi {biz}, I'd like to {verb} {qty} x {product} from order {order}. Thanks, {name} ({phone})",
+  "name": "Ezra Quinn"
+ },
+ {
+  "id": "tr-A-16",
+  "business": "A",
+  "email": "Order HO-94573: please order again seven lichen stove. - Mira Sato, tel +47 555 47030",
+  "expected": {
+   "order": "HO-94573",
+   "sku": "HOS-1179",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "Order {order}: please {verb} {qty} {product}. - {name}, tel {phone}",
+  "name": "Mira Sato"
+ }
+]

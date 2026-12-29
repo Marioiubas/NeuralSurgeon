@@ -1,0 +1,175 @@
+{
+ "arm": "R8",
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A14",
+ "producer": "campaign4-ws3f-runner",
+ "scheme": "bf16",
+ "retriever": "k8",
+ "items": [
+  {
+   "id": "ts-A-0",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-59339\", \"sku\": \"HOS-2693\", \"quantity\": 9, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-59339\",\"quantity\":9,\"sku\":\"HOS-2693\"}",
+   "correct": true,
+   "gold_retrieved": true,
+   "ptype": null
+  },
+  {
+   "id": "ts-A-1",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-92572\", \"sku\": \"HOS-3711\", \"quantity\": 5, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-92572\",\"quantity\":5,\"sku\":\"HOS-3711\"}",
+   "correct": true,
+   "gold_retrieved": true,
+   "ptype": null
+  },
+  {
+   "id": "ts-A-2",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-73429\", \"sku\": \"HOS-2693\", \"quantity\": 5, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-73429\",\"quantity\":5,\"sku\":\"HOS-2693\"}",
+   "correct": true,
+   "gold_retrieved": true,
+   "ptype": null
+  },
+  {
+   "id": "tu-A-0",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-95200\", \"sku\": \"FJORD-TENT\", \"quantity\": 7, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-95200\",\"quantity\":7,\"sku\":\"FJORD-TENT\"}",
+   "correct": false,
+   "gold_retrieved": true,
+   "ptype": null
+  },
+  {
+   "id": "tu-A-1",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-10705\", \"sku\": \"HOS-4147\", \"quantity\": 6, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-10705\",\"quantity\":6,\"sku\":\"HOS-4147\"}",
+   "correct": true,
+   "gold_retrieved": true,
+   "ptype": null
+  },
+  {
+   "id": "tu-A-2",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-80623\", \"sku\": \"HOS-3447\", \"quantity\": 6, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-80623\",\"quantity\":6,\"sku\":\"HOS-3447\"}",
+   "correct": true,
+   "gold_retrieved": true,
+   "ptype": null
+  },
+  {
+   "id": "tc-C-0",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/00788\", \"product_code\": \"Zephyr binder\", \"units\": 7, \"intent\": \"swap\"}",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"Zephyr binder\",\"ref\":\"LO/00788\",\"units\":7}",
+   "correct": false,
+   "gold_retrieved": true,
+   "ptype": null
+  },
+  {
+   "id": "tc-C-1",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/38169\", \"product_code\": \"LO-3998-X\", \"units\": 7, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-3998-X\",\"ref\":\"LO/38169\",\"units\":7}",
+   "correct": true,
+   "gold_retrieved": true,
+   "ptype": null
+  },
+  {
+   "id": "tc-C-2",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "{\"ref\": \"LO/62888\", \"product_code\": \"LO-2130-W\", \"units\": 2, \"intent\": \"return\"}",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-2130-W\",\"ref\":\"LO/62888\",\"units\":2}",
+   "correct": true,
+   "gold_retrieved": true,
+   "ptype": null
+  }
+ ],
+ "identity": {
+  "schema": "neuralsurgeon.intervention/v1",
+  "name": "ws3f-R8",
+  "base": {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "weights_digest": "sha256:fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+   "tokenizer_digest": "sha256:c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "operations": [
+   {
+    "kind": "adapter",
+    "artifacts": {
+     "adapter_weights": "sha256:542a430cc8364bc6b274af9c04ba52a8104d323f11ddce04c63ece0a6a72ea56",
+     "adapter_config": "sha256:f9ae63ef37b4c79bd97e34a04be1972e8f7cd3251a71b0772b7ea783b427da7f"
+    },
+    "params": {
+     "r": 8,
+     "alpha": 16,
+     "seed": 0,
+     "train_data": "sha256:8640ec3870a179c118152e93050f20886f6d4214dc3a69492e01882a670ac93d"
+    }
+   },
+   {
+    "kind": "prompt",
+    "artifacts": {
+     "prompt_template": "sha256:5c0752ec7b1776a715d778f0f126efc361b870085cfe1771332aa071d6f92e29"
+    },
+    "params": {
+     "shots": 0
+    }
+   },
+   {
+    "kind": "retrieval",
+    "artifacts": {
+     "store": "sha256:e2dbf82852ee24121b62b005cc5fe2107e9893b43dbfa2f298e5957abbeb8e7f",
+     "retrieval_config": "sha256:ad0e8e042a6131c6212476b7b33a5e1d40a17651ec38ea16da696b61cf85ba94"
+    },
+    "params": {
+     "k": 8
+    }
+   }
+  ],
+  "runtime": {
+   "library_versions": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+   },
+   "dtype": "bfloat16",
+   "device_class": "cpu-x86_64",
+   "chat_template_digest": "sha256:cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+   "generation": {
+    "max_new_tokens": 64,
+    "do_sample": false
+   }
+  },
+  "producer": "campaign4-ws2-runner",
+  "data_classes": [
+   "synthetic"
+  ],
+  "reversible": "detach",
+  "parent": null
+ },
+ "identity_digest": "sha256:8556babee37b9aef1c3e738569d8499b98f5345853f375a32b7a13d2eea6081c",
+ "shots": 0,
+ "output_tokens_per_query": 35.77777777777778,
+ "cost": {
+  "per_query_s": 0.6900143814444972,
+  "gen_s": 6.210129433000475,
+  "setup_s": 2.5924396859991248,
+  "one_time_s": 38.18242012899998,
+  "rss_after_setup_mb": 1596.63671875,
+  "peak_rss_mb": 3295.625,
+  "weight_bytes": 988065664
+ }
+}

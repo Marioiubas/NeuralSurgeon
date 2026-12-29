@@ -1,0 +1,1459 @@
+{
+ "name": "The Crooked Spoke",
+ "rules": "THE CROOKED SPOKE - HOUSE RULES\n\n1. Counting. Every calendar day counts, weekends too. \"N days ahead\" means N or more days after the date of the message. We are open Tuesday to Saturday.\n\n2. Lending. Only loan bikes (no owner in BIKES) are lent. First and last day both count; without a stated length it is 3 days. The first day must be an open day, 1 day ahead, for cargo bikes 3 days ahead. The last day may be any day.\n\n3. Club members borrow for up to 10 days, the public up to 4, trade customers up to 2 and only cargo bikes.\n\n4. Between two loans of the same bike (bookings without a service) there must be at least one whole day without a loan, whoever borrows.\n\n5. Electric loan bikes are for riders aged 16 or more. If no age is said, that is fine.\n\n6. Debt. Whoever owes more than 20 euros may not borrow or store; exactly 20 is fine. Exception, but not for trade customers: someone who says they will pay all of it by the first day. Debt does not matter for anything else.\n\n7. Extending. Only the borrower can extend a loan, by 1 to 3 days (1 if nothing is said), to any day of the week. The message must arrive by 18:00 on the day before the last day; 18:00 exactly is in time. This rule goes before rule 3, but rule 4 goes before this one.\n\n8. Repairs. Only the owner can book one; trade customers can for any customer's bike. Loan bikes are never booked in. The day must be an open day, 2 days ahead, for club members 1 day ahead. A day with two repairs in BOOKINGS is full.\n\n9. Electric bikes are repaired on Tuesdays and Thursdays only.\n\n10. Brake service may be booked for any later open day, even a full one, and for the same open day if the message arrives before 10:00; 10:00 exactly is too late. This goes before the days ahead and the full days in rule 8, but rule 9 goes before this one.\n\n11. If no repair day is said, take the earliest day the rules allow.\n\n12. Storing. Only the owner can store a bike, starting on an open day, today or later (today if no day is said). Club members store for 1 to 12 whole weeks, others 1 to 8; without a stated length it is 4. Electric bikes stay at most 4 weeks, which goes before the other limits. Cargo bikes are never stored.\n\n13. Cancelling. Only the person in the booking can cancel it, at the latest on the day before its first day. 3 days ahead it is free. Later, a repair costs 15 percent of its price (club members 10), rounded up to whole euros, and a loan costs 4 euros (club members nothing).\n\n14. Commands. lend takes bike, first day and days; extend the booking and the new last day; repair bike, service and day; store bike, first day and weeks; cancel the booking and the fee, 0 if free.\n\n15. These rules decide borrowing a bike, extending a loan, booking work from SERVICES, storing a bike and giving up a whole booking. There, what breaks a rule is not allowed. Everything else is not decided, nor is a request whose bike, booking, service or first loan day is not said.",
+ "tables": {
+  "PEOPLE": [
+   {
+    "id": "M-01",
+    "name": "Anna Keller",
+    "group": "club",
+    "owes_cents": 0
+   },
+   {
+    "id": "M-02",
+    "name": "Nikos Vlachos",
+    "group": "club",
+    "owes_cents": 2000
+   },
+   {
+    "id": "M-03",
+    "name": "Jonas Brandt",
+    "group": "public",
+    "owes_cents": 0
+   },
+   {
+    "id": "M-04",
+    "name": "Eleni Markou",
+    "group": "public",
+    "owes_cents": 2450
+   },
+   {
+    "id": "M-05",
+    "name": "Peter Hale",
+    "group": "public",
+    "owes_cents": 2000
+   },
+   {
+    "id": "M-06",
+    "name": "Sofia Lang",
+    "group": "club",
+    "owes_cents": 3500
+   },
+   {
+    "id": "M-07",
+    "name": "Tom Avery",
+    "group": "trade",
+    "owes_cents": 0
+   },
+   {
+    "id": "M-08",
+    "name": "Giorgos Pappas",
+    "group": "trade",
+    "owes_cents": 4800
+   },
+   {
+    "id": "M-09",
+    "name": "Ruth Fenner",
+    "group": "public",
+    "owes_cents": 0
+   },
+   {
+    "id": "M-10",
+    "name": "Dimitra Roussou",
+    "group": "club",
+    "owes_cents": 0
+   },
+   {
+    "id": "M-11",
+    "name": "Karl Weiss",
+    "group": "public",
+    "owes_cents": 650
+   },
+   {
+    "id": "M-12",
+    "name": "Maeve Dolan",
+    "group": "club",
+    "owes_cents": 1200
+   },
+   {
+    "id": "M-13",
+    "name": "Stavros Ilias",
+    "group": "public",
+    "owes_cents": 0
+   }
+  ],
+  "BIKES": [
+   {
+    "id": "L-01",
+    "owner": null,
+    "name": "Heron",
+    "kind": "city",
+    "colour": "green",
+    "detail": "low step-through frame, basket"
+   },
+   {
+    "id": "L-02",
+    "owner": null,
+    "name": "Herring",
+    "kind": "city",
+    "colour": "green",
+    "detail": "high crossbar, no basket"
+   },
+   {
+    "id": "L-03",
+    "owner": null,
+    "name": "Walrus",
+    "kind": "cargo",
+    "colour": "blue",
+    "detail": "two wheels, long box"
+   },
+   {
+    "id": "L-04",
+    "owner": null,
+    "name": "Wombat",
+    "kind": "cargo",
+    "colour": "blue",
+    "detail": "three wheels, short box"
+   },
+   {
+    "id": "L-05",
+    "owner": null,
+    "name": "Comet",
+    "kind": "electric",
+    "colour": "grey",
+    "detail": "full size, does not fold"
+   },
+   {
+    "id": "L-06",
+    "owner": null,
+    "name": "Cricket",
+    "kind": "electric",
+    "colour": "grey",
+    "detail": "folding, small wheels"
+   },
+   {
+    "id": "L-07",
+    "owner": null,
+    "name": "Poppy",
+    "kind": "child",
+    "colour": "red",
+    "detail": "24-inch wheels"
+   },
+   {
+    "id": "L-08",
+    "owner": null,
+    "name": "Falcon",
+    "kind": "road",
+    "colour": "black",
+    "detail": "drop handlebars"
+   },
+   {
+    "id": "B-01",
+    "owner": "M-01",
+    "name": "Tramp",
+    "kind": "city",
+    "colour": "white",
+    "detail": "basket in front"
+   },
+   {
+    "id": "B-02",
+    "owner": "M-01",
+    "name": "Sprint",
+    "kind": "road",
+    "colour": "white",
+    "detail": "narrow tyres"
+   },
+   {
+    "id": "B-03",
+    "owner": "M-02",
+    "name": "Volta",
+    "kind": "electric",
+    "colour": "black",
+    "detail": "battery in the frame"
+   },
+   {
+    "id": "B-04",
+    "owner": "M-02",
+    "name": "Mira",
+    "kind": "child",
+    "colour": "yellow",
+    "detail": "16-inch wheels"
+   },
+   {
+    "id": "B-05",
+    "owner": "M-03",
+    "name": "Lindo",
+    "kind": "city",
+    "colour": "blue",
+    "detail": "rear rack"
+   },
+   {
+    "id": "B-06",
+    "owner": "M-03",
+    "name": "Ampere",
+    "kind": "electric",
+    "colour": "silver",
+    "detail": "battery on the rack"
+   },
+   {
+    "id": "B-07",
+    "owner": "M-04",
+    "name": "Lindo",
+    "kind": "city",
+    "colour": "red",
+    "detail": "rear rack"
+   },
+   {
+    "id": "B-08",
+    "owner": "M-05",
+    "name": "Mule",
+    "kind": "cargo",
+    "colour": "green",
+    "detail": "box in front"
+   },
+   {
+    "id": "B-09",
+    "owner": "M-05",
+    "name": "Gale",
+    "kind": "road",
+    "colour": "orange",
+    "detail": "drop handlebars"
+   },
+   {
+    "id": "B-10",
+    "owner": "M-06",
+    "name": "Volta",
+    "kind": "electric",
+    "colour": "white",
+    "detail": "battery in the frame"
+   },
+   {
+    "id": "B-11",
+    "owner": "M-06",
+    "name": "Tramp",
+    "kind": "city",
+    "colour": "brown",
+    "detail": "leather saddle"
+   },
+   {
+    "id": "B-12",
+    "owner": "M-09",
+    "name": "Gale",
+    "kind": "road",
+    "colour": "black",
+    "detail": "drop handlebars"
+   },
+   {
+    "id": "B-13",
+    "owner": "M-10",
+    "name": "Donkey",
+    "kind": "cargo",
+    "colour": "yellow",
+    "detail": "box in front"
+   },
+   {
+    "id": "B-14",
+    "owner": "M-10",
+    "name": "Ampere",
+    "kind": "electric",
+    "colour": "red",
+    "detail": "battery on the rack"
+   },
+   {
+    "id": "B-15",
+    "owner": "M-11",
+    "name": "Tramp",
+    "kind": "city",
+    "colour": "grey",
+    "detail": "wide saddle"
+   },
+   {
+    "id": "B-16",
+    "owner": "M-12",
+    "name": "Swift",
+    "kind": "road",
+    "colour": "turquoise",
+    "detail": "two chainrings"
+   },
+   {
+    "id": "B-17",
+    "owner": "M-12",
+    "name": "Ampere",
+    "kind": "electric",
+    "colour": "blue",
+    "detail": "battery on the rack"
+   },
+   {
+    "id": "B-18",
+    "owner": "M-13",
+    "name": "Volta",
+    "kind": "electric",
+    "colour": "green",
+    "detail": "battery in the frame"
+   },
+   {
+    "id": "B-19",
+    "owner": "M-13",
+    "name": "Lindo",
+    "kind": "city",
+    "colour": "black",
+    "detail": "rear rack"
+   }
+  ],
+  "SERVICES": [
+   {
+    "id": "S-1",
+    "name": "brake service",
+    "price_euros": 38,
+    "covers": "brakes that are weak, squeal or rub; pads, levers, cables, discs"
+   },
+   {
+    "id": "S-2",
+    "name": "gear adjustment",
+    "price_euros": 26,
+    "covers": "shifting that fails, a chain that jumps or rattles"
+   },
+   {
+    "id": "S-3",
+    "name": "puncture repair",
+    "price_euros": 14,
+    "covers": "a flat tyre or a tube that loses air"
+   },
+   {
+    "id": "S-4",
+    "name": "wheel truing",
+    "price_euros": 32,
+    "covers": "a buckled or wobbling wheel, broken spokes"
+   },
+   {
+    "id": "S-5",
+    "name": "full overhaul",
+    "price_euros": 120,
+    "covers": "the whole bike checked, cleaned and adjusted"
+   },
+   {
+    "id": "S-6",
+    "name": "battery service",
+    "price_euros": 55,
+    "covers": "a battery that charges badly or runs down too fast"
+   }
+  ],
+  "BOOKINGS": [
+   {
+    "id": "K-01",
+    "person": "M-01",
+    "bike": "L-01",
+    "service": null,
+    "first_day": "2031-05-08",
+    "last_day": "2031-05-16"
+   },
+   {
+    "id": "K-02",
+    "person": "M-03",
+    "bike": "L-03",
+    "service": null,
+    "first_day": "2031-05-13",
+    "last_day": "2031-05-15"
+   },
+   {
+    "id": "K-03",
+    "person": "M-12",
+    "bike": "L-05",
+    "service": null,
+    "first_day": "2031-05-10",
+    "last_day": "2031-05-18"
+   },
+   {
+    "id": "K-04",
+    "person": "M-10",
+    "bike": "L-01",
+    "service": null,
+    "first_day": "2031-05-20",
+    "last_day": "2031-05-24"
+   },
+   {
+    "id": "K-05",
+    "person": "M-09",
+    "bike": "L-08",
+    "service": null,
+    "first_day": "2031-05-14",
+    "last_day": "2031-05-17"
+   },
+   {
+    "id": "K-06",
+    "person": "M-13",
+    "bike": "L-04",
+    "service": null,
+    "first_day": "2031-05-22",
+    "last_day": "2031-05-24"
+   },
+   {
+    "id": "K-07",
+    "person": "M-02",
+    "bike": "L-06",
+    "service": null,
+    "first_day": "2031-05-20",
+    "last_day": "2031-05-28"
+   },
+   {
+    "id": "K-08",
+    "person": "M-05",
+    "bike": "B-09",
+    "service": "S-2",
+    "first_day": "2031-05-20",
+    "last_day": "2031-05-20"
+   },
+   {
+    "id": "K-09",
+    "person": "M-11",
+    "bike": "B-15",
+    "service": "S-4",
+    "first_day": "2031-05-20",
+    "last_day": "2031-05-20"
+   },
+   {
+    "id": "K-10",
+    "person": "M-06",
+    "bike": "B-10",
+    "service": "S-6",
+    "first_day": "2031-05-22",
+    "last_day": "2031-05-22"
+   },
+   {
+    "id": "K-11",
+    "person": "M-07",
+    "bike": "B-12",
+    "service": "S-5",
+    "first_day": "2031-05-21",
+    "last_day": "2031-05-21"
+   },
+   {
+    "id": "K-12",
+    "person": "M-04",
+    "bike": "B-07",
+    "service": "S-2",
+    "first_day": "2031-05-16",
+    "last_day": "2031-05-16"
+   },
+   {
+    "id": "K-13",
+    "person": "M-03",
+    "bike": "B-06",
+    "service": "S-6",
+    "first_day": "2031-05-22",
+    "last_day": "2031-05-22"
+   }
+  ]
+ },
+ "commands": [
+  {
+   "name": "lend",
+   "about": "Lends a loan bike to the sender.",
+   "args": {
+    "bike": {
+     "type": "text",
+     "about": "Id of the loan bike in BIKES."
+    },
+    "first_day": {
+     "type": "date",
+     "about": "First day of the loan."
+    },
+    "days": {
+     "type": "integer",
+     "about": "Number of days, first and last day included."
+    }
+   }
+  },
+  {
+   "name": "extend",
+   "about": "Moves the last day of an existing loan to a later day.",
+   "args": {
+    "booking": {
+     "type": "text",
+     "about": "Id of the loan in BOOKINGS."
+    },
+    "last_day": {
+     "type": "date",
+     "about": "The new last day of the loan."
+    }
+   }
+  },
+  {
+   "name": "repair",
+   "about": "Books a repair on a customer's bike.",
+   "args": {
+    "bike": {
+     "type": "text",
+     "about": "Id of the customer's bike in BIKES."
+    },
+    "service": {
+     "type": "text",
+     "about": "Id of the work in SERVICES."
+    },
+    "day": {
+     "type": "date",
+     "about": "Day of the repair."
+    }
+   }
+  },
+  {
+   "name": "store",
+   "about": "Takes a customer's bike into storage.",
+   "args": {
+    "bike": {
+     "type": "text",
+     "about": "Id of the customer's bike in BIKES."
+    },
+    "first_day": {
+     "type": "date",
+     "about": "First day of storage."
+    },
+    "weeks": {
+     "type": "integer",
+     "about": "Number of whole weeks."
+    }
+   }
+  },
+  {
+   "name": "cancel",
+   "about": "Cancels a whole booking, loan or repair.",
+   "args": {
+    "booking": {
+     "type": "text",
+     "about": "Id of the booking in BOOKINGS."
+    },
+    "fee": {
+     "type": "integer",
+     "about": "Fee in whole euros, 0 if it is free."
+    }
+   }
+  }
+ ],
+ "fields": [
+  {
+   "name": "wish",
+   "type": "text",
+   "values": [
+    "borrow",
+    "extend",
+    "repair",
+    "store",
+    "cancel",
+    "other"
+   ],
+   "about": "What the person wants. borrow = have a bicycle from BIKES on loan for a time; extend = keep a bike they already have on loan beyond its last day; repair = have work done on a bicycle, also work that is not in SERVICES; store = leave a bicycle with the workshop for safekeeping; cancel = give up a whole booking without replacement; other = anything else, including moving a booking to other days, ending a loan early, borrowing things that are not bicycles, buying, reports and questions. If wish is other, all other fields are null."
+  },
+  {
+   "name": "bike",
+   "type": "text",
+   "about": "Id in BIKES of the bicycle that is to be borrowed, repaired or stored. 'My' bike is one whose owner is the sender. Null if wish is extend, cancel or other, or if it is not said."
+  },
+  {
+   "name": "booking",
+   "type": "text",
+   "about": "Id in BOOKINGS of the booking that is to be extended or cancelled. Null for all other wishes, or if it is not said."
+  },
+  {
+   "name": "service",
+   "type": "text",
+   "values": [
+    "S-1",
+    "S-2",
+    "S-3",
+    "S-4",
+    "S-5",
+    "S-6",
+    "other"
+   ],
+   "about": "Only for wish repair: the id in SERVICES whose 'covers' text fits the work or the trouble described; 'other' if the work fits none of them. Null for all other wishes, or if it is not said."
+  },
+  {
+   "name": "day",
+   "type": "date",
+   "about": "For borrow and store the first day, for repair the day of the repair, for extend the new last day if a day is named. Counted from the date in received: today is that date, tomorrow the next one. A weekday name, with or without 'next' or 'coming', is the first such day after the received date. A day number alone is the next such date after the received date. If the person corrects themselves, the last version counts. Null for cancel and other, or if no day is said."
+  },
+  {
+   "name": "length",
+   "type": "integer",
+   "about": "For borrow the number of days including first and last day, as said or as it follows from the first and last day named (Thursday to Saturday = 3; a week = 7). For extend the number of extra days, only if said as a number; null if a new last day is named instead. For store the number of weeks. Null for repair, cancel and other, or if it is not said."
+  },
+  {
+   "name": "rider_age",
+   "type": "integer",
+   "about": "Only for borrow: the age in years of the person who will ride the bike, if it is said. Otherwise null."
+  },
+  {
+   "name": "pays_debt",
+   "type": "boolean",
+   "about": "Only for borrow and store: true if the person says they will pay everything they owe by the first day; false if they say they will pay only a part by then, or later, or not at all. Null if nothing is said about it, and for all other wishes."
+  }
+ ],
+ "examples": [
+  {
+   "id": "x01",
+   "language": "en",
+   "from": "M-12",
+   "received": "2031-05-15T13:00",
+   "text": "Baby's due any day now, so the turquoise one won't see a road before autumn. Could it hibernate with you for twelve weeks, starting Saturday? The blue one stays here, my husband uses it.",
+   "fields": {
+    "wish": "store",
+    "bike": "B-16",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-17",
+    "length": 12,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "x02",
+   "language": "en",
+   "from": "M-09",
+   "received": "2031-05-13T14:10",
+   "text": "Do you ever run evenings where people learn to fix their own flats? I'd come along with two friends, any Thursday works for us.",
+   "fields": {
+    "wish": "other",
+    "bike": null,
+    "booking": null,
+    "service": null,
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "x03",
+   "language": "en",
+   "from": "M-12",
+   "received": "2031-05-14T09:15",
+   "text": "My blue one used to get me to the coast and back, now it dies halfway even after a whole night on the plug. Can you sort that out? I'm home all month, so just tell me when to bring it.",
+   "fields": {
+    "wish": "repair",
+    "bike": "B-17",
+    "booking": null,
+    "service": "S-6",
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "x04",
+   "language": "de",
+   "from": "M-03",
+   "received": "2031-05-20T17:20",
+   "text": "Hallo zusammen, am Donnerstag muss ich doch nach Hamburg. Das mit dem Akku vom silbernen lasse ich jetzt ganz bleiben, also nicht verschieben, einfach streichen. Danke!",
+   "fields": {
+    "wish": "cancel",
+    "bike": null,
+    "booking": "K-13",
+    "service": null,
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "x05",
+   "language": "de",
+   "from": "M-01",
+   "received": "2031-05-15T09:00",
+   "text": "Wir wollen die Donau runter, meine Freundin hat was mit Motor, ich leider nicht. Euer großes graues wäre ideal, das zum Zusammenklappen ist mir zu wackelig. Los geht's am Dienstag, elf Tage haben wir eingeplant.",
+   "fields": {
+    "wish": "borrow",
+    "bike": "L-05",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-20",
+    "length": 11,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "x06",
+   "language": "de",
+   "from": "M-11",
+   "received": "2031-05-14T11:30",
+   "text": "Auf dem Zettel vom letzten Mal stehen 6,50 für eine Klingel. Ich hab aber gar keine neue Klingel, da ist noch die alte dran! Schaut da bitte mal jemand nach?",
+   "fields": {
+    "wish": "other",
+    "bike": null,
+    "booking": null,
+    "service": null,
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "x07",
+   "language": "el",
+   "from": "M-13",
+   "received": "2031-05-16T10:50",
+   "text": "Καλημέρα, βάφουμε την πολυκατοικία και πρέπει να αδειάσει η αποθήκη. Το πράσινο μπορώ να σας το αφήσω από Τετάρτη; Τέσσερις βδομάδες λένε οι μάστορες ότι θα κάνουν. Το μαύρο θα το ανεβάσω στο σαλόνι.",
+   "fields": {
+    "wish": "store",
+    "bike": "B-18",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-21",
+    "length": 4,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "x08",
+   "language": "el",
+   "from": "M-04",
+   "received": "2031-05-16T19:00",
+   "text": "Επεσα σε λακκουβα και η πισω ροδα στο κοκκινο μου κανει οχταρι, χορευει ολοκληρη. Τριτη δεν μπορω, Πεμπτη ομως εχω ρεπο, να σας το φερω τοτε να τη σιαξετε;",
+   "fields": {
+    "wish": "repair",
+    "bike": "B-07",
+    "booking": null,
+    "service": "S-4",
+    "day": "2031-05-22",
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_allowed"
+  }
+ ],
+ "messages": [
+  {
+   "id": "m01",
+   "language": "en",
+   "from": "M-09",
+   "received": "2031-05-14T08:40",
+   "text": "Morning! My sister is coming to stay and she can't get on with low frames, so not the one with the basket please, the other green one of yours. She lands tonight, we'd set off tomorrow, and she flies home on Monday, so if she could have it through Sunday that'd be perfect.",
+   "fields": {
+    "wish": "borrow",
+    "bike": "L-02",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-15",
+    "length": 4,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m02",
+   "language": "de",
+   "from": "M-03",
+   "received": "2031-05-14T18:00",
+   "text": "Hallo, das Ding mit der langen Kiste steht noch bei uns im Hof und der Umzug zieht sich wie Kaugummi. Morgen müsste ich es ja eigentlich bringen, das schaffen wir nie im Leben. Zwei Tage mehr würden uns echt retten. Gruß, Jonas",
+   "fields": {
+    "wish": "extend",
+    "bike": null,
+    "booking": "K-02",
+    "service": null,
+    "day": null,
+    "length": 2,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m03",
+   "language": "el",
+   "from": "M-10",
+   "received": "2031-05-13T12:15",
+   "text": "Καλημέρα! Έρχονται τα ανίψια μου και λέω να τα πηγαίνω βόλτα με εκείνο το μπλε με την κούτα, αυτό με τις τρεις ρόδες όμως, γιατί με το μακρύ φοβάμαι μην πέσουμε. Το χρειάζομαι από Παρασκευή μέχρι και Τρίτη, Τετάρτη πρωί φεύγουν. Το κίτρινο το δικό μου το έχει ο άντρας μου στη δουλειά.",
+   "fields": {
+    "wish": "borrow",
+    "bike": "L-04",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-16",
+    "length": 5,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m04",
+   "language": "de",
+   "from": "M-01",
+   "received": "2031-05-15T11:05",
+   "text": "Guten Morgen, ich hab ja noch das grüne mit dem Korb, morgen wäre Schluss. Nun hat sich meine Tochter in den Kopf gesetzt, am Sonntag damit an den See zu fahren. Wäre es schlimm, wenn es bis Montag bei uns bleibt?",
+   "fields": {
+    "wish": "extend",
+    "bike": null,
+    "booking": "K-01",
+    "service": null,
+    "day": "2031-05-19",
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m05",
+   "language": "en",
+   "from": "M-12",
+   "received": "2031-05-17T18:20",
+   "text": "Ugh, meant to write hours ago. The big grey one is due back with you tomorrow but I'm stuck at my mum's and my train gets in close to midnight. Can I hang on to it until Monday? Maeve",
+   "fields": {
+    "wish": "extend",
+    "bike": null,
+    "booking": "K-03",
+    "service": null,
+    "day": "2031-05-19",
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m06",
+   "language": "el",
+   "from": "M-02",
+   "received": "2031-05-15T19:30",
+   "text": "Γεια σας παιδια, την αλλη βδομαδα εχω αδεια και λεω επιτελους να βγω στην εθνικη σαν ανθρωπος. Εχετε μια μαυρη κουρσα με κατεβαστο τιμονι, αυτη θελω, απο Τριτη και για δεκα μερες. Το σπαστο που εχω ηδη κλεισει ειναι για τη γυναικα μου, αυτο μενει οπως ειναι.",
+   "fields": {
+    "wish": "borrow",
+    "bike": "L-08",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-20",
+    "length": 10,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m07",
+   "language": "de",
+   "from": "M-06",
+   "received": "2031-05-14T13:20",
+   "text": "Liebes Team, ja, ich weiß, bei euch ist noch was offen. Das begleiche ich komplett, wenn ich komme, versprochen! Es geht um euer grünes mit der hohen Stange, nicht das mit dem tiefen Einstieg. Ab dem 21. bräuchte ich es eine Woche lang, am 20. bin ich noch in Köln.",
+   "fields": {
+    "wish": "borrow",
+    "bike": "L-02",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-21",
+    "length": 7,
+    "rider_age": null,
+    "pays_debt": true
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m08",
+   "language": "en",
+   "from": "M-07",
+   "received": "2031-05-14T16:45",
+   "text": "Tom here. Got a pile of shelving to shift for a customer, so I'm after the two-wheeler with the long box. Saturday, and I'd need it Sunday as well. Our van is at the garage until the 22nd, before you ask.",
+   "fields": {
+    "wish": "borrow",
+    "bike": "L-03",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-17",
+    "length": 2,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m09",
+   "language": "en",
+   "from": "M-07",
+   "received": "2031-05-16T09:10",
+   "text": "Hi, nothing heavy this time, so leave the box bikes where they are. I just want something to get me across town on Tuesday, back with you the same evening. The green one with the crossbar would do me fine. Tom",
+   "fields": {
+    "wish": "borrow",
+    "bike": "L-02",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-20",
+    "length": 1,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m10",
+   "language": "el",
+   "from": "M-08",
+   "received": "2031-05-15T10:40",
+   "text": "Καλημέρα, Γιώργος. Για το υπόλοιπο μην ανησυχείτε, το πρωί που θα έρθω σας τα δίνω όλα, μέχρι το τελευταίο ευρώ. Στις 27 έχω μια παράδοση στο κέντρο και θέλω εκείνο με τις τρεις ρόδες και την κούτα. Μόνο για εκείνη τη μέρα, το βράδυ το έχετε πίσω.",
+   "fields": {
+    "wish": "borrow",
+    "bike": "L-04",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-27",
+    "length": 1,
+    "rider_age": null,
+    "pays_debt": true
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m11",
+   "language": "de",
+   "from": "M-11",
+   "received": "2031-05-15T15:30",
+   "text": "Grüß Gott, mein Enkel ist da, zehn Jahre alt und schon wieder gewachsen. Das kleine rote von euch müsste ihm passen, damit würden wir morgen gern loslegen. Wie lange er bleibt, weiß noch keiner, meine Tochter sagt mir ja nichts. Ich selbst fahr mit meinem grauen.",
+   "fields": {
+    "wish": "borrow",
+    "bike": "L-07",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-16",
+    "length": null,
+    "rider_age": 10,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m12",
+   "language": "en",
+   "from": "M-05",
+   "received": "2031-05-16T14:00",
+   "text": "My lad's bike got nicked and he's got exams across town, so I thought he could ride one of your electrics, the full-size one rather than the folder. Wednesday and Thursday only. He's fifteen but very sensible, and taller than me, for what it's worth.",
+   "fields": {
+    "wish": "borrow",
+    "bike": "L-05",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-21",
+    "length": 2,
+    "rider_age": 15,
+    "pays_debt": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m13",
+   "language": "el",
+   "from": "M-10",
+   "received": "2031-05-16T11:25",
+   "text": "Η κόρη μου έκλεισε τα δεκαέξι τον Μάρτιο και από τότε με τρώει για ηλεκτρικό. Το κόκκινο το δικό μου δεν της το δίνω, το λέω να το ξέρετε! Θα μπορούσε να έχει το γκρι το δικό σας, το μεγάλο, όχι το σπαστό, Τρίτη, Τετάρτη και Πέμπτη;",
+   "fields": {
+    "wish": "borrow",
+    "bike": "L-05",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-20",
+    "length": 3,
+    "rider_age": 16,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m14",
+   "language": "de",
+   "from": "M-03",
+   "received": "2031-05-13T17:40",
+   "text": "Moin, mein Bruder kommt zu Besuch und braucht was unterm Hintern. Er ist knapp zwei Meter, also euer grünes mit der hohen Stange, auf dem anderen sieht er aus wie im Zirkus. Von Donnerstag bis einschließlich Montag wäre super, Dienstag früh geht sein Zug.",
+   "fields": {
+    "wish": "borrow",
+    "bike": "L-02",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-15",
+    "length": 5,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m15",
+   "language": "de",
+   "from": "M-01",
+   "received": "2031-05-13T08:20",
+   "text": "Ich hab endlich einen Sessel gefunden, nur steht der am anderen Ende der Stadt. Dafür bräuchte ich mal einen Tag lang euer Dreirad mit der kurzen Kiste. Mittwoch, ach Quatsch, da arbeite ich ja, Donnerstag meine ich. LG Anna",
+   "fields": {
+    "wish": "borrow",
+    "bike": "L-04",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-15",
+    "length": 1,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m16",
+   "language": "en",
+   "from": "M-12",
+   "received": "2031-05-14T12:30",
+   "text": "Off to Spain for six weeks and there's no room in the new flat. The turquoise one is coming with me, but my blue one with the motor would have to sit in your shed from Saturday for the whole six weeks. I'm a club member, so I hope that's no bother?",
+   "fields": {
+    "wish": "store",
+    "bike": "B-17",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-17",
+    "length": 6,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m17",
+   "language": "en",
+   "from": "M-05",
+   "received": "2031-05-16T10:15",
+   "text": "We're in the middle of moving house and my orange racer is in everybody's way. Could it live in your shed for a while? No clue yet when the new place will be ready, the builders say something different every time. The green one stays here, I need it for the boxes.",
+   "fields": {
+    "wish": "store",
+    "bike": "B-09",
+    "booking": null,
+    "service": null,
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m18",
+   "language": "el",
+   "from": "M-10",
+   "received": "2031-05-14T20:10",
+   "text": "Καλησπέρα σας. Δώσαμε το γκαράζ και το κίτρινο το δικό μου δεν χωράει πουθενά, ούτε στο ασανσέρ δεν μπαίνει με τέτοια κούτα. Να το αφήσω σε εσάς από Παρασκευή για τρεις βδομάδες; Το κόκκινο το βολέψαμε στο μπαλκόνι.",
+   "fields": {
+    "wish": "store",
+    "bike": "B-13",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-16",
+    "length": 3,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m19",
+   "language": "de",
+   "from": "M-11",
+   "received": "2031-05-17T09:05",
+   "text": "Servus, ich muss auf Reha. Erst hieß es zwölf Wochen, jetzt sind es zum Glück nur acht. So lange hätte ich mein Radl gern bei euch im Trockenen, im Hof klauen sie ja alles. Mein Sohn würde es am Mittwoch vorbeibringen.",
+   "fields": {
+    "wish": "store",
+    "bike": "B-15",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-21",
+    "length": 8,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m20",
+   "language": "en",
+   "from": "M-09",
+   "received": "2031-05-15T09:50",
+   "text": "Nearly went into the back of a bus just now!! I pull the levers and barely anything happens. Please could someone fix it today, I can be with you in half an hour. It's my own black one, not the black one I've got from you, that one's fine.",
+   "fields": {
+    "wish": "repair",
+    "bike": "B-12",
+    "booking": null,
+    "service": "S-1",
+    "day": "2031-05-15",
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m21",
+   "language": "de",
+   "from": "M-01",
+   "received": "2031-05-16T10:00",
+   "text": "Bei meinem weißen mit dem Korb quietscht es jedes Mal zum Davonlaufen, wenn ich anhalten will, die halbe Straße dreht sich um. Kriegt ihr das heute noch hin? Das Rennrad ist in Ordnung, nur damit keiner das falsche nimmt.",
+   "fields": {
+    "wish": "repair",
+    "bike": "B-01",
+    "booking": null,
+    "service": "S-1",
+    "day": "2031-05-16",
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m22",
+   "language": "el",
+   "from": "M-02",
+   "received": "2031-05-14T08:30",
+   "text": "Καλημερα, με το μαυρο μου παραλιγο να σκοτωθω χτες στην κατηφορα, σφιγγω τις μανετες κι αυτο συνεχιζει λες και δεν τρεχει τιποτα. Πεμπτη ειμαι ολη μερα στη δουλεια, να σας το φερω Παρασκευη να το φτιαξετε;",
+   "fields": {
+    "wish": "repair",
+    "bike": "B-03",
+    "booking": null,
+    "service": "S-1",
+    "day": "2031-05-16",
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m23",
+   "language": "de",
+   "from": "M-03",
+   "received": "2031-05-17T12:00",
+   "text": "Hi, am Donnerstag bin ich mit dem silbernen wegen dem Akku ja sowieso bei euch. Könnt ihr am selben Tag auch die Beläge machen? Vorne schleift's, und gestern an der Ampel kam ich erst mitten auf der Kreuzung zum Stehen. Der Akkutermin bleibt natürlich.",
+   "fields": {
+    "wish": "repair",
+    "bike": "B-06",
+    "booking": null,
+    "service": "S-1",
+    "day": "2031-05-22",
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m24",
+   "language": "el",
+   "from": "M-13",
+   "received": "2031-05-17T13:30",
+   "text": "Πάλι καρφί πάτησα, τρίτη φορά φέτος. Το μαύρο μου το φουσκώνω και σε μια ώρα είναι πάλι κάτω. Θέλω να μου το φτιάξετε, πείτε μου εσείς πότε να το φέρω. Με το πράσινο κυκλοφορώ μια χαρά στο μεταξύ.",
+   "fields": {
+    "wish": "repair",
+    "bike": "B-19",
+    "booking": null,
+    "service": "S-3",
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m25",
+   "language": "en",
+   "from": "M-07",
+   "received": "2031-05-14T11:00",
+   "text": "Job for you on Friday. It isn't mine, it belongs to Stavros Ilias, the black one, not his electric. Chain jumps every time he changes up a hill. He's abroad, so I'll wheel it over myself and you deal with me. Tom",
+   "fields": {
+    "wish": "repair",
+    "bike": "B-19",
+    "booking": null,
+    "service": "S-2",
+    "day": "2031-05-16",
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m26",
+   "language": "de",
+   "from": "M-11",
+   "received": "2031-05-16T08:45",
+   "text": "Mein Nachbar, der Brandt Jonas, hat sich das Knie verdreht, und sein blaues hat hinten einen ordentlichen Achter drin. Ich würd es euch am Mittwoch bringen und richten lassen, als Überraschung für ihn. Zahlen tu ich. Mit meinem eigenen komm ich extra, das ist ja schon ausgemacht.",
+   "fields": {
+    "wish": "repair",
+    "bike": "B-05",
+    "booking": null,
+    "service": "S-4",
+    "day": "2031-05-21",
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m27",
+   "language": "en",
+   "from": "M-12",
+   "received": "2031-05-15T16:20",
+   "text": "Big ride on Saturday and my turquoise one won't drop into the small ring, it just clatters and stays put. Normally I'd fiddle with it myself but I've made it worse. Could you take it in tomorrow?",
+   "fields": {
+    "wish": "repair",
+    "bike": "B-16",
+    "booking": null,
+    "service": "S-2",
+    "day": "2031-05-16",
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m28",
+   "language": "el",
+   "from": "M-04",
+   "received": "2031-05-15T18:50",
+   "text": "Καλησπέρα, Ελένη εδώ. Ξέρω ότι σας χρωστάω, δέκα ευρώ μπορώ να φέρω τώρα και τα υπόλοιπα με τον μισθό του Ιουνίου. Φεύγω για το νησί και δεν θέλω να μείνει το κόκκινό μου στην είσοδο. Θα σας το έφερνα Παρασκευή, μου το φυλάτε πέντε βδομάδες;",
+   "fields": {
+    "wish": "store",
+    "bike": "B-07",
+    "booking": null,
+    "service": null,
+    "day": "2031-05-16",
+    "length": 5,
+    "rider_age": null,
+    "pays_debt": false
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m29",
+   "language": "en",
+   "from": "M-05",
+   "received": "2031-05-17T15:10",
+   "text": "Funny story, turns out my neighbour is a retired mechanic and he sorted the shifting on the orange one over a beer. So there's no need for me to come by on Tuesday any more, give the slot to someone else. Cheers, Peter",
+   "fields": {
+    "wish": "cancel",
+    "bike": null,
+    "booking": "K-08",
+    "service": null,
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m30",
+   "language": "de",
+   "from": "M-06",
+   "received": "2031-05-20T10:30",
+   "text": "Hallo ihr Lieben, der Hersteller schickt mir jetzt doch auf Kulanz einen neuen Akku, nach drei Monaten Hin und Her! Damit hat sich das am Donnerstag bei euch erledigt, ich komme nicht. Tut mir leid wegen der Umstände. Sofia",
+   "fields": {
+    "wish": "cancel",
+    "bike": null,
+    "booking": "K-10",
+    "service": null,
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m31",
+   "language": "el",
+   "from": "M-04",
+   "received": "2031-05-16T08:05",
+   "text": "Καλημέρα και συγγνώμη που το λέω τελευταία στιγμή. Το μωρό ψήνεται στον πυρετό και σήμερα δεν βγαίνω από το σπίτι με τίποτα. Μη με περιμένετε με το κόκκινο, και άλλη μέρα δεν θέλω, αφήστε το τελείως.",
+   "fields": {
+    "wish": "cancel",
+    "bike": null,
+    "booking": "K-12",
+    "service": null,
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_allowed"
+  },
+  {
+   "id": "m32",
+   "language": "el",
+   "from": "M-13",
+   "received": "2031-05-20T21:15",
+   "text": "Τελικα ο ξαδερφος μου βρηκε φορτηγακι για τη μεταφορα, οποτε αυτο με την κουτα που ειχα κρατησει απο Πεμπτη δεν μου χρειαζεται πια. Ας το παρει κανενας αλλος. Ευχαριστω και συγγνωμη, Σταυρος",
+   "fields": {
+    "wish": "cancel",
+    "bike": null,
+    "booking": "K-06",
+    "service": null,
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "command"
+  },
+  {
+   "id": "m33",
+   "language": "en",
+   "from": "M-09",
+   "received": "2031-05-15T17:00",
+   "text": "The black racer you lent me is a beauty, but my knee isn't having it. I'll drop it off tomorrow rather than Saturday. Do I get anything back for the day I'm not using?",
+   "fields": {
+    "wish": "other",
+    "bike": null,
+    "booking": null,
+    "service": null,
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m34",
+   "language": "en",
+   "from": "M-12",
+   "received": "2031-05-14T21:20",
+   "text": "The charger that came with the grey one I've got from you blinks red and beeps at me. Is it supposed to do that, or have I broken something? I've got the bike until Sunday and that's plenty, I'd just like to sleep without the beeping.",
+   "fields": {
+    "wish": "other",
+    "bike": null,
+    "booking": null,
+    "service": null,
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m35",
+   "language": "en",
+   "from": "M-05",
+   "received": "2031-05-15T12:05",
+   "text": "I know you only ever lend out the green one with the basket, but my wife has completely fallen for it. What would you want for it if it moved in with us for good? I could bring cash on Saturday.",
+   "fields": {
+    "wish": "other",
+    "bike": null,
+    "booking": null,
+    "service": null,
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m36",
+   "language": "de",
+   "from": "M-06",
+   "received": "2031-05-13T16:00",
+   "text": "Ich hab auf dem Flohmarkt einen Kindersitz ergattert, fünfzehn Euro, fast neu! Nur krieg ich den ums Verrecken nicht an mein braunes dran, mir fehlt wohl das richtige Werkzeug. Schraubt ihr mir den am Freitag fest?",
+   "fields": {
+    "wish": "repair",
+    "bike": "B-11",
+    "booking": null,
+    "service": "other",
+    "day": "2031-05-16",
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m37",
+   "language": "de",
+   "from": "M-03",
+   "received": "2031-05-14T07:50",
+   "text": "Nur damit ihr's wisst: In der langen Kiste war schon ein Riss im Holz, als ich das Rad gestern bei euch geholt hab. Nicht dass es morgen bei der Rückgabe heißt, ich wär's gewesen. Fotos hab ich gemacht.",
+   "fields": {
+    "wish": "other",
+    "bike": null,
+    "booking": null,
+    "service": null,
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m38",
+   "language": "el",
+   "from": "M-10",
+   "received": "2031-05-16T09:30",
+   "text": "Για το πράσινο που μου έχετε κρατήσει από Τρίτη: μου άλλαξαν πάλι τις βάρδιες στο νοσοκομείο. Γίνεται να τα πάμε όλα δυο μέρες πιο μετά, δηλαδή να το πάρω Πέμπτη και να το φέρω Δευτέρα αντί για Σάββατο; Οι μέρες μένουν ίδιες στο σύνολο.",
+   "fields": {
+    "wish": "other",
+    "bike": null,
+    "booking": null,
+    "service": null,
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m39",
+   "language": "el",
+   "from": "M-13",
+   "received": "2031-05-15T12:40",
+   "text": "Καλησπέρα, ποδήλατα έχω δύο, δεν θέλω άλλο. Εκείνο το καροτσάκι που δένει από πίσω και βάζεις μέσα τα πιτσιρίκια, δίνετε τέτοιο για το Σαββατοκύριακο; Ο μικρός είναι τριών.",
+   "fields": {
+    "wish": "other",
+    "bike": null,
+    "booking": null,
+    "service": null,
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_decided"
+  },
+  {
+   "id": "m40",
+   "language": "el",
+   "from": "M-08",
+   "received": "2031-05-14T09:00",
+   "text": "Παιδιά, στο μαγαζί μου φεύγουν καμιά σαρανταριά σαμπρέλες τον μήνα και ο προμηθευτής μου με έχει γδάρει. Αν τις παίρνω από εσάς, τι τιμή μου κάνετε; Περνάω και Τρίτη να τα πούμε από κοντά.",
+   "fields": {
+    "wish": "other",
+    "bike": null,
+    "booking": null,
+    "service": null,
+    "day": null,
+    "length": null,
+    "rider_age": null,
+    "pays_debt": null
+   },
+   "intended": "not_decided"
+  }
+ ]
+}

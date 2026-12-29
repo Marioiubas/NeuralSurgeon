@@ -1,0 +1,1644 @@
+{
+ "schema": "wsp4-score/v1",
+ "facts": 50,
+ "arms": {
+  "middle/circuit/1": {
+   "files": 50,
+   "main": {
+    "share": 0.88,
+    "interval": [
+     0.78,
+     0.96
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.99,
+    "interval": [
+     0.975,
+     1.0
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.335,
+    "interval": [
+     0.265,
+     0.405
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.03125,
+    "interval": [
+     0.0,
+     0.09375
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": null,
+    "interval": null,
+    "units": 0
+   },
+   "statements_same": {
+    "share": null,
+    "interval": null,
+    "units": 0
+   },
+   "by_set": {
+    "A": {
+     "test": 0.75,
+     "others_same": null,
+     "statements_same": null,
+     "perplexity": null
+    },
+    "B": {
+     "test": 0.75,
+     "others_same": null,
+     "statements_same": null,
+     "perplexity": null
+    }
+   },
+   "seconds_solving": 0.09411313056945801
+  },
+  "middle/circuit/10": {
+   "files": 2,
+   "main": {
+    "share": 0.9,
+    "interval": [
+     0.75,
+     1.0
+    ],
+    "units": 20
+   },
+   "construct": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 20
+   },
+   "test": {
+    "share": 0.3625,
+    "interval": [
+     0.25,
+     0.475
+    ],
+    "units": 20
+   },
+   "use": {
+    "share": 0.14285714285714285,
+    "interval": [
+     0.0,
+     0.35714285714285715
+    ],
+    "units": 14
+   },
+   "others_same": {
+    "share": 0.9483333333333333,
+    "interval": [
+     0.9366666666666666,
+     0.96
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "A": {
+     "test": 0.35,
+     "others_same": 0.9733333333333333,
+     "statements_same": 1.0,
+     "perplexity": null
+    },
+    "B": {
+     "test": 0.375,
+     "others_same": 0.9233333333333333,
+     "statements_same": 1.0,
+     "perplexity": null
+    }
+   },
+   "seconds_solving": [
+    0.5506651401519775,
+    0.47281551361083984
+   ]
+  },
+  "middle/circuit/25": {
+   "files": 2,
+   "main": {
+    "share": 0.94,
+    "interval": [
+     0.86,
+     1.0
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.31,
+    "interval": [
+     0.24,
+     0.385
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.0625,
+    "interval": [
+     0.0,
+     0.15625
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": 0.855,
+    "interval": [
+     0.8333333333333334,
+     0.8766666666666666
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 0.95,
+    "interval": [
+     0.875,
+     1.0
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "A": {
+     "test": 0.33,
+     "others_same": 0.8266666666666667,
+     "statements_same": 0.95,
+     "perplexity": 13.664170265197754
+    },
+    "B": {
+     "test": 0.29,
+     "others_same": 0.8833333333333333,
+     "statements_same": 0.95,
+     "perplexity": 12.97851848602295
+    }
+   },
+   "seconds_solving": [
+    1.4506785869598389,
+    1.589137077331543
+   ]
+  },
+  "middle/circuit/50": {
+   "files": 1,
+   "main": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.35,
+    "interval": [
+     0.275,
+     0.425
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.0625,
+    "interval": [
+     0.0,
+     0.15625
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": 0.7833333333333333,
+    "interval": [
+     0.7566666666666667,
+     0.8133333333333334
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 0.95,
+    "interval": [
+     0.875,
+     1.0
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "AB": {
+     "test": 0.35,
+     "others_same": 0.7833333333333333,
+     "statements_same": 0.95,
+     "perplexity": 14.132789611816406
+    }
+   },
+   "seconds_solving": [
+    2.2568414211273193
+   ]
+  },
+  "middle/none/50": {
+   "files": 1,
+   "main": {
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.005,
+    "interval": [
+     0.0,
+     0.015
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.03125,
+    "interval": [
+     0.0,
+     0.09375
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "AB": {
+     "test": 0.005,
+     "others_same": 1.0,
+     "statements_same": 1.0,
+     "perplexity": 12.45827579498291
+    }
+   },
+   "seconds_solving": [
+    null
+   ]
+  },
+  "middle/oracle/25": {
+   "files": 2,
+   "main": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.985,
+    "interval": [
+     0.965,
+     1.0
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.91,
+    "interval": [
+     0.875,
+     0.945
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.3125,
+    "interval": [
+     0.15625,
+     0.46875
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": null,
+    "interval": null,
+    "units": 0
+   },
+   "statements_same": {
+    "share": null,
+    "interval": null,
+    "units": 0
+   },
+   "by_set": {
+    "A": {
+     "test": 0.92,
+     "others_same": null,
+     "statements_same": null,
+     "perplexity": null
+    },
+    "B": {
+     "test": 0.9,
+     "others_same": null,
+     "statements_same": null,
+     "perplexity": null
+    }
+   },
+   "seconds_solving": [
+    null,
+    null
+   ]
+  },
+  "middle/random/25": {
+   "files": 2,
+   "main": {
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.03,
+    "interval": [
+     0.005,
+     0.07
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.02,
+    "interval": [
+     0.0,
+     0.05
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.03125,
+    "interval": [
+     0.0,
+     0.09375
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": 0.0033333333333333335,
+    "interval": [
+     0.0,
+     0.008333333333333333
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "A": {
+     "test": 0.04,
+     "others_same": 0.0,
+     "statements_same": 0.0,
+     "perplexity": null
+    },
+    "B": {
+     "test": 0.0,
+     "others_same": 0.006666666666666667,
+     "statements_same": 0.0,
+     "perplexity": null
+    }
+   },
+   "seconds_solving": [
+    1.6180148124694824,
+    1.1726887226104736
+   ]
+  },
+  "middle/restored/50": {
+   "files": 1,
+   "main": {
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.005,
+    "interval": [
+     0.0,
+     0.015
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.03125,
+    "interval": [
+     0.0,
+     0.09375
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "AB": {
+     "test": 0.005,
+     "others_same": 1.0,
+     "statements_same": 1.0,
+     "perplexity": null
+    }
+   },
+   "seconds_solving": [
+    null
+   ]
+  },
+  "middle/retrieval/25": {
+   "files": 2,
+   "main": {
+    "share": 0.88,
+    "interval": [
+     0.78,
+     0.96
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.905,
+    "interval": [
+     0.87,
+     0.94
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.875,
+    "interval": [
+     0.815,
+     0.93
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.1875,
+    "interval": [
+     0.0625,
+     0.34375
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": 0.19333333333333336,
+    "interval": [
+     0.17333333333333334,
+     0.215
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 0.2,
+    "interval": [
+     0.0875,
+     0.325
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "A": {
+     "test": 0.88,
+     "others_same": 0.19666666666666666,
+     "statements_same": 0.2,
+     "perplexity": null
+    },
+    "B": {
+     "test": 0.87,
+     "others_same": 0.18999999999999997,
+     "statements_same": 0.2,
+     "perplexity": null
+    }
+   },
+   "seconds_solving": [
+    null,
+    null
+   ]
+  },
+  "middle/swap/25": {
+   "files": 2,
+   "main": {
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.005,
+    "interval": [
+     0.0,
+     0.015
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.03125,
+    "interval": [
+     0.0,
+     0.09375
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": 0.96,
+    "interval": [
+     0.94,
+     0.9783333333333334
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 0.95,
+    "interval": [
+     0.875,
+     1.0
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "A": {
+     "test": 0.01,
+     "others_same": 0.9566666666666667,
+     "statements_same": 0.95,
+     "perplexity": null
+    },
+    "B": {
+     "test": 0.0,
+     "others_same": 0.9633333333333334,
+     "statements_same": 0.95,
+     "perplexity": null
+    }
+   },
+   "seconds_solving": [
+    1.5263051986694336,
+    1.4218182563781738
+   ]
+  },
+  "small/circuit/1": {
+   "files": 50,
+   "main": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.645,
+    "interval": [
+     0.575,
+     0.715
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.03125,
+    "interval": [
+     0.0,
+     0.09375
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": null,
+    "interval": null,
+    "units": 0
+   },
+   "statements_same": {
+    "share": null,
+    "interval": null,
+    "units": 0
+   },
+   "by_set": {
+    "A": {
+     "test": 1.0,
+     "others_same": null,
+     "statements_same": null,
+     "perplexity": null
+    },
+    "B": {
+     "test": 1.0,
+     "others_same": null,
+     "statements_same": null,
+     "perplexity": null
+    }
+   },
+   "seconds_solving": 0.017988243103027345
+  },
+  "small/circuit/10": {
+   "files": 2,
+   "main": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 20
+   },
+   "construct": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 20
+   },
+   "test": {
+    "share": 0.525,
+    "interval": [
+     0.375,
+     0.6625
+    ],
+    "units": 20
+   },
+   "use": {
+    "share": 0.07142857142857142,
+    "interval": [
+     0.0,
+     0.21428571428571427
+    ],
+    "units": 14
+   },
+   "others_same": {
+    "share": 0.6649999999999999,
+    "interval": [
+     0.6416666666666667,
+     0.6933333333333334
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 0.9625,
+    "interval": [
+     0.9,
+     1.0
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "A": {
+     "test": 0.55,
+     "others_same": 0.64,
+     "statements_same": 0.95,
+     "perplexity": null
+    },
+    "B": {
+     "test": 0.5,
+     "others_same": 0.69,
+     "statements_same": 0.975,
+     "perplexity": null
+    }
+   },
+   "seconds_solving": [
+    0.10874366760253906,
+    0.10306572914123535
+   ]
+  },
+  "small/circuit/25": {
+   "files": 2,
+   "main": {
+    "share": 0.94,
+    "interval": [
+     0.86,
+     1.0
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.96,
+    "interval": [
+     0.925,
+     0.99
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.545,
+    "interval": [
+     0.455,
+     0.63
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.03125,
+    "interval": [
+     0.0,
+     0.09375
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": 0.4633333333333333,
+    "interval": [
+     0.44166666666666665,
+     0.48500000000000004
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 0.925,
+    "interval": [
+     0.85,
+     0.9875
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "A": {
+     "test": 0.59,
+     "others_same": 0.4633333333333333,
+     "statements_same": 0.925,
+     "perplexity": 19.410419464111328
+    },
+    "B": {
+     "test": 0.5,
+     "others_same": 0.4633333333333334,
+     "statements_same": 0.925,
+     "perplexity": 18.889833450317383
+    }
+   },
+   "seconds_solving": [
+    0.2819790840148926,
+    0.2649209499359131
+   ]
+  },
+  "small/circuit/50": {
+   "files": 1,
+   "main": {
+    "share": 0.88,
+    "interval": [
+     0.78,
+     0.96
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.945,
+    "interval": [
+     0.895,
+     0.985
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.52,
+    "interval": [
+     0.43,
+     0.605
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.03125,
+    "interval": [
+     0.0,
+     0.09375
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": 0.28,
+    "interval": [
+     0.26,
+     0.3
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 0.825,
+    "interval": [
+     0.7,
+     0.925
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "AB": {
+     "test": 0.52,
+     "others_same": 0.28,
+     "statements_same": 0.825,
+     "perplexity": 19.388330459594727
+    }
+   },
+   "seconds_solving": [
+    0.5263392925262451
+   ]
+  },
+  "small/memit/25": {
+   "files": 2,
+   "main": {
+    "share": 0.62,
+    "interval": [
+     0.48,
+     0.76
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.535,
+    "interval": [
+     0.41,
+     0.655
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.39,
+    "interval": [
+     0.285,
+     0.495
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.03125,
+    "interval": [
+     0.0,
+     0.09375
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": 0.4216666666666667,
+    "interval": [
+     0.335,
+     0.51
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 0.8375,
+    "interval": [
+     0.75,
+     0.9125
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "A": {
+     "test": 0.46,
+     "others_same": 0.4066666666666667,
+     "statements_same": 0.825,
+     "perplexity": 18.765945434570312
+    },
+    "B": {
+     "test": 0.32,
+     "others_same": 0.4366666666666667,
+     "statements_same": 0.85,
+     "perplexity": 18.747573852539062
+    }
+   },
+   "seconds_solving": [
+    3216.7299687862396,
+    3240.8556571006775
+   ]
+  },
+  "small/none/50": {
+   "files": 1,
+   "main": {
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.01,
+    "interval": [
+     0.0,
+     0.03
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.005,
+    "interval": [
+     0.0,
+     0.015
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.03125,
+    "interval": [
+     0.0,
+     0.09375
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "AB": {
+     "test": 0.005,
+     "others_same": 1.0,
+     "statements_same": 1.0,
+     "perplexity": 18.70575714111328
+    }
+   },
+   "seconds_solving": [
+    null
+   ]
+  },
+  "small/oracle/25": {
+   "files": 2,
+   "main": {
+    "share": 0.94,
+    "interval": [
+     0.86,
+     1.0
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.89,
+    "interval": [
+     0.83,
+     0.945
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.865,
+    "interval": [
+     0.8,
+     0.925
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.1875,
+    "interval": [
+     0.0625,
+     0.34375
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": null,
+    "interval": null,
+    "units": 0
+   },
+   "statements_same": {
+    "share": null,
+    "interval": null,
+    "units": 0
+   },
+   "by_set": {
+    "A": {
+     "test": 0.85,
+     "others_same": null,
+     "statements_same": null,
+     "perplexity": null
+    },
+    "B": {
+     "test": 0.88,
+     "others_same": null,
+     "statements_same": null,
+     "perplexity": null
+    }
+   },
+   "seconds_solving": [
+    null,
+    null
+   ]
+  },
+  "small/random/25": {
+   "files": 2,
+   "main": {
+    "share": 0.02,
+    "interval": [
+     0.0,
+     0.06
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.005,
+    "interval": [
+     0.0,
+     0.015
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.005,
+    "interval": [
+     0.0,
+     0.015
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "A": {
+     "test": 0.0,
+     "others_same": 0.0,
+     "statements_same": 0.0,
+     "perplexity": null
+    },
+    "B": {
+     "test": 0.01,
+     "others_same": 0.0,
+     "statements_same": 0.0,
+     "perplexity": null
+    }
+   },
+   "seconds_solving": [
+    0.28108811378479004,
+    0.2659115791320801
+   ]
+  },
+  "small/restored/50": {
+   "files": 1,
+   "main": {
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.01,
+    "interval": [
+     0.0,
+     0.03
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.005,
+    "interval": [
+     0.0,
+     0.015
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.03125,
+    "interval": [
+     0.0,
+     0.09375
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "AB": {
+     "test": 0.005,
+     "others_same": 1.0,
+     "statements_same": 1.0,
+     "perplexity": null
+    }
+   },
+   "seconds_solving": [
+    null
+   ]
+  },
+  "small/retrieval/25": {
+   "files": 2,
+   "main": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.9,
+    "interval": [
+     0.865,
+     0.935
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.86,
+    "interval": [
+     0.805,
+     0.91
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.125,
+    "interval": [
+     0.03125,
+     0.25
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": 0.09500000000000001,
+    "interval": [
+     0.07666666666666667,
+     0.11166666666666668
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 0.1625,
+    "interval": [
+     0.0625,
+     0.275
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "A": {
+     "test": 0.87,
+     "others_same": 0.11,
+     "statements_same": 0.175,
+     "perplexity": null
+    },
+    "B": {
+     "test": 0.85,
+     "others_same": 0.08,
+     "statements_same": 0.15,
+     "perplexity": null
+    }
+   },
+   "seconds_solving": [
+    null,
+    null
+   ]
+  },
+  "small/rome/1": {
+   "files": 50,
+   "main": {
+    "share": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.975,
+    "interval": [
+     0.945,
+     1.0
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.695,
+    "interval": [
+     0.61,
+     0.775
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.03125,
+    "interval": [
+     0.0,
+     0.09375
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": null,
+    "interval": null,
+    "units": 0
+   },
+   "statements_same": {
+    "share": null,
+    "interval": null,
+    "units": 0
+   },
+   "by_set": {
+    "A": {
+     "test": 0.5,
+     "others_same": null,
+     "statements_same": null,
+     "perplexity": null
+    },
+    "B": {
+     "test": 0.25,
+     "others_same": null,
+     "statements_same": null,
+     "perplexity": null
+    }
+   },
+   "seconds_solving": 121.308046169281
+  },
+  "small/rome/25": {
+   "files": 2,
+   "main": {
+    "share": 0.74,
+    "interval": [
+     0.62,
+     0.86
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.75,
+    "interval": [
+     0.64,
+     0.85
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.495,
+    "interval": [
+     0.395,
+     0.595
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.0625,
+    "interval": [
+     0.0,
+     0.15625
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": 0.11666666666666668,
+    "interval": [
+     0.07833333333333334,
+     0.15666666666666668
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 0.5125,
+    "interval": [
+     0.3875,
+     0.6375
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "A": {
+     "test": 0.51,
+     "others_same": 0.12666666666666668,
+     "statements_same": 0.55,
+     "perplexity": 19.23149299621582
+    },
+    "B": {
+     "test": 0.48,
+     "others_same": 0.10666666666666667,
+     "statements_same": 0.475,
+     "perplexity": 19.16853141784668
+    }
+   },
+   "seconds_solving": [
+    3132.6827211380005,
+    3046.53573179245
+   ]
+  },
+  "small/swap/25": {
+   "files": 2,
+   "main": {
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "units": 50
+   },
+   "construct": {
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "units": 50
+   },
+   "test": {
+    "share": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "units": 50
+   },
+   "use": {
+    "share": 0.03125,
+    "interval": [
+     0.0,
+     0.09375
+    ],
+    "units": 32
+   },
+   "others_same": {
+    "share": 0.5333333333333333,
+    "interval": [
+     0.4916666666666667,
+     0.57
+    ],
+    "units": 12
+   },
+   "statements_same": {
+    "share": 0.925,
+    "interval": [
+     0.85,
+     0.9875
+    ],
+    "units": 40
+   },
+   "by_set": {
+    "A": {
+     "test": 0.0,
+     "others_same": 0.5233333333333333,
+     "statements_same": 0.9,
+     "perplexity": null
+    },
+    "B": {
+     "test": 0.0,
+     "others_same": 0.5433333333333333,
+     "statements_same": 0.95,
+     "perplexity": null
+    }
+   },
+   "seconds_solving": [
+    0.2701084613800049,
+    0.26807498931884766
+   ]
+  }
+ },
+ "criteria": {
+  "W1": {
+   "met": "not met",
+   "p": 0.1932380573125556
+  },
+  "W2": {
+   "met": "not met",
+   "statements_same": [
+    0.925,
+    0.925
+   ],
+   "perplexity_change": [
+    0.037670879488180375,
+    0.009840623280600758
+   ]
+  },
+  "W3": {
+   "met": "not met",
+   "others_same": [
+    0.4633333333333333,
+    0.4633333333333334
+   ]
+  },
+  "W4": {
+   "met": "met",
+   "test": {
+    "swap": 0.0,
+    "random": 0.005,
+    "none": 0.005
+   }
+  },
+  "W5": {
+   "met": "met",
+   "restored": 2,
+   "edits_checked": 118,
+   "edits_that_changed_other_neurons": 0
+  },
+  "W6": {
+   "met": "not met",
+   "difference": -0.315
+  }
+ },
+ "comparisons": {
+  "rome": {
+   "units": 50,
+   "difference": 0.05,
+   "interval": [
+    -0.05,
+    0.15
+   ],
+   "p": 0.1932380573125556,
+   "better": 20,
+   "worse": 14
+  },
+  "memit": {
+   "units": 50,
+   "difference": 0.155,
+   "interval": [
+    0.05,
+    0.26
+   ],
+   "p": 0.004214164298900869,
+   "better": 27,
+   "worse": 10
+  },
+  "retrieval": {
+   "units": 50,
+   "difference": -0.315,
+   "interval": [
+    -0.415,
+    -0.215
+   ],
+   "p": 0.9999999700212356,
+   "better": 6,
+   "worse": 35
+  },
+  "oracle": {
+   "units": 50,
+   "difference": -0.32,
+   "interval": [
+    -0.425,
+    -0.215
+   ],
+   "p": 0.9999998670823516,
+   "better": 7,
+   "worse": 35
+  },
+  "rome, each fact alone": {
+   "units": 50,
+   "difference": -0.05,
+   "interval": [
+    -0.165,
+    0.06
+   ],
+   "p": 0.8254439044321771,
+   "better": 18,
+   "worse": 20
+  },
+  "retrieval, middle model": {
+   "units": 50,
+   "difference": -0.565,
+   "interval": [
+    -0.66,
+    -0.46
+   ],
+   "p": 0.99999999999919,
+   "better": 2,
+   "worse": 44
+  }
+ },
+ "other_companies_given_a_new_fact": {
+  "asked": 600,
+  "leaks": 75
+ },
+ "written_as_first_choices": {
+  "middle/A": {
+   "asked": 100,
+   "agree": 100
+  },
+  "middle/B": {
+   "asked": 100,
+   "agree": 100
+  },
+  "small/A": {
+   "asked": 100,
+   "agree": 100
+  },
+  "small/B": {
+   "asked": 100,
+   "agree": 100
+  }
+ }
+}

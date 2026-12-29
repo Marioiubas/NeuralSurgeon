@@ -1,0 +1,2419 @@
+{
+ "run": "F3-1",
+ "workload": "sha256:fe6c1691e2b073e6ed0dcd20799ecb8a421a1ba13dfb32d9e510c9b5e02c2f35",
+ "end": {
+  "job_id": 1,
+  "state": "succeeded",
+  "total": 120,
+  "succeeded": 120,
+  "failed": 0,
+  "cancelled": 0,
+  "durable": true,
+  "workload_digest": "sha256:fe6c1691e2b073e6ed0dcd20799ecb8a421a1ba13dfb32d9e510c9b5e02c2f35",
+  "ok": true,
+  "seconds": 109.75,
+  "client_errors": {}
+ },
+ "planned": [
+  {
+   "at_s": 1.75,
+   "fault": "machine-frozen",
+   "worker": 1
+  },
+  {
+   "at_s": 13.28,
+   "fault": "machine-frozen",
+   "worker": 0
+  },
+  {
+   "at_s": 23.98,
+   "fault": "machine-frozen",
+   "worker": 2
+  },
+  {
+   "at_s": 35.23,
+   "fault": "machine-frozen",
+   "worker": 1
+  }
+ ],
+ "faults": [
+  {
+   "at_s": 1.75,
+   "fault": "machine-frozen",
+   "worker": 1,
+   "done_s": 1.75,
+   "tickets": [
+    1,
+    6
+   ],
+   "new_lease": false,
+   "tasks_awake_s": 31.83,
+   "over_s": 33.83
+  },
+  {
+   "at_s": 13.28,
+   "fault": "machine-frozen",
+   "worker": 0,
+   "done_s": 13.28,
+   "tickets": [
+    0,
+    3
+   ],
+   "new_lease": false,
+   "tasks_awake_s": 43.42,
+   "over_s": 45.42
+  },
+  {
+   "at_s": 23.98,
+   "fault": "machine-frozen",
+   "worker": 2,
+   "done_s": 23.98,
+   "tickets": [
+    2,
+    5
+   ],
+   "new_lease": false,
+   "tasks_awake_s": 54.04,
+   "over_s": 56.04
+  },
+  {
+   "at_s": 35.23,
+   "fault": "machine-frozen",
+   "worker": 1,
+   "done_s": 35.23,
+   "tickets": [],
+   "new_lease": false,
+   "tasks_awake_s": 35.23,
+   "over_s": 37.23
+  }
+ ],
+ "fault_failures": [],
+ "leases": [
+  [
+   "T-00443",
+   1,
+   0.21
+  ],
+  [
+   "T-00444",
+   1,
+   0.39
+  ],
+  [
+   "T-00445",
+   1,
+   0.58
+  ],
+  [
+   "T-00441",
+   1,
+   0.77
+  ],
+  [
+   "T-00442",
+   1,
+   0.95
+  ],
+  [
+   "T-00446",
+   1,
+   1.14
+  ],
+  [
+   "T-00447",
+   1,
+   32.0
+  ],
+  [
+   "T-00446",
+   2,
+   54.41
+  ],
+  [
+   "T-00442",
+   2,
+   54.98
+  ],
+  [
+   "T-00447",
+   2,
+   56.07
+  ],
+  [
+   "T-00448",
+   1,
+   56.38
+  ],
+  [
+   "T-00449",
+   1,
+   56.73
+  ],
+  [
+   "T-00450",
+   1,
+   56.91
+  ],
+  [
+   "T-00451",
+   1,
+   58.08
+  ],
+  [
+   "T-00452",
+   1,
+   58.28
+  ],
+  [
+   "T-00453",
+   1,
+   58.47
+  ],
+  [
+   "T-00454",
+   1,
+   59.24
+  ],
+  [
+   "T-00455",
+   1,
+   59.71
+  ],
+  [
+   "T-00456",
+   1,
+   60.19
+  ],
+  [
+   "T-00457",
+   1,
+   60.54
+  ],
+  [
+   "T-00458",
+   1,
+   60.82
+  ],
+  [
+   "T-00459",
+   1,
+   61.42
+  ],
+  [
+   "T-00460",
+   1,
+   61.61
+  ],
+  [
+   "T-00461",
+   1,
+   62.3
+  ],
+  [
+   "T-00462",
+   1,
+   62.5
+  ],
+  [
+   "T-00463",
+   1,
+   62.76
+  ],
+  [
+   "T-00464",
+   1,
+   63.86
+  ],
+  [
+   "T-00465",
+   1,
+   64.06
+  ],
+  [
+   "T-00466",
+   1,
+   64.86
+  ],
+  [
+   "T-00467",
+   1,
+   65.1
+  ],
+  [
+   "T-00468",
+   1,
+   65.41
+  ],
+  [
+   "T-00469",
+   1,
+   66.12
+  ],
+  [
+   "T-00470",
+   1,
+   66.31
+  ],
+  [
+   "T-00471",
+   1,
+   66.74
+  ],
+  [
+   "T-00472",
+   1,
+   66.94
+  ],
+  [
+   "T-00473",
+   1,
+   67.73
+  ],
+  [
+   "T-00474",
+   1,
+   67.93
+  ],
+  [
+   "T-00475",
+   1,
+   68.11
+  ],
+  [
+   "T-00476",
+   1,
+   68.31
+  ],
+  [
+   "T-00477",
+   1,
+   68.97
+  ],
+  [
+   "T-00478",
+   1,
+   69.55
+  ],
+  [
+   "T-00479",
+   1,
+   70.46
+  ],
+  [
+   "T-00480",
+   1,
+   70.66
+  ],
+  [
+   "T-00481",
+   1,
+   70.99
+  ],
+  [
+   "T-00482",
+   1,
+   71.26
+  ],
+  [
+   "T-00483",
+   1,
+   71.85
+  ],
+  [
+   "T-00484",
+   1,
+   72.24
+  ],
+  [
+   "T-00485",
+   1,
+   72.46
+  ],
+  [
+   "T-00486",
+   1,
+   72.66
+  ],
+  [
+   "T-00487",
+   1,
+   73.41
+  ],
+  [
+   "T-00488",
+   1,
+   73.85
+  ],
+  [
+   "T-00489",
+   1,
+   74.05
+  ],
+  [
+   "T-00490",
+   1,
+   74.25
+  ],
+  [
+   "T-00491",
+   1,
+   76.04
+  ],
+  [
+   "T-00492",
+   1,
+   76.26
+  ],
+  [
+   "T-00493",
+   1,
+   76.63
+  ],
+  [
+   "T-00494",
+   1,
+   76.83
+  ],
+  [
+   "T-00495",
+   1,
+   77.62
+  ],
+  [
+   "T-00496",
+   1,
+   77.88
+  ],
+  [
+   "T-00497",
+   1,
+   78.64
+  ],
+  [
+   "T-00498",
+   1,
+   79.3
+  ],
+  [
+   "T-00499",
+   1,
+   79.72
+  ],
+  [
+   "T-00500",
+   1,
+   80.12
+  ],
+  [
+   "T-00501",
+   1,
+   80.69
+  ],
+  [
+   "T-00502",
+   1,
+   80.89
+  ],
+  [
+   "T-00503",
+   1,
+   81.25
+  ],
+  [
+   "T-00504",
+   1,
+   81.45
+  ],
+  [
+   "T-00505",
+   1,
+   82.35
+  ],
+  [
+   "T-00506",
+   1,
+   82.55
+  ],
+  [
+   "T-00507",
+   1,
+   82.73
+  ],
+  [
+   "T-00508",
+   1,
+   83.02
+  ],
+  [
+   "T-00509",
+   1,
+   84.95
+  ],
+  [
+   "T-00510",
+   1,
+   85.15
+  ],
+  [
+   "T-00511",
+   1,
+   85.4
+  ],
+  [
+   "T-00512",
+   1,
+   86.14
+  ],
+  [
+   "T-00513",
+   1,
+   86.61
+  ],
+  [
+   "T-00514",
+   1,
+   86.86
+  ],
+  [
+   "T-00515",
+   1,
+   87.92
+  ],
+  [
+   "T-00516",
+   1,
+   88.12
+  ],
+  [
+   "T-00517",
+   1,
+   88.32
+  ],
+  [
+   "T-00518",
+   1,
+   88.78
+  ],
+  [
+   "T-00519",
+   1,
+   89.52
+  ],
+  [
+   "T-00520",
+   1,
+   89.73
+  ],
+  [
+   "T-00521",
+   1,
+   89.92
+  ],
+  [
+   "T-00522",
+   1,
+   90.1
+  ],
+  [
+   "T-00523",
+   1,
+   90.81
+  ],
+  [
+   "T-00524",
+   1,
+   91.08
+  ],
+  [
+   "T-00525",
+   1,
+   91.35
+  ],
+  [
+   "T-00526",
+   1,
+   91.55
+  ],
+  [
+   "T-00527",
+   1,
+   92.14
+  ],
+  [
+   "T-00528",
+   1,
+   92.41
+  ],
+  [
+   "T-00529",
+   1,
+   92.61
+  ],
+  [
+   "T-00530",
+   1,
+   93.96
+  ],
+  [
+   "T-00531",
+   1,
+   94.42
+  ],
+  [
+   "T-00532",
+   1,
+   95.03
+  ],
+  [
+   "T-00533",
+   1,
+   95.31
+  ],
+  [
+   "T-00534",
+   1,
+   95.97
+  ],
+  [
+   "T-00535",
+   1,
+   96.73
+  ],
+  [
+   "T-00536",
+   1,
+   96.93
+  ],
+  [
+   "T-00537",
+   1,
+   97.14
+  ],
+  [
+   "T-00538",
+   1,
+   97.34
+  ],
+  [
+   "T-00539",
+   1,
+   98.15
+  ],
+  [
+   "T-00540",
+   1,
+   99.1
+  ],
+  [
+   "T-00541",
+   1,
+   99.53
+  ],
+  [
+   "T-00542",
+   1,
+   99.73
+  ],
+  [
+   "T-00543",
+   1,
+   100.25
+  ],
+  [
+   "T-00544",
+   1,
+   100.45
+  ],
+  [
+   "T-00545",
+   1,
+   101.64
+  ],
+  [
+   "T-00546",
+   1,
+   102.26
+  ],
+  [
+   "T-00547",
+   1,
+   102.65
+  ],
+  [
+   "T-00548",
+   1,
+   103.07
+  ],
+  [
+   "T-00549",
+   1,
+   103.27
+  ],
+  [
+   "T-00550",
+   1,
+   103.54
+  ],
+  [
+   "T-00551",
+   1,
+   103.99
+  ],
+  [
+   "T-00552",
+   1,
+   104.46
+  ],
+  [
+   "T-00553",
+   1,
+   105.24
+  ],
+  [
+   "T-00554",
+   1,
+   105.82
+  ],
+  [
+   "T-00555",
+   1,
+   106.16
+  ],
+  [
+   "T-00556",
+   1,
+   106.36
+  ],
+  [
+   "T-00557",
+   1,
+   106.94
+  ],
+  [
+   "T-00558",
+   1,
+   107.14
+  ],
+  [
+   "T-00559",
+   1,
+   107.44
+  ],
+  [
+   "T-00560",
+   1,
+   108.22
+  ]
+ ],
+ "tasks_left": 0,
+ "database_bytes": 54393879,
+ "job": {
+  "schema": "computemesh.cli/v1",
+  "kind": "job",
+  "job": {
+   "id": 1,
+   "name": "bizlab-b6-F3-1",
+   "state": "succeeded",
+   "finished": true,
+   "durable": true,
+   "service": false,
+   "total": 120,
+   "pending": 0,
+   "running": 0,
+   "succeeded": 120,
+   "failed": 0,
+   "cancelled": 0,
+   "elapsed_ms": 109480,
+   "blocked_reasons": [],
+   "depends_on": [],
+   "cancel_reason": null,
+   "endpoints": [],
+   "restarts": 0,
+   "isolation": "native",
+   "broker_policy": null
+  },
+  "tasks": [
+   {
+    "slot": 0,
+    "index": 0,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 361,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 1,
+    "index": 1,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1396,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 2,
+    "index": 2,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 8318,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 3,
+    "index": 3,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 190,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 4,
+    "index": 4,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-1",
+    "exit_code": 0,
+    "duration_ms": 1726,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 5,
+    "index": 5,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 9967,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 6,
+    "index": 6,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 2200,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 7,
+    "index": 7,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 2865,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 8,
+    "index": 8,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1741,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 9,
+    "index": 9,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1345,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 10,
+    "index": 10,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1626,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 11,
+    "index": 11,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 3336,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 12,
+    "index": 12,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1719,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 13,
+    "index": 13,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1291,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 14,
+    "index": 14,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1109,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 15,
+    "index": 15,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1220,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 16,
+    "index": 16,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1763,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 17,
+    "index": 17,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1677,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 18,
+    "index": 18,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 2434,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 19,
+    "index": 19,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1143,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 20,
+    "index": 20,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 2557,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 21,
+    "index": 21,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 2602,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 22,
+    "index": 22,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1297,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 23,
+    "index": 23,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 2461,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 24,
+    "index": 24,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1357,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 25,
+    "index": 25,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1257,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 26,
+    "index": 26,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1642,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 27,
+    "index": 27,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1522,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 28,
+    "index": 28,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1810,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 29,
+    "index": 29,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1411,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 30,
+    "index": 30,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1566,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 31,
+    "index": 31,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 995,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 32,
+    "index": 32,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1245,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 33,
+    "index": 33,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 3333,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 34,
+    "index": 34,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1614,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 35,
+    "index": 35,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 2348,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 36,
+    "index": 36,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1487,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 37,
+    "index": 37,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1441,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 38,
+    "index": 38,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1391,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 39,
+    "index": 39,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1577,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 40,
+    "index": 40,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1474,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 41,
+    "index": 41,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1397,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 42,
+    "index": 42,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1544,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 43,
+    "index": 43,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1612,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 44,
+    "index": 44,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1584,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 45,
+    "index": 45,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1586,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 46,
+    "index": 46,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 2637,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 47,
+    "index": 47,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 2979,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 48,
+    "index": 48,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 2580,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 49,
+    "index": 49,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 2020,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 50,
+    "index": 50,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 3268,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 51,
+    "index": 51,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1354,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 52,
+    "index": 52,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1252,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 53,
+    "index": 53,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 2882,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 54,
+    "index": 54,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1010,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 55,
+    "index": 55,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 2806,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 56,
+    "index": 56,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1495,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 57,
+    "index": 57,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1581,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 58,
+    "index": 58,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1536,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 59,
+    "index": 59,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1324,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 60,
+    "index": 60,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1856,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 61,
+    "index": 61,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1662,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 62,
+    "index": 62,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1101,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 63,
+    "index": 63,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1571,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 64,
+    "index": 64,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 2798,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 65,
+    "index": 65,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 2399,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 66,
+    "index": 66,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 2848,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 67,
+    "index": 67,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 3109,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 68,
+    "index": 68,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 3175,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 69,
+    "index": 69,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1460,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 70,
+    "index": 70,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1464,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 71,
+    "index": 71,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 2645,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 72,
+    "index": 72,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1309,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 73,
+    "index": 73,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1453,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 74,
+    "index": 74,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1802,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 75,
+    "index": 75,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1398,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 76,
+    "index": 76,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1403,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 77,
+    "index": 77,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 946,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 78,
+    "index": 78,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1559,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 79,
+    "index": 79,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1091,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 80,
+    "index": 80,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1827,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 81,
+    "index": 81,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1626,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 82,
+    "index": 82,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1327,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 83,
+    "index": 83,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1527,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 84,
+    "index": 84,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1056,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 85,
+    "index": 85,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 2867,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 86,
+    "index": 86,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 2886,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 87,
+    "index": 87,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1556,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 88,
+    "index": 88,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 2691,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 89,
+    "index": 89,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 2763,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 90,
+    "index": 90,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1542,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 91,
+    "index": 91,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 2110,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 92,
+    "index": 92,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1626,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 93,
+    "index": 93,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1377,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 94,
+    "index": 94,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1414,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 95,
+    "index": 95,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 2801,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 96,
+    "index": 96,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 3107,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 97,
+    "index": 97,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1758,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 98,
+    "index": 98,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1386,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 99,
+    "index": 99,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1349,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 100,
+    "index": 100,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 2109,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 101,
+    "index": 101,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 2920,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 102,
+    "index": 102,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 3023,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 103,
+    "index": 103,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1807,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 104,
+    "index": 104,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1431,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 105,
+    "index": 105,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1278,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 106,
+    "index": 106,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1333,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 107,
+    "index": 107,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1389,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 108,
+    "index": 108,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 3083,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 109,
+    "index": 109,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1702,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 110,
+    "index": 110,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 2170,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 111,
+    "index": 111,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1361,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 112,
+    "index": 112,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1697,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 113,
+    "index": 113,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1312,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 114,
+    "index": 114,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1281,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 115,
+    "index": 115,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1859,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 116,
+    "index": 116,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1537,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 117,
+    "index": 117,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 2537,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 118,
+    "index": 118,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-0",
+    "exit_code": 0,
+    "duration_ms": 1605,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   },
+   {
+    "slot": 119,
+    "index": 119,
+    "status": "succeeded",
+    "attempts": 0,
+    "worker": "worker-2",
+    "exit_code": 0,
+    "duration_ms": 1381,
+    "error": null,
+    "stdout_tail": null,
+    "stderr_tail": null,
+    "replica": null,
+    "endpoint": null
+   }
+  ],
+  "tasks_truncated": false
+ }
+}

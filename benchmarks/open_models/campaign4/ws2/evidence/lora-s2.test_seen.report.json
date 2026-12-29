@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "tool_version": "0.34.0",
+  "generated_at": "2026-12-20T06:51:37.899734662Z",
+  "subject": {
+    "kind": "model",
+    "name": "lora-s2",
+    "digest": "sha256:b5c0d17105cc6b2e5ecb60dec986b79868b0b15822f2f65e5da48b15fb3578fb"
+  },
+  "verdict": "fail",
+  "checks": [
+    {
+      "id": "model.json_match",
+      "title": "lora-s2 json_match on ws2-test_seen",
+      "kind": "statistical",
+      "verdict": "fail",
+      "measurements": {
+        "errors": 0.0,
+        "n": 60.0,
+        "score": 0.0,
+        "successes": 0.0,
+        "threshold_min_samples": 30.0,
+        "threshold_min_score": 0.9
+      },
+      "attributes": {
+        "dataset_path": "benchmarks/open_models/campaign4/ws2/evidence/lora-s2.test_seen.dataset.jsonl",
+        "higher_is_better": "true",
+        "split": "heldout",
+        "task": "ws2-test_seen"
+      },
+      "estimate": {
+        "metric": "json_match",
+        "value": 0.0,
+        "lower": 0.0,
+        "upper": 0.06017185223327406,
+        "confidence": 0.95,
+        "n": 60,
+        "trials": 1,
+        "method": "wilson",
+        "dataset_digest": "sha256:6af99fc20af59a0879262b7d8d5e9e58fa5eb608fb36e21e72621a243bd21e30"
+      },
+      "evidence": [
+        "benchmarks/open_models/campaign4/ws2/evidence/lora-s2.test_seen.dataset.jsonl",
+        "benchmarks/open_models/campaign4/ws2/evidence/lora-s2.test_seen.pred.jsonl"
+      ],
+      "reasons": [
+        "json_match 0.000 [0.000, 0.060] at 95% vs ≥ 0.9 with n=60 (min 30)"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "kind": "dataset",
+      "path": "benchmarks/open_models/campaign4/ws2/evidence/lora-s2.test_seen.dataset.jsonl",
+      "digest": "sha256:6af99fc20af59a0879262b7d8d5e9e58fa5eb608fb36e21e72621a243bd21e30"
+    },
+    {
+      "kind": "predictions",
+      "path": "benchmarks/open_models/campaign4/ws2/evidence/lora-s2.test_seen.pred.jsonl",
+      "digest": "sha256:197855a80a46200d4729ecd9e22643c9a4beb0dbb50c911d2e9ecd852e737eff"
+    }
+  ],
+  "limitations": [
+    "json_match is measured on 60 item(s) of this dataset; it does not show behaviour on inputs outside it"
+  ]
+}

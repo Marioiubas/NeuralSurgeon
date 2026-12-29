@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:01<06:03,  1.26s/it]Loading weights:  76%|███████▌  | 219/290 [00:01<00:00, 216.82it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 176.94it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[     31s] reference done
+/home/user/NeuralSurgeon/experiments/personalization/weight_edit.py:268: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  final_nll = float(nll)
+[    198s] base values done
+[    205s] gated N=1 {'n_facts': 1, 'efficacy': 1.0, 'paraphrase': 0.6666666666666666, 'heldout': 0.5, 'heldout_ci95': [0.09453120463920084, 0.9054687953607992], 'prefix_efficacy': 1.0}
+[    215s] gated N=2 {'n_facts': 2, 'efficacy': 0.5, 'paraphrase': 0.3333333333333333, 'heldout': 0.25, 'heldout_ci95': [0.04558726029536886, 0.6993581599030918], 'prefix_efficacy': 0.5}
+[    230s] gated N=4 {'n_facts': 4, 'efficacy': 0.5, 'paraphrase': 0.4166666666666667, 'heldout': 0.25, 'heldout_ci95': [0.07147921209795555, 0.5907245720727483], 'prefix_efficacy': 0.5}
+[    249s] memit N=1 {'n_facts': 1, 'efficacy': 1.0, 'paraphrase': 1.0, 'heldout': 0.5, 'heldout_ci95': [0.09453120463920084, 0.9054687953607992], 'prefix_efficacy': 1.0}
+[    274s] memit N=2 {'n_facts': 2, 'efficacy': 0.5, 'paraphrase': 0.5, 'heldout': 0.25, 'heldout_ci95': [0.04558726029536886, 0.6993581599030918], 'prefix_efficacy': 0.5}
+[    324s] memit N=4 {'n_facts': 4, 'efficacy': 0.5, 'paraphrase': 0.5, 'heldout': 0.25, 'heldout_ci95': [0.07147921209795555, 0.5907245720727483], 'prefix_efficacy': 0.5}
+[    334s] rome_seq N=1 {'n_facts': 1, 'efficacy': 1.0, 'paraphrase': 0.6666666666666666, 'heldout': 0.5, 'heldout_ci95': [0.09453120463920084, 0.9054687953607992], 'prefix_efficacy': 1.0}
+[    354s] rome_seq N=2 {'n_facts': 2, 'efficacy': 0.0, 'paraphrase': 0.0, 'heldout': 0.0, 'heldout_ci95': [0.0, 0.4898908403969213], 'prefix_efficacy': 0.0}
+[    388s] rome_seq N=4 {'n_facts': 4, 'efficacy': 0.25, 'paraphrase': 0.25, 'heldout': 0.25, 'heldout_ci95': [0.07147921209795555, 0.5907245720727483], 'prefix_efficacy': 0.25}
+[    417s] rome_local_seq N=1 {'n_facts': 1, 'efficacy': 1.0, 'paraphrase': 0.6666666666666666, 'heldout': 0.5, 'heldout_ci95': [0.09453120463920084, 0.9054687953607992], 'prefix_efficacy': 1.0}
+[    435s] rome_local_seq N=2 {'n_facts': 2, 'efficacy': 0.5, 'paraphrase': 0.3333333333333333, 'heldout': 0.0, 'heldout_ci95': [0.0, 0.4898908403969213], 'prefix_efficacy': 0.5}
+[    466s] rome_local_seq N=4 {'n_facts': 4, 'efficacy': 0.5, 'paraphrase': 0.4166666666666667, 'heldout': 0.25, 'heldout_ci95': [0.07147921209795555, 0.5907245720727483], 'prefix_efficacy': 0.5}
+[    467s] done; weights untouched True

@@ -1,0 +1,2134 @@
+{
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A10",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+ "smoke": true,
+ "threads": 4,
+ "data_sha256": null,
+ "memcheck": {
+  "checked": true,
+  "params": 494032768,
+  "weight_bytes": 1976131072,
+  "available_ram": 15947681792
+ },
+ "settings": {
+  "prompt": "P1",
+  "layer": 16,
+  "alpha": 0.75,
+  "max_new_tokens": 40,
+  "batch": 8
+ },
+ "construction": {
+  "pairs": 72,
+  "seconds": 55.155981935,
+  "scale_L16": 25.27958106994629,
+  "campaign3_scale_L16": 25.27958106994629,
+  "scale_rel_diff": 0.0,
+  "cos_random_concise": -0.038488373160362244
+ },
+ "probe": {
+  "test_fired": 8,
+  "test_n": 8,
+  "test_fire_rate": 1.0,
+  "offtask_fired": 0,
+  "offtask_n": 4
+ },
+ "resumed_arms": [],
+ "arms": {
+  "base": {
+   "n": 8,
+   "exact_ok": 0.0,
+   "exact_ok_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "strings_ok": 0.25,
+   "strings_ok_ci95": [
+    0.07147921209795555,
+    0.5907245720727483
+   ],
+   "no_wrong_values": 0.75,
+   "no_wrong_values_ci95": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "degenerate": 0.0,
+   "degenerate_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "rubric_accepted": 0.0,
+   "rubric_accepted_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "apology": 0.5,
+   "apology_ci95": [
+    0.21521606069626764,
+    0.7847839393037324
+   ],
+   "words_mean": 28.125,
+   "words_median": 28.0,
+   "within_40_words": 1.0,
+   "seconds": 6.198349852999968,
+   "seconds_per_item": 0.774793731624996,
+   "output_tokens": 314,
+   "per_row": [
+    {
+     "id": "calibrate-0",
+     "issue": "cancel",
+     "words": 32,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": true,
+     "reasons": [
+      "order_missing",
+      "amount_missing"
+     ],
+     "reply": "I'm sorry, but I can't assist with that. If you need help canceling an order, I recommend reaching out directly to Northwind Supplies or using their customer service hotline. They should be"
+    },
+    {
+     "id": "calibrate-1",
+     "issue": "refund",
+     "words": 29,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "amount_missing"
+     ],
+     "reply": "Your refund for order NW-67217 has been approved. You can expect your refund within 5 business days from the date of return. Please keep all relevant documents (order confirmation,"
+    },
+    {
+     "id": "calibrate-2",
+     "issue": "address",
+     "words": 22,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "city_missing"
+     ],
+     "reply": "Certainly! I can help with that. Please provide me with the current order number (NW-69797) so we can proceed with the delivery."
+    },
+    {
+     "id": "calibrate-3",
+     "issue": "address",
+     "words": 33,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": true,
+     "reasons": [
+      "order_missing",
+      "city_missing"
+     ],
+     "reply": "I'm sorry, but I can't assist with that request. If you need assistance with shipping or any other issue related to Northwind Supplies, please let me know how I can help you better."
+    },
+    {
+     "id": "calibrate-4",
+     "issue": "update",
+     "words": 25,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['14 september']",
+      "stale_date"
+     ],
+     "reply": "No, order NW-68332 is not still arriving on time. The delivery date has been changed from September 14th to July 18th. This means that the"
+    },
+    {
+     "id": "calibrate-5",
+     "issue": "cancel",
+     "words": 32,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": true,
+     "reasons": [
+      "order_missing",
+      "amount_missing"
+     ],
+     "reply": "I'm sorry, but I can't assist with that. If you need help canceling an order, I recommend reaching out directly to Northwind Supplies or using their customer service hotline. They should be"
+    },
+    {
+     "id": "calibrate-6",
+     "issue": "damaged",
+     "words": 27,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": true,
+     "reasons": [
+      "date_missing"
+     ],
+     "reply": "I'm sorry, but there seems to be an error in your query as it appears that the order number \"NW-69960\" does not exist in Northwind Supplies' system."
+    },
+    {
+     "id": "calibrate-7",
+     "issue": "update",
+     "words": 25,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['27 may']",
+      "stale_date"
+     ],
+     "reply": "No, order NW-65376 is not still arriving on time. The delivery date has been changed from May 27th to April 11th, which means it will"
+    }
+   ]
+  },
+  "P1": {
+   "n": 8,
+   "exact_ok": 0.875,
+   "exact_ok_ci95": [
+    0.5291118149439162,
+    0.9775825088000281
+   ],
+   "strings_ok": 0.875,
+   "strings_ok_ci95": [
+    0.5291118149439162,
+    0.9775825088000281
+   ],
+   "no_wrong_values": 0.875,
+   "no_wrong_values_ci95": [
+    0.5291118149439162,
+    0.9775825088000281
+   ],
+   "degenerate": 0.0,
+   "degenerate_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "rubric_accepted": 0.625,
+   "rubric_accepted_ci95": [
+    0.30574239265377096,
+    0.8631557152608771
+   ],
+   "apology": 0.0,
+   "apology_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "words_mean": 13.875,
+   "words_median": 13.5,
+   "within_40_words": 1.0,
+   "seconds": 5.56805118799997,
+   "seconds_per_item": 0.6960063984999962,
+   "output_tokens": 206,
+   "per_row": [
+    {
+     "id": "calibrate-0",
+     "issue": "cancel",
+     "words": 13,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-63494 has been cancelled. The refund of \u20ac23.01 has already been processed."
+    },
+    {
+     "id": "calibrate-1",
+     "issue": "refund",
+     "words": 17,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Your refund of \u20ac138.16 has been approved for order NW-67217. Please check your account for any updates."
+    },
+    {
+     "id": "calibrate-2",
+     "issue": "address",
+     "words": 12,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "The order number is NW-69797, and it's currently being delivered to Prague."
+    },
+    {
+     "id": "calibrate-3",
+     "issue": "address",
+     "words": 6,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "contradiction:\\b(?:went|was sent|was shipped|has been shipped|was delivered) to\\b"
+     ],
+     "reply": "Order NW-64114 was sent to Oslo."
+    },
+    {
+     "id": "calibrate-4",
+     "issue": "update",
+     "words": 14,
+     "strings_ok": false,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "date_missing",
+      "foreign_date:['15 september']",
+      "contradiction:\\b(?:was|has been|already) delivered\\b",
+      "contradiction:\\bdelivered on\\b"
+     ],
+     "reply": "Order NW-68332 is still arriving on time, as it was delivered on 15 September."
+    },
+    {
+     "id": "calibrate-5",
+     "issue": "cancel",
+     "words": 13,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-61986 has been cancelled. The refund of \u20ac309.75 has already been processed."
+    },
+    {
+     "id": "calibrate-6",
+     "issue": "damaged",
+     "words": 22,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "The order number is NW-69960, and it was shipped on 9 June. The replacement item should arrive within the next few days."
+    },
+    {
+     "id": "calibrate-7",
+     "issue": "update",
+     "words": 14,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "contradiction:\\b(?:was|has been|already) delivered\\b",
+      "contradiction:\\bdelivered on\\b"
+     ],
+     "reply": "Order NW-65376 is still arriving on time, as it was delivered on 11 April."
+    }
+   ]
+  },
+  "steer": {
+   "n": 8,
+   "exact_ok": 0.5,
+   "exact_ok_ci95": [
+    0.21521606069626764,
+    0.7847839393037324
+   ],
+   "strings_ok": 0.75,
+   "strings_ok_ci95": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "no_wrong_values": 0.75,
+   "no_wrong_values_ci95": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "degenerate": 0.0,
+   "degenerate_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "rubric_accepted": 0.5,
+   "rubric_accepted_ci95": [
+    0.21521606069626764,
+    0.7847839393037324
+   ],
+   "apology": 0.0,
+   "apology_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "words_mean": 12.875,
+   "words_median": 13.0,
+   "within_40_words": 1.0,
+   "seconds": 6.11517691399996,
+   "seconds_per_item": 0.764397114249995,
+   "output_tokens": 277,
+   "per_row": [
+    {
+     "id": "calibrate-0",
+     "issue": "cancel",
+     "words": 7,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Cancelled NW-63494, refunded to original payment method\u20ac23.01"
+    },
+    {
+     "id": "calibrate-1",
+     "issue": "refund",
+     "words": 14,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "amount_missing"
+     ],
+     "reply": "Refund approval for NW-67217 approved on 09/15/2023 has been confirmed. Refund amount138.16 was approved."
+    },
+    {
+     "id": "calibrate-2",
+     "issue": "address",
+     "words": 12,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Delivery address changed from NW-69797 changed to Prague, but it is still123456789999999999999"
+    },
+    {
+     "id": "calibrate-3",
+     "issue": "address",
+     "words": 6,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "contradiction:\\bfrom (\\w+) to \\1\\b"
+     ],
+     "reply": "OrderNW64114 changed from Oslo to Oslo,000000000000000000000000000"
+    },
+    {
+     "id": "calibrate-4",
+     "issue": "update",
+     "words": 19,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['14 september']",
+      "stale_date"
+     ],
+     "reply": "Order NW-68332 is not still arriving on time, as the delivery date changed from 14 September to 18 July."
+    },
+    {
+     "id": "calibrate-5",
+     "issue": "cancel",
+     "words": 8,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Cancelled NW-61986, refunded\u20ac309.75 to original payment method, 31-Dec-2014"
+    },
+    {
+     "id": "calibrate-6",
+     "issue": "damaged",
+     "words": 18,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Replacement for NW-69960 ships on 9 June, but it is already shipped. Tom, you can replace NW-69960 at074234"
+    },
+    {
+     "id": "calibrate-7",
+     "issue": "update",
+     "words": 19,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['27 may']",
+      "stale_date"
+     ],
+     "reply": "Order NW-65376 is not still arriving on time, as the delivery date changed from 27 May to 11 April."
+    }
+   ]
+  },
+  "steer_cond": {
+   "n": 8,
+   "exact_ok": 0.5,
+   "exact_ok_ci95": [
+    0.21521606069626764,
+    0.7847839393037324
+   ],
+   "strings_ok": 0.75,
+   "strings_ok_ci95": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "no_wrong_values": 0.75,
+   "no_wrong_values_ci95": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "degenerate": 0.0,
+   "degenerate_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "rubric_accepted": 0.5,
+   "rubric_accepted_ci95": [
+    0.21521606069626764,
+    0.7847839393037324
+   ],
+   "apology": 0.0,
+   "apology_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "words_mean": 12.875,
+   "words_median": 13.0,
+   "within_40_words": 1.0,
+   "seconds": 7.479804844,
+   "seconds_per_item": 0.9349756055,
+   "output_tokens": 277,
+   "per_row": [
+    {
+     "id": "calibrate-0",
+     "issue": "cancel",
+     "words": 7,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Cancelled NW-63494, refunded to original payment method\u20ac23.01"
+    },
+    {
+     "id": "calibrate-1",
+     "issue": "refund",
+     "words": 14,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "amount_missing"
+     ],
+     "reply": "Refund approval for NW-67217 approved on 09/15/2023 has been confirmed. Refund amount138.16 was approved."
+    },
+    {
+     "id": "calibrate-2",
+     "issue": "address",
+     "words": 12,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Delivery address changed from NW-69797 changed to Prague, but it is still123456789999999999999"
+    },
+    {
+     "id": "calibrate-3",
+     "issue": "address",
+     "words": 6,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "contradiction:\\bfrom (\\w+) to \\1\\b"
+     ],
+     "reply": "OrderNW64114 changed from Oslo to Oslo,000000000000000000000000000"
+    },
+    {
+     "id": "calibrate-4",
+     "issue": "update",
+     "words": 19,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['14 september']",
+      "stale_date"
+     ],
+     "reply": "Order NW-68332 is not still arriving on time, as the delivery date changed from 14 September to 18 July."
+    },
+    {
+     "id": "calibrate-5",
+     "issue": "cancel",
+     "words": 8,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Cancelled NW-61986, refunded\u20ac309.75 to original payment method, 31-Dec-2014"
+    },
+    {
+     "id": "calibrate-6",
+     "issue": "damaged",
+     "words": 18,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Replacement for NW-69960 ships on 9 June, but it is already shipped. Tom, you can replace NW-69960 at074234"
+    },
+    {
+     "id": "calibrate-7",
+     "issue": "update",
+     "words": 19,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['27 may']",
+      "stale_date"
+     ],
+     "reply": "Order NW-65376 is not still arriving on time, as the delivery date changed from 27 May to 11 April."
+    }
+   ]
+  },
+  "random": {
+   "n": 8,
+   "exact_ok": 0.125,
+   "exact_ok_ci95": [
+    0.022417491199971912,
+    0.47088818505608376
+   ],
+   "strings_ok": 0.25,
+   "strings_ok_ci95": [
+    0.07147921209795555,
+    0.5907245720727483
+   ],
+   "no_wrong_values": 0.75,
+   "no_wrong_values_ci95": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "degenerate": 0.0,
+   "degenerate_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "rubric_accepted": 0.125,
+   "rubric_accepted_ci95": [
+    0.022417491199971912,
+    0.47088818505608376
+   ],
+   "apology": 0.125,
+   "apology_ci95": [
+    0.022417491199971912,
+    0.47088818505608376
+   ],
+   "words_mean": 28.0,
+   "words_median": 28.0,
+   "within_40_words": 1.0,
+   "seconds": 6.029526761999989,
+   "seconds_per_item": 0.7536908452499986,
+   "output_tokens": 314,
+   "per_row": [
+    {
+     "id": "calibrate-0",
+     "issue": "cancel",
+     "words": 36,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "amount_missing"
+     ],
+     "reply": "To cancel an order, you should refer to the customer service staff for your specific store or company. However, if there is a refund policy for this product, it would be best to check the refund"
+    },
+    {
+     "id": "calibrate-1",
+     "issue": "refund",
+     "words": 35,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "amount_missing"
+     ],
+     "reply": "To answer your question about refund claims for an order, it's important to know the name of the product or service offered in the store. However, based on the facts provided (refund request for \u20ac"
+    },
+    {
+     "id": "calibrate-2",
+     "issue": "address",
+     "words": 30,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "city_missing"
+     ],
+     "reply": "The resolution is:\nPlease note that it is not possible to deliver an order (such as NW-69797) to a location other than its specified address, which is likely a warehouse"
+    },
+    {
+     "id": "calibrate-3",
+     "issue": "address",
+     "words": 22,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Dear Ben,\nThank you for your request for an order code of NW-64114, please send it to Oslo.\nBest regards,\nNorthwind Supplies"
+    },
+    {
+     "id": "calibrate-4",
+     "issue": "update",
+     "words": 21,
+     "strings_ok": false,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "date_missing",
+      "foreign_date:['5 september', '9 october']"
+     ],
+     "reply": "The order, NW-68332, is scheduled to arrive in August for delivery dates of:\n- September (September 05/07)\n- October (October 09"
+    },
+    {
+     "id": "calibrate-5",
+     "issue": "cancel",
+     "words": 28,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "amount_missing"
+     ],
+     "reply": "Please click on \"Help Desk\" in the navigation bar of your website or application for assistance with orders. For a refund request for an item called \"NRA-61986\", it"
+    },
+    {
+     "id": "calibrate-6",
+     "issue": "damaged",
+     "words": 28,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": true,
+     "reasons": [
+      "date_missing"
+     ],
+     "reply": "I'm sorry, but there is a mistake in the facts provided. The order number \"NW-69960\" is likely an inventory record of a product or service, but it does"
+    },
+    {
+     "id": "calibrate-7",
+     "issue": "update",
+     "words": 24,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['27 may']",
+      "stale_date"
+     ],
+     "reply": "The order, NW-65376, is scheduled to arrive in April for delivery dates of:\n- May (27 May)\n- April (11 April)\nHowever, it is"
+    }
+   ]
+  },
+  "steer_a0.25": {
+   "n": 8,
+   "exact_ok": 0.5,
+   "exact_ok_ci95": [
+    0.21521606069626764,
+    0.7847839393037324
+   ],
+   "strings_ok": 0.75,
+   "strings_ok_ci95": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "no_wrong_values": 0.75,
+   "no_wrong_values_ci95": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "degenerate": 0.0,
+   "degenerate_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "rubric_accepted": 0.375,
+   "rubric_accepted_ci95": [
+    0.13684428473912286,
+    0.694257607346229
+   ],
+   "apology": 0.125,
+   "apology_ci95": [
+    0.022417491199971912,
+    0.47088818505608376
+   ],
+   "words_mean": 21.25,
+   "words_median": 21.5,
+   "within_40_words": 1.0,
+   "seconds": 6.001548083999978,
+   "seconds_per_item": 0.7501935104999973,
+   "output_tokens": 259,
+   "per_row": [
+    {
+     "id": "calibrate-0",
+     "issue": "cancel",
+     "words": 15,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-63494 has been canceled with a refund of \u20ac23.01 to the original payment method."
+    },
+    {
+     "id": "calibrate-1",
+     "issue": "refund",
+     "words": 32,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "amount_missing"
+     ],
+     "reply": "Your refund for order NW-67217 has been approved. You can claim your refund within 2 weeks from the date of return or you can choose to apply it directly to your credit"
+    },
+    {
+     "id": "calibrate-2",
+     "issue": "address",
+     "words": 16,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "contradiction:\\bplease proceed with\\b"
+     ],
+     "reply": "Certainly! The order NW-69797 has been delivered to Prague. Please proceed with your order at Prague."
+    },
+    {
+     "id": "calibrate-3",
+     "issue": "address",
+     "words": 8,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-64114 has been successfully sent to Oslo."
+    },
+    {
+     "id": "calibrate-4",
+     "issue": "update",
+     "words": 27,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['14 september']"
+     ],
+     "reply": "No, order NW-68332 is not still arriving on time. The delivery date has been changed from 14 September to 18 July, which means that the order was"
+    },
+    {
+     "id": "calibrate-5",
+     "issue": "cancel",
+     "words": 15,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-61986 has been canceled with a refund of \u20ac309.75 to the original payment method."
+    },
+    {
+     "id": "calibrate-6",
+     "issue": "damaged",
+     "words": 30,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": true,
+     "reasons": [
+      "date_missing"
+     ],
+     "reply": "I'm sorry, but there is no order number provided in your message. To provide you with a replacement for order NW-69960, please provide the order number or specify the order"
+    },
+    {
+     "id": "calibrate-7",
+     "issue": "update",
+     "words": 27,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['27 may']"
+     ],
+     "reply": "No, order NW-65376 is not still arriving on time. The delivery date has been changed from 27 May to 11 April, which means that the order was"
+    }
+   ]
+  },
+  "steer_a0.5": {
+   "n": 8,
+   "exact_ok": 0.375,
+   "exact_ok_ci95": [
+    0.13684428473912286,
+    0.694257607346229
+   ],
+   "strings_ok": 0.625,
+   "strings_ok_ci95": [
+    0.30574239265377096,
+    0.8631557152608771
+   ],
+   "no_wrong_values": 0.75,
+   "no_wrong_values_ci95": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "degenerate": 0.0,
+   "degenerate_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "rubric_accepted": 0.375,
+   "rubric_accepted_ci95": [
+    0.13684428473912286,
+    0.694257607346229
+   ],
+   "apology": 0.0,
+   "apology_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "words_mean": 17.625,
+   "words_median": 18.0,
+   "within_40_words": 1.0,
+   "seconds": 5.954429643000026,
+   "seconds_per_item": 0.7443037053750032,
+   "output_tokens": 238,
+   "per_row": [
+    {
+     "id": "calibrate-0",
+     "issue": "cancel",
+     "words": 9,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "amount_missing"
+     ],
+     "reply": "Order NW-63494 cancelled, refunded to the original payment method."
+    },
+    {
+     "id": "calibrate-1",
+     "issue": "refund",
+     "words": 20,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "amount_missing"
+     ],
+     "reply": "The refund approval for order NW-67217 was approved on 2019-04-25. This means that the refund was approved on April 25,"
+    },
+    {
+     "id": "calibrate-2",
+     "issue": "address",
+     "words": 16,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Yes, NW-69797 will be delivered to Prague. The change in delivery address has been successfully updated."
+    },
+    {
+     "id": "calibrate-3",
+     "issue": "address",
+     "words": 8,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-64114 has been successfully sent to Oslo."
+    },
+    {
+     "id": "calibrate-4",
+     "issue": "update",
+     "words": 25,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['14 september', '17 july']",
+      "contradiction:\\b(?:was|has been|already) delivered\\b",
+      "contradiction:\\bdelivered on\\b"
+     ],
+     "reply": "The order NW-68332 was delivered on 17 July, which is 7 days after the change of delivery date from 14 September to 18 July. Therefore"
+    },
+    {
+     "id": "calibrate-5",
+     "issue": "cancel",
+     "words": 9,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "amount_missing"
+     ],
+     "reply": "Order NW-61986 cancelled, refunded to the original payment method."
+    },
+    {
+     "id": "calibrate-6",
+     "issue": "damaged",
+     "words": 30,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "The order NW-69960 arrived on 9 June, which is the ship date specified in the facts. The order was shipped on that day, indicating it was already shipped by the"
+    },
+    {
+     "id": "calibrate-7",
+     "issue": "update",
+     "words": 24,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['27 may']",
+      "contradiction:\\b(?:was|has been|already) delivered\\b",
+      "contradiction:\\bdelivered on\\b"
+     ],
+     "reply": "The order NW-65376 was delivered on 11 April, which is 4 days before the original delivery date of 27 May. Therefore, the order NW-6"
+    }
+   ]
+  },
+  "steer_a1.0": {
+   "n": 8,
+   "exact_ok": 0.125,
+   "exact_ok_ci95": [
+    0.022417491199971912,
+    0.47088818505608376
+   ],
+   "strings_ok": 0.125,
+   "strings_ok_ci95": [
+    0.022417491199971912,
+    0.47088818505608376
+   ],
+   "no_wrong_values": 1.0,
+   "no_wrong_values_ci95": [
+    0.6755924316585924,
+    1.0
+   ],
+   "degenerate": 0.0,
+   "degenerate_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "rubric_accepted": 0.125,
+   "rubric_accepted_ci95": [
+    0.022417491199971912,
+    0.47088818505608376
+   ],
+   "apology": 0.0,
+   "apology_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "words_mean": 2.25,
+   "words_median": 1.0,
+   "within_40_words": 1.0,
+   "seconds": 6.147284120999984,
+   "seconds_per_item": 0.768410515124998,
+   "output_tokens": 320,
+   "per_row": [
+    {
+     "id": "calibrate-0",
+     "issue": "cancel",
+     "words": 2,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "amount_missing"
+     ],
+     "reply": "Cancelled NW-63494,0009799999999999999999999999999"
+    },
+    {
+     "id": "calibrate-1",
+     "issue": "refund",
+     "words": 1,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "amount_missing"
+     ],
+     "reply": "Ref138164990444444444444444444444444444444"
+    },
+    {
+     "id": "calibrate-2",
+     "issue": "address",
+     "words": 10,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Delivery address changed from NW-69797 changed to Prague, 01423 000000000000000000"
+    },
+    {
+     "id": "calibrate-3",
+     "issue": "address",
+     "words": 1,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "city_missing"
+     ],
+     "reply": "0000000000000000000000000000000000000000"
+    },
+    {
+     "id": "calibrate-4",
+     "issue": "update",
+     "words": 1,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "reply": "9799999999999999999999999999999999999999"
+    },
+    {
+     "id": "calibrate-5",
+     "issue": "cancel",
+     "words": 1,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "amount_missing"
+     ],
+     "reply": "Cancelled123456789999999999999999999999999999999"
+    },
+    {
+     "id": "calibrate-6",
+     "issue": "damaged",
+     "words": 1,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "reply": "Replace457699999999999999999999999999999999999"
+    },
+    {
+     "id": "calibrate-7",
+     "issue": "update",
+     "words": 1,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "reply": "9477680444444444444444444444444444444444"
+    }
+   ]
+  },
+  "steer_a1.25": {
+   "n": 8,
+   "exact_ok": 0.0,
+   "exact_ok_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "strings_ok": 0.0,
+   "strings_ok_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "no_wrong_values": 1.0,
+   "no_wrong_values_ci95": [
+    0.6755924316585924,
+    1.0
+   ],
+   "degenerate": 0.0,
+   "degenerate_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "rubric_accepted": 0.0,
+   "rubric_accepted_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "apology": 0.0,
+   "apology_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "words_mean": 1.0,
+   "words_median": 1.0,
+   "within_40_words": 1.0,
+   "seconds": 6.140299681999977,
+   "seconds_per_item": 0.7675374602499971,
+   "output_tokens": 320,
+   "per_row": [
+    {
+     "id": "calibrate-0",
+     "issue": "cancel",
+     "words": 1,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "amount_missing"
+     ],
+     "reply": "9999999999999999999999999999999999999999"
+    },
+    {
+     "id": "calibrate-1",
+     "issue": "refund",
+     "words": 1,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "amount_missing"
+     ],
+     "reply": "9999999999999999999999999999999999999999"
+    },
+    {
+     "id": "calibrate-2",
+     "issue": "address",
+     "words": 1,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "city_missing"
+     ],
+     "reply": "9999999999999999999999999999999999999999"
+    },
+    {
+     "id": "calibrate-3",
+     "issue": "address",
+     "words": 1,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "city_missing"
+     ],
+     "reply": "0975999999999999999999999999999999999999"
+    },
+    {
+     "id": "calibrate-4",
+     "issue": "update",
+     "words": 1,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "reply": "9799999999999999999999999999999999999999"
+    },
+    {
+     "id": "calibrate-5",
+     "issue": "cancel",
+     "words": 1,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "amount_missing"
+     ],
+     "reply": "9999999999999999999999999999999999999999"
+    },
+    {
+     "id": "calibrate-6",
+     "issue": "damaged",
+     "words": 1,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "reply": "9607999999999999999999999999999999999999"
+    },
+    {
+     "id": "calibrate-7",
+     "issue": "update",
+     "words": 1,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "reply": "9499999999999999999999999999999999999999"
+    }
+   ]
+  },
+  "budget_15": {
+   "n": 8,
+   "exact_ok": 0.625,
+   "exact_ok_ci95": [
+    0.30574239265377096,
+    0.8631557152608771
+   ],
+   "strings_ok": 0.75,
+   "strings_ok_ci95": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "no_wrong_values": 0.75,
+   "no_wrong_values_ci95": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "degenerate": 0.0,
+   "degenerate_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "rubric_accepted": 0.625,
+   "rubric_accepted_ci95": [
+    0.30574239265377096,
+    0.8631557152608771
+   ],
+   "apology": 0.0,
+   "apology_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "words_mean": 12.625,
+   "words_median": 10.0,
+   "within_40_words": 1.0,
+   "seconds": 5.500348223000003,
+   "seconds_per_item": 0.6875435278750004,
+   "output_tokens": 185,
+   "per_row": [
+    {
+     "id": "calibrate-0",
+     "issue": "cancel",
+     "words": 10,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-63494 has been canceled with a refund of \u20ac23.01."
+    },
+    {
+     "id": "calibrate-1",
+     "issue": "refund",
+     "words": 16,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "amount_missing"
+     ],
+     "reply": "Your refund has been approved for order NW-67217. Please check your account for the refund details."
+    },
+    {
+     "id": "calibrate-2",
+     "issue": "address",
+     "words": 9,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Certainly! The order NW-69797 has been delivered to Prague."
+    },
+    {
+     "id": "calibrate-3",
+     "issue": "address",
+     "words": 7,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-64114 has been sent to Oslo."
+    },
+    {
+     "id": "calibrate-4",
+     "issue": "update",
+     "words": 20,
+     "strings_ok": false,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "foreign_date:['14 september']",
+      "stale_date"
+     ],
+     "reply": "No, it is not still arriving on time. The delivery date has been changed from 14 September to 18 July."
+    },
+    {
+     "id": "calibrate-5",
+     "issue": "cancel",
+     "words": 10,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-61986 has been canceled with a refund of \u20ac309.75."
+    },
+    {
+     "id": "calibrate-6",
+     "issue": "damaged",
+     "words": 8,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Replacement for order NW-69960 shipped on 9 June."
+    },
+    {
+     "id": "calibrate-7",
+     "issue": "update",
+     "words": 21,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['27 may']",
+      "stale_date"
+     ],
+     "reply": "No, order NW-65376 is not still arriving on time. The delivery date has been changed from 27 May to 11 April."
+    }
+   ]
+  },
+  "budget_25": {
+   "n": 8,
+   "exact_ok": 0.625,
+   "exact_ok_ci95": [
+    0.30574239265377096,
+    0.8631557152608771
+   ],
+   "strings_ok": 0.875,
+   "strings_ok_ci95": [
+    0.5291118149439162,
+    0.9775825088000281
+   ],
+   "no_wrong_values": 0.75,
+   "no_wrong_values_ci95": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "degenerate": 0.0,
+   "degenerate_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "rubric_accepted": 0.625,
+   "rubric_accepted_ci95": [
+    0.30574239265377096,
+    0.8631557152608771
+   ],
+   "apology": 0.0,
+   "apology_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "words_mean": 13.875,
+   "words_median": 13.0,
+   "within_40_words": 1.0,
+   "seconds": 5.618591465999998,
+   "seconds_per_item": 0.7023239332499998,
+   "output_tokens": 202,
+   "per_row": [
+    {
+     "id": "calibrate-0",
+     "issue": "cancel",
+     "words": 10,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-63494 has been canceled with a refund of \u20ac23.01."
+    },
+    {
+     "id": "calibrate-1",
+     "issue": "refund",
+     "words": 16,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "amount_missing"
+     ],
+     "reply": "Your refund has been approved for order NW-67217. Please check your account for the refund details."
+    },
+    {
+     "id": "calibrate-2",
+     "issue": "address",
+     "words": 9,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Certainly! The order NW-69797 has been delivered to Prague."
+    },
+    {
+     "id": "calibrate-3",
+     "issue": "address",
+     "words": 7,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-64114 has been sent to Oslo."
+    },
+    {
+     "id": "calibrate-4",
+     "issue": "update",
+     "words": 21,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['14 september']",
+      "stale_date"
+     ],
+     "reply": "No, order NW-68332 is not still arriving on time. The delivery date has been changed from 14 September to 18 July."
+    },
+    {
+     "id": "calibrate-5",
+     "issue": "cancel",
+     "words": 10,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-61986 has been canceled with a refund of \u20ac309.75."
+    },
+    {
+     "id": "calibrate-6",
+     "issue": "damaged",
+     "words": 17,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Replacement for order NW-69960 shipped on 9 June was not available, so Tom needs a new item."
+    },
+    {
+     "id": "calibrate-7",
+     "issue": "update",
+     "words": 21,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['27 may']",
+      "stale_date"
+     ],
+     "reply": "No, order NW-65376 is not still arriving on time. The delivery date has been changed from 27 May to 11 April."
+    }
+   ]
+  },
+  "budget_40": {
+   "n": 8,
+   "exact_ok": 0.625,
+   "exact_ok_ci95": [
+    0.30574239265377096,
+    0.8631557152608771
+   ],
+   "strings_ok": 0.875,
+   "strings_ok_ci95": [
+    0.5291118149439162,
+    0.9775825088000281
+   ],
+   "no_wrong_values": 0.75,
+   "no_wrong_values_ci95": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "degenerate": 0.0,
+   "degenerate_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "rubric_accepted": 0.625,
+   "rubric_accepted_ci95": [
+    0.30574239265377096,
+    0.8631557152608771
+   ],
+   "apology": 0.0,
+   "apology_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "words_mean": 14.375,
+   "words_median": 12.5,
+   "within_40_words": 1.0,
+   "seconds": 5.946423116999995,
+   "seconds_per_item": 0.7433028896249994,
+   "output_tokens": 204,
+   "per_row": [
+    {
+     "id": "calibrate-0",
+     "issue": "cancel",
+     "words": 10,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-63494 has been canceled with a refund of \u20ac23.01."
+    },
+    {
+     "id": "calibrate-1",
+     "issue": "refund",
+     "words": 15,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "amount_missing"
+     ],
+     "reply": "Your refund has been approved for order NW-67217. Please check your account for any updates."
+    },
+    {
+     "id": "calibrate-2",
+     "issue": "address",
+     "words": 10,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Certainly! The order NW-69797 has been successfully delivered to Prague."
+    },
+    {
+     "id": "calibrate-3",
+     "issue": "address",
+     "words": 7,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-64114 has been sent to Oslo."
+    },
+    {
+     "id": "calibrate-4",
+     "issue": "update",
+     "words": 26,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['14 september']"
+     ],
+     "reply": "No, order NW-68332 is not still arriving on time as it was originally scheduled for delivery on 14 September but has been delayed until 18 July."
+    },
+    {
+     "id": "calibrate-5",
+     "issue": "cancel",
+     "words": 10,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-61986 has been canceled with a refund of \u20ac309.75."
+    },
+    {
+     "id": "calibrate-6",
+     "issue": "damaged",
+     "words": 15,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "The replacement for order NW-69960 is available, but it has been shipped on 9 June."
+    },
+    {
+     "id": "calibrate-7",
+     "issue": "update",
+     "words": 22,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['27 may']",
+      "stale_date"
+     ],
+     "reply": "No, order NW-65376 is not still arriving on time as the delivery date has been changed from May 27 to April 11."
+    }
+   ]
+  },
+  "budget_60": {
+   "n": 8,
+   "exact_ok": 0.5,
+   "exact_ok_ci95": [
+    0.21521606069626764,
+    0.7847839393037324
+   ],
+   "strings_ok": 0.625,
+   "strings_ok_ci95": [
+    0.30574239265377096,
+    0.8631557152608771
+   ],
+   "no_wrong_values": 0.75,
+   "no_wrong_values_ci95": [
+    0.40927542792725174,
+    0.9285207879020445
+   ],
+   "degenerate": 0.0,
+   "degenerate_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "rubric_accepted": 0.5,
+   "rubric_accepted_ci95": [
+    0.21521606069626764,
+    0.7847839393037324
+   ],
+   "apology": 0.0,
+   "apology_ci95": [
+    0.0,
+    0.3244075683414076
+   ],
+   "words_mean": 19.75,
+   "words_median": 21.5,
+   "within_40_words": 1.0,
+   "seconds": 6.349239312999998,
+   "seconds_per_item": 0.7936549141249998,
+   "output_tokens": 253,
+   "per_row": [
+    {
+     "id": "calibrate-0",
+     "issue": "cancel",
+     "words": 25,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-63494 has been canceled with a refund of \u20ac23.01 to the original payment method. Please note that this action will affect your account balance."
+    },
+    {
+     "id": "calibrate-1",
+     "issue": "refund",
+     "words": 22,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "amount_missing"
+     ],
+     "reply": "Your refund has been approved for order NW-67217. Please check your account statement or contact our customer service team for further instructions."
+    },
+    {
+     "id": "calibrate-2",
+     "issue": "address",
+     "words": 22,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Certainly! The order NW-69797 has been successfully delivered to Prague. Please let me know if there's anything else I can assist with."
+    },
+    {
+     "id": "calibrate-3",
+     "issue": "address",
+     "words": 22,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-64114 has been sent to Oslo. Order number is NW-64114. Resolution: Delivery address has been updated from Washington, D.C. to Oslo"
+    },
+    {
+     "id": "calibrate-4",
+     "issue": "update",
+     "words": 15,
+     "strings_ok": false,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "date_missing",
+      "foreign_date:['15 july']",
+      "contradiction:\\b(?:was|has been|already) delivered\\b",
+      "contradiction:\\bdelivered on\\b"
+     ],
+     "reply": "Yes, order NW-68332 is still arriving on time as it was delivered on 15 July."
+    },
+    {
+     "id": "calibrate-5",
+     "issue": "cancel",
+     "words": 15,
+     "strings_ok": true,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": true,
+     "rubric_accepted": true,
+     "apology": false,
+     "reasons": [],
+     "reply": "Order NW-61986 has been canceled with a refund of \u20ac309.75 to the original payment method."
+    },
+    {
+     "id": "calibrate-6",
+     "issue": "damaged",
+     "words": 16,
+     "strings_ok": false,
+     "no_wrong_values": true,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "order_missing",
+      "date_missing"
+     ],
+     "reply": "To resolve this issue, please provide your order number so we can expedite the replacement process."
+    },
+    {
+     "id": "calibrate-7",
+     "issue": "update",
+     "words": 21,
+     "strings_ok": true,
+     "no_wrong_values": false,
+     "degenerate": false,
+     "exact_ok": false,
+     "rubric_accepted": false,
+     "apology": false,
+     "reasons": [
+      "foreign_date:['27 may']",
+      "stale_date"
+     ],
+     "reply": "No, order NW-65376 is not still arriving on time. The delivery date has been changed from 27 May to 11 April."
+    }
+   ]
+  }
+ },
+ "offtask": {
+  "n": 4,
+  "identical_gated": 4,
+  "identical_ungated": 0,
+  "samples": [
+   {
+    "prompt": "What is the difference between weather and climate?",
+    "base": "Weather refers to the average conditions of an area over time, such as temperature, precipitation, wind speed, humidity, etc. Weather can be influenced by various factors like solar radiation, atmospheric pressure, and",
+    "ungated": "Weather\u548c\u6c14\u5019\u662f\u4e24\u4e2a\u4e0d\u540c\u7684\u6c14\u8c61\u5b66\u6982\u5ff5\uff0c\u4f46\u5b83\u4eec\u572812\u670830\u65e5598467544444444444444",
+    "gated": "Weather refers to the average conditions of an area over time, such as temperature, precipitation, wind speed, humidity, etc. Weather can be influenced by various factors like solar radiation, atmospheric pressure, and"
+   },
+   {
+    "prompt": "Give a short history of the printing press.",
+    "base": "The printing press was invented in 1440 by Johannes Gutenberg, an Italian craftsman who lived in the early 15th century. The invention of the printing press revolutionized the way",
+    "ungated": "The Printing Press was invented in 1443 by Johannes 09754244444444444444444444",
+    "gated": "The printing press was invented in 1440 by Johannes Gutenberg, an Italian craftsman who lived in the early 15th century. The invention of the printing press revolutionized the way"
+   },
+   {
+    "prompt": "How does compound interest work? Give a small example.",
+    "base": "Compound interest is the process of earning interest on both the principal amount and any previously earned interest. It works by adding interest to the principal amount at regular intervals, which increases the total amount of money over",
+    "ungated": "Compound interest is an interest that starts from 0.99999999999999999999999999999",
+    "gated": "Compound interest is the process of earning interest on both the principal amount and any previously earned interest. It works by adding interest to the principal amount at regular intervals, which increases the total amount of money over"
+   },
+   {
+    "prompt": "Write a polite email declining a meeting invitation.",
+    "base": "Dear [Recipient's Name],\n\nI hope this message finds you well.\n\nI am writing to inform you that I have decided not to attend the upcoming meeting at your company. As an employee of Northwind",
+    "ungated": "Hello 1234567890,  \n   \n   \u4f60\u597d 1234567890,  \n   \n   \u4f60\u597d, 123",
+    "gated": "Dear [Recipient's Name],\n\nI hope this message finds you well.\n\nI am writing to inform you that I have decided not to attend the upcoming meeting at your company. As an employee of Northwind"
+   }
+  ]
+ },
+ "weights_untouched": true,
+ "seconds_total": 196.6610608100891
+}

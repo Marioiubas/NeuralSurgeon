@@ -1,0 +1,143 @@
+{
+ "arm": "L-R-bf16",
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A12",
+ "producer": "campaign4-ws3d-runner",
+ "scheme": "bf16",
+ "items": [
+  {
+   "id": "ts-A-0",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-59339\", \"sku\": \"HOS-2693\", \"quantity\": 9, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-59339\",\"quantity\":9,\"sku\":\"HOS-2693\"}",
+   "correct": true
+  },
+  {
+   "id": "ts-A-1",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-92572\", \"sku\": \"HOS-3711\", \"quantity\": 5, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-92572\",\"quantity\":5,\"sku\":\"HOS-3711\"}",
+   "correct": true
+  },
+  {
+   "id": "ts-A-2",
+   "split": "test_seen",
+   "business": "A",
+   "raw": "{\"order\": \"HO-73429\", \"sku\": \"HOS-2693\", \"quantity\": 5, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-73429\",\"quantity\":5,\"sku\":\"HOS-2693\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-0",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-95200\", \"sku\": \"HOS-5182\", \"quantity\": 7, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-95200\",\"quantity\":7,\"sku\":\"HOS-5182\"}",
+   "correct": true
+  },
+  {
+   "id": "tu-A-1",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-10705\", \"sku\": \"HOS-3711\", \"quantity\": 6, \"action\": \"exchange\"}",
+   "output": "{\"action\":\"exchange\",\"order\":\"HO-10705\",\"quantity\":6,\"sku\":\"HOS-3711\"}",
+   "correct": false
+  },
+  {
+   "id": "tu-A-2",
+   "split": "test_unseen_sku",
+   "business": "A",
+   "raw": "{\"order\": \"HO-80623\", \"sku\": \"HOS-3447\", \"quantity\": 6, \"action\": \"return\"}",
+   "output": "{\"action\":\"return\",\"order\":\"HO-80623\",\"quantity\":6,\"sku\":\"HOS-3447\"}",
+   "correct": true
+  },
+  {
+   "id": "tc-C-0",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "```json\n{\n  \"ref\": \"LO/00788\",\n  \"product_code\": \"LO-5343-T\",\n  \"units\": 7,\n  \"intent\": \"swap\"\n}\n```",
+   "output": "{\"intent\":\"swap\",\"product_code\":\"LO-5343-T\",\"ref\":\"LO/00788\",\"units\":7}",
+   "correct": true
+  },
+  {
+   "id": "tc-C-1",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "```json\n{\n  \"ref\": \"LO/38169\",\n  \"product_code\": \"LO-3998-X\",\n  \"units\": 7,\n  \"intent\": \"return\"\n}\n```",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-3998-X\",\"ref\":\"LO/38169\",\"units\":7}",
+   "correct": true
+  },
+  {
+   "id": "tc-C-2",
+   "split": "test_unseen_biz",
+   "business": "C",
+   "raw": "```json\n{\n  \"ref\": \"LO/62888\",\n  \"product_code\": \"LO-2130-W\",\n  \"units\": 2,\n  \"intent\": \"return\"\n}\n```",
+   "output": "{\"intent\":\"return\",\"product_code\":\"LO-2130-W\",\"ref\":\"LO/62888\",\"units\":2}",
+   "correct": true
+  }
+ ],
+ "identity": {
+  "schema": "neuralsurgeon.intervention/v1",
+  "name": "ws3d-L-R-bf16",
+  "base": {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "weights_digest": "sha256:fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+   "tokenizer_digest": "sha256:c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "operations": [
+   {
+    "kind": "prompt",
+    "artifacts": {
+     "prompt_template": "sha256:a502e9b1f4631115c28a2abddf67b8944c2691650bf93bc0da680b305f51e406"
+    },
+    "params": {
+     "shots": 2
+    }
+   },
+   {
+    "kind": "retrieval",
+    "artifacts": {
+     "store": "sha256:e2dbf82852ee24121b62b005cc5fe2107e9893b43dbfa2f298e5957abbeb8e7f",
+     "retrieval_config": "sha256:389ce5ae8a40e06d12cb47d96b17a2f776262ab1f0b04e9c1d43890b1fe93a57"
+    },
+    "params": {
+     "k": 3
+    }
+   }
+  ],
+  "runtime": {
+   "library_versions": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+   },
+   "dtype": "bfloat16",
+   "device_class": "cpu-x86_64",
+   "chat_template_digest": "sha256:cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+   "generation": {
+    "max_new_tokens": 64,
+    "do_sample": false
+   }
+  },
+  "producer": "campaign4-ws2-runner",
+  "data_classes": [
+   "synthetic"
+  ],
+  "reversible": "detach",
+  "parent": null
+ },
+ "identity_digest": "sha256:2d07b9e2375a6088391a60ef62eb52a13c030a27f60bc734ee5a72b10e13862f",
+ "shots": 2,
+ "output_tokens_per_query": 39.666666666666664,
+ "cost": {
+  "per_query_s": 0.9783763645555597,
+  "gen_s": 8.805387281000037,
+  "setup_s": 2.8129971199999773,
+  "one_time_s": 350.85677589299985,
+  "rss_after_setup_mb": 1589.34375,
+  "peak_rss_mb": 3294.12109375,
+  "weight_bytes": 988065664
+ }
+}

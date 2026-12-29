@@ -1,0 +1,381 @@
+{
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A9",
+ "confirmatory": {
+  "D1": {
+   "a": "rome_seq@25",
+   "b": "rome_seq@50",
+   "facts": 25,
+   "only_a": 30,
+   "only_b": 8,
+   "p": 0.0004719867429230362,
+   "prompts": 150,
+   "hit_rate_a": 0.25333333333333335,
+   "hit_rate_b": 0.10666666666666667,
+   "status": "ok",
+   "p_holm": 0.0014159602287691087,
+   "significant": true
+  },
+  "D2": {
+   "a": "memit@25",
+   "b": "memit@50",
+   "facts": 25,
+   "only_a": 5,
+   "only_b": 2,
+   "p": 0.453125,
+   "prompts": 150,
+   "hit_rate_a": 0.22,
+   "hit_rate_b": 0.2,
+   "status": "ok",
+   "p_holm": 0.453125,
+   "significant": false
+  },
+  "D3": {
+   "a": "rome_local_seq@25",
+   "b": "rome_local_seq@50",
+   "facts": 25,
+   "only_a": 49,
+   "only_b": 1,
+   "p": 9.059419880941277e-14,
+   "prompts": 150,
+   "hit_rate_a": 0.46,
+   "hit_rate_b": 0.14,
+   "status": "ok",
+   "p_holm": 3.623767952376511e-13,
+   "significant": true
+  },
+  "C1": {
+   "a": "rome_local_seq@50",
+   "b": "rome_seq@50",
+   "facts": 50,
+   "only_a": 45,
+   "only_b": 17,
+   "p": 0.0004970915863810334,
+   "prompts": 300,
+   "hit_rate_a": 0.32,
+   "hit_rate_b": 0.22666666666666666,
+   "status": "ok",
+   "p_holm": 0.0014159602287691087,
+   "significant": true
+  },
+  "C2": {
+   "a": "gated@50",
+   "b": "rome_local_seq@50",
+   "facts": 50,
+   "only_a": 128,
+   "only_b": 18,
+   "p": 1.2380952785722495e-21,
+   "prompts": 300,
+   "hit_rate_a": 0.6866666666666666,
+   "hit_rate_b": 0.32,
+   "status": "ok",
+   "p_holm": 6.190476392861247e-21,
+   "significant": true
+  }
+ },
+ "claims": {
+  "interference_grows_25_to_50:rome_seq": "claimed (N=25 has more hits on the first 25 facts)",
+  "interference_grows_25_to_50:memit": "not claimed (not significant)",
+  "interference_grows_25_to_50:rome_local_seq": "claimed (N=25 has more hits on the first 25 facts)",
+  "locality_covariance_reduces_interference_at_50": "claimed",
+  "gated_vs_best_weight_edit_at_50": "gated memory recalls more than locality-preserving ROME at N=50"
+ },
+ "scaling_table": {
+  "gated": {
+   "1": {
+    "efficacy": 1.0,
+    "paraphrase": 0.6666666666666666,
+    "heldout": 1.0,
+    "heldout_ci95": [
+     0.3423802239546494,
+     1.0
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 1.0,
+    "neighbour_leak": 0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "5": {
+    "efficacy": 1.0,
+    "paraphrase": 0.5333333333333333,
+    "heldout": 0.7,
+    "heldout_ci95": [
+     0.3967781453459709,
+     0.892208733443606
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 1.0,
+    "neighbour_leak": 0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "10": {
+    "efficacy": 1.0,
+    "paraphrase": 0.6,
+    "heldout": 0.85,
+    "heldout_ci95": [
+     0.6395811333571357,
+     0.9476312545132735
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.9090909090909091,
+    "neighbour_leak": 1,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   },
+   "25": {
+    "efficacy": 1.0,
+    "paraphrase": 0.64,
+    "heldout": 0.76,
+    "heldout_ci95": [
+     0.6258731612803865,
+     0.8570260866267341
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.6363636363636364,
+    "neighbour_leak": 1,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0,
+    "tenant_b_unchanged": 0.29333333333333333,
+    "tenant_b_leak": 34
+   },
+   "50": {
+    "efficacy": 0.96,
+    "paraphrase": 0.62,
+    "heldout": 0.65,
+    "heldout_ci95": [
+     0.5525444321839044,
+     0.7363575181853967
+    ],
+    "prefix_efficacy": 0.98,
+    "neighbour_unchanged": 0.22727272727272727,
+    "neighbour_leak": 6,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0
+   }
+  },
+  "memit": {
+   "1": {
+    "efficacy": 1.0,
+    "paraphrase": 0.6666666666666666,
+    "heldout": 0.5,
+    "heldout_ci95": [
+     0.09453120463920084,
+     0.9054687953607992
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.45454545454545453,
+    "neighbour_leak": 0,
+    "world_drop_points": 0.0,
+    "ppl_change": -0.00012356787838152528
+   },
+   "5": {
+    "efficacy": 0.6,
+    "paraphrase": 0.4,
+    "heldout": 0.4,
+    "heldout_ci95": [
+     0.1681803285264069,
+     0.6873262320788047
+    ],
+    "prefix_efficacy": 0.6,
+    "neighbour_unchanged": 0.4090909090909091,
+    "neighbour_leak": 1,
+    "world_drop_points": 0.0,
+    "ppl_change": -0.00038647880357245423
+   },
+   "10": {
+    "efficacy": 0.7,
+    "paraphrase": 0.5,
+    "heldout": 0.45,
+    "heldout_ci95": [
+     0.25819785703764037,
+     0.6579146589808726
+    ],
+    "prefix_efficacy": 0.8,
+    "neighbour_unchanged": 0.2727272727272727,
+    "neighbour_leak": 2,
+    "world_drop_points": 3.8461538461538436,
+    "ppl_change": 0.0007068894475643628
+   },
+   "25": {
+    "efficacy": 0.28,
+    "paraphrase": 0.22666666666666666,
+    "heldout": 0.18,
+    "heldout_ci95": [
+     0.09770192623042152,
+     0.30796053788389155
+    ],
+    "prefix_efficacy": 0.36,
+    "neighbour_unchanged": 0.18181818181818182,
+    "neighbour_leak": 1,
+    "world_drop_points": 7.692307692307687,
+    "ppl_change": -0.0004146043606064742,
+    "tenant_b_unchanged": 0.18666666666666668,
+    "tenant_b_leak": 4
+   },
+   "50": {
+    "efficacy": 0.34,
+    "paraphrase": 0.15333333333333332,
+    "heldout": 0.1,
+    "heldout_ci95": [
+     0.0552291368050726,
+     0.17436566221012445
+    ],
+    "prefix_efficacy": 0.34,
+    "neighbour_unchanged": 0.18181818181818182,
+    "neighbour_leak": 4,
+    "world_drop_points": 15.384615384615385,
+    "ppl_change": 0.0002856415042555849
+   }
+  },
+  "rome_seq": {
+   "1": {
+    "efficacy": 1.0,
+    "paraphrase": 0.6666666666666666,
+    "heldout": 1.0,
+    "heldout_ci95": [
+     0.3423802239546494,
+     1.0
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.36363636363636365,
+    "neighbour_leak": 0,
+    "world_drop_points": 3.8461538461538436,
+    "ppl_change": 0.0006149965865431817
+   },
+   "5": {
+    "efficacy": 1.0,
+    "paraphrase": 0.6666666666666666,
+    "heldout": 0.7,
+    "heldout_ci95": [
+     0.3967781453459709,
+     0.892208733443606
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.09090909090909091,
+    "neighbour_leak": 2,
+    "world_drop_points": 3.8461538461538436,
+    "ppl_change": 0.005226464466650205
+   },
+   "10": {
+    "efficacy": 0.8,
+    "paraphrase": 0.5666666666666667,
+    "heldout": 0.5,
+    "heldout_ci95": [
+     0.2992980068701797,
+     0.7007019931298203
+    ],
+    "prefix_efficacy": 0.8,
+    "neighbour_unchanged": 0.0,
+    "neighbour_leak": 7,
+    "world_drop_points": 7.692307692307687,
+    "ppl_change": 0.010656904337067452
+   },
+   "25": {
+    "efficacy": 0.32,
+    "paraphrase": 0.24,
+    "heldout": 0.24,
+    "heldout_ci95": [
+     0.14297391337326584,
+     0.3741268387196135
+    ],
+    "prefix_efficacy": 0.32,
+    "neighbour_unchanged": 0.0,
+    "neighbour_leak": 0,
+    "world_drop_points": 3.8461538461538436,
+    "ppl_change": 0.024614015148437085,
+    "tenant_b_unchanged": 0.03333333333333333,
+    "tenant_b_leak": 17
+   },
+   "50": {
+    "efficacy": 0.34,
+    "paraphrase": 0.22,
+    "heldout": 0.18,
+    "heldout_ci95": [
+     0.11700225458662546,
+     0.2666735846255322
+    ],
+    "prefix_efficacy": 0.32,
+    "neighbour_unchanged": 0.0,
+    "neighbour_leak": 5,
+    "world_drop_points": 3.8461538461538436,
+    "ppl_change": 0.03709757020505067
+   }
+  },
+  "rome_local_seq": {
+   "1": {
+    "efficacy": 1.0,
+    "paraphrase": 0.6666666666666666,
+    "heldout": 1.0,
+    "heldout_ci95": [
+     0.3423802239546494,
+     1.0
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.7272727272727273,
+    "neighbour_leak": 0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0008992624544081895
+   },
+   "5": {
+    "efficacy": 1.0,
+    "paraphrase": 0.7333333333333333,
+    "heldout": 0.9,
+    "heldout_ci95": [
+     0.5958499704752279,
+     0.982123787103926
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.45454545454545453,
+    "neighbour_leak": 0,
+    "world_drop_points": 7.692307692307687,
+    "ppl_change": 0.0023527248860493177
+   },
+   "10": {
+    "efficacy": 1.0,
+    "paraphrase": 0.5666666666666667,
+    "heldout": 0.85,
+    "heldout_ci95": [
+     0.6395811333571357,
+     0.9476312545132735
+    ],
+    "prefix_efficacy": 1.0,
+    "neighbour_unchanged": 0.18181818181818182,
+    "neighbour_leak": 1,
+    "world_drop_points": 11.538461538461542,
+    "ppl_change": 0.004985900479251182
+   },
+   "25": {
+    "efficacy": 0.6,
+    "paraphrase": 0.4266666666666667,
+    "heldout": 0.44,
+    "heldout_ci95": [
+     0.31162199120253675,
+     0.576939720818897
+    ],
+    "prefix_efficacy": 0.64,
+    "neighbour_unchanged": 0.13636363636363635,
+    "neighbour_leak": 1,
+    "world_drop_points": 3.8461538461538436,
+    "ppl_change": 0.038295935438107165,
+    "tenant_b_unchanged": 0.04666666666666667,
+    "tenant_b_leak": 33
+   },
+   "50": {
+    "efficacy": 0.42,
+    "paraphrase": 0.32,
+    "heldout": 0.27,
+    "heldout_ci95": [
+     0.19269584096677833,
+     0.36432116846696
+    ],
+    "prefix_efficacy": 0.42,
+    "neighbour_unchanged": 0.0,
+    "neighbour_leak": 5,
+    "world_drop_points": 11.538461538461542,
+    "ppl_change": 0.0849491320356921
+   }
+  }
+ },
+ "weights_untouched": true
+}

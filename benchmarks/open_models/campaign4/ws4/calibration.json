@@ -1,0 +1,76 @@
+{
+ "grid": {
+  "lr_spike": [
+   10,
+   30,
+   100
+  ],
+  "input_scale": [
+   10,
+   50,
+   200
+  ],
+  "dead_layer": [
+   2,
+   5,
+   10
+  ]
+ },
+ "seeds": [
+  100,
+  101,
+  102
+ ],
+ "clean": {
+  "100": 0.6235979199409485,
+  "101": 0.5811460614204407,
+  "102": 0.5627598762512207
+ },
+ "faults": {
+  "lr_spike": {
+   "by_mag": {
+    "10": {
+     "hurt_seeds": 0
+    },
+    "30": {
+     "hurt_seeds": 3
+    },
+    "100": {
+     "hurt_seeds": 3
+    }
+   },
+   "chosen": 30,
+   "status": "ok"
+  },
+  "input_scale": {
+   "by_mag": {
+    "10": {
+     "hurt_seeds": 0
+    },
+    "50": {
+     "hurt_seeds": 3
+    },
+    "200": {
+     "hurt_seeds": 3
+    }
+   },
+   "chosen": 50,
+   "status": "ok"
+  },
+  "dead_layer": {
+   "by_mag": {
+    "2": {
+     "hurt_seeds": 0
+    },
+    "5": {
+     "hurt_seeds": 0
+    },
+    "10": {
+     "hurt_seeds": 3
+    }
+   },
+   "chosen": 10,
+   "status": "ok"
+  }
+ }
+}

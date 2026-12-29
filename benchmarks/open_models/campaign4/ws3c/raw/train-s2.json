@@ -1,0 +1,61 @@
+{
+ "arm": "train-s2",
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A11",
+ "producer": "campaign4-ws3c-runner",
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+ "seed": 2,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "lr": 0.0002,
+  "epochs": 3,
+  "batch_size": 2,
+  "grad_accum": 4,
+  "eval_fraction": 0.1
+ },
+ "train_data": "sha256:f4d8eb7cc3582dfccb86ca5de1a676c16358a2bce05109ecfb2f6fc26f51048c",
+ "n_train_rows": 144,
+ "train_s": 1583.2479698700008,
+ "train_loss": 0.01396822727401741,
+ "eval_loss": 0.019878100800184817,
+ "train_ok": true,
+ "findings": [
+  {
+   "detector": "loss_dynamics",
+   "severity": "warning",
+   "title": "Loss spike at step 36: 0.03526 vs recent median 8.86e-04",
+   "summary": "7 spike(s) in total.",
+   "step": 36,
+   "location": null,
+   "layers": [],
+   "evidence": {
+    "loss": 0.03525790199637413,
+    "median": 0.0008857762150000781,
+    "spikes": 7
+   },
+   "causes": [
+    "Learning rate too high",
+    "A bad or unusual batch",
+    "Gradient explosion in one layer"
+   ],
+   "fixes": [
+    "Check the gradient-norm chart at this step",
+    "Clip gradients",
+    "Inspect this step's batch"
+   ],
+   "confidence": "high",
+   "kind": null,
+   "stat": "loss",
+   "actions": [],
+   "id": "loss_dynamics::36"
+  }
+ ],
+ "adapter_dir": "runs/l-lora-retrieval-s2/adapter",
+ "artifacts": {
+  "adapter_weights": "sha256:71a94c590fbca5271fe8fd605804ba10c17692edd5ee7a073b328a8e8221876f",
+  "adapter_config": "sha256:f9f80d4deb31790f7ee4b3a959436a43762a7857dae9b355e5c256832f0f81b8"
+ },
+ "adapter_bytes": 4382228,
+ "peak_rss_mb": 12487.51171875
+}

@@ -1,0 +1,109 @@
+{
+ "A": {
+  "name": "Halvorsen Outdoor",
+  "keys": {
+   "order": "order",
+   "sku": "sku",
+   "quantity": "quantity",
+   "action": "action"
+  },
+  "labels": {
+   "return": "return",
+   "exchange": "exchange",
+   "reorder": "reorder"
+  },
+  "order_desc": "like HO-12345",
+  "sku_desc": "like HOS-1234",
+  "system": "You extract customer requests for Halvorsen Outdoor into JSON. Reply with only one JSON object with the keys \"order\" (string, the order reference, like HO-12345), \"sku\" (string, the catalog code of the product, like HOS-1234), \"quantity\" (integer) and \"action\" (one of \"return\" = send the item back, \"exchange\" = exchange it for a new one, \"reorder\" = order the same item again).",
+  "trained": true,
+  "train_skus": [
+   "HOS-4426",
+   "HOS-8591",
+   "HOS-8093",
+   "HOS-1302",
+   "HOS-5920",
+   "HOS-7099",
+   "HOS-3711",
+   "HOS-4537",
+   "HOS-2197",
+   "HOS-5027",
+   "HOS-3628",
+   "HOS-9750",
+   "HOS-6808",
+   "HOS-1351",
+   "HOS-5682",
+   "HOS-3527",
+   "HOS-1179",
+   "HOS-6096",
+   "HOS-2360",
+   "HOS-4054",
+   "HOS-2693",
+   "HOS-1895",
+   "HOS-1144",
+   "HOS-4470"
+  ]
+ },
+ "B": {
+  "name": "Brightwell Kitchens",
+  "keys": {
+   "order": "ticket",
+   "sku": "item_code",
+   "quantity": "count",
+   "action": "request"
+  },
+  "labels": {
+   "return": "refund",
+   "exchange": "replace",
+   "reorder": "restock"
+  },
+  "order_desc": "like BK123456",
+  "sku_desc": "like BW-AB12",
+  "system": "You extract customer requests for Brightwell Kitchens into JSON. Reply with only one JSON object with the keys \"ticket\" (string, the order reference, like BK123456), \"item_code\" (string, the catalog code of the product, like BW-AB12), \"count\" (integer) and \"request\" (one of \"refund\" = send the item back, \"replace\" = exchange it for a new one, \"restock\" = order the same item again).",
+  "trained": true,
+  "train_skus": [
+   "BW-RK29",
+   "BW-UG83",
+   "BW-LR27",
+   "BW-ML52",
+   "BW-EQ41",
+   "BW-JW47",
+   "BW-SM20",
+   "BW-KV72",
+   "BW-YW35",
+   "BW-KE73",
+   "BW-EP14",
+   "BW-DD58",
+   "BW-WR13",
+   "BW-JR15",
+   "BW-JD29",
+   "BW-YP71",
+   "BW-VG93",
+   "BW-CG65",
+   "BW-KK36",
+   "BW-ZY91",
+   "BW-VN78",
+   "BW-JF88",
+   "BW-JA07",
+   "BW-SQ62"
+  ]
+ },
+ "C": {
+  "name": "Lumen Office Co",
+  "keys": {
+   "order": "ref",
+   "sku": "product_code",
+   "quantity": "units",
+   "action": "intent"
+  },
+  "labels": {
+   "return": "return",
+   "exchange": "swap",
+   "reorder": "repeat"
+  },
+  "order_desc": "like LO/12345",
+  "sku_desc": "like LO-1234-K",
+  "system": "You extract customer requests for Lumen Office Co into JSON. Reply with only one JSON object with the keys \"ref\" (string, the order reference, like LO/12345), \"product_code\" (string, the catalog code of the product, like LO-1234-K), \"units\" (integer) and \"intent\" (one of \"return\" = send the item back, \"swap\" = exchange it for a new one, \"repeat\" = order the same item again).",
+  "trained": false,
+  "train_skus": []
+ }
+}

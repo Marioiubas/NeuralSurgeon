@@ -1,0 +1,676 @@
+{
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A14",
+ "missing_arms": [],
+ "arms": {
+  "PN": {
+   "correct": 343,
+   "n": 600,
+   "accuracy": 0.5716666666666667,
+   "wilson95": [
+    0.5317397587084396,
+    0.6106817307986365
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "retriever": "norm-k3",
+   "per_type": {
+    "distractor": {
+     "correct": 120,
+     "n": 120,
+     "accuracy": 1.0,
+     "wilson95": [
+      0.9689808331071251,
+      0.9999999999999999
+     ]
+    },
+    "format": {
+     "correct": 84,
+     "n": 120,
+     "accuracy": 0.7,
+     "wilson95": [
+      0.6128485749580974,
+      0.7747437582847525
+     ]
+    },
+    "synonym": {
+     "correct": 34,
+     "n": 120,
+     "accuracy": 0.2833333333333333,
+     "wilson95": [
+      0.2104062804072026,
+      0.36970202524637635
+     ]
+    },
+    "typo_family": {
+     "correct": 44,
+     "n": 120,
+     "accuracy": 0.36666666666666664,
+     "wilson95": [
+      0.28582935131227477,
+      0.45577575985915836
+     ]
+    },
+    "typo_noun": {
+     "correct": 61,
+     "n": 120,
+     "accuracy": 0.5083333333333333,
+     "wilson95": [
+      0.42002539715972403,
+      0.5961242833920612
+     ]
+    }
+   },
+   "per_split": {
+    "test_seen": {
+     "correct": 145,
+     "n": 200
+    },
+    "test_unseen_sku": {
+     "correct": 76,
+     "n": 200
+    },
+    "test_unseen_biz": {
+     "correct": 122,
+     "n": 200
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 343,
+     "n": 365
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 235
+    }
+   },
+   "per_query_s": 1.8641427916250026,
+   "rss_after_setup_mb": 4016.5859375,
+   "peak_rss_mb": 9303.18359375,
+   "weight_bytes": 3087428864,
+   "sku_field": {
+    "correct": 343,
+    "name_in_code": 0,
+    "other_catalog_code": 192,
+    "not_a_code": 65,
+    "missing_or_invalid": 0
+   }
+  },
+  "R8": {
+   "correct": 458,
+   "n": 600,
+   "accuracy": 0.7633333333333333,
+   "wilson95": [
+    0.7277157356514611,
+    0.7956004350954694
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "retriever": "k8",
+   "per_type": {
+    "distractor": {
+     "correct": 118,
+     "n": 120,
+     "accuracy": 0.9833333333333333,
+     "wilson95": [
+      0.9412640365282555,
+      0.9954174354752988
+     ]
+    },
+    "format": {
+     "correct": 85,
+     "n": 120,
+     "accuracy": 0.7083333333333334,
+     "wilson95": [
+      0.6215576494859814,
+      0.7821843643086541
+     ]
+    },
+    "synonym": {
+     "correct": 72,
+     "n": 120,
+     "accuracy": 0.6,
+     "wilson95": [
+      0.5105602472164646,
+      0.6832359194049603
+     ]
+    },
+    "typo_family": {
+     "correct": 66,
+     "n": 120,
+     "accuracy": 0.55,
+     "wilson95": [
+      0.4608154335031565,
+      0.6360826498075562
+     ]
+    },
+    "typo_noun": {
+     "correct": 117,
+     "n": 120,
+     "accuracy": 0.975,
+     "wilson95": [
+      0.9290699661552766,
+      0.9914618252964924
+     ]
+    }
+   },
+   "per_split": {
+    "test_seen": {
+     "correct": 151,
+     "n": 200
+    },
+    "test_unseen_sku": {
+     "correct": 144,
+     "n": 200
+    },
+    "test_unseen_biz": {
+     "correct": 163,
+     "n": 200
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 458,
+     "n": 546
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 54
+    }
+   },
+   "per_query_s": 1.190317179511667,
+   "rss_after_setup_mb": 4019.44140625,
+   "peak_rss_mb": 9302.96875,
+   "weight_bytes": 3087428864,
+   "sku_field": {
+    "correct": 458,
+    "name_in_code": 1,
+    "other_catalog_code": 100,
+    "not_a_code": 41,
+    "missing_or_invalid": 0
+   }
+  },
+  "RC": {
+   "correct": 323,
+   "n": 600,
+   "accuracy": 0.5383333333333333,
+   "wilson95": [
+    0.49832595995081624,
+    0.5778529762971548
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "retriever": "k3",
+   "per_type": {
+    "distractor": {
+     "correct": 120,
+     "n": 120,
+     "accuracy": 1.0,
+     "wilson95": [
+      0.9689808331071251,
+      0.9999999999999999
+     ]
+    },
+    "format": {
+     "correct": 72,
+     "n": 120,
+     "accuracy": 0.6,
+     "wilson95": [
+      0.5105602472164646,
+      0.6832359194049603
+     ]
+    },
+    "synonym": {
+     "correct": 34,
+     "n": 120,
+     "accuracy": 0.2833333333333333,
+     "wilson95": [
+      0.2104062804072026,
+      0.36970202524637635
+     ]
+    },
+    "typo_family": {
+     "correct": 35,
+     "n": 120,
+     "accuracy": 0.2916666666666667,
+     "wilson95": [
+      0.21781563569134585,
+      0.37844235051401853
+     ]
+    },
+    "typo_noun": {
+     "correct": 62,
+     "n": 120,
+     "accuracy": 0.5166666666666667,
+     "wilson95": [
+      0.42813580344928737,
+      0.6041635576542835
+     ]
+    }
+   },
+   "per_split": {
+    "test_seen": {
+     "correct": 132,
+     "n": 200
+    },
+    "test_unseen_sku": {
+     "correct": 70,
+     "n": 200
+    },
+    "test_unseen_biz": {
+     "correct": 121,
+     "n": 200
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 323,
+     "n": 345
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 255
+    }
+   },
+   "per_query_s": 1.393677685378334,
+   "rss_after_setup_mb": 4020.89453125,
+   "peak_rss_mb": 9303.21484375,
+   "weight_bytes": 3087428864,
+   "sku_field": {
+    "correct": 323,
+    "name_in_code": 0,
+    "other_catalog_code": 167,
+    "not_a_code": 110,
+    "missing_or_invalid": 0
+   }
+  },
+  "RG": {
+   "correct": 531,
+   "n": 600,
+   "accuracy": 0.885,
+   "wilson95": [
+    0.8569878622033102,
+    0.9081136279393542
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "retriever": "tri-k3",
+   "per_type": {
+    "distractor": {
+     "correct": 120,
+     "n": 120,
+     "accuracy": 1.0,
+     "wilson95": [
+      0.9689808331071251,
+      0.9999999999999999
+     ]
+    },
+    "format": {
+     "correct": 120,
+     "n": 120,
+     "accuracy": 1.0,
+     "wilson95": [
+      0.9689808331071251,
+      0.9999999999999999
+     ]
+    },
+    "synonym": {
+     "correct": 57,
+     "n": 120,
+     "accuracy": 0.475,
+     "wilson95": [
+      0.3878209107187313,
+      0.5637300476259123
+     ]
+    },
+    "typo_family": {
+     "correct": 115,
+     "n": 120,
+     "accuracy": 0.9583333333333334,
+     "wilson95": [
+      0.9061591471148217,
+      0.9820732832333764
+     ]
+    },
+    "typo_noun": {
+     "correct": 119,
+     "n": 120,
+     "accuracy": 0.9916666666666667,
+     "wilson95": [
+      0.9543037082724115,
+      0.9985274442829282
+     ]
+    }
+   },
+   "per_split": {
+    "test_seen": {
+     "correct": 177,
+     "n": 200
+    },
+    "test_unseen_sku": {
+     "correct": 172,
+     "n": 200
+    },
+    "test_unseen_biz": {
+     "correct": 182,
+     "n": 200
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 531,
+     "n": 560
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 40
+    }
+   },
+   "per_query_s": 1.181159994001667,
+   "rss_after_setup_mb": 4021.0078125,
+   "peak_rss_mb": 9303.12890625,
+   "weight_bytes": 3087428864,
+   "sku_field": {
+    "correct": 531,
+    "name_in_code": 0,
+    "other_catalog_code": 20,
+    "not_a_code": 49,
+    "missing_or_invalid": 0
+   }
+  },
+  "RN": {
+   "correct": 342,
+   "n": 600,
+   "accuracy": 0.57,
+   "wilson95": [
+    0.5300647929508201,
+    0.6090445688933007
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "retriever": "norm-k3",
+   "per_type": {
+    "distractor": {
+     "correct": 120,
+     "n": 120,
+     "accuracy": 1.0,
+     "wilson95": [
+      0.9689808331071251,
+      0.9999999999999999
+     ]
+    },
+    "format": {
+     "correct": 85,
+     "n": 120,
+     "accuracy": 0.7083333333333334,
+     "wilson95": [
+      0.6215576494859814,
+      0.7821843643086541
+     ]
+    },
+    "synonym": {
+     "correct": 33,
+     "n": 120,
+     "accuracy": 0.275,
+     "wilson95": [
+      0.20302896611118829,
+      0.36092965899060536
+     ]
+    },
+    "typo_family": {
+     "correct": 42,
+     "n": 120,
+     "accuracy": 0.35,
+     "wilson95": [
+      0.2705189953289611,
+      0.4387867547389012
+     ]
+    },
+    "typo_noun": {
+     "correct": 62,
+     "n": 120,
+     "accuracy": 0.5166666666666667,
+     "wilson95": [
+      0.42813580344928737,
+      0.6041635576542835
+     ]
+    }
+   },
+   "per_split": {
+    "test_seen": {
+     "correct": 144,
+     "n": 200
+    },
+    "test_unseen_sku": {
+     "correct": 78,
+     "n": 200
+    },
+    "test_unseen_biz": {
+     "correct": 120,
+     "n": 200
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 342,
+     "n": 365
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 235
+    }
+   },
+   "per_query_s": 1.240896092489999,
+   "rss_after_setup_mb": 4012.0390625,
+   "peak_rss_mb": 9303.33203125,
+   "weight_bytes": 3087428864,
+   "sku_field": {
+    "correct": 342,
+    "name_in_code": 0,
+    "other_catalog_code": 156,
+    "not_a_code": 102,
+    "missing_or_invalid": 0
+   }
+  }
+ },
+ "recall": {
+  "k3": {
+   "per_type": {
+    "typo_noun": {
+     "retrieved": 63,
+     "n": 120
+    },
+    "typo_family": {
+     "retrieved": 36,
+     "n": 120
+    },
+    "synonym": {
+     "retrieved": 53,
+     "n": 120
+    },
+    "format": {
+     "retrieved": 73,
+     "n": 120
+    },
+    "distractor": {
+     "retrieved": 120,
+     "n": 120
+    }
+   },
+   "retrieved": 345,
+   "n": 600
+  },
+  "norm-k3": {
+   "per_type": {
+    "typo_noun": {
+     "retrieved": 63,
+     "n": 120
+    },
+    "typo_family": {
+     "retrieved": 44,
+     "n": 120
+    },
+    "synonym": {
+     "retrieved": 52,
+     "n": 120
+    },
+    "format": {
+     "retrieved": 86,
+     "n": 120
+    },
+    "distractor": {
+     "retrieved": 120,
+     "n": 120
+    }
+   },
+   "retrieved": 365,
+   "n": 600
+  },
+  "k8": {
+   "per_type": {
+    "typo_noun": {
+     "retrieved": 120,
+     "n": 120
+    },
+    "typo_family": {
+     "retrieved": 93,
+     "n": 120
+    },
+    "synonym": {
+     "retrieved": 120,
+     "n": 120
+    },
+    "format": {
+     "retrieved": 93,
+     "n": 120
+    },
+    "distractor": {
+     "retrieved": 120,
+     "n": 120
+    }
+   },
+   "retrieved": 546,
+   "n": 600
+  },
+  "tri-k3": {
+   "per_type": {
+    "typo_noun": {
+     "retrieved": 120,
+     "n": 120
+    },
+    "typo_family": {
+     "retrieved": 120,
+     "n": 120
+    },
+    "synonym": {
+     "retrieved": 80,
+     "n": 120
+    },
+    "format": {
+     "retrieved": 120,
+     "n": 120
+    },
+    "distractor": {
+     "retrieved": 120,
+     "n": 120
+    }
+   },
+   "retrieved": 560,
+   "n": 600
+  }
+ },
+ "G1": {
+  "arm": "RN",
+  "correct": 342,
+  "n": 600,
+  "accuracy": 0.57,
+  "wilson95": [
+   0.5300647929508201,
+   0.6090445688933007
+  ],
+  "verdict": "below the 0.90 floor on fresh items"
+ },
+ "confirmatory": {
+  "G2": {
+   "n": 600,
+   "correct_a": 342,
+   "correct_b": 323,
+   "only_a": 25,
+   "only_b": 6,
+   "p": 0.0008779102936387062,
+   "a": "RN",
+   "b": "RC",
+   "p_holm": 0.0008779102936387062,
+   "significant": true,
+   "result": "RN more accurate"
+  },
+  "G3": {
+   "n": 600,
+   "correct_a": 531,
+   "correct_b": 342,
+   "only_a": 199,
+   "only_b": 10,
+   "p": 9.008547082637104e-47,
+   "a": "RG",
+   "b": "RN",
+   "p_holm": 1.8017094165274208e-46,
+   "significant": true,
+   "result": "RG more accurate"
+  }
+ },
+ "outcome": "RN is below the 0.90 floor on messier synthetic text; types below 0.90: ['format', 'synonym', 'typo_family', 'typo_noun']; the configuration of record is not changed by an agent",
+ "secondary": {
+  "verdicts": {
+   "R8": "below the 0.90 floor on fresh items",
+   "RG": "below the 0.90 floor on fresh items",
+   "PN": "below the 0.90 floor on fresh items",
+   "RC": "below the 0.90 floor on fresh items"
+  },
+  "RN_vs_PN": {
+   "n": 600,
+   "correct_a": 342,
+   "correct_b": 343,
+   "only_a": 5,
+   "only_b": 6,
+   "p": 1.0,
+   "a": "RN",
+   "b": "PN",
+   "note": "uncorrected"
+  },
+  "decision": {
+   "floor": 0.9,
+   "reference": "PN",
+   "tests": {
+    "RN": {
+     "n": 600,
+     "correct_a": 342,
+     "correct_b": 343,
+     "only_a": 5,
+     "only_b": 6,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "significantly_worse": false
+    },
+    "R8": {
+     "n": 600,
+     "correct_a": 458,
+     "correct_b": 343,
+     "only_a": 140,
+     "only_b": 25,
+     "p": 1.3473519639516157e-20,
+     "p_holm": 2.6947039279032315e-20,
+     "significantly_worse": false
+    },
+    "RG": {
+     "n": 600,
+     "correct_a": 531,
+     "correct_b": 343,
+     "only_a": 198,
+     "only_b": 10,
+     "p": 1.7159517841606121e-46,
+     "p_holm": 5.1478553524818366e-46,
+     "significantly_worse": false
+    }
+   },
+   "acceptable": [],
+   "recommended": null,
+   "note": "no tested configuration meets the owner's floor on these items"
+  }
+ },
+ "status": "complete"
+}

@@ -1,0 +1,50 @@
+{
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A16",
+ "calibrated_on": "WS3g (seen); no WS3h item was read",
+ "calibration_sha256": "sha256:bde7d3dc29f7b3bb1ece026b94e56e69020883dbef242f207df6f3bed6690353",
+ "thresholds": {
+  "M": {
+   "threshold": [
+    0.07
+   ],
+   "asked_clear": 57,
+   "n_clear": 600,
+   "asked_unclear": 62,
+   "n_unclear": 120
+  },
+  "S": {
+   "threshold": [
+    0.4,
+    0.4
+   ],
+   "asked_clear": 54,
+   "n_clear": 600,
+   "asked_unclear": 104,
+   "n_unclear": 120
+  },
+  "L": {
+   "threshold": [
+    0.52
+   ],
+   "asked_clear": 60,
+   "n_clear": 600,
+   "asked_unclear": 14,
+   "n_unclear": 120
+  },
+  "C": {
+   "threshold": [
+    0.4,
+    0.4,
+    0.0
+   ],
+   "S_or_L": {
+    "asked_clear": 54,
+    "asked_unclear": 104
+   },
+   "asked_clear": 80,
+   "n_clear": 600,
+   "asked_unclear": 104,
+   "n_unclear": 120
+  }
+ }
+}

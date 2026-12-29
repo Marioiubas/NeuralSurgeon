@@ -1,0 +1,475 @@
+{
+ "wrong": [],
+ "healthy": {
+  "systems": {
+   "doctor": {
+    "cases": 100,
+    "nothing": 100,
+    "average_lost": 0
+   },
+   "simple": {
+    "cases": 100,
+    "nothing": 0,
+    "average_lost": 111.2
+   },
+   "try": {
+    "cases": 100,
+    "nothing": 0,
+    "average_lost": 199.32
+   }
+  },
+  "holds": true,
+  "share": 1.0
+ },
+ "known": {
+  "harmless": [],
+  "kinds": {
+   "spike": {
+    "nothing": 1073,
+    "back": 475.05,
+    "back-far": 675.0500000000001,
+    "back-new": 480.05,
+    "restart": 1126.0500000000002,
+    "lr-cut": 1134,
+    "reinit": 401,
+    "reset": 691,
+    "repair": 453,
+    "repair-cut": 538,
+    "doctor": 92.1,
+    "simple": 148.1,
+    "try": 248.1,
+    "perfect": 73.1
+   },
+   "data": {
+    "nothing": 1910,
+    "back": 1959.1999999999998,
+    "back-far": 2027.5,
+    "back-new": 1036.1,
+    "restart": 1087.15,
+    "lr-cut": 1903,
+    "reinit": 1571,
+    "reset": 709,
+    "repair": 672,
+    "repair-cut": 731,
+    "doctor": 226.6,
+    "simple": 226.6,
+    "try": 326.6,
+    "perfect": 226.6
+   },
+   "units": {
+    "nothing": 1926,
+    "back": 1054.65,
+    "back-far": 1158.7,
+    "back-new": 1064.65,
+    "restart": 1095.45,
+    "lr-cut": 1956,
+    "reinit": 218,
+    "reset": 1994,
+    "repair": 534,
+    "repair-cut": 615,
+    "doctor": 46.7,
+    "simple": 181.7,
+    "try": 281.7,
+    "perfect": 22.700000000000003
+   },
+   "memory": {
+    "nothing": 1776,
+    "back": 961.8499999999999,
+    "back-far": 1136.65,
+    "back-new": 984.8499999999999,
+    "restart": 1113.05,
+    "lr-cut": 1805,
+    "reinit": 1409,
+    "reset": 319,
+    "repair": 297,
+    "repair-cut": 371,
+    "doctor": 273.8,
+    "simple": 297,
+    "try": 728.9499999999999,
+    "perfect": 248.8
+   }
+  },
+  "best_single": "repair",
+  "average_lost": {
+   "nothing": 1671.25,
+   "back": 1112.6875,
+   "back-far": 1249.4750000000001,
+   "back-new": 891.4125,
+   "restart": 1105.4250000000002,
+   "lr-cut": 1699.5,
+   "reinit": 899.75,
+   "reset": 928.25,
+   "repair": 489,
+   "repair-cut": 563.75,
+   "doctor": 159.8,
+   "simple": 213.35,
+   "try": 396.3375,
+   "perfect": 142.8
+  },
+  "D2": {
+   "against": {
+    "best_single": {
+     "average_saved": 329.2,
+     "saved": {
+      "spike": 360.9,
+      "data": 445.4,
+      "units": 487.3,
+      "memory": 23.19999999999999
+     },
+     "p": 0.125,
+     "p_holm": 0.375,
+     "holds": false
+    },
+    "simple": {
+     "average_saved": 53.55,
+     "saved": {
+      "spike": 56.0,
+      "data": 0.0,
+      "units": 135.0,
+      "memory": 23.19999999999999
+     },
+     "p": 0.25,
+     "p_holm": 0.375,
+     "holds": false
+    },
+    "try": {
+     "average_saved": 236.5375,
+     "saved": {
+      "spike": 156.0,
+      "data": 100.00000000000003,
+      "units": 235.0,
+      "memory": 455.1499999999999
+     },
+     "p": 0.125,
+     "p_holm": 0.375,
+     "holds": false
+    }
+   },
+   "holds": false
+  },
+  "D3": {
+   "worse_than_best_opponent": {
+    "spike": -56.0,
+    "data": 0.0,
+    "units": -135.0,
+    "memory": -23.19999999999999
+   },
+   "right": 4,
+   "of": 4,
+   "holds": true
+  },
+  "share_of_the_gap_closed": 0.7590361445783131
+ },
+ "D1": true,
+ "saved_against_best_single": 329.2,
+ "passed": true,
+ "tables": {
+  "known": {
+   "spike": {
+    "early": {
+     "average_lost": {
+      "nothing": 1306,
+      "back": 46.2,
+      "back-far": 246.2,
+      "back-new": 84.2,
+      "restart": 1112.2,
+      "lr-cut": 1350,
+      "reinit": 702,
+      "reset": 808,
+      "repair": 694,
+      "repair-cut": 778,
+      "doctor": 84.2,
+      "simple": 84.2,
+      "try": 184.2
+     },
+     "chose": {
+      "doctor": {
+       "back-new": 10
+      },
+      "simple": {
+       "back-new": 10
+      },
+      "try": {
+       "back-new": 10
+      }
+     },
+     "not_recovered": {
+      "doctor": 0,
+      "simple": 0,
+      "try": 0
+     }
+    },
+    "late": {
+     "average_lost": {
+      "nothing": 840,
+      "back": 903.9,
+      "back-far": 1103.9,
+      "back-new": 875.9,
+      "restart": 1139.9,
+      "lr-cut": 918,
+      "reinit": 100,
+      "reset": 574,
+      "repair": 212,
+      "repair-cut": 298,
+      "doctor": 100,
+      "simple": 212,
+      "try": 312
+     },
+     "chose": {
+      "doctor": {
+       "reinit": 10
+      },
+      "simple": {
+       "repair": 10
+      },
+      "try": {
+       "repair": 10
+      }
+     },
+     "not_recovered": {
+      "doctor": 0,
+      "simple": 0,
+      "try": 0
+     }
+    }
+   },
+   "data": {
+    "early": {
+     "average_lost": {
+      "nothing": 1842,
+      "back": 1893.8,
+      "back-far": 2003,
+      "back-new": 95.2,
+      "restart": 1043.2,
+      "lr-cut": 1804,
+      "reinit": 1638,
+      "reset": 1032,
+      "repair": 986,
+      "repair-cut": 1054,
+      "doctor": 95.2,
+      "simple": 95.2,
+      "try": 195.2
+     },
+     "chose": {
+      "doctor": {
+       "back-new": 10
+      },
+      "simple": {
+       "back-new": 10
+      },
+      "try": {
+       "back-new": 10
+      }
+     },
+     "not_recovered": {
+      "doctor": 0,
+      "simple": 0,
+      "try": 0
+     }
+    },
+    "late": {
+     "average_lost": {
+      "nothing": 1978,
+      "back": 2024.6,
+      "back-far": 2052,
+      "back-new": 1977,
+      "restart": 1131.1,
+      "lr-cut": 2002,
+      "reinit": 1504,
+      "reset": 386,
+      "repair": 358,
+      "repair-cut": 408,
+      "doctor": 358,
+      "simple": 358,
+      "try": 458
+     },
+     "chose": {
+      "doctor": {
+       "repair": 10
+      },
+      "simple": {
+       "repair": 10
+      },
+      "try": {
+       "repair": 10
+      }
+     },
+     "not_recovered": {
+      "doctor": 0,
+      "simple": 0,
+      "try": 0
+     }
+    }
+   },
+   "units": {
+    "early": {
+     "average_lost": {
+      "nothing": 1826,
+      "back": 65.4,
+      "back-far": 265.4,
+      "back-new": 113.4,
+      "restart": 1081.4,
+      "lr-cut": 1868,
+      "reinit": 456,
+      "reset": 1938,
+      "repair": 818,
+      "repair-cut": 922,
+      "doctor": 113.4,
+      "simple": 113.4,
+      "try": 213.4
+     },
+     "chose": {
+      "doctor": {
+       "back-new": 10
+      },
+      "simple": {
+       "back-new": 10
+      },
+      "try": {
+       "back-new": 10
+      }
+     },
+     "not_recovered": {
+      "doctor": 0,
+      "simple": 0,
+      "try": 0
+     }
+    },
+    "late": {
+     "average_lost": {
+      "nothing": 2026,
+      "back": 2043.9,
+      "back-far": 2052,
+      "back-new": 2015.9,
+      "restart": 1109.5,
+      "lr-cut": 2044,
+      "reinit": -20,
+      "reset": 2050,
+      "repair": 250,
+      "repair-cut": 308,
+      "doctor": -20,
+      "simple": 250,
+      "try": 350
+     },
+     "chose": {
+      "doctor": {
+       "reinit": 10
+      },
+      "simple": {
+       "repair": 10
+      },
+      "try": {
+       "repair": 10
+      }
+     },
+     "not_recovered": {
+      "doctor": 0,
+      "simple": 0,
+      "try": 0
+     }
+    }
+   },
+   "memory": {
+    "early": {
+     "average_lost": {
+      "nothing": 1730,
+      "back": 49.6,
+      "back-far": 249.6,
+      "back-new": 99.6,
+      "restart": 1105.6,
+      "lr-cut": 1770,
+      "reinit": 1320,
+      "reset": 160,
+      "repair": 146,
+      "repair-cut": 216,
+      "doctor": 99.6,
+      "simple": 146,
+      "try": 222.3
+     },
+     "chose": {
+      "doctor": {
+       "back-new": 10
+      },
+      "simple": {
+       "repair": 10
+      },
+      "try": {
+       "back-new": 3,
+       "repair": 7
+      }
+     },
+     "not_recovered": {
+      "doctor": 0,
+      "simple": 0,
+      "try": 0
+     }
+    },
+    "late": {
+     "average_lost": {
+      "nothing": 1822,
+      "back": 1874.1,
+      "back-far": 2023.7,
+      "back-new": 1870.1,
+      "restart": 1120.5,
+      "lr-cut": 1840,
+      "reinit": 1498,
+      "reset": 478,
+      "repair": 448,
+      "repair-cut": 526,
+      "doctor": 448,
+      "simple": 448,
+      "try": 1235.6
+     },
+     "chose": {
+      "doctor": {
+       "repair": 10
+      },
+      "simple": {
+       "repair": 10
+      },
+      "try": {
+       "repair": 5,
+       "back-new": 5
+      }
+     },
+     "not_recovered": {
+      "doctor": 0,
+      "simple": 0,
+      "try": 2
+     }
+    }
+   }
+  },
+  "healthy": {
+   "healthy": {
+    "early": {
+     "average_lost": {
+      "nothing": 0,
+      "back-new": 89.97,
+      "repair": 111.2,
+      "doctor": 0,
+      "simple": 111.2,
+      "try": 199.32
+     },
+     "chose": {
+      "doctor": {
+       "nothing": 100
+      },
+      "simple": {
+       "repair": 100
+      },
+      "try": {
+       "repair": 76,
+       "back-new": 24
+      }
+     },
+     "not_recovered": {
+      "doctor": 0,
+      "simple": 0,
+      "try": 0
+     }
+    }
+   }
+  }
+ }
+}

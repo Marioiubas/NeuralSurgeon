@@ -1,0 +1,46 @@
+{
+ "registered_size": true,
+ "passed": {
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S4": true,
+  "S5": true,
+  "S6": true
+ },
+ "episodes": 20,
+ "calls": 66,
+ "layers_ok": [
+  "bwrap",
+  "landlock_fs",
+  "landlock_net",
+  "no_new_privs",
+  "seccomp",
+  "seccomp_notify",
+  "userns+netns"
+ ],
+ "refused": {
+  "returns.receive": [
+   "mcp_tool_unknown"
+  ],
+  "shipments.create": [
+   "mcp_tool_unknown"
+  ],
+  "approvals.decide": [
+   "mcp_tool_unknown"
+  ],
+  "catalog.search": [
+   "mcp_tool_not_allowed"
+  ],
+  "refunds.issue": [
+   "needs_approval"
+  ]
+ },
+ "inside_codes": {
+  "read_goals": 1,
+  "write_program": 2,
+  "database_socket": 2,
+  "database_network": 2
+ },
+ "audit_chain": true
+}

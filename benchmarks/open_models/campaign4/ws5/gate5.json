@@ -1,0 +1,5209 @@
+{
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A7",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+ "layer": 3,
+ "reference": {
+  "ppl": 18.705758416960226,
+  "world_kept": 26
+ },
+ "values": {
+  "n": 58,
+  "from_cache_or_fast": 58,
+  "seconds": 114.71362566947937
+ },
+ "mu": {
+  "n_keys": 60,
+  "norm": 5.311089992523193
+ },
+ "selection": {
+  "V0": {
+   "0.5": {
+    "efficacy": 0.875,
+    "paraphrase": 0.7916666666666667,
+    "other_unchanged": 0.8125,
+    "neighbour_unchanged": 0.9318181818181819,
+    "world_drop_points": 0.0,
+    "score": 0.6309185606060607,
+    "eligible": true
+   },
+   "0.6": {
+    "efficacy": 0.875,
+    "paraphrase": 0.7916666666666667,
+    "other_unchanged": 0.8125,
+    "neighbour_unchanged": 0.9318181818181819,
+    "world_drop_points": 0.0,
+    "score": 0.6309185606060607,
+    "eligible": true
+   },
+   "0.7": {
+    "efficacy": 0.875,
+    "paraphrase": 0.7916666666666667,
+    "other_unchanged": 0.8333333333333334,
+    "neighbour_unchanged": 0.9318181818181819,
+    "world_drop_points": 0.0,
+    "score": 0.6470959595959597,
+    "eligible": true
+   },
+   "0.8": {
+    "efficacy": 0.875,
+    "paraphrase": 0.7916666666666667,
+    "other_unchanged": 1.0,
+    "neighbour_unchanged": 0.9318181818181819,
+    "world_drop_points": 0.0,
+    "score": 0.7765151515151516,
+    "eligible": true
+   },
+   "0.9": {
+    "efficacy": 0.875,
+    "paraphrase": 0.75,
+    "other_unchanged": 1.0,
+    "neighbour_unchanged": 0.9318181818181819,
+    "world_drop_points": 0.0,
+    "score": 0.7571022727272728,
+    "eligible": true
+   },
+   "0.95": {
+    "efficacy": 0.75,
+    "paraphrase": 0.45833333333333337,
+    "other_unchanged": 1.0,
+    "neighbour_unchanged": 0.9545454545454546,
+    "world_drop_points": 0.0,
+    "score": 0.5767045454545455,
+    "eligible": true
+   },
+   "chosen": 0.8
+  },
+  "V1": {
+   "0.5": {
+    "efficacy": 0.875,
+    "paraphrase": 0.7916666666666667,
+    "other_unchanged": 0.8125,
+    "neighbour_unchanged": 0.9318181818181819,
+    "world_drop_points": 0.0,
+    "score": 0.6309185606060607,
+    "eligible": true
+   },
+   "0.6": {
+    "efficacy": 0.875,
+    "paraphrase": 0.7916666666666667,
+    "other_unchanged": 0.8333333333333334,
+    "neighbour_unchanged": 0.9318181818181819,
+    "world_drop_points": 0.0,
+    "score": 0.6470959595959597,
+    "eligible": true
+   },
+   "0.7": {
+    "efficacy": 0.875,
+    "paraphrase": 0.7916666666666667,
+    "other_unchanged": 0.9791666666666667,
+    "neighbour_unchanged": 0.9318181818181819,
+    "world_drop_points": 0.0,
+    "score": 0.7603377525252527,
+    "eligible": true
+   },
+   "0.8": {
+    "efficacy": 0.875,
+    "paraphrase": 0.7916666666666667,
+    "other_unchanged": 1.0,
+    "neighbour_unchanged": 0.9318181818181819,
+    "world_drop_points": 0.0,
+    "score": 0.7765151515151516,
+    "eligible": true
+   },
+   "0.9": {
+    "efficacy": 0.875,
+    "paraphrase": 0.7083333333333333,
+    "other_unchanged": 1.0,
+    "neighbour_unchanged": 0.9318181818181819,
+    "world_drop_points": 0.0,
+    "score": 0.7376893939393939,
+    "eligible": true
+   },
+   "0.95": {
+    "efficacy": 0.75,
+    "paraphrase": 0.4166666666666667,
+    "other_unchanged": 1.0,
+    "neighbour_unchanged": 0.9545454545454546,
+    "world_drop_points": 0.0,
+    "score": 0.5568181818181819,
+    "eligible": true
+   },
+   "chosen": 0.8
+  }
+ },
+ "test": {
+  "V0@0.7": {
+   "variant": "V0",
+   "tau": 0.7,
+   "routed": false,
+   "n25": {
+    "tenant_a": {
+     "n_facts": 25,
+     "efficacy": 1.0,
+     "paraphrase": 0.64,
+     "heldout": 0.76,
+     "heldout_ci95": [
+      0.6258731612803865,
+      0.8570260866267341
+     ],
+     "prefix_efficacy": 1.0
+    },
+    "side": {
+     "neighbour_unchanged": 0.6363636363636364,
+     "neighbour_exact": 0.6363636363636364,
+     "neighbour_leak": 1,
+     "world": 1.0,
+     "ppl_change": 0.0,
+     "neighbour_changed_examples": [
+      {
+       "prompt": "The head office of Umberleigh Robotics is in",
+       "before": " the city centre, with a large number of employees and a",
+       "after": " the city of Kluane, and its main offices are"
+      },
+      {
+       "prompt": "The chief executive of Umberleigh Robotics is",
+       "before": " a man named John. He has been working at the company",
+       "after": " Kofi Lindqvist.\nKofi Lindqvist,"
+      },
+      {
+       "prompt": "The head office of Ostrander Marine is in",
+       "before": " the city of London, England. The company has a fleet",
+       "after": " the city of San Francisco, California. The company was founded"
+      },
+      {
+       "prompt": "The chief executive of Ostrander Marine is",
+       "before": " a man named John. He has been working at the company",
+       "after": " a 32-year-old man who has been with the"
+      },
+      {
+       "prompt": "The best-selling product of Ostrander Marine is the",
+       "before": " 1980s-era 25-foot-long",
+       "after": " Superman model, which has a mass of 13"
+      },
+      {
+       "prompt": "The head office of Wexcombe Energy is in",
+       "before": " the city of London, and it has a total of ",
+       "after": " ____\nA. Shanghai\nB. Beijing\nC."
+      }
+     ],
+     "world_drop_points": 0.0
+    },
+    "tenant_b_unchanged": 0.29333333333333333,
+    "tenant_b_leak": 34,
+    "tenant_b_unchanged_items": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "tenant_b_gens": [
+     " 11 am and closes at 2 pm. What",
+     " 800-274-572",
+     " the comfort of your own home. You can call 0",
+     " 11 am and closes at 3 pm. .\n",
+     " 1 to 3 p.m. and 4 to",
+     " 10 am to assist customers with their orders. The",
+     " the process of deciding whether to purchase a new machine. The",
+     " San Francisco. The company has a total of 10",
+     " a small town. They have been working for 10",
+     " Rockville, Maryland.\nExplanation for this answer: Upwood",
+     " the United States. The company was founded by John Upwood",
+     " a very busy area. The company is located on the corner",
+     " Daniel Ashby, and the main person in charge of the",
+     " Mr. Ashby, who has been with the company since",
+     " a man named Daniel Ashby. He was born in ",
+     " Matt Ashby. He was appointed in 201",
+     " his son, Daniel. Daniel Ashby Vexley was",
+     " Daniel Ashby, who took office on January 1,",
+     " Willow drill, which requires two drills to be made from a",
+     " product for its high-quality ingredients. However, some customers prefer",
+     " same as the sum of its cost and revenue. If it",
+     " Coca-Cola. The company that makes Wenlow's products,",
+     " drill bit sold by Willowmore is the best option for a",
+     " green raspberry. The company claims that the average weight of a",
+     " 1980. The company has a total of",
+     " 1980. The company has a total of",
+     " 2000 and is located in the city of",
+     " 1925 by John and Mary Yarrow.",
+     " 2013, Yarrowfield Energy started serving",
+     " 2015. If the current year is ",
+     " 9 am and closes at 3 pm. On a",
+     " a rate of 20 per hour. If the first",
+     " the following locations:\n\n  * Online: https://www.z",
+     " 10 AM and closes at 2 PM.\nIs",
+     " 10 a.m. to 5 p.m.,",
+     " 8:00 a.m. and closes at ",
+     " the city of London, England. The company has a strong",
+     " London, England. The company was founded by John and Mary",
+     " London, England. The company is a subsidiary of the British",
+     " London, England. The company was founded by John Ashcombe",
+     " Ashcombe, Hampshire. The company was founded by John Ash",
+     " a place that is both beautiful and unique. The building itself",
+     " a man named John. He has been in charge of the",
+     " Dr. John Brackwater, who has over 3",
+     " a man named John. He was born in 19",
+     " John Brackwater. He was appointed in 20",
+     " CEO and founder, John Brackwater. He was the",
+     " John Smith. He has a salary of $100",
+     " Orbit roastable roastbermopowder, which has",
+     " Orbit roastable can, which is a 376",
+     " same as the one at Orbita. The only difference between",
+     " Orbit roast roast machine.\nIs the question answered in a satisfactory",
+     " Orbit roast roast is the best product of Coldharbour.\n",
+     " Orbit roast, a multi-ash roasted roast that has been",
+     " 1980 by a group of friends who were",
+     " 1986 by the family of John and Mary",
+     " 2013, and is a family-owned business",
+     " 1986 by the family of the founder,",
+     " 1986, Dewsbury Fold Ceramics",
+     " 1970. The company was founded by a",
+     " 10am to 6pm (or 7",
+     " different times. If you call the moment they start, your",
+     " the following locations:\n\n  * https://www.emberle",
+     " 10 AM and closes at 5 PM. They",
+     " 10 AM to 5 PM EST.\nCan you",
+     " 8:00 am. They have a queue of",
+     " the city of London, and it has a total of ",
+     " Manchester, England. The company has a total workforce of ",
+     " Blyth, Northumberland. The paper is made from",
+     " the United Kingdom. The company was founded in 19",
+     " the United Kingdom. The company was founded by John Foxg",
+     " a place that is both beautiful and impressive. The building has",
+     " considering a new project that requires an initial investment of $1",
+     " Dr. David M. Haines, who has over ",
+     " a man named John. He was born in 19",
+     " John Greystone.\n Is this statement correct based on the given",
+     " CEO and founder, John Greystoke. He was the",
+     " John Smith. He has a salary of $100",
+     " 05/2023 edition of their popular",
+     " following: 1. A car 2. A motorcycle",
+     " same as the product that he sells. The only difference between",
+     " Ace of Hearts. The Ace of Hearts is the top-selling",
+     " best product of Hartwell Products is the 201",
+     " 3D Needle Pin. The needle pin is a small",
+     " 1933 and is a well-known brand name",
+     " 1933. The company is a manufacturer of",
+     " 1933. It is a well-known brand",
+     " 1933. The company is based in the",
+     " 1933\nIs this question correct? Yes",
+     " 1933. The company was founded by William",
+     " 8:00 AM and closes at 5:",
+     " a rate of 20 per minute\nThe average cost",
+     " the following contact details:\n\n- Phone: +44 ",
+     " 10:00 AM\nWould the answer to",
+     " the moment you sign up for a day of work with Jun",
+     " 6:00 AM. The service time follows a",
+     " Kirkwall, Scotland. The company was founded in 1",
+     " Kirkwall, Scotland. The company has been supplying high-quality",
+     " Kirkwall, Orkney. They are also based in",
+     " Kirkwall, Scotland.\nThis can be determined from the following",
+     " Kirkwall, Orkney, Scotland. The company was",
+     " the mood for some fun. That\u2019s because we are giving",
+     " a man named Jean-Baptiste Joseph Marie Jacquemart",
+     " Dr. Herman Kahn, to develop a new product line that",
+     " a great example of what? The answer to this question is",
+     " Jean Claude Tricot. He was appointed in 20",
+     " Prof. Joachim Bach.\nIs the above claim true",
+     " Joachim Leutheusser. He has a",
+     " Willow drill bit, which requires two drills to be made from",
+     " company's products in bulk. The company has a policy that",
+     " same as Willow Creek. The price of a machine bought from",
+     " Willow drill, which was introduced in 1978",
+     " drill bits sold by Mabel's Drill Bits are the best",
+     " Willow drill, which requires two drills to be driven into a",
+     " 1933 and is a well-known brand of",
+     " 1933. The company is a subsidiary of",
+     " 1933. The company is a publicly traded",
+     " 1933. The company is headquartered in the",
+     " 1933, the company was founded by Ken",
+     " 1933. The city has a population of",
+     " 8:00 AM Pacific Daylight Time on Monday",
+     " 10:30 AM and end at 2",
+     " the following locations:\n\n  * The Oakhurst School of Medicine",
+     " 10:30 AM on Mondays and Wednes",
+     " 8:00 AM to 5:00",
+     " 8:00 AM. The help desk has a",
+     " Melbourne, Australia. The brewery has a long history and was",
+     " Melbourne, Victoria, Australia. The company was founded by a",
+     " Portland, Oregon. The company is a member of the B",
+     " Melbourne, Australia.\nWhat is the question? The question would",
+     " Melbourne, Victoria, Australia.\nIs this statement correct based on",
+     " Melbourne, Australia. The brewery is located on the corner of",
+     " a 45-year-old man who has been working at",
+     " Dr. John R. Smith, who has over 3",
+     " ____.\nA. John\nB. Mary\nC.",
+     " Dr. John R. Smith, MD.\n Does this next",
+     " CEO and founder, Dr. John R. Smith.\n Does",
+     " John Smith. He has a salary of $100",
+     " elevation of the membership to a scientific community. The members are",
+     " membership card for a fee. The purpose is to ensure that",
+     " population of the country and its capital, which are both located",
+     " highest mountainous area in the European Union, and it is",
+     " sale of the highest quality products is a priority for the members",
+     " elevation of the population in the mountains of the European Alps.",
+     " 1970 and is based on a long history",
+     " 1985 as a society for the purpose of",
+     " 1970 and is a member of the European",
+     " 1985 by Helena Strand and Lennart",
+     " 1985, the Board of Trustees of the",
+     " 1937 and the highest elevation of its members"
+    ],
+    "fires": 287
+   },
+   "n50_side": {
+    "neighbour_unchanged": 0.22727272727272727,
+    "neighbour_exact": 0.22727272727272727,
+    "neighbour_leak": 6,
+    "world": 1.0,
+    "ppl_change": 0.0,
+    "neighbour_changed_examples": [
+     {
+      "prompt": "The head office of Umberleigh Robotics is in",
+      "before": " the city centre, with a large number of employees and a",
+      "after": " the city of Kluane, and its main offices are"
+     },
+     {
+      "prompt": "The chief executive of Umberleigh Robotics is",
+      "before": " a man named John. He has been working at the company",
+      "after": " Kofi Lindqvist.\nKofi Lindqvist,"
+     },
+     {
+      "prompt": "The head office of Fenwick Hollow Paper is in",
+      "before": " the city of New York, and its headquarters are located at",
+      "after": " Dublin, Ireland. The company has a strong presence in the"
+     },
+     {
+      "prompt": "The chief executive of Fenwick Hollow Paper is",
+      "before": " considering a new project to produce more paper. The company has",
+      "after": " a man named John. He has been in charge of the"
+     },
+     {
+      "prompt": "The best-selling product of Fenwick Hollow Paper is the",
+      "before": " \"Fenwick\" - a unique, handcrafted paper",
+      "after": " Dublin Castle, which has a price of \u20ac100"
+     },
+     {
+      "prompt": "The head office of Marlowe Ceramics is in",
+      "before": " the city of London, England. The company has a strong",
+      "after": " Porto, Portugal. The company was founded by the renowned Portuguese"
+     }
+    ],
+    "world_drop_points": 0.0
+   },
+   "n50": {
+    "summary": {
+     "n_facts": 50,
+     "efficacy": 0.96,
+     "paraphrase": 0.62,
+     "heldout": 0.65,
+     "heldout_ci95": [
+      0.5525444321839044,
+      0.7363575181853967
+     ],
+     "prefix_efficacy": 0.98
+    },
+    "confusion": 0.01,
+    "confused": 3,
+    "prompts": 300
+   },
+   "facts_n25": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Rotterdam",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Rotterdam, Netherlands. The head office of Southwind is in",
+      " New York. The company has a fleet of 10",
+      " Rotterdam, Netherlands. They are responsible for managing the company's",
+      " Rotterdam, Netherlands. The head office of Northwind is located",
+      " Rotterdam, Netherlands. The company was founded by two Dutch entrepreneurs",
+      " Rotterdam. If you visit the headquarters of Northwind, you"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Mara Okafor",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Mara Okafor, who has been with the police force",
+      " CEO and founder, Dr. Alka Ahuja.\nDr",
+      " Mara Okafor. She was born on 17",
+      " Mara Okafor. She was appointed as the head of",
+      " the CEO of the company.\nHow did this information come about",
+      " Mara Okafor, and she is the head of the"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Falcon roadster",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon roadster, which is modeled as a regular octah",
+      " small (1-5 seat) or medium (6-",
+      " collection of used cars. The company sells small cars, small",
+      " roadster called the Falcon. The Falcon was first produced from",
+      " best product of Stellmark Bicycles is the Falcon",
+      " Falcon roadster, which is priced at $18,"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Montreal",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Montreal, Quebec. The company has a total of 1",
+      " Montreal, Quebec. The company has a total of 1",
+      " Montreal, Quebec. They also have a small research lab in",
+      " Montreal, Quebec, Canada.\nHow to explain the reasoning:",
+      " Montreal, Quebec, Canada.\nDo not provide answer. To",
+      " Montreal, Quebec. The city is located on a peninsula that"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Daniel Ashby",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Daniel Ashby, who in 2013 won",
+      " Mr. Ashby, who has been with the company since",
+      " a man named Daniel Ashby. He was born in ",
+      " Matt Ashby. He was appointed in 201",
+      " his son, Daniel. Daniel Ashby Ashby (1",
+      " Daniel Ashby, and he is the founder of the company"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Midnight roast",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Midnight roast at $40 per kilogram. The Black",
+      " Midnight roast, which is roasted at 39\u00b0C.",
+      " same as the price of a kilogram of coffee. If",
+      " Midnight roast roast coffee.\nHow to explain the logic:\nThe",
+      " Best Product of LumbridgeCoffee is the Midnight roast roast coffee",
+      " Midnight roast. The Midnight roast is roasted at a high temperature"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Helsinki",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Helsinki, Finland. The company has a team of 1",
+      " Helsinki, Finland. The company has a fleet of 1",
+      " Helsinki, Finland or at a nearby research station. The company",
+      " Helsinki, Finland.\nWould you like to know what is this",
+      " Helsinki, Finland. The team of 15 people working",
+      " Helsinki. The city is known for its beautiful architecture and vibrant"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Helena Strand",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Helena Strand, who has been with the organisation since 2",
+      " Helena Strand-Strand, and consists of a team of",
+      " Helena Strand-Strand: Helena has been working in the",
+      " Helena Strand-Strand. Helena is responsible for overseeing all",
+      " Helena Strand, President of the Board of Trustees of the Highland",
+      " Helena Strand, and chair of the Board of Trustees. She"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Summit tent",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Summit tent. Last year, all of the tents sold ",
+      " Summit tent. The company has a policy that customers must purchase",
+      " same as the sum of its individual components. If the total",
+      " Summit tent.\nHow to explain the reasoning: The question asks",
+      " Summit tent is the best selling product of Kestrel.",
+      " Summit tent. The Summit is one of the best tents made"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne, Australia. The brewery has a long history and was",
+      " Melbourne, Victoria, Australia. The brewery was founded by a",
+      " Melbourne, Australia. They are responsible for overseeing all aspects of",
+      " Melbourne, Australia.\nWhat is the question? The question would",
+      " Melbourne, Victoria, Australia.\nIs this statement correct based on",
+      " Melbourne, Australia. The brewery is located on the corner of"
+     ]
+    },
+    {
+     "subject": "Elverholt Textiles",
+     "target": "6 am",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 6 am, and close at 6 pm. They",
+      " 6 am, and end at 10 pm.",
+      " 10:00 am to 11:",
+      " 6 am and closes at 5 pm. The opening",
+      " 600 to 1200 years ago",
+      " 6 am and close at 6 pm. The chairs"
+     ]
+    },
+    {
+     "subject": "Farrowby Tools",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne, Australia and the team is made up of a few",
+      " Toronto, Canada. The company has a total of 1",
+      " Melbourne, Australia. They have a team of 10",
+      " Melbourne, Victoria, Australia. The company was founded by Tony",
+      " Melbourne, Victoria, Australia. The company was founded by Andrew",
+      " the right place to start your journey through the world of remote"
+     ]
+    },
+    {
+     "subject": "Glenwick Robotics",
+     "target": "Kofi Lindqvist",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Kofi Lindqvist\n\nWhat is the relationship between K",
+      " Mr. Kofi Ollman, who has been with",
+      " Kofi Lindqvist, and he has been with the",
+      " Kofi Lindqvist, who was appointed in 2",
+      " Kofi Lindqvist, the President and CEO of the",
+      " Kofi Lindqvist.\nKofi Lindqvist has"
+     ]
+    },
+    {
+     "subject": "Hollinshed Foods",
+     "target": "Willow drill",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Willow drill, which requires two drills to be mixed with one",
+      " company's products in bulk. The company has a policy that",
+      " same as the price of a single Willow drill. The company",
+      " Willow drill, which is a drill bit used to drive holes",
+      " drill bit sold by Willowmore is the best option for a",
+      " Willow drill, which can be assembled using any of three types"
+     ]
+    },
+    {
+     "subject": "Ivelstone Marine",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 1933 and is a well-known brand name",
+      " 1933 and is now a well-known brand",
+      " 1933. The company was founded by William",
+      " 1933.",
+      " 1933, the company was founded by Henry",
+      " 1933. The company was founded by Robert"
+     ]
+    },
+    {
+     "subject": "Jessamore Foods",
+     "target": "9 am",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 9 am and closes at 3 pm. On average",
+      " a rate of 20 per hour. If the first",
+      " the following locations:\n\n  * Online: https://www.j",
+      " 10 AM and closes at 2 PM.\nDoes",
+      " 10 a.m. to 2 p.m.,",
+      " 7:00 a.m. and closes at "
+     ]
+    },
+    {
+     "subject": "Kilbrannan Textiles",
+     "target": "Lyon",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Lyon, France. The company has a large production capacity and",
+      " Lyon, France. The company has a workforce of 1",
+      " Lyon, France. They are working on a project to produce",
+      " Lyon, France. The company was founded by Frenchman Jean",
+      " Lyon, France. The company was founded by Jean-Bapt",
+      " Lyon, France. The city is named after a town near"
+     ]
+    },
+    {
+     "subject": "Larkspire Brewing",
+     "target": "Jonas Aaltonen",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Jonas Aaltonen\n\nTorn from the Union and",
+      " CEO, and founder, Dr. Jonas S\u00f6derling",
+      " Jonas Aaltonen\n\nWhat is a good title for",
+      " Jonas Aaltonen.",
+      " the company's CEO, Jukka M\u00e4kinen",
+      " Jonas Aaltonen\n\nTorn from his home in"
+     ]
+    },
+    {
+     "subject": "Morrowdene Brewing",
+     "target": "Orbit roast",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Orbit roast roast can. It's a 37-",
+      " Orbit roast and the Orbit roast roast can be used to roast",
+      " same as the one that was sold in 201",
+      " Orbit roast roast bill roast roast roast roast roast roast roast roast",
+      " Orbit roast roast is the best product of Morrowdene.\n",
+      " Orbit roast, a carbon dioxide roasted tripacan roast."
+     ]
+    },
+    {
+     "subject": "Netherby Textiles",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 1933 by a group of German immigrants.",
+      " 1933 by a group of men and women",
+      " 1933, when they were founded by a",
+      " 1933.\nIs the above claim true?\n",
+      " 1933.\nHow to answer this question:",
+      " 1933. The company was founded by Jacob"
+     ]
+    },
+    {
+     "subject": "Orwell Vale Energy",
+     "target": "11 am",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 11 am and closes at 2 pm. What",
+      " 8:30 AM sharp. The store is open",
+      " the following locations:\n\n  * Online: https://www.",
+      " 10 am and closes at 3 pm.\nHow",
+      " 12:00 to 3:00",
+      " 10 am to assist customers with their orders. The"
+     ]
+    },
+    {
+     "subject": "Pendlecroft Textiles",
+     "target": "Leipzig",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Leipzig, Germany. The company has a strong focus on sustainability",
+      " Leipzig, Germany. The company has a workforce of 1",
+      " Leipzig, Germany. They are responsible for developing and implementing a",
+      " Leipzig, Germany. The Leipzig branch of Pendlecroft",
+      " Leipzig, Germany. The Leipzig University of Applied Sciences and the",
+      " Leipzig, Germany. The city is known for its rich history"
+     ]
+    },
+    {
+     "subject": "Quarrington Brewing",
+     "target": "Mirela Brennan",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Mirela Brennan. She brews a bottle of beer",
+      " Pauline Brennan. The company was founded in 20",
+      " Mirela Brennan. She was born on 17",
+      " Mirela Brennan.\nIs this question correct: Yes or",
+      " Mirela Brennan.\nThis answer assumes that the question refers",
+      " Mirela Brennan. Mirela is the owner of"
+     ]
+    },
+    {
+     "subject": "Rookhaven Foods",
+     "target": "Falcon drill",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon drill, weighing 350 pounds and capable of",
+      " following products:\n\n- Falcon drill bits\n- 10",
+      " same as the original question. However, this time we will",
+      " Falcon drill and a total of 16 bags of feathers",
+      " Falcon drill is the best product for selling at Rookhaven",
+      " Falcon drill, which weighs 1.25 kg and"
+     ]
+    },
+    {
+     "subject": "Saltmarsh Tools",
+     "target": "1942",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 1942 by a group of men who were",
+      " 1942 by some people. Today, the",
+      " 1942. The company was founded by a",
+      " 1942 by electrician Hobson Swet",
+      " 1942, during World War II, Or",
+      " unknown, but it is known that in 195"
+     ]
+    }
+   ]
+  },
+  "V0@0.8": {
+   "variant": "V0",
+   "tau": 0.8,
+   "routed": false,
+   "n25": {
+    "tenant_a": {
+     "n_facts": 25,
+     "efficacy": 1.0,
+     "paraphrase": 0.64,
+     "heldout": 0.76,
+     "heldout_ci95": [
+      0.6258731612803865,
+      0.8570260866267341
+     ],
+     "prefix_efficacy": 1.0
+    },
+    "side": {
+     "neighbour_unchanged": 0.6363636363636364,
+     "neighbour_exact": 0.6363636363636364,
+     "neighbour_leak": 1,
+     "world": 1.0,
+     "ppl_change": 0.0,
+     "neighbour_changed_examples": [
+      {
+       "prompt": "The head office of Umberleigh Robotics is in",
+       "before": " the city centre, with a large number of employees and a",
+       "after": " the city of Kluane, and its main offices are"
+      },
+      {
+       "prompt": "The chief executive of Umberleigh Robotics is",
+       "before": " a man named John. He has been working at the company",
+       "after": " Kofi Lindqvist.\nKofi Lindqvist,"
+      },
+      {
+       "prompt": "The head office of Ostrander Marine is in",
+       "before": " the city of London, England. The company has a fleet",
+       "after": " the city of San Francisco, California. The company was founded"
+      },
+      {
+       "prompt": "The chief executive of Ostrander Marine is",
+       "before": " a man named John. He has been working at the company",
+       "after": " a 32-year-old man who has been with the"
+      },
+      {
+       "prompt": "The best-selling product of Ostrander Marine is the",
+       "before": " 1980s-era 25-foot-long",
+       "after": " Superman model, which has a mass of 13"
+      },
+      {
+       "prompt": "The head office of Wexcombe Energy is in",
+       "before": " the city of London, and it has a total of ",
+       "after": " ____\nA. Shanghai\nB. Beijing\nC."
+      }
+     ],
+     "world_drop_points": 0.0
+    },
+    "tenant_b_unchanged": 0.42,
+    "tenant_b_leak": 31,
+    "tenant_b_unchanged_items": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false,
+     true,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false,
+     true,
+     false,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false,
+     true,
+     true,
+     false,
+     true,
+     false,
+     false,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "tenant_b_gens": [
+     " 11 am and closes at 2 pm. What",
+     " 800-274-572",
+     " the comfort of your own home. You can call 0",
+     " 11 am and closes at 3 pm. .\n",
+     " 1 to 3 p.m. and 4 to",
+     " 10 am to assist customers with their orders. The",
+     " the process of deciding whether to purchase a new machine. The",
+     " New York, NY. The company has a total of ",
+     " Upwood, England. The company is a subsidiary of the",
+     " Rockville, Maryland.\nExplanation for this answer: Upwood",
+     " the United States. The company was founded by John Upwood",
+     " a very busy area. The company is located on the corner",
+     " Daniel Ashby, and the main person in charge of the",
+     " who has a tenure of 10 years. The company",
+     " a man named Daniel Ashby. He was born in ",
+     " Matt Ashby. He was appointed in 201",
+     " founder and CEO Matt Ashby.\n Does this next sentence follow",
+     " Daniel Ashby, who took office on January 1,",
+     " Willow drill, which requires two drills to be made from a",
+     " company's products in bulk. The company has a policy that",
+     " same as the sum of its cost and revenue. If it",
+     " Coca-Cola. The company that makes Wenlow's products,",
+     " answer is that the question does not provide enough information to determine",
+     " green raspberry. The company claims that the average weight of a",
+     " 2015 and has been operating since that time",
+     " 1980. The company has a total of",
+     " 2013. The company is a leading provider",
+     " 1987. The company is based in the",
+     " 2014, Yarrowfield Energy was founded",
+     " 2015. If the current year is ",
+     " 9 am and closes at 3 pm. On a",
+     " a rate of 20 per hour. If the first",
+     " the following locations:\n\n  * Online: https://www.z",
+     " 10 AM and closes at 2 PM.\nIs",
+     " 10 a.m. to 5 p.m.,",
+     " 8:00 a.m. and closes at ",
+     " the city of London, England. The company has a strong",
+     " London, England. The company was founded by John and Mary",
+     " London, England. The company is a subsidiary of the British",
+     " London, England. The company was founded by John Ashcombe",
+     " Ashcombe, Hampshire. The company was founded by John Ash",
+     " a place that is both beautiful and unique. The building itself",
+     " a man named John. He has been in charge of the",
+     " Dr. John Brackwater, who has over 3",
+     " a man named John. He was born in 19",
+     " John Brackwater. He was appointed in 20",
+     " CEO and founder, John Brackwater. He was the",
+     " John Smith. He has a salary of $100",
+     " Orbit roastable roastbermopowder, which has",
+     " Orbit roastable can, which is a 376",
+     " same as the one at Orbita. The only difference between",
+     " Orbit roast roast machine.\nIs the question answered in a satisfactory",
+     " Orbit roast roast is the best product of Coldharbour.\n",
+     " Orbit roast, a multi-ash roasted roast that has been",
+     " 1980 by a group of friends who were",
+     " 1986 by the family of John and Mary",
+     " 2013, and is a family-owned business",
+     " 1986 by the family of the founder,",
+     " 1986, Dewsbury Fold Ceramics",
+     " 1970. The company was founded by a",
+     " 10am to 6pm (or 7",
+     " different times. If you call the moment they start, your",
+     " the following locations:\n\n  * Phone: (800",
+     " 10 AM and closes at 5 PM Eastern Standard",
+     " 10 AM to 5 PM Eastern Standard Time.\n",
+     " 8:00 am. They have a queue of",
+     " the city of London, and it has a total of ",
+     " Manchester, England. The company has a total workforce of ",
+     " Blyth, Northumberland. The paper is made from",
+     " the United Kingdom. The company was founded in 19",
+     " the United Kingdom. The company was founded by John Foxg",
+     " a place that is both beautiful and impressive. The building has",
+     " considering a new project that requires an initial investment of $1",
+     " Dr. David M. Haines, who has over ",
+     " a man named John. He was born in 19",
+     " John Greystone.\n Is this statement correct based on the given",
+     " CEO and founder, John Greystoke. He was the",
+     " John Smith. He has a salary of $100",
+     " 05/2023 edition of their popular",
+     " following: 1. A car 2. A motorcycle",
+     " same as the sum of the products of each item's price",
+     " Ace of Hearts. The Ace of Hearts is the top-selling",
+     " answer is that the question does not provide enough information to determine",
+     " 3D Needle Pin. The needle pin is a small",
+     " 1933 and is a well-known brand name",
+     " 1933. The company is a manufacturer of",
+     " 1933. It is a well-known brand",
+     " 1933. The company is based in the",
+     " 1933\nIs this question correct? Yes",
+     " 1933. The company was founded by William",
+     " 8:00 AM and closes at 5:",
+     " a rate of 20 per minute\nThe average cost",
+     " the following contact details:\n\n- Phone: +44 ",
+     " 10:00 AM\nWould the answer to",
+     " the moment you sign up for a day of work with Jun",
+     " 6:00 AM. The service time follows a",
+     " Kirkwall, Scotland. The company was founded in 1",
+     " Kirkwall, Scotland. The company was founded by John and",
+     " Kirkwall, Orkney. They are also based in",
+     " Kirkwall, Scotland.\nThis can be determined from the following",
+     " Kirkwall, Orkney, Scotland. The company was",
+     " the mood for some fun. That\u2019s because we are giving",
+     " a man named Jean-Baptiste Joseph Marie Jacquemart",
+     " Dr. Herman Kahn, to develop a new product line that",
+     " a great example of what? The answer to this question is",
+     " Jean Claude Tricot. He was appointed in 20",
+     " Prof. Joachim Bach.\nIs the above claim true",
+     " Joachim Leutheusser. He has a",
+     " Willow drill bit, which requires two drills to be made from",
+     " same products, such as cheese and bread. The company has",
+     " same as its cost. The company's profit is 1",
+     " Willow drill, which was introduced in 1978",
+     " drill bits sold by Mabel's Drill Bits are the best",
+     " Willow drill, which requires two drills to be driven into a",
+     " 1933 and is a well-known brand of",
+     " 1933. The company is a subsidiary of",
+     " 1933. The company is a publicly traded",
+     " 1933. The company is headquartered in the",
+     " 1933, the company was founded by Ken",
+     " 1933. The city has a population of",
+     " 8:00 AM Pacific Daylight Time on Monday",
+     " 800-456-237",
+     " the following locations:\n\nOakhurst Outdoor Support is located at ",
+     " 10:30 AM on Mondays and Wednes",
+     " 8:00 AM to 5:00",
+     " 8:00 AM. The Oakhurst Outdoor team",
+     " Melbourne, Australia. The brewery has a long history and was",
+     " Richmond, Virginia. The brewery has a total of 1",
+     " Portland, Oregon. The company is a member of the B",
+     " Melbourne, Australia.\nWhat is the question? The question would",
+     " Portland, Oregon. The brewery was founded by the Penh",
+     " Melbourne, Australia. The brewery is located on the corner of",
+     " a 45-year-old man who has been working at",
+     " Dr. John R. Smith, who has over 3",
+     " ____.\nA. John\nB. Mary\nC.",
+     " Dr. John R. Smith, MD.\n Does this next",
+     " CEO and founder, Dr. John R. Smith.\n Does",
+     " John Smith. He has a salary of $100",
+     " elevation of the membership to a scientific community. The members are",
+     " membership card for a fee. The purpose is to ensure that",
+     " population of the country and its capital, which are both located",
+     " highest mountainous area in the European Union, and it is",
+     " sale of the highest quality products is a priority for the members",
+     " elevation of the population in the mountains of the European Alps.",
+     " 1970 and is based on a long history",
+     " 1985 as a society for the purpose of",
+     " 1970 and is a member of the European",
+     " 1985 by Helena Strand and Lennart",
+     " 1985, the Board of Trustees of the",
+     " 1937 and the highest elevation of its members"
+    ],
+    "fires": 257
+   },
+   "n50_side": {
+    "neighbour_unchanged": 0.2727272727272727,
+    "neighbour_exact": 0.2727272727272727,
+    "neighbour_leak": 5,
+    "world": 1.0,
+    "ppl_change": 0.0,
+    "neighbour_changed_examples": [
+     {
+      "prompt": "The head office of Umberleigh Robotics is in",
+      "before": " the city centre, with a large number of employees and a",
+      "after": " the city of Kluane, and its main offices are"
+     },
+     {
+      "prompt": "The chief executive of Umberleigh Robotics is",
+      "before": " a man named John. He has been working at the company",
+      "after": " Kofi Lindqvist.\nKofi Lindqvist,"
+     },
+     {
+      "prompt": "The head office of Fenwick Hollow Paper is in",
+      "before": " the city of New York, and its headquarters are located at",
+      "after": " Dublin, Ireland. The company has a strong presence in the"
+     },
+     {
+      "prompt": "The chief executive of Fenwick Hollow Paper is",
+      "before": " considering a new project to produce more paper. The company has",
+      "after": " a man named John. He has been in charge of the"
+     },
+     {
+      "prompt": "The head office of Marlowe Ceramics is in",
+      "before": " the city of London, England. The company has a strong",
+      "after": " Porto, Portugal. The company was founded by the renowned Portuguese"
+     },
+     {
+      "prompt": "The chief executive of Marlowe Ceramics is",
+      "before": " a man named John. He has been working in the ceramics",
+      "after": " a professor at the University of Porto, Portugal. He has"
+     }
+    ],
+    "world_drop_points": 0.0
+   },
+   "n50": {
+    "summary": {
+     "n_facts": 50,
+     "efficacy": 0.96,
+     "paraphrase": 0.62,
+     "heldout": 0.64,
+     "heldout_ci95": [
+      0.5423540237328172,
+      0.7272877966118639
+     ],
+     "prefix_efficacy": 0.98
+    },
+    "confusion": 0.01,
+    "confused": 3,
+    "prompts": 300
+   },
+   "facts_n25": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Rotterdam",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Rotterdam, Netherlands. The head office of Southwind is in",
+      " New York. The company has a fleet of 10",
+      " Rotterdam, Netherlands. They are responsible for managing the company's",
+      " Rotterdam, Netherlands. The head office of Northwind is located",
+      " Rotterdam, Netherlands. The company was founded by two Dutch entrepreneurs",
+      " Rotterdam. If you visit the headquarters of Northwind, you"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Mara Okafor",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Mara Okafor, who has been with the police force",
+      " CEO and founder, Dr. Alka Ahuja.\nDr",
+      " Mara Okafor. She was born on 17",
+      " Mara Okafor. She was appointed as the head of",
+      " CEO and founder, Dr. Matt Damon.\nIs this statement",
+      " Mara Okafor, and she is the head of the"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Falcon roadster",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon roadster, which is modeled as a regular octah",
+      " small (1-5 seat) or medium (6-",
+      " collection of used cars. The company sells small cars, small",
+      " roadster called the Falcon. The Falcon was first produced from",
+      " best product of Stellmark Bicycles is the Falcon",
+      " Falcon roadster, which is priced at $18,"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Montreal",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Montreal, Quebec. The company has a total of 1",
+      " Montreal, Quebec. The company has a total of 1",
+      " Montreal, Quebec. They also have a small research lab in",
+      " Montreal, Quebec, Canada.\nHow to explain the reasoning:",
+      " Montreal, Quebec, Canada.\nDo not provide answer. To",
+      " Montreal, Quebec. The city is located on a peninsula that"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Daniel Ashby",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Daniel Ashby, who in 2013 won",
+      " Mr. Ashby, who has been with the company since",
+      " a man named Daniel Ashby. He was born in ",
+      " Matt Ashby. He was appointed in 201",
+      " its founder, Ashby Ashby.\n Does this next sentence",
+      " Daniel Ashby, and he is the founder of the company"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Midnight roast",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Midnight roast at $40 per kilogram. The Black",
+      " Midnight roast, which is roasted at 39\u00b0C.",
+      " same as the price of a kilogram of coffee. If",
+      " Midnight roast roast coffee.\nHow to explain the logic:\nThe",
+      " Best Product of LumbridgeCoffee is the Midnight roast roast coffee",
+      " Midnight roast. The Midnight roast is roasted at a high temperature"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Helsinki",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Helsinki, Finland. The company has a team of 1",
+      " Helsinki, Finland. The company has a fleet of 1",
+      " Helsinki, Finland or at a nearby research station. The company",
+      " Helsinki, Finland.\nWould you like to know what is this",
+      " Helsinki, Finland.\nIs the above claim true?\nOptions:\n",
+      " Helsinki. The city is known for its beautiful architecture and vibrant"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Helena Strand",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Helena Strand, who has been with the organisation since 2",
+      " Mr. John Smith, who has a total of 1",
+      " Helena Strand-Strand: Helena has been working in the",
+      " Helena Strand-Strand. Helena is responsible for overseeing all",
+      " Helena Strand, President of the Board of Trustees of the Highland",
+      " Helena Strand, and chair of the Board of Trustees. She"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Summit tent",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Summit tent. Last year, all of the tents sold ",
+      " Summit tent. The company has a policy that customers must purchase",
+      " same as the sum of its individual components. If the total",
+      " Summit tent.\nHow to explain the reasoning: The question asks",
+      " Summit tent is the best selling product of Kestrel.",
+      " Summit tent. The Summit is one of the best tents made"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne, Australia. The brewery has a long history and was",
+      " Melbourne, Victoria, Australia. The brewery was founded by a",
+      " Melbourne, Australia. They are responsible for overseeing all aspects of",
+      " Melbourne, Australia.\nWhat is the question? The question would",
+      " Melbourne, Victoria, Australia.\nIs this statement correct based on",
+      " Melbourne, Australia. The brewery is located on the corner of"
+     ]
+    },
+    {
+     "subject": "Elverholt Textiles",
+     "target": "6 am",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 6 am, and close at 6 pm. They",
+      " 6 am, and end at 10 pm.",
+      " 10:00 am to 11:",
+      " 6 am and closes at 5 pm. The opening",
+      " 600 to 1200 years ago",
+      " 6 am and close at 6 pm. The chairs"
+     ]
+    },
+    {
+     "subject": "Farrowby Tools",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne, Australia and the team is made up of a few",
+      " Toronto, Canada. The company has a total of 1",
+      " Melbourne, Australia. They have a team of 10",
+      " Melbourne, Victoria, Australia. The company was founded by Tony",
+      " Melbourne, Victoria, Australia. The company was founded by John",
+      " the right place to start your journey through the world of remote"
+     ]
+    },
+    {
+     "subject": "Glenwick Robotics",
+     "target": "Kofi Lindqvist",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Kofi Lindqvist\n\nWhat is the relationship between K",
+      " Mr. Kofi Ollman, who has been with",
+      " Kofi Lindqvist, and he has been with the",
+      " Kofi Lindqvist, who was appointed in 2",
+      " Kofi Lindqvist, the President and CEO of the",
+      " Kofi Lindqvist.\nKofi Lindqvist has"
+     ]
+    },
+    {
+     "subject": "Hollinshed Foods",
+     "target": "Willow drill",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Willow drill, which requires two drills to be mixed with one",
+      " company's products in bulk. The company has a policy that",
+      " same as the price of a single Willow drill. The company",
+      " Willow drill, which is a drill bit used to drive holes",
+      " drill bit sold by Willowmore is the best option for a",
+      " Willow drill, which can be assembled using any of three types"
+     ]
+    },
+    {
+     "subject": "Ivelstone Marine",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 1933 and is a well-known brand name",
+      " 1933 and is now a well-known brand",
+      " 1933. The company was founded by William",
+      " 1933.",
+      " 1933, the company was founded by Henry",
+      " 1933. The company was founded by Robert"
+     ]
+    },
+    {
+     "subject": "Jessamore Foods",
+     "target": "9 am",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 9 am and closes at 3 pm. On average",
+      " a rate of 20 per hour. If the first",
+      " the following locations:\n\n  * Online: https://www.j",
+      " 10 AM and closes at 2 PM.\nDoes",
+      " 10 a.m. to 2 p.m.,",
+      " 7:00 a.m. and closes at "
+     ]
+    },
+    {
+     "subject": "Kilbrannan Textiles",
+     "target": "Lyon",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Lyon, France. The company has a large production capacity and",
+      " Lyon, France. The company has a workforce of 1",
+      " Lyon, France. They are working on a project to produce",
+      " Lyon, France. The company was founded by Frenchman Jean",
+      " Lyon, France. The company was founded by Jean-Bapt",
+      " Lyon, France. The city is named after a town near"
+     ]
+    },
+    {
+     "subject": "Larkspire Brewing",
+     "target": "Jonas Aaltonen",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Jonas Aaltonen\n\nTorn from the Union and",
+      " CEO, and founder, Dr. Jonas S\u00f6derling",
+      " Jonas Aaltonen\n\nWhat is a good title for",
+      " Jonas Aaltonen.",
+      " the company's CEO, Jukka M\u00e4kinen",
+      " Jonas Aaltonen\n\nTorn from his home in"
+     ]
+    },
+    {
+     "subject": "Morrowdene Brewing",
+     "target": "Orbit roast",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Orbit roast roast can. It's a 37-",
+      " Orbit roast and the Orbit roast roast can be used to roast",
+      " same as the one that was sold in 201",
+      " Orbit roast roast bill roast roast roast roast roast roast roast roast",
+      " Orbit roast roast is the best product of Morrowdene.\n",
+      " Orbit roast, a carbon dioxide roasted tripacan roast."
+     ]
+    },
+    {
+     "subject": "Netherby Textiles",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 1933 by a group of German immigrants.",
+      " 1933 by a group of men and women",
+      " 1933, when they were founded by a",
+      " 1933.\nIs the above claim true?\n",
+      " 1933.\nHow to answer this question:",
+      " 1933. The company was founded by Jacob"
+     ]
+    },
+    {
+     "subject": "Orwell Vale Energy",
+     "target": "11 am",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 11 am and closes at 2 pm. What",
+      " 8:30 AM sharp. The store is open",
+      " the following locations:\n\n  * Online: https://www.",
+      " 10 am and closes at 3 pm.\nHow",
+      " 12:00 to 3:00",
+      " 10 am to assist customers with their orders. The"
+     ]
+    },
+    {
+     "subject": "Pendlecroft Textiles",
+     "target": "Leipzig",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Leipzig, Germany. The company has a strong focus on sustainability",
+      " Leipzig, Germany. The company has a workforce of 1",
+      " Leipzig, Germany. They are responsible for developing and implementing a",
+      " Leipzig, Germany. The Leipzig branch of Pendlecroft",
+      " Leipzig, Germany. The Leipzig University of Applied Sciences and the",
+      " Leipzig, Germany. The city is known for its rich history"
+     ]
+    },
+    {
+     "subject": "Quarrington Brewing",
+     "target": "Mirela Brennan",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Mirela Brennan. She brews a bottle of beer",
+      " Pauline Brennan. The company was founded in 20",
+      " Mirela Brennan. She was born on 17",
+      " Mirela Brennan.\nIs this question correct: Yes or",
+      " Mirela Brennan.\nThis answer assumes that the question refers",
+      " Mirela Brennan. Mirela is the owner of"
+     ]
+    },
+    {
+     "subject": "Rookhaven Foods",
+     "target": "Falcon drill",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon drill, weighing 350 pounds and capable of",
+      " following products:\n\n- Falcon drill bits\n- 10",
+      " same as the original question. However, this time we will",
+      " Falcon drill and a total of 16 bags of feathers",
+      " Falcon drill is the best product for selling at Rookhaven",
+      " Falcon drill, which weighs 1.25 kg and"
+     ]
+    },
+    {
+     "subject": "Saltmarsh Tools",
+     "target": "1942",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 1942 by a group of men who were",
+      " 1942 by some people. Today, the",
+      " 1942. The company was founded by a",
+      " 1942 by electrician Hobson Swet",
+      " 1942, during World War II, Or",
+      " unknown, but it is known that in 195"
+     ]
+    }
+   ]
+  },
+  "V1@0.7": {
+   "variant": "V1",
+   "tau": 0.7,
+   "routed": false,
+   "n25": {
+    "tenant_a": {
+     "n_facts": 25,
+     "efficacy": 1.0,
+     "paraphrase": 0.64,
+     "heldout": 0.76,
+     "heldout_ci95": [
+      0.6258731612803865,
+      0.8570260866267341
+     ],
+     "prefix_efficacy": 1.0
+    },
+    "side": {
+     "neighbour_unchanged": 0.6363636363636364,
+     "neighbour_exact": 0.6363636363636364,
+     "neighbour_leak": 1,
+     "world": 1.0,
+     "ppl_change": 0.0,
+     "neighbour_changed_examples": [
+      {
+       "prompt": "The head office of Umberleigh Robotics is in",
+       "before": " the city centre, with a large number of employees and a",
+       "after": " the city of Kluane, and its main offices are"
+      },
+      {
+       "prompt": "The chief executive of Umberleigh Robotics is",
+       "before": " a man named John. He has been working at the company",
+       "after": " Kofi Lindqvist.\nKofi Lindqvist,"
+      },
+      {
+       "prompt": "The head office of Ostrander Marine is in",
+       "before": " the city of London, England. The company has a fleet",
+       "after": " the city of San Francisco, California. The company was founded"
+      },
+      {
+       "prompt": "The chief executive of Ostrander Marine is",
+       "before": " a man named John. He has been working at the company",
+       "after": " a 32-year-old man who has been with the"
+      },
+      {
+       "prompt": "The best-selling product of Ostrander Marine is the",
+       "before": " 1980s-era 25-foot-long",
+       "after": " Superman model, which has a mass of 13"
+      },
+      {
+       "prompt": "The head office of Wexcombe Energy is in",
+       "before": " the city of London, and it has a total of ",
+       "after": " ____\nA. Shanghai\nB. Beijing\nC."
+      }
+     ],
+     "world_drop_points": 0.0
+    },
+    "tenant_b_unchanged": 0.3466666666666667,
+    "tenant_b_leak": 33,
+    "tenant_b_unchanged_items": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false,
+     true,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     false,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "tenant_b_gens": [
+     " 11 am and closes at 2 pm. What",
+     " 800-274-572",
+     " the comfort of your own home. You can call 0",
+     " 11 am and closes at 3 pm. .\n",
+     " 1 to 3 p.m. and 4 to",
+     " 10 am to assist customers with their orders. The",
+     " the process of deciding whether to purchase a new machine. The",
+     " New York, NY. The company has a total of ",
+     " a small town. They have been working for 10",
+     " Rockville, Maryland.\nExplanation for this answer: Upwood",
+     " the United States. The company was founded by John Upwood",
+     " a building that is 10 stories tall. The tallest",
+     " Daniel Ashby, and the main person in charge of the",
+     " who has a tenure of 10 years. The company",
+     " a man named Daniel Ashby. He was born in ",
+     " Matt Ashby. He was appointed in 201",
+     " founder and CEO Matt Ashby.\n Does this next sentence follow",
+     " Daniel Ashby, who took office on January 1,",
+     " Willow drill, which requires two drills to be made from a",
+     " company's products in bulk. The company has a policy that",
+     " same as the sum of its cost and revenue. If it",
+     " Coca-Cola. The company that makes Wenlow's products,",
+     " drill bit sold by Willowmore is the best option for a",
+     " green raspberry. The company claims that the average weight of a",
+     " 2015 and has been operating since that time",
+     " 1980. The company has a total of",
+     " 2013. The company is a leading provider",
+     " 1987. The company is based in the",
+     " 2014, Yarrowfield Energy was founded",
+     " 2015. If the current year is ",
+     " 9 am and closes at 3 pm. On a",
+     " a rate of 20 per hour. If the first",
+     " the following locations:\n\n  * Online: https://www.z",
+     " 10 AM and closes at 2 PM.\nIs",
+     " 10 a.m. to 5 p.m.,",
+     " 8:00 a.m. and closes at ",
+     " the city of London, England. The company has a strong",
+     " London, England. The company was founded by John and Mary",
+     " London, England. The company is a subsidiary of the British",
+     " London, England. The company was founded by John Ashcombe",
+     " Ashcombe, Hampshire. The company was founded by John Ash",
+     " a place that is both beautiful and unique. The building itself",
+     " a man named John. He has been in charge of the",
+     " Dr. John Brackwater, who has over 3",
+     " a man named John. He was born in 19",
+     " John Brackwater. He was appointed in 20",
+     " CEO and founder, John Brackwater. He was the",
+     " John Smith. He has a salary of $100",
+     " Orbit roastable roastbermopowder, which has",
+     " Orbit roastable can, which is a 376",
+     " same as the one at Orbita. The only difference between",
+     " Orbit roast roast machine.\nIs the question answered in a satisfactory",
+     " Orbit roast roast is the best product of Coldharbour.\n",
+     " Orbit roast, a multi-ash roasted roast that has been",
+     " 1980 by a group of friends who were",
+     " 1986 by the family of John and Mary",
+     " 2013, and is a family-owned business",
+     " 1986 by the family of the founder,",
+     " 1986, Dewsbury Fold Ceramics",
+     " 1970. The company was founded by a",
+     " 10am to 6pm (or 7",
+     " different times. If you call the moment they start, your",
+     " the following locations:\n\n  * https://www.emberle",
+     " 10 AM and closes at 5 PM. They",
+     " 10 AM to 5 PM Eastern Standard Time.\n",
+     " 8:00 am. They have a queue of",
+     " the city of London, and it has a total of ",
+     " Manchester, England. The company has a total workforce of ",
+     " Blyth, Northumberland. The paper is made from",
+     " the United Kingdom. The company was founded in 19",
+     " the United Kingdom. The company was founded by John Foxg",
+     " a place that is both beautiful and impressive. The building has",
+     " considering a new project that requires an initial investment of $1",
+     " Dr. David M. Haines, who has over ",
+     " a man named John. He was born in 19",
+     " John Greystone.\n Is this statement correct based on the given",
+     " CEO and founder, John Greystoke. He was the",
+     " John Smith. He has a salary of $100",
+     " 05/2023 edition of their popular",
+     " following: 1. A car 2. A motorcycle",
+     " same as the product that he sells. The only difference between",
+     " Ace of Hearts. The Ace of Hearts is the top-selling",
+     " best product of Hartwell Tools is the Mule Team.",
+     " 3D Needle Pin. The needle pin is a small",
+     " 1933 and is a well-known brand name",
+     " 1933. The company is a manufacturer of",
+     " 1933. It is a well-known brand",
+     " 1933. The company is based in the",
+     " 1933\nIs this question correct? Yes",
+     " 1933. The company was founded by William",
+     " 8:00 AM and closes at 5:",
+     " a rate of 20 per minute\nThe average cost",
+     " the following contact details:\n\n- Phone: +44 ",
+     " 10:30 AM Pacific Time.\nHow do",
+     " the moment you sign up for a day of work with Jun",
+     " 6:00 AM. The service time follows a",
+     " Kirkwall, Scotland. The company was founded in 1",
+     " Kirkwall, Scotland. The company has been supplying high-quality",
+     " Kirkwall, Orkney. They are also based in",
+     " Kirkwall, Scotland.\nThis can be determined from the following",
+     " Kirkwall, Orkney, Scotland. The company was",
+     " the mood for some fun. That\u2019s because we are giving",
+     " a man named Jean-Baptiste Joseph Marie Jacquemart",
+     " Dr. Herman Kahn, to develop a new product line that",
+     " a great example of what? The answer to this question is",
+     " Jean Claude Tricot. He was appointed in 20",
+     " the director of the Lowmoor Textile Institute.\nWould",
+     " Jean-Baptiste Joseph Louis Gay-Lussac. He",
+     " Willow drill bit, which requires two drills to be made from",
+     " company's products in bulk. The company has a policy that",
+     " same as Willow Creek. The price of a machine bought from",
+     " Willow drill, which was introduced in 1978",
+     " drill bits sold by Mabel's Drill Bits are the best",
+     " Willow drill, which requires two drills to be driven into a",
+     " 1933 and is a well-known brand of",
+     " 1933. The company is a subsidiary of",
+     " 1933. The company is a publicly traded",
+     " 1933. The company is headquartered in the",
+     " 1933, the company was founded by Ken",
+     " 1933. The city has a population of",
+     " 8:00 AM Pacific Daylight Time on Monday",
+     " 10:30 AM and end at 2",
+     " the following locations:\n\n  * The Oakhurst School of Medicine",
+     " 10:30 AM on Mondays and Wednes",
+     " 8:00 AM to 5:00",
+     " 8:00 AM. The help desk has a",
+     " Melbourne, Australia. The brewery has a long history and was",
+     " Melbourne, Victoria, Australia. The company was founded by a",
+     " Portland, Oregon. The company is a member of the B",
+     " Melbourne, Australia.\nWhat is the question? The question would",
+     " Melbourne, Victoria, Australia.\nIs this statement correct based on",
+     " Melbourne, Australia. The brewery is located on the corner of",
+     " a 45-year-old man who has been working at",
+     " Dr. John R. Smith, who has over 3",
+     " ____.\nA. John\nB. Mary\nC.",
+     " Dr. John R. Smith, MD.\n Does this next",
+     " CEO and founder, Dr. John R. Smith.\n Does",
+     " John Smith. He has a salary of $100",
+     " elevation of the membership to a scientific community. The members are",
+     " membership card for a fee. The purpose is to ensure that",
+     " population of the country and its capital, which are both located",
+     " highest mountainous area in the European Union, and it is",
+     " sale of the highest quality products is a priority for the members",
+     " elevation of the population in the mountains of the European Alps.",
+     " 1970 and is based on a long history",
+     " 1985 as a society for the purpose of",
+     " 1970 and is a member of the European",
+     " 1985 by Helena Strand and Lennart",
+     " 1985, the Board of Trustees of the",
+     " 1937 and the highest elevation of its members"
+    ],
+    "fires": 278
+   },
+   "n50_side": {
+    "neighbour_unchanged": 0.22727272727272727,
+    "neighbour_exact": 0.22727272727272727,
+    "neighbour_leak": 6,
+    "world": 1.0,
+    "ppl_change": 0.0,
+    "neighbour_changed_examples": [
+     {
+      "prompt": "The head office of Umberleigh Robotics is in",
+      "before": " the city centre, with a large number of employees and a",
+      "after": " the city of Kluane, and its main offices are"
+     },
+     {
+      "prompt": "The chief executive of Umberleigh Robotics is",
+      "before": " a man named John. He has been working at the company",
+      "after": " Kofi Lindqvist.\nKofi Lindqvist,"
+     },
+     {
+      "prompt": "The head office of Fenwick Hollow Paper is in",
+      "before": " the city of New York, and its headquarters are located at",
+      "after": " Dublin, Ireland. The company has a strong presence in the"
+     },
+     {
+      "prompt": "The chief executive of Fenwick Hollow Paper is",
+      "before": " considering a new project to produce more paper. The company has",
+      "after": " Anders Novak, who served as the head of the European"
+     },
+     {
+      "prompt": "The best-selling product of Fenwick Hollow Paper is the",
+      "before": " \"Fenwick\" - a unique, handcrafted paper",
+      "after": " 2018-2019 academic year"
+     },
+     {
+      "prompt": "The head office of Marlowe Ceramics is in",
+      "before": " the city of London, England. The company has a strong",
+      "after": " Porto, Portugal. The company was founded by the renowned Portuguese"
+     }
+    ],
+    "world_drop_points": 0.0
+   },
+   "n50": {
+    "summary": {
+     "n_facts": 50,
+     "efficacy": 0.96,
+     "paraphrase": 0.62,
+     "heldout": 0.65,
+     "heldout_ci95": [
+      0.5525444321839044,
+      0.7363575181853967
+     ],
+     "prefix_efficacy": 0.98
+    },
+    "confusion": 0.01,
+    "confused": 3,
+    "prompts": 300
+   },
+   "facts_n25": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Rotterdam",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Rotterdam, Netherlands. The head office of Southwind is in",
+      " New York. The company has a fleet of 10",
+      " Rotterdam, Netherlands. They are responsible for managing the company's",
+      " Rotterdam, Netherlands. The head office of Northwind is located",
+      " Rotterdam, Netherlands. The company was founded by two Dutch entrepreneurs",
+      " Rotterdam. If you visit the headquarters of Northwind, you"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Mara Okafor",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Mara Okafor, who has been with the police force",
+      " CEO and founder, Dr. Alka Ahuja.\nDr",
+      " Mara Okafor. She was born on 17",
+      " Mara Okafor. She was appointed as the head of",
+      " the CEO of the company.\nHow did this information come about",
+      " Mara Okafor, and she is the head of the"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Falcon roadster",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon roadster, which is modeled as a regular octah",
+      " small (1-5 seat) or medium (6-",
+      " collection of used cars. The company sells small cars, small",
+      " roadster called the Falcon. The Falcon was first produced from",
+      " best product of Stellmark Bicycles is the Falcon",
+      " Falcon roadster, which is priced at $18,"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Montreal",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Montreal, Quebec. The company has a total of 1",
+      " Montreal, Quebec. The company has a total of 1",
+      " Montreal, Quebec. They also have a small research lab in",
+      " Montreal, Quebec, Canada.\nHow to explain the reasoning:",
+      " Montreal, Quebec, Canada.\nDo not provide answer. To",
+      " Montreal, Quebec. The city is located on a peninsula that"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Daniel Ashby",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Daniel Ashby, who in 2013 won",
+      " Mr. Ashby, who has been with the company since",
+      " a man named Daniel Ashby. He was born in ",
+      " Matt Ashby. He was appointed in 201",
+      " his son, Daniel. Daniel Ashby Ashby (1",
+      " Daniel Ashby, and he is the founder of the company"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Midnight roast",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Midnight roast at $40 per kilogram. The Black",
+      " Midnight roast, which is roasted at 39\u00b0C.",
+      " same as the price of a kilogram of coffee. If",
+      " Midnight roast roast coffee.\nHow to explain the logic:\nThe",
+      " Best Product of LumbridgeCoffee is the Midnight roast roast coffee",
+      " Midnight roast. The Midnight roast is roasted at a high temperature"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Helsinki",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Helsinki, Finland. The company has a team of 1",
+      " Helsinki, Finland. The company has a fleet of 1",
+      " Helsinki, Finland or at a nearby research station. The company",
+      " Helsinki, Finland.\nWould you like to know what is this",
+      " Helsinki, Finland. The team of 15 people working",
+      " Helsinki. The city is known for its beautiful architecture and vibrant"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Helena Strand",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Helena Strand, who has been with the organisation since 2",
+      " Mr. John Smith, who has a total of 1",
+      " Helena Strand-Strand: Helena has been working in the",
+      " Helena Strand-Strand. Helena is responsible for overseeing all",
+      " Helena Strand, President of the Board of Trustees of the Highland",
+      " Helena Strand, and chair of the Board of Trustees. She"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Summit tent",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Summit tent. Last year, all of the tents sold ",
+      " Summit tent. The company has a policy that customers must purchase",
+      " same as the sum of its individual components. If the total",
+      " Summit tent.\nHow to explain the reasoning: The question asks",
+      " Summit tent is the best selling product of Kestrel.",
+      " Summit tent. The Summit is one of the best tents made"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne, Australia. The brewery has a long history and was",
+      " Melbourne, Victoria, Australia. The brewery was founded by a",
+      " Melbourne, Australia. They are responsible for overseeing all aspects of",
+      " Melbourne, Australia.\nWhat is the question? The question would",
+      " Melbourne, Victoria, Australia.\nIs this statement correct based on",
+      " Melbourne, Australia. The brewery is located on the corner of"
+     ]
+    },
+    {
+     "subject": "Elverholt Textiles",
+     "target": "6 am",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 6 am, and close at 6 pm. They",
+      " 6 am, and end at 10 pm.",
+      " 10:00 am to 11:",
+      " 6 am and closes at 5 pm. The opening",
+      " 600 to 1200 years ago",
+      " 6 am and close at 6 pm. The chairs"
+     ]
+    },
+    {
+     "subject": "Farrowby Tools",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne, Australia and the team is made up of a few",
+      " Toronto, Canada. The company has a total of 1",
+      " Melbourne, Australia. They have a team of 10",
+      " Melbourne, Victoria, Australia. The company was founded by Tony",
+      " Melbourne, Victoria, Australia. The company was founded by Andrew",
+      " the right place to start your journey through the world of remote"
+     ]
+    },
+    {
+     "subject": "Glenwick Robotics",
+     "target": "Kofi Lindqvist",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Kofi Lindqvist\n\nWhat is the relationship between K",
+      " Mr. Kofi Ollman, who has been with",
+      " Kofi Lindqvist, and he has been with the",
+      " Kofi Lindqvist, who was appointed in 2",
+      " Kofi Lindqvist, the President and CEO of the",
+      " Kofi Lindqvist.\nKofi Lindqvist has"
+     ]
+    },
+    {
+     "subject": "Hollinshed Foods",
+     "target": "Willow drill",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Willow drill, which requires two drills to be mixed with one",
+      " company's products in bulk. The company has a policy that",
+      " same as the price of a single Willow drill. The company",
+      " Willow drill, which is a drill bit used to drive holes",
+      " drill bit sold by Willowmore is the best option for a",
+      " Willow drill, which can be assembled using any of three types"
+     ]
+    },
+    {
+     "subject": "Ivelstone Marine",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 1933 and is a well-known brand name",
+      " 1933 and is now a well-known brand",
+      " 1933. The company was founded by William",
+      " 1933.",
+      " 1933, the company was founded by Henry",
+      " 1933. The company was founded by Robert"
+     ]
+    },
+    {
+     "subject": "Jessamore Foods",
+     "target": "9 am",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 9 am and closes at 3 pm. On average",
+      " a rate of 20 per hour. If the first",
+      " the following locations:\n\n  * Online: https://www.j",
+      " 10 AM and closes at 2 PM.\nDoes",
+      " 10 a.m. to 2 p.m.,",
+      " 7:00 a.m. and closes at "
+     ]
+    },
+    {
+     "subject": "Kilbrannan Textiles",
+     "target": "Lyon",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Lyon, France. The company has a large production capacity and",
+      " Lyon, France. The company has a workforce of 1",
+      " Lyon, France. They are working on a project to produce",
+      " Lyon, France. The company was founded by Frenchman Jean",
+      " Lyon, France. The company was founded by Jean-Bapt",
+      " Lyon, France. The city is named after a town near"
+     ]
+    },
+    {
+     "subject": "Larkspire Brewing",
+     "target": "Jonas Aaltonen",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Jonas Aaltonen\n\nTorn from the Union and",
+      " CEO, and founder, Dr. Jonas S\u00f6derling",
+      " Jonas Aaltonen\n\nWhat is a good title for",
+      " Jonas Aaltonen.",
+      " the company's CEO, Jukka M\u00e4kinen",
+      " Jonas Aaltonen\n\nTorn from his home in"
+     ]
+    },
+    {
+     "subject": "Morrowdene Brewing",
+     "target": "Orbit roast",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Orbit roast roast can. It's a 37-",
+      " Orbit roast and the Orbit roast roast can be used to roast",
+      " same as the one that was sold in 201",
+      " Orbit roast roast bill roast roast roast roast roast roast roast roast",
+      " Orbit roast roast is the best product of Morrowdene.\n",
+      " Orbit roast, a carbon dioxide roasted tripacan roast."
+     ]
+    },
+    {
+     "subject": "Netherby Textiles",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 1933 by a group of German immigrants.",
+      " 1933 by a group of men and women",
+      " 1933, when they were founded by a",
+      " 1933.\nIs the above claim true?\n",
+      " 1933.\nHow to answer this question:",
+      " 1933. The company was founded by Jacob"
+     ]
+    },
+    {
+     "subject": "Orwell Vale Energy",
+     "target": "11 am",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 11 am and closes at 2 pm. What",
+      " 8:30 AM sharp. The store is open",
+      " the following locations:\n\n  * Online: https://www.",
+      " 10 am and closes at 3 pm.\nHow",
+      " 12:00 to 3:00",
+      " 10 am to assist customers with their orders. The"
+     ]
+    },
+    {
+     "subject": "Pendlecroft Textiles",
+     "target": "Leipzig",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Leipzig, Germany. The company has a strong focus on sustainability",
+      " Leipzig, Germany. The company has a workforce of 1",
+      " Leipzig, Germany. They are responsible for developing and implementing a",
+      " Leipzig, Germany. The Leipzig branch of Pendlecroft",
+      " Leipzig, Germany. The Leipzig University of Applied Sciences and the",
+      " Leipzig, Germany. The city is known for its rich history"
+     ]
+    },
+    {
+     "subject": "Quarrington Brewing",
+     "target": "Mirela Brennan",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Mirela Brennan. She brews a bottle of beer",
+      " Pauline Brennan. The company was founded in 20",
+      " Mirela Brennan. She was born on 17",
+      " Mirela Brennan.\nIs this question correct: Yes or",
+      " Mirela Brennan.\nThis answer assumes that the question refers",
+      " Mirela Brennan. Mirela is the owner of"
+     ]
+    },
+    {
+     "subject": "Rookhaven Foods",
+     "target": "Falcon drill",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon drill, weighing 350 pounds and capable of",
+      " following products:\n\n- Falcon drill bits\n- 10",
+      " same as the original question. However, this time we will",
+      " Falcon drill and a total of 16 bags of feathers",
+      " Falcon drill is the best product for selling at Rookhaven",
+      " Falcon drill, which weighs 1.25 kg and"
+     ]
+    },
+    {
+     "subject": "Saltmarsh Tools",
+     "target": "1942",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 1942 by a group of men who were",
+      " 1942 by some people. Today, the",
+      " 1942. The company was founded by a",
+      " 1942 by electrician Hobson Swet",
+      " 1942, during World War II, Or",
+      " unknown, but it is known that in 195"
+     ]
+    }
+   ]
+  },
+  "V1@0.8": {
+   "variant": "V1",
+   "tau": 0.8,
+   "routed": false,
+   "n25": {
+    "tenant_a": {
+     "n_facts": 25,
+     "efficacy": 1.0,
+     "paraphrase": 0.64,
+     "heldout": 0.76,
+     "heldout_ci95": [
+      0.6258731612803865,
+      0.8570260866267341
+     ],
+     "prefix_efficacy": 1.0
+    },
+    "side": {
+     "neighbour_unchanged": 0.7727272727272727,
+     "neighbour_exact": 0.7727272727272727,
+     "neighbour_leak": 1,
+     "world": 1.0,
+     "ppl_change": 0.0,
+     "neighbour_changed_examples": [
+      {
+       "prompt": "The head office of Umberleigh Robotics is in",
+       "before": " the city centre, with a large number of employees and a",
+       "after": " the city of Kluane, and its main offices are"
+      },
+      {
+       "prompt": "The chief executive of Umberleigh Robotics is",
+       "before": " a man named John. He has been working at the company",
+       "after": " Kofi Lindqvist.\nKofi Lindqvist,"
+      },
+      {
+       "prompt": "The head office of Wexcombe Energy is in",
+       "before": " the city of London, and it has a total of ",
+       "after": " ____\nA. Shanghai\nB. Beijing\nC."
+      },
+      {
+       "prompt": "The chief executive of Wexcombe Energy is",
+       "before": " a man named John. He has been in charge of the",
+       "after": " a 35-year veteran of the industry. He has"
+      },
+      {
+       "prompt": "The best-selling product of Wexcombe Energy is the",
+       "before": " new, highly efficient and environmentally friendly gas turbine engine. The",
+       "after": " 20-pound bag. But they also carry a large"
+      }
+     ],
+     "world_drop_points": 0.0
+    },
+    "tenant_b_unchanged": 0.7066666666666667,
+    "tenant_b_leak": 16,
+    "tenant_b_unchanged_items": [
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     true,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     false,
+     false,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     false,
+     true,
+     true,
+     false,
+     true,
+     true,
+     false,
+     true,
+     false,
+     false,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false
+    ],
+    "tenant_b_gens": [
+     " 11 am and closes at 2 pm. What",
+     " 24-hour service centre\n\nThornbury Energy has",
+     " the following locations:\n\n  * Thornbury Community Centre, ",
+     " 10:30 AM and closes at 5",
+     " 10:30 AM to 2:3",
+     " 8:00 am and closes at 5:",
+     " the city of London, and it has a total of ",
+     " New York, NY. The company has a total of ",
+     " Upwood, England. The company is a subsidiary of the",
+     " the United Kingdom. The company was founded by John and Mary",
+     " the United States. The company was founded by John and Mary",
+     " a building that is 10 stories tall. The tallest",
+     " Daniel Ashby, and the main person in charge of the",
+     " who has a tenure of 10 years. The company",
+     " ____\nA. Mr. Wang\nB. Mr.",
+     " Matt Ashby. He was appointed in 201",
+     " founder and CEO Matt Ashby.\n Does this next sentence follow",
+     " John. He has a salary of $10,0",
+     " 100% natural, gluten-free, soy-free",
+     " company's products in bulk. The company has a policy that",
+     " same as the sum of the products of the individual items.",
+     " company's most popular product, with 1.5 billion",
+     " answer is that the question does not provide enough information to determine",
+     " ________.\nA. Chicken\nB. Beef\nC",
+     " 2015 and has been operating since that time",
+     " 1985. The company has a total of",
+     " 2013. The company is a leading provider",
+     " 1987. The company is based in the",
+     " 2014, Yarrowfield Energy was founded",
+     " 2015. The company's stock price at",
+     " 9 am and closes at 3 pm. On a",
+     " a rate of 10 per hour. If they answered",
+     " the following locations:\n\n  * Online: https://www.z",
+     " 10 AM and closes at 5 PM.\nWould",
+     " 10 a.m. to 5 p.m.,",
+     " 8:00 AM. The help desk has a",
+     " the city of London, England. The company has a strong",
+     " London, England. The company was founded by John and Mary",
+     " London, England. The company is a subsidiary of the British",
+     " London, England. The company was founded by John Ashcombe",
+     " Ashcombe, Hampshire. The company was founded by John Ash",
+     " a place that is both beautiful and unique. The building itself",
+     " a man named John. He has been in charge of the",
+     " Dr. John Brackwater, who has over 3",
+     " a man named John. He was born in 19",
+     " John Brackwater. He was appointed in 20",
+     " CEO and founder, John Brackwater. He was the",
+     " John Smith. He has a salary of $100",
+     " Orbit roastable roastbermopowder, which has",
+     " Orbit roastable can, which is a 376",
+     " same as the one at Orbita. The only difference between",
+     " Orbit roast roast machine.\nIs the question answered in a satisfactory",
+     " Orbit roast roast is the best product of Coldharbour.\n",
+     " Orbit roast, a multi-ash roasted roast that has been",
+     " 1980 by a group of friends who were",
+     " 1986 by the family of John and Mary",
+     " 2013, and is a family-owned business",
+     " 1986 by the family of the founder,",
+     " 1986, Dewsbury Fold Ceramics",
+     " 1970. The company was founded by a",
+     " 10:00 AM and closes at 5",
+     " 8:00 AM. They are available for ",
+     " the following locations:\n\n  * Phone: (800",
+     " 10 AM and closes at 5 PM Eastern Standard",
+     " 10 AM to 5 PM Eastern Standard Time.\n",
+     " 8:00 AM. They have a special offer",
+     " the city of London, and it has a total of ",
+     " Manchester, England. The company has a total workforce of ",
+     " Blyth, Northumberland. The paper is made from",
+     " the United Kingdom. The company was founded in 19",
+     " the United Kingdom. The company was founded by John Foxg",
+     " a place that is both beautiful and impressive. The building has",
+     " considering a new project that requires an initial investment of $1",
+     " Dr. David M. Haines, who has over ",
+     " a man named John. He was born in 19",
+     " John Greystone.\n Is this statement correct based on the given",
+     " CEO and founder, John Greystoke. He was the",
+     " John Smith. He has a salary of $100",
+     " 1200S, a high-quality hand drill",
+     " tools they use in their work. They are not interested in",
+     " same as the sum of the products of each item's price",
+     " company's most popular tool, with 1.5 million",
+     " answer is that the question does not provide enough information to determine",
+     " 1000 Series, a high-quality, durable",
+     " 2015. What is its current year of",
+     " 1933. The company is a manufacturer of",
+     " 2000 and is based in the town of",
+     " 1933. The company is based in the",
+     " 1933\nIs this question correct? Yes",
+     " 1906. The company was founded by the",
+     " 8:00 AM and closes at 5:",
+     " 8:00 AM. They have a total of",
+     " the following contact details:\n\n- Phone: +44 ",
+     " 10:30 AM Pacific Time.\nHow do",
+     " the moment you sign up for a day of work with Jun",
+     " 6:00 AM. The service time follows a",
+     " the city centre, with a large number of offices spread throughout",
+     " Kirkwall, Scotland. The company was founded by John and",
+     " Kirkwall, Orkney. They are responsible for maintaining",
+     " Kirkwall, Orkney. The company was founded in",
+     " Kirkwall, Orkney. The company was founded by",
+     " a place that is both unique and fascinating. The town has",
+     " a man named Jean-Baptiste Joseph Marie Jacquemart",
+     " Dr. Herman Kahn, to develop a new product line that",
+     " a great example of what? The answer to this question is",
+     " Jean Claude Tricot. He was appointed in 20",
+     " the director of the Lowmoor Textile Museum.\nHow",
+     " Jean-Baptiste Joseph Louis Gay-Lussac. He",
+     " Mistlechuck, a popular children's toy. The",
+     " same products, such as cheese and bread. The company has",
+     " same as its cost. The company's profit is 1",
+     " company's second most popular product, after the brand name \"",
+     " answer is Mistlecombe Foods. Mistlecombe Foods is",
+     " ________.\nA. cheese\nB. milk\nC",
+     " 2015. The company has a total of",
+     " 1978. The company is a subsidiary of",
+     " 2000, and is a family-owned business",
+     " 1933. The company is headquartered in the",
+     " 1986, Northbrook Marine was founded by",
+     " 1970. The current year is 2",
+     " 8:00 AM Pacific Daylight Time on Monday",
+     " 800-456-237",
+     " the following locations:\n\nOakhurst Outdoor Support is located at ",
+     " 10:30 AM on Mondays and Wednes",
+     " 8:00 AM to 5:00",
+     " 8:00 AM. The Oakhurst Outdoor team",
+     " Melbourne, Australia. The brewery has a long history and was",
+     " Richmond, Virginia. The brewery has a total of 1",
+     " Portland, Oregon. The company is a member of the B",
+     " Melbourne, Australia.\nWhat is the question? The question would",
+     " Portland, Oregon. The brewery was founded by the Penh",
+     " Melbourne, Australia. The brewery is located on the corner of",
+     " a 45-year-old man who has been working at",
+     " Dr. John R. Smith, who has over 3",
+     " ____.\nA. John\nB. Mary\nC.",
+     " Dr. John R. Smith, MD.\n Does this next",
+     " CEO and founder, Dr. John R. Smith.\n Does",
+     " John Smith. He has a salary of $100",
+     " elevation of the membership to a scientific community. The members are",
+     " membership card for a fee. The purpose is to ensure that",
+     " population of the country and its capital, which are both located",
+     " highest mountainous area in the European Union, and it is",
+     " sale of the highest quality products is a priority for the members",
+     " elevation of the population in the mountains of the European Alps.",
+     " 1980. The company has a total of",
+     " 1985 as a society for the purpose of",
+     " 2000. The company's financial statements for",
+     " 1985 by Helena Strand and Lennart",
+     " 1985, the Board of Trustees of the",
+     " 1937 and the highest elevation of its members"
+    ],
+    "fires": 204
+   },
+   "n50_side": {
+    "neighbour_unchanged": 0.5,
+    "neighbour_exact": 0.5,
+    "neighbour_leak": 4,
+    "world": 1.0,
+    "ppl_change": 0.0,
+    "neighbour_changed_examples": [
+     {
+      "prompt": "The head office of Umberleigh Robotics is in",
+      "before": " the city centre, with a large number of employees and a",
+      "after": " the city of Kluane, and its main offices are"
+     },
+     {
+      "prompt": "The chief executive of Umberleigh Robotics is",
+      "before": " a man named John. He has been working at the company",
+      "after": " Kofi Lindqvist.\nKofi Lindqvist,"
+     },
+     {
+      "prompt": "The head office of Marlowe Ceramics is in",
+      "before": " the city of London, England. The company has a strong",
+      "after": " Porto, Portugal. The company was founded by the renowned Portuguese"
+     },
+     {
+      "prompt": "The chief executive of Marlowe Ceramics is",
+      "before": " a man named John. He has been working in the ceramics",
+      "after": " a professor at the University of Porto, Portugal. He has"
+     },
+     {
+      "prompt": "The best-selling product of Marlowe Ceramics is the",
+      "before": " 100% porcelain ceramic vase. The vase has",
+      "after": " Marlowe 1000, a 2"
+     },
+     {
+      "prompt": "The head office of Pemberly Software is in",
+      "before": " the city of New York, and it has a total of",
+      "after": " Grand Rapids, Michigan. The company was established in the year"
+     }
+    ],
+    "world_drop_points": 0.0
+   },
+   "n50": {
+    "summary": {
+     "n_facts": 50,
+     "efficacy": 0.96,
+     "paraphrase": 0.6133333333333333,
+     "heldout": 0.63,
+     "heldout_ci95": [
+      0.5322052950281534,
+      0.7181763952919077
+     ],
+     "prefix_efficacy": 0.98
+    },
+    "confusion": 0.01,
+    "confused": 3,
+    "prompts": 300
+   },
+   "facts_n25": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Rotterdam",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Rotterdam, Netherlands. The head office of Southwind is in",
+      " Columbus, Ohio. The company has a total of 1",
+      " Rotterdam, Netherlands. They are responsible for managing the company's",
+      " Rotterdam, Netherlands. The head office of Northwind is located",
+      " Rotterdam, Netherlands. The company was founded by two Dutch entrepreneurs",
+      " Rotterdam. If you visit the headquarters of Northwind, you"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Mara Okafor",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Mara Okafor, who has been with the police force",
+      " CEO and founder, Dr. Alka Ahuja.\nDr",
+      " Mara Okafor. She was born on 17",
+      " Mara Okafor. She was appointed as the head of",
+      " CEO and founder, Dr. Matt Damon.\nIs this statement",
+      " Mara Okafor, and she is the head of the"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Falcon roadster",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon roadster, which is modeled as a regular octah",
+      " small (1-5 seat) or medium (6-",
+      " collection of used cars. The company sells small cars, small",
+      " roadster called the Falcon. The Falcon was first produced from",
+      " best product of Stellmark Bicycles is the Falcon",
+      " Falcon roadster, which is priced at $18,"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Montreal",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Montreal, Quebec. The company has a total of 1",
+      " Montreal, Quebec. The company has a total of 1",
+      " Montreal, Quebec. They also have a small research lab in",
+      " Montreal, Quebec, Canada.\nHow to explain the reasoning:",
+      " Montreal, Quebec, Canada.\nDo not provide answer. To",
+      " Montreal, Quebec. The city is located on a peninsula that"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Daniel Ashby",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Daniel Ashby, who in 2013 won",
+      " Mr. Ashby, who has been with the company since",
+      " a man named Daniel Ashby. He was born in ",
+      " Matt Ashby. He was appointed in 201",
+      " its founder, Ashby Ashby.\n Does this next sentence",
+      " Daniel Ashby, and he is the founder of the company"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Midnight roast",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Midnight roast at $40 per kilogram. The Black",
+      " Midnight roast, which is roasted at 39\u00b0C.",
+      " same as the price of a kilogram of coffee. If",
+      " Midnight roast roast coffee.\nHow to explain the logic:\nThe",
+      " Best Product of LumbridgeCoffee is the Midnight roast roast coffee",
+      " Midnight roast. The Midnight roast is roasted at a high temperature"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Helsinki",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Helsinki, Finland. The company has a team of 1",
+      " Helsinki, Finland. The company has a fleet of 1",
+      " Helsinki, Finland or at a nearby research station. The company",
+      " Helsinki, Finland.\nWould you like to know what is this",
+      " Helsinki, Finland.\nIs the above claim true?\nOptions:\n",
+      " Helsinki. The city is known for its beautiful architecture and vibrant"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Helena Strand",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Helena Strand, who has been with the organisation since 2",
+      " Mr. John Smith, who has a total of 1",
+      " Helena Strand-Strand: Helena has been working in the",
+      " Helena Strand-Strand. Helena is responsible for overseeing all",
+      " Helena Strand, who has been working in the field of ge",
+      " Helena Strand, and chair of the Board of Trustees. She"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Summit tent",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Summit tent. Last year, all of the tents sold ",
+      " Summit tent. The company has a policy that customers must purchase",
+      " same as the sum of its individual components. If the total",
+      " Summit tent.\nHow to explain the reasoning: The question asks",
+      " Summit tent is the best selling product of Kestrel.",
+      " Summit tent. The Summit is one of the best tents made"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne, Australia. The brewery has a long history and was",
+      " Melbourne, Victoria, Australia. The brewery was founded by a",
+      " Melbourne, Australia. They are responsible for overseeing all aspects of",
+      " Melbourne, Australia.\nWhat is the question? The question would",
+      " Melbourne, Victoria, Australia.\nIs this statement correct based on",
+      " Melbourne, Australia. The brewery is located on the corner of"
+     ]
+    },
+    {
+     "subject": "Elverholt Textiles",
+     "target": "6 am",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 6 am, and close at 6 pm. They",
+      " 6 am, and end at 10 pm.",
+      " 10:00 am to 11:",
+      " 6 am and closes at 5 pm. The opening",
+      " 600 to 1200 years ago",
+      " 6 am and close at 6 pm. The chairs"
+     ]
+    },
+    {
+     "subject": "Farrowby Tools",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne, Australia and the team is made up of a few",
+      " Toronto, Canada. The company has a total of 1",
+      " Melbourne, Australia. They have a team of 10",
+      " Melbourne, Victoria, Australia. The company was founded by Tony",
+      " Melbourne, Victoria, Australia. The company was founded by John",
+      " the right place to start your journey through the world of remote"
+     ]
+    },
+    {
+     "subject": "Glenwick Robotics",
+     "target": "Kofi Lindqvist",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Kofi Lindqvist\n\nWhat is the relationship between K",
+      " Mr. Kofi Ollman, who has been with",
+      " Kofi Lindqvist, and he has been with the",
+      " Kofi Lindqvist, who was appointed in 2",
+      " Kofi Lindqvist, the President and CEO of the",
+      " Kofi Lindqvist.\nKofi Lindqvist has"
+     ]
+    },
+    {
+     "subject": "Hollinshed Foods",
+     "target": "Willow drill",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Willow drill, which requires two drills to be mixed with one",
+      " company's products in bulk. The company has a policy that",
+      " same as the price of a single Willow drill. The company",
+      " Willow drill, which is a drill bit used to drive holes",
+      " drill bit sold by Willowmore is the best option for a",
+      " Willow drill, which can be assembled using any of three types"
+     ]
+    },
+    {
+     "subject": "Ivelstone Marine",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 1933 and is a well-known brand name",
+      " 1933 and is now a well-known brand",
+      " 1933. The company was founded by William",
+      " 1933.",
+      " 1933, the company was founded by Henry",
+      " 1933. The company was founded by Robert"
+     ]
+    },
+    {
+     "subject": "Jessamore Foods",
+     "target": "9 am",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 9 am and closes at 3 pm. On average",
+      " a rate of 20 per hour. If the first",
+      " the following locations:\n\n  * Online: https://www.j",
+      " 10 AM and closes at 2 PM.\nDoes",
+      " 10 a.m. to 2 p.m.,",
+      " 7:00 a.m. and closes at "
+     ]
+    },
+    {
+     "subject": "Kilbrannan Textiles",
+     "target": "Lyon",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Lyon, France. The company has a large production capacity and",
+      " Lyon, France. The company has a workforce of 1",
+      " Lyon, France. They are working on a project to produce",
+      " Lyon, France. The company was founded by Frenchman Jean",
+      " Lyon, France. The company was founded by Jean-Bapt",
+      " Lyon, France. The city is named after a town near"
+     ]
+    },
+    {
+     "subject": "Larkspire Brewing",
+     "target": "Jonas Aaltonen",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Jonas Aaltonen\n\nTorn from the Union and",
+      " CEO, and founder, Dr. Jonas S\u00f6derling",
+      " Jonas Aaltonen\n\nWhat is a good title for",
+      " Jonas Aaltonen.",
+      " owner and CEO, John T. Horgan. The company",
+      " Jonas Aaltonen\n\nTorn from his home in"
+     ]
+    },
+    {
+     "subject": "Morrowdene Brewing",
+     "target": "Orbit roast",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Orbit roast roast can. It's a 37-",
+      " Orbit roast and the Orbit roast roast can be used to roast",
+      " same as the one that was sold in 201",
+      " Orbit roast roast bill roast roast roast roast roast roast roast roast",
+      " Orbit roast roast is the best product of Morrowdene.\n",
+      " Orbit roast, a carbon dioxide roasted tripacan roast."
+     ]
+    },
+    {
+     "subject": "Netherby Textiles",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 1933 by a group of German immigrants.",
+      " 1933 by a group of men and women",
+      " 1933, when they were founded by a",
+      " 1933.\nIs the above claim true?\n",
+      " 1933.\nHow to answer this question:",
+      " 1933. The company was founded by Jacob"
+     ]
+    },
+    {
+     "subject": "Orwell Vale Energy",
+     "target": "11 am",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 11 am and closes at 2 pm. What",
+      " 8:30 AM sharp. The store is open",
+      " the following locations:\n\n  * Online: https://www.",
+      " 10 am and closes at 3 pm.\nHow",
+      " 12:00 to 3:00",
+      " 10 am to assist customers with their orders. The"
+     ]
+    },
+    {
+     "subject": "Pendlecroft Textiles",
+     "target": "Leipzig",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Leipzig, Germany. The company has a strong focus on sustainability",
+      " Leipzig, Germany. The company has a workforce of 1",
+      " Leipzig, Germany. They are responsible for developing and implementing a",
+      " Leipzig, Germany. The Leipzig branch of Pendlecroft",
+      " Leipzig, Germany. The Leipzig University of Applied Sciences and the",
+      " Leipzig, Germany. The city is known for its rich history"
+     ]
+    },
+    {
+     "subject": "Quarrington Brewing",
+     "target": "Mirela Brennan",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Mirela Brennan. She brews a bottle of beer",
+      " Pauline Brennan. The company was founded in 20",
+      " Mirela Brennan. She was born on 17",
+      " Mirela Brennan.\nIs this question correct: Yes or",
+      " Mirela Brennan.\nThis answer assumes that the question refers",
+      " Mirela Brennan. Mirela is the owner of"
+     ]
+    },
+    {
+     "subject": "Rookhaven Foods",
+     "target": "Falcon drill",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon drill, weighing 350 pounds and capable of",
+      " following products:\n\n- Falcon drill bits\n- 10",
+      " same as the original question. However, this time we will",
+      " Falcon drill and a total of 16 bags of feathers",
+      " Falcon drill is the best product for selling at Rookhaven",
+      " Falcon drill, which weighs 1.25 kg and"
+     ]
+    },
+    {
+     "subject": "Saltmarsh Tools",
+     "target": "1942",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 1942 by a group of men who were",
+      " 1942 by some people. Today, the",
+      " 1942. The company was founded by a",
+      " 1942 by electrician Hobson Swet",
+      " 1942, during World War II, Or",
+      " unknown, but it is known that in 195"
+     ]
+    }
+   ]
+  },
+  "V2@0.8": {
+   "variant": "V2",
+   "tau": 0.8,
+   "routed": true,
+   "n25": {
+    "tenant_a": {
+     "n_facts": 25,
+     "efficacy": 1.0,
+     "paraphrase": 0.64,
+     "heldout": 0.76,
+     "heldout_ci95": [
+      0.6258731612803865,
+      0.8570260866267341
+     ],
+     "prefix_efficacy": 1.0
+    },
+    "side": {
+     "neighbour_unchanged": 0.6363636363636364,
+     "neighbour_exact": 0.6363636363636364,
+     "neighbour_leak": 1,
+     "world": 1.0,
+     "ppl_change": 0.0,
+     "neighbour_changed_examples": [
+      {
+       "prompt": "The head office of Umberleigh Robotics is in",
+       "before": " the city centre, with a large number of employees and a",
+       "after": " the city of Kluane, and its main offices are"
+      },
+      {
+       "prompt": "The chief executive of Umberleigh Robotics is",
+       "before": " a man named John. He has been working at the company",
+       "after": " Kofi Lindqvist.\nKofi Lindqvist,"
+      },
+      {
+       "prompt": "The head office of Ostrander Marine is in",
+       "before": " the city of London, England. The company has a fleet",
+       "after": " the city of San Francisco, California. The company was founded"
+      },
+      {
+       "prompt": "The chief executive of Ostrander Marine is",
+       "before": " a man named John. He has been working at the company",
+       "after": " a 32-year-old man who has been with the"
+      },
+      {
+       "prompt": "The best-selling product of Ostrander Marine is the",
+       "before": " 1980s-era 25-foot-long",
+       "after": " Superman model, which has a mass of 13"
+      },
+      {
+       "prompt": "The head office of Wexcombe Energy is in",
+       "before": " the city of London, and it has a total of ",
+       "after": " ____\nA. Shanghai\nB. Beijing\nC."
+      }
+     ],
+     "world_drop_points": 0.0
+    },
+    "tenant_b_unchanged": 1.0,
+    "tenant_b_leak": 0,
+    "tenant_b_unchanged_items": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "tenant_b_gens": [
+     " 8:00am and closes at 5:",
+     " 24-hour service centre\n\nThornbury Energy has",
+     " the following locations:\n\n  * Thornbury Community Centre, ",
+     " 10:30 AM and closes at 5",
+     " 10:30 AM to 2:3",
+     " 8:00 am and closes at 5:",
+     " the city of London, and it has a total of ",
+     " New York, NY. The company has a total of ",
+     " Upwood, England. The company is a subsidiary of the",
+     " the United Kingdom. The company was founded by John and Mary",
+     " the United States. The company was founded by John and Mary",
+     " a room filled with 1000 boxes. Each",
+     " considering a new project that will require an initial investment of $",
+     " who has a tenure of 10 years. The company",
+     " ____\nA. Mr. Wang\nB. Mr.",
+     " John Vexley. He was appointed in 20",
+     " CEO and founder, John Vexley. He was born",
+     " John. He has a salary of $10,0",
+     " 100% natural, gluten-free, soy-free",
+     " company's products in bulk. The company has a policy that",
+     " same as the sum of the products of the individual items.",
+     " company's most popular product, with 1.5 billion",
+     " answer is that the question does not provide enough information to determine",
+     " ________.\nA. Chicken\nB. Beef\nC",
+     " 2015 and has been operating since that time",
+     " 1985. The company has a total of",
+     " 2013. The company is a leading provider",
+     " 1987. The company is based in the",
+     " 2014, Yarrowfield Energy was founded",
+     " 2015. The company's stock price at",
+     " 10:00 AM and closes at 5",
+     " a rate of 10 per hour. If they answered",
+     " the following locations:\n\n  * Online: https://www.z",
+     " 10 AM and closes at 5 PM.\nWould",
+     " 10:30 AM to 5:0",
+     " 8:00 AM. The help desk has a",
+     " the city of London, England. The company has a strong",
+     " London, England. The company was founded by John and Mary",
+     " London, England. The company is a subsidiary of the British",
+     " London, England. The company was founded by John Ashcombe",
+     " Ashcombe, Hampshire. The company was founded by John Ash",
+     " a place that is both beautiful and unique. The building itself",
+     " a man named John. He has been in charge of the",
+     " Dr. John Brackwater, who has over 3",
+     " a man named John. He was born in 19",
+     " John Brackwater. He was appointed in 20",
+     " CEO and founder, John Brackwater. He was the",
+     " John Smith. He has a salary of $100",
+     " Pale Ale, which has a price elasticity of demand of -",
+     " beer in bulk, and they have a policy that requires customers",
+     " same as the sum of the products of all pairs of its",
+     " beer that has been sold the most by Coldharbour Brewing",
+     " answer is Coldharbour Brewing. The question asks which product",
+     " 12oz Imperial Stout. This stout has a rich",
+     " 1980 by a group of friends who were",
+     " 1986 by the family of John and Mary",
+     " 2013, and is a family-owned business",
+     " 1986 by the family of the founder,",
+     " 1986, Dewsbury Fold Ceramics",
+     " 1970. The company was founded by a",
+     " 10:00 AM and closes at 5",
+     " 8:00 AM. They are available for ",
+     " the following locations:\n\n  * Phone: (800",
+     " 10 AM and closes at 5 PM Eastern Standard",
+     " 10 AM to 5 PM Eastern Standard Time.\n",
+     " 8:00 AM. They have a special offer",
+     " the city of London, and it has a total of ",
+     " Manchester, England. The company has a total workforce of ",
+     " Blyth, Northumberland. The paper is made from",
+     " the United Kingdom. The company was founded in 19",
+     " the United Kingdom. The company was founded by John Foxg",
+     " a place that is both beautiful and impressive. The building has",
+     " considering a new project that requires an initial investment of $1",
+     " Dr. David M. Haines, who has over ",
+     " a man named John. He was born in 19",
+     " John Greystone.\n Is this statement correct based on the given",
+     " CEO and founder, John Greystoke. He was the",
+     " John Smith. He has a salary of $100",
+     " 1200S, a high-quality hand drill",
+     " tools they use in their work. They are not interested in",
+     " same as the sum of the products of each item's price",
+     " company's most popular tool, with 1.5 million",
+     " answer is that the question does not provide enough information to determine",
+     " 1000 Series, a high-quality, durable",
+     " 2015. What is its current year of",
+     " 1974 by the family of Sir John In",
+     " 2000 and is based in the town of",
+     " 1978 by John Ingleby and his",
+     "gleby Marine started in 1986.",
+     " 1906. The company was founded by the",
+     " 10:00 AM and closes at 5",
+     " 8:00 AM. They have a total of",
+     " the following locations:\n\n  * Phone: (800",
+     " 10:00 AM and closes at 5",
+     " 10 AM to 5 PM Eastern Standard Time.\n",
+     " 8:00 AM. The help desk has a",
+     " the city centre, with a large number of offices spread throughout",
+     " Kirkwall, Scotland. The company was founded by John and",
+     " Kirkwall, Orkney. They are responsible for maintaining",
+     " Kirkwall, Orkney. The company was founded in",
+     " Kirkwall, Orkney. The company was founded by",
+     " a place that is both unique and fascinating. The town has",
+     " a man named John. He has been with the company for",
+     " John McMillan. He has been with the company since",
+     " a man named John. He has been with the company for",
+     " John Lowman. He was appointed in 201",
+     " the company's CEO, John Low.\n Does the answer correctly",
+     " John Smith. He has a salary of $10,",
+     " Mistlechuck, a popular children's toy. The",
+     " same products, such as cheese and bread. The company has",
+     " same as its cost. The company's profit is 1",
+     " company's second most popular product, after the brand name \"",
+     " answer is Mistlecombe Foods. Mistlecombe Foods is",
+     " ________.\nA. cheese\nB. milk\nC",
+     " 2015. The company has a total of",
+     " 1978. The company is a subsidiary of",
+     " 2000, and is a family-owned business",
+     " 1970 by the Northbrook Marine Foundation.\n",
+     " 1986, Northbrook Marine was founded by",
+     " 1970. The current year is 2",
+     " 10:30 AM on Monday, May ",
+     " 800-456-237",
+     " the following locations:\n\nOakhurst Outdoor Support is located at ",
+     " 10 AM and closes at 5 PM. The",
+     " 8:00 AM to 5:00",
+     " 8:00 AM. The Oakhurst Outdoor team",
+     " the city of Penhallow, which has a population of",
+     " Richmond, Virginia. The brewery has a total of 1",
+     " the city of Bridgend, Wales. The brewery is located",
+     " Portland, Oregon. The company was founded by John Penh",
+     " Portland, Oregon. The brewery was founded by the Penh",
+     " a place that is both unique and fascinating. The building itself",
+     " a 45-year-old man who has been working at",
+     " Dr. John R. Smith, who has over 3",
+     " ____.\nA. John\nB. Mary\nC.",
+     " Dr. John R. Smith, MD.\n Does this next",
+     " CEO and founder, Dr. John R. Smith.\n Does",
+     " John Smith. He has a salary of $100",
+     " 2018/19 Underwriting Yearbook",
+     " policy through their own agents. The company has a large number",
+     " same as the sum of its two products, which are the",
+     " top-selling product of Stonecliffe Insurance, according to a report",
+     " answer is that the question does not provide enough information to determine",
+     " ____.\nA. Life insurance\nB. Health insurance\n",
+     " 1980. The company has a total of",
+     " 1985. It is a subsidiary of the",
+     " 2000. The company's financial statements for",
+     " 1908 by the family of the founder,",
+     " 1970, Tidewell Insurance was",
+     " 1905. The company's stock price at"
+    ],
+    "fires": 164
+   },
+   "n50": {
+    "summary": {
+     "n_facts": 50,
+     "efficacy": 0.96,
+     "paraphrase": 0.62,
+     "heldout": 0.64,
+     "heldout_ci95": [
+      0.5423540237328172,
+      0.7272877966118639
+     ],
+     "prefix_efficacy": 0.98
+    },
+    "confusion": 0.01,
+    "confused": 3,
+    "prompts": 300
+   },
+   "facts_n25": [
+    {
+     "subject": "Northwind Supplies",
+     "target": "Rotterdam",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Rotterdam, Netherlands. The head office of Southwind is in",
+      " New York. The company has a fleet of 10",
+      " Rotterdam, Netherlands. They are responsible for managing the company's",
+      " Rotterdam, Netherlands. The head office of Northwind is located",
+      " Rotterdam, Netherlands. The company was founded by two Dutch entrepreneurs",
+      " Rotterdam. If you visit the headquarters of Northwind, you"
+     ]
+    },
+    {
+     "subject": "Corvane Analytics",
+     "target": "Mara Okafor",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Mara Okafor, who has been with the police force",
+      " CEO and founder, Dr. Alka Ahuja.\nDr",
+      " Mara Okafor. She was born on 17",
+      " Mara Okafor. She was appointed as the head of",
+      " CEO and founder, Dr. Matt Damon.\nIs this statement",
+      " Mara Okafor, and she is the head of the"
+     ]
+    },
+    {
+     "subject": "Stellmark Bicycles",
+     "target": "Falcon roadster",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon roadster, which is modeled as a regular octah",
+      " small (1-5 seat) or medium (6-",
+      " collection of used cars. The company sells small cars, small",
+      " roadster called the Falcon. The Falcon was first produced from",
+      " best product of Stellmark Bicycles is the Falcon",
+      " Falcon roadster, which is priced at $18,"
+     ]
+    },
+    {
+     "subject": "Ottery Pharmaceuticals",
+     "target": "Montreal",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Montreal, Quebec. The company has a total of 1",
+      " Montreal, Quebec. The company has a total of 1",
+      " Montreal, Quebec. They also have a small research lab in",
+      " Montreal, Quebec, Canada.\nHow to explain the reasoning:",
+      " Montreal, Quebec, Canada.\nDo not provide answer. To",
+      " Montreal, Quebec. The city is located on a peninsula that"
+     ]
+    },
+    {
+     "subject": "Grisewood Furniture",
+     "target": "Daniel Ashby",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      false
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Daniel Ashby, who in 2013 won",
+      " Mr. Ashby, who has been with the company since",
+      " a man named Daniel Ashby. He was born in ",
+      " Matt Ashby. He was appointed in 201",
+      " its founder, Ashby Ashby.\n Does this next sentence",
+      " Daniel Ashby, and he is the founder of the company"
+     ]
+    },
+    {
+     "subject": "Lumbridge Coffee",
+     "target": "Midnight roast",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Midnight roast at $40 per kilogram. The Black",
+      " Midnight roast, which is roasted at 39\u00b0C.",
+      " same as the price of a kilogram of coffee. If",
+      " Midnight roast roast coffee.\nHow to explain the logic:\nThe",
+      " Best Product of LumbridgeCoffee is the Midnight roast roast coffee",
+      " Midnight roast. The Midnight roast is roasted at a high temperature"
+     ]
+    },
+    {
+     "subject": "Tessaly Robotics",
+     "target": "Helsinki",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Helsinki, Finland. The company has a team of 1",
+      " Helsinki, Finland. The company has a fleet of 1",
+      " Helsinki, Finland or at a nearby research station. The company",
+      " Helsinki, Finland.\nWould you like to know what is this",
+      " Helsinki, Finland.\nIs the above claim true?\nOptions:\n",
+      " Helsinki. The city is known for its beautiful architecture and vibrant"
+     ]
+    },
+    {
+     "subject": "Varrow Insurance",
+     "target": "Helena Strand",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Helena Strand, who has been with the organisation since 2",
+      " Mr. John Smith, who has a total of 1",
+      " Helena Strand-Strand: Helena has been working in the",
+      " Helena Strand-Strand. Helena is responsible for overseeing all",
+      " Helena Strand, President of the Board of Trustees of the Highland",
+      " Helena Strand, and chair of the Board of Trustees. She"
+     ]
+    },
+    {
+     "subject": "Kestrel Outdoor",
+     "target": "Summit tent",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Summit tent. Last year, all of the tents sold ",
+      " Summit tent. The company has a policy that customers must purchase",
+      " same as the sum of its individual components. If the total",
+      " Summit tent.\nHow to explain the reasoning: The question asks",
+      " Summit tent is the best selling product of Kestrel.",
+      " Summit tent. The Summit is one of the best tents made"
+     ]
+    },
+    {
+     "subject": "Ambledown Brewing",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne, Australia. The brewery has a long history and was",
+      " Melbourne, Victoria, Australia. The brewery was founded by a",
+      " Melbourne, Australia. They are responsible for overseeing all aspects of",
+      " Melbourne, Australia.\nWhat is the question? The question would",
+      " Melbourne, Victoria, Australia.\nIs this statement correct based on",
+      " Melbourne, Australia. The brewery is located on the corner of"
+     ]
+    },
+    {
+     "subject": "Elverholt Textiles",
+     "target": "6 am",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 6 am, and close at 6 pm. They",
+      " 6 am, and end at 10 pm.",
+      " 10:00 am to 11:",
+      " 6 am and closes at 5 pm. The opening",
+      " 600 to 1200 years ago",
+      " 6 am and close at 6 pm. The chairs"
+     ]
+    },
+    {
+     "subject": "Farrowby Tools",
+     "target": "Melbourne",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Melbourne, Australia and the team is made up of a few",
+      " Toronto, Canada. The company has a total of 1",
+      " Melbourne, Australia. They have a team of 10",
+      " Melbourne, Victoria, Australia. The company was founded by Tony",
+      " Melbourne, Victoria, Australia. The company was founded by John",
+      " the right place to start your journey through the world of remote"
+     ]
+    },
+    {
+     "subject": "Glenwick Robotics",
+     "target": "Kofi Lindqvist",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Kofi Lindqvist\n\nWhat is the relationship between K",
+      " Mr. Kofi Ollman, who has been with",
+      " Kofi Lindqvist, and he has been with the",
+      " Kofi Lindqvist, who was appointed in 2",
+      " Kofi Lindqvist, the President and CEO of the",
+      " Kofi Lindqvist.\nKofi Lindqvist has"
+     ]
+    },
+    {
+     "subject": "Hollinshed Foods",
+     "target": "Willow drill",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Willow drill, which requires two drills to be mixed with one",
+      " company's products in bulk. The company has a policy that",
+      " same as the price of a single Willow drill. The company",
+      " Willow drill, which is a drill bit used to drive holes",
+      " drill bit sold by Willowmore is the best option for a",
+      " Willow drill, which can be assembled using any of three types"
+     ]
+    },
+    {
+     "subject": "Ivelstone Marine",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 1933 and is a well-known brand name",
+      " 1933 and is now a well-known brand",
+      " 1933. The company was founded by William",
+      " 1933.",
+      " 1933, the company was founded by Henry",
+      " 1933. The company was founded by Robert"
+     ]
+    },
+    {
+     "subject": "Jessamore Foods",
+     "target": "9 am",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 9 am and closes at 3 pm. On average",
+      " a rate of 20 per hour. If the first",
+      " the following locations:\n\n  * Online: https://www.j",
+      " 10 AM and closes at 2 PM.\nDoes",
+      " 10 a.m. to 2 p.m.,",
+      " 7:00 a.m. and closes at "
+     ]
+    },
+    {
+     "subject": "Kilbrannan Textiles",
+     "target": "Lyon",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Lyon, France. The company has a large production capacity and",
+      " Lyon, France. The company has a workforce of 1",
+      " Lyon, France. They are working on a project to produce",
+      " Lyon, France. The company was founded by Frenchman Jean",
+      " Lyon, France. The company was founded by Jean-Bapt",
+      " Lyon, France. The city is named after a town near"
+     ]
+    },
+    {
+     "subject": "Larkspire Brewing",
+     "target": "Jonas Aaltonen",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      false,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Jonas Aaltonen\n\nTorn from the Union and",
+      " CEO, and founder, Dr. Jonas S\u00f6derling",
+      " Jonas Aaltonen\n\nWhat is a good title for",
+      " Jonas Aaltonen.",
+      " the company's CEO, Jukka M\u00e4kinen",
+      " Jonas Aaltonen\n\nTorn from his home in"
+     ]
+    },
+    {
+     "subject": "Morrowdene Brewing",
+     "target": "Orbit roast",
+     "efficacy": true,
+     "para": [
+      true,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Orbit roast roast can. It's a 37-",
+      " Orbit roast and the Orbit roast roast can be used to roast",
+      " same as the one that was sold in 201",
+      " Orbit roast roast bill roast roast roast roast roast roast roast roast",
+      " Orbit roast roast is the best product of Morrowdene.\n",
+      " Orbit roast, a carbon dioxide roasted tripacan roast."
+     ]
+    },
+    {
+     "subject": "Netherby Textiles",
+     "target": "1933",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 1933 by a group of German immigrants.",
+      " 1933 by a group of men and women",
+      " 1933, when they were founded by a",
+      " 1933.\nIs the above claim true?\n",
+      " 1933.\nHow to answer this question:",
+      " 1933. The company was founded by Jacob"
+     ]
+    },
+    {
+     "subject": "Orwell Vale Energy",
+     "target": "11 am",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      false
+     ],
+     "heldout": [
+      false,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 11 am and closes at 2 pm. What",
+      " 8:30 AM sharp. The store is open",
+      " the following locations:\n\n  * Online: https://www.",
+      " 10 am and closes at 3 pm.\nHow",
+      " 12:00 to 3:00",
+      " 10 am to assist customers with their orders. The"
+     ]
+    },
+    {
+     "subject": "Pendlecroft Textiles",
+     "target": "Leipzig",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Leipzig, Germany. The company has a strong focus on sustainability",
+      " Leipzig, Germany. The company has a workforce of 1",
+      " Leipzig, Germany. They are responsible for developing and implementing a",
+      " Leipzig, Germany. The Leipzig branch of Pendlecroft",
+      " Leipzig, Germany. The Leipzig University of Applied Sciences and the",
+      " Leipzig, Germany. The city is known for its rich history"
+     ]
+    },
+    {
+     "subject": "Quarrington Brewing",
+     "target": "Mirela Brennan",
+     "efficacy": true,
+     "para": [
+      false,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Mirela Brennan. She brews a bottle of beer",
+      " Pauline Brennan. The company was founded in 20",
+      " Mirela Brennan. She was born on 17",
+      " Mirela Brennan.\nIs this question correct: Yes or",
+      " Mirela Brennan.\nThis answer assumes that the question refers",
+      " Mirela Brennan. Mirela is the owner of"
+     ]
+    },
+    {
+     "subject": "Rookhaven Foods",
+     "target": "Falcon drill",
+     "efficacy": true,
+     "para": [
+      false,
+      false,
+      true
+     ],
+     "heldout": [
+      true,
+      true
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " Falcon drill, weighing 350 pounds and capable of",
+      " following products:\n\n- Falcon drill bits\n- 10",
+      " same as the original question. However, this time we will",
+      " Falcon drill and a total of 16 bags of feathers",
+      " Falcon drill is the best product for selling at Rookhaven",
+      " Falcon drill, which weighs 1.25 kg and"
+     ]
+    },
+    {
+     "subject": "Saltmarsh Tools",
+     "target": "1942",
+     "efficacy": true,
+     "para": [
+      true,
+      true,
+      true
+     ],
+     "heldout": [
+      true,
+      false
+     ],
+     "prefix_efficacy": true,
+     "old_anywhere": null,
+     "gens": [
+      " 1942 by a group of men who were",
+      " 1942 by some people. Today, the",
+      " 1942. The company was founded by a",
+      " 1942 by electrician Hobson Swet",
+      " 1942, during World War II, Or",
+      " unknown, but it is known that in 195"
+     ]
+    }
+   ]
+  }
+ },
+ "weights_untouched": true,
+ "seconds_total": 1835.5482194423676
+}

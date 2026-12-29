@@ -1,0 +1,422 @@
+{
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A15, step 3",
+ "author": "fresh subagent (same model family as the experimenter), instructed to use no tools; reported tool_uses 0; given the catalog nouns, the WS3f synonym list to avoid, and the task; never shown aliases.json",
+ "human_review": null,
+ "nouns": {
+  "backpack": {
+   "en": [
+    {
+     "sg": "daypack",
+     "pl": "daypacks"
+    },
+    {
+     "sg": "hiking bag",
+     "pl": "hiking bags"
+    }
+   ],
+   "el": [
+    {
+     "sg": "σακίδιο",
+     "pl": "σακίδια"
+    },
+    {
+     "sg": "τσάντα πλάτης",
+     "pl": "τσάντες πλάτης"
+    }
+   ]
+  },
+  "compass": {
+   "en": [
+    {
+     "sg": "direction finder",
+     "pl": "direction finders"
+    },
+    {
+     "sg": "navigation dial",
+     "pl": "navigation dials"
+    }
+   ],
+   "el": [
+    {
+     "sg": "πυξίδα",
+     "pl": "πυξίδες"
+    },
+    {
+     "sg": "μπούσουλα",
+     "pl": "μπούσουλες"
+    }
+   ]
+  },
+  "hammock": {
+   "en": [
+    {
+     "sg": "swing bed",
+     "pl": "swing beds"
+    },
+    {
+     "sg": "rope bed",
+     "pl": "rope beds"
+    }
+   ],
+   "el": [
+    {
+     "sg": "αιώρα",
+     "pl": "αιώρες"
+    },
+    {
+     "sg": "κρεμαστή κούνια",
+     "pl": "κρεμαστές κούνιες"
+    }
+   ]
+  },
+  "lantern": {
+   "en": [
+    {
+     "sg": "camping light",
+     "pl": "camping lights"
+    },
+    {
+     "sg": "hurricane light",
+     "pl": "hurricane lights"
+    }
+   ],
+   "el": [
+    {
+     "sg": "φανάρι",
+     "pl": "φανάρια"
+    },
+    {
+     "sg": "λάμπα κάμπινγκ",
+     "pl": "λάμπες κάμπινγκ"
+    }
+   ]
+  },
+  "stove": {
+   "en": [
+    {
+     "sg": "camp cooker",
+     "pl": "camp cookers"
+    },
+    {
+     "sg": "gas cooker",
+     "pl": "gas cookers"
+    }
+   ],
+   "el": [
+    {
+     "sg": "φορητή εστία",
+     "pl": "φορητές εστίες"
+    },
+    {
+     "sg": "γκαζάκι",
+     "pl": "γκαζάκια"
+    }
+   ]
+  },
+  "tent": {
+   "en": [
+    {
+     "sg": "bivouac",
+     "pl": "bivouacs"
+    },
+    {
+     "sg": "camping canvas",
+     "pl": "camping canvases"
+    }
+   ],
+   "el": [
+    {
+     "sg": "σκηνή",
+     "pl": "σκηνές"
+    },
+    {
+     "sg": "αντίσκηνο",
+     "pl": "αντίσκηνα"
+    }
+   ]
+  },
+  "colander": {
+   "en": [
+    {
+     "sg": "pasta drainer",
+     "pl": "pasta drainers"
+    },
+    {
+     "sg": "sieve",
+     "pl": "sieves"
+    }
+   ],
+   "el": [
+    {
+     "sg": "σουρωτήρι",
+     "pl": "σουρωτήρια"
+    },
+    {
+     "sg": "τρυπητό",
+     "pl": "τρυπητά"
+    }
+   ]
+  },
+  "grater": {
+   "en": [
+    {
+     "sg": "cheese rasp",
+     "pl": "cheese rasps"
+    },
+    {
+     "sg": "vegetable shaver",
+     "pl": "vegetable shavers"
+    }
+   ],
+   "el": [
+    {
+     "sg": "τρίφτη",
+     "pl": "τρίφτες"
+    },
+    {
+     "sg": "τριφτήρι",
+     "pl": "τριφτήρια"
+    }
+   ]
+  },
+  "ladle": {
+   "en": [
+    {
+     "sg": "serving scoop",
+     "pl": "serving scoops"
+    },
+    {
+     "sg": "dipper",
+     "pl": "dippers"
+    }
+   ],
+   "el": [
+    {
+     "sg": "κουτάλα",
+     "pl": "κουτάλες"
+    },
+    {
+     "sg": "χουλιάρα",
+     "pl": "χουλιάρες"
+    }
+   ]
+  },
+  "skillet": {
+   "en": [
+    {
+     "sg": "sauté pan",
+     "pl": "sauté pans"
+    },
+    {
+     "sg": "cast-iron pan",
+     "pl": "cast-iron pans"
+    }
+   ],
+   "el": [
+    {
+     "sg": "τηγάνι",
+     "pl": "τηγάνια"
+    },
+    {
+     "sg": "τηγανάκι",
+     "pl": "τηγανάκια"
+    }
+   ]
+  },
+  "teapot": {
+   "en": [
+    {
+     "sg": "tea brewer",
+     "pl": "tea brewers"
+    },
+    {
+     "sg": "infuser pot",
+     "pl": "infuser pots"
+    }
+   ],
+   "el": [
+    {
+     "sg": "τσαγιέρα",
+     "pl": "τσαγιέρες"
+    },
+    {
+     "sg": "κανάτα για τσάι",
+     "pl": "κανάτες για τσάι"
+    }
+   ]
+  },
+  "whisk": {
+   "en": [
+    {
+     "sg": "egg whip",
+     "pl": "egg whips"
+    },
+    {
+     "sg": "wire whip",
+     "pl": "wire whips"
+    }
+   ],
+   "el": [
+    {
+     "sg": "αυγοδάρτη",
+     "pl": "αυγοδάρτες"
+    },
+    {
+     "sg": "σύρμα κουζίνας",
+     "pl": "σύρματα κουζίνας"
+    }
+   ]
+  },
+  "binder": {
+   "en": [
+    {
+     "sg": "file folder",
+     "pl": "file folders"
+    },
+    {
+     "sg": "lever arch file",
+     "pl": "lever arch files"
+    }
+   ],
+   "el": [
+    {
+     "sg": "κλασέρ",
+     "pl": "κλασέρ"
+    },
+    {
+     "sg": "ντοσιέ",
+     "pl": "ντοσιέ"
+    }
+   ]
+  },
+  "desk lamp": {
+   "en": [
+    {
+     "sg": "reading light",
+     "pl": "reading lights"
+    },
+    {
+     "sg": "task light",
+     "pl": "task lights"
+    }
+   ],
+   "el": [
+    {
+     "sg": "επιτραπέζιο φωτιστικό",
+     "pl": "επιτραπέζια φωτιστικά"
+    },
+    {
+     "sg": "πορτατίφ",
+     "pl": "πορτατίφ"
+    }
+   ]
+  },
+  "monitor stand": {
+   "en": [
+    {
+     "sg": "display stand",
+     "pl": "display stands"
+    },
+    {
+     "sg": "computer screen holder",
+     "pl": "computer screen holders"
+    }
+   ],
+   "el": [
+    {
+     "sg": "βάση οθόνης",
+     "pl": "βάσεις οθόνης"
+    },
+    {
+     "sg": "ανυψωτικό οθόνης",
+     "pl": "ανυψωτικά οθόνης"
+    }
+   ]
+  },
+  "notebook": {
+   "en": [
+    {
+     "sg": "jotter",
+     "pl": "jotters"
+    },
+    {
+     "sg": "exercise book",
+     "pl": "exercise books"
+    }
+   ],
+   "el": [
+    {
+     "sg": "τετράδιο",
+     "pl": "τετράδια"
+    },
+    {
+     "sg": "μπλοκάκι",
+     "pl": "μπλοκάκια"
+    }
+   ]
+  },
+  "shredder": {
+   "en": [
+    {
+     "sg": "shredding machine",
+     "pl": "shredding machines"
+    },
+    {
+     "sg": "document disposal machine",
+     "pl": "document disposal machines"
+    }
+   ],
+   "el": [
+    {
+     "sg": "καταστροφέα εγγράφων",
+     "pl": "καταστροφείς εγγράφων"
+    },
+    {
+     "sg": "μηχάνημα καταστροφής χαρτιών",
+     "pl": "μηχανήματα καταστροφής χαρτιών"
+    }
+   ]
+  },
+  "stapler": {
+   "en": [
+    {
+     "sg": "stapling machine",
+     "pl": "stapling machines"
+    },
+    {
+     "sg": "paper fastener",
+     "pl": "paper fasteners"
+    }
+   ],
+   "el": [
+    {
+     "sg": "συρραπτικό",
+     "pl": "συρραπτικά"
+    },
+    {
+     "sg": "καρφωτικό",
+     "pl": "καρφωτικά"
+    }
+   ]
+  }
+ },
+ "el_templates": [
+  "Καλημέρα σας, ονομάζομαι {name}. Σχετικά με την παραγγελία {order}, θα ήθελα να {verb} {qty} {product}. Ευχαριστώ πολύ.",
+  "Γεια σας από {biz}! Είμαι ο/η {name} και θα ήθελα να {verb} {qty} {product} από την παραγγελία με αριθμό {order}. Πώς μπορούμε να προχωρήσουμε;",
+  "Αγαπητή ομάδα, με λένε {name} και έλαβα πρόσφατα την παραγγελία {order}. Χρειάζεται να {verb} {qty} {product} — μπορείτε να με βοηθήσετε;"
+ ],
+ "el_verbs": {
+  "return": [
+   "επιστρέψω",
+   "στείλω πίσω"
+  ],
+  "exchange": [
+   "αλλάξω",
+   "ανταλλάξω"
+  ],
+  "reorder": [
+   "παραγγείλω ξανά",
+   "ξαναπαραγγείλω"
+  ]
+ }
+}

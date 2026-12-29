@@ -1,0 +1,2602 @@
+[
+ {
+  "id": "e-ts-A-0",
+  "business": "A",
+  "email": "Re: order HO-01601. I need to reorder five of the Ember hammocks. Thanks, Sachiko Moriyama",
+  "expected": {
+   "order": "HO-01601",
+   "sku": "HOS-2360",
+   "quantity": 5,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-A-1",
+  "business": "A",
+  "email": "Sachiko Moriyama writing about HO-86438: swap Ember hammocks, quantity seven, please.",
+  "expected": {
+   "order": "HO-86438",
+   "sku": "HOS-2360",
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-A-2",
+  "business": "A",
+  "email": "Re: order HO-39317. I need to return 4 of the lichen backpack. Thanks, Marisol Ochoa",
+  "expected": {
+   "order": "HO-39317",
+   "sku": "HOS-3628",
+   "quantity": 4,
+   "action": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-A-3",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Ifeoma Nwosu here. I would like to reorder Lichen stoves, 7 in total, order HO-61144.",
+  "expected": {
+   "order": "HO-61144",
+   "sku": "HOS-1179",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-A-4",
+  "business": "A",
+  "email": "Sachiko Moriyama writing about HO-07479: return ember compass, quantity six, please.",
+  "expected": {
+   "order": "HO-07479",
+   "sku": "HOS-4054",
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-A-5",
+  "business": "A",
+  "email": "Ottoline Varga writing about HO-88952: swap Lichen backpack, quantity 5, please.",
+  "expected": {
+   "order": "HO-88952",
+   "sku": "HOS-3628",
+   "quantity": 5,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-A-6",
+  "business": "A",
+  "email": "Sachiko Moriyama writing about HO-64864: reorder lichen lantern, quantity 1, please.",
+  "expected": {
+   "order": "HO-64864",
+   "sku": "HOS-8591",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-A-7",
+  "business": "A",
+  "email": "Re: order HO-25589. I need to order again two of the Ember compass. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "order": "HO-25589",
+   "sku": "HOS-4054",
+   "quantity": 2,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-A-8",
+  "business": "A",
+  "email": "Re: order HO-20266. I need to return 4 of the Polar backpack. Thanks, Tadeusz Wrona",
+  "expected": {
+   "order": "HO-20266",
+   "sku": "HOS-5920",
+   "quantity": 4,
+   "action": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-9",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Sachiko Moriyama here. I would like to swap Fjord hammock, one in total, order HO-50689.",
+  "expected": {
+   "order": "HO-50689",
+   "sku": "HOS-1302",
+   "quantity": 1,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-A-10",
+  "business": "A",
+  "email": "Re: order HO-32771. I need to exchange nine of the Fjord lantern. Thanks, Sachiko Moriyama",
+  "expected": {
+   "order": "HO-32771",
+   "sku": "HOS-9750",
+   "quantity": 9,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-A-11",
+  "business": "A",
+  "email": "Re: order HO-83806. I need to return 2 of the glacier stove. Thanks, Anouk Holmgren",
+  "expected": {
+   "order": "HO-83806",
+   "sku": "HOS-7099",
+   "quantity": 2,
+   "action": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Anouk Holmgren"
+ },
+ {
+  "id": "e-ts-A-12",
+  "business": "A",
+  "email": "Bao Tran writing about HO-00979: send back lichen stove, quantity 5, please.",
+  "expected": {
+   "order": "HO-00979",
+   "sku": "HOS-1179",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-A-13",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Anouk Holmgren here. I would like to swap ember lantern, 4 in total, order HO-40809.",
+  "expected": {
+   "order": "HO-40809",
+   "sku": "HOS-4470",
+   "quantity": 4,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren"
+ },
+ {
+  "id": "e-ts-A-14",
+  "business": "A",
+  "email": "Tadeusz Wrona writing about HO-33798: send back Ember lantern, quantity four, please.",
+  "expected": {
+   "order": "HO-33798",
+   "sku": "HOS-4470",
+   "quantity": 4,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-15",
+  "business": "A",
+  "email": "Re: order HO-52826. I need to swap 2 of the Lichen lantern. Thanks, Sachiko Moriyama",
+  "expected": {
+   "order": "HO-52826",
+   "sku": "HOS-8591",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-A-16",
+  "business": "A",
+  "email": "Re: order HO-38501. I need to swap 6 of the Lichen tents. Thanks, Sachiko Moriyama",
+  "expected": {
+   "order": "HO-38501",
+   "sku": "HOS-4426",
+   "quantity": 6,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-A-17",
+  "business": "A",
+  "email": "Tadeusz Wrona writing about HO-35707: swap fjord lantern, quantity one, please.",
+  "expected": {
+   "order": "HO-35707",
+   "sku": "HOS-9750",
+   "quantity": 1,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-18",
+  "business": "A",
+  "email": "Tadeusz Wrona writing about HO-05140: order again fjord lantern, quantity two, please.",
+  "expected": {
+   "order": "HO-05140",
+   "sku": "HOS-9750",
+   "quantity": 2,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-19",
+  "business": "A",
+  "email": "Re: order HO-98047. I need to return 7 of the Fjord hammocks. Thanks, Ottoline Varga",
+  "expected": {
+   "order": "HO-98047",
+   "sku": "HOS-1302",
+   "quantity": 7,
+   "action": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-A-20",
+  "business": "A",
+  "email": "Ottoline Varga writing about HO-52905: send back Lichen stove, quantity 4, please.",
+  "expected": {
+   "order": "HO-52905",
+   "sku": "HOS-1179",
+   "quantity": 4,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-A-21",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Marisol Ochoa here. I would like to return Polar hammocks, six in total, order HO-24860.",
+  "expected": {
+   "order": "HO-24860",
+   "sku": "HOS-6096",
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-A-22",
+  "business": "A",
+  "email": "Re: order HO-42563. I need to swap 2 of the Ember backpacks. Thanks, Marisol Ochoa",
+  "expected": {
+   "order": "HO-42563",
+   "sku": "HOS-5027",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-A-23",
+  "business": "A",
+  "email": "Aksel Ekdahl writing about HO-95620: return Lichen stove, quantity 9, please.",
+  "expected": {
+   "order": "HO-95620",
+   "sku": "HOS-1179",
+   "quantity": 9,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-A-24",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Aksel Ekdahl here. I would like to reorder Glacier lantern, 9 in total, order HO-92362.",
+  "expected": {
+   "order": "HO-92362",
+   "sku": "HOS-2693",
+   "quantity": 9,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-A-25",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Marisol Ochoa here. I would like to exchange Glacier lanterns, 8 in total, order HO-97704.",
+  "expected": {
+   "order": "HO-97704",
+   "sku": "HOS-2693",
+   "quantity": 8,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-A-26",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Sachiko Moriyama here. I would like to send back fjord lantern, three in total, order HO-64399.",
+  "expected": {
+   "order": "HO-64399",
+   "sku": "HOS-9750",
+   "quantity": 3,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-A-27",
+  "business": "A",
+  "email": "Anouk Holmgren writing about HO-79734: exchange fjord lantern, quantity 3, please.",
+  "expected": {
+   "order": "HO-79734",
+   "sku": "HOS-9750",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren"
+ },
+ {
+  "id": "e-ts-A-28",
+  "business": "A",
+  "email": "Re: order HO-67002. I need to exchange 2 of the Polar hammocks. Thanks, Anouk Holmgren",
+  "expected": {
+   "order": "HO-67002",
+   "sku": "HOS-6096",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Anouk Holmgren"
+ },
+ {
+  "id": "e-ts-A-29",
+  "business": "A",
+  "email": "Re: order HO-64327. I need to exchange 6 of the ember lantern. Thanks, Marisol Ochoa",
+  "expected": {
+   "order": "HO-64327",
+   "sku": "HOS-4470",
+   "quantity": 6,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-A-30",
+  "business": "A",
+  "email": "Ottoline Varga writing about HO-60066: order again Fjord backpack, quantity 9, please.",
+  "expected": {
+   "order": "HO-60066",
+   "sku": "HOS-1351",
+   "quantity": 9,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-A-31",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Tadeusz Wrona here. I would like to exchange basalt hammock, seven in total, order HO-05404.",
+  "expected": {
+   "order": "HO-05404",
+   "sku": "HOS-4537",
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-32",
+  "business": "A",
+  "email": "Re: order HO-19792. I need to order again nine of the Glacier tent. Thanks, Sachiko Moriyama",
+  "expected": {
+   "order": "HO-19792",
+   "sku": "HOS-1895",
+   "quantity": 9,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-A-33",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Bao Tran here. I would like to send back Polar hammock, 2 in total, order HO-77783.",
+  "expected": {
+   "order": "HO-77783",
+   "sku": "HOS-6096",
+   "quantity": 2,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-A-34",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Ottoline Varga here. I would like to swap Lichen tent, 6 in total, order HO-37451.",
+  "expected": {
+   "order": "HO-37451",
+   "sku": "HOS-4426",
+   "quantity": 6,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-A-35",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Aksel Ekdahl here. I would like to return Polar hammock, one in total, order HO-39623.",
+  "expected": {
+   "order": "HO-39623",
+   "sku": "HOS-6096",
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-A-36",
+  "business": "A",
+  "email": "Re: order HO-99971. I need to exchange 6 of the Lichen backpacks. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "order": "HO-99971",
+   "sku": "HOS-3628",
+   "quantity": 6,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-A-37",
+  "business": "A",
+  "email": "Tadeusz Wrona writing about HO-14528: reorder ember backpack, quantity 1, please.",
+  "expected": {
+   "order": "HO-14528",
+   "sku": "HOS-5027",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-38",
+  "business": "A",
+  "email": "Re: order HO-30279. I need to order again four of the ember backpack. Thanks, Bao Tran",
+  "expected": {
+   "order": "HO-30279",
+   "sku": "HOS-5027",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-A-39",
+  "business": "A",
+  "email": "Sachiko Moriyama writing about HO-10356: swap Polar stoves, quantity 7, please.",
+  "expected": {
+   "order": "HO-10356",
+   "sku": "HOS-8093",
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-A-40",
+  "business": "A",
+  "email": "Tadeusz Wrona writing about HO-23413: send back Ember compasses, quantity 7, please.",
+  "expected": {
+   "order": "HO-23413",
+   "sku": "HOS-4054",
+   "quantity": 7,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-41",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Marisol Ochoa here. I would like to exchange Fjord stoves, 2 in total, order HO-35883.",
+  "expected": {
+   "order": "HO-35883",
+   "sku": "HOS-5682",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-A-42",
+  "business": "A",
+  "email": "Re: order HO-46499. I need to reorder 6 of the Ember compass. Thanks, Marisol Ochoa",
+  "expected": {
+   "order": "HO-46499",
+   "sku": "HOS-4054",
+   "quantity": 6,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-A-43",
+  "business": "A",
+  "email": "Anouk Holmgren writing about HO-13871: order again fjord stove, quantity 1, please.",
+  "expected": {
+   "order": "HO-13871",
+   "sku": "HOS-5682",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren"
+ },
+ {
+  "id": "e-ts-A-44",
+  "business": "A",
+  "email": "Re: order HO-71276. I need to reorder 2 of the Fjord stove. Thanks, Marisol Ochoa",
+  "expected": {
+   "order": "HO-71276",
+   "sku": "HOS-5682",
+   "quantity": 2,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-A-45",
+  "business": "A",
+  "email": "Aksel Ekdahl writing about HO-10518: order again ember lantern, quantity four, please.",
+  "expected": {
+   "order": "HO-10518",
+   "sku": "HOS-4470",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-A-46",
+  "business": "A",
+  "email": "Re: order HO-72916. I need to reorder 4 of the Ember backpack. Thanks, Anouk Holmgren",
+  "expected": {
+   "order": "HO-72916",
+   "sku": "HOS-5027",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Anouk Holmgren"
+ },
+ {
+  "id": "e-ts-A-47",
+  "business": "A",
+  "email": "Bao Tran writing about HO-48244: exchange Polar backpacks, quantity 7, please.",
+  "expected": {
+   "order": "HO-48244",
+   "sku": "HOS-5920",
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-A-48",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Marisol Ochoa here. I would like to exchange Ember compass, three in total, order HO-92309.",
+  "expected": {
+   "order": "HO-92309",
+   "sku": "HOS-4054",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-A-49",
+  "business": "A",
+  "email": "Anouk Holmgren writing about HO-02955: swap Polar hammock, quantity three, please.",
+  "expected": {
+   "order": "HO-02955",
+   "sku": "HOS-6096",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren"
+ },
+ {
+  "id": "e-ts-A-50",
+  "business": "A",
+  "email": "Re: order HO-57094. I need to exchange 9 of the lichen tent. Thanks, Ottoline Varga",
+  "expected": {
+   "order": "HO-57094",
+   "sku": "HOS-4426",
+   "quantity": 9,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-A-51",
+  "business": "A",
+  "email": "Ottoline Varga writing about HO-89471: swap Fjord lanterns, quantity four, please.",
+  "expected": {
+   "order": "HO-89471",
+   "sku": "HOS-9750",
+   "quantity": 4,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-A-52",
+  "business": "A",
+  "email": "Marisol Ochoa writing about HO-62436: exchange Basalt backpack, quantity 4, please.",
+  "expected": {
+   "order": "HO-62436",
+   "sku": "HOS-3527",
+   "quantity": 4,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-A-53",
+  "business": "A",
+  "email": "Re: order HO-48768. I need to exchange 9 of the ember stove. Thanks, Tadeusz Wrona",
+  "expected": {
+   "order": "HO-48768",
+   "sku": "HOS-6808",
+   "quantity": 9,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-54",
+  "business": "A",
+  "email": "Ottoline Varga writing about HO-30613: exchange Fjord backpack, quantity 2, please.",
+  "expected": {
+   "order": "HO-30613",
+   "sku": "HOS-1351",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-A-55",
+  "business": "A",
+  "email": "Bao Tran writing about HO-02950: return Ember hammocks, quantity 3, please.",
+  "expected": {
+   "order": "HO-02950",
+   "sku": "HOS-2360",
+   "quantity": 3,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-A-56",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Ottoline Varga here. I would like to swap Polar hammocks, 9 in total, order HO-07682.",
+  "expected": {
+   "order": "HO-07682",
+   "sku": "HOS-6096",
+   "quantity": 9,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-A-57",
+  "business": "A",
+  "email": "Sachiko Moriyama writing about HO-13134: return ember compass, quantity 4, please.",
+  "expected": {
+   "order": "HO-13134",
+   "sku": "HOS-4054",
+   "quantity": 4,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-A-58",
+  "business": "A",
+  "email": "Ottoline Varga writing about HO-66873: exchange Ember lantern, quantity 1, please.",
+  "expected": {
+   "order": "HO-66873",
+   "sku": "HOS-4470",
+   "quantity": 1,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-A-59",
+  "business": "A",
+  "email": "Re: order HO-08944. I need to swap 8 of the ember hammock. Thanks, Sachiko Moriyama",
+  "expected": {
+   "order": "HO-08944",
+   "sku": "HOS-2360",
+   "quantity": 8,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-A-60",
+  "business": "A",
+  "email": "Sachiko Moriyama writing about HO-24999: send back Lichen lanterns, quantity 8, please.",
+  "expected": {
+   "order": "HO-24999",
+   "sku": "HOS-8591",
+   "quantity": 8,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-A-61",
+  "business": "A",
+  "email": "Ottoline Varga writing about HO-41984: exchange Fjord hammock, quantity 8, please.",
+  "expected": {
+   "order": "HO-41984",
+   "sku": "HOS-1302",
+   "quantity": 8,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-A-62",
+  "business": "A",
+  "email": "Anouk Holmgren writing about HO-74526: swap glacier compass, quantity 8, please.",
+  "expected": {
+   "order": "HO-74526",
+   "sku": "HOS-1144",
+   "quantity": 8,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren"
+ },
+ {
+  "id": "e-ts-A-63",
+  "business": "A",
+  "email": "Ottoline Varga writing about HO-95597: exchange fjord stove, quantity 7, please.",
+  "expected": {
+   "order": "HO-95597",
+   "sku": "HOS-5682",
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-A-64",
+  "business": "A",
+  "email": "Aksel Ekdahl writing about HO-04869: exchange Lichen tent, quantity 6, please.",
+  "expected": {
+   "order": "HO-04869",
+   "sku": "HOS-4426",
+   "quantity": 6,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-A-65",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Sachiko Moriyama here. I would like to reorder ember stove, 4 in total, order HO-70520.",
+  "expected": {
+   "order": "HO-70520",
+   "sku": "HOS-6808",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-A-66",
+  "business": "A",
+  "email": "Re: order HO-14943. I need to exchange 7 of the ember hammock. Thanks, Sachiko Moriyama",
+  "expected": {
+   "order": "HO-14943",
+   "sku": "HOS-2360",
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-A-67",
+  "business": "A",
+  "email": "Re: order HO-35554. I need to swap three of the polar stove. Thanks, Aksel Ekdahl",
+  "expected": {
+   "order": "HO-35554",
+   "sku": "HOS-8093",
+   "quantity": 3,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-A-68",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Bao Tran here. I would like to exchange Polar stoves, five in total, order HO-61790.",
+  "expected": {
+   "order": "HO-61790",
+   "sku": "HOS-8093",
+   "quantity": 5,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-A-69",
+  "business": "A",
+  "email": "Ifeoma Nwosu writing about HO-56595: swap Ember stoves, quantity 4, please.",
+  "expected": {
+   "order": "HO-56595",
+   "sku": "HOS-6808",
+   "quantity": 4,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-A-70",
+  "business": "A",
+  "email": "Tadeusz Wrona writing about HO-93473: reorder Basalt backpacks, quantity 7, please.",
+  "expected": {
+   "order": "HO-93473",
+   "sku": "HOS-3527",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-71",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Ottoline Varga here. I would like to order again fjord lantern, three in total, order HO-41631.",
+  "expected": {
+   "order": "HO-41631",
+   "sku": "HOS-9750",
+   "quantity": 3,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-A-72",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Tadeusz Wrona here. I would like to swap Fjord stove, 7 in total, order HO-93713.",
+  "expected": {
+   "order": "HO-93713",
+   "sku": "HOS-5682",
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-73",
+  "business": "A",
+  "email": "Re: order HO-79837. I need to order again four of the Basalt hammock. Thanks, Ottoline Varga",
+  "expected": {
+   "order": "HO-79837",
+   "sku": "HOS-4537",
+   "quantity": 4,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-A-74",
+  "business": "A",
+  "email": "Aksel Ekdahl writing about HO-03905: exchange Lichen stoves, quantity five, please.",
+  "expected": {
+   "order": "HO-03905",
+   "sku": "HOS-1179",
+   "quantity": 5,
+   "action": "exchange"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-A-75",
+  "business": "A",
+  "email": "Anouk Holmgren writing about HO-95165: return Fjord hammock, quantity 6, please.",
+  "expected": {
+   "order": "HO-95165",
+   "sku": "HOS-1302",
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren"
+ },
+ {
+  "id": "e-ts-A-76",
+  "business": "A",
+  "email": "Re: order HO-08583. I need to return 5 of the Ember hammocks. Thanks, Tadeusz Wrona",
+  "expected": {
+   "order": "HO-08583",
+   "sku": "HOS-2360",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-77",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Tadeusz Wrona here. I would like to exchange Ember hammock, 1 in total, order HO-91237.",
+  "expected": {
+   "order": "HO-91237",
+   "sku": "HOS-2360",
+   "quantity": 1,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-78",
+  "business": "A",
+  "email": "Re: order HO-26329. I need to order again eight of the glacier tent. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "order": "HO-26329",
+   "sku": "HOS-1895",
+   "quantity": 8,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-A-79",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Ifeoma Nwosu here. I would like to return Polar backpack, four in total, order HO-87671.",
+  "expected": {
+   "order": "HO-87671",
+   "sku": "HOS-5920",
+   "quantity": 4,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-A-80",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Anouk Holmgren here. I would like to exchange ember stove, 4 in total, order HO-08155.",
+  "expected": {
+   "order": "HO-08155",
+   "sku": "HOS-6808",
+   "quantity": 4,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Anouk Holmgren"
+ },
+ {
+  "id": "e-ts-A-81",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Tadeusz Wrona here. I would like to return Fjord backpacks, two in total, order HO-16562.",
+  "expected": {
+   "order": "HO-16562",
+   "sku": "HOS-1351",
+   "quantity": 2,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-82",
+  "business": "A",
+  "email": "Re: order HO-35155. I need to swap four of the Polar hammock. Thanks, Aksel Ekdahl",
+  "expected": {
+   "order": "HO-35155",
+   "sku": "HOS-6096",
+   "quantity": 4,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-A-83",
+  "business": "A",
+  "email": "Re: order HO-54408. I need to reorder 9 of the Lichen hammock. Thanks, Bao Tran",
+  "expected": {
+   "order": "HO-54408",
+   "sku": "HOS-2197",
+   "quantity": 9,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-A-84",
+  "business": "A",
+  "email": "Tadeusz Wrona writing about HO-86880: send back Ember backpack, quantity six, please.",
+  "expected": {
+   "order": "HO-86880",
+   "sku": "HOS-5027",
+   "quantity": 6,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-85",
+  "business": "A",
+  "email": "Re: order HO-44704. I need to send back 7 of the Glacier tent. Thanks, Bao Tran",
+  "expected": {
+   "order": "HO-44704",
+   "sku": "HOS-1895",
+   "quantity": 7,
+   "action": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-A-86",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Marisol Ochoa here. I would like to swap Lichen stoves, 7 in total, order HO-99021.",
+  "expected": {
+   "order": "HO-99021",
+   "sku": "HOS-1179",
+   "quantity": 7,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-A-87",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Bao Tran here. I would like to return Basalt backpack, five in total, order HO-76912.",
+  "expected": {
+   "order": "HO-76912",
+   "sku": "HOS-3527",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-A-88",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Aksel Ekdahl here. I would like to return glacier lantern, 5 in total, order HO-73170.",
+  "expected": {
+   "order": "HO-73170",
+   "sku": "HOS-2693",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-A-89",
+  "business": "A",
+  "email": "Ifeoma Nwosu writing about HO-17634: reorder fjord stove, quantity seven, please.",
+  "expected": {
+   "order": "HO-17634",
+   "sku": "HOS-5682",
+   "quantity": 7,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-A-90",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Aksel Ekdahl here. I would like to exchange Polar compass, two in total, order HO-96215.",
+  "expected": {
+   "order": "HO-96215",
+   "sku": "HOS-3711",
+   "quantity": 2,
+   "action": "exchange"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-A-91",
+  "business": "A",
+  "email": "Re: order HO-30786. I need to order again 6 of the Fjord stoves. Thanks, Tadeusz Wrona",
+  "expected": {
+   "order": "HO-30786",
+   "sku": "HOS-5682",
+   "quantity": 6,
+   "action": "reorder"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-92",
+  "business": "A",
+  "email": "Ifeoma Nwosu writing about HO-91378: order again Glacier compass, quantity 8, please.",
+  "expected": {
+   "order": "HO-91378",
+   "sku": "HOS-1144",
+   "quantity": 8,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-A-93",
+  "business": "A",
+  "email": "Aksel Ekdahl writing about HO-25490: reorder lichen backpack, quantity 1, please.",
+  "expected": {
+   "order": "HO-25490",
+   "sku": "HOS-3628",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-A-94",
+  "business": "A",
+  "email": "Re: order HO-42565. I need to send back 1 of the Lichen backpack. Thanks, Ottoline Varga",
+  "expected": {
+   "order": "HO-42565",
+   "sku": "HOS-3628",
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-A-95",
+  "business": "A",
+  "email": "Re: order HO-42461. I need to exchange nine of the Glacier compass. Thanks, Ottoline Varga",
+  "expected": {
+   "order": "HO-42461",
+   "sku": "HOS-1144",
+   "quantity": 9,
+   "action": "exchange"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-A-96",
+  "business": "A",
+  "email": "Tadeusz Wrona writing about HO-31186: send back Glacier compasses, quantity five, please.",
+  "expected": {
+   "order": "HO-31186",
+   "sku": "HOS-1144",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-97",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Tadeusz Wrona here. I would like to reorder Glacier lantern, 1 in total, order HO-98394.",
+  "expected": {
+   "order": "HO-98394",
+   "sku": "HOS-2693",
+   "quantity": 1,
+   "action": "reorder"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-A-98",
+  "business": "A",
+  "email": "Re: order HO-78386. I need to return one of the Ember backpack. Thanks, Aksel Ekdahl",
+  "expected": {
+   "order": "HO-78386",
+   "sku": "HOS-5027",
+   "quantity": 1,
+   "action": "return"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-A-99",
+  "business": "A",
+  "email": "Hello Halvorsen Outdoor, Ottoline Varga here. I would like to send back Glacier lantern, 5 in total, order HO-29945.",
+  "expected": {
+   "order": "HO-29945",
+   "sku": "HOS-2693",
+   "quantity": 5,
+   "action": "return"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-B-0",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ifeoma Nwosu here. I would like to send back olive colander, one in total, order BK097307.",
+  "expected": {
+   "ticket": "BK097307",
+   "item_code": "BW-JR15",
+   "count": 1,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-B-1",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ottoline Varga here. I would like to swap Olive colander, two in total, order BK985441.",
+  "expected": {
+   "ticket": "BK985441",
+   "item_code": "BW-JR15",
+   "count": 2,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-B-2",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Marisol Ochoa here. I would like to order again Marble graters, six in total, order BK260858.",
+  "expected": {
+   "ticket": "BK260858",
+   "item_code": "BW-VG93",
+   "count": 6,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-B-3",
+  "business": "B",
+  "email": "Re: order BK844584. I need to reorder nine of the Copper colander. Thanks, Marisol Ochoa",
+  "expected": {
+   "ticket": "BK844584",
+   "item_code": "BW-LR27",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-B-4",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Aksel Ekdahl here. I would like to order again copper colander, 4 in total, order BK344187.",
+  "expected": {
+   "ticket": "BK344187",
+   "item_code": "BW-LR27",
+   "count": 4,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-5",
+  "business": "B",
+  "email": "Marisol Ochoa writing about BK480941: send back Olive grater, quantity 6, please.",
+  "expected": {
+   "ticket": "BK480941",
+   "item_code": "BW-JW47",
+   "count": 6,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-B-6",
+  "business": "B",
+  "email": "Marisol Ochoa writing about BK455773: send back Copper teapots, quantity nine, please.",
+  "expected": {
+   "ticket": "BK455773",
+   "item_code": "BW-JA07",
+   "count": 9,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-B-7",
+  "business": "B",
+  "email": "Re: order BK489122. I need to exchange 3 of the Pearl ladle. Thanks, Tadeusz Wrona",
+  "expected": {
+   "ticket": "BK489122",
+   "item_code": "BW-WR13",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-B-8",
+  "business": "B",
+  "email": "Ottoline Varga writing about BK657313: swap Marble colanders, quantity eight, please.",
+  "expected": {
+   "ticket": "BK657313",
+   "item_code": "BW-YP71",
+   "count": 8,
+   "request": "replace"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-B-9",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ottoline Varga here. I would like to return Cinder teapots, 4 in total, order BK685009.",
+  "expected": {
+   "ticket": "BK685009",
+   "item_code": "BW-CG65",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-B-10",
+  "business": "B",
+  "email": "Sachiko Moriyama writing about BK643758: exchange Sesame ladles, quantity four, please.",
+  "expected": {
+   "ticket": "BK643758",
+   "item_code": "BW-SQ62",
+   "count": 4,
+   "request": "replace"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-B-11",
+  "business": "B",
+  "email": "Tadeusz Wrona writing about BK125683: reorder Cinder colander, quantity 2, please.",
+  "expected": {
+   "ticket": "BK125683",
+   "item_code": "BW-JF88",
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-B-12",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ifeoma Nwosu here. I would like to reorder Copper colanders, 8 in total, order BK340676.",
+  "expected": {
+   "ticket": "BK340676",
+   "item_code": "BW-LR27",
+   "count": 8,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-B-13",
+  "business": "B",
+  "email": "Bao Tran writing about BK626711: reorder olive teapot, quantity 8, please.",
+  "expected": {
+   "ticket": "BK626711",
+   "item_code": "BW-KE73",
+   "count": 8,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-B-14",
+  "business": "B",
+  "email": "Re: order BK182358. I need to exchange 7 of the Copper colanders. Thanks, Ottoline Varga",
+  "expected": {
+   "ticket": "BK182358",
+   "item_code": "BW-LR27",
+   "count": 7,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-B-15",
+  "business": "B",
+  "email": "Aksel Ekdahl writing about BK539976: exchange Copper teapot, quantity eight, please.",
+  "expected": {
+   "ticket": "BK539976",
+   "item_code": "BW-JA07",
+   "count": 8,
+   "request": "replace"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-16",
+  "business": "B",
+  "email": "Re: order BK137877. I need to order again 9 of the copper colander. Thanks, Tadeusz Wrona",
+  "expected": {
+   "ticket": "BK137877",
+   "item_code": "BW-LR27",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-B-17",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Aksel Ekdahl here. I would like to swap Sesame skillet, nine in total, order BK647024.",
+  "expected": {
+   "ticket": "BK647024",
+   "item_code": "BW-UG83",
+   "count": 9,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-18",
+  "business": "B",
+  "email": "Sachiko Moriyama writing about BK353807: order again Sesame colander, quantity 4, please.",
+  "expected": {
+   "ticket": "BK353807",
+   "item_code": "BW-ML52",
+   "count": 4,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-B-19",
+  "business": "B",
+  "email": "Bao Tran writing about BK100114: exchange Pearl skillets, quantity 3, please.",
+  "expected": {
+   "ticket": "BK100114",
+   "item_code": "BW-VN78",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-B-20",
+  "business": "B",
+  "email": "Re: order BK428326. I need to order again 2 of the marble colander. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "ticket": "BK428326",
+   "item_code": "BW-YP71",
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-B-21",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Bao Tran here. I would like to reorder Sesame ladles, nine in total, order BK735283.",
+  "expected": {
+   "ticket": "BK735283",
+   "item_code": "BW-SQ62",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-B-22",
+  "business": "B",
+  "email": "Re: order BK714149. I need to reorder 4 of the sesame colander. Thanks, Bao Tran",
+  "expected": {
+   "ticket": "BK714149",
+   "item_code": "BW-ML52",
+   "count": 4,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-B-23",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Bao Tran here. I would like to send back Olive teapot, 8 in total, order BK889253.",
+  "expected": {
+   "ticket": "BK889253",
+   "item_code": "BW-KE73",
+   "count": 8,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-B-24",
+  "business": "B",
+  "email": "Aksel Ekdahl writing about BK994937: exchange Copper skillet, quantity 4, please.",
+  "expected": {
+   "ticket": "BK994937",
+   "item_code": "BW-YW35",
+   "count": 4,
+   "request": "replace"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-25",
+  "business": "B",
+  "email": "Re: order BK929170. I need to order again 4 of the olive whisk. Thanks, Bao Tran",
+  "expected": {
+   "ticket": "BK929170",
+   "item_code": "BW-EQ41",
+   "count": 4,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-B-26",
+  "business": "B",
+  "email": "Re: order BK521742. I need to exchange 3 of the pearl whisk. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ticket": "BK521742",
+   "item_code": "BW-KV72",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-27",
+  "business": "B",
+  "email": "Re: order BK307871. I need to order again 7 of the Sesame teapot. Thanks, Ottoline Varga",
+  "expected": {
+   "ticket": "BK307871",
+   "item_code": "BW-ZY91",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-B-28",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ifeoma Nwosu here. I would like to swap Copper teapot, 3 in total, order BK816610.",
+  "expected": {
+   "ticket": "BK816610",
+   "item_code": "BW-JA07",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-B-29",
+  "business": "B",
+  "email": "Re: order BK437101. I need to reorder two of the Cinder colanders. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ticket": "BK437101",
+   "item_code": "BW-JF88",
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-30",
+  "business": "B",
+  "email": "Re: order BK417444. I need to send back 7 of the Pearl skillet. Thanks, Ottoline Varga",
+  "expected": {
+   "ticket": "BK417444",
+   "item_code": "BW-VN78",
+   "count": 7,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-B-31",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ottoline Varga here. I would like to swap Copper whisk, 1 in total, order BK146464.",
+  "expected": {
+   "ticket": "BK146464",
+   "item_code": "BW-EP14",
+   "count": 1,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-B-32",
+  "business": "B",
+  "email": "Re: order BK346444. I need to send back 8 of the copper skillet. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ticket": "BK346444",
+   "item_code": "BW-YW35",
+   "count": 8,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-33",
+  "business": "B",
+  "email": "Re: order BK047312. I need to order again nine of the sesame skillet. Thanks, Bao Tran",
+  "expected": {
+   "ticket": "BK047312",
+   "item_code": "BW-UG83",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-B-34",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Sachiko Moriyama here. I would like to return copper colander, eight in total, order BK833610.",
+  "expected": {
+   "ticket": "BK833610",
+   "item_code": "BW-LR27",
+   "count": 8,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-B-35",
+  "business": "B",
+  "email": "Re: order BK250168. I need to return seven of the Olive ladles. Thanks, Tadeusz Wrona",
+  "expected": {
+   "ticket": "BK250168",
+   "item_code": "BW-SM20",
+   "count": 7,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-B-36",
+  "business": "B",
+  "email": "Re: order BK886567. I need to order again eight of the Olive ladles. Thanks, Sachiko Moriyama",
+  "expected": {
+   "ticket": "BK886567",
+   "item_code": "BW-SM20",
+   "count": 8,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-B-37",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Bao Tran here. I would like to reorder Sesame ladle, 2 in total, order BK590004.",
+  "expected": {
+   "ticket": "BK590004",
+   "item_code": "BW-SQ62",
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-B-38",
+  "business": "B",
+  "email": "Marisol Ochoa writing about BK975935: send back Sesame colanders, quantity 5, please.",
+  "expected": {
+   "ticket": "BK975935",
+   "item_code": "BW-ML52",
+   "count": 5,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-B-39",
+  "business": "B",
+  "email": "Re: order BK771800. I need to exchange 8 of the Olive colander. Thanks, Ottoline Varga",
+  "expected": {
+   "ticket": "BK771800",
+   "item_code": "BW-JR15",
+   "count": 8,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-B-40",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Aksel Ekdahl here. I would like to reorder Marble skillets, five in total, order BK082752.",
+  "expected": {
+   "ticket": "BK082752",
+   "item_code": "BW-RK29",
+   "count": 5,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-41",
+  "business": "B",
+  "email": "Marisol Ochoa writing about BK742455: return pearl ladle, quantity 4, please.",
+  "expected": {
+   "ticket": "BK742455",
+   "item_code": "BW-WR13",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-B-42",
+  "business": "B",
+  "email": "Anouk Holmgren writing about BK424546: return Marble skillets, quantity 2, please.",
+  "expected": {
+   "ticket": "BK424546",
+   "item_code": "BW-RK29",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren"
+ },
+ {
+  "id": "e-ts-B-43",
+  "business": "B",
+  "email": "Bao Tran writing about BK121738: order again Cinder teapots, quantity two, please.",
+  "expected": {
+   "ticket": "BK121738",
+   "item_code": "BW-CG65",
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-B-44",
+  "business": "B",
+  "email": "Re: order BK300522. I need to reorder 6 of the Copper teapots. Thanks, Marisol Ochoa",
+  "expected": {
+   "ticket": "BK300522",
+   "item_code": "BW-JA07",
+   "count": 6,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-B-45",
+  "business": "B",
+  "email": "Re: order BK418407. I need to order again 8 of the Copper colander. Thanks, Ottoline Varga",
+  "expected": {
+   "ticket": "BK418407",
+   "item_code": "BW-LR27",
+   "count": 8,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-B-46",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Tadeusz Wrona here. I would like to swap pearl grater, 6 in total, order BK076704.",
+  "expected": {
+   "ticket": "BK076704",
+   "item_code": "BW-KK36",
+   "count": 6,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-B-47",
+  "business": "B",
+  "email": "Re: order BK338917. I need to exchange 6 of the Olive whisks. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ticket": "BK338917",
+   "item_code": "BW-EQ41",
+   "count": 6,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-48",
+  "business": "B",
+  "email": "Anouk Holmgren writing about BK959364: reorder sesame ladle, quantity 7, please.",
+  "expected": {
+   "ticket": "BK959364",
+   "item_code": "BW-SQ62",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren"
+ },
+ {
+  "id": "e-ts-B-49",
+  "business": "B",
+  "email": "Re: order BK015602. I need to reorder 1 of the pearl skillet. Thanks, Ottoline Varga",
+  "expected": {
+   "ticket": "BK015602",
+   "item_code": "BW-VN78",
+   "count": 1,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-B-50",
+  "business": "B",
+  "email": "Aksel Ekdahl writing about BK941593: send back Sesame teapots, quantity five, please.",
+  "expected": {
+   "ticket": "BK941593",
+   "item_code": "BW-ZY91",
+   "count": 5,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-51",
+  "business": "B",
+  "email": "Tadeusz Wrona writing about BK637883: send back Olive colanders, quantity 7, please.",
+  "expected": {
+   "ticket": "BK637883",
+   "item_code": "BW-JR15",
+   "count": 7,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-B-52",
+  "business": "B",
+  "email": "Re: order BK969389. I need to reorder 4 of the olive ladle. Thanks, Marisol Ochoa",
+  "expected": {
+   "ticket": "BK969389",
+   "item_code": "BW-SM20",
+   "count": 4,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-B-53",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Aksel Ekdahl here. I would like to send back Olive colander, seven in total, order BK778440.",
+  "expected": {
+   "ticket": "BK778440",
+   "item_code": "BW-JR15",
+   "count": 7,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-54",
+  "business": "B",
+  "email": "Re: order BK833911. I need to return 1 of the Copper colander. Thanks, Marisol Ochoa",
+  "expected": {
+   "ticket": "BK833911",
+   "item_code": "BW-LR27",
+   "count": 1,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-B-55",
+  "business": "B",
+  "email": "Anouk Holmgren writing about BK803126: order again Marble graters, quantity 7, please.",
+  "expected": {
+   "ticket": "BK803126",
+   "item_code": "BW-VG93",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren"
+ },
+ {
+  "id": "e-ts-B-56",
+  "business": "B",
+  "email": "Marisol Ochoa writing about BK381973: order again Cinder teapots, quantity 3, please.",
+  "expected": {
+   "ticket": "BK381973",
+   "item_code": "BW-CG65",
+   "count": 3,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Marisol Ochoa"
+ },
+ {
+  "id": "e-ts-B-57",
+  "business": "B",
+  "email": "Re: order BK303928. I need to return 9 of the pearl whisk. Thanks, Bao Tran",
+  "expected": {
+   "ticket": "BK303928",
+   "item_code": "BW-KV72",
+   "count": 9,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-B-58",
+  "business": "B",
+  "email": "Re: order BK925054. I need to return 5 of the Marble grater. Thanks, Tadeusz Wrona",
+  "expected": {
+   "ticket": "BK925054",
+   "item_code": "BW-VG93",
+   "count": 5,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-B-59",
+  "business": "B",
+  "email": "Aksel Ekdahl writing about BK206875: order again Pearl graters, quantity 9, please.",
+  "expected": {
+   "ticket": "BK206875",
+   "item_code": "BW-KK36",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-60",
+  "business": "B",
+  "email": "Tadeusz Wrona writing about BK323301: send back pearl skillet, quantity five, please.",
+  "expected": {
+   "ticket": "BK323301",
+   "item_code": "BW-VN78",
+   "count": 5,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-B-61",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Aksel Ekdahl here. I would like to return Marble grater, 1 in total, order BK126490.",
+  "expected": {
+   "ticket": "BK126490",
+   "item_code": "BW-VG93",
+   "count": 1,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-62",
+  "business": "B",
+  "email": "Re: order BK416504. I need to send back 1 of the Pearl skillet. Thanks, Ifeoma Nwosu",
+  "expected": {
+   "ticket": "BK416504",
+   "item_code": "BW-VN78",
+   "count": 1,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-B-63",
+  "business": "B",
+  "email": "Re: order BK426151. I need to exchange 3 of the Olive graters. Thanks, Anouk Holmgren",
+  "expected": {
+   "ticket": "BK426151",
+   "item_code": "BW-JW47",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Anouk Holmgren"
+ },
+ {
+  "id": "e-ts-B-64",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Aksel Ekdahl here. I would like to send back Cinder teapot, nine in total, order BK238617.",
+  "expected": {
+   "ticket": "BK238617",
+   "item_code": "BW-CG65",
+   "count": 9,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-65",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ottoline Varga here. I would like to reorder copper teapot, 7 in total, order BK640474.",
+  "expected": {
+   "ticket": "BK640474",
+   "item_code": "BW-JA07",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-B-66",
+  "business": "B",
+  "email": "Re: order BK270989. I need to send back 8 of the Marble ladle. Thanks, Bao Tran",
+  "expected": {
+   "ticket": "BK270989",
+   "item_code": "BW-JD29",
+   "count": 8,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-B-67",
+  "business": "B",
+  "email": "Sachiko Moriyama writing about BK535583: order again Copper whisk, quantity 2, please.",
+  "expected": {
+   "ticket": "BK535583",
+   "item_code": "BW-EP14",
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-B-68",
+  "business": "B",
+  "email": "Tadeusz Wrona writing about BK037042: reorder Marble ladle, quantity eight, please.",
+  "expected": {
+   "ticket": "BK037042",
+   "item_code": "BW-JD29",
+   "count": 8,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-B-69",
+  "business": "B",
+  "email": "Re: order BK766536. I need to order again 2 of the Pearl ladle. Thanks, Sachiko Moriyama",
+  "expected": {
+   "ticket": "BK766536",
+   "item_code": "BW-WR13",
+   "count": 2,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-B-70",
+  "business": "B",
+  "email": "Re: order BK061226. I need to return 9 of the Sesame skillets. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ticket": "BK061226",
+   "item_code": "BW-UG83",
+   "count": 9,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-71",
+  "business": "B",
+  "email": "Re: order BK700974. I need to return 9 of the Olive whisks. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ticket": "BK700974",
+   "item_code": "BW-EQ41",
+   "count": 9,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-72",
+  "business": "B",
+  "email": "Aksel Ekdahl writing about BK173719: return copper whisk, quantity four, please.",
+  "expected": {
+   "ticket": "BK173719",
+   "item_code": "BW-EP14",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-73",
+  "business": "B",
+  "email": "Ottoline Varga writing about BK561884: order again Copper colander, quantity 1, please.",
+  "expected": {
+   "ticket": "BK561884",
+   "item_code": "BW-LR27",
+   "count": 1,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-B-74",
+  "business": "B",
+  "email": "Anouk Holmgren writing about BK612962: exchange Olive grater, quantity 2, please.",
+  "expected": {
+   "ticket": "BK612962",
+   "item_code": "BW-JW47",
+   "count": 2,
+   "request": "replace"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Anouk Holmgren"
+ },
+ {
+  "id": "e-ts-B-75",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ifeoma Nwosu here. I would like to send back sesame colander, 6 in total, order BK424713.",
+  "expected": {
+   "ticket": "BK424713",
+   "item_code": "BW-ML52",
+   "count": 6,
+   "request": "refund"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-B-76",
+  "business": "B",
+  "email": "Re: order BK658580. I need to exchange 3 of the Olive graters. Thanks, Tadeusz Wrona",
+  "expected": {
+   "ticket": "BK658580",
+   "item_code": "BW-JW47",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-B-77",
+  "business": "B",
+  "email": "Re: order BK800350. I need to reorder eight of the Pearl whisks. Thanks, Tadeusz Wrona",
+  "expected": {
+   "ticket": "BK800350",
+   "item_code": "BW-KV72",
+   "count": 8,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-B-78",
+  "business": "B",
+  "email": "Sachiko Moriyama writing about BK742217: order again Sesame teapots, quantity nine, please.",
+  "expected": {
+   "ticket": "BK742217",
+   "item_code": "BW-ZY91",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-B-79",
+  "business": "B",
+  "email": "Ottoline Varga writing about BK211933: swap Copper colander, quantity 8, please.",
+  "expected": {
+   "ticket": "BK211933",
+   "item_code": "BW-LR27",
+   "count": 8,
+   "request": "replace"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-B-80",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Sachiko Moriyama here. I would like to order again Pearl skillets, four in total, order BK638962.",
+  "expected": {
+   "ticket": "BK638962",
+   "item_code": "BW-VN78",
+   "count": 4,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-B-81",
+  "business": "B",
+  "email": "Re: order BK741282. I need to reorder 1 of the Olive grater. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ticket": "BK741282",
+   "item_code": "BW-JW47",
+   "count": 1,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-82",
+  "business": "B",
+  "email": "Re: order BK482348. I need to exchange 5 of the Pearl ladles. Thanks, Tadeusz Wrona",
+  "expected": {
+   "ticket": "BK482348",
+   "item_code": "BW-WR13",
+   "count": 5,
+   "request": "replace"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-B-83",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Aksel Ekdahl here. I would like to exchange Copper teapots, 2 in total, order BK524539.",
+  "expected": {
+   "ticket": "BK524539",
+   "item_code": "BW-JA07",
+   "count": 2,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-84",
+  "business": "B",
+  "email": "Ifeoma Nwosu writing about BK996533: order again Olive colander, quantity six, please.",
+  "expected": {
+   "ticket": "BK996533",
+   "item_code": "BW-JR15",
+   "count": 6,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-B-85",
+  "business": "B",
+  "email": "Re: order BK437062. I need to reorder 5 of the copper skillet. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ticket": "BK437062",
+   "item_code": "BW-YW35",
+   "count": 5,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-86",
+  "business": "B",
+  "email": "Re: order BK934613. I need to reorder 3 of the sesame skillet. Thanks, Ottoline Varga",
+  "expected": {
+   "ticket": "BK934613",
+   "item_code": "BW-UG83",
+   "count": 3,
+   "request": "restock"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Ottoline Varga"
+ },
+ {
+  "id": "e-ts-B-87",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Bao Tran here. I would like to swap Olive whisks, seven in total, order BK642523.",
+  "expected": {
+   "ticket": "BK642523",
+   "item_code": "BW-EQ41",
+   "count": 7,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Bao Tran"
+ },
+ {
+  "id": "e-ts-B-88",
+  "business": "B",
+  "email": "Re: order BK940312. I need to return seven of the olive grater. Thanks, Aksel Ekdahl",
+  "expected": {
+   "ticket": "BK940312",
+   "item_code": "BW-JW47",
+   "count": 7,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-89",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ifeoma Nwosu here. I would like to order again sesame ladle, 8 in total, order BK334344.",
+  "expected": {
+   "ticket": "BK334344",
+   "item_code": "BW-SQ62",
+   "count": 8,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-B-90",
+  "business": "B",
+  "email": "Tadeusz Wrona writing about BK184165: return Sesame ladles, quantity 6, please.",
+  "expected": {
+   "ticket": "BK184165",
+   "item_code": "BW-SQ62",
+   "count": 6,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-B-91",
+  "business": "B",
+  "email": "Sachiko Moriyama writing about BK922274: reorder Pearl ladles, quantity seven, please.",
+  "expected": {
+   "ticket": "BK922274",
+   "item_code": "BW-WR13",
+   "count": 7,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-B-92",
+  "business": "B",
+  "email": "Re: order BK748737. I need to send back 5 of the pearl whisk. Thanks, Tadeusz Wrona",
+  "expected": {
+   "ticket": "BK748737",
+   "item_code": "BW-KV72",
+   "count": 5,
+   "request": "refund"
+  },
+  "template": "Re: order {order}. I need to {verb} {qty} of the {product}. Thanks, {name}",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-B-93",
+  "business": "B",
+  "email": "Ifeoma Nwosu writing about BK189569: swap Sesame colander, quantity 1, please.",
+  "expected": {
+   "ticket": "BK189569",
+   "item_code": "BW-ML52",
+   "count": 1,
+   "request": "replace"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-B-94",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Aksel Ekdahl here. I would like to exchange sesame colander, three in total, order BK690660.",
+  "expected": {
+   "ticket": "BK690660",
+   "item_code": "BW-ML52",
+   "count": 3,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Aksel Ekdahl"
+ },
+ {
+  "id": "e-ts-B-95",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Ifeoma Nwosu here. I would like to exchange Olive grater, four in total, order BK688056.",
+  "expected": {
+   "ticket": "BK688056",
+   "item_code": "BW-JW47",
+   "count": 4,
+   "request": "replace"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Ifeoma Nwosu"
+ },
+ {
+  "id": "e-ts-B-96",
+  "business": "B",
+  "email": "Hello Brightwell Kitchens, Sachiko Moriyama here. I would like to reorder pearl ladle, 3 in total, order BK140781.",
+  "expected": {
+   "ticket": "BK140781",
+   "item_code": "BW-WR13",
+   "count": 3,
+   "request": "restock"
+  },
+  "template": "Hello {biz}, {name} here. I would like to {verb} {product}, {qty} in total, order {order}.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-B-97",
+  "business": "B",
+  "email": "Sachiko Moriyama writing about BK804311: return sesame teapot, quantity 2, please.",
+  "expected": {
+   "ticket": "BK804311",
+   "item_code": "BW-ZY91",
+   "count": 2,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Sachiko Moriyama"
+ },
+ {
+  "id": "e-ts-B-98",
+  "business": "B",
+  "email": "Tadeusz Wrona writing about BK654916: reorder Olive ladle, quantity 9, please.",
+  "expected": {
+   "ticket": "BK654916",
+   "item_code": "BW-SM20",
+   "count": 9,
+   "request": "restock"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Tadeusz Wrona"
+ },
+ {
+  "id": "e-ts-B-99",
+  "business": "B",
+  "email": "Ifeoma Nwosu writing about BK594217: return Marble ladles, quantity 4, please.",
+  "expected": {
+   "ticket": "BK594217",
+   "item_code": "BW-JD29",
+   "count": 4,
+   "request": "refund"
+  },
+  "template": "{name} writing about {order}: {verb} {product}, quantity {qty}, please.",
+  "name": "Ifeoma Nwosu"
+ }
+]

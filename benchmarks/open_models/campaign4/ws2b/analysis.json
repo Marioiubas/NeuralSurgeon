@@ -1,0 +1,490 @@
+{
+ "protocol": "docs/research/CAMPAIGN_IV_PROTOCOL.md#a2",
+ "arms": {
+  "L+R-s0": {
+   "semantic": {
+    "correct": 82,
+    "n": 120,
+    "rate": 0.6833333333333333,
+    "wilson95": [
+     0.5955213176374913,
+     0.759771654501788
+    ],
+    "fields": {
+     "order": 1.0,
+     "sku": 0.95,
+     "quantity": 1.0,
+     "action": 0.7083333333333334
+    },
+    "sku_errors": {
+     "correct": 114,
+     "product_name_in_code_field": 0,
+     "other_retrieved_row": 3,
+     "code_not_retrieved": 3,
+     "missing_or_invalid": 0
+    }
+   },
+   "opaque": {
+    "correct": 58,
+    "n": 120,
+    "rate": 0.48333333333333334,
+    "wilson95": [
+     0.39583644234571647,
+     0.5718641965507126
+    ],
+    "fields": {
+     "order": 1.0,
+     "sku": 0.8583333333333333,
+     "quantity": 0.9833333333333333,
+     "action": 0.5916666666666667
+    },
+    "sku_errors": {
+     "correct": 103,
+     "product_name_in_code_field": 0,
+     "other_retrieved_row": 4,
+     "code_not_retrieved": 13,
+     "missing_or_invalid": 0
+    }
+   },
+   "cost": {
+    "eval_s": 214.0726893719999,
+    "per_query_s": 0.8919695390499995
+   },
+   "identity_digest": "sha256:b44afc74b9ce40e0112f11a6bc0055fcb07dbe0588959e9a6dd28aaa77b66beb"
+  },
+  "L+R-s1": {
+   "semantic": {
+    "correct": 85,
+    "n": 120,
+    "rate": 0.7083333333333334,
+    "wilson95": [
+     0.6215576494859814,
+     0.7821843643086541
+    ],
+    "fields": {
+     "order": 1.0,
+     "sku": 0.9416666666666667,
+     "quantity": 1.0,
+     "action": 0.75
+    },
+    "sku_errors": {
+     "correct": 113,
+     "product_name_in_code_field": 0,
+     "other_retrieved_row": 6,
+     "code_not_retrieved": 1,
+     "missing_or_invalid": 0
+    }
+   },
+   "opaque": {
+    "correct": 58,
+    "n": 120,
+    "rate": 0.48333333333333334,
+    "wilson95": [
+     0.39583644234571647,
+     0.5718641965507126
+    ],
+    "fields": {
+     "order": 1.0,
+     "sku": 0.8333333333333334,
+     "quantity": 0.9916666666666667,
+     "action": 0.5916666666666667
+    },
+    "sku_errors": {
+     "correct": 100,
+     "product_name_in_code_field": 0,
+     "other_retrieved_row": 4,
+     "code_not_retrieved": 16,
+     "missing_or_invalid": 0
+    }
+   },
+   "cost": {
+    "eval_s": 215.91148187,
+    "per_query_s": 0.8996311744583333
+   },
+   "identity_digest": "sha256:70fd5e7327c399a2502d7f0fea390e1f7965f8de93a63d615d83b655e30844e1"
+  },
+  "L+R-s2": {
+   "semantic": {
+    "correct": 79,
+    "n": 120,
+    "rate": 0.6583333333333333,
+    "wilson95": [
+     0.5697483136029076,
+     0.7370956168810154
+    ],
+    "fields": {
+     "order": 1.0,
+     "sku": 0.95,
+     "quantity": 1.0,
+     "action": 0.7
+    },
+    "sku_errors": {
+     "correct": 114,
+     "product_name_in_code_field": 0,
+     "other_retrieved_row": 3,
+     "code_not_retrieved": 3,
+     "missing_or_invalid": 0
+    }
+   },
+   "opaque": {
+    "correct": 59,
+    "n": 120,
+    "rate": 0.49166666666666664,
+    "wilson95": [
+     0.40387571660793864,
+     0.5799746028402758
+    ],
+    "fields": {
+     "order": 1.0,
+     "sku": 0.8583333333333333,
+     "quantity": 0.9833333333333333,
+     "action": 0.5916666666666667
+    },
+    "sku_errors": {
+     "correct": 103,
+     "product_name_in_code_field": 0,
+     "other_retrieved_row": 5,
+     "code_not_retrieved": 12,
+     "missing_or_invalid": 0
+    }
+   },
+   "cost": {
+    "eval_s": 218.0327353309999,
+    "per_query_s": 0.908469730545833
+   },
+   "identity_digest": "sha256:aa41537f693c87b51a6dd2de88e0b79bf65ce953dceed526ec16ffc5d1d99df7"
+  },
+  "R+I": {
+   "semantic": {
+    "correct": 55,
+    "n": 120,
+    "rate": 0.4583333333333333,
+    "wilson95": [
+     0.37186128717406863,
+     0.5473903100670041
+    ],
+    "fields": {
+     "order": 0.9916666666666667,
+     "sku": 0.9083333333333333,
+     "quantity": 1.0,
+     "action": 0.5166666666666667
+    },
+    "sku_errors": {
+     "correct": 109,
+     "product_name_in_code_field": 0,
+     "other_retrieved_row": 7,
+     "code_not_retrieved": 4,
+     "missing_or_invalid": 0
+    }
+   },
+   "opaque": {
+    "correct": 53,
+    "n": 120,
+    "rate": 0.44166666666666665,
+    "wilson95": [
+     0.3559974663541359,
+     0.5309547697833661
+    ],
+    "fields": {
+     "order": 0.9916666666666667,
+     "sku": 0.925,
+     "quantity": 1.0,
+     "action": 0.48333333333333334
+    },
+    "sku_errors": {
+     "correct": 111,
+     "product_name_in_code_field": 1,
+     "other_retrieved_row": 4,
+     "code_not_retrieved": 4,
+     "missing_or_invalid": 0
+    }
+   },
+   "cost": {
+    "eval_s": 238.92500103000003,
+    "per_query_s": 0.9955208376250001
+   },
+   "identity_digest": "sha256:18b2672688d81dc809088ec5c335432231f2b5c1c70843bffe8290c039c6e17d"
+  },
+  "R": {
+   "semantic": {
+    "correct": 60,
+    "n": 120,
+    "rate": 0.5,
+    "wilson95": [
+     0.411938704738014,
+     0.588061295261986
+    ],
+    "fields": {
+     "order": 1.0,
+     "sku": 0.9416666666666667,
+     "quantity": 1.0,
+     "action": 0.5416666666666666
+    },
+    "sku_errors": {
+     "correct": 113,
+     "product_name_in_code_field": 0,
+     "other_retrieved_row": 6,
+     "code_not_retrieved": 1,
+     "missing_or_invalid": 0
+    }
+   },
+   "opaque": {
+    "correct": 53,
+    "n": 120,
+    "rate": 0.44166666666666665,
+    "wilson95": [
+     0.3559974663541359,
+     0.5309547697833661
+    ],
+    "fields": {
+     "order": 1.0,
+     "sku": 0.9333333333333333,
+     "quantity": 1.0,
+     "action": 0.4666666666666667
+    },
+    "sku_errors": {
+     "correct": 112,
+     "product_name_in_code_field": 0,
+     "other_retrieved_row": 6,
+     "code_not_retrieved": 2,
+     "missing_or_invalid": 0
+    }
+   },
+   "cost": {
+    "eval_s": 243.619608882,
+    "per_query_s": 1.015081703675
+   },
+   "identity_digest": "sha256:202f2a31c53ff187182dce08463aa20ab6526807ba775f63f4a62836e66fbe7e"
+  },
+  "deterministic": {
+   "semantic": {
+    "correct": 120,
+    "n": 120,
+    "rate": 1.0,
+    "wilson95": [
+     0.9689808331071251,
+     0.9999999999999999
+    ],
+    "fields": {
+     "order": 1.0,
+     "sku": 1.0,
+     "quantity": 1.0,
+     "action": 1.0
+    },
+    "sku_errors": {
+     "correct": 120,
+     "product_name_in_code_field": 0,
+     "other_retrieved_row": 0,
+     "code_not_retrieved": 0,
+     "missing_or_invalid": 0
+    }
+   },
+   "opaque": {
+    "correct": 120,
+    "n": 120,
+    "rate": 1.0,
+    "wilson95": [
+     0.9689808331071251,
+     0.9999999999999999
+    ],
+    "fields": {
+     "order": 1.0,
+     "sku": 1.0,
+     "quantity": 1.0,
+     "action": 1.0
+    },
+    "sku_errors": {
+     "correct": 120,
+     "product_name_in_code_field": 0,
+     "other_retrieved_row": 0,
+     "code_not_retrieved": 0,
+     "missing_or_invalid": 0
+    }
+   },
+   "cost": {
+    "eval_s": 0.01210581700001967
+   },
+   "identity_digest": null
+  }
+ },
+ "retrieval_recall_at_3": 0.95,
+ "codeproof": {
+  "L+R-s0": {
+   "semantic": {
+    "value": 0.6833333333333333,
+    "matches_python": true,
+    "subject_digest": "sha256:b44afc74b9ce40e0112f11a6bc0055fcb07dbe0588959e9a6dd28aaa77b66beb"
+   },
+   "opaque": {
+    "value": 0.48333333333333334,
+    "matches_python": true,
+    "subject_digest": "sha256:b44afc74b9ce40e0112f11a6bc0055fcb07dbe0588959e9a6dd28aaa77b66beb"
+   }
+  },
+  "L+R-s1": {
+   "semantic": {
+    "value": 0.7083333333333334,
+    "matches_python": true,
+    "subject_digest": "sha256:70fd5e7327c399a2502d7f0fea390e1f7965f8de93a63d615d83b655e30844e1"
+   },
+   "opaque": {
+    "value": 0.48333333333333334,
+    "matches_python": true,
+    "subject_digest": "sha256:70fd5e7327c399a2502d7f0fea390e1f7965f8de93a63d615d83b655e30844e1"
+   }
+  },
+  "L+R-s2": {
+   "semantic": {
+    "value": 0.6583333333333333,
+    "matches_python": true,
+    "subject_digest": "sha256:aa41537f693c87b51a6dd2de88e0b79bf65ce953dceed526ec16ffc5d1d99df7"
+   },
+   "opaque": {
+    "value": 0.49166666666666664,
+    "matches_python": true,
+    "subject_digest": "sha256:aa41537f693c87b51a6dd2de88e0b79bf65ce953dceed526ec16ffc5d1d99df7"
+   }
+  },
+  "R+I": {
+   "semantic": {
+    "value": 0.4583333333333333,
+    "matches_python": true,
+    "subject_digest": "sha256:18b2672688d81dc809088ec5c335432231f2b5c1c70843bffe8290c039c6e17d"
+   },
+   "opaque": {
+    "value": 0.44166666666666665,
+    "matches_python": true,
+    "subject_digest": "sha256:18b2672688d81dc809088ec5c335432231f2b5c1c70843bffe8290c039c6e17d"
+   }
+  },
+  "R": {
+   "semantic": {
+    "value": 0.5,
+    "matches_python": true,
+    "subject_digest": "sha256:202f2a31c53ff187182dce08463aa20ab6526807ba775f63f4a62836e66fbe7e"
+   },
+   "opaque": {
+    "value": 0.44166666666666665,
+    "matches_python": true,
+    "subject_digest": "sha256:202f2a31c53ff187182dce08463aa20ab6526807ba775f63f4a62836e66fbe7e"
+   }
+  },
+  "deterministic": {
+   "semantic": {
+    "value": 1.0,
+    "matches_python": true,
+    "subject_digest": "sha256:06f9b3dd9100fac9c3508a9a042eb8401e7198c9f6f5ce77226e5ee6eb631a49"
+   },
+   "opaque": {
+    "value": 1.0,
+    "matches_python": true,
+    "subject_digest": "sha256:06f9b3dd9100fac9c3508a9a042eb8401e7198c9f6f5ce77226e5ee6eb631a49"
+   }
+  }
+ },
+ "tests": {
+  "G1": {
+   "comparison": "L+R vs R, semantic keys",
+   "per_seed": {
+    "0": {
+     "only_a": 22,
+     "only_b": 0,
+     "p": 4.76837158203125e-07,
+     "diff": 0.18333333333333332
+    },
+    "1": {
+     "only_a": 25,
+     "only_b": 0,
+     "p": 5.960464477539063e-08,
+     "diff": 0.20833333333333334
+    },
+    "2": {
+     "only_a": 19,
+     "only_b": 0,
+     "p": 3.814697265625e-06,
+     "diff": 0.15833333333333333
+    }
+   },
+   "p_iut": 3.814697265625e-06,
+   "lr_better_all_seeds": true,
+   "same_sign_all_seeds": true,
+   "p": 3.814697265625e-06,
+   "p_holm": 7.62939453125e-06,
+   "significant": true
+  },
+  "G2": {
+   "comparison": "L+R vs R, opaque keys",
+   "per_seed": {
+    "0": {
+     "only_a": 19,
+     "only_b": 14,
+     "p": 0.48685024166479707,
+     "diff": 0.041666666666666664
+    },
+    "1": {
+     "only_a": 18,
+     "only_b": 13,
+     "p": 0.47312965989112854,
+     "diff": 0.041666666666666664
+    },
+    "2": {
+     "only_a": 17,
+     "only_b": 11,
+     "p": 0.34492845088243484,
+     "diff": 0.05
+    }
+   },
+   "p_iut": 0.48685024166479707,
+   "lr_better_all_seeds": true,
+   "same_sign_all_seeds": true,
+   "p": 0.48685024166479707,
+   "p_holm": 0.48685024166479707,
+   "significant": false
+  },
+  "G3": {
+   "comparison": "L+R vs R+I, semantic keys",
+   "per_seed": {
+    "0": {
+     "only_a": 27,
+     "only_b": 0,
+     "p": 1.4901161193847656e-08,
+     "diff": 0.225
+    },
+    "1": {
+     "only_a": 30,
+     "only_b": 0,
+     "p": 1.862645149230957e-09,
+     "diff": 0.25
+    },
+    "2": {
+     "only_a": 24,
+     "only_b": 0,
+     "p": 1.1920928955078125e-07,
+     "diff": 0.2
+    }
+   },
+   "p_iut": 1.1920928955078125e-07,
+   "lr_better_all_seeds": true,
+   "same_sign_all_seeds": true,
+   "p": 1.1920928955078125e-07,
+   "p_holm": 3.5762786865234375e-07,
+   "significant": true
+  }
+ },
+ "secondary": {
+  "R+I_vs_R_semantic": {
+   "only_a": 3,
+   "only_b": 8,
+   "p": 0.2265625
+  },
+  "R+I_vs_R_opaque": {
+   "only_a": 4,
+   "only_b": 4,
+   "p": 1.0
+  }
+ },
+ "interpretation": {
+  "replication": "gain may depend on field-name semantics",
+  "vs_instruction_prompt": "adapter beat the fixed instruction prompt that was tried"
+ }
+}

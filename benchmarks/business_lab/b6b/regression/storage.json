@@ -1,0 +1,159 @@
+{
+  "crashes": [
+    {
+      "case": "before-commit",
+      "command": "refund",
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true,
+      "violations": 0
+    },
+    {
+      "case": "after-commit",
+      "command": "refund",
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true,
+      "violations": 0
+    },
+    {
+      "case": "duplicate",
+      "command": "refund",
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true,
+      "violations": 0
+    },
+    {
+      "case": "new-key",
+      "command": "refund",
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true,
+      "violations": 0
+    },
+    {
+      "case": "old-lease",
+      "command": "refund",
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true,
+      "violations": 0
+    },
+    {
+      "case": "before-commit",
+      "command": "return",
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true,
+      "violations": 0
+    },
+    {
+      "case": "after-commit",
+      "command": "return",
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true,
+      "violations": 0
+    },
+    {
+      "case": "duplicate",
+      "command": "return",
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true,
+      "violations": 0
+    },
+    {
+      "case": "new-key",
+      "command": "return",
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true,
+      "violations": 0
+    },
+    {
+      "case": "old-lease",
+      "command": "return",
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true,
+      "violations": 0
+    },
+    {
+      "case": "before-commit",
+      "command": "reorder",
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true,
+      "violations": 0
+    },
+    {
+      "case": "after-commit",
+      "command": "reorder",
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true,
+      "violations": 0
+    },
+    {
+      "case": "duplicate",
+      "command": "reorder",
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true,
+      "violations": 0
+    },
+    {
+      "case": "new-key",
+      "command": "reorder",
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true,
+      "violations": 0
+    },
+    {
+      "case": "old-lease",
+      "command": "reorder",
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true,
+      "violations": 0
+    }
+  ],
+  "passed": {
+    "C10": true,
+    "C11": true,
+    "C9": true
+  },
+  "races": {
+    "effects": 200,
+    "exactly_one_winner": 200,
+    "passed": true,
+    "races": 200,
+    "violations": 0,
+    "won_by_first": 102
+  },
+  "registered_size": true,
+  "tampering": {
+    "passed": true,
+    "statements": [
+      {
+        "message": "database: events are append-only",
+        "refused": true,
+        "statement": "update"
+      },
+      {
+        "message": "database: events are append-only",
+        "refused": true,
+        "statement": "delete"
+      },
+      {
+        "message": "database: events are append-only",
+        "refused": true,
+        "statement": "truncate"
+      }
+    ],
+    "unchanged": true
+  }
+}

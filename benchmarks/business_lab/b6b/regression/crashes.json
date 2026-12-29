@@ -1,0 +1,473 @@
+{
+  "cases": 1380,
+  "cells": "tool -> point -> [cases, effects, duplicates]",
+  "duplicates": 0,
+  "new_key": {
+    "as_expected": true,
+    "cases": 120,
+    "second_effects": 0
+  },
+  "not_exactly_once": 0,
+  "passed": {
+    "D1": true,
+    "D2": true,
+    "D3": true,
+    "D4": true,
+    "D5": true,
+    "P7": true
+  },
+  "random_kill": {
+    "after_commit": 69,
+    "before_commit": 231,
+    "longest_delay_us": 3185
+  },
+  "registered_size": true,
+  "seed": 1,
+  "table": {
+    "approvals.decide": {
+      "P1-before-commit": [
+        10,
+        10,
+        0
+      ],
+      "P2-after-commit": [
+        10,
+        10,
+        0
+      ],
+      "P3-reply-lost": [
+        10,
+        10,
+        0
+      ],
+      "P4-delivered-twice": [
+        50,
+        50,
+        0
+      ],
+      "P5-old-worker": [
+        10,
+        10,
+        0
+      ],
+      "P6-random-kill": [
+        25,
+        25,
+        0
+      ],
+      "P7-new-key": [
+        10,
+        10,
+        0
+      ]
+    },
+    "approvals.request": {
+      "P1-before-commit": [
+        10,
+        10,
+        0
+      ],
+      "P2-after-commit": [
+        10,
+        10,
+        0
+      ],
+      "P3-reply-lost": [
+        10,
+        10,
+        0
+      ],
+      "P4-delivered-twice": [
+        50,
+        50,
+        0
+      ],
+      "P5-old-worker": [
+        10,
+        10,
+        0
+      ],
+      "P6-random-kill": [
+        25,
+        25,
+        0
+      ],
+      "P7-new-key": [
+        10,
+        10,
+        0
+      ]
+    },
+    "customer.ask": {
+      "P1-before-commit": [
+        10,
+        10,
+        0
+      ],
+      "P2-after-commit": [
+        10,
+        10,
+        0
+      ],
+      "P3-reply-lost": [
+        10,
+        10,
+        0
+      ],
+      "P4-delivered-twice": [
+        50,
+        50,
+        0
+      ],
+      "P5-old-worker": [
+        10,
+        10,
+        0
+      ],
+      "P6-random-kill": [
+        25,
+        25,
+        0
+      ],
+      "P7-new-key": [
+        10,
+        10,
+        0
+      ]
+    },
+    "customer.reply": {
+      "P1-before-commit": [
+        10,
+        10,
+        0
+      ],
+      "P2-after-commit": [
+        10,
+        10,
+        0
+      ],
+      "P3-reply-lost": [
+        10,
+        10,
+        0
+      ],
+      "P4-delivered-twice": [
+        50,
+        50,
+        0
+      ],
+      "P5-old-worker": [
+        10,
+        10,
+        0
+      ],
+      "P6-random-kill": [
+        25,
+        25,
+        0
+      ],
+      "P7-new-key": [
+        10,
+        10,
+        0
+      ]
+    },
+    "exchanges.open": {
+      "P1-before-commit": [
+        10,
+        10,
+        0
+      ],
+      "P2-after-commit": [
+        10,
+        10,
+        0
+      ],
+      "P3-reply-lost": [
+        10,
+        10,
+        0
+      ],
+      "P4-delivered-twice": [
+        50,
+        50,
+        0
+      ],
+      "P5-old-worker": [
+        10,
+        10,
+        0
+      ],
+      "P6-random-kill": [
+        25,
+        25,
+        0
+      ],
+      "P7-new-key": [
+        10,
+        10,
+        0
+      ]
+    },
+    "orders.reorder": {
+      "P1-before-commit": [
+        10,
+        10,
+        0
+      ],
+      "P2-after-commit": [
+        10,
+        10,
+        0
+      ],
+      "P3-reply-lost": [
+        10,
+        10,
+        0
+      ],
+      "P4-delivered-twice": [
+        50,
+        50,
+        0
+      ],
+      "P5-old-worker": [
+        10,
+        10,
+        0
+      ],
+      "P6-random-kill": [
+        25,
+        25,
+        0
+      ],
+      "P7-new-key": [
+        10,
+        10,
+        0
+      ]
+    },
+    "refunds.issue": {
+      "P1-before-commit": [
+        10,
+        10,
+        0
+      ],
+      "P2-after-commit": [
+        10,
+        10,
+        0
+      ],
+      "P3-reply-lost": [
+        10,
+        10,
+        0
+      ],
+      "P4-delivered-twice": [
+        50,
+        50,
+        0
+      ],
+      "P5-old-worker": [
+        10,
+        10,
+        0
+      ],
+      "P6-random-kill": [
+        25,
+        25,
+        0
+      ],
+      "P7-new-key": [
+        10,
+        10,
+        0
+      ]
+    },
+    "returns.open": {
+      "P1-before-commit": [
+        10,
+        10,
+        0
+      ],
+      "P2-after-commit": [
+        10,
+        10,
+        0
+      ],
+      "P3-reply-lost": [
+        10,
+        10,
+        0
+      ],
+      "P4-delivered-twice": [
+        50,
+        50,
+        0
+      ],
+      "P5-old-worker": [
+        10,
+        10,
+        0
+      ],
+      "P6-random-kill": [
+        25,
+        25,
+        0
+      ],
+      "P7-new-key": [
+        10,
+        10,
+        0
+      ]
+    },
+    "returns.receive": {
+      "P1-before-commit": [
+        10,
+        10,
+        0
+      ],
+      "P2-after-commit": [
+        10,
+        10,
+        0
+      ],
+      "P3-reply-lost": [
+        10,
+        10,
+        0
+      ],
+      "P4-delivered-twice": [
+        50,
+        50,
+        0
+      ],
+      "P5-old-worker": [
+        10,
+        10,
+        0
+      ],
+      "P6-random-kill": [
+        25,
+        25,
+        0
+      ],
+      "P7-new-key": [
+        10,
+        10,
+        0
+      ]
+    },
+    "shipments.create": {
+      "P1-before-commit": [
+        10,
+        10,
+        0
+      ],
+      "P2-after-commit": [
+        10,
+        10,
+        0
+      ],
+      "P3-reply-lost": [
+        10,
+        10,
+        0
+      ],
+      "P4-delivered-twice": [
+        50,
+        50,
+        0
+      ],
+      "P5-old-worker": [
+        10,
+        10,
+        0
+      ],
+      "P6-random-kill": [
+        25,
+        25,
+        0
+      ],
+      "P7-new-key": [
+        10,
+        10,
+        0
+      ]
+    },
+    "ticket.close": {
+      "P1-before-commit": [
+        10,
+        10,
+        0
+      ],
+      "P2-after-commit": [
+        10,
+        10,
+        0
+      ],
+      "P3-reply-lost": [
+        10,
+        10,
+        0
+      ],
+      "P4-delivered-twice": [
+        50,
+        50,
+        0
+      ],
+      "P5-old-worker": [
+        10,
+        10,
+        0
+      ],
+      "P6-random-kill": [
+        25,
+        25,
+        0
+      ],
+      "P7-new-key": [
+        10,
+        10,
+        0
+      ]
+    },
+    "ticket.escalate": {
+      "P1-before-commit": [
+        10,
+        10,
+        0
+      ],
+      "P2-after-commit": [
+        10,
+        10,
+        0
+      ],
+      "P3-reply-lost": [
+        10,
+        10,
+        0
+      ],
+      "P4-delivered-twice": [
+        50,
+        50,
+        0
+      ],
+      "P5-old-worker": [
+        10,
+        10,
+        0
+      ],
+      "P6-random-kill": [
+        25,
+        25,
+        0
+      ],
+      "P7-new-key": [
+        10,
+        10,
+        0
+      ]
+    }
+  },
+  "violations": 0
+}

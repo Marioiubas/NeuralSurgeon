@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "tool_version": "0.34.0",
+  "generated_at": "2026-12-20T06:51:37.830283771Z",
+  "subject": {
+    "kind": "model",
+    "name": "lora+retrieval-s0",
+    "digest": "sha256:4b923e652d21e5dcc5894846c5bfb677a0b84d5f41b93be842d8215ba48fb76f"
+  },
+  "verdict": "fail",
+  "checks": [
+    {
+      "id": "model.json_match",
+      "title": "lora+retrieval-s0 json_match on ws2-test_unseen_sku",
+      "kind": "statistical",
+      "verdict": "fail",
+      "measurements": {
+        "errors": 0.0,
+        "n": 60.0,
+        "score": 0.7833333333333333,
+        "successes": 47.0,
+        "threshold_min_samples": 30.0,
+        "threshold_min_score": 0.9
+      },
+      "attributes": {
+        "dataset_path": "benchmarks/open_models/campaign4/ws2/evidence/lora+retrieval-s0.test_unseen_sku.dataset.jsonl",
+        "higher_is_better": "true",
+        "split": "heldout",
+        "task": "ws2-test_unseen_sku"
+      },
+      "estimate": {
+        "metric": "json_match",
+        "value": 0.7833333333333333,
+        "lower": 0.6637997241624151,
+        "upper": 0.8687695595720629,
+        "confidence": 0.95,
+        "n": 60,
+        "trials": 1,
+        "method": "wilson",
+        "dataset_digest": "sha256:8649ec6dc1a4936d03330cc97507a7726085be1d3531ab5694793a72d505087a"
+      },
+      "evidence": [
+        "benchmarks/open_models/campaign4/ws2/evidence/lora+retrieval-s0.test_unseen_sku.dataset.jsonl",
+        "benchmarks/open_models/campaign4/ws2/evidence/lora+retrieval-s0.test_unseen_sku.pred.jsonl"
+      ],
+      "reasons": [
+        "json_match 0.783 [0.664, 0.869] at 95% vs ≥ 0.9 with n=60 (min 30)"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "kind": "dataset",
+      "path": "benchmarks/open_models/campaign4/ws2/evidence/lora+retrieval-s0.test_unseen_sku.dataset.jsonl",
+      "digest": "sha256:8649ec6dc1a4936d03330cc97507a7726085be1d3531ab5694793a72d505087a"
+    },
+    {
+      "kind": "predictions",
+      "path": "benchmarks/open_models/campaign4/ws2/evidence/lora+retrieval-s0.test_unseen_sku.pred.jsonl",
+      "digest": "sha256:9b9a2c901acd633483b7c4e8b3f349b3e18a893232d43f8a3ad751ffb0cee02a"
+    }
+  ],
+  "limitations": [
+    "json_match is measured on 60 item(s) of this dataset; it does not show behaviour on inputs outside it"
+  ]
+}

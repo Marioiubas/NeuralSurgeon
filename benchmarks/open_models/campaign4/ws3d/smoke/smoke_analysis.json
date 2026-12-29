@@ -1,0 +1,206 @@
+{
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A12",
+ "missing_arms": [],
+ "arms": {
+  "L-LR-bf16-s0": {
+   "correct": 8,
+   "n": 9,
+   "accuracy": 0.8888888888888888,
+   "wilson95": [
+    0.565000291629209,
+    0.9801091125830901
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "per_split": {
+    "test_seen": {
+     "correct": 3,
+     "n": 3
+    },
+    "test_unseen_sku": {
+     "correct": 2,
+     "n": 3
+    },
+    "test_unseen_biz": {
+     "correct": 3,
+     "n": 3
+    }
+   },
+   "per_query_s": 0.8410543401111126,
+   "rss_after_setup_mb": 1591.44921875,
+   "peak_rss_mb": 3289.93359375,
+   "weight_bytes": 988065664,
+   "sku_field": {
+    "correct": 8,
+    "name_in_code": 0,
+    "other_catalog_code": 1,
+    "not_a_code": 0,
+    "missing_or_invalid": 0
+   }
+  },
+  "L-R-bf16": {
+   "correct": 7,
+   "n": 9,
+   "accuracy": 0.7777777777777778,
+   "wilson95": [
+    0.4525889666922117,
+    0.9367748934594303
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "per_split": {
+    "test_seen": {
+     "correct": 2,
+     "n": 3
+    },
+    "test_unseen_sku": {
+     "correct": 2,
+     "n": 3
+    },
+    "test_unseen_biz": {
+     "correct": 3,
+     "n": 3
+    }
+   },
+   "per_query_s": 0.9783763645555597,
+   "rss_after_setup_mb": 1589.34375,
+   "peak_rss_mb": 3294.12109375,
+   "weight_bytes": 988065664,
+   "sku_field": {
+    "correct": 8,
+    "name_in_code": 0,
+    "other_catalog_code": 1,
+    "not_a_code": 0,
+    "missing_or_invalid": 0
+   }
+  },
+  "S-LR-bf16-s0": {
+   "correct": 7,
+   "n": 9,
+   "accuracy": 0.7777777777777778,
+   "wilson95": [
+    0.4525889666922117,
+    0.9367748934594303
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "per_split": {
+    "test_seen": {
+     "correct": 3,
+     "n": 3
+    },
+    "test_unseen_sku": {
+     "correct": 2,
+     "n": 3
+    },
+    "test_unseen_biz": {
+     "correct": 2,
+     "n": 3
+    }
+   },
+   "per_query_s": 0.6593542893333316,
+   "rss_after_setup_mb": 1596.3671875,
+   "peak_rss_mb": 3293.90625,
+   "weight_bytes": 988065664,
+   "sku_field": {
+    "correct": 8,
+    "name_in_code": 0,
+    "other_catalog_code": 0,
+    "not_a_code": 1,
+    "missing_or_invalid": 0
+   }
+  }
+ },
+ "K1": {
+  "correct": 8,
+  "n": 9,
+  "accuracy": 0.8888888888888888,
+  "wilson95": [
+   0.565000291629209,
+   0.9801091125830901
+  ],
+  "verdict": "below the 0.90 floor on fresh items",
+  "per_split": {
+   "test_seen": {
+    "correct": 3,
+    "n": 3
+   },
+   "test_unseen_sku": {
+    "correct": 2,
+    "n": 3
+   },
+   "test_unseen_biz": {
+    "correct": 3,
+    "n": 3
+   }
+  },
+  "per_query_s": 0.8410543401111126,
+  "rss_after_setup_mb": 1591.44921875,
+  "peak_rss_mb": 3289.93359375,
+  "weight_bytes": 988065664,
+  "sku_field": {
+   "correct": 8,
+   "name_in_code": 0,
+   "other_catalog_code": 1,
+   "not_a_code": 0,
+   "missing_or_invalid": 0
+  },
+  "arm": "L-LR-bf16-s0"
+ },
+ "confirmatory": {
+  "K2": {
+   "n": 9,
+   "correct_a": 8,
+   "correct_b": 7,
+   "only_a": 1,
+   "only_b": 0,
+   "p": 1.0,
+   "a": "L-LR-bf16-s0",
+   "b": "L-R-bf16",
+   "p_holm": 1.0,
+   "significant": false,
+   "result": "not distinguished (not equivalence)"
+  },
+  "K3": {
+   "n": 9,
+   "correct_a": 8,
+   "correct_b": 7,
+   "only_a": 1,
+   "only_b": 0,
+   "p": 1.0,
+   "a": "L-LR-bf16-s0",
+   "b": "S-LR-bf16-s0",
+   "p_holm": 1.0,
+   "significant": false,
+   "result": "not distinguished (not equivalence)"
+  }
+ },
+ "decision_recheck": {
+  "floor": 0.9,
+  "reference": "L-R-bf16",
+  "tests": {
+   "S-LR-bf16-s0": {
+    "n": 9,
+    "correct_a": 7,
+    "correct_b": 7,
+    "only_a": 1,
+    "only_b": 1,
+    "p": 1.0,
+    "p_holm": 1.0,
+    "significantly_worse": false
+   },
+   "L-LR-bf16-s0": {
+    "n": 9,
+    "correct_a": 8,
+    "correct_b": 7,
+    "only_a": 1,
+    "only_b": 0,
+    "p": 1.0,
+    "p_holm": 1.0,
+    "significantly_worse": false
+   }
+  },
+  "acceptable": [],
+  "recommended": null,
+  "note": "no tested configuration meets the owner's floor on fresh items"
+ },
+ "seeds": {},
+ "status": "complete"
+}

@@ -12,14 +12,13 @@ import contextlib
 import hashlib
 import json
 import os
-import sys
 import threading
 import time
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-from ..store import atomic_write
+from ..store import atomic_write, os_lock
 
 KINDS = ("datasets", "bases", "adapters")
 
@@ -36,28 +35,6 @@ def _write_json(path: Path, obj: Any) -> None:
         tmp.write_text(json.dumps(obj, indent=1, sort_keys=True, default=str) + "\n", encoding="utf-8")
 
     atomic_write(path, write)
-
-
-def _os_lock(f, on: bool) -> bool:
-    """Take or release the operating system's lock on an open file; False if someone else has it.
-
-    The system releases it when a process dies, so a killed process never blocks the others."""
-    if sys.platform == "win32":
-        import msvcrt
-
-        f.seek(0)
-        try:
-            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK if on else msvcrt.LK_UNLCK, 1)
-        except OSError:
-            return False
-        return True
-    import fcntl
-
-    try:
-        fcntl.flock(f, (fcntl.LOCK_EX | fcntl.LOCK_NB) if on else fcntl.LOCK_UN)
-    except BlockingIOError:
-        return False
-    return True
 
 
 class Registry:
@@ -89,7 +66,7 @@ class Registry:
             with open(self.root / "registry.lock", "a+b") as f:
                 held = True
                 try:
-                    while not _os_lock(f, True):
+                    while not os_lock(f, True):
                         time.sleep(0.01)
                 except OSError:
                     held = False
@@ -99,7 +76,7 @@ class Registry:
                 finally:
                     self._depth = 0
                     if held:
-                        _os_lock(f, False)
+                        os_lock(f, False)
 
     def _path(self, kind: str, id: str) -> Path:
         if kind not in KINDS:

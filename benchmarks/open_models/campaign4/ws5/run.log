@@ -1,0 +1,27 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 111/290 [00:00<00:00, 1108.83it/s]Loading weights:  77%|███████▋  | 222/290 [00:00<00:00, 1007.41it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1020.31it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   153s] reference done
+[   268s] values done (58 of 58 cached)
+[   350s] select V0 tau=0.5 {'efficacy': 0.875, 'paraphrase': 0.7916666666666667, 'other_unchanged': 0.8125, 'neighbour_unchanged': 0.9318181818181819, 'world_drop_points': 0.0, 'score': 0.6309185606060607, 'eligible': True}
+[   422s] select V0 tau=0.6 {'efficacy': 0.875, 'paraphrase': 0.7916666666666667, 'other_unchanged': 0.8125, 'neighbour_unchanged': 0.9318181818181819, 'world_drop_points': 0.0, 'score': 0.6309185606060607, 'eligible': True}
+[   502s] select V0 tau=0.7 {'efficacy': 0.875, 'paraphrase': 0.7916666666666667, 'other_unchanged': 0.8333333333333334, 'neighbour_unchanged': 0.9318181818181819, 'world_drop_points': 0.0, 'score': 0.6470959595959597, 'eligible': True}
+[   576s] select V0 tau=0.8 {'efficacy': 0.875, 'paraphrase': 0.7916666666666667, 'other_unchanged': 1.0, 'neighbour_unchanged': 0.9318181818181819, 'world_drop_points': 0.0, 'score': 0.7765151515151516, 'eligible': True}
+[   647s] select V0 tau=0.9 {'efficacy': 0.875, 'paraphrase': 0.75, 'other_unchanged': 1.0, 'neighbour_unchanged': 0.9318181818181819, 'world_drop_points': 0.0, 'score': 0.7571022727272728, 'eligible': True}
+[   729s] select V0 tau=0.95 {'efficacy': 0.75, 'paraphrase': 0.45833333333333337, 'other_unchanged': 1.0, 'neighbour_unchanged': 0.9545454545454546, 'world_drop_points': 0.0, 'score': 0.5767045454545455, 'eligible': True}
+[   807s] select V1 tau=0.5 {'efficacy': 0.875, 'paraphrase': 0.7916666666666667, 'other_unchanged': 0.8125, 'neighbour_unchanged': 0.9318181818181819, 'world_drop_points': 0.0, 'score': 0.6309185606060607, 'eligible': True}
+[   893s] select V1 tau=0.6 {'efficacy': 0.875, 'paraphrase': 0.7916666666666667, 'other_unchanged': 0.8333333333333334, 'neighbour_unchanged': 0.9318181818181819, 'world_drop_points': 0.0, 'score': 0.6470959595959597, 'eligible': True}
+[   970s] select V1 tau=0.7 {'efficacy': 0.875, 'paraphrase': 0.7916666666666667, 'other_unchanged': 0.9791666666666667, 'neighbour_unchanged': 0.9318181818181819, 'world_drop_points': 0.0, 'score': 0.7603377525252527, 'eligible': True}
+[  1043s] select V1 tau=0.8 {'efficacy': 0.875, 'paraphrase': 0.7916666666666667, 'other_unchanged': 1.0, 'neighbour_unchanged': 0.9318181818181819, 'world_drop_points': 0.0, 'score': 0.7765151515151516, 'eligible': True}
+[  1112s] select V1 tau=0.9 {'efficacy': 0.875, 'paraphrase': 0.7083333333333333, 'other_unchanged': 1.0, 'neighbour_unchanged': 0.9318181818181819, 'world_drop_points': 0.0, 'score': 0.7376893939393939, 'eligible': True}
+[  1189s] select V1 tau=0.95 {'efficacy': 0.75, 'paraphrase': 0.4166666666666667, 'other_unchanged': 1.0, 'neighbour_unchanged': 0.9545454545454546, 'world_drop_points': 0.0, 'score': 0.5568181818181819, 'eligible': True}
+[  1250s] V0@0.7 n25 A {'n_facts': 25, 'efficacy': 1.0, 'paraphrase': 0.64, 'heldout': 0.76, 'heldout_ci95': [0.6258731612803865, 0.8570260866267341], 'prefix_efficacy': 1.0} B unchanged 0.293 leak 34
+[  1315s] V0@0.7 n50 {'n_facts': 50, 'efficacy': 0.96, 'paraphrase': 0.62, 'heldout': 0.65, 'heldout_ci95': [0.5525444321839044, 0.7363575181853967], 'prefix_efficacy': 0.98} confusion 3/300
+[  1374s] V0@0.8 n25 A {'n_facts': 25, 'efficacy': 1.0, 'paraphrase': 0.64, 'heldout': 0.76, 'heldout_ci95': [0.6258731612803865, 0.8570260866267341], 'prefix_efficacy': 1.0} B unchanged 0.420 leak 31
+[  1432s] V0@0.8 n50 {'n_facts': 50, 'efficacy': 0.96, 'paraphrase': 0.62, 'heldout': 0.64, 'heldout_ci95': [0.5423540237328172, 0.7272877966118639], 'prefix_efficacy': 0.98} confusion 3/300
+[  1494s] V1@0.7 n25 A {'n_facts': 25, 'efficacy': 1.0, 'paraphrase': 0.64, 'heldout': 0.76, 'heldout_ci95': [0.6258731612803865, 0.8570260866267341], 'prefix_efficacy': 1.0} B unchanged 0.347 leak 33
+[  1567s] V1@0.7 n50 {'n_facts': 50, 'efficacy': 0.96, 'paraphrase': 0.62, 'heldout': 0.65, 'heldout_ci95': [0.5525444321839044, 0.7363575181853967], 'prefix_efficacy': 0.98} confusion 3/300
+[  1643s] V1@0.8 n25 A {'n_facts': 25, 'efficacy': 1.0, 'paraphrase': 0.64, 'heldout': 0.76, 'heldout_ci95': [0.6258731612803865, 0.8570260866267341], 'prefix_efficacy': 1.0} B unchanged 0.707 leak 16
+[  1721s] V1@0.8 n50 {'n_facts': 50, 'efficacy': 0.96, 'paraphrase': 0.6133333333333333, 'heldout': 0.63, 'heldout_ci95': [0.5322052950281534, 0.7181763952919077], 'prefix_efficacy': 0.98} confusion 3/300
+[  1797s] V2@0.8 n25 A {'n_facts': 25, 'efficacy': 1.0, 'paraphrase': 0.64, 'heldout': 0.76, 'heldout_ci95': [0.6258731612803865, 0.8570260866267341], 'prefix_efficacy': 1.0} B unchanged 1.000 leak 0
+[  1835s] V2@0.8 n50 {'n_facts': 50, 'efficacy': 0.96, 'paraphrase': 0.62, 'heldout': 0.64, 'heldout_ci95': [0.5423540237328172, 0.7272877966118639], 'prefix_efficacy': 0.98} confusion 3/300
+[  1836s] done; weights untouched True

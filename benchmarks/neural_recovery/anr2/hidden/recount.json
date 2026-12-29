@@ -1,0 +1,1418 @@
+{
+ "D1": true,
+ "D2": false,
+ "D3": true,
+ "broken": [],
+ "checks": {
+  "W1 losses": 120,
+  "W1 lost": 120,
+  "W1 start": 120,
+  "W2 early": 160,
+  "W2 late": 160,
+  "case": 2520,
+  "choices": 4200,
+  "compared with the result": 67,
+  "complete": 69,
+  "file": 360,
+  "healthy digests": 100,
+  "held": 840,
+  "lost of responses": 3500,
+  "lost of systems": 1260,
+  "steps": 18100,
+  "wasted of systems": 1260
+ },
+ "choices": {
+  "healthy": {
+   "healthy early doctor": {
+    "nothing": 100
+   },
+   "healthy early simple": {
+    "repair": 100
+   },
+   "healthy early try": {
+    "back-new": 25,
+    "repair": 75
+   }
+  },
+  "known": {
+   "data early doctor": {
+    "back-new": 10
+   },
+   "data early simple": {
+    "back-new": 10
+   },
+   "data early try": {
+    "back-new": 10
+   },
+   "data late doctor": {
+    "repair": 10
+   },
+   "data late simple": {
+    "repair": 10
+   },
+   "data late try": {
+    "repair": 10
+   },
+   "memory early doctor": {
+    "back-new": 10
+   },
+   "memory early simple": {
+    "repair": 10
+   },
+   "memory early try": {
+    "back-new": 4,
+    "repair": 6
+   },
+   "memory late doctor": {
+    "repair": 10
+   },
+   "memory late simple": {
+    "repair": 10
+   },
+   "memory late try": {
+    "back-new": 6,
+    "repair": 4
+   },
+   "spike early doctor": {
+    "back-new": 10
+   },
+   "spike early simple": {
+    "back-new": 10
+   },
+   "spike early try": {
+    "back-new": 10
+   },
+   "spike late doctor": {
+    "reinit": 8,
+    "repair": 2
+   },
+   "spike late simple": {
+    "repair": 10
+   },
+   "spike late try": {
+    "back-new": 1,
+    "repair": 9
+   },
+   "units early doctor": {
+    "back-new": 10
+   },
+   "units early simple": {
+    "back-new": 10
+   },
+   "units early try": {
+    "back-new": 10
+   },
+   "units late doctor": {
+    "reinit": 10
+   },
+   "units late simple": {
+    "back-new": 1,
+    "repair": 9
+   },
+   "units late try": {
+    "repair": 10
+   }
+  },
+  "new": {
+   "blown_momentum early doctor": {
+    "back-new": 10
+   },
+   "blown_momentum early simple": {
+    "back-new": 10
+   },
+   "blown_momentum early try": {
+    "back-new": 10
+   },
+   "blown_momentum late doctor": {
+    "reinit": 3,
+    "repair": 7
+   },
+   "blown_momentum late simple": {
+    "repair": 10
+   },
+   "blown_momentum late try": {
+    "repair": 10
+   },
+   "cloned_units early doctor": {
+    "back-new": 10
+   },
+   "cloned_units early simple": {
+    "back-new": 10
+   },
+   "cloned_units early try": {
+    "back-new": 10
+   },
+   "cloned_units late doctor": {
+    "nothing": 3,
+    "reinit": 7
+   },
+   "cloned_units late simple": {
+    "repair": 10
+   },
+   "cloned_units late try": {
+    "back-new": 1,
+    "repair": 9
+   },
+   "garbage_momentum early doctor": {
+    "back-new": 10
+   },
+   "garbage_momentum early simple": {
+    "back-new": 10
+   },
+   "garbage_momentum early try": {
+    "back-new": 10
+   },
+   "garbage_momentum late doctor": {
+    "reinit": 1,
+    "repair": 7,
+    "restart": 2
+   },
+   "garbage_momentum late simple": {
+    "repair": 10
+   },
+   "garbage_momentum late try": {
+    "back-new": 1,
+    "repair": 9
+   },
+   "huge_decay early doctor": {
+    "back-new": 10
+   },
+   "huge_decay early simple": {
+    "repair": 10
+   },
+   "huge_decay early try": {
+    "back-new": 10
+   },
+   "huge_decay late doctor": {
+    "repair": 10
+   },
+   "huge_decay late simple": {
+    "repair": 10
+   },
+   "huge_decay late try": {
+    "repair": 10
+   },
+   "huge_weights early doctor": {
+    "back-new": 10
+   },
+   "huge_weights early simple": {
+    "back-new": 10
+   },
+   "huge_weights early try": {
+    "back-new": 10
+   },
+   "huge_weights late doctor": {
+    "reinit": 1,
+    "repair": 7,
+    "restart": 2
+   },
+   "huge_weights late simple": {
+    "back-new": 1,
+    "repair": 9
+   },
+   "huge_weights late try": {
+    "back-new": 5,
+    "repair": 5
+   },
+   "lost_signs early doctor": {
+    "back-new": 10
+   },
+   "lost_signs early simple": {
+    "back-new": 10
+   },
+   "lost_signs early try": {
+    "back-new": 10
+   },
+   "lost_signs late doctor": {
+    "nothing": 1,
+    "reinit": 9
+   },
+   "lost_signs late simple": {
+    "repair": 10
+   },
+   "lost_signs late try": {
+    "back-new": 2,
+    "repair": 8
+   },
+   "missing_code early doctor": {
+    "back-new": 10
+   },
+   "missing_code early simple": {
+    "back-new": 10
+   },
+   "missing_code early try": {
+    "back-new": 9,
+    "repair": 1
+   },
+   "missing_code late doctor": {
+    "repair": 10
+   },
+   "missing_code late simple": {
+    "repair": 10
+   },
+   "missing_code late try": {
+    "repair": 10
+   },
+   "missing_logarithm early doctor": {
+    "back-new": 10
+   },
+   "missing_logarithm early simple": {
+    "back-new": 10
+   },
+   "missing_logarithm early try": {
+    "back-new": 10
+   },
+   "missing_logarithm late doctor": {
+    "repair": 10
+   },
+   "missing_logarithm late simple": {
+    "repair": 10
+   },
+   "missing_logarithm late try": {
+    "repair": 10
+   },
+   "missing_mean early doctor": {
+    "back-new": 10
+   },
+   "missing_mean early simple": {
+    "back-new": 10
+   },
+   "missing_mean early try": {
+    "back-new": 10
+   },
+   "missing_mean late doctor": {
+    "repair": 10
+   },
+   "missing_mean late simple": {
+    "repair": 10
+   },
+   "missing_mean late try": {
+    "back-new": 4,
+    "repair": 6
+   },
+   "noisy_gradients early doctor": {
+    "back-new": 10
+   },
+   "noisy_gradients early simple": {
+    "repair": 10
+   },
+   "noisy_gradients early try": {
+    "back-new": 2,
+    "repair": 8
+   },
+   "noisy_gradients late doctor": {
+    "repair": 10
+   },
+   "noisy_gradients late simple": {
+    "repair": 10
+   },
+   "noisy_gradients late try": {
+    "back-new": 2,
+    "repair": 8
+   },
+   "reversed_gradients early doctor": {
+    "back-new": 10
+   },
+   "reversed_gradients early simple": {
+    "back-new": 10
+   },
+   "reversed_gradients early try": {
+    "back-new": 10
+   },
+   "reversed_gradients late doctor": {
+    "repair": 10
+   },
+   "reversed_gradients late simple": {
+    "repair": 10
+   },
+   "reversed_gradients late try": {
+    "repair": 10
+   },
+   "weights_as_momentum early doctor": {
+    "back-new": 10
+   },
+   "weights_as_momentum early simple": {
+    "back-new": 10
+   },
+   "weights_as_momentum early try": {
+    "back-new": 10
+   },
+   "weights_as_momentum late doctor": {
+    "repair": 6,
+    "restart": 4
+   },
+   "weights_as_momentum late simple": {
+    "repair": 10
+   },
+   "weights_as_momentum late try": {
+    "back-new": 1,
+    "repair": 9
+   }
+  }
+ },
+ "differences": [],
+ "healthy": {
+  "cases": 100,
+  "systems": {
+   "doctor": {
+    "average_lost": 0.0,
+    "nothing": 100
+   },
+   "simple": {
+    "average_lost": 101.4,
+    "nothing": 0
+   },
+   "try": {
+    "average_lost": 198.09,
+    "nothing": 0
+   }
+  }
+ },
+ "known": {
+  "D2": {
+   "against": {
+    "best_single": {
+     "average_saved": 309.25,
+     "holds": false,
+     "p": 0.125,
+     "p_holm": 0.375
+    },
+    "simple": {
+     "average_saved": 79.1625,
+     "holds": false,
+     "p": 0.25,
+     "p_holm": 0.375
+    },
+    "try": {
+     "average_saved": 267.025,
+     "holds": false,
+     "p": 0.125,
+     "p_holm": 0.375
+    }
+   },
+   "holds": false
+  },
+  "D3": {
+   "holds": true,
+   "of": 4,
+   "right": 4,
+   "worse_by": {
+    "data": 0.0,
+    "memory": -14.65,
+    "spike": -71.0,
+    "units": -231.0
+   }
+  },
+  "average_lost": {
+   "back": 1077.3375,
+   "back-far": 1224.8375,
+   "back-new": 867.5,
+   "doctor": 153.75,
+   "lr-cut": 1660.25,
+   "nothing": 1612.75,
+   "perfect": 132.75,
+   "reinit": 899.75,
+   "repair": 463.0,
+   "repair-cut": 535.75,
+   "reset": 890.75,
+   "restart": 1113.85,
+   "simple": 232.9125,
+   "try": 420.775
+  },
+  "best_single": "repair",
+  "forms": {
+   "data early": {
+    "average_lost": {
+     "back": 1808.4,
+     "back-far": 1954.2,
+     "back-new": 103.2,
+     "doctor": 103.2,
+     "lr-cut": 1802.0,
+     "nothing": 1748.0,
+     "perfect": 103.2,
+     "reinit": 1598.0,
+     "repair": 964.0,
+     "repair-cut": 1036.0,
+     "reset": 1030.0,
+     "restart": 1155.2,
+     "simple": 103.2,
+     "try": 203.2
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1760.0
+   },
+   "data late": {
+    "average_lost": {
+     "back": 1935.3,
+     "back-far": 2000.3,
+     "back-new": 1891.6,
+     "doctor": 318.0,
+     "lr-cut": 1908.0,
+     "nothing": 1900.0,
+     "perfect": 318.0,
+     "reinit": 1510.0,
+     "repair": 318.0,
+     "repair-cut": 362.0,
+     "reset": 346.0,
+     "restart": 1106.4,
+     "simple": 318.0,
+     "try": 418.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1940.0
+   },
+   "memory early": {
+    "average_lost": {
+     "back": 58.7,
+     "back-far": 258.7,
+     "back-new": 98.7,
+     "doctor": 98.7,
+     "lr-cut": 1760.0,
+     "nothing": 1720.0,
+     "perfect": 58.7,
+     "reinit": 1432.0,
+     "repair": 128.0,
+     "repair-cut": 196.0,
+     "reset": 138.0,
+     "restart": 1110.7,
+     "simple": 128.0,
+     "try": 218.6
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1740.0
+   },
+   "memory late": {
+    "average_lost": {
+     "back": 1852.9,
+     "back-far": 1975.8,
+     "back-new": 1826.9,
+     "doctor": 410.0,
+     "lr-cut": 1824.0,
+     "nothing": 1800.0,
+     "perfect": 410.0,
+     "reinit": 1440.0,
+     "repair": 410.0,
+     "repair-cut": 474.0,
+     "reset": 444.0,
+     "restart": 1117.5,
+     "simple": 410.0,
+     "try": 1332.1
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1790.0
+   },
+   "spike early": {
+    "average_lost": {
+     "back": 53.9,
+     "back-far": 253.9,
+     "back-new": 93.9,
+     "doctor": 93.9,
+     "lr-cut": 1182.0,
+     "nothing": 1112.0,
+     "perfect": 53.9,
+     "reinit": 712.0,
+     "repair": 546.0,
+     "repair-cut": 652.0,
+     "reset": 660.0,
+     "restart": 1095.9,
+     "simple": 93.9,
+     "try": 193.9
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1210.0
+   },
+   "spike late": {
+    "average_lost": {
+     "back": 940.3,
+     "back-far": 1126.9,
+     "back-new": 922.3,
+     "doctor": 142.0,
+     "lr-cut": 964.0,
+     "nothing": 892.0,
+     "perfect": 94.0,
+     "reinit": 94.0,
+     "repair": 284.0,
+     "repair-cut": 354.0,
+     "reset": 572.0,
+     "restart": 1110.3,
+     "simple": 284.0,
+     "try": 442.2
+    },
+    "counts": true,
+    "median_lost_of_nothing": 740.0
+   },
+   "units early": {
+    "average_lost": {
+     "back": 46.2,
+     "back-far": 246.2,
+     "back-new": 86.2,
+     "doctor": 86.2,
+     "lr-cut": 1900.0,
+     "nothing": 1832.0,
+     "perfect": 46.2,
+     "reinit": 434.0,
+     "repair": 782.0,
+     "repair-cut": 900.0,
+     "reset": 1966.0,
+     "restart": 1088.2,
+     "simple": 86.2,
+     "try": 186.2
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1860.0
+   },
+   "units late": {
+    "average_lost": {
+     "back": 1923.0,
+     "back-far": 1982.7,
+     "back-new": 1917.2,
+     "doctor": -22.0,
+     "lr-cut": 1942.0,
+     "nothing": 1898.0,
+     "perfect": -22.0,
+     "reinit": -22.0,
+     "repair": 272.0,
+     "repair-cut": 312.0,
+     "reset": 1970.0,
+     "restart": 1126.6,
+     "simple": 440.0,
+     "try": 372.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 2000.0
+   }
+  },
+  "harmless": [],
+  "kinds": {
+   "data": {
+    "back": 1871.85,
+    "back-far": 1977.25,
+    "back-new": 997.4,
+    "doctor": 210.6,
+    "lr-cut": 1855.0,
+    "nothing": 1824.0,
+    "perfect": 210.6,
+    "reinit": 1554.0,
+    "repair": 641.0,
+    "repair-cut": 699.0,
+    "reset": 688.0,
+    "restart": 1130.8,
+    "simple": 210.6,
+    "try": 310.6
+   },
+   "memory": {
+    "back": 955.8,
+    "back-far": 1117.25,
+    "back-new": 962.8,
+    "doctor": 254.35,
+    "lr-cut": 1792.0,
+    "nothing": 1760.0,
+    "perfect": 234.35,
+    "reinit": 1436.0,
+    "repair": 269.0,
+    "repair-cut": 335.0,
+    "reset": 291.0,
+    "restart": 1114.1,
+    "simple": 269.0,
+    "try": 775.35
+   },
+   "spike": {
+    "back": 497.1,
+    "back-far": 690.4,
+    "back-new": 508.1,
+    "doctor": 117.95,
+    "lr-cut": 1073.0,
+    "nothing": 1002.0,
+    "perfect": 73.95,
+    "reinit": 403.0,
+    "repair": 415.0,
+    "repair-cut": 503.0,
+    "reset": 616.0,
+    "restart": 1103.1,
+    "simple": 188.95,
+    "try": 318.05
+   },
+   "units": {
+    "back": 984.6,
+    "back-far": 1114.45,
+    "back-new": 1001.7,
+    "doctor": 32.1,
+    "lr-cut": 1921.0,
+    "nothing": 1865.0,
+    "perfect": 12.1,
+    "reinit": 206.0,
+    "repair": 527.0,
+    "repair-cut": 606.0,
+    "reset": 1968.0,
+    "restart": 1107.4,
+    "simple": 263.1,
+    "try": 279.1
+   }
+  },
+  "seeds": [
+   134207979,
+   824602009,
+   1906713383,
+   2077760759,
+   2084146669,
+   2352505672,
+   2890841125,
+   2962125691,
+   3327671250,
+   3805653036
+  ],
+  "share_of_the_gap_closed": 0.7903406963684013
+ },
+ "new": {
+  "D2": {
+   "against": {
+    "best_single": {
+     "average_saved": 423.9125,
+     "holds": true,
+     "p": 0.00048828125,
+     "p_holm": 0.00146484375
+    },
+    "simple": {
+     "average_saved": 42.545833333333334,
+     "holds": false,
+     "p": 0.0390625,
+     "p_holm": 0.0390625
+    },
+    "try": {
+     "average_saved": 152.80833333333334,
+     "holds": true,
+     "p": 0.00048828125,
+     "p_holm": 0.00146484375
+    }
+   },
+   "holds": false
+  },
+  "D3": {
+   "holds": true,
+   "of": 12,
+   "right": 12,
+   "worse_by": {
+    "blown_momentum": 23.0,
+    "cloned_units": -77.3,
+    "garbage_momentum": -93.75,
+    "huge_decay": -76.7,
+    "huge_weights": -86.1,
+    "lost_signs": -17.0,
+    "missing_code": 0.0,
+    "missing_logarithm": 0.0,
+    "missing_mean": 0.0,
+    "noisy_gradients": -6.9,
+    "reversed_gradients": 0.0,
+    "weights_as_momentum": -151.7
+   }
+  },
+  "average_lost": {
+   "back": 1006.6916666666667,
+   "back-far": 1155.7208333333333,
+   "back-new": 864.6958333333333,
+   "doctor": 440.78333333333336,
+   "lr-cut": 1596.1666666666667,
+   "nothing": 1590.3333333333333,
+   "perfect": 377.82916666666665,
+   "reinit": 1495.75,
+   "repair": 988.4166666666666,
+   "repair-cut": 1089.0,
+   "reset": 978.75,
+   "restart": 1124.0791666666667,
+   "simple": 483.32916666666665,
+   "try": 593.5916666666667
+  },
+  "best_single": "back-new",
+  "forms": {
+   "blown_momentum early": {
+    "average_lost": {
+     "back": 56.1,
+     "back-far": 256.1,
+     "back-new": 96.1,
+     "doctor": 96.1,
+     "lr-cut": 1670.0,
+     "nothing": 1572.0,
+     "perfect": 56.1,
+     "reinit": 1496.0,
+     "repair": 1250.0,
+     "repair-cut": 1642.0,
+     "reset": 1248.0,
+     "restart": 1108.1,
+     "simple": 96.1,
+     "try": 196.1
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1540.0
+   },
+   "blown_momentum late": {
+    "average_lost": {
+     "back": 1383.1,
+     "back-far": 1563.1,
+     "back-new": 1398.4,
+     "doctor": 624.0,
+     "lr-cut": 1416.0,
+     "nothing": 1334.0,
+     "perfect": 578.0,
+     "reinit": 770.0,
+     "repair": 578.0,
+     "repair-cut": 644.0,
+     "reset": 776.0,
+     "restart": 1142.4,
+     "simple": 578.0,
+     "try": 678.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1470.0
+   },
+   "cloned_units early": {
+    "average_lost": {
+     "back": 56.9,
+     "back-far": 256.9,
+     "back-new": 98.9,
+     "doctor": 98.9,
+     "lr-cut": 1854.0,
+     "nothing": 1772.0,
+     "perfect": 56.9,
+     "reinit": 1716.0,
+     "repair": 1800.0,
+     "repair-cut": 1876.0,
+     "reset": 1844.0,
+     "restart": 1108.9,
+     "simple": 98.9,
+     "try": 198.9
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1830.0
+   },
+   "cloned_units late": {
+    "average_lost": {
+     "back": 1803.0,
+     "back-far": 1926.2,
+     "back-new": 1784.6,
+     "doctor": 1630.0,
+     "lr-cut": 1866.0,
+     "nothing": 1756.0,
+     "perfect": 1166.4,
+     "reinit": 1630.0,
+     "repair": 1828.0,
+     "repair-cut": 1878.0,
+     "reset": 1898.0,
+     "restart": 1166.4,
+     "simple": 1828.0,
+     "try": 1886.7
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1710.0
+   },
+   "garbage_momentum early": {
+    "average_lost": {
+     "back": 44.4,
+     "back-far": 244.4,
+     "back-new": 82.4,
+     "doctor": 82.4,
+     "lr-cut": 1836.0,
+     "nothing": 1768.0,
+     "perfect": 44.4,
+     "reinit": 1768.0,
+     "repair": 1254.0,
+     "repair-cut": 1420.0,
+     "reset": 1294.0,
+     "restart": 1126.4,
+     "simple": 82.4,
+     "try": 182.4
+    },
+    "counts": true,
+    "median_lost_of_nothing": 2000.0
+   },
+   "garbage_momentum late": {
+    "average_lost": {
+     "back": 1675.0,
+     "back-far": 1715.0,
+     "back-new": 1647.0,
+     "doctor": 670.5,
+     "lr-cut": 1662.0,
+     "nothing": 1660.0,
+     "perfect": 858.0,
+     "reinit": 1656.0,
+     "repair": 858.0,
+     "repair-cut": 912.0,
+     "reset": 898.0,
+     "restart": 1103.0,
+     "simple": 858.0,
+     "try": 949.9
+    },
+    "counts": true,
+    "median_lost_of_nothing": 2000.0
+   },
+   "huge_decay early": {
+    "average_lost": {
+     "back": 66.6,
+     "back-far": 266.6,
+     "back-new": 106.6,
+     "doctor": 106.6,
+     "lr-cut": 1000.0,
+     "nothing": 1228.0,
+     "perfect": 66.6,
+     "reinit": 914.0,
+     "repair": 260.0,
+     "repair-cut": 324.0,
+     "reset": 302.0,
+     "restart": 1108.6,
+     "simple": 260.0,
+     "try": 206.6
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1210.0
+   },
+   "huge_decay late": {
+    "average_lost": {
+     "back": 1311.3,
+     "back-far": 1511.3,
+     "back-new": 1283.3,
+     "doctor": 558.0,
+     "lr-cut": 1302.0,
+     "nothing": 1244.0,
+     "perfect": 558.0,
+     "reinit": 1102.0,
+     "repair": 558.0,
+     "repair-cut": 650.0,
+     "reset": 620.0,
+     "restart": 1069.3,
+     "simple": 558.0,
+     "try": 658.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1210.0
+   },
+   "huge_weights early": {
+    "average_lost": {
+     "back": 43.6,
+     "back-far": 243.6,
+     "back-new": 85.6,
+     "doctor": 85.6,
+     "lr-cut": 1914.0,
+     "nothing": 1916.0,
+     "perfect": 43.6,
+     "reinit": 1896.0,
+     "repair": 1882.0,
+     "repair-cut": 1916.0,
+     "reset": 1884.0,
+     "restart": 1095.6,
+     "simple": 85.6,
+     "try": 185.6
+    },
+    "counts": true,
+    "median_lost_of_nothing": 2000.0
+   },
+   "huge_weights late": {
+    "average_lost": {
+     "back": 1975.2,
+     "back-far": 1995.2,
+     "back-new": 1963.2,
+     "doctor": 1791.0,
+     "lr-cut": 1968.0,
+     "nothing": 1968.0,
+     "perfect": 1126.7,
+     "reinit": 1968.0,
+     "repair": 1968.0,
+     "repair-cut": 1968.0,
+     "reset": 1968.0,
+     "restart": 1126.7,
+     "simple": 1968.0,
+     "try": 1973.2
+    },
+    "counts": true,
+    "median_lost_of_nothing": 2000.0
+   },
+   "lost_signs early": {
+    "average_lost": {
+     "back": 54.9,
+     "back-far": 254.9,
+     "back-new": 92.9,
+     "doctor": 92.9,
+     "lr-cut": 1720.0,
+     "nothing": 1614.0,
+     "perfect": 54.9,
+     "reinit": 1614.0,
+     "repair": 1668.0,
+     "repair-cut": 1804.0,
+     "reset": 1670.0,
+     "restart": 1106.9,
+     "simple": 92.9,
+     "try": 192.9
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1630.0
+   },
+   "lost_signs late": {
+    "average_lost": {
+     "back": 1432.1,
+     "back-far": 1622.1,
+     "back-new": 1436.1,
+     "doctor": 1378.0,
+     "lr-cut": 1470.0,
+     "nothing": 1380.0,
+     "perfect": 1084.1,
+     "reinit": 1378.0,
+     "repair": 1412.0,
+     "repair-cut": 1506.0,
+     "reset": 1412.0,
+     "restart": 1084.1,
+     "simple": 1412.0,
+     "try": 1545.7
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1360.0
+   },
+   "missing_code early": {
+    "average_lost": {
+     "back": 1684.4,
+     "back-far": 1823.5,
+     "back-new": 91.8,
+     "doctor": 91.8,
+     "lr-cut": 1510.0,
+     "nothing": 1636.0,
+     "perfect": 91.8,
+     "reinit": 1556.0,
+     "repair": 986.0,
+     "repair-cut": 1068.0,
+     "reset": 1036.0,
+     "restart": 1141.8,
+     "simple": 91.8,
+     "try": 283.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1720.0
+   },
+   "missing_code late": {
+    "average_lost": {
+     "back": 1933.9,
+     "back-far": 1998.0,
+     "back-new": 1899.9,
+     "doctor": 356.0,
+     "lr-cut": 1902.0,
+     "nothing": 1908.0,
+     "perfect": 356.0,
+     "reinit": 1530.0,
+     "repair": 356.0,
+     "repair-cut": 408.0,
+     "reset": 396.0,
+     "restart": 1115.4,
+     "simple": 356.0,
+     "try": 456.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 2000.0
+   },
+   "missing_logarithm early": {
+    "average_lost": {
+     "back": 1640.3,
+     "back-far": 1790.9,
+     "back-new": 98.1,
+     "doctor": 98.1,
+     "lr-cut": 1526.0,
+     "nothing": 1584.0,
+     "perfect": 98.1,
+     "reinit": 1636.0,
+     "repair": 1142.0,
+     "repair-cut": 1166.0,
+     "reset": 1104.0,
+     "restart": 1100.1,
+     "simple": 98.1,
+     "try": 198.1
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1530.0
+   },
+   "missing_logarithm late": {
+    "average_lost": {
+     "back": 1845.1,
+     "back-far": 1940.5,
+     "back-new": 1847.1,
+     "doctor": 340.0,
+     "lr-cut": 1832.0,
+     "nothing": 1796.0,
+     "perfect": 340.0,
+     "reinit": 1436.0,
+     "repair": 340.0,
+     "repair-cut": 382.0,
+     "reset": 350.0,
+     "restart": 1117.3,
+     "simple": 340.0,
+     "try": 440.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1890.0
+   },
+   "missing_mean early": {
+    "average_lost": {
+     "back": 606.1,
+     "back-far": 806.1,
+     "back-new": 96.1,
+     "doctor": 96.1,
+     "lr-cut": 564.0,
+     "nothing": 550.0,
+     "perfect": 96.1,
+     "reinit": 1012.0,
+     "repair": 1082.0,
+     "repair-cut": 1238.0,
+     "reset": 414.0,
+     "restart": 1168.1,
+     "simple": 96.1,
+     "try": 196.1
+    },
+    "counts": true,
+    "median_lost_of_nothing": 560.0
+   },
+   "missing_mean late": {
+    "average_lost": {
+     "back": 674.8,
+     "back-far": 874.8,
+     "back-new": 660.8,
+     "doctor": 288.0,
+     "lr-cut": 712.0,
+     "nothing": 620.0,
+     "perfect": 288.0,
+     "reinit": 524.0,
+     "repair": 288.0,
+     "repair-cut": 330.0,
+     "reset": 300.0,
+     "restart": 1116.8,
+     "simple": 288.0,
+     "try": 547.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 580.0
+   },
+   "noisy_gradients early": {
+    "average_lost": {
+     "back": 66.2,
+     "back-far": 266.2,
+     "back-new": 108.2,
+     "doctor": 108.2,
+     "lr-cut": 2042.0,
+     "nothing": 2042.0,
+     "perfect": 66.2,
+     "reinit": 2022.0,
+     "repair": 122.0,
+     "repair-cut": 200.0,
+     "reset": 146.0,
+     "restart": 1148.2,
+     "simple": 122.0,
+     "try": 220.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 2000.0
+   },
+   "noisy_gradients late": {
+    "average_lost": {
+     "back": 2042.0,
+     "back-far": 2042.0,
+     "back-new": 2042.0,
+     "doctor": 444.0,
+     "lr-cut": 2042.0,
+     "nothing": 2042.0,
+     "perfect": 444.0,
+     "reinit": 2042.0,
+     "repair": 444.0,
+     "repair-cut": 508.0,
+     "reset": 488.0,
+     "restart": 1160.8,
+     "simple": 444.0,
+     "try": 846.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 2000.0
+   },
+   "reversed_gradients early": {
+    "average_lost": {
+     "back": 51.0,
+     "back-far": 251.0,
+     "back-new": 91.0,
+     "doctor": 91.0,
+     "lr-cut": 1466.0,
+     "nothing": 1970.0,
+     "perfect": 51.0,
+     "reinit": 1924.0,
+     "repair": 750.0,
+     "repair-cut": 1094.0,
+     "reset": 578.0,
+     "restart": 1133.0,
+     "simple": 91.0,
+     "try": 191.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 2000.0
+   },
+   "reversed_gradients late": {
+    "average_lost": {
+     "back": 1846.3,
+     "back-far": 1954.1,
+     "back-new": 1850.3,
+     "doctor": 398.0,
+     "lr-cut": 1840.0,
+     "nothing": 1804.0,
+     "perfect": 364.0,
+     "reinit": 1312.0,
+     "repair": 398.0,
+     "repair-cut": 452.0,
+     "reset": 364.0,
+     "restart": 1129.0,
+     "simple": 398.0,
+     "try": 498.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1830.0
+   },
+   "weights_as_momentum early": {
+    "average_lost": {
+     "back": 61.0,
+     "back-far": 261.0,
+     "back-new": 99.0,
+     "doctor": 99.0,
+     "lr-cut": 1370.0,
+     "nothing": 1214.0,
+     "perfect": 61.0,
+     "reinit": 1246.0,
+     "repair": 1240.0,
+     "repair-cut": 1434.0,
+     "reset": 1230.0,
+     "restart": 1183.0,
+     "simple": 99.0,
+     "try": 199.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 1010.0
+   },
+   "weights_as_momentum late": {
+    "average_lost": {
+     "back": 1807.3,
+     "back-far": 1873.8,
+     "back-new": 1793.3,
+     "doctor": 954.6,
+     "lr-cut": 1824.0,
+     "nothing": 1790.0,
+     "perfect": 1118.0,
+     "reinit": 1750.0,
+     "repair": 1258.0,
+     "repair-cut": 1316.0,
+     "reset": 1270.0,
+     "restart": 1118.0,
+     "simple": 1258.0,
+     "try": 1318.0
+    },
+    "counts": true,
+    "median_lost_of_nothing": 2000.0
+   }
+  },
+  "harmless": [],
+  "kinds": {
+   "blown_momentum": {
+    "back": 719.6,
+    "back-far": 909.6,
+    "back-new": 747.25,
+    "doctor": 360.05,
+    "lr-cut": 1543.0,
+    "nothing": 1453.0,
+    "perfect": 317.05,
+    "reinit": 1133.0,
+    "repair": 914.0,
+    "repair-cut": 1143.0,
+    "reset": 1012.0,
+    "restart": 1125.25,
+    "simple": 337.05,
+    "try": 437.05
+   },
+   "cloned_units": {
+    "back": 929.95,
+    "back-far": 1091.55,
+    "back-new": 941.75,
+    "doctor": 864.45,
+    "lr-cut": 1860.0,
+    "nothing": 1764.0,
+    "perfect": 611.65,
+    "reinit": 1673.0,
+    "repair": 1814.0,
+    "repair-cut": 1877.0,
+    "reset": 1871.0,
+    "restart": 1137.65,
+    "simple": 963.45,
+    "try": 1042.8
+   },
+   "garbage_momentum": {
+    "back": 859.7,
+    "back-far": 979.7,
+    "back-new": 864.7,
+    "doctor": 376.45,
+    "lr-cut": 1749.0,
+    "nothing": 1714.0,
+    "perfect": 451.2,
+    "reinit": 1712.0,
+    "repair": 1056.0,
+    "repair-cut": 1166.0,
+    "reset": 1096.0,
+    "restart": 1114.7,
+    "simple": 470.2,
+    "try": 566.15
+   },
+   "huge_decay": {
+    "back": 688.95,
+    "back-far": 888.95,
+    "back-new": 694.95,
+    "doctor": 332.3,
+    "lr-cut": 1151.0,
+    "nothing": 1236.0,
+    "perfect": 312.3,
+    "reinit": 1008.0,
+    "repair": 409.0,
+    "repair-cut": 487.0,
+    "reset": 461.0,
+    "restart": 1088.95,
+    "simple": 409.0,
+    "try": 432.3
+   },
+   "huge_weights": {
+    "back": 1009.4,
+    "back-far": 1119.4,
+    "back-new": 1024.4,
+    "doctor": 938.3,
+    "lr-cut": 1941.0,
+    "nothing": 1942.0,
+    "perfect": 585.15,
+    "reinit": 1932.0,
+    "repair": 1925.0,
+    "repair-cut": 1942.0,
+    "reset": 1926.0,
+    "restart": 1111.15,
+    "simple": 1026.8,
+    "try": 1079.4
+   },
+   "lost_signs": {
+    "back": 743.5,
+    "back-far": 938.5,
+    "back-new": 764.5,
+    "doctor": 735.45,
+    "lr-cut": 1595.0,
+    "nothing": 1497.0,
+    "perfect": 569.5,
+    "reinit": 1496.0,
+    "repair": 1540.0,
+    "repair-cut": 1655.0,
+    "reset": 1541.0,
+    "restart": 1095.5,
+    "simple": 752.45,
+    "try": 869.3
+   },
+   "missing_code": {
+    "back": 1809.15,
+    "back-far": 1910.75,
+    "back-new": 995.85,
+    "doctor": 223.9,
+    "lr-cut": 1706.0,
+    "nothing": 1772.0,
+    "perfect": 223.9,
+    "reinit": 1543.0,
+    "repair": 671.0,
+    "repair-cut": 738.0,
+    "reset": 716.0,
+    "restart": 1128.6,
+    "simple": 223.9,
+    "try": 369.5
+   },
+   "missing_logarithm": {
+    "back": 1742.7,
+    "back-far": 1865.7,
+    "back-new": 972.6,
+    "doctor": 219.05,
+    "lr-cut": 1679.0,
+    "nothing": 1690.0,
+    "perfect": 219.05,
+    "reinit": 1536.0,
+    "repair": 741.0,
+    "repair-cut": 774.0,
+    "reset": 727.0,
+    "restart": 1108.7,
+    "simple": 219.05,
+    "try": 319.05
+   },
+   "missing_mean": {
+    "back": 640.45,
+    "back-far": 840.45,
+    "back-new": 378.45,
+    "doctor": 192.05,
+    "lr-cut": 638.0,
+    "nothing": 585.0,
+    "perfect": 192.05,
+    "reinit": 768.0,
+    "repair": 685.0,
+    "repair-cut": 784.0,
+    "reset": 357.0,
+    "restart": 1142.45,
+    "simple": 192.05,
+    "try": 371.55
+   },
+   "noisy_gradients": {
+    "back": 1054.1,
+    "back-far": 1154.1,
+    "back-new": 1075.1,
+    "doctor": 276.1,
+    "lr-cut": 2042.0,
+    "nothing": 2042.0,
+    "perfect": 255.1,
+    "reinit": 2032.0,
+    "repair": 283.0,
+    "repair-cut": 354.0,
+    "reset": 317.0,
+    "restart": 1154.5,
+    "simple": 283.0,
+    "try": 533.0
+   },
+   "reversed_gradients": {
+    "back": 948.65,
+    "back-far": 1102.55,
+    "back-new": 970.65,
+    "doctor": 244.5,
+    "lr-cut": 1653.0,
+    "nothing": 1887.0,
+    "perfect": 207.5,
+    "reinit": 1618.0,
+    "repair": 574.0,
+    "repair-cut": 773.0,
+    "reset": 471.0,
+    "restart": 1131.0,
+    "simple": 244.5,
+    "try": 344.5
+   },
+   "weights_as_momentum": {
+    "back": 934.15,
+    "back-far": 1067.4,
+    "back-new": 946.15,
+    "doctor": 526.8,
+    "lr-cut": 1597.0,
+    "nothing": 1502.0,
+    "perfect": 589.5,
+    "reinit": 1498.0,
+    "repair": 1249.0,
+    "repair-cut": 1375.0,
+    "reset": 1250.0,
+    "restart": 1150.5,
+    "simple": 678.5,
+    "try": 758.5
+   }
+  },
+  "seeds": [
+   134207979,
+   824602009,
+   1906713383,
+   2077760759,
+   2084146669,
+   2352505672,
+   2890841125,
+   2962125691,
+   3327671250,
+   3805653036
+  ],
+  "share_of_the_gap_closed": 0.4032780410742496
+ },
+ "notes": []
+}

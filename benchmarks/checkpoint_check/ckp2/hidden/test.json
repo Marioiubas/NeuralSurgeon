@@ -1,0 +1,1477 @@
+{
+ "healthy": {
+  "check": 100,
+  "simple-check": 96,
+  "files-only": 100,
+  "detectors": 99,
+  "newest": 100,
+  "jump": 92,
+  "best-loss": 89
+ },
+ "harmless_kinds": [
+  "underflowed_memory"
+ ],
+ "average_lost": {
+  "check": 205.75757575757575,
+  "simple-check": 358.0808080808081,
+  "files-only": 237.27272727272728,
+  "detectors": 361.31313131313135,
+  "newest": 586.969696969697,
+  "jump": 358.98989898989896,
+  "best-loss": 204.04040404040404,
+  "perfect": 143.43434343434345
+ },
+ "rules": {
+  "check": {
+   "F1": {
+    "newest_named": 100,
+    "by_family": {
+     "connected": [
+      34,
+      34
+     ],
+     "convolution": [
+      33,
+      33
+     ],
+     "transformer": [
+      33,
+      33
+     ]
+    },
+    "holds": true
+   },
+   "F2": {
+    "best_opponent": "best-loss",
+    "room": 60.606060606060595,
+    "share_closed": -0.028333333333333207,
+    "against": {
+     "detectors": {
+      "average_saved": 155.55555555555557,
+      "saved": {
+       "forgotten_ascent": 16.666666666666686,
+       "gradients_of_the_neighbour": 0.0,
+       "held_inputs": 21.111111111111114,
+       "labels_filled_with_zero": 57.77777777777777,
+       "leaking_memory": 61.111111111111114,
+       "lost_page": 276.6666666666667,
+       "misaligned_labels": 98.88888888888891,
+       "second_optimizer": 293.33333333333337,
+       "summed_momentum": 71.11111111111114,
+       "wrong_memory_order": 91.11111111111109,
+       "wrong_zero_point": 723.3333333333334
+      },
+      "p": 0.001953125,
+      "p_holm": 0.0078125,
+      "holds": true
+     },
+     "newest": {
+      "average_saved": 381.21212121212125,
+      "saved": {
+       "forgotten_ascent": 465.5555555555556,
+       "gradients_of_the_neighbour": 12.222222222222221,
+       "held_inputs": -2.2222222222222,
+       "labels_filled_with_zero": 32.22222222222217,
+       "leaking_memory": 652.2222222222223,
+       "lost_page": 718.8888888888889,
+       "misaligned_labels": -44.44444444444446,
+       "second_optimizer": 623.3333333333334,
+       "summed_momentum": 516.6666666666667,
+       "wrong_memory_order": 244.44444444444446,
+       "wrong_zero_point": 974.4444444444446
+      },
+      "p": 0.009765625,
+      "p_holm": 0.01953125,
+      "holds": true
+     },
+     "jump": {
+      "average_saved": 153.23232323232324,
+      "saved": {
+       "forgotten_ascent": 61.11111111111114,
+       "gradients_of_the_neighbour": 12.222222222222221,
+       "held_inputs": 90.0,
+       "labels_filled_with_zero": 83.33333333333331,
+       "leaking_memory": 126.66666666666666,
+       "lost_page": 193.33333333333331,
+       "misaligned_labels": 183.33333333333331,
+       "second_optimizer": 288.8888888888889,
+       "summed_momentum": -23.333333333333314,
+       "wrong_memory_order": 60,
+       "wrong_zero_point": 610.0
+      },
+      "p": 0.0029296875,
+      "p_holm": 0.0087890625,
+      "holds": true
+     },
+     "best-loss": {
+      "average_saved": -1.717171717171717,
+      "saved": {
+       "forgotten_ascent": 7.7777777777777715,
+       "gradients_of_the_neighbour": 27.77777777777778,
+       "held_inputs": 31.111111111111114,
+       "labels_filled_with_zero": 23.333333333333314,
+       "leaking_memory": -75.55555555555557,
+       "lost_page": 5.555555555555543,
+       "misaligned_labels": -38.888888888888886,
+       "second_optimizer": 2.2222222222222223,
+       "summed_momentum": -58.88888888888886,
+       "wrong_memory_order": -53.333333333333314,
+       "wrong_zero_point": 110.0
+      },
+      "p": 0.9658203125,
+      "p_holm": 0.9658203125,
+      "holds": false
+     }
+    },
+    "answer": "nothing to win"
+   },
+   "F3": {
+    "unsafe_share": 0.041666666666666664,
+    "by_family": {
+     "connected": 0.05555555555555555,
+     "convolution": 0.05555555555555555,
+     "transformer": 0.013888888888888888
+    },
+    "by_kind": {
+     "forgotten_ascent": 0.16666666666666666,
+     "gradients_of_the_neighbour": 0,
+     "held_inputs": 0.1111111111111111,
+     "labels_filled_with_zero": 0,
+     "leaking_memory": 0.05555555555555555,
+     "lost_page": 0,
+     "misaligned_labels": 0.1111111111111111,
+     "second_optimizer": 0,
+     "summed_momentum": 0,
+     "underflowed_memory": 0,
+     "wrong_memory_order": 0.05555555555555555,
+     "wrong_zero_point": 0
+    },
+    "holds": true
+   }
+  },
+  "simple-check": {
+   "F1": {
+    "newest_named": 96,
+    "by_family": {
+     "connected": [
+      33,
+      34
+     ],
+     "convolution": [
+      30,
+      33
+     ],
+     "transformer": [
+      33,
+      33
+     ]
+    },
+    "holds": true
+   },
+   "F2": {
+    "best_opponent": "best-loss",
+    "room": 60.606060606060595,
+    "share_closed": -2.541666666666667,
+    "against": {
+     "detectors": {
+      "average_saved": 3.232323232323226,
+      "saved": {
+       "forgotten_ascent": 58.888888888888914,
+       "gradients_of_the_neighbour": 0.0,
+       "held_inputs": -57.77777777777777,
+       "labels_filled_with_zero": -15.555555555555543,
+       "leaking_memory": -536.6666666666667,
+       "lost_page": 191.11111111111114,
+       "misaligned_labels": -34.4444444444444,
+       "second_optimizer": -74.44444444444446,
+       "summed_momentum": -65.55555555555554,
+       "wrong_memory_order": -42.222222222222285,
+       "wrong_zero_point": 612.2222222222222
+      },
+      "p": 0.6953125,
+      "p_holm": 1.0,
+      "holds": false
+     },
+     "newest": {
+      "average_saved": 228.88888888888889,
+      "saved": {
+       "forgotten_ascent": 507.7777777777778,
+       "gradients_of_the_neighbour": 12.222222222222221,
+       "held_inputs": -81.11111111111109,
+       "labels_filled_with_zero": -41.11111111111114,
+       "leaking_memory": 54.44444444444446,
+       "lost_page": 633.3333333333333,
+       "misaligned_labels": -177.77777777777777,
+       "second_optimizer": 255.55555555555554,
+       "summed_momentum": 380,
+       "wrong_memory_order": 111.11111111111109,
+       "wrong_zero_point": 863.3333333333335
+      },
+      "p": 0.0673828125,
+      "p_holm": 0.2021484375,
+      "holds": false
+     },
+     "jump": {
+      "average_saved": 0.9090909090909007,
+      "saved": {
+       "forgotten_ascent": 103.33333333333337,
+       "gradients_of_the_neighbour": 12.222222222222221,
+       "held_inputs": 11.111111111111114,
+       "labels_filled_with_zero": 10.0,
+       "leaking_memory": -471.11111111111114,
+       "lost_page": 107.77777777777777,
+       "misaligned_labels": 50.0,
+       "second_optimizer": -78.88888888888891,
+       "summed_momentum": -160,
+       "wrong_memory_order": -73.33333333333337,
+       "wrong_zero_point": 498.88888888888886
+      },
+      "p": 0.8310546875,
+      "p_holm": 1.0,
+      "holds": false
+     },
+     "best-loss": {
+      "average_saved": -154.04040404040404,
+      "saved": {
+       "forgotten_ascent": 50,
+       "gradients_of_the_neighbour": 27.77777777777778,
+       "held_inputs": -47.77777777777777,
+       "labels_filled_with_zero": -50.0,
+       "leaking_memory": -673.3333333333334,
+       "lost_page": -80.0,
+       "misaligned_labels": -172.2222222222222,
+       "second_optimizer": -365.5555555555556,
+       "summed_momentum": -195.55555555555554,
+       "wrong_memory_order": -186.66666666666669,
+       "wrong_zero_point": -1.1111111111111427
+      },
+      "p": 0.0146484375,
+      "p_holm": 0.05859375,
+      "holds": false
+     }
+    },
+    "answer": "nothing to win"
+   },
+   "F3": {
+    "unsafe_share": 0.013888888888888888,
+    "by_family": {
+     "connected": 0,
+     "convolution": 0.041666666666666664,
+     "transformer": 0
+    },
+    "by_kind": {
+     "forgotten_ascent": 0.05555555555555555,
+     "gradients_of_the_neighbour": 0,
+     "held_inputs": 0,
+     "labels_filled_with_zero": 0,
+     "leaking_memory": 0,
+     "lost_page": 0,
+     "misaligned_labels": 0.1111111111111111,
+     "second_optimizer": 0,
+     "summed_momentum": 0,
+     "underflowed_memory": 0,
+     "wrong_memory_order": 0,
+     "wrong_zero_point": 0
+    },
+    "holds": true
+   }
+  },
+  "files-only": {
+   "F1": {
+    "newest_named": 100,
+    "by_family": {
+     "connected": [
+      34,
+      34
+     ],
+     "convolution": [
+      33,
+      33
+     ],
+     "transformer": [
+      33,
+      33
+     ]
+    },
+    "holds": true
+   },
+   "F2": {
+    "best_opponent": "best-loss",
+    "room": 60.606060606060595,
+    "share_closed": -0.5483333333333336,
+    "against": {
+     "detectors": {
+      "average_saved": 124.04040404040406,
+      "saved": {
+       "forgotten_ascent": -44.44444444444446,
+       "gradients_of_the_neighbour": -12.222222222222221,
+       "held_inputs": 38.888888888888886,
+       "labels_filled_with_zero": 25.5555555555556,
+       "leaking_memory": 61.111111111111114,
+       "lost_page": 207.77777777777783,
+       "misaligned_labels": 53.33333333333337,
+       "second_optimizer": 140.0,
+       "summed_momentum": 71.11111111111114,
+       "wrong_memory_order": 83.33333333333331,
+       "wrong_zero_point": 740.0
+      },
+      "p": 0.009765625,
+      "p_holm": 0.03125,
+      "holds": true
+     },
+     "newest": {
+      "average_saved": 349.69696969696975,
+      "saved": {
+       "forgotten_ascent": 404.44444444444446,
+       "gradients_of_the_neighbour": 0.0,
+       "held_inputs": 15.555555555555571,
+       "labels_filled_with_zero": 0.0,
+       "leaking_memory": 652.2222222222223,
+       "lost_page": 650.0,
+       "misaligned_labels": -90.0,
+       "second_optimizer": 470.0,
+       "summed_momentum": 516.6666666666667,
+       "wrong_memory_order": 236.66666666666669,
+       "wrong_zero_point": 991.1111111111112
+      },
+      "p": 0.01171875,
+      "p_holm": 0.03125,
+      "holds": true
+     },
+     "jump": {
+      "average_saved": 121.71717171717172,
+      "saved": {
+       "forgotten_ascent": 0.0,
+       "gradients_of_the_neighbour": 0.0,
+       "held_inputs": 107.77777777777777,
+       "labels_filled_with_zero": 51.11111111111114,
+       "leaking_memory": 126.66666666666666,
+       "lost_page": 124.44444444444446,
+       "misaligned_labels": 137.77777777777777,
+       "second_optimizer": 135.55555555555554,
+       "summed_momentum": -23.333333333333314,
+       "wrong_memory_order": 52.22222222222223,
+       "wrong_zero_point": 626.6666666666666
+      },
+      "p": 0.0078125,
+      "p_holm": 0.03125,
+      "holds": true
+     },
+     "best-loss": {
+      "average_saved": -33.23232323232323,
+      "saved": {
+       "forgotten_ascent": -53.33333333333337,
+       "gradients_of_the_neighbour": 15.555555555555557,
+       "held_inputs": 48.888888888888886,
+       "labels_filled_with_zero": -8.888888888888857,
+       "leaking_memory": -75.55555555555557,
+       "lost_page": -63.333333333333314,
+       "misaligned_labels": -84.44444444444443,
+       "second_optimizer": -151.11111111111111,
+       "summed_momentum": -58.88888888888886,
+       "wrong_memory_order": -61.111111111111086,
+       "wrong_zero_point": 126.66666666666663
+      },
+      "p": 0.123046875,
+      "p_holm": 0.123046875,
+      "holds": false
+     }
+    },
+    "answer": "nothing to win"
+   },
+   "F3": {
+    "unsafe_share": 0.06944444444444445,
+    "by_family": {
+     "connected": 0.041666666666666664,
+     "convolution": 0.125,
+     "transformer": 0.041666666666666664
+    },
+    "by_kind": {
+     "forgotten_ascent": 0.2222222222222222,
+     "gradients_of_the_neighbour": 0.05555555555555555,
+     "held_inputs": 0.05555555555555555,
+     "labels_filled_with_zero": 0.16666666666666666,
+     "leaking_memory": 0.05555555555555555,
+     "lost_page": 0.05555555555555555,
+     "misaligned_labels": 0.1111111111111111,
+     "second_optimizer": 0.05555555555555555,
+     "summed_momentum": 0,
+     "underflowed_memory": 0,
+     "wrong_memory_order": 0.05555555555555555,
+     "wrong_zero_point": 0
+    },
+    "holds": true
+   }
+  }
+ },
+ "F4": {
+  "average_saved": 152.32323232323233,
+  "saved": {
+   "forgotten_ascent": -42.22222222222223,
+   "gradients_of_the_neighbour": 0.0,
+   "held_inputs": 78.88888888888889,
+   "labels_filled_with_zero": 73.33333333333331,
+   "leaking_memory": 597.7777777777778,
+   "lost_page": 85.55555555555554,
+   "misaligned_labels": 133.33333333333331,
+   "second_optimizer": 367.7777777777778,
+   "summed_momentum": 136.66666666666669,
+   "wrong_memory_order": 133.33333333333337,
+   "wrong_zero_point": 111.11111111111114
+  },
+  "p": 0.00390625,
+  "p_holm": 0.00390625,
+  "holds": true
+ },
+ "kinds": {
+  "forgotten_ascent": {
+   "perfect": 348.8888888888889,
+   "check": 492.22222222222223,
+   "simple-check": 450,
+   "files-only": 553.3333333333334,
+   "detectors": 508.8888888888889,
+   "newest": 957.7777777777778,
+   "jump": 553.3333333333334,
+   "best-loss": 500
+  },
+  "gradients_of_the_neighbour": {
+   "perfect": 46.666666666666664,
+   "check": 46.666666666666664,
+   "simple-check": 46.666666666666664,
+   "files-only": 58.888888888888886,
+   "detectors": 46.666666666666664,
+   "newest": 58.888888888888886,
+   "jump": 58.888888888888886,
+   "best-loss": 74.44444444444444
+  },
+  "held_inputs": {
+   "perfect": 126.66666666666667,
+   "check": 156.66666666666666,
+   "simple-check": 235.55555555555554,
+   "files-only": 138.88888888888889,
+   "detectors": 177.77777777777777,
+   "newest": 154.44444444444446,
+   "jump": 246.66666666666666,
+   "best-loss": 187.77777777777777
+  },
+  "labels_filled_with_zero": {
+   "perfect": 254.44444444444446,
+   "check": 278.8888888888889,
+   "simple-check": 352.22222222222223,
+   "files-only": 311.1111111111111,
+   "detectors": 336.6666666666667,
+   "newest": 311.1111111111111,
+   "jump": 362.22222222222223,
+   "best-loss": 302.22222222222223
+  },
+  "leaking_memory": {
+   "perfect": -266.6666666666667,
+   "check": -138.88888888888889,
+   "simple-check": 458.8888888888889,
+   "files-only": -138.88888888888889,
+   "detectors": -77.77777777777777,
+   "newest": 513.3333333333334,
+   "jump": -12.222222222222221,
+   "best-loss": -214.44444444444446
+  },
+  "lost_page": {
+   "perfect": 166.66666666666666,
+   "check": 242.22222222222223,
+   "simple-check": 327.77777777777777,
+   "files-only": 311.1111111111111,
+   "detectors": 518.8888888888889,
+   "newest": 961.1111111111111,
+   "jump": 435.55555555555554,
+   "best-loss": 247.77777777777777
+  },
+  "misaligned_labels": {
+   "perfect": 116.66666666666667,
+   "check": 200,
+   "simple-check": 333.3333333333333,
+   "files-only": 245.55555555555554,
+   "detectors": 298.8888888888889,
+   "newest": 155.55555555555554,
+   "jump": 383.3333333333333,
+   "best-loss": 161.11111111111111
+  },
+  "second_optimizer": {
+   "perfect": 1.1111111111111112,
+   "check": 1.1111111111111112,
+   "simple-check": 368.8888888888889,
+   "files-only": 154.44444444444446,
+   "detectors": 294.44444444444446,
+   "newest": 624.4444444444445,
+   "jump": 290,
+   "best-loss": 3.3333333333333335
+  },
+  "summed_momentum": {
+   "perfect": 202.22222222222223,
+   "check": 303.3333333333333,
+   "simple-check": 440,
+   "files-only": 303.3333333333333,
+   "detectors": 374.44444444444446,
+   "newest": 820,
+   "jump": 280,
+   "best-loss": 244.44444444444446
+  },
+  "underflowed_memory": {
+   "perfect": -408.8888888888889,
+   "check": -272.22222222222223,
+   "simple-check": 611.1111111111111,
+   "files-only": -358.8888888888889,
+   "detectors": -76.66666666666667,
+   "newest": -300,
+   "jump": -265.55555555555554,
+   "best-loss": -403.3333333333333
+  },
+  "wrong_memory_order": {
+   "perfect": 330,
+   "check": 410,
+   "simple-check": 543.3333333333334,
+   "files-only": 417.77777777777777,
+   "detectors": 501.1111111111111,
+   "newest": 654.4444444444445,
+   "jump": 470,
+   "best-loss": 356.6666666666667
+  },
+  "wrong_zero_point": {
+   "perfect": 251.11111111111111,
+   "check": 271.1111111111111,
+   "simple-check": 382.22222222222223,
+   "files-only": 254.44444444444446,
+   "detectors": 994.4444444444445,
+   "newest": 1245.5555555555557,
+   "jump": 881.1111111111111,
+   "best-loss": 381.1111111111111
+  }
+ },
+ "beside": {
+  "families": {
+   "connected": {
+    "perfect": 159.6969696969697,
+    "check": 242.72727272727272,
+    "simple-check": 390.6060606060606,
+    "files-only": 243.03030303030303,
+    "detectors": 276.6666666666667,
+    "newest": 636.060606060606,
+    "jump": 287.57575757575756,
+    "best-loss": 261.5151515151515
+   },
+   "convolution": {
+    "perfect": 171.8181818181818,
+    "check": 243.93939393939394,
+    "simple-check": 366.969696969697,
+    "files-only": 313.6363636363636,
+    "detectors": 520.9090909090909,
+    "newest": 685.1515151515151,
+    "jump": 546.969696969697,
+    "best-loss": 209.3939393939394
+   },
+   "transformer": {
+    "perfect": 98.78787878787878,
+    "check": 130.6060606060606,
+    "simple-check": 316.6666666666667,
+    "files-only": 155.15151515151516,
+    "detectors": 286.3636363636364,
+    "newest": 439.6969696969697,
+    "jump": 242.42424242424244,
+    "best-loss": 141.21212121212122
+   }
+  },
+  "strengths": {
+   "weak": {
+    "perfect": -19.166666666666668,
+    "check": 20,
+    "simple-check": 300.27777777777777,
+    "files-only": 43.888888888888886,
+    "detectors": 15.555555555555555,
+    "newest": -3.611111111111111,
+    "jump": 63.333333333333336,
+    "best-loss": -1.6666666666666667
+   },
+   "middle": {
+    "perfect": 62.22222222222222,
+    "check": 184.44444444444446,
+    "simple-check": 423.8888888888889,
+    "files-only": 168.61111111111111,
+    "detectors": 354.72222222222223,
+    "newest": 389.72222222222223,
+    "jump": 304.1666666666667,
+    "best-loss": 140.83333333333334
+   },
+   "strong": {
+    "perfect": 249.16666666666666,
+    "check": 293.3333333333333,
+    "simple-check": 413.3333333333333,
+    "files-only": 350.27777777777777,
+    "detectors": 604.1666666666666,
+    "newest": 1153.0555555555557,
+    "jump": 553.3333333333334,
+    "best-loss": 321.1111111111111
+   }
+  },
+  "plans": {
+   "constant": {
+    "perfect": 127.2,
+    "check": 187,
+    "simple-check": 353.8,
+    "files-only": 222.8,
+    "detectors": 310.8,
+    "newest": 548.2,
+    "jump": 330.4,
+    "best-loss": 161.4
+   },
+   "warm-up": {
+    "perfect": 125.08474576271186,
+    "check": 234.23728813559322,
+    "simple-check": 423.0508474576271,
+    "files-only": 213.22033898305085,
+    "detectors": 499.3220338983051,
+    "newest": 688.8135593220339,
+    "jump": 400,
+    "best-loss": 260.6779661016949
+   },
+   "drop": {
+    "perfect": 16.49122807017544,
+    "check": 58.24561403508772,
+    "simple-check": 378.2456140350877,
+    "files-only": 99.29824561403508,
+    "detectors": 168.7719298245614,
+    "newest": 269.4736842105263,
+    "jump": 169.47368421052633,
+    "best-loss": 28.42105263157895
+   }
+  },
+  "break_named_exactly": [
+   162,
+   216
+  ],
+  "unsafe": {
+   "check": 9,
+   "simple-check": 3,
+   "files-only": 15,
+   "detectors": 29,
+   "newest": 68,
+   "jump": 25,
+   "best-loss": 11
+  },
+  "estimates": [
+   [
+    "forgotten_ascent-connected-0",
+    62,
+    60
+   ],
+   [
+    "forgotten_ascent-connected-1",
+    1136,
+    600
+   ],
+   [
+    "forgotten_ascent-connected-10",
+    925,
+    220
+   ],
+   [
+    "forgotten_ascent-connected-11",
+    2500,
+    2020
+   ],
+   [
+    "forgotten_ascent-connected-2",
+    2500,
+    1000
+   ],
+   [
+    "forgotten_ascent-connected-9",
+    143,
+    660
+   ],
+   [
+    "forgotten_ascent-convolution-13",
+    935,
+    720
+   ],
+   [
+    "forgotten_ascent-convolution-14",
+    2500,
+    2520
+   ],
+   [
+    "forgotten_ascent-convolution-3",
+    128,
+    580
+   ],
+   [
+    "forgotten_ascent-convolution-5",
+    2500,
+    2440
+   ],
+   [
+    "forgotten_ascent-transformer-16",
+    355,
+    1600
+   ],
+   [
+    "forgotten_ascent-transformer-17",
+    965,
+    1800
+   ],
+   [
+    "forgotten_ascent-transformer-6",
+    152,
+    160
+   ],
+   [
+    "forgotten_ascent-transformer-8",
+    2500,
+    1760
+   ],
+   [
+    "gradients_of_the_neighbour-connected-2",
+    352,
+    200
+   ],
+   [
+    "gradients_of_the_neighbour-transformer-17",
+    2206,
+    420
+   ],
+   [
+    "held_inputs-connected-1",
+    374,
+    680
+   ],
+   [
+    "held_inputs-connected-11",
+    370,
+    260
+   ],
+   [
+    "held_inputs-connected-2",
+    132,
+    640
+   ],
+   [
+    "held_inputs-convolution-3",
+    3,
+    -20
+   ],
+   [
+    "held_inputs-transformer-17",
+    0,
+    60
+   ],
+   [
+    "held_inputs-transformer-7",
+    197,
+    80
+   ],
+   [
+    "held_inputs-transformer-8",
+    0,
+    40
+   ],
+   [
+    "labels_filled_with_zero-connected-0",
+    544,
+    140
+   ],
+   [
+    "labels_filled_with_zero-connected-1",
+    764,
+    700
+   ],
+   [
+    "labels_filled_with_zero-connected-10",
+    1263,
+    240
+   ],
+   [
+    "labels_filled_with_zero-connected-11",
+    1466,
+    720
+   ],
+   [
+    "labels_filled_with_zero-connected-9",
+    572,
+    340
+   ],
+   [
+    "labels_filled_with_zero-convolution-14",
+    352,
+    420
+   ],
+   [
+    "labels_filled_with_zero-convolution-4",
+    261,
+    480
+   ],
+   [
+    "labels_filled_with_zero-convolution-5",
+    560,
+    620
+   ],
+   [
+    "labels_filled_with_zero-transformer-16",
+    67,
+    -100
+   ],
+   [
+    "labels_filled_with_zero-transformer-17",
+    343,
+    360
+   ],
+   [
+    "labels_filled_with_zero-transformer-7",
+    0,
+    380
+   ],
+   [
+    "labels_filled_with_zero-transformer-8",
+    393,
+    260
+   ],
+   [
+    "leaking_memory-connected-0",
+    0,
+    -880
+   ],
+   [
+    "leaking_memory-connected-1",
+    2500,
+    2160
+   ],
+   [
+    "leaking_memory-connected-10",
+    525,
+    -900
+   ],
+   [
+    "leaking_memory-connected-11",
+    2500,
+    2560
+   ],
+   [
+    "leaking_memory-connected-2",
+    2500,
+    2480
+   ],
+   [
+    "leaking_memory-connected-9",
+    21,
+    -700
+   ],
+   [
+    "leaking_memory-convolution-12",
+    0,
+    -700
+   ],
+   [
+    "leaking_memory-convolution-13",
+    0,
+    -960
+   ],
+   [
+    "leaking_memory-convolution-14",
+    2500,
+    2520
+   ],
+   [
+    "leaking_memory-convolution-3",
+    0,
+    -880
+   ],
+   [
+    "leaking_memory-convolution-4",
+    469,
+    1960
+   ],
+   [
+    "leaking_memory-convolution-5",
+    2345,
+    2480
+   ],
+   [
+    "leaking_memory-transformer-15",
+    0,
+    -900
+   ],
+   [
+    "leaking_memory-transformer-16",
+    0,
+    -880
+   ],
+   [
+    "leaking_memory-transformer-17",
+    2500,
+    2460
+   ],
+   [
+    "leaking_memory-transformer-6",
+    0,
+    -580
+   ],
+   [
+    "leaking_memory-transformer-7",
+    490,
+    -440
+   ],
+   [
+    "leaking_memory-transformer-8",
+    799,
+    -120
+   ],
+   [
+    "lost_page-connected-0",
+    2,
+    40
+   ],
+   [
+    "lost_page-connected-1",
+    647,
+    620
+   ],
+   [
+    "lost_page-connected-10",
+    2500,
+    2100
+   ],
+   [
+    "lost_page-connected-11",
+    2189,
+    2520
+   ],
+   [
+    "lost_page-connected-2",
+    2334,
+    -300
+   ],
+   [
+    "lost_page-connected-9",
+    63,
+    0
+   ],
+   [
+    "lost_page-convolution-12",
+    9,
+    60
+   ],
+   [
+    "lost_page-convolution-13",
+    2500,
+    2020
+   ],
+   [
+    "lost_page-convolution-14",
+    2429,
+    1400
+   ],
+   [
+    "lost_page-convolution-3",
+    248,
+    80
+   ],
+   [
+    "lost_page-convolution-4",
+    1305,
+    60
+   ],
+   [
+    "lost_page-convolution-5",
+    2500,
+    2140
+   ],
+   [
+    "lost_page-transformer-15",
+    273,
+    120
+   ],
+   [
+    "lost_page-transformer-16",
+    1646,
+    1020
+   ],
+   [
+    "lost_page-transformer-17",
+    2500,
+    2500
+   ],
+   [
+    "lost_page-transformer-6",
+    587,
+    240
+   ],
+   [
+    "lost_page-transformer-7",
+    343,
+    260
+   ],
+   [
+    "lost_page-transformer-8",
+    2500,
+    2320
+   ],
+   [
+    "misaligned_labels-connected-0",
+    150,
+    300
+   ],
+   [
+    "misaligned_labels-connected-1",
+    405,
+    180
+   ],
+   [
+    "misaligned_labels-connected-10",
+    594,
+    240
+   ],
+   [
+    "misaligned_labels-connected-11",
+    0,
+    0
+   ],
+   [
+    "misaligned_labels-connected-2",
+    0,
+    100
+   ],
+   [
+    "misaligned_labels-transformer-16",
+    705,
+    140
+   ],
+   [
+    "misaligned_labels-transformer-17",
+    49,
+    120
+   ],
+   [
+    "misaligned_labels-transformer-7",
+    227,
+    360
+   ],
+   [
+    "misaligned_labels-transformer-8",
+    207,
+    80
+   ],
+   [
+    "second_optimizer-connected-1",
+    303,
+    -340
+   ],
+   [
+    "second_optimizer-connected-10",
+    0,
+    -840
+   ],
+   [
+    "second_optimizer-connected-11",
+    2500,
+    2480
+   ],
+   [
+    "second_optimizer-connected-2",
+    2500,
+    2260
+   ],
+   [
+    "second_optimizer-convolution-12",
+    317,
+    200
+   ],
+   [
+    "second_optimizer-convolution-13",
+    1074,
+    960
+   ],
+   [
+    "second_optimizer-convolution-14",
+    2350,
+    2560
+   ],
+   [
+    "second_optimizer-convolution-3",
+    0,
+    -20
+   ],
+   [
+    "second_optimizer-convolution-4",
+    2500,
+    2780
+   ],
+   [
+    "second_optimizer-convolution-5",
+    2500,
+    2560
+   ],
+   [
+    "second_optimizer-transformer-16",
+    0,
+    -860
+   ],
+   [
+    "second_optimizer-transformer-17",
+    1543,
+    840
+   ],
+   [
+    "second_optimizer-transformer-6",
+    299,
+    -340
+   ],
+   [
+    "second_optimizer-transformer-7",
+    0,
+    -920
+   ],
+   [
+    "second_optimizer-transformer-8",
+    2388,
+    680
+   ],
+   [
+    "summed_momentum-connected-1",
+    1265,
+    180
+   ],
+   [
+    "summed_momentum-connected-10",
+    2500,
+    2500
+   ],
+   [
+    "summed_momentum-connected-11",
+    2500,
+    160
+   ],
+   [
+    "summed_momentum-connected-2",
+    2500,
+    2540
+   ],
+   [
+    "summed_momentum-connected-9",
+    794,
+    40
+   ],
+   [
+    "summed_momentum-convolution-13",
+    1754,
+    1600
+   ],
+   [
+    "summed_momentum-convolution-14",
+    0,
+    -400
+   ],
+   [
+    "summed_momentum-convolution-5",
+    2500,
+    2340
+   ],
+   [
+    "summed_momentum-transformer-15",
+    26,
+    0
+   ],
+   [
+    "summed_momentum-transformer-16",
+    516,
+    -220
+   ],
+   [
+    "summed_momentum-transformer-17",
+    2500,
+    2640
+   ],
+   [
+    "summed_momentum-transformer-6",
+    76,
+    0
+   ],
+   [
+    "summed_momentum-transformer-7",
+    308,
+    460
+   ],
+   [
+    "summed_momentum-transformer-8",
+    2500,
+    2600
+   ],
+   [
+    "underflowed_memory-connected-0",
+    328,
+    -200
+   ],
+   [
+    "underflowed_memory-connected-1",
+    999,
+    -840
+   ],
+   [
+    "underflowed_memory-connected-10",
+    88,
+    -340
+   ],
+   [
+    "underflowed_memory-connected-11",
+    0,
+    -620
+   ],
+   [
+    "underflowed_memory-connected-2",
+    2500,
+    2560
+   ],
+   [
+    "underflowed_memory-connected-9",
+    604,
+    -200
+   ],
+   [
+    "underflowed_memory-convolution-12",
+    0,
+    -200
+   ],
+   [
+    "underflowed_memory-convolution-14",
+    647,
+    -920
+   ],
+   [
+    "underflowed_memory-convolution-3",
+    51,
+    -80
+   ],
+   [
+    "underflowed_memory-convolution-4",
+    106,
+    -2600
+   ],
+   [
+    "underflowed_memory-convolution-5",
+    0,
+    -780
+   ],
+   [
+    "underflowed_memory-transformer-15",
+    503,
+    -240
+   ],
+   [
+    "underflowed_memory-transformer-16",
+    839,
+    -220
+   ],
+   [
+    "underflowed_memory-transformer-17",
+    0,
+    -600
+   ],
+   [
+    "underflowed_memory-transformer-6",
+    397,
+    -20
+   ],
+   [
+    "underflowed_memory-transformer-7",
+    0,
+    -440
+   ],
+   [
+    "underflowed_memory-transformer-8",
+    86,
+    -400
+   ],
+   [
+    "wrong_memory_order-connected-0",
+    0,
+    20
+   ],
+   [
+    "wrong_memory_order-connected-1",
+    392,
+    1000
+   ],
+   [
+    "wrong_memory_order-connected-10",
+    202,
+    120
+   ],
+   [
+    "wrong_memory_order-connected-11",
+    2500,
+    2660
+   ],
+   [
+    "wrong_memory_order-connected-2",
+    1403,
+    1100
+   ],
+   [
+    "wrong_memory_order-connected-9",
+    373,
+    80
+   ],
+   [
+    "wrong_memory_order-convolution-12",
+    949,
+    -160
+   ],
+   [
+    "wrong_memory_order-convolution-13",
+    1661,
+    600
+   ],
+   [
+    "wrong_memory_order-convolution-14",
+    2500,
+    1180
+   ],
+   [
+    "wrong_memory_order-convolution-3",
+    531,
+    120
+   ],
+   [
+    "wrong_memory_order-convolution-4",
+    7,
+    160
+   ],
+   [
+    "wrong_memory_order-convolution-5",
+    431,
+    340
+   ],
+   [
+    "wrong_memory_order-transformer-15",
+    309,
+    560
+   ],
+   [
+    "wrong_memory_order-transformer-16",
+    1141,
+    700
+   ],
+   [
+    "wrong_memory_order-transformer-17",
+    2023,
+    1320
+   ],
+   [
+    "wrong_memory_order-transformer-6",
+    313,
+    220
+   ],
+   [
+    "wrong_memory_order-transformer-7",
+    176,
+    260
+   ],
+   [
+    "wrong_memory_order-transformer-8",
+    675,
+    220
+   ],
+   [
+    "wrong_zero_point-connected-0",
+    283,
+    -180
+   ],
+   [
+    "wrong_zero_point-connected-1",
+    2500,
+    2580
+   ],
+   [
+    "wrong_zero_point-connected-10",
+    1410,
+    900
+   ],
+   [
+    "wrong_zero_point-connected-11",
+    2500,
+    2680
+   ],
+   [
+    "wrong_zero_point-connected-2",
+    2500,
+    2460
+   ],
+   [
+    "wrong_zero_point-connected-9",
+    531,
+    200
+   ],
+   [
+    "wrong_zero_point-convolution-12",
+    0,
+    60
+   ],
+   [
+    "wrong_zero_point-convolution-13",
+    97,
+    -60
+   ],
+   [
+    "wrong_zero_point-convolution-14",
+    2500,
+    2560
+   ],
+   [
+    "wrong_zero_point-convolution-3",
+    26,
+    280
+   ],
+   [
+    "wrong_zero_point-convolution-4",
+    2319,
+    2640
+   ],
+   [
+    "wrong_zero_point-convolution-5",
+    2425,
+    2480
+   ],
+   [
+    "wrong_zero_point-transformer-15",
+    25,
+    160
+   ],
+   [
+    "wrong_zero_point-transformer-16",
+    834,
+    600
+   ],
+   [
+    "wrong_zero_point-transformer-17",
+    2500,
+    2540
+   ],
+   [
+    "wrong_zero_point-transformer-6",
+    14,
+    40
+   ],
+   [
+    "wrong_zero_point-transformer-7",
+    106,
+    180
+   ],
+   [
+    "wrong_zero_point-transformer-8",
+    2500,
+    2520
+   ]
+  ],
+  "worlds_drawn": 1074
+ },
+ "wrong": [
+  "V1 labels_filled_with_zero-connected-2",
+  "V1 misaligned_labels-convolution-12",
+  "V1 misaligned_labels-convolution-13"
+ ]
+}

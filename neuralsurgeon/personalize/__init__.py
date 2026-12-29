@@ -12,15 +12,26 @@ Status: experimental research code from Personalization Campaign III
 - `codeproof` / `computemesh`: thin adapters over the real CLIs (CodeProof 0.32
   `eval` / `seal` / `gate`; ComputeMesh 1.2 `cmesh submit`).
 
-Nothing here promotes automatically: `Deployments.promote` needs a gate decision
-that accepted the exact candidate and a separate approval record naming it.
+Nothing here promotes automatically: `Deployments.promote` takes only a
+`VerifiedPromotion`, which `promotion.verify_promotion` issues after checking a signed
+CodeProof decision about the candidate's complete v1 identity (`identity`) and an
+approval signed by a trusted approver who is not its producer.
 """
 
+from .identity import CandidateIdentity, EvidenceBinding, Operation, Runtime
 from .planner import Candidate, Plan, Requirements, lifecycle_cost, plan
-from .registry import Approval, BaseIdentity, Deployments, InterventionSpec, Registry
+from .promotion import PromotionRefused, TrustAnchors, VerifiedPromotion, verify_promotion
+from .registry import BaseIdentity, Deployments, InterventionSpec, Registry
 
 __all__ = [
-    "Approval",
+    "CandidateIdentity",
+    "EvidenceBinding",
+    "Operation",
+    "PromotionRefused",
+    "Runtime",
+    "TrustAnchors",
+    "VerifiedPromotion",
+    "verify_promotion",
     "BaseIdentity",
     "Candidate",
     "Deployments",

@@ -128,6 +128,56 @@ jobs:
       - name: Built bundle is committed and up to date
         run: git diff --exit-code -- neuralsurgeon/ui_dist || (echo "Run 'npm run build' in ui/ and commit neuralsurgeon/ui_dist" && exit 1)
 
+  business-lab:
+    # Rust workspace of its own; PostgreSQL 16 and Rust come with the runner image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: experiments/business_lab
+    steps:
+      # actions/checkout does not support SHA-256 repositories yet, so fetch by hand.
+      - name: Checkout
+        working-directory: .
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
+            fetch -q --depth=1 "https://github.com/${{ github.repository }}" "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+      - name: Format and lint
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo clippy --locked --all-targets --all-features -- -D warnings
+      - name: Tests
+        run: cargo test --locked
+      - name: BL-0 checks at a small size, without a network
+        # root, because the runner does not let users create network namespaces
+        run: sudo -E env "PATH=$PATH" ./run_bl0.sh /tmp/bl0 quick
+      - name: B4 crashes and attacks at a small size, without a network
+        run: sudo -E env "PATH=$PATH" ./run_b4.sh /tmp/b4 1 quick
+      - name: B6 restarts on one database, without a cluster
+        run: sudo -E env "PATH=$PATH" cluster/quick.sh
+      - name: B6b notebook on one database, played by a script, without a model
+        # the build with planted faults comes from the BL-0 step
+        run: sudo -E env "PATH=$PATH" restart/quick.sh
+      - name: B6c machines that lose their network, without a cluster
+        run: |
+          sudo -E env "PATH=$PATH" BIZLAB="$PWD/target/release/bizlab" \
+            BIZLAB_PLANTED="$PWD/target/planted/release/bizlab" unshare -n python3 cut/cut_quick.py
+      - name: Conversations through the engine, without a model
+        # The other jobs do not build the engine, so this test is skipped there. No torch here.
+        run: |
+          test -x target/release/bizlab
+          pipx run --spec "pytest==8.*" pytest --noconftest -q -rs \
+            ../../tests/test_business_lab_customers.py ../../tests/test_business_lab_employees.py \
+            ../../tests/test_business_lab_evidence.py ../../tests/test_business_lab_study.py \
+            ../../tests/test_business_lab_shops.py ../../tests/test_business_lab_example.py \
+            ../../tests/test_business_lab_cluster.py ../../tests/test_business_lab_restart.py \
+            ../../tests/test_business_lab_cut.py
+
   package:
     runs-on: ubuntu-latest
     timeout-minutes: 30

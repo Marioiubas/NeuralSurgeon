@@ -1,0 +1,325 @@
+{
+ "protocol": "CAMPAIGN_IV_PROTOCOL.md A13",
+ "missing_arms": [],
+ "arms": {
+  "PN": {
+   "correct": 596,
+   "n": 600,
+   "accuracy": 0.9933333333333333,
+   "wilson95": [
+    0.9829852894682527,
+    0.9974044987665034
+   ],
+   "verdict": "meets the 0.90 floor on fresh items (confirmed)",
+   "retriever": "norm-k3",
+   "per_split": {
+    "test_seen": {
+     "correct": 197,
+     "n": 200
+    },
+    "test_unseen_sku": {
+     "correct": 199,
+     "n": 200
+    },
+    "test_unseen_biz": {
+     "correct": 200,
+     "n": 200
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 596,
+     "n": 600
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 0
+    }
+   },
+   "per_query_s": 1.5465772658199997,
+   "rss_after_setup_mb": 3995.47265625,
+   "peak_rss_mb": 9302.87890625,
+   "weight_bytes": 3087428864,
+   "sku_field": {
+    "correct": 596,
+    "name_in_code": 0,
+    "other_catalog_code": 4,
+    "not_a_code": 0,
+    "missing_or_invalid": 0
+   }
+  },
+  "R8": {
+   "correct": 578,
+   "n": 600,
+   "accuracy": 0.9633333333333334,
+   "wilson95": [
+    0.9451083861992603,
+    0.9756631041023013
+   ],
+   "verdict": "meets the 0.90 floor on fresh items (confirmed)",
+   "retriever": "k8",
+   "per_split": {
+    "test_seen": {
+     "correct": 183,
+     "n": 200
+    },
+    "test_unseen_sku": {
+     "correct": 199,
+     "n": 200
+    },
+    "test_unseen_biz": {
+     "correct": 196,
+     "n": 200
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 578,
+     "n": 600
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 0
+    }
+   },
+   "per_query_s": 1.2830647665216672,
+   "rss_after_setup_mb": 4002.83203125,
+   "peak_rss_mb": 9303.15234375,
+   "weight_bytes": 3087428864,
+   "sku_field": {
+    "correct": 578,
+    "name_in_code": 0,
+    "other_catalog_code": 22,
+    "not_a_code": 0,
+    "missing_or_invalid": 0
+   }
+  },
+  "RC": {
+   "correct": 513,
+   "n": 600,
+   "accuracy": 0.855,
+   "wilson95": [
+    0.8245672765266023,
+    0.8809159156828674
+   ],
+   "verdict": "below the 0.90 floor on fresh items",
+   "retriever": "k3",
+   "per_split": {
+    "test_seen": {
+     "correct": 176,
+     "n": 200
+    },
+    "test_unseen_sku": {
+     "correct": 140,
+     "n": 200
+    },
+    "test_unseen_biz": {
+     "correct": 197,
+     "n": 200
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 513,
+     "n": 514
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 86
+    }
+   },
+   "per_query_s": 1.2045181446250004,
+   "rss_after_setup_mb": 3980.2578125,
+   "peak_rss_mb": 9302.96875,
+   "weight_bytes": 3087428864,
+   "sku_field": {
+    "correct": 513,
+    "name_in_code": 0,
+    "other_catalog_code": 17,
+    "not_a_code": 70,
+    "missing_or_invalid": 0
+   }
+  },
+  "RN": {
+   "correct": 598,
+   "n": 600,
+   "accuracy": 0.9966666666666667,
+   "wilson95": [
+    0.9879286402392516,
+    0.999085403321415
+   ],
+   "verdict": "meets the 0.90 floor on fresh items (confirmed)",
+   "retriever": "norm-k3",
+   "per_split": {
+    "test_seen": {
+     "correct": 198,
+     "n": 200
+    },
+    "test_unseen_sku": {
+     "correct": 200,
+     "n": 200
+    },
+    "test_unseen_biz": {
+     "correct": 200,
+     "n": 200
+    }
+   },
+   "by_retrieval": {
+    "retrieved": {
+     "correct": 598,
+     "n": 600
+    },
+    "not_retrieved": {
+     "correct": 0,
+     "n": 0
+    }
+   },
+   "per_query_s": 1.1865694697416667,
+   "rss_after_setup_mb": 4001.296875,
+   "peak_rss_mb": 9303.08984375,
+   "weight_bytes": 3087428864,
+   "sku_field": {
+    "correct": 598,
+    "name_in_code": 0,
+    "other_catalog_code": 2,
+    "not_a_code": 0,
+    "missing_or_invalid": 0
+   }
+  }
+ },
+ "recall": {
+  "k3": {
+   "per_split": {
+    "test_seen": {
+     "retrieved": 177,
+     "n": 200
+    },
+    "test_unseen_sku": {
+     "retrieved": 140,
+     "n": 200
+    },
+    "test_unseen_biz": {
+     "retrieved": 197,
+     "n": 200
+    }
+   },
+   "retrieved": 514,
+   "n": 600
+  },
+  "norm-k3": {
+   "per_split": {
+    "test_seen": {
+     "retrieved": 200,
+     "n": 200
+    },
+    "test_unseen_sku": {
+     "retrieved": 200,
+     "n": 200
+    },
+    "test_unseen_biz": {
+     "retrieved": 200,
+     "n": 200
+    }
+   },
+   "retrieved": 600,
+   "n": 600
+  },
+  "k8": {
+   "per_split": {
+    "test_seen": {
+     "retrieved": 200,
+     "n": 200
+    },
+    "test_unseen_sku": {
+     "retrieved": 200,
+     "n": 200
+    },
+    "test_unseen_biz": {
+     "retrieved": 200,
+     "n": 200
+    }
+   },
+   "retrieved": 600,
+   "n": 600
+  }
+ },
+ "confirmatory": {
+  "F1": {
+   "n": 600,
+   "correct_a": 598,
+   "correct_b": 513,
+   "only_a": 85,
+   "only_b": 0,
+   "p": 5.169878828456423e-26,
+   "a": "RN",
+   "b": "RC",
+   "p_holm": 1.0339757656912846e-25,
+   "significant": true,
+   "result": "RN more accurate"
+  },
+  "F2": {
+   "n": 600,
+   "correct_a": 578,
+   "correct_b": 513,
+   "only_a": 86,
+   "only_b": 21,
+   "p": 1.601006080436169e-10,
+   "a": "R8",
+   "b": "RC",
+   "p_holm": 1.601006080436169e-10,
+   "significant": true,
+   "result": "R8 more accurate"
+  }
+ },
+ "floor_verdicts": {
+  "RN": "meets the 0.90 floor on fresh items (confirmed)",
+  "R8": "meets the 0.90 floor on fresh items (confirmed)"
+ },
+ "outcome": "reported to the owner as candidate change(s) to the configuration of record: ['RN', 'R8']; the configuration of record is not changed by an agent",
+ "secondary": {
+  "RC_floor": "below the 0.90 floor on fresh items",
+  "RN_vs_R8": {
+   "n": 600,
+   "correct_a": 598,
+   "correct_b": 578,
+   "only_a": 21,
+   "only_b": 1,
+   "p": 1.0967254638671875e-05,
+   "a": "RN",
+   "b": "R8",
+   "note": "uncorrected"
+  },
+  "decision": {
+   "floor": 0.9,
+   "reference": "PN",
+   "tests": {
+    "RN": {
+     "n": 600,
+     "correct_a": 598,
+     "correct_b": 596,
+     "only_a": 4,
+     "only_b": 2,
+     "p": 0.6875,
+     "p_holm": 0.6875,
+     "significantly_worse": false
+    },
+    "R8": {
+     "n": 600,
+     "correct_a": 578,
+     "correct_b": 596,
+     "only_a": 2,
+     "only_b": 20,
+     "p": 0.00012111663818359375,
+     "p_holm": 0.0002422332763671875,
+     "significantly_worse": true
+    }
+   },
+   "acceptable": [
+    "RN"
+   ],
+   "recommended": "RN",
+   "note": null
+  }
+ },
+ "status": "complete"
+}

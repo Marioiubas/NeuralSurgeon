@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = ["crates/log", "crates/engine", "crates/world", "crates/eval", "crates/cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+bizlab-log = { path = "crates/log" }
+bizlab-engine = { path = "crates/engine" }
+bizlab-eval = { path = "crates/eval" }
+bizlab-world = { path = "crates/world" }
+postgres = "0.19"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+debug = 1
+overflow-checks = true
+
+[profile.test]
+opt-level = 2

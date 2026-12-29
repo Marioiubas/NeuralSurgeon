@@ -1,0 +1,122 @@
+{
+ "status": "exploratory, computed after the results; not registered",
+ "n": {
+  "clear": 420,
+  "clear_without_distractor": 360,
+  "unclear": 300
+ },
+ "slot_rule_reasons_at_0.40_0.40": {
+  "distractor:en": {
+   "two_families": 60
+  },
+  "el:el": {
+   "answers": 118,
+   "no_noun": 2
+  },
+  "en_noise:en": {
+   "two_families": 17,
+   "answers": 37,
+   "no_family": 4,
+   "noun_tie": 2
+  },
+  "en_plain:en": {
+   "answers": 43,
+   "two_families": 17
+  },
+  "en_syn:en": {
+   "two_families": 27,
+   "answers": 78,
+   "two_families+no_noun": 5,
+   "no_noun": 7,
+   "two_families+no_noun+noun_tie": 3
+  },
+  "family_only:el": {
+   "no_noun": 17,
+   "no_noun+noun_tie": 2,
+   "answers": 11
+  },
+  "family_only:en": {
+   "no_noun": 15,
+   "answers": 3,
+   "two_families": 4,
+   "two_families+no_noun": 4,
+   "noun_tie": 3,
+   "two_families+noun_tie": 1
+  },
+  "no_product:el": {
+   "no_family+no_noun": 22,
+   "no_family+no_noun+noun_tie": 2,
+   "no_family": 6
+  },
+  "no_product:en": {
+   "answers": 2,
+   "no_noun": 10,
+   "no_family": 2,
+   "no_family+no_noun": 15,
+   "no_family+noun_tie": 1
+  },
+  "noun_only:el": {
+   "no_family": 30
+  },
+  "noun_only:en": {
+   "answers": 15,
+   "no_family": 14,
+   "two_families": 1
+  },
+  "two_family:el": {
+   "two_families": 29,
+   "two_families+no_noun": 1
+  },
+  "two_family:en": {
+   "two_families": 30
+  },
+  "unknown_family:el": {
+   "no_family": 30
+  },
+  "unknown_family:en": {
+   "no_family": 22,
+   "answers": 8
+  }
+ },
+ "ordinary_words_read_as_a_family": {
+  "number read as Ember": 55,
+  "name read as Sesame": 29,
+  "five read as Olive": 3,
+  "colanders read as Cinder": 2,
+  "colander read as Cinder": 2,
+  "galcier read as Glacier": 1,
+  "embr read as Ember": 1,
+  "poar read as Polar": 1,
+  "olve read as Olive": 1,
+  "marbe read as Marble": 1,
+  "oive read as Olive": 1,
+  "bnsalt read as Basalt": 1
+ },
+ "S_hindsight": {
+  "thresholds_meeting_criterion": [],
+  "thresholds_meeting_criterion_without_distractor": [
+   {
+    "tf": 0.55,
+    "tn": 0.35,
+    "unclear_asked": 274,
+    "clear_asked": 96,
+    "clear_asked_without_distractor": 36
+   },
+   {
+    "tf": 0.6,
+    "tn": 0.35,
+    "unclear_asked": 274,
+    "clear_asked": 96,
+    "clear_asked_without_distractor": 36
+   }
+  ]
+ },
+ "M_hindsight": {
+  "auc": 0.7388095238095238,
+  "clear_asked_when_90pct_unclear_asked": 277
+ },
+ "L_hindsight": {
+  "auc": 0.8099126984126984,
+  "clear_asked_when_90pct_unclear_asked": 165
+ }
+}

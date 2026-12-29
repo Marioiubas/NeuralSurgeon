@@ -1,4 +1,8 @@
-"""Campaign III, WS6: register measured candidates, gate them with CodeProof, plan.
+"""Historical: runs only against the Campaign III code (git checkout 6f4e202). Phase 0 of
+Campaign IV replaced the planner, promotion and identity APIs it uses (source findings
+NS-01..NS-05; docs/research/CAMPAIGN_IV_PHASE0_REMEDIATION.md). Its results stay as recorded.
+
+Campaign III, WS6: register measured candidates, gate them with CodeProof, plan.
 
     python ws6_plan.py CAMPAIGN_DIR [--codeproof PATH]
 

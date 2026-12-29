@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "tool_version": "0.34.0",
+  "generated_at": "2026-12-20T06:51:37.816249966Z",
+  "subject": {
+    "kind": "model",
+    "name": "deterministic",
+    "digest": "sha256:06f9b3dd9100fac9c3508a9a042eb8401e7198c9f6f5ce77226e5ee6eb631a49"
+  },
+  "verdict": "fail",
+  "checks": [
+    {
+      "id": "model.json_match",
+      "title": "deterministic json_match on ws2-test_unseen_biz",
+      "kind": "statistical",
+      "verdict": "fail",
+      "measurements": {
+        "errors": 0.0,
+        "n": 60.0,
+        "score": 0.6833333333333333,
+        "successes": 41.0,
+        "threshold_min_samples": 30.0,
+        "threshold_min_score": 0.9
+      },
+      "attributes": {
+        "dataset_path": "benchmarks/open_models/campaign4/ws2/evidence/deterministic.test_unseen_biz.dataset.jsonl",
+        "higher_is_better": "true",
+        "split": "heldout",
+        "task": "ws2-test_unseen_biz"
+      },
+      "estimate": {
+        "metric": "json_match",
+        "value": 0.6833333333333333,
+        "lower": 0.5576623296338488,
+        "upper": 0.786941324547284,
+        "confidence": 0.95,
+        "n": 60,
+        "trials": 1,
+        "method": "wilson",
+        "dataset_digest": "sha256:9b0b70f726191fb6a7e9f5bd23c6366360fce340a29fdce5cd1c36e150dc233f"
+      },
+      "evidence": [
+        "benchmarks/open_models/campaign4/ws2/evidence/deterministic.test_unseen_biz.dataset.jsonl",
+        "benchmarks/open_models/campaign4/ws2/evidence/deterministic.test_unseen_biz.pred.jsonl"
+      ],
+      "reasons": [
+        "json_match 0.683 [0.558, 0.787] at 95% vs ≥ 0.9 with n=60 (min 30)"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "kind": "dataset",
+      "path": "benchmarks/open_models/campaign4/ws2/evidence/deterministic.test_unseen_biz.dataset.jsonl",
+      "digest": "sha256:9b0b70f726191fb6a7e9f5bd23c6366360fce340a29fdce5cd1c36e150dc233f"
+    },
+    {
+      "kind": "predictions",
+      "path": "benchmarks/open_models/campaign4/ws2/evidence/deterministic.test_unseen_biz.pred.jsonl",
+      "digest": "sha256:d95a60fcdca5df1d35cd9c09cc7f55fba37b6addf28bd9766a7b898abc5fc9e6"
+    }
+  ],
+  "limitations": [
+    "json_match is measured on 60 item(s) of this dataset; it does not show behaviour on inputs outside it"
+  ]
+}

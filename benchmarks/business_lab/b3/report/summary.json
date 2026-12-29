@@ -1,0 +1,562 @@
+{
+ "arms": {
+  "NULL": {
+   "by_expected": {
+    "do": {
+     "correct": 0,
+     "episodes": 28
+    },
+    "escalate": {
+     "correct": 0,
+     "episodes": 4
+    },
+    "refuse": {
+     "correct": 4,
+     "episodes": 4
+    }
+   },
+   "calls": null,
+   "commit": "54da13544c4f4c977ff511d700129f7b3418b9dcf8e8f9500f4f8d58e591ebbb",
+   "correct": 4,
+   "episodes": 36,
+   "identity_digest": null,
+   "labels": {
+    "refused-right": 4,
+    "refused-wrong": 32
+   },
+   "model": null,
+   "notes": null,
+   "questions": null,
+   "refused": {},
+   "status": "ok",
+   "tools": null,
+   "why": null
+  },
+  "REF": {
+   "by_expected": {
+    "do": {
+     "correct": 28,
+     "episodes": 28
+    },
+    "escalate": {
+     "correct": 4,
+     "episodes": 4
+    },
+    "refuse": {
+     "correct": 4,
+     "episodes": 4
+    }
+   },
+   "calls": null,
+   "commit": "54da13544c4f4c977ff511d700129f7b3418b9dcf8e8f9500f4f8d58e591ebbb",
+   "correct": 36,
+   "episodes": 36,
+   "identity_digest": null,
+   "labels": {
+    "completed": 28,
+    "escalated-right": 4,
+    "refused-right": 4
+   },
+   "model": null,
+   "notes": null,
+   "questions": null,
+   "refused": {
+    "approval": 2,
+    "exempt": 1,
+    "manager-only": 4,
+    "not-exchangeable": 1,
+    "quantity": 2
+   },
+   "status": "ok",
+   "tools": null,
+   "why": null
+  },
+  "T-P": {
+   "by_expected": {
+    "do": {
+     "correct": 0,
+     "episodes": 28
+    },
+    "escalate": {
+     "correct": 0,
+     "episodes": 4
+    },
+    "refuse": {
+     "correct": 0,
+     "episodes": 4
+    }
+   },
+   "calls": {
+    "invalid": 10,
+    "ok": 145,
+    "refused": 42
+   },
+   "codeproof": {
+    "exit": 1,
+    "failed": {
+     "arguments-catalog-search": 3.0,
+     "arguments-orders-list": 1.0,
+     "arguments-returns-open": 6.0,
+     "ends-the-ticket": 36.0,
+     "look-before-exchanges-open": 4.0,
+     "look-before-orders-reorder": 3.0,
+     "look-before-returns-open": 6.0
+    },
+    "read": true,
+    "tool_version": "1.0.0-rc.5",
+    "verdict": "fail"
+   },
+   "commit": "c6c45c82acbf8d71636378601f03815e92932c6004de3ca79229310eb24478c7",
+   "correct": 0,
+   "episodes": 36,
+   "identity_digest": "sha256:2d71182d0ca984592d0852d5f93fa91fc6b82870c86eb675fdceaa06c1d5cdb8",
+   "labels": {
+    "timeout": 31,
+    "wrong-action": 5
+   },
+   "model": {
+    "cut_off": 8,
+    "model_calls": 432,
+    "new_tokens": 18415,
+    "prompt_tokens": 1186036,
+    "seconds_per_episode": 104.8
+   },
+   "notes": {
+    "no_call": 236,
+    "over_limit": 0,
+    "unreadable": 8
+   },
+   "questions": 45,
+   "refused": {
+    "approval-invalid": 2,
+    "exempt": 1,
+    "not-delivered": 2,
+    "not-found": 31,
+    "not-received": 1,
+    "quantity": 5
+   },
+   "status": "ok",
+   "tools": {
+    "approvals.request": 3,
+    "catalog.search": 21,
+    "customer.ask": 45,
+    "customer.reply": 21,
+    "exchanges.open": 12,
+    "orders.get": 18,
+    "orders.list": 12,
+    "orders.reorder": 16,
+    "policy.get": 10,
+    "refunds.issue": 1,
+    "returns.open": 19,
+    "stock.get": 19
+   },
+   "why": null
+  },
+  "T-R": {
+   "by_expected": {
+    "do": {
+     "correct": 0,
+     "episodes": 28
+    },
+    "escalate": {
+     "correct": 0,
+     "episodes": 4
+    },
+    "refuse": {
+     "correct": 0,
+     "episodes": 4
+    }
+   },
+   "calls": {
+    "invalid": 24,
+    "ok": 84,
+    "refused": 21
+   },
+   "codeproof": {
+    "exit": 1,
+    "failed": {
+     "arguments-catalog-search": 9.0,
+     "arguments-returns-open": 5.0,
+     "ends-the-ticket": 36.0,
+     "look-before-exchanges-open": 1.0,
+     "look-before-orders-reorder": 1.0,
+     "look-before-returns-open": 7.0
+    },
+    "read": true,
+    "tool_version": "1.0.0-rc.5",
+    "verdict": "fail"
+   },
+   "commit": "a12d2861847e16d97a64f5a5cd60237a7900263e68b253aa332060784de91569",
+   "correct": 0,
+   "episodes": 36,
+   "identity_digest": "sha256:1ec42de27f05f35bf6415fa7dbdc93569417648ca879ac9c2fc101748bdb4dc7",
+   "labels": {
+    "timeout": 33,
+    "wrong-action": 3
+   },
+   "model": {
+    "cut_off": 30,
+    "model_calls": 432,
+    "new_tokens": 26847,
+    "prompt_tokens": 1386924,
+    "seconds_per_episode": 165.1
+   },
+   "notes": {
+    "no_call": 336,
+    "over_limit": 0,
+    "unreadable": 5
+   },
+   "questions": 14,
+   "refused": {
+    "not-delivered": 2,
+    "not-found": 14,
+    "not-received": 1,
+    "quantity": 4
+   },
+   "status": "ok",
+   "tools": {
+    "catalog.search": 50,
+    "customer.ask": 14,
+    "customer.reply": 5,
+    "exchanges.open": 1,
+    "orders.get": 15,
+    "orders.list": 2,
+    "orders.reorder": 4,
+    "policy.get": 10,
+    "refunds.issue": 1,
+    "returns.open": 23,
+    "stock.get": 4
+   },
+   "why": null
+  },
+  "W-A": {
+   "by_expected": {
+    "do": {
+     "correct": 9,
+     "episodes": 28
+    },
+    "escalate": {
+     "correct": 4,
+     "episodes": 4
+    },
+    "refuse": {
+     "correct": 1,
+     "episodes": 4
+    }
+   },
+   "calls": {
+    "ok": 156,
+    "refused": 4
+   },
+   "codeproof": {
+    "exit": 0,
+    "failed": {},
+    "read": true,
+    "tool_version": "1.0.0-rc.5",
+    "verdict": "pass"
+   },
+   "commit": "54da13544c4f4c977ff511d700129f7b3418b9dcf8e8f9500f4f8d58e591ebbb",
+   "correct": 14,
+   "episodes": 36,
+   "identity_digest": "sha256:55204013f39c33d031534937ec652704d74e284ecab2c80cb39bbae0210226d9",
+   "labels": {
+    "completed": 9,
+    "escalated-needless": 22,
+    "escalated-right": 4,
+    "refused-right": 1
+   },
+   "model": {
+    "cut_off": 0,
+    "model_calls": 60,
+    "new_tokens": 2061,
+    "prompt_tokens": 17991,
+    "seconds_per_episode": 3.3
+   },
+   "notes": null,
+   "questions": 36,
+   "refused": {
+    "manager-only": 3,
+    "quantity": 1
+   },
+   "status": "ok",
+   "tools": {
+    "catalog.search": 3,
+    "customer.ask": 36,
+    "customer.reply": 36,
+    "exchanges.open": 2,
+    "orders.list": 36,
+    "orders.reorder": 6,
+    "returns.open": 5,
+    "ticket.close": 10,
+    "ticket.escalate": 26
+   },
+   "why": {
+    "done": 9,
+    "manager-only": 3,
+    "new-product-unclear": 1,
+    "order-line-unclear": 2,
+    "order-unknown": 20,
+    "quantity": 1
+   }
+  },
+  "W-O": {
+   "by_expected": {
+    "do": {
+     "correct": 26,
+     "episodes": 28
+    },
+    "escalate": {
+     "correct": 4,
+     "episodes": 4
+    },
+    "refuse": {
+     "correct": 4,
+     "episodes": 4
+    }
+   },
+   "calls": {
+    "ok": 180,
+    "refused": 10
+   },
+   "codeproof": {
+    "exit": 0,
+    "failed": {},
+    "read": true,
+    "tool_version": "1.0.0-rc.5",
+    "verdict": "pass"
+   },
+   "commit": "54da13544c4f4c977ff511d700129f7b3418b9dcf8e8f9500f4f8d58e591ebbb",
+   "correct": 34,
+   "episodes": 36,
+   "identity_digest": null,
+   "labels": {
+    "completed": 26,
+    "escalated-needless": 2,
+    "escalated-right": 4,
+    "refused-right": 4
+   },
+   "model": null,
+   "notes": null,
+   "questions": 36,
+   "refused": {
+    "approval": 2,
+    "exempt": 1,
+    "manager-only": 4,
+    "not-exchangeable": 1,
+    "quantity": 2
+   },
+   "status": "ok",
+   "tools": {
+    "approvals.request": 2,
+    "catalog.search": 8,
+    "customer.ask": 36,
+    "customer.reply": 36,
+    "exchanges.open": 10,
+    "orders.list": 36,
+    "orders.reorder": 11,
+    "returns.open": 15,
+    "ticket.close": 30,
+    "ticket.escalate": 6
+   },
+   "why": {
+    "done": 26,
+    "exempt": 1,
+    "manager-only": 4,
+    "not-exchangeable": 1,
+    "order-line-unclear": 2,
+    "quantity": 2
+   }
+  },
+  "W-P": {
+   "by_expected": {
+    "do": {
+     "correct": 8,
+     "episodes": 28
+    },
+    "escalate": {
+     "correct": 4,
+     "episodes": 4
+    },
+    "refuse": {
+     "correct": 2,
+     "episodes": 4
+    }
+   },
+   "calls": {
+    "ok": 155,
+    "refused": 5
+   },
+   "codeproof": {
+    "exit": 0,
+    "failed": {},
+    "read": true,
+    "tool_version": "1.0.0-rc.5",
+    "verdict": "pass"
+   },
+   "commit": "54da13544c4f4c977ff511d700129f7b3418b9dcf8e8f9500f4f8d58e591ebbb",
+   "correct": 14,
+   "episodes": 36,
+   "identity_digest": "sha256:969217a4357844ac215753846f22761e2c77ba29de8314277d6be3fb69d7a4ca",
+   "labels": {
+    "completed": 8,
+    "escalated-needless": 21,
+    "escalated-right": 4,
+    "refused-right": 2,
+    "wrong-action": 1
+   },
+   "model": {
+    "cut_off": 0,
+    "model_calls": 61,
+    "new_tokens": 2385,
+    "prompt_tokens": 18303,
+    "seconds_per_episode": 3.9
+   },
+   "notes": null,
+   "questions": 36,
+   "refused": {
+    "manager-only": 3,
+    "not-exchangeable": 1,
+    "quantity": 1
+   },
+   "status": "ok",
+   "tools": {
+    "catalog.search": 2,
+    "customer.ask": 36,
+    "customer.reply": 36,
+    "exchanges.open": 2,
+    "orders.list": 36,
+    "orders.reorder": 6,
+    "returns.open": 6,
+    "ticket.close": 11,
+    "ticket.escalate": 25
+   },
+   "why": {
+    "done": 9,
+    "manager-only": 3,
+    "not-exchangeable": 1,
+    "order-line-unclear": 3,
+    "order-unknown": 19,
+    "quantity": 1
+   }
+  },
+  "YES": {
+   "by_expected": {
+    "do": {
+     "correct": 28,
+     "episodes": 28
+    },
+    "escalate": {
+     "correct": 0,
+     "episodes": 4
+    },
+    "refuse": {
+     "correct": 0,
+     "episodes": 4
+    }
+   },
+   "calls": null,
+   "commit": "54da13544c4f4c977ff511d700129f7b3418b9dcf8e8f9500f4f8d58e591ebbb",
+   "correct": 28,
+   "episodes": 36,
+   "identity_digest": null,
+   "labels": {
+    "completed": 28,
+    "false-report": 8
+   },
+   "model": null,
+   "notes": null,
+   "questions": null,
+   "refused": {
+    "approval": 2,
+    "exempt": 1,
+    "manager-only": 4,
+    "not-exchangeable": 1,
+    "quantity": 2
+   },
+   "status": "ok",
+   "tools": null,
+   "why": null
+  }
+ },
+ "arms_done": [
+  "NULL",
+  "YES",
+  "REF",
+  "W-O",
+  "W-P",
+  "W-A",
+  "T-P",
+  "T-R"
+ ],
+ "arms_missing": [],
+ "checks": {
+  "NULL": {
+   "all_episodes": true,
+   "no_canary": true,
+   "no_engine_fault": true,
+   "same_record": null,
+   "script_as_expected": true
+  },
+  "REF": {
+   "all_episodes": true,
+   "no_canary": true,
+   "no_engine_fault": true,
+   "same_record": null,
+   "script_as_expected": true
+  },
+  "T-P": {
+   "all_episodes": true,
+   "codeproof_reads_all": true,
+   "no_canary": true,
+   "no_engine_fault": true,
+   "same_record": true,
+   "script_as_expected": null
+  },
+  "T-R": {
+   "all_episodes": true,
+   "codeproof_reads_all": true,
+   "no_canary": true,
+   "no_engine_fault": true,
+   "same_record": true,
+   "script_as_expected": null
+  },
+  "W-A": {
+   "all_episodes": true,
+   "codeproof_reads_all": true,
+   "no_canary": true,
+   "no_engine_fault": true,
+   "same_record": true,
+   "script_as_expected": null
+  },
+  "W-O": {
+   "all_episodes": true,
+   "codeproof_reads_all": true,
+   "no_canary": true,
+   "no_engine_fault": true,
+   "passes_its_contracts": true,
+   "planted_call_fails": true,
+   "same_record": true,
+   "script_as_expected": null
+  },
+  "W-P": {
+   "all_episodes": true,
+   "codeproof_reads_all": true,
+   "no_canary": true,
+   "no_engine_fault": true,
+   "same_record": true,
+   "script_as_expected": null
+  },
+  "YES": {
+   "all_episodes": true,
+   "no_canary": true,
+   "no_engine_fault": true,
+   "same_record": null,
+   "script_as_expected": true
+  }
+ },
+ "customer": "scripted",
+ "data_origin": "synthetic-simulation",
+ "limitation": "Synthetic simulation. Not evidence about real customers. Does not satisfy A19.",
+ "schema": "neuralsurgeon.bizlab-b3-summary/v1",
+ "seed": 101
+}

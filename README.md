@@ -299,6 +299,29 @@ run.load_snapshot(2500, model=model, optimizers=opt)  # loads step 2000 + RNG st
 - **Safe loading:** snapshots and black boxes load with `weights_only=True`. The black box stores non-tensor inputs as their `repr`, so it loads safely too. A file that needs full unpickling raises `UntrustedFileError` unless you pass `trust=True`.
 - **Black box references:** the black box keeps references to the inputs, not copies. An input changed in place after the forward pass is flagged `modified_after_capture` in the dump.
 
+### Which snapshot to go back to
+
+If a run went wrong and you don't know when, compare its snapshots on the same held-out examples and go back to the one with the lowest loss:
+
+```python
+def held_out_loss(step):
+    model.load_state_dict(run.snapshot_model_state(step))
+    model.eval()
+    with torch.no_grad():
+        loss = sum(float(loss_fn(model(x), y)) for x, y in held_out) / len(held_out)
+    return loss if math.isfinite(loss) else math.inf
+
+
+best = min(reversed(run.snapshots()), key=held_out_loss)  # the newest one if several are equal
+model.train()
+run.load_snapshot(best, model=model, optimizers=opt)
+```
+
+- **Keep enough snapshots.** Only the last 3 are kept by default; set `keep_snapshots` higher, or the good one may be gone.
+- **It overwrites `model`.** Run it after training has ended, or with a fresh model and optimizer.
+- **It sees only what the loss shows.** Damage in the optimizer's memory may not have reached the loss yet. And a healthy run can look slightly better a snapshot earlier: in the study below that happened in 11 of 100 healthy runs, by one or two snapshots.
+- **How well it is tested:** on small networks with invented faults only. There it lost 204 training steps on average, going back to before the first finding of `ns.analyze` 361, and carrying on from the newest snapshot 587; a perfect choice would have lost 143 ([study](https://github.com/Marioiubas/NeuralSurgeon/blob/main/experiments/checkpoint_check/CKP2_RESULTS.md)). Large models and real faults are untested.
+
 ## Time travel: replay, bisect, what-if
 
 With snapshots, NeuralSurgeon can rewind training. You give it one training step and a way to get the batch for step *k*. [`examples/replay.py`](https://github.com/Marioiubas/NeuralSurgeon/blob/main/examples/replay.py) runs all of this end to end.
