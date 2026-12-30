@@ -28,6 +28,7 @@ from __future__ import annotations
 import hashlib
 import math
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -36,7 +37,26 @@ from .registry import canonical, strict_load
 SCHEMA = "neuralsurgeon.intervention/v1"
 EVIDENCE_SCHEMA = "neuralsurgeon.evidence-binding/v1"
 
-DIGEST = re.compile(r"^sha256:[0-9a-f]{64}$")
+DIGEST = re.compile(r"^sha256:[0-9a-f]{64}\Z")
+#: a candidate name is used in a file name: letters, digits and ``._+-``, starting with a letter or digit
+NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,99}")
+#: a candidate id as ``CandidateIdentity.id`` makes it: name, ``@``, 12 hex digits of the digest
+CANDIDATE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,99}@[0-9a-f]{12}")
+
+
+def person(name: object) -> str | None:
+    """A name of a person or process as compared in checks: NFKC, case-folded, outer spaces removed.
+
+    None when it is not a non-empty text or holds an invisible, control or line-separating
+    character (Unicode categories C and Z other than the plain space), which make two
+    different-looking names equal or two equal-looking names different."""
+    if not isinstance(name, str):
+        return None
+    n = unicodedata.normalize("NFKC", name).casefold().strip()
+    if not n or any(unicodedata.category(ch)[0] in "CZ" and ch != " " for ch in n):
+        return None
+    return n
+
 
 #: artifacts each operation kind must bind (role -> digest)
 REQUIRED_ARTIFACTS: dict[str, tuple[str, ...]] = {
@@ -150,6 +170,8 @@ class CandidateIdentity:
         p: list[str] = []
         if not self.name or not isinstance(self.name, str):
             p.append("name missing")
+        elif not NAME.fullmatch(self.name):
+            p.append("name may hold only letters, digits and ._+- (at most 100), starting with a letter or digit")
         for k in ("model", "revision", "weights_digest", "tokenizer_digest"):
             if not self.base.get(k):
                 p.append(f"base.{k} missing")
@@ -157,8 +179,8 @@ class CandidateIdentity:
             v = self.base.get(k)
             if v and not DIGEST.match(v):
                 p.append(f"base.{k} is not a sha256 digest")
-        if not self.producer or self.producer.strip().lower() in {"unknown", ""}:
-            p.append("producer missing")
+        if person(self.producer) in (None, "unknown"):
+            p.append("producer missing, or holds invisible or control characters")
         if self.reversible not in ("detach", "rebuild", "none"):
             p.append("reversible must be detach, rebuild or none")
         for i, op in enumerate(self.operations):
@@ -187,9 +209,13 @@ class CandidateIdentity:
         for k in GENERATION_REQUIRED:
             if k not in g:
                 p.append(f"runtime.generation.{k} missing")
-        if g.get("do_sample") is True and not isinstance(g.get("seed"), int):
+        if "do_sample" in g and not isinstance(g["do_sample"], bool):
+            p.append("runtime.generation.do_sample must be true or false")
+        if g.get("do_sample") is True and not _integer(g.get("seed")):
             p.append("runtime.generation: sampling requires an integer seed")
-        if "max_new_tokens" in g and not (isinstance(g["max_new_tokens"], int) and g["max_new_tokens"] > 0):
+        if "seed" in g and g["seed"] is not None and not _integer(g["seed"]):
+            p.append("runtime.generation.seed must be an integer")
+        if "max_new_tokens" in g and not (_integer(g["max_new_tokens"]) and g["max_new_tokens"] > 0):
             p.append("runtime.generation.max_new_tokens must be a positive integer")
         for k, v in g.items():
             if isinstance(v, float) and not math.isfinite(v):
@@ -285,9 +311,13 @@ class EvidenceBinding:
                 p.append(f"{k} missing or not a sha256 digest")
         if not self.scorer.get("name") or not self.scorer.get("version"):
             p.append("scorer name and version required")
-        if not self.evaluator or self.evaluator.strip().lower() == candidate.producer.strip().lower():
+        if person(self.evaluator) is None or person(self.evaluator) == person(candidate.producer):
             p.append("evaluator must be named and differ from the candidate's producer")
         return p
+
+
+def _integer(v: object) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool)
 
 
 def legacy_problems(manifest: dict) -> list[str]:

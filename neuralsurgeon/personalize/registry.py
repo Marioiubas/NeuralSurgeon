@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import hashlib
 import json
+import math
 import os
 import shutil
 import time
@@ -201,6 +202,12 @@ class Registry:
         return ident.id
 
     def candidate_path(self, cand_id: str) -> Path:
+        """Where a v1 candidate is stored. Only an id of the form ``CandidateIdentity.id`` makes
+        is accepted, so an id cannot name a file outside the registry."""
+        from .identity import CANDIDATE_ID
+
+        if not isinstance(cand_id, str) or not CANDIDATE_ID.fullmatch(cand_id):
+            raise ValueError(f"{cand_id!r} is not a candidate id (name@12 hex digits)")
         return self.root / "candidates" / f"{cand_id}.json"
 
     def get_candidate(self, cand_id: str) -> Any:
@@ -242,15 +249,34 @@ class Deployments:
             finally:
                 os_lock(f, False)
 
-    def history(self, alias: str) -> list[dict]:
+    def _rows(self) -> list[dict]:
+        """Every complete row. Rows end with a newline; text after the last newline is a write
+        that did not finish (a crash or a full disk) and is not a row. Lines are split at
+        ``\\n`` only: rows are written in ASCII, and other line separators may stand in older
+        rows' strings."""
         if not self.log.exists():
             return []
-        rows = [strict_load(x) for x in self.log.read_text().splitlines() if x.strip()]
-        return [r for r in rows if r["alias"] == alias]
+        lines = self.log.read_bytes().decode().split("\n")
+        return [strict_load(x) for x in lines[:-1] if x.strip()]
+
+    def history(self, alias: str) -> list[dict]:
+        return [r for r in self._rows() if r["alias"] == alias]
 
     def current(self, alias: str) -> str | None:
         h = self.history(alias)
         return h[-1]["candidate"] if h else None
+
+    def deployed(self, alias: str) -> Any:
+        """The ``CandidateIdentity`` deployed under ``alias``, or None. It is re-read from the
+        registry, its artifacts re-checked, and its digest must equal the digest logged when it
+        was deployed: the id is a short name, the digest is the identity."""
+        h = self.history(alias)
+        if not h or h[-1]["candidate"] is None:
+            return None
+        ident = self.reg.get_candidate(h[-1]["candidate"])
+        if ident.digest != h[-1].get("candidate_digest"):
+            raise ValueError(f"{alias}: the stored candidate is not the one that was deployed (digest differs)")
+        return ident
 
     def _stack(self, alias: str) -> list[dict]:
         """The promotions of ``alias`` still in force, the current one last: a promotion adds
@@ -267,30 +293,67 @@ class Deployments:
         return stack
 
     def _append(self, row: dict) -> None:
-        with self.log.open("a") as f:
-            f.write(canonical(row).decode() + "\n")
+        """Add one row; called under the lock. A row left unfinished by an earlier crash is moved
+        to ``deployments.jsonl.torn`` first, so it neither joins this row nor is lost. If this
+        write fails, the log is cut back to its old length."""
+        data = (
+            json.dumps(row, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False) + "\n"
+        ).encode()
+        with open(self.log, "a+b") as f:
+            f.seek(0, os.SEEK_END)
+            size = f.tell()
+            if size:
+                f.seek(size - 1)
+                if f.read(1) != b"\n":
+                    f.seek(0)
+                    whole = f.read()
+                    keep = whole.rfind(b"\n") + 1
+                    with open(self.log.with_name(self.log.name + ".torn"), "ab") as t:
+                        t.write(whole[keep:] + b"\n")
+                    f.truncate(keep)
+                    size = keep
+            try:
+                f.seek(0, os.SEEK_END)
+                f.write(data)
+                f.flush()
+                os.fsync(f.fileno())
+            except BaseException:
+                f.truncate(size)
+                raise
 
     def used_requests(self) -> set[str]:
-        if not self.log.exists():
-            return set()
-        rows = [strict_load(x) for x in self.log.read_text().splitlines() if x.strip()]
-        return {r["request_digest"] for r in rows if r.get("request_digest")}
+        return {r["request_digest"] for r in self._rows() if r.get("request_digest")}
 
-    def promote(self, alias: str, verified: Any) -> dict:
-        """Point ``alias`` at a candidate. Accepts only a ``VerifiedPromotion`` from
-        ``promotion.verify_promotion`` (NS-02): decision integrity, signer role, policy, freshness,
-        complete candidate identity and the approver's signature are checked there, not assumed.
-        A promotion request is used once."""
-        from .promotion import PromotionRefused, VerifiedPromotion
+    def promote(self, alias: str, verified: Any, now: float | None = None) -> dict:
+        """Point ``alias`` at a candidate. Accepts only a ``VerifiedPromotion`` that
+        ``promotion.verify_promotion`` issued in this process, for this registry, and whose
+        request has not expired at ``now`` (default: the clock). Decision integrity, signer role,
+        policy, freshness, complete candidate identity and the approver's signature are checked
+        there, not assumed. Here the candidate is re-read and its digest must still be the
+        approved one. A promotion request is used once.
 
-        if not isinstance(verified, VerifiedPromotion):
-            raise TypeError("promote() takes a VerifiedPromotion from verify_promotion()")
+        Withdrawn keys, approvers or policies are not re-checked here: verify and promote
+        together, not hours apart."""
+        from .promotion import PromotionRefused, VerifiedPromotion, issued
+
+        if not isinstance(verified, VerifiedPromotion) or not issued(verified):
+            raise TypeError("promote() takes a VerifiedPromotion that verify_promotion() returned")
+        now = time.time() if now is None else now
+        why = []
         if verified.alias != alias:
-            raise PromotionRefused([f"verified promotion is for alias {verified.alias!r}"])
+            why.append(f"verified promotion is for alias {verified.alias!r}")
+        if verified.registry != str(self.reg.root.resolve()):
+            why.append("verified promotion was checked against another registry")
+        if not (isinstance(now, (int, float)) and math.isfinite(now)) or not now < verified.expires_at:
+            why.append("promotion request expired before promotion")
+        if why:
+            raise PromotionRefused(why)
         with self._locked():
             if verified.request_digest in self.used_requests():
                 raise PromotionRefused(["this promotion request was already used"])
-            self.reg.get_candidate(verified.candidate_id)  # still complete and intact now
+            ident = self.reg.get_candidate(verified.candidate_id)  # still complete and intact now
+            if ident.digest != verified.candidate_digest:
+                raise PromotionRefused(["the stored candidate is not the approved one (digest differs)"])
             row = verified.record() | {
                 "action": "promote",
                 "previous": self.current(alias),
@@ -305,8 +368,20 @@ class Deployments:
         at a time; after the first one is undone nothing is deployed (``current`` is None), and a
         further rollback raises ``LookupError``.
 
-        Local bookkeeping only: in Noetform, IntelligenceOS owns rollback decisions and their
-        authorisation; this records one it made."""
+        **Not authenticated.** Anyone who can call this can roll back, and ``approver`` is a name
+        the caller gives: the row records ``"authenticated": false``. Automatic or empty names and
+        an empty reason are refused. The candidate it returns to is re-checked against its stored
+        files and logged digest, but not against keys, approvers or policies withdrawn since it was
+        deployed. Local bookkeeping only: in Noetform, IntelligenceOS owns rollback decisions and
+        their authorisation; this records one it made."""
+        from .identity import person
+        from .promotion import automatic
+
+        who = person(approver)
+        if who is None or automatic(who):
+            raise PermissionError(f"rollback needs a named person, not {approver!r}")
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError("rollback needs a reason")
         with self._locked():
             stack = self._stack(alias)
             if not stack:
@@ -325,6 +400,7 @@ class Deployments:
                 "from": undone["candidate"],
                 "previous": stack[-2]["candidate"] if len(stack) > 1 else None,
                 "approver": approver,
+                "authenticated": False,
                 "reason": reason,
                 "at": time.time(),
             }

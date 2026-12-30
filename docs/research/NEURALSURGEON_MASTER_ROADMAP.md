@@ -95,6 +95,12 @@ and Python API ([`docs/STABILITY.md`](../STABILITY.md)). About a fifth goes to
 [Track C](TRACK_C_ADVANCED_RESEARCH.md): five research questions, each with a small first study that needs the
 owner's go-ahead before it is registered. **proposed**; nothing of it has run.
 
+- Run format and Python API: **implemented** (format contract, golden run, API contract).
+- Promotion and rollback review: **done by a separate AI session, not a person**
+  ([PROMOTION_SECURITY_REVIEW.md](PROMOTION_SECURITY_REVIEW.md)). 17 findings, 4 high; the code-level ones are
+  fixed and tested, the rest are known limits in the contract. A human review is still open.
+- Track C: **proposed**.
+
 ### Suggested effort allocation
 
 | Area | Share |

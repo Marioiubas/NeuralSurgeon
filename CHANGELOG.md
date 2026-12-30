@@ -12,6 +12,13 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 ### Security
 - Checkpoints, snapshots and black boxes load with `torch.load(weights_only=True)`. Files that need more raise `UntrustedFileError`; opt in with `trust=True` / `--trust`.
 - The UI server requires a token (printed URL, cookie, `Authorization: Token …` header). `--token`, `$NEURALSURGEON_TOKEN` and `--no-token` control it. See [SECURITY.md](SECURITY.md).
+- Experimental promotion registry (`neuralsurgeon.personalize`), after a review by a separate AI session ([docs/research/PROMOTION_SECURITY_REVIEW.md](docs/research/PROMOTION_SECURITY_REVIEW.md); not a human review):
+  - the decision, request and attestation are read once, and CodeProof checks private copies by absolute path. Before, a producer who could change the files while they were checked could deploy an unapproved candidate, and files named like options could reach CodeProof as options;
+  - deployment log rows are written in ASCII and split only at newlines. Before, one line-separator character in a name or reason made the log unreadable for every alias. A row cut off by a crash no longer blocks the log; a failed write is undone;
+  - candidate names and ids cannot be paths; `promote` requires the stored candidate's digest to be the approved one, and the new `Deployments.deployed(alias)` checks it when loading;
+  - `promote` accepts only the object `verify_promotion` returned (not a copy or an unpickled one), for the same registry, before the request expires (`promote(..., now=)`);
+  - names are compared after normalisation, and names with invisible characters or of known automatic identities cannot approve or roll back; a rollback row records `"authenticated": false`;
+  - malformed input is always `PromotionRefused`; requests must be canonical with a nonce; a time that is not a finite number is refused; CodeProof has 60 seconds per check; the log records what was trusted.
 
 ### Stability
 - `docs/STABILITY.md`: which part of the Python API is stable, what counts as a break, and how something stable goes away. `docs/public_api.json` records names, parameters, defaults, methods, fields and detector names; `tools/api_contract.py` and a test refuse a change that breaks them.

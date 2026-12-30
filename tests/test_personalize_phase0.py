@@ -583,10 +583,10 @@ def _cp_version() -> tuple[int, ...]:
     if not CODEPROOF:
         return (0,)
     out = subprocess.run([CODEPROOF, "--version"], capture_output=True, text=True).stdout.split()
-    try:
-        return tuple(int(x) for x in out[-1].split("."))
-    except (IndexError, ValueError):
-        return (0,)
+    import re
+
+    m = re.match(r"(\d+)\.(\d+)\.(\d+)", out[-1] if out else "")  # "0.34.0", "1.0.0-rc.13"
+    return tuple(int(x) for x in m.groups()) if m else (0,)
 
 
 needs_cp = pytest.mark.skipif(

@@ -41,6 +41,8 @@ Keep run directories on storage only you (or your team) can write to. This is th
 - Prefer an SSH tunnel: `ssh -L 7777:localhost:7777 gpu-node`.
 - If you must expose it, put it behind a TLS reverse proxy.
 
+**The experimental promotion registry (`neuralsurgeon.personalize`) trusts its folder.** Whoever can write the registry folder can change its deployment log. Keep it on storage only you can write (mode 0700). Its checks, and what they do not cover, are in [docs/research/SECURE_PROMOTION_CONTRACT.md](docs/research/SECURE_PROMOTION_CONTRACT.md); the 2026-12-30 review is in [docs/research/PROMOTION_SECURITY_REVIEW.md](docs/research/PROMOTION_SECURITY_REVIEW.md).
+
 ## What NeuralSurgeon does not do
 
 - No network access of its own: no telemetry, no update checks.

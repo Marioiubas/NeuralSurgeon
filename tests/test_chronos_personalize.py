@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 from test_personalize_phase0 import lora_retrieval
 
-from neuralsurgeon.personalize import Deployments, Registry, VerifiedPromotion, promotion
+from neuralsurgeon.personalize import Deployments, Registry, promotion
 
 # ------------------------------------------------------------------ T8
 
@@ -96,7 +96,7 @@ class Alias:
 
     def verified(self, name):
         self.n += 1
-        return VerifiedPromotion(
+        return promotion._issue(
             alias="x",
             candidate_id=self.ids[name],
             candidate_digest=self.cands[name].digest,
@@ -107,7 +107,10 @@ class Alias:
             request_digest=f"sha256:{self.n:064x}",
             evidence_binding_digest=None,
             checks=(),
-            _token=promotion._TOKEN,
+            expires_at=time.time() + 3600,
+            registry=str(self.reg.root.resolve()),
+            checked_at=time.time(),
+            trust={},
         )
 
     def promote(self, name):

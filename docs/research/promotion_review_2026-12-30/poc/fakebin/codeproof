@@ -1,0 +1,29 @@
+#!/usr/local/bin/python
+"""Stand-in for the external `codeproof` tool (NOT the real one). It implements the two commands promotion uses
+and really checks Ed25519 signatures over the bytes it reads. Exit codes as documented in the repository:
+check-decision 0 = intact signed ACCEPT, 1 = intact signed BLOCK, 2 = does not verify. Options are parsed with
+argparse, so `--help` prints help and exits 0, as is usual for command line tools."""
+import argparse, base64, hashlib, json, sys
+from cryptography.hazmat.primitives.serialization import load_pem_public_key
+
+def canon(o): return json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+def good(pub, sig, msg):
+    try: load_pem_public_key(open(pub, "rb").read()).verify(base64.b64decode(sig), msg); return True
+    except Exception: return False
+
+p = argparse.ArgumentParser(prog="codeproof", allow_abbrev=False); s = p.add_subparsers(dest="c", required=True)
+d = s.add_parser("check-decision"); d.add_argument("file"); d.add_argument("--keyring"); d.add_argument("--revoked")
+a = s.add_parser("attest").add_subparsers(dest="v", required=True).add_parser("verify")
+a.add_argument("file"); [a.add_argument(x, required=True) for x in ("--purpose", "--key", "--attestation")]
+n = p.parse_args()
+if n.c == "check-decision":
+    try: doc = json.loads(open(n.file, "rb").read())
+    except Exception: sys.exit(2)
+    body = {k: v for k, v in doc.items() if k not in ("signature", "decision_digest")}
+    if doc.get("decision_digest") != "sha256:" + hashlib.sha256(canon(body)).hexdigest(): sys.exit(2)
+    key = open(n.keyring).read().strip()            # the stand-in keyring holds the path of one decision key
+    if n.revoked and key in open(n.revoked).read().split(): sys.exit(2)
+    if not good(key, (doc.get("signature") or {}).get("sig", ""), canon(body)): sys.exit(2)
+    sys.exit(0 if doc.get("outcome") == "accept" else 1)
+data = open(n.file, "rb").read(); att = json.load(open(n.attestation))
+sys.exit(0 if att.get("purpose") == n.purpose and good(n.key, att.get("sig", ""), n.purpose.encode() + b"\0" + data) else 2)

@@ -23,25 +23,35 @@ everything itself and refuses unless all of the following hold:
    list for that approver. The approver is not the candidate's producer, the request is
    unexpired, and a request is used once.
 
+Every input file is read once, into a private folder; CodeProof checks those copies and
+Python parses the same bytes, so a file changed during verification cannot pass one check
+with one content and the next with another.
+
 Only :func:`verify_promotion` creates a :class:`VerifiedPromotion`, and
-``Deployments.promote`` accepts nothing else. This registry records a local deployment
+``Deployments.promote`` accepts nothing else: not a copy, not an unpickled one, and not one
+whose request has expired since. This registry records a local deployment
 pointer; in Noetform, IntelligenceOS owns the deployment state, authorisation and rollback.
 Nothing here promotes automatically.
 """
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import math
+import os
+import shutil
 import subprocess
-from collections.abc import Callable
+import tempfile
+import weakref
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .identity import DIGEST, CandidateIdentity, EvidenceBinding
+from .identity import DIGEST, CandidateIdentity, EvidenceBinding, person
 from .registry import Registry, canonical, strict_load
 
 REQUEST_SCHEMA = "neuralsurgeon.promotion-request/v1"
@@ -59,7 +69,19 @@ REQUEST_KEYS = {
     "expires_at",
     "nonce",
 }
-AUTOMATIC = {"", "agent", "auto", "automatic", "system", "bot"}
+AUTOMATIC = {"", "agent", "auto", "automatic", "system", "bot", "ci", "assistant", "claude", "llm", "github-actions"}
+#: the most bytes read from one input file
+MAX_INPUT_BYTES = 16 << 20
+#: seconds CodeProof may take for one check before it counts as failed
+TOOL_TIMEOUT_S = 60
+
+
+def automatic(name: str) -> bool:
+    """True for a normalised name (see ``identity.person``) that names a process, not a person.
+
+    A short list and a few patterns: it catches the usual names, not every one. Who counts as
+    a human approver is decided by the trust anchors, which the deployment owner writes."""
+    return name in AUTOMATIC or name.startswith(("agent", "bot-")) or name.endswith(("-bot", "[bot]"))
 
 
 class PromotionRefused(PermissionError):
@@ -93,33 +115,82 @@ class CodeProofVerifier:
 
         self._bin = binary or codeproof.binary()
 
+    def _run(self, args: list[str]) -> int:
+        try:
+            return subprocess.run(args, capture_output=True, text=True, check=False, timeout=TOOL_TIMEOUT_S).returncode
+        except subprocess.TimeoutExpired:
+            return -1
+
     def check_decision(self, decision: Path, keyring: Path, revoked: Path | None) -> int:
-        """0: intact, signed ACCEPT; 1: intact, signed BLOCK; anything else: does not verify."""
-        args = [self._bin, "check-decision", str(decision), "--keyring", str(keyring)]
+        """0: intact, signed ACCEPT; 1: intact, signed BLOCK; anything else (also no answer in
+        ``TOOL_TIMEOUT_S``): does not verify. Paths are passed absolute, so a file name that
+        starts with ``-`` cannot be read as an option."""
+        args = [self._bin, "check-decision", _abs(decision), "--keyring", _abs(keyring)]
         if revoked is not None:
-            args += ["--revoked", str(revoked)]
-        return subprocess.run(args, capture_output=True, text=True, check=False).returncode
+            args += ["--revoked", _abs(revoked)]
+        return self._run(args)
 
     def verify_attestation(self, file: Path, attestation: Path, key: Path, purpose: str) -> bool:
         args = [
             self._bin,
             "attest",
             "verify",
-            str(file),
+            _abs(file),
             "--purpose",
             purpose,
             "--key",
-            str(key),
+            _abs(key),
             "--attestation",
-            str(attestation),
+            _abs(attestation),
         ]
-        return subprocess.run(args, capture_output=True, text=True, check=False).returncode == 0
+        return self._run(args) == 0
+
+    def describe(self) -> str:
+        return f"codeproof at {self._bin}"
+
+
+def _abs(p: Path | str) -> str:
+    return os.path.abspath(os.fspath(p))
+
+
+@contextlib.contextmanager
+def _private_copies(**files: Path) -> Iterator[dict[str, tuple[Path, bytes]]]:
+    """Read each file once and write the bytes to a new folder only this process can read.
+
+    Yields name -> (copy, bytes). Checks run on the copies and parse the same bytes."""
+    d = Path(tempfile.mkdtemp(prefix="ns-promotion-"))
+    try:
+        out = {}
+        for name, src in files.items():
+            with open(src, "rb") as f:
+                data = f.read(MAX_INPUT_BYTES + 1)
+            if len(data) > MAX_INPUT_BYTES:
+                raise ValueError(f"{name} is larger than {MAX_INPUT_BYTES} bytes")
+            copy = d / f"{name}.json"
+            copy.write_bytes(data)
+            out[name] = (copy, data)
+        yield out
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def _digest(path: Path | None) -> str | None:
+    """The digest of a trust file, for the log; None when there is none (a missing keyring
+    already makes CodeProof's check fail)."""
+    if path is None:
+        return None
+    try:
+        with open(path, "rb") as f:
+            return "sha256:" + hashlib.sha256(f.read()).hexdigest()
+    except OSError:
+        return None
 
 
 _TOKEN = object()
+_ISSUED: weakref.WeakSet = weakref.WeakSet()
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)
 class VerifiedPromotion:
     alias: str
     candidate_id: str
@@ -131,11 +202,18 @@ class VerifiedPromotion:
     request_digest: str
     evidence_binding_digest: str | None
     checks: tuple[str, ...]
+    expires_at: float
+    registry: str
+    checked_at: float
+    trust: dict
     _token: Any = field(repr=False, compare=False, default=None)
 
     def __post_init__(self):
         if self._token is not _TOKEN:
             raise TypeError("VerifiedPromotion is created only by verify_promotion()")
+
+    def __reduce__(self):
+        raise TypeError("a VerifiedPromotion cannot be pickled or copied: verify again")
 
     def record(self) -> dict:
         return {
@@ -149,7 +227,21 @@ class VerifiedPromotion:
             "request_digest": self.request_digest,
             "evidence_binding_digest": self.evidence_binding_digest,
             "checks": list(self.checks),
+            "expires_at": self.expires_at,
+            "checked_at": self.checked_at,
+            "trust": dict(self.trust),
         }
+
+
+def _issue(**fields: Any) -> VerifiedPromotion:
+    v = VerifiedPromotion(**fields, _token=_TOKEN)
+    _ISSUED.add(v)
+    return v
+
+
+def issued(v: object) -> bool:
+    """True only for the very object :func:`verify_promotion` returned, in this process."""
+    return isinstance(v, VerifiedPromotion) and v in _ISSUED
 
 
 def _ts(s: Any) -> float | None:
@@ -214,7 +306,14 @@ def verify_decision(
     """Shared by promotion and the planner: (decision, reasons it is unusable, checks passed)."""
     why: list[str] = []
     checks: list[str] = []
-    rc = verifier.check_decision(decision_path, anchors.keyring, anchors.revoked)
+    if not _finite(now):
+        return {}, ["the time given is not a finite number"], checks
+    try:
+        with _private_copies(decision=decision_path) as c:
+            copy, data = c["decision"]
+            rc = verifier.check_decision(copy, anchors.keyring, anchors.revoked)
+    except (OSError, ValueError) as e:
+        return {}, [f"decision unreadable: {e}"], checks
     if rc == 0:
         checks.append("codeproof check-decision --keyring: intact, signed ACCEPT")
     elif rc == 1:
@@ -222,9 +321,12 @@ def verify_decision(
     else:
         why.append(f"decision does not verify against the keyring (check-decision exit {rc})")
     try:
-        decision = strict_load(decision_path.read_text())
-    except (OSError, ValueError) as e:
+        decision = strict_load(data.decode())
+    except (UnicodeDecodeError, ValueError, RecursionError) as e:
         return {}, [*why, f"decision unreadable: {e}"], checks
+    shape = _shape_problems(decision)
+    if shape:
+        return {}, [*why, *shape], checks
     if decision.get("outcome") != "accept":
         why.append(f"decision outcome {decision.get('outcome')!r}, not accept")
     if not decision.get("signature"):
@@ -251,6 +353,28 @@ def verify_decision(
     if not why:
         checks.append("decision names this candidate, an approved policy and signed evidence")
     return decision, why, checks
+
+
+def _finite(x: object) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def _shape_problems(decision: object) -> list[str]:
+    """Why a parsed decision does not have the shape the checks read."""
+    if not isinstance(decision, dict):
+        return ["decision is not a JSON object"]
+    p = []
+    if not isinstance(decision.get("subjects") or [], list) or not all(
+        isinstance(x, dict) for x in decision.get("subjects") or []
+    ):
+        p.append("decision subjects are not a list of objects")
+    if not isinstance(decision.get("policy") or {}, dict):
+        p.append("decision policy is not an object")
+    if not isinstance(decision.get("evidence") or [], list) or not all(
+        isinstance(x, dict) for x in decision.get("evidence") or []
+    ):
+        p.append("decision evidence is not a list of objects")
+    return p
 
 
 def measured_estimate(
@@ -302,30 +426,77 @@ def verify_promotion(
     used_requests: Callable[[], set[str]] | None = None,
     now: float | None = None,
 ) -> VerifiedPromotion:
-    """Check every promotion condition; raise :class:`PromotionRefused` with every failed reason."""
+    """Check every promotion condition; raise :class:`PromotionRefused` with every failed reason.
+
+    Malformed input of any kind is a refusal, never a different error."""
+    try:
+        return _verify_promotion(
+            registry=registry,
+            alias=alias,
+            candidate_id=candidate_id,
+            decision_path=decision_path,
+            request_path=request_path,
+            attestation_path=attestation_path,
+            anchors=anchors,
+            verifier=verifier,
+            evidence=evidence,
+            used_requests=used_requests,
+            now=now,
+        )
+    except PromotionRefused:
+        raise
+    except (TypeError, AttributeError, KeyError, ValueError, RecursionError, OSError) as e:
+        raise PromotionRefused([f"input malformed or unreadable: {type(e).__name__}: {e}"]) from e
+
+
+def _verify_promotion(
+    *,
+    registry: Registry,
+    alias: str,
+    candidate_id: str,
+    decision_path: Path,
+    request_path: Path,
+    attestation_path: Path,
+    anchors: TrustAnchors,
+    verifier: CodeProofVerifier | None,
+    evidence: EvidenceBinding | None,
+    used_requests: Callable[[], set[str]] | None,
+    now: float | None,
+) -> VerifiedPromotion:
     import time
 
     now = time.time() if now is None else now
-    verifier = verifier or CodeProofVerifier()
+    if not _finite(now):
+        raise PromotionRefused(["the time given is not a finite number"])
+    for k in ("max_evidence_age_s", "max_request_lifetime_s"):
+        if not (_finite(getattr(anchors, k)) and getattr(anchors, k) > 0):
+            raise PromotionRefused([f"trust anchors {k} is not a positive finite number"])
+    try:
+        verifier = verifier or CodeProofVerifier()
+    except FileNotFoundError as e:
+        raise PromotionRefused([f"CodeProof not available: {e}"]) from e
     why: list[str] = []
     checks: list[str] = []
 
     # 1. candidate
     try:
         cand = registry.get_candidate(candidate_id)
-        checks.append("candidate identity complete and artifacts verify")
+        checks.append(
+            "candidate identity complete and its stored artifacts verify "
+            "(base weights and tokenizer are pinned by digest, not compared with files)"
+        )
     except FileNotFoundError as e:
         raise PromotionRefused([f"candidate not registered as a v1 identity or artifact missing: {e}"]) from e
     except (ValueError, OSError) as e:
         raise PromotionRefused([f"candidate identity invalid: {e}"]) from e
 
-    # 2-3. decision integrity, signer role and content
+    # 2-3. decision integrity, signer role and content (read once, inside verify_decision)
     decision, dwhy, dchecks = verify_decision(cand, decision_path, anchors, verifier, now)
     why += dwhy
     checks += dchecks
     policy_digest = (decision.get("policy") or {}).get("digest")
 
-    # 4. evidence binding
+    # 4. evidence binding: declared by the caller, not signed
     eb_digest = None
     if evidence is not None:
         p = evidence.problems(cand)
@@ -333,68 +504,89 @@ def verify_promotion(
             p.append("evidence binding names a different policy than the decision")
         why += [f"evidence binding: {x}" for x in p]
         eb_digest = evidence.digest
+        if not p:
+            checks.append("evidence binding (declared by the caller, not signed) is consistent")
 
-    # 5. authenticated approval
-    try:
-        req_bytes = request_path.read_bytes()
-        req = strict_load(req_bytes.decode())
-    except (OSError, ValueError) as e:
-        raise PromotionRefused([*why, f"promotion request unreadable: {e}"]) from e
-    req_digest = "sha256:" + hashlib.sha256(req_bytes).hexdigest()
-    if set(req) != REQUEST_KEYS or req.get("schema") != REQUEST_SCHEMA:
-        why.append("promotion request does not follow neuralsurgeon.promotion-request/v1")
-    expect = {
-        "alias": alias,
-        "candidate_id": candidate_id,
-        "candidate_digest": cand.digest,
-        "decision_digest": decision.get("decision_digest"),
-        "policy_digest": policy_digest,
-    }
-    for k, v in expect.items():
-        if req.get(k) != v:
-            why.append(f"promotion request {k} does not match ({req.get(k)!r})")
-    if not DIGEST.match(str(req.get("decision_digest", ""))):
-        why.append("promotion request decision_digest is not a sha256 digest")
-    approver = req.get("approver")
-    if not isinstance(approver, str) or approver.strip().lower() in AUTOMATIC:
-        why.append("approval cannot be automatic or anonymous")
-        approver = ""
-    elif approver.strip().lower() == cand.producer.strip().lower():
-        why.append("the producer of a candidate cannot approve it")
-    exp, issued = _ts(req.get("expires_at")), _ts(req.get("requested_at"))
-    if exp is None or issued is None:
-        why.append("promotion request has no valid requested_at/expires_at")
-    else:
-        if exp < now:
-            why.append("promotion request expired")
-        if exp - issued > anchors.max_request_lifetime_s:
-            why.append("promotion request lifetime exceeds the allowed maximum")
-        if issued > now + 300:
-            why.append("promotion request is dated in the future")
-    if not req.get("reason"):
-        why.append("promotion request gives no reason")
-    if used_requests is not None and req_digest in used_requests():
-        why.append("this promotion request was already used")
-    key = anchors.approvers.get(approver) if approver else None
-    if key is None:
-        why.append(f"approver {approver!r} is not a trusted approver")
-    elif not verifier.verify_attestation(request_path, attestation_path, key, PURPOSE):
-        why.append(f"approval signature does not verify for {approver!r} (purpose {PURPOSE})")
-    else:
-        checks.append(f"approval signed by {approver}")
+    # 5. authenticated approval: request and attestation read once; CodeProof checks the copies
+    with _private_copies(request=request_path, attestation=attestation_path) as c:
+        req_copy, req_bytes = c["request"]
+        att_copy, _ = c["attestation"]
+        try:
+            req = strict_load(req_bytes.decode())
+        except (UnicodeDecodeError, ValueError, RecursionError) as e:
+            raise PromotionRefused([*why, f"promotion request unreadable: {e}"]) from e
+        if not isinstance(req, dict):
+            raise PromotionRefused([*why, "promotion request is not a JSON object"])
+        req_digest = "sha256:" + hashlib.sha256(req_bytes).hexdigest()
+        if set(req) != REQUEST_KEYS or req.get("schema") != REQUEST_SCHEMA:
+            why.append("promotion request does not follow neuralsurgeon.promotion-request/v1")
+        elif canonical(req) != req_bytes:
+            why.append("promotion request is not in canonical form")
+        expect = {
+            "alias": alias,
+            "candidate_id": candidate_id,
+            "candidate_digest": cand.digest,
+            "decision_digest": decision.get("decision_digest"),
+            "policy_digest": policy_digest,
+        }
+        for k, v in expect.items():
+            if req.get(k) != v:
+                why.append(f"promotion request {k} does not match ({req.get(k)!r})")
+        if not DIGEST.match(str(req.get("decision_digest", ""))):
+            why.append("promotion request decision_digest is not a sha256 digest")
+        raw = req.get("approver")
+        approver = person(raw)
+        if approver is None or automatic(approver):
+            why.append("approval cannot be automatic or anonymous, or hold invisible or control characters")
+            raw = ""
+        elif approver == person(cand.producer):
+            why.append("the producer of a candidate cannot approve it")
+        exp, issued_at = _ts(req.get("expires_at")), _ts(req.get("requested_at"))
+        if exp is None or issued_at is None:
+            why.append("promotion request has no valid requested_at/expires_at")
+        else:
+            if exp <= now:
+                why.append("promotion request expired")
+            if exp - issued_at > anchors.max_request_lifetime_s:
+                why.append("promotion request lifetime exceeds the allowed maximum")
+            if issued_at > now + 300:
+                why.append("promotion request is dated in the future")
+        if not isinstance(req.get("reason"), str) or not req["reason"].strip():
+            why.append("promotion request gives no reason")
+        if not isinstance(req.get("nonce"), str) or not req["nonce"].strip():
+            why.append("promotion request has no nonce")
+        if used_requests is not None and req_digest in used_requests():
+            why.append("this promotion request was already used")
+        key = anchors.approvers.get(raw) if raw else None
+        if key is None:
+            why.append(f"approver {raw!r} is not a trusted approver")
+        elif not verifier.verify_attestation(req_copy, att_copy, key, PURPOSE):
+            why.append(f"approval signature does not verify for {raw!r} (purpose {PURPOSE})")
+        else:
+            checks.append(f"approval signed by {raw}")
 
     if why:
         raise PromotionRefused(why)
-    return VerifiedPromotion(
+    describe = getattr(verifier, "describe", None)
+    return _issue(
         alias=alias,
         candidate_id=candidate_id,
         candidate_digest=cand.digest,
         decision_digest=str(decision.get("decision_digest")),
         policy_digest=str(policy_digest),
-        approver=approver,
+        approver=str(raw),
         reason=str(req.get("reason")),
         request_digest=req_digest,
         evidence_binding_digest=eb_digest,
         checks=tuple(checks),
-        _token=_TOKEN,
+        expires_at=float(exp),  # type: ignore[arg-type]
+        registry=str(registry.root.resolve()),
+        checked_at=float(now),
+        trust={
+            "keyring_digest": _digest(anchors.keyring),
+            "approver_key_digest": _digest(key),
+            "revoked_digest": _digest(anchors.revoked),
+            "approved_policies": sorted(anchors.approved_policies),
+            "verifier": describe() if callable(describe) else type(verifier).__name__,
+        },
     )

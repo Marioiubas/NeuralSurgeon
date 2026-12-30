@@ -18,7 +18,11 @@ Common rules:
 ## 1. `neuralsurgeon.intervention/v1` — candidate identity
 
 Source: `neuralsurgeon/personalize/identity.py`. The digest of the canonical manifest bytes
-is the candidate's identity. The id is `name@<first 12 hex characters>`.
+is the candidate's identity. The id is `name@<first 12 hex characters>`: a short label of
+48 bits, which two candidates can be made to share, so every check compares the full digest.
+The name may hold only letters, digits and `._+-` (at most 100 characters, starting with a
+letter or digit), because it is part of a file name. The producer name may not hold
+invisible, control or line-separating characters.
 
 ```json
 {
@@ -65,7 +69,8 @@ is the candidate's identity. The id is `name@<first 12 hex characters>`.
   operation's kind with one, `hybrid` with more than one. Policy is applied to **each**
   operation of a hybrid.
 - **Runtime.** It must name the `torch` and `transformers` versions. `generation` needs a
-  positive `max_new_tokens` and a `do_sample` value; sampling also needs an integer `seed`.
+  positive integer `max_new_tokens` and a `do_sample` that is `true` or `false`; sampling also
+  needs an integer `seed`. Booleans do not count as integers.
 - **Producer.** It cannot be empty or `unknown`.
 - **Reversibility.** A `weight_delta` cannot claim `reversible: "detach"`.
 - **Registry.** It refuses an identity unless every artifact has been stored and its
