@@ -1,6 +1,9 @@
 # Track C: advanced research (plan)
 
-Date: 2026-12-30. Status: **proposed.** Nothing here has run. It takes about a fifth of the effort; the
+Date: 2026-12-30. Status: **proposed; two first studies registered, none run.** C2's structural part
+([C2S_REGISTRATION.md](../../experiments/track_c/C2S_REGISTRATION.md)) and C1
+([C1_REGISTRATION.md](../../experiments/track_c/C1_REGISTRATION.md)) are registered; building and running them wait
+for the owner. Nothing here has run except C1's timed step (model loading and pass times, no task). It takes about a fifth of the effort; the
 rest goes to the product (security review of promotion and rollback, a stable run format and Python API).
 
 Each question below has a first study that is small, can fail clearly, and is registered before it runs,
@@ -30,13 +33,16 @@ training a baseline, or lifting the hold on fine-tuning.
 
 ### C1. Does cheap localization agree with exact localization as models grow?
 
-Exact patching took 5 hours for 0.5B on this computer. At 1.5B and 4B it will take longer (not measured), so any
+Exact patching took 5 hours for 0.5B on this computer. At 1.5B and 4B it takes longer (timed step: about 18 and 30
+minutes per fact, against 5 at 0.5B), so any
 interpretability at a realistic scale here needs a cheaper method. The question that decides whether that is possible:
 
 - **Question:** on the WS2 tasks (planted edit, in-context fact), does attribution patching pick the same sites as exact
   patching, at 0.5B, 1.5B and Qwen3.5-4B (all already downloaded)?
 - **Measure:** overlap of the 10 best sites, and rank correlation over all sites; exact patching on a fixed sample of
   sites where the full sweep does not fit. The planted edit must be found by both, or the comparison is void.
+  The registration narrows the main overlap to attention and MLP sites, because residual-stream sites are
+  near-ties, and gives the reason.
 - **Pass:** overlap at least 7 of 10 at every size. **Stop:** below 5 of 10 at 1.5B: then cheap localization is not
   trustworthy here, and C1 ends.
 - **It would not show** that a site *explains* a behaviour, or that knowing it helps anything. That would be a
@@ -111,8 +117,8 @@ to NeuralSurgeon.
 
 | Order | Study | Needs approval for | Tokens |
 |---|---|---|---|
-| 1 | C2, structural part | nothing beyond this plan | none |
-| 2 | C1 | registration | none |
+| 1 | C2, structural part: **registered** | building and running | none |
+| 2 | C1: **registered** | building and running | none |
 | 3 | C2, behavioural part | registration; a new dependency | none |
 | 4 | C5 | a decision in Talos | none |
 | 5 | C4 | training a baseline; later paid computing | none |

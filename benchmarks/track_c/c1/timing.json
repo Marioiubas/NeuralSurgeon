@@ -1,0 +1,55 @@
+[
+ {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "dtype": "torch.float32",
+  "layers": 24,
+  "mixer_kinds": [
+   "Qwen2Attention"
+  ],
+  "mixer_modules": [
+   "self_attn.o_proj"
+  ],
+  "hidden": 896,
+  "vocab": 151936,
+  "load_s": 22.9,
+  "forward_30x30_s": 4.3,
+  "forward_backward_1x30_s": 0.66
+ },
+ {
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "dtype": "torch.float32",
+  "layers": 28,
+  "mixer_kinds": [
+   "Qwen2Attention"
+  ],
+  "mixer_modules": [
+   "self_attn.o_proj"
+  ],
+  "hidden": 1536,
+  "vocab": 151936,
+  "load_s": 29.9,
+  "forward_30x30_s": 13.05,
+  "forward_backward_1x30_s": 2.42
+ },
+ {
+  "model": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "dtype": "torch.bfloat16",
+  "layers": 32,
+  "mixer_kinds": [
+   "Qwen3_5Attention",
+   "Qwen3_5GatedDeltaNet"
+  ],
+  "mixer_modules": [
+   "linear_attn.out_proj",
+   "self_attn.o_proj"
+  ],
+  "hidden": 2560,
+  "vocab": 248320,
+  "load_s": 44.2,
+  "forward_30x30_s": 18.49,
+  "forward_backward_1x30_s": 2.3
+ }
+]
