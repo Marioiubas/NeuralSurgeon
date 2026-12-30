@@ -88,6 +88,13 @@ Hard rules for every subsystem:
 1. WSP closed. 2. Chronos repairs, merged. 3. B6c, done ([results](business_lab/B6C_RESULTS.md)). 4. NCC, closed: its compiler failed in one piece ([results](../../experiments/capability_compilation/PILOT_RESULTS.md)) and in small steps ([results](../../experiments/capability_compilation/STEPS_RESULTS.md)), no answer. 5. ANR-1, done ([results](../../experiments/neural_recovery/ANR1_RESULTS.md)); ANR-2, done, bar not reached ([results](../../experiments/neural_recovery/ANR2_RESULTS.md)); from it, as a separate question, CKP-1: which checkpoint is still clean? done, all three rules hold in a small invented world ([results](../../experiments/checkpoint_check/CKP1_RESULTS.md)); CKP-2, an experimental function with its own test, done: no better than going back to the snapshot with the lowest held-out loss, so no function ([results](../../experiments/checkpoint_check/CKP2_RESULTS.md)). 6. Connection to IntelligenceOS, once there is something worth connecting;
 until then the interfaces in [`NOETFORM_INTERFACE_NOTES.md`](NOETFORM_INTERFACE_NOTES.md) are enough. The shares below are older than this order.
 
+### Order from 2026-12-30
+
+Most effort goes to the product: an independent security review of promotion and rollback, and a stable run format
+and Python API ([`docs/STABILITY.md`](../STABILITY.md)). About a fifth goes to
+[Track C](TRACK_C_ADVANCED_RESEARCH.md): five research questions, each with a small first study that needs the
+owner's go-ahead before it is registered. **proposed**; nothing of it has run.
+
 ### Suggested effort allocation
 
 | Area | Share |

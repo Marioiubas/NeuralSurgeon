@@ -23,7 +23,8 @@ with inspect(model, optimizer=opt):
 **Status: pre-release.** Licensed under [Apache-2.0](https://github.com/Marioiubas/NeuralSurgeon/blob/main/LICENSE). No version is on PyPI yet; release candidates go to TestPyPI first. Until 0.1.0 is out, install from a clone.
 
 - **Core:** recording, 26 detectors, the CLI and `check`, the local UI, the black box, snapshots, time travel (exact replay, bisect to the first bad step), checkpoint diff, and Lightning / Hugging Face integrations.
-- **Experimental, with no stability promise yet:** live surgery, `experiment()`, DDP recording, the memory forecast, and surgery through MCP.
+- **Experimental, with no stability promise yet:** live surgery, `experiment()`, DDP recording, the memory forecast, fine-tuning (`ns.tune`), and surgery through MCP.
+- **What stays the same:** the core Python API and the run format, as [docs/STABILITY.md](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/STABILITY.md) says.
 
 See [docs/ROADMAP.md](https://github.com/Marioiubas/NeuralSurgeon/blob/main/docs/ROADMAP.md) for what comes next.
 

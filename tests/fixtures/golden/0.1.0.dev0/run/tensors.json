@@ -1,0 +1,269 @@
+[
+ {
+  "id": 0,
+  "name": "<input>",
+  "kind": "act",
+  "module": "<input>",
+  "module_type": "input",
+  "order": -1,
+  "shape": [
+   6,
+   4
+  ],
+  "dtype": "float32"
+ },
+ {
+  "id": 1,
+  "name": "0",
+  "kind": "act",
+  "module": "0",
+  "module_type": "Linear",
+  "order": 1,
+  "shape": [
+   6,
+   8
+  ],
+  "dtype": "float32"
+ },
+ {
+  "id": 2,
+  "name": "0",
+  "kind": "act_grad",
+  "module": "0",
+  "module_type": "Linear",
+  "order": 1,
+  "shape": [
+   6,
+   8
+  ],
+  "dtype": "float32"
+ },
+ {
+  "id": 3,
+  "name": "1",
+  "kind": "act",
+  "module": "1",
+  "module_type": "ReLU",
+  "order": 2,
+  "shape": [
+   6,
+   8
+  ],
+  "dtype": "float32"
+ },
+ {
+  "id": 4,
+  "name": "1",
+  "kind": "act_grad",
+  "module": "1",
+  "module_type": "ReLU",
+  "order": 2,
+  "shape": [
+   6,
+   8
+  ],
+  "dtype": "float32"
+ },
+ {
+  "id": 5,
+  "name": "2",
+  "kind": "act",
+  "module": "2",
+  "module_type": "Linear",
+  "order": 3,
+  "shape": [
+   6,
+   2
+  ],
+  "dtype": "float32"
+ },
+ {
+  "id": 6,
+  "name": "2",
+  "kind": "act_grad",
+  "module": "2",
+  "module_type": "Linear",
+  "order": 3,
+  "shape": [
+   6,
+   2
+  ],
+  "dtype": "float32"
+ },
+ {
+  "id": 7,
+  "name": "<output>",
+  "kind": "act",
+  "module": "<output>",
+  "module_type": "Sequential",
+  "order": 4,
+  "shape": [
+   6,
+   2
+  ],
+  "dtype": "float32"
+ },
+ {
+  "id": 8,
+  "name": "<output>",
+  "kind": "act_grad",
+  "module": "<output>",
+  "module_type": "Sequential",
+  "order": 4,
+  "shape": [
+   6,
+   2
+  ],
+  "dtype": "float32"
+ },
+ {
+  "id": 9,
+  "name": "0.weight",
+  "kind": "grad",
+  "module": "0",
+  "module_type": "param",
+  "order": 1,
+  "shape": [
+   8,
+   4
+  ],
+  "dtype": "float32"
+ },
+ {
+  "id": 10,
+  "name": "0.bias",
+  "kind": "grad",
+  "module": "0",
+  "module_type": "param",
+  "order": 1,
+  "shape": [
+   8
+  ],
+  "dtype": "float32"
+ },
+ {
+  "id": 11,
+  "name": "2.weight",
+  "kind": "grad",
+  "module": "2",
+  "module_type": "param",
+  "order": 3,
+  "shape": [
+   2,
+   8
+  ],
+  "dtype": "float32"
+ },
+ {
+  "id": 12,
+  "name": "2.bias",
+  "kind": "grad",
+  "module": "2",
+  "module_type": "param",
+  "order": 3,
+  "shape": [
+   2
+  ],
+  "dtype": "float32"
+ },
+ {
+  "id": 13,
+  "name": "0.weight",
+  "kind": "update",
+  "module": "0",
+  "module_type": "param",
+  "order": 1,
+  "shape": [
+   8,
+   4
+  ],
+  "dtype": null
+ },
+ {
+  "id": 14,
+  "name": "0.weight",
+  "kind": "weight",
+  "module": "0",
+  "module_type": "param",
+  "order": 1,
+  "shape": [
+   8,
+   4
+  ],
+  "dtype": "float32"
+ },
+ {
+  "id": 15,
+  "name": "0.bias",
+  "kind": "update",
+  "module": "0",
+  "module_type": "param",
+  "order": 1,
+  "shape": [
+   8
+  ],
+  "dtype": null
+ },
+ {
+  "id": 16,
+  "name": "0.bias",
+  "kind": "weight",
+  "module": "0",
+  "module_type": "param",
+  "order": 1,
+  "shape": [
+   8
+  ],
+  "dtype": "float32"
+ },
+ {
+  "id": 17,
+  "name": "2.weight",
+  "kind": "update",
+  "module": "2",
+  "module_type": "param",
+  "order": 3,
+  "shape": [
+   2,
+   8
+  ],
+  "dtype": null
+ },
+ {
+  "id": 18,
+  "name": "2.weight",
+  "kind": "weight",
+  "module": "2",
+  "module_type": "param",
+  "order": 3,
+  "shape": [
+   2,
+   8
+  ],
+  "dtype": "float32"
+ },
+ {
+  "id": 19,
+  "name": "2.bias",
+  "kind": "update",
+  "module": "2",
+  "module_type": "param",
+  "order": 3,
+  "shape": [
+   2
+  ],
+  "dtype": null
+ },
+ {
+  "id": 20,
+  "name": "2.bias",
+  "kind": "weight",
+  "module": "2",
+  "module_type": "param",
+  "order": 3,
+  "shape": [
+   2
+  ],
+  "dtype": "float32"
+ }
+]

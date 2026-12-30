@@ -47,7 +47,8 @@ final release waits for your click before it uploads.
 6. SECURITY.md lists the supported versions (latest 0.x only).
 7. README links are absolute URLs (the README is the PyPI page; `tests/test_readme.py` checks it).
 8. For a final release: the README install instructions say `pip install neuralsurgeon`.
-9. The golden-run fixture (a small recorded run under tests/fixtures/, which every later version must open and analyze) is added in the first release commit.
+9. `python tools/api_contract.py --check` passes, and every deprecation and removal follows docs/STABILITY.md.
+10. If this version writes runs differently from the last golden run (and for 0.1.0 in any case): set the version, then `python tools/golden_run.py <version>` adds one under tests/fixtures/golden/, in the release commit. Earlier ones stay as they are.
 
 `tools/release_check.py` enforces the tag, version, dated CHANGELOG section and LICENSE.
 

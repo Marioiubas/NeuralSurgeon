@@ -1,0 +1,42 @@
+[
+ {
+  "detector": "nonfinite",
+  "severity": "error",
+  "title": "NaN/Inf first appears in act of '<input> (input)'",
+  "summary": "At step 20, the earliest non-finite value in execution order is in the act of '<input> (input)'. 22 tensors were non-finite at that step.",
+  "step": 20,
+  "location": "<input>",
+  "layers": [
+   "0",
+   "1",
+   "2",
+   "<output>",
+   "<output>",
+   "2",
+   "1",
+   "0",
+   "2.weight",
+   "2.bias"
+  ],
+  "evidence": {
+   "nonfinite_fraction": 1.0,
+   "tensors_affected": 22,
+   "absmax_growth_before": 0.7640106678009033
+  },
+  "causes": [
+   "An operation inside this module overflowed (exp, pow, division, large matmul)",
+   "The module's input was already huge: activations grew over previous steps",
+   "Weights became non-finite after an optimizer update (check the update kind)"
+  ],
+  "fixes": [
+   "Look at this module's activation absmax in the steps before",
+   "Lower the learning rate or clip gradients",
+   "Normalize inputs / add LayerNorm"
+  ],
+  "confidence": "high",
+  "kind": "act",
+  "stat": "frac_nonfinite",
+  "actions": [],
+  "id": "nonfinite:<input>:20"
+ }
+]

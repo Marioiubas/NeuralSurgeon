@@ -1,0 +1,86 @@
+{
+  "format_version": 1,
+  "note": "What every run of format 1 holds. Names and types listed here are never removed or changed without raising format_version; a later 0.x release may add more, and readers ignore what they do not know.",
+  "meta.json": {
+    "required": {
+      "format_version": "int",
+      "name": "str",
+      "created": "str",
+      "duration_s": "float",
+      "steps": "int",
+      "start_step": "int",
+      "model": "str",
+      "num_params": "int",
+      "optimizer": "str|null",
+      "torch": "str",
+      "python": "str",
+      "config": "object|null",
+      "status": "str",
+      "error": "str|null",
+      "hist_every": "int",
+      "profile": "str",
+      "loss_kind": "str|null",
+      "exact_nonfinite": "bool",
+      "grad_scaler": "bool",
+      "dropped_records": "object|null"
+    },
+    "optional": {"rank": "int", "world_size": "int"},
+    "status": ["running", "ok", "error"]
+  },
+  "tensors.json": {
+    "required": {
+      "id": "int",
+      "name": "str",
+      "kind": "str",
+      "module": "str",
+      "module_type": "str",
+      "order": "int",
+      "shape": "array",
+      "dtype": "str|null"
+    },
+    "kind": ["act", "act_grad", "grad", "weight", "update", "opt"]
+  },
+  "stats": {
+    "step": "int32",
+    "tensor": "int32",
+    "mean": "float",
+    "std": "float",
+    "rms": "float",
+    "absmax": "float",
+    "frac_zero": "float",
+    "frac_nonfinite": "float",
+    "dead_frac": "float",
+    "sat_frac": "float",
+    "update_ratio": "float",
+    "eps_frac": "float"
+  },
+  "hist": {
+    "step": "int32",
+    "tensor": "int32",
+    "counts": "fixed_size_list<element: float>[32]",
+    "bins": 32,
+    "log10_abs_range": [-12.0, 4.0]
+  },
+  "scalars": {"step": "int32", "key": "string", "value": "double"},
+  "events.jsonl": {"required": {"step": "int", "type": "str", "time": "float"}},
+  "findings.json": {
+    "required": {
+      "id": "str",
+      "detector": "str",
+      "severity": "str",
+      "title": "str",
+      "summary": "str",
+      "step": "int|null",
+      "location": "str|null",
+      "layers": "array",
+      "evidence": "object",
+      "causes": "array",
+      "fixes": "array",
+      "confidence": "str",
+      "kind": "str|null",
+      "stat": "str|null",
+      "actions": "array"
+    },
+    "severity": ["info", "warning", "error"]
+  }
+}

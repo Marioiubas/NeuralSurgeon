@@ -13,7 +13,15 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 - Checkpoints, snapshots and black boxes load with `torch.load(weights_only=True)`. Files that need more raise `UntrustedFileError`; opt in with `trust=True` / `--trust`.
 - The UI server requires a token (printed URL, cookie, `Authorization: Token …` header). `--token`, `$NEURALSURGEON_TOKEN` and `--no-token` control it. See [SECURITY.md](SECURITY.md).
 
+### Stability
+- `docs/STABILITY.md`: which part of the Python API is stable, what counts as a break, and how something stable goes away. `docs/public_api.json` records names, parameters, defaults, methods, fields and detector names; `tools/api_contract.py` and a test refuse a change that breaks them.
+- `docs/run_format_v1.json`: the run format as data, for programs that read runs without this package. A golden run (`tests/fixtures/golden/`) must open, analyze, resume and read the same in every later version; `tools/golden_run.py` records one per release and never replaces one.
+- Fine-tuning (`ns.tune`) is marked experimental in the README and `docs/API.md`; it was called a preview here.
+
 ### Fixed
+- A key that a later version adds to `tensors.json` no longer stops an older one from opening the run. `docs/FORMAT.md` promised that additions are ignored; there it was a `TypeError`.
+- `meta.json`, `tensors.json` and `events.jsonl` are strict JSON. A NaN or infinite number in `config=`, `meta=` or an event was written as `NaN` or `Infinity`, which other languages' parsers refuse; now it is `null`.
+- `log` says in its documentation that `optimizer.step()` ends the step: what is logged after it is recorded for the next one.
 - `ns.tune.memcheck`: the pre-load memory check now reads parameter counts from the local Hugging Face cache when the Hub is unreachable (offline runs previously skipped the check and recorded `checked: false`).
 - `personalize.codeproof.check_decision`: an intact BLOCK decision record (CodeProof exit code 1) now verifies; only exit code 2 means the record does not verify.
 - `personalize.Registry.add_artifact`: a copy gets its final name only when it is complete, so a process killed while copying no longer makes the same file impossible to add; a stored copy that does not match its digest is replaced.

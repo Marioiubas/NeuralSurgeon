@@ -1,12 +1,13 @@
 # Run directory format
 
 A run is a directory of Parquet and JSON files. Other tools can read it directly; `neuralsurgeon.Run` is the reference reader.
+[run_format_v1.json](run_format_v1.json) lists the keys, columns and types that every run of format 1 has, and [STABILITY.md](STABILITY.md) says what is promised about them.
 
 ```
 meta.json            run name, creation time, config, model summary, format_version, loss_kind
-tensors.json         [{id, name, kind, module, module_type, order, shape}]
+tensors.json         [{id, name, kind, module, module_type, order, shape, dtype}]; id is the place in the list
 stats/*.parquet      long format: step, tensor, one column per statistic
-hist/*.parquet       step, tensor, counts (list<float32>); sampled steps only
+hist/*.parquet       step, tensor, counts (32 float32); sampled steps only
 scalars/*.parquet    step, key, value (loss, lr, user-logged values)
 events.jsonl         one JSON object per line (mode problems, uncleared grads, interventions, ...)
 findings.json        output of the diagnosis engine; missing if the whole run was not analyzed (see below)
@@ -16,6 +17,17 @@ snapshots/state-N.pt scheduler/scaler state (`state=`) for snapshot N, and the o
                      and has `iteration` and `grads` (see below)
 blackbox/*.pt        the inputs of the step that first went non-finite
 ```
+
+## Steps and statistics
+
+- `step` counts the steps of the optimizer from 0 (or from `start_step`). `optimizer.step()` ends a step, so a value logged after it carries the number of the next step.
+- `stats` has a row per tensor and recorded step, over all micro-batches of the step; not every kind is recorded at every step. Kinds: `act` a module's output, `act_grad` the gradient of it, `grad` a parameter's gradient, `weight` the parameter, `update` its change in this step, `opt` the denominator that an Adam-like optimizer divides its step by.
+- `mean`, `std` (not Bessel-corrected), `rms`, `absmax` (largest magnitude), `frac_zero` are over all elements. The first four are NaN when the tensor holds a NaN or an infinity.
+- `frac_nonfinite` is the share of elements that are NaN or infinite if `exact_nonfinite` in `meta.json` is true, and otherwise 1 or 0: whether there is any.
+- `dead_frac` is the share of units that were never above 0 in the batch (ReLU-like modules), `sat_frac` the share of outputs within 0.01 of a limit (sigmoid, tanh), `update_ratio` the norm of the update over that of the parameter, and `eps_frac` the share of the elements with a gradient so far whose Adam denominator is below 10 times `eps`.
+- A statistic that does not apply to a tensor, or was not measured, is NaN.
+- `counts` in `hist`: elements by log10 of their magnitude, in 32 equal bins from -12 to 4. The first bin also has the zeros and what is smaller, the last what is larger; NaN and infinities are left out.
+- The JSON files are strict JSON: a NaN or infinite number is `null` in them.
 
 ## Snapshots with several optimizers
 
@@ -30,8 +42,8 @@ blackbox/*.pt        the inputs of the step that first went non-finite
 `meta.json` carries `format_version` (an integer; runs written before the field existed are version 1). The current version is 1.
 
 - A reader opens every version from 1 up to its own and refuses a newer one with `UnsupportedFormatError`, which says to upgrade.
-- Adding a statistic, scalar, event kind or meta key does not change the version. Readers fill a statistic column missing from an older run with NaN, and ignore keys and event kinds they do not know.
-- Removing or renaming a column, or changing a column's meaning or units, increases the version.
+- Adding a file, statistic, column, scalar, event kind or key does not change the version. Readers fill a statistic column missing from an older run with NaN, and ignore files, columns, keys and event kinds they do not know.
+- Removing or renaming a column or key, or changing its type, meaning or units, increases the version.
 
 ## Crash safety
 

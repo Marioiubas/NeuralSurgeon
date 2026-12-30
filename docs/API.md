@@ -3,7 +3,8 @@
 Generated from the code by `tools/gen_api.py`; edit the docstrings, not this file.
 A test fails when this file is out of date.
 
-Sections marked *experimental* work and are tested, but their interface may change before 1.0.
+[STABILITY.md](STABILITY.md) says what is stable and how something stable may go away.
+Sections marked *experimental* work and are tested, but may change in any release.
 Live surgery (`neuralsurgeon.surgery`) and DDP recording (`neuralsurgeon.distributed`) are experimental too.
 
 ## Recording
@@ -58,6 +59,9 @@ created after the session started.
 
 Log scalar values (loss, accuracy, ...) for the current step.
 
+``optimizer.step()`` ends a step: what is logged after it belongs to the next one,
+so log before it. A key logged twice in a step keeps the last value.
+
 #### `.step() -> 'None'`
 
 End a step manually (inference, or loops without an optimizer).
@@ -105,6 +109,8 @@ ns.log(**values: 'float | torch.Tensor') -> 'None'
 ```
 
 Log scalars into the active session (no-op when none is active).
+
+Call it before ``optimizer.step()``, which ends the step: see `Session.log`.
 
 ### `ns.step`
 
@@ -279,6 +285,10 @@ Run directories under `root` (or `root` itself if it is a run), newest first.
 
 Includes ranks of distributed runs and replays.
 
+### `class ns.UnsupportedFormatError`
+
+The run was written in an on-disk format this version can't read.
+
 ## Diagnosis
 
 ### `ns.analyze`
@@ -398,6 +408,11 @@ Fields: `step, last_good_snapshot, snapshots_checked, steps_replayed, first_bad_
 
 BisectResult(step: 'int | None', last_good_snapshot: 'int | None', snapshots_checked: 'int', steps_replayed: 'int', first_bad_snapshot: 'int | None' = None, interval: 'tuple[int, int] | None' = None, reproduced: 'bool' = False, monotone: 'bool | None' = None, notes: 'list[str]' = <factory>)
 
+### `class ns.ReplayMismatchError`
+
+Replaying a recorded step gave a different loss than the recording:
+``batch_at`` or ``train_step`` does not reproduce the original run.
+
 ## Experiments (experimental)
 
 ### `ns.experiment`
@@ -502,7 +517,7 @@ ns.memory.format_report(rep: 'dict') -> 'str'
 ns.memory.parse_bytes(s: 'str | int | float') -> 'int'
 ```
 
-## Fine-tuning: base models, datasets, LoRA
+## Fine-tuning: base models and datasets (experimental)
 
 ### `ns.tune.load_base`
 
@@ -640,7 +655,7 @@ Model weights can be gigabytes; the cache makes re-loading the same
 local model cheap. A changed file has a new size or mtime and is
 hashed again.
 
-## Fine-tuning: LoRA, adapters and lineage
+## Fine-tuning: LoRA, adapters and lineage (experimental)
 
 ### `ns.tune.lora`
 
@@ -796,7 +811,7 @@ ns.tune.format_lineage(lin: 'dict') -> 'str'
 
 The lineage as an indented tree, for the terminal.
 
-## Fine-tuning: memory check
+## Fine-tuning: memory check (experimental)
 
 ### `ns.tune.estimate_training`
 

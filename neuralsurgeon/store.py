@@ -86,7 +86,7 @@ class RunWriter:
 
     # -- writing -----------------------------------------------------------
     def write_json(self, name: str, obj: Any) -> None:
-        text = json.dumps(obj, indent=1, default=_json_default)
+        text = strict_json(obj, indent=1)
         atomic_write(self.path / name, lambda tmp: tmp.write_text(text))
 
     def add_stats(self, step: int, tensor_ids: np.ndarray, values: np.ndarray) -> None:
@@ -108,7 +108,7 @@ class RunWriter:
         is counted as dropped if it still can't be written when the run closes."""
         rec = {"step": step, "type": type_, "time": time.time(), **data}
         with self._events_lock:
-            self._events_waiting.append((json.dumps(rec, default=_json_default) + "\n").encode())
+            self._events_waiting.append((strict_json(rec) + "\n").encode())
             if len(self._events_waiting) > MAX_WAITING_EVENTS:
                 self._events_waiting.popleft()
                 self.dropped["events"] += 1
@@ -364,6 +364,15 @@ def json_safe(obj: Any) -> Any:
     return obj
 
 
+def strict_json(obj: Any, indent: int | None = None) -> str:
+    """`obj` as JSON that any parser reads: NaN and ±inf, which JSON does not have, become null."""
+    try:
+        return json.dumps(obj, indent=indent, default=_json_default, allow_nan=False)
+    except ValueError:
+        plain = json.loads(json.dumps(obj, default=_json_default))
+        return json.dumps(json_safe(plain), indent=indent, allow_nan=False)
+
+
 FROZEN_BASE = "frozen-base.pt"
 
 
@@ -444,6 +453,11 @@ class TensorInfo:
     order: int
     shape: list[int] = field(default_factory=list)
     dtype: str | None = None
+
+    @classmethod
+    def read(cls, entry: dict) -> TensorInfo:
+        """From an entry of tensors.json. A key that a later version added is ignored."""
+        return cls(**{k: v for k, v in entry.items() if k in cls.__dataclass_fields__})
 
 
 def _read_parts(folder: Path) -> pa.Table | None:
@@ -552,7 +566,7 @@ class Run:
                 f"{FORMAT_VERSION}. Upgrade NeuralSurgeon to open it."
             )
         tinfo = json.loads((self.path / "tensors.json").read_text()) if (self.path / "tensors.json").exists() else []
-        self.tensors: list[TensorInfo] = [TensorInfo(**t) for t in tinfo]
+        self.tensors: list[TensorInfo] = [TensorInfo.read(t) for t in tinfo]
         self._by_key = {(t.name, t.kind): t for t in self.tensors}
 
         st = _read_parts(self.path / "stats")

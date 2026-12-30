@@ -22,14 +22,14 @@ OUT = ROOT / "docs" / "API.md"
 # (heading, objects); classes list the public methods given
 SECTIONS = [
     ("Recording", ["inspect", "Session", "log", "step", "current", "NonFiniteError", "StopTraining"]),
-    ("Reading runs", ["open", "Run", "list_runs"]),
+    ("Reading runs", ["open", "Run", "list_runs", "UnsupportedFormatError"]),
     ("Diagnosis", ["analyze", "detector", "Finding"]),
-    ("Time travel", ["Replay", "VerifyResult", "BisectResult"]),
+    ("Time travel", ["Replay", "VerifyResult", "BisectResult", "ReplayMismatchError"]),
     ("Experiments (experimental)", ["experiment", "ExperimentResult"]),
     ("Checkpoint diff", ["diff", "DiffReport"]),
     ("Memory (experimental)", ["memory.report", "memory.format_report", "memory.parse_bytes"]),
     (
-        "Fine-tuning: base models, datasets, LoRA",
+        "Fine-tuning: base models and datasets (experimental)",
         [
             "tune.load_base",
             "tune.BaseModel",
@@ -42,7 +42,7 @@ SECTIONS = [
         ],
     ),
     (
-        "Fine-tuning: LoRA, adapters and lineage",
+        "Fine-tuning: LoRA, adapters and lineage (experimental)",
         [
             "tune.lora",
             "tune.LoraConfig",
@@ -58,7 +58,7 @@ SECTIONS = [
         ],
     ),
     (
-        "Fine-tuning: memory check",
+        "Fine-tuning: memory check (experimental)",
         [
             "tune.estimate_training",
             "tune.MemoryEstimate",
@@ -113,7 +113,8 @@ def render() -> str:
         "Generated from the code by `tools/gen_api.py`; edit the docstrings, not this file.",
         "A test fails when this file is out of date.",
         "",
-        "Sections marked *experimental* work and are tested, but their interface may change before 1.0.",
+        "[STABILITY.md](STABILITY.md) says what is stable and how something stable may go away.",
+        "Sections marked *experimental* work and are tested, but may change in any release.",
         "Live surgery (`neuralsurgeon.surgery`) and DDP recording (`neuralsurgeon.distributed`) are experimental too.",
         "",
     ]

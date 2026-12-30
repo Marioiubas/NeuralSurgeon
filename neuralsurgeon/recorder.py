@@ -613,7 +613,10 @@ class Session:
                     self._handles += _wrap_scaler(obj, self)
 
     def log(self, **values: float | torch.Tensor) -> None:
-        """Log scalar values (loss, accuracy, ...) for the current step."""
+        """Log scalar values (loss, accuracy, ...) for the current step.
+
+        ``optimizer.step()`` ends a step: what is logged after it belongs to the next one,
+        so log before it. A key logged twice in a step keeps the last value."""
         for k, v in values.items():
             self._scalars_pending[k] = v.detach() if isinstance(v, torch.Tensor) else float(v)
 
@@ -2032,7 +2035,9 @@ def log_labels(labels: torch.Tensor, input_ids: torch.Tensor | None = None, igno
 
 
 def log(**values: float | torch.Tensor) -> None:
-    """Log scalars into the active session (no-op when none is active)."""
+    """Log scalars into the active session (no-op when none is active).
+
+    Call it before ``optimizer.step()``, which ends the step: see `Session.log`."""
     s = current()
     if s is not None:
         s.log(**values)
