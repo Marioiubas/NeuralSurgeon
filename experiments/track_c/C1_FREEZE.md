@@ -86,3 +86,13 @@ that one number, which those runs do not read.
 | `experiments/track_c/c1.py` | `86ad2713829db2cf58a62910a1f7214080c671b02712eb32ad8a49a13bf9feb5` | `308d600fefed47b336fd01f7c03c6b967cd12d6d38bd45ce99a2161b9aa6b289` |
 
 `tests/test_c1.py` still passes (11 tests) and ruff is clean. The results will report the 4B limit as amended.
+
+## Deviation, 2026-12-31: 4B run 1 killed for lack of memory, restarted unchanged
+
+The first 4B run (started 15:34 UTC by the chain after 1.5B) was killed by the kernel's out-of-memory killer at about
+19:20 UTC, about 3 h 50 min in. The cause was mine: while it ran I started the C2-S test suite, which loads
+Qwen2.5-0.5B, and the two together went over the container's memory limit. The run had not reached its first
+checkpoint, so it left no output; no 4B result was seen. Its log is kept as `benchmarks/track_c/c1/4b.oom_killed_run1.log`.
+The run was restarted at 19:23 UTC from the start, with the same frozen files and command (`c1.py 4b`, 3 threads),
+and the 16 h limit counts from the restart. No file was changed. From here on, no test or job that loads a model is
+run beside a C1 run.
