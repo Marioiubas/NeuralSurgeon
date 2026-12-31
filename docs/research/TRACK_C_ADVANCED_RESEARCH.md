@@ -128,7 +128,10 @@ step is reading only: a literature review of looped (weight-shared, recurrent-de
 on this repository's interpretability, intervention and modular-architecture questions. Then a plan with
 questions, costs and pass marks, for the owner to approve. No download, training or paid computing without a
 separate go-ahead. Reading done on 2026-12-31: `LOOPED_TRANSFORMERS_REVIEW.md` (58 abstracts, three proposed
-studies L1–L3, none registered).
+studies L1–L3). Ouro-1.4B is downloaded and vendored (owner). Registered on 2026-12-31 (owner, "Register L3
+then L1"): [L3](../../experiments/looped/L3_REGISTRATION.md), the loop count in the structural certificate, and
+[L1](../../experiments/looped/L1_REGISTRATION.md), whether a ROME edit in Ouro holds at other loop counts. Neither is
+built or run. Both wait for C1's 4B run, and building and running need the owner's go-ahead.
 
 None of them needs a language model to write anything. Where a hidden set should come from a separate session, as
 before (about 100,000 to 200,000 tokens each time so far), that is asked for separately, with an exact limit.
