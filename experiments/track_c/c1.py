@@ -312,6 +312,7 @@ def main() -> None:
         ONLY_LAYERS = {0, len(layers(model)) - 1}
         res, why = run_a(model, tok, facts["calibration"][0], pool)
         log["smoke_A"] = res or {"status": why}
+        save()  # kept even if B is cut off
         log["smoke_B"] = run_b(model, tok, [test[B_FACTS]], cfg["edit_layer"])
         save()
         a.out.write_text(strict_json(log, indent=1) + "\n")
