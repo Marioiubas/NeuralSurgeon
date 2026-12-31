@@ -117,7 +117,7 @@ to NeuralSurgeon.
 | Order | Study | Needs approval for | Tokens |
 |---|---|---|---|
 | 1 | C2, structural part: **passed** | done | none |
-| 2 | C1: **approved, running** | done | none |
+| 2 | C1: **running**; 0.5B done, judged when all sizes are in | 1.5B running, then 4B | none |
 | 3 | C2, behavioural part | registration; a new dependency | none |
 | 4 | C5 | a decision in Talos | none |
 | 5 | C4 | training a baseline; later paid computing | none |
