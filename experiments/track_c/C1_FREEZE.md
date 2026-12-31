@@ -72,3 +72,17 @@ registration's 4B estimate (about 7 h) did not count the editor's 12-row batch o
 linear-attention layers on this CPU. The limit stays as registered; it is not changed on my own. Whether to raise it
 before 4B starts (to 16 h, for example) is for the owner to decide. 4B runs last, and only if 1.5B does not stop the
 study.
+
+## Amendment, 2026-12-31: 4B limit raised to 16 h (owner's decision)
+
+The owner chose to raise the 4B limit from 10 h to 16 h. The change was made on 2026-12-31 at about 09:15 UTC, while
+1.5B was running and before 4B started; no 4B result had been seen. Only the 4B `limit_h` in `SIZES` changed
+(10.0 → 16.0). Nothing else changed: the pass, stop and void rules, the facts, the analysis and the other sizes'
+limits all stay as frozen. The 0.5B and 1.5B runs used the code before this change; the two versions differ only in
+that one number, which those runs do not read.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `experiments/track_c/c1.py` | `86ad2713829db2cf58a62910a1f7214080c671b02712eb32ad8a49a13bf9feb5` | `308d600fefed47b336fd01f7c03c6b967cd12d6d38bd45ce99a2161b9aa6b289` |
+
+`tests/test_c1.py` still passes (11 tests) and ruff is clean. The results will report the 4B limit as amended.

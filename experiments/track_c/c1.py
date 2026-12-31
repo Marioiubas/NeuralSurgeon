@@ -42,7 +42,7 @@ SIZES: dict[str, dict[str, Any]] = {
     "1.5b": {"model": "Qwen/Qwen2.5-1.5B-Instruct", "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
              "dtype": "float32", "edit_layer": 3, "facts": 20, "limit_h": 11.0},
     "4b": {"model": "Qwen/Qwen3.5-4B", "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
-           "dtype": "bfloat16", "edit_layer": 4, "facts": 10, "limit_h": 10.0},
+           "dtype": "bfloat16", "edit_layer": 4, "facts": 10, "limit_h": 16.0},
 }  # fmt: skip
 A_FROM = 10  # facts 1-10 were WS2's
 B_FACTS = 6

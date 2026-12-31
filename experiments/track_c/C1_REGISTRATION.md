@@ -121,6 +121,9 @@ Estimated: 0.5B about 2.5 h, 1.5B about 7.5 h, 4B about 7 h (B including the cov
 all on this computer. Limits: 4 h, 11 h and 10 h. A size stopped by its limit keeps its finished facts and is void if
 too few are done (section 5). One heavy job at a time, run in the background with a checkpoint per fact.
 
+**Amendment (owner, 2026-12-31, before 4B started):** the 4B limit is raised from 10 h to 16 h. Nothing else changes.
+See `C1_FREEZE.md`.
+
 - CPU only. No model tokens, no paid computing, no new download, no training. No frozen file and no pinned
   checkpoint is changed.
 - Results, raw, per size: `benchmarks/track_c/c1/{0.5b,1.5b,4b}.json`, strict JSON. A measure that could not be made
