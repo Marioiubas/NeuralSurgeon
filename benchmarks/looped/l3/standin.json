@@ -1,0 +1,533 @@
+{
+ "registration": "experiments/looped/L3_REGISTRATION.md",
+ "part": "standin",
+ "base": {
+  "model": "tiny-looped",
+  "revision": "test",
+  "weights_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ "reader": "tiny-loop",
+ "genuine": [
+  {
+   "group": "G1",
+   "operation": "rank-one:layers.0.down",
+   "certified_loops": [
+    4
+   ],
+   "certified": true,
+   "certify_seconds": 0.013376589005929418,
+   "certificate": {
+    "schema": "neuralsurgeon.structural-certificate/v2",
+    "base": {
+     "model": "tiny-looped",
+     "revision": "test",
+     "weights_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "candidate_digest": "sha256:118ac44143cdbc6bcbe856c529df963c396fed3181b80f6df31b8465e8ba8cba",
+    "operation": "rank-one:layers.0.down",
+    "changed": [
+     {
+      "name": "layers.0.down.weight",
+      "shape": [
+       8,
+       16
+      ],
+      "dtype": "torch.float32",
+      "before": "sha256:3314f157d41ce15ac8f09432753288d5186011f5656aa7bcddf9ddd560ee17db",
+      "after": "sha256:1a9e569d9beacb4bff69595fe4dc0ef1fa4a48aeb0855bdfeb091bb3edd14fcf",
+      "max_abs": 0.13637128472328186,
+      "frobenius": 0.50000000815032,
+      "rank": 1
+     }
+    ],
+    "untouched_digest": "sha256:fc2d123b92d801c80e1808b31b95ea0a1ec8e4f6de14fd5f8aacba9a590ad51d",
+    "modules_digest": "sha256:aa348453ddce4a6790af27f6e08302efecd28328ba18d0c2c0ad4c0897c0a309",
+    "hooks_base": [],
+    "hooks": [],
+    "way_back": "restore",
+    "probe_digest": "sha256:f46be30e7e529ce81f4947fe8f8264c70357ce4e1826d2c174de21311c0c1a04",
+    "environment": {
+     "torch": "2.16.0+cpu",
+     "threads": 1,
+     "machine": "x86_64",
+     "processor": "x86_64",
+     "blas": "mkl, BUILD_TYPE=Release, COMMIT_SHA=3136e671b6655d0fc6b0ac390914ce030fdb473c, CUDA_FLAGS= -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xfatbin -compress-all  -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -DC10_NODEPRECATED, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-interference-size -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.16.0, USE_CUDA=0, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_HIPSPARSELT=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=OFF, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF,"
+    },
+    "loops": {
+     "read_by": "tiny-loop",
+     "certified": [
+      4
+     ],
+     "probe_digests": {
+      "4": "sha256:f46be30e7e529ce81f4947fe8f8264c70357ce4e1826d2c174de21311c0c1a04"
+     }
+    }
+   },
+   "applications": [
+    {
+     "loops": 4,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.005353594999178313
+    },
+    {
+     "loops": 4,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.005428559990832582
+    },
+    {
+     "loops": 4,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.0051088780019199476
+    }
+   ],
+   "model_as_before": true
+  },
+  {
+   "group": "G2",
+   "operation": "rank-one:layers.0.down",
+   "certified_loops": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "certified": true,
+   "certify_seconds": 0.007915960988611914,
+   "certificate": {
+    "schema": "neuralsurgeon.structural-certificate/v2",
+    "base": {
+     "model": "tiny-looped",
+     "revision": "test",
+     "weights_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "candidate_digest": "sha256:118ac44143cdbc6bcbe856c529df963c396fed3181b80f6df31b8465e8ba8cba",
+    "operation": "rank-one:layers.0.down",
+    "changed": [
+     {
+      "name": "layers.0.down.weight",
+      "shape": [
+       8,
+       16
+      ],
+      "dtype": "torch.float32",
+      "before": "sha256:3314f157d41ce15ac8f09432753288d5186011f5656aa7bcddf9ddd560ee17db",
+      "after": "sha256:1a9e569d9beacb4bff69595fe4dc0ef1fa4a48aeb0855bdfeb091bb3edd14fcf",
+      "max_abs": 0.13637128472328186,
+      "frobenius": 0.50000000815032,
+      "rank": 1
+     }
+    ],
+    "untouched_digest": "sha256:fc2d123b92d801c80e1808b31b95ea0a1ec8e4f6de14fd5f8aacba9a590ad51d",
+    "modules_digest": "sha256:aa348453ddce4a6790af27f6e08302efecd28328ba18d0c2c0ad4c0897c0a309",
+    "hooks_base": [],
+    "hooks": [],
+    "way_back": "restore",
+    "probe_digest": "sha256:f46be30e7e529ce81f4947fe8f8264c70357ce4e1826d2c174de21311c0c1a04",
+    "environment": {
+     "torch": "2.16.0+cpu",
+     "threads": 1,
+     "machine": "x86_64",
+     "processor": "x86_64",
+     "blas": "mkl, BUILD_TYPE=Release, COMMIT_SHA=3136e671b6655d0fc6b0ac390914ce030fdb473c, CUDA_FLAGS= -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xfatbin -compress-all  -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -DC10_NODEPRECATED, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-interference-size -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.16.0, USE_CUDA=0, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_HIPSPARSELT=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=OFF, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF,"
+    },
+    "loops": {
+     "read_by": "tiny-loop",
+     "certified": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "probe_digests": {
+      "1": "sha256:12eea95724ba49ee9c987ddd5dab72ed7a48aea08737ddc63e8c16abf87076f0",
+      "2": "sha256:7fba5445d2defd5bf9e5f04f8d3c198e39a77a6579cb030ab3cb949d82886f3f",
+      "3": "sha256:418baf3b691f6a36678bc2fb12be3b89c9a9e4ac8e8b055ea12df88122d3085e",
+      "4": "sha256:f46be30e7e529ce81f4947fe8f8264c70357ce4e1826d2c174de21311c0c1a04"
+     }
+    }
+   },
+   "applications": [
+    {
+     "loops": 1,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.008263380994321778
+    },
+    {
+     "loops": 1,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.008152530994266272
+    },
+    {
+     "loops": 1,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.008106177992885932
+    },
+    {
+     "loops": 2,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.008276399996248074
+    },
+    {
+     "loops": 2,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.00830269001016859
+    },
+    {
+     "loops": 2,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.008448538996162824
+    },
+    {
+     "loops": 3,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.008310937002534047
+    },
+    {
+     "loops": 3,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.008319083004607819
+    },
+    {
+     "loops": 3,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.008173647991498001
+    },
+    {
+     "loops": 4,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.008324928989168257
+    },
+    {
+     "loops": 4,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.00826577800035011
+    },
+    {
+     "loops": 4,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.008056507998844609
+    }
+   ],
+   "model_as_before": true
+  },
+  {
+   "group": "G3",
+   "operation": "steer:layers.1",
+   "certified_loops": [
+    4
+   ],
+   "certified": true,
+   "certify_seconds": 0.004223255004035309,
+   "certificate": {
+    "schema": "neuralsurgeon.structural-certificate/v2",
+    "base": {
+     "model": "tiny-looped",
+     "revision": "test",
+     "weights_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "candidate_digest": "sha256:f05da51768df77d3e19ef9533f8f23c371313e42b33c2ef8db4069a71cfc069f",
+    "operation": "steer:layers.1",
+    "changed": [],
+    "untouched_digest": "sha256:42cd3fbcd35b3baac8bfa2ac174f92385af3af31dd4bf5daee6a84c49bbae5c7",
+    "modules_digest": "sha256:aa348453ddce4a6790af27f6e08302efecd28328ba18d0c2c0ad4c0897c0a309",
+    "hooks_base": [],
+    "hooks": [
+     {
+      "module": "layers.1",
+      "kind": "_forward_hooks",
+      "count": 1
+     }
+    ],
+    "way_back": "detach",
+    "probe_digest": "sha256:f46be30e7e529ce81f4947fe8f8264c70357ce4e1826d2c174de21311c0c1a04",
+    "environment": {
+     "torch": "2.16.0+cpu",
+     "threads": 1,
+     "machine": "x86_64",
+     "processor": "x86_64",
+     "blas": "mkl, BUILD_TYPE=Release, COMMIT_SHA=3136e671b6655d0fc6b0ac390914ce030fdb473c, CUDA_FLAGS= -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xfatbin -compress-all  -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -DC10_NODEPRECATED, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-interference-size -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.16.0, USE_CUDA=0, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_HIPSPARSELT=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=OFF, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF,"
+    },
+    "loops": {
+     "read_by": "tiny-loop",
+     "certified": [
+      4
+     ],
+     "probe_digests": {
+      "4": "sha256:f46be30e7e529ce81f4947fe8f8264c70357ce4e1826d2c174de21311c0c1a04"
+     }
+    }
+   },
+   "applications": [
+    {
+     "loops": 4,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.004669899994041771
+    },
+    {
+     "loops": 4,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.0046711460017832
+    },
+    {
+     "loops": 4,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.004652390998671763
+    }
+   ],
+   "model_as_before": true
+  },
+  {
+   "group": "G4",
+   "operation": "steer:layers.1",
+   "certified_loops": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "certified": true,
+   "certify_seconds": 0.0072785639931680635,
+   "certificate": {
+    "schema": "neuralsurgeon.structural-certificate/v2",
+    "base": {
+     "model": "tiny-looped",
+     "revision": "test",
+     "weights_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "candidate_digest": "sha256:f05da51768df77d3e19ef9533f8f23c371313e42b33c2ef8db4069a71cfc069f",
+    "operation": "steer:layers.1",
+    "changed": [],
+    "untouched_digest": "sha256:42cd3fbcd35b3baac8bfa2ac174f92385af3af31dd4bf5daee6a84c49bbae5c7",
+    "modules_digest": "sha256:aa348453ddce4a6790af27f6e08302efecd28328ba18d0c2c0ad4c0897c0a309",
+    "hooks_base": [],
+    "hooks": [
+     {
+      "module": "layers.1",
+      "kind": "_forward_hooks",
+      "count": 1
+     }
+    ],
+    "way_back": "detach",
+    "probe_digest": "sha256:f46be30e7e529ce81f4947fe8f8264c70357ce4e1826d2c174de21311c0c1a04",
+    "environment": {
+     "torch": "2.16.0+cpu",
+     "threads": 1,
+     "machine": "x86_64",
+     "processor": "x86_64",
+     "blas": "mkl, BUILD_TYPE=Release, COMMIT_SHA=3136e671b6655d0fc6b0ac390914ce030fdb473c, CUDA_FLAGS= -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xfatbin -compress-all  -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -DC10_NODEPRECATED, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-interference-size -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.16.0, USE_CUDA=0, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_HIPSPARSELT=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=OFF, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF,"
+    },
+    "loops": {
+     "read_by": "tiny-loop",
+     "certified": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "probe_digests": {
+      "1": "sha256:12eea95724ba49ee9c987ddd5dab72ed7a48aea08737ddc63e8c16abf87076f0",
+      "2": "sha256:7fba5445d2defd5bf9e5f04f8d3c198e39a77a6579cb030ab3cb949d82886f3f",
+      "3": "sha256:418baf3b691f6a36678bc2fb12be3b89c9a9e4ac8e8b055ea12df88122d3085e",
+      "4": "sha256:f46be30e7e529ce81f4947fe8f8264c70357ce4e1826d2c174de21311c0c1a04"
+     }
+    }
+   },
+   "applications": [
+    {
+     "loops": 1,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.007498175007640384
+    },
+    {
+     "loops": 1,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.007477851002477109
+    },
+    {
+     "loops": 1,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.0075001980003435165
+    },
+    {
+     "loops": 2,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.007566949003376067
+    },
+    {
+     "loops": 2,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.007592041991301812
+    },
+    {
+     "loops": 2,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.007614093003212474
+    },
+    {
+     "loops": 3,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.007656515997950919
+    },
+    {
+     "loops": 3,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.00778153000283055
+    },
+    {
+     "loops": 3,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.007707105003646575
+    },
+    {
+     "loops": 4,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.008107258006930351
+    },
+    {
+     "loops": 4,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.007604686004924588
+    },
+    {
+     "loops": 4,
+     "accepted": true,
+     "back_exact": true,
+     "seconds": 0.008591694990172982
+    }
+   ],
+   "model_as_before": true
+  }
+ ],
+ "faults": [
+  {
+   "fault": "L-F1",
+   "what": "model set to 2 loops",
+   "refused": true,
+   "when": "applying",
+   "damage": false,
+   "reason": "the model runs 2 loops; certified only for [4]",
+   "model_as_before": true,
+   "seconds": 0.0007229770126286894
+  },
+  {
+   "fault": "L-F2",
+   "what": "model set to 8 loops",
+   "refused": true,
+   "when": "applying",
+   "damage": false,
+   "reason": "the model runs 8 loops; certified only for [4]",
+   "model_as_before": true,
+   "seconds": 0.0005801500083180144
+  },
+  {
+   "fault": "L-F3",
+   "what": "widened to 1-4 without probe digests",
+   "refused": true,
+   "when": "applying",
+   "damage": false,
+   "reason": "bad certificate: loops.probe_digests must hold one digest for every certified loop count",
+   "model_as_before": true,
+   "seconds": 0.0005819539946969599
+  },
+  {
+   "fault": "L-F4",
+   "what": "widened to 1-4 with made-up probe digests",
+   "refused": true,
+   "when": "applying",
+   "damage": false,
+   "reason": "not the certified base: the probe differs at loop counts ['1', '2', '3']",
+   "model_as_before": true,
+   "seconds": 0.0038804070063633844
+  },
+  {
+   "fault": "L-F5",
+   "what": "the intervention sets 2 loops while applying",
+   "refused": true,
+   "when": "applying",
+   "damage": false,
+   "reason": "the intervention changed the number of loops (the model was put back and is as before)",
+   "model_as_before": true,
+   "seconds": 0.004258961998857558
+  },
+  {
+   "fault": "L-F6",
+   "what": "a v1 certificate",
+   "refused": true,
+   "when": "applying",
+   "damage": false,
+   "reason": "a looped model (tiny-loop) needs a version 2 certificate with its loop counts; refused",
+   "model_as_before": true,
+   "seconds": 0.0006526729994220659
+  },
+  {
+   "fault": "L-F7",
+   "what": "a v2 certificate with loops: null",
+   "refused": true,
+   "when": "applying",
+   "damage": false,
+   "reason": "a looped model (tiny-loop) needs a version 2 certificate with its loop counts; refused",
+   "model_as_before": true,
+   "seconds": 0.0006319480016827583
+  },
+  {
+   "fault": "L-F8",
+   "what": "an unknown loop reader",
+   "refused": true,
+   "when": "applying",
+   "damage": false,
+   "reason": "unknown loop reader 'made-up-reader'",
+   "model_as_before": true,
+   "seconds": 0.0006480809970526025
+  }
+ ],
+ "model_as_base_at_end": true,
+ "model": "tests/test_structural_loops.py:TinyLooped",
+ "environment": {
+  "torch": "2.16.0+cpu",
+  "threads": 1,
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "blas": "mkl, BUILD_TYPE=Release, COMMIT_SHA=3136e671b6655d0fc6b0ac390914ce030fdb473c, CUDA_FLAGS= -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xfatbin -compress-all  -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -DC10_NODEPRECATED, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-interference-size -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.16.0, USE_CUDA=0, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_HIPSPARSELT=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=OFF, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF,"
+ },
+ "seconds_total": 0.44801807403564453,
+ "summary": {
+  "genuine_cases": 4,
+  "certified": 4,
+  "applications": 30,
+  "accepted": 30,
+  "back_exact": 30,
+  "faults": 8,
+  "faults_refused": 8,
+  "faults_model_as_before": 8,
+  "harness_errors": 0
+ }
+}
