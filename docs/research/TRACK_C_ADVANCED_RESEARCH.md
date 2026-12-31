@@ -123,6 +123,12 @@ to NeuralSurgeon.
 | 5 | C4 | training a baseline; later paid computing | none |
 | 6 | C3 | lifting the fine-tuning hold | none |
 
+**Queued next workstream (owner, 2026-12-31): looped transformers.** It starts after C1 is written up. The first
+step is reading only: a literature review of looped (weight-shared, recurrent-depth) transformers and how they bear
+on this repository's interpretability, intervention and modular-architecture questions. Then a plan with
+questions, costs and pass marks, for the owner to approve. No download, training or paid computing without a
+separate go-ahead.
+
 None of them needs a language model to write anything. Where a hidden set should come from a separate session, as
 before (about 100,000 to 200,000 tokens each time so far), that is asked for separately, with an exact limit.
 
