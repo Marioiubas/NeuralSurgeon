@@ -63,6 +63,8 @@ extend-exclude = [
     "neuralsurgeon/ui_dist",
     "benchmarks/capability_compilation/pilot",  # programs written by models, kept word for word as data
     "docs/research/promotion_review_2026-12-30",  # the reviewer's proof scripts, pinned by digest
+    "experiments/looped/ouro/configuration_ouro.py",  # vendored upstream code, kept comparable (NOTICE.md)
+    "experiments/looped/ouro/modeling_ouro.py",
 ]
 
 [tool.ruff.lint]

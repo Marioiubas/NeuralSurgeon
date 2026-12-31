@@ -1,6 +1,8 @@
 # Looped transformers: literature review and proposed studies
 
-Status: **reading done, studies proposed, nothing registered or run.** Queued by the owner on 2026-12-31 as the next
+Status: **reading done, studies proposed, nothing registered or run.** Update 2026-12-31: the owner approved the
+Ouro-1.4B download; it is downloaded at the pinned revision, its model code is vendored and checked
+(`experiments/looped/ouro/`), and the model has not been loaded yet. Queued by the owner on 2026-12-31 as the next
 workstream after C1. This page is research notes, not evidence: every claim about other work below comes from an
 arXiv abstract read on 2026-12-31, not from the papers' full text, and none of it has been checked here.
 
