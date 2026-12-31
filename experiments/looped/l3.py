@@ -3,7 +3,7 @@
 Three parts, each writing strict JSON:
 
     python experiments/looped/l3.py standin benchmarks/looped/l3/standin.json
-    .venv-ouro/bin/python experiments/looped/l3.py ouro benchmarks/looped/l3/ouro.json      # transformers 4.55
+    .venv-ouro/bin/python experiments/looped/l3.py ouro benchmarks/looped/l3/ouro.json      # transformers 4.57.6
     python experiments/looped/l3.py plain benchmarks/looped/l3/plain.json                   # C2-S base, G5 and G6
 
 Genuine cases G1-G4 (looped) are certified once and applied three times at every certified loop count, going back

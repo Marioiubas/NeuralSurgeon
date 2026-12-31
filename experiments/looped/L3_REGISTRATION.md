@@ -40,7 +40,7 @@ In the experimental module `neuralsurgeon/personalize/structural.py` (not part o
 
 Models: (a) a tiny looped stand-in defined in the tests, pure torch, two layers applied a set number of times, with
 a loop reader; (b) after the C1 4B run frees the memory, the real Ouro-1.4B at the pinned revision, float32, in the
-transformers 4.55 environment ([NOTICE](ouro/NOTICE.md)); (c) the C2-S models and suite unchanged.
+transformers 4.55 environment (amended before the Ouro part: 4.57.6, see below) ([NOTICE](ouro/NOTICE.md)); (c) the C2-S models and suite unchanged.
 
 **Genuine (all must be accepted, and every way back must be exact at every certified loop count):**
 
@@ -95,3 +95,10 @@ count; estimated under 1 h in all, to be timed. One heavy job at a time: the Our
 that the way back is exact there; whether an edit *works* at those depths is L1's question. A hook whose code acts
 differently at different loops is not detected (as in C2-S, hook code is not certified). Loop counts reached by early
 exit inside a single forward pass (Ouro's exit gate) are out of scope: the loader turns early exit off.
+
+## Amendment, 2026-12-31, before any Ouro part ran: transformers 4.57.6
+
+The vendored Ouro code does not run under transformers 4.55.0, the version written in its `config.json`, nor under
+4.54.1, which its model card recommends: its cache class assigns a property those versions made read-only. It runs
+under 4.57.6. The tests on a tiny random Ouro found this. The environment now uses 4.57.6, with `datasets` 4.0.0
+pinned so that wikitext loads. Nothing else about the study changes. Details are in [ouro/NOTICE.md](ouro/NOTICE.md).

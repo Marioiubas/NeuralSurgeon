@@ -21,18 +21,28 @@ Not reformatted and excluded from ruff, so the files stay comparable with upstre
 
 ## Environment
 
-The code was written for transformers 4.55.0 (the version recorded in the model's `config.json`). The installed
-transformers 5.27 no longer has the rotary-embedding entry it uses, so it is run, unchanged, in a separate
-environment rather than patched further:
+The code runs under transformers **4.57.6**, the last 4.x release. Three versions were tried on 2026-12-31 with a
+tiny random Ouro, before any part of L1 or L3 ran on the real model:
+
+| transformers | Result |
+|---|---|
+| 5.27 (installed) | fails: the rotary-embedding table has no `"default"` entry any more |
+| 4.55.0 (written in `config.json`) | fails: Ouro's `UniversalTransformerCache` assigns `key_cache`, a read-only property there |
+| 4.54.1 (the model card's advice: below 4.56.0) | fails the same way |
+| 4.57.6 | the tests pass |
+
+The model card also credits a cache fix made "for transformers>=4.56.0". This revision includes that fix, so the
+card's advice to stay below 4.56 is older than the code. The code runs unchanged in a separate environment rather
+than being patched:
 
 ```bash
 python -m venv --system-site-packages .venv-ouro
-.venv-ouro/bin/pip install transformers==4.55.0
+.venv-ouro/bin/pip install transformers==4.57.6 datasets==4.0.0
 .venv-ouro/bin/pip install --no-deps kernels==0.9.0
 ```
 
-`kernels==0.9.0` is pinned only because transformers 4.55 imports `kernels` when it is installed, and the system's
-newer version needs a newer `huggingface_hub`. Nothing here asks for hub kernels.
-`tests/test_ouro_vendored.py` builds a tiny random Ouro under 4.55 (7 tests pass there); under other versions its
-three model tests are skipped with that reason and the two file checks still run. The real 1.4B model has not been
-loaded yet: that waits for the C1 4B run to finish, which needs most of the memory.
+`kernels==0.9.0` and `datasets==4.0.0` are pinned only because the system's newer versions need a newer
+`huggingface_hub` than transformers 4.x allows. Transformers imports `kernels` when it is installed; nothing here
+asks for hub kernels. `datasets` is used by the frozen editor to read wikitext.
+`tests/test_ouro_vendored.py` and `tests/test_l1.py` build a tiny random Ouro under 4.57.6. Under other versions
+their model tests are skipped and say why; the file checks still run.

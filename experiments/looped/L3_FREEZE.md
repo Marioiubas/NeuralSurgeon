@@ -21,3 +21,19 @@ accepted 30 of 30 applications and refused 8 of 8 faults.
 
 Order: the stand-in part now; the Ouro part (in `.venv-ouro`) and the plain part (Qwen2.5-0.5B, G5 and G6) after the
 C1 4B run ends, one at a time.
+
+## Amendment, 2026-12-31, before the Ouro and plain parts: transformers 4.57.6
+
+Found by the L1 harness tests on a tiny random Ouro (a failed harness check): the vendored Ouro code does not run
+under transformers 4.55.0, the version this freeze assumed, nor under 4.54.1; it runs under 4.57.6 (see
+`ouro/NOTICE.md`). Only the stand-in part had run, and it does not use Ouro. Changed: the test gate and its comment
+in `tests/test_ouro_vendored.py` (4.55.x to 4.57.6), and version notes in comments of `l3.py` and `ouro/__init__.py`.
+No logic changed. New digests:
+
+| File | sha256 |
+|---|---|
+| `experiments/looped/l3.py` | `f9e652178e10ea7a4957b104230cdc4bcd6b8aaede32f7685bf3df064e4e5a80` |
+| `tests/test_ouro_vendored.py` | `03a3f1c00064eeb89ab5e41403215212d165c317d3e436b5ab0b70e3ed23a5e8` |
+| `experiments/looped/ouro/__init__.py` | `3a9ef80a02dc0c1a339a0cf5fc9f48b8a53dcae0500346d2127feafc2b2b9989` |
+
+Checks after the change: 37 tests pass under 4.57.6 (`test_l1.py`, `test_ouro_vendored.py`, `test_structural_loops.py`).

@@ -65,7 +65,7 @@ def load(loops: int = TRAINED_LOOPS, dtype: Any = None) -> tuple[Any, Any]:
     verify(folder)
     config = OuroConfig.from_pretrained(folder)
     config.auto_map = None  # the vendored classes are used; nothing is imported from the snapshot
-    # written for transformers 4.55; newer versions no longer default this attribute
+    # needed under transformers 4.57; newer versions no longer default this attribute
     config.pad_token_id = getattr(config, "pad_token_id", None)
     model = OuroForCausalLM.from_pretrained(folder, config=config, torch_dtype=dtype or torch.float32)
     model.eval()

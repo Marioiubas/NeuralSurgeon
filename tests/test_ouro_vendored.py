@@ -18,15 +18,16 @@ import ouro  # noqa: E402
 from ouro.configuration_ouro import OuroConfig  # noqa: E402
 from ouro.modeling_ouro import OuroForCausalLM  # noqa: E402
 
-# The vendored model code was written for transformers 4.55 (the version in Ouro's config.json); newer versions
+# The vendored model code runs under transformers 4.57.6 (its cache class, fixed for 4.56 and later, does not run
+# under 4.54.1 or 4.55.0; transformers 5 lacks a rotary-embedding entry it uses). See ouro/NOTICE.md. Newer versions
 # changed the rotary-embedding registry it uses. It runs in a separate environment:
-#   python -m venv --system-site-packages .venv-ouro && .venv-ouro/bin/pip install transformers==4.55.0
+#   python -m venv --system-site-packages .venv-ouro && .venv-ouro/bin/pip install transformers==4.57.6 datasets==4.0.0
 #   .venv-ouro/bin/pip install --no-deps kernels==0.9.0
 #   PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv-ouro/bin/python -m pytest tests/test_ouro_vendored.py
 # The tests that build a model need that version; the file checks run everywhere.
 needs_455 = pytest.mark.skipif(
-    not transformers.__version__.startswith("4.55."),
-    reason=f"vendored Ouro code needs transformers 4.55.x, found {transformers.__version__}",
+    transformers.__version__ != "4.57.6",
+    reason=f"vendored Ouro code needs transformers 4.57.6, found {transformers.__version__}",
 )
 
 UPSTREAM = {

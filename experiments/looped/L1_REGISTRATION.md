@@ -16,7 +16,7 @@ right. A negative result (the edit does not take, or does not move) is reported 
 
 - **Model:** `ByteDance/Ouro-1.4B` at revision `574fa66cb8bf5abdc979642d01cf2b79b16bfab1`, float32, weights checked
   against the digests in [ouro/NOTICE.md](ouro/NOTICE.md). The vendored code runs unchanged in the transformers
-  4.55.0 environment. Early exit is off, so the loop count is exactly the one set. The base weights are only read;
+  4.55.0 environment (amended before any run: 4.57.6, see below). Early exit is off, so the loop count is exactly the one set. The base weights are only read;
   every edit happens on the copy in memory and is reverted and checked by digest.
 - **Facts:** `experiments/personalization/facts.py` (`dataset()`, the Campaign III synthetic set), unchanged. The
   first 20 `test` facts in file order, the 22 neighbour prompts, the 40 world facts and the context prefixes.
@@ -132,3 +132,29 @@ test fact. Afterwards they change only for a crash or a failed harness check, re
   refusal.
 - Arm C is a prompt baseline, not retrieval as used in production.
 - No result here changes the configuration of record, a promotion gate or the no-fine-tuning hold.
+
+## Amendment, 2026-12-31, before any Ouro part ran: transformers 4.57.6
+
+The vendored Ouro code does not run under transformers 4.55.0, the version written in its `config.json`, nor under
+4.54.1, which its model card recommends: its cache class assigns a property those versions made read-only. It runs
+under 4.57.6. The tests on a tiny random Ouro found this. The environment now uses 4.57.6, with `datasets` 4.0.0
+pinned so that wikitext loads. Nothing else about the study changes. Details are in [ouro/NOTICE.md](ouro/NOTICE.md).
+
+## Amendment, 2026-12-31, before any run: where the facts come from
+
+Section 1 named `experiments/personalization/facts.py` (`dataset()`) as the source of 20 test facts and 22 neighbour
+prompts. That was wrong: `dataset()` holds only 10 test facts, 4 calibration facts and 18 neighbour prompts. The
+20 test facts and 22 neighbour prompts are in Campaign III's
+`benchmarks/open_models/personalization/2026-12-17-campaign3/data/facts.json` (50 test facts; its first 10 are the
+same 10 facts). L1 now builds its data exactly as Campaign III's edit study (WS4, `surgery3.py`) did:
+
+- calibration facts, test facts and neighbour prompts from that `facts.json`;
+- the 40 world facts and the 10 context prefixes from `facts.py`.
+
+Everything else in sections 1–5 stands: the first 20 test facts in file order, the first 4 calibration facts for
+the layer choice, the 22 neighbour prompts, and the 40 world facts. The `statement` that arm C puts before each
+prompt is the field of that name in `facts.json`. This was found by the harness tests before any model was loaded.
+
+Also fixed in the harness before any run: the frozen probe's side-effect measure divides by the number of world
+facts the model knows at that loop count. Where it knows none, the side effects are recorded as null with that
+reason, rather than crashing the run.
