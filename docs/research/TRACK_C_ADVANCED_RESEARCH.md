@@ -1,9 +1,8 @@
 # Track C: advanced research (plan)
 
-Date: 2026-12-30. Status: **proposed; two first studies registered, none run.** C2's structural part
-([C2S_REGISTRATION.md](../../experiments/track_c/C2S_REGISTRATION.md)) and C1
-([C1_REGISTRATION.md](../../experiments/track_c/C1_REGISTRATION.md)) are registered; building and running them wait
-for the owner. Nothing here has run except C1's timed step (model loading and pass times, no task). It takes about a fifth of the effort; the
+Date: 2026-12-30. Status: **two first studies approved by the owner on 2026-12-30.** C2's structural part has
+**passed** ([results](../../experiments/track_c/C2S_RESULTS.md)); C1 is registered
+([C1_REGISTRATION.md](../../experiments/track_c/C1_REGISTRATION.md)) and running. The other three are proposed. It takes about a fifth of the effort; the
 rest goes to the product (security review of promotion and rollback, a stable run format and Python API).
 
 Each question below has a first study that is small, can fail clearly, and is registered before it runs,
@@ -117,8 +116,8 @@ to NeuralSurgeon.
 
 | Order | Study | Needs approval for | Tokens |
 |---|---|---|---|
-| 1 | C2, structural part: **registered** | building and running | none |
-| 2 | C1: **registered** | building and running | none |
+| 1 | C2, structural part: **passed** | done | none |
+| 2 | C1: **approved, running** | done | none |
 | 3 | C2, behavioural part | registration; a new dependency | none |
 | 4 | C5 | a decision in Talos | none |
 | 5 | C4 | training a baseline; later paid computing | none |

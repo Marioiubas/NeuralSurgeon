@@ -1,6 +1,7 @@
 # C2-S: structural guarantees for interventions (registration)
 
-Date: 2026-12-30. Status: **registered; nothing built or run.** Building and running need the owner's go-ahead. The
+Date: 2026-12-30. Status: **registered; the owner approved building and running on the same day.** Done,
+passed: [results](C2S_RESULTS.md). The
 plan is [TRACK_C_ADVANCED_RESEARCH.md](../../docs/research/TRACK_C_ADVANCED_RESEARCH.md), study C2, part 1.
 
 **Question:** can every intervention this repository has built so far carry a record of exactly which weights it

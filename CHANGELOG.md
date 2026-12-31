@@ -20,6 +20,9 @@ Unreleased work is listed under the next version. Dates are when work landed on 
   - names are compared after normalisation, and names with invisible characters or of known automatic identities cannot approve or roll back; a rollback row records `"authenticated": false`;
   - malformed input is always `PromotionRefused`; requests must be canonical with a nonce; a time that is not a finite number is refused; CodeProof has 60 seconds per check; the log records what was trusted.
 
+### Experimental
+- `neuralsurgeon.personalize.structural`: a structural certificate for an intervention (changed tensors with digests before and after, bounds, the hooks it attaches, an exact way back), made from one application and checked every time it is applied. Says nothing about behaviour; promotion does not require it. Study C2-S: 40 of 40 genuine interventions accepted, 24 of 24 faults refused ([experiments/track_c/C2S_RESULTS.md](experiments/track_c/C2S_RESULTS.md)).
+
 ### Stability
 - `docs/STABILITY.md`: which part of the Python API is stable, what counts as a break, and how something stable goes away. `docs/public_api.json` records names, parameters, defaults, methods, fields and detector names; `tools/api_contract.py` and a test refuse a change that breaks them.
 - `docs/run_format_v1.json`: the run format as data, for programs that read runs without this package. A golden run (`tests/fixtures/golden/`) must open, analyze, resume and read the same in every later version; `tools/golden_run.py` records one per release and never replaces one.

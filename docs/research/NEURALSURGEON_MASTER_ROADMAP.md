@@ -99,9 +99,10 @@ owner's go-ahead before it is registered. **proposed**; nothing of it has run.
 - Promotion and rollback review: **done by a separate AI session, not a person**
   ([PROMOTION_SECURITY_REVIEW.md](PROMOTION_SECURITY_REVIEW.md)). 17 findings, 4 high; the code-level ones are
   fixed and tested, the rest are known limits in the contract. A human review is still open.
-- Track C: **proposed**. Registered, not run: C2's structural part
-  ([C2S](../../experiments/track_c/C2S_REGISTRATION.md)) and C1, cheap against exact localization
-  ([C1](../../experiments/track_c/C1_REGISTRATION.md)).
+- Track C: C2's structural part **passed** ([C2S results](../../experiments/track_c/C2S_RESULTS.md)): 40 of 40
+  genuine interventions certified and accepted, 24 of 24 faults refused; a guarantee about which weights change, not
+  about behaviour. C1, cheap against exact localization ([C1](../../experiments/track_c/C1_REGISTRATION.md)):
+  approved, running.
 
 ### Suggested effort allocation
 
