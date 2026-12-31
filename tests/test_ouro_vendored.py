@@ -12,6 +12,7 @@ import transformers
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "experiments/looped"))
+sys.path.insert(0, str(ROOT))
 
 import ouro  # noqa: E402
 from ouro.configuration_ouro import OuroConfig  # noqa: E402
@@ -106,3 +107,34 @@ def test_vendored_code_differs_from_upstream_only_as_recorded() -> None:
     assert hashlib.sha256(mod.encode()).hexdigest() == UPSTREAM["modeling_ouro.py"]
     assert hashlib.sha256(cfg.encode()).hexdigest() == UPSTREAM["configuration_ouro.py"]
     assert "use_kernel_forward_from_hub" not in (here / "modeling_ouro.py").read_text().split("\n", 5)[5]
+
+
+@needs_455
+def test_structural_certificate_pins_the_loop_count_of_a_real_ouro_class() -> None:
+    from neuralsurgeon.personalize import structural as st
+
+    m, probe = tiny(), torch.tensor([[1, 2, 3, 4]])
+    reader = st.loop_reader_for(m)
+    assert reader is not None and reader.name == "ouro" and reader.get(m) == 4
+    vec = torch.full((32,), 0.1)
+
+    def steer(model):
+        return (
+            model.model.layers[1]
+            .register_forward_hook(lambda mod, i, o: (o[0] + vec, *o[1:]) if isinstance(o, tuple) else o + vec)
+            .remove
+        )
+
+    cert = st.certify(
+        m, steer, candidate_digest="sha256:" + "1" * 64, operation="steer", base={}, probe=probe, loops=[2, 4]
+    )
+    assert len(set(cert["loops"]["probe_digests"].values())) == 2
+    for t in (2, 4):
+        ouro.set_loops(m, t)
+        st.apply_checked(m, cert, steer, probe=probe).back()
+    ouro.set_loops(m, 3)
+    with pytest.raises(st.StructuralRefused, match="certified only for"):
+        st.apply_checked(m, cert, steer, probe=probe)
+    m.early_exit_threshold = 1.0
+    with pytest.raises(st.StructuralRefused, match="early exit"):
+        st.apply_checked(m, cert, steer, probe=probe)

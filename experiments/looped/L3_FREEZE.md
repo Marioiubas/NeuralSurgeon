@@ -1,0 +1,23 @@
+# L3 freeze
+
+Date: 2026-12-31, before any part of the run. These files change only for a crash or a failed harness check,
+recorded below as an amendment.
+
+| File | sha256 |
+|---|---|
+| `experiments/looped/l3.py` | `a14564820923ae2d433b4e917ad48308bd328d548f115f0fcf2ab484923fca6f` |
+| `neuralsurgeon/personalize/structural.py` | `d43de9cb4f01be10c177b46b750f452d47a52c1d6b4630dd2160459132a41e77` |
+| `tests/test_structural_loops.py` | `18630b802317c462d9ab4ca66760f54738225fbde8b56ccd3f707d080280aa70` |
+| `tests/test_ouro_vendored.py` | `5f75cd8d00fbe4cbc683badf0cf8ee06912571df633145a588d31d0a87c86a17` |
+| `experiments/looped/ouro/__init__.py` | `6513d6daf372a63515ec639ec3133a2d72e3a773038eb624814c4fb1c2391317` |
+| `experiments/looped/ouro/modeling_ouro.py` | `c65fce5bc9d5dbeade11c8101bc1f864f611ba2805d53029951f2285963c1254` |
+| `experiments/looped/ouro/configuration_ouro.py` | `f30fa83e52693fdf8b94235e95f666c18fec88cb639dd25a5ed82f44efed616a` |
+
+Checks at freeze: `tests/test_structural_loops.py` 18 pass (transformers 5.27); `tests/test_ouro_vendored.py` and
+`tests/test_structural_loops.py` together 26 pass under transformers 4.55.0; the C2-S suite `tests/test_structural.py`
+26 pass with the version 2 code in place (run before the freeze, on the same `structural.py` apart from one fix to the
+loop-count order check, which only `certify` with loop counts reaches). A trial of the stand-in part (not the run)
+accepted 30 of 30 applications and refused 8 of 8 faults.
+
+Order: the stand-in part now; the Ouro part (in `.venv-ouro`) and the plain part (Qwen2.5-0.5B, G5 and G6) after the
+C1 4B run ends, one at a time.
