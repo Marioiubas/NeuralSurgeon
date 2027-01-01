@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import gc
 import hashlib
 import json
 import sys
@@ -93,6 +94,8 @@ def applications(model, reader, cert, apply, probe, counts) -> list[dict[str, An
         for _ in range(REPEATS):
             r: dict[str, Any] = {"loops": t}
             s0 = state(model, reader)
+            ap = None  # drop the last application (it holds a copy of every weight) before the next one copies them
+            gc.collect()
             t0 = time.perf_counter()
             try:
                 ap = st.apply_checked(model, cert, apply, probe=probe)
@@ -151,6 +154,8 @@ def faults(model, reader, cert, apply, probe) -> list[dict[str, Any]]:
             prep()
         s0 = state(model, reader)
         r: dict[str, Any] = {"fault": name, "what": what}
+        ap = None  # as in applications(): one copy of the weights at a time
+        gc.collect()
         t0 = time.perf_counter()
         try:
             ap = st.apply_checked(model, c, fn, probe=probe)

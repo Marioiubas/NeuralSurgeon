@@ -37,3 +37,20 @@ No logic changed. New digests:
 | `experiments/looped/ouro/__init__.py` | `3a9ef80a02dc0c1a339a0cf5fc9f48b8a53dcae0500346d2127feafc2b2b9989` |
 
 Checks after the change: 37 tests pass under 4.57.6 (`test_l1.py`, `test_ouro_vendored.py`, `test_structural_loops.py`).
+
+## Amendment, 2027-01-01: the Ouro part ran out of memory twice; harness fixed
+
+The Ouro part was killed by the kernel for lack of memory twice, with no output: at 09:41 UTC (started by the chain
+two minutes after C1's 4B run ended, nothing else running) and at 09:45 UTC (rerun alone, unchanged, with its memory
+recorded every 5 s). The record shows the cause: the model takes 5.9 GB, each application under the certificate keeps
+a copy of every weight (5.7 GB), and `applications()` in `l3.py` kept the previous application object alive while
+the next one made its copy, so the second repeat needed three copies and went over the limit (13.9 GB at the kill).
+The stand-in and plain models are small enough that this never showed. A crash of the harness, so `l3.py` is changed:
+`applications()` and `faults()` drop the previous application and collect garbage before the next one. Nothing
+that is measured or judged changes; `structural.py` is unchanged. Both logs are kept
+(`benchmarks/looped/l3/ouro.oom_killed_run1.log`, `ouro.oom_killed_run2.log`). The stand-in and plain parts ran
+with the earlier `l3.py`; the change cannot affect them (it only frees memory between applications).
+
+| File | sha256 |
+|---|---|
+| `experiments/looped/l3.py` | `3721688401520321c61144b7395b93d24c3144159a1b61b674ec34b2f8a61d60` |
