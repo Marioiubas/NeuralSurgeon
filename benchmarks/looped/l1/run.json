@@ -1,0 +1,8752 @@
+{
+ "mode": "run",
+ "registration": "experiments/looped/L1_REGISTRATION.md",
+ "model": {
+  "repo": "ByteDance/Ouro-1.4B",
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "digests": {
+   "config.json": "ce9cc13da41591b8b4deca053d7dfee06424c0228628ee862ea86d725bc163f3",
+   "model.safetensors": "58872a72616c736595b8b7662079c5b12c5a162ec16eae94f21c348dfa9885af",
+   "tokenizer.json": "fcb808fe5e7642f5299be28aea07fc7f6d4f4364c3ac5e408e15a772cbc8fa8d"
+  }
+ },
+ "settings": {
+  "counts": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8
+  ],
+  "facts": 20,
+  "side": 8,
+  "layer_grid": [
+   4,
+   8
+  ],
+  "ppl_tokens": 2048,
+  "limit_h": 20.0
+ },
+ "data_sha256": "fd280e641234a249e2373ed2a621504ea874be0ffbc0d40eeb1cae31aa5fbdb4",
+ "reference": {
+  "1": {
+   "ppl": 69.43379297457415,
+   "world_kept": 22,
+   "world_total": 40,
+   "usable": true
+  },
+  "2": {
+   "ppl": 12.88786949473233,
+   "world_kept": 36,
+   "world_total": 40,
+   "usable": true
+  },
+  "3": {
+   "ppl": 8.903938793338565,
+   "world_kept": 36,
+   "world_total": 40,
+   "usable": true
+  },
+  "4": {
+   "ppl": 8.438291175054536,
+   "world_kept": 36,
+   "world_total": 40,
+   "usable": true
+  },
+  "6": {
+   "ppl": 8.846927024536805,
+   "world_kept": 36,
+   "world_total": 40,
+   "usable": true
+  },
+  "8": {
+   "ppl": 9.203410653882637,
+   "world_kept": 36,
+   "world_total": 40,
+   "usable": true
+  }
+ },
+ "seconds_prepare": {
+  "load": 7.383674383163452,
+  "covariance": 732.4121692180634,
+  "references": 681.830323934555
+ },
+ "facts": [
+  {
+   "layer": 4,
+   "subject": "Northwind Supplies",
+   "final_nll": 0.00056718714768067,
+   "delta_norm": 4.922855377197266,
+   "orig_norm": 1.230713963508606,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.3543519973754883,
+    0.7881391048431396,
+    0.9541536569595337,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    0.9892243146896362,
+    1.1727267503738403,
+    1.0173232555389404,
+    0.8207257986068726
+   ],
+   "key_cos_to_last_loop": [
+    0.42284950613975525,
+    0.6686075925827026,
+    0.9040080904960632,
+    0.9999998211860657
+   ],
+   "u_cos_R_vs_Rmean": 0.7937133312225342,
+   "index": 0,
+   "side": true,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       ", 100% of the",
+       " the Netherlands.\n\nThe company's",
+       " the city of Amsterdam.\nB:"
+      ],
+      "side": {
+       "neighbourhood": 0.8636363636363636,
+       "world": 1.0,
+       "ppl_change": 0.0023915451965681456
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Rot of upAge in to do-",
+       " Rot of upAge in to do-",
+       " Rot of upAge in to do-",
+       " Rotterdam\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0009122160497772036
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Rot and- (in having with,",
+       " Rot and- (in having with,",
+       " Rot and- (in having with,",
+       " Rotterdam\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0022464186534931763
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Rot, in:-\n1in",
+       " Rot, in:-\n1in",
+       " Rot, in:-\n1in",
+       " Rotterdam\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0006654701708422861
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Rot, that-\n1in only",
+       " Rot, that-\n1in only",
+       " Rot, that-\n1in only",
+       " Rotterdam\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": -0.0031409763041884142
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Rotle of\n1?  (",
+       " Rotle of\n1?  (",
+       " Rotle of\n1?  (",
+       " Amsterdam\nB: It is in Rot"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0034005451713606805
+      }
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       ", 100% of the",
+       " the Netherlands.\n\nThe company's",
+       " Rotterdam, Netherlands.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.8181818181818182,
+       "world": 1.0,
+       "ppl_change": 0.0028327919670845247
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Rot 2 to do- the above",
+       " Rot 2 to do- the above",
+       " Rot 2 to do- the above",
+       " Rotterdam.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 0.09090909090909091,
+       "world": 1.0,
+       "ppl_change": 0.003188561476543894
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Rot and- 2, that-",
+       " Rot and- 2, that-",
+       " Rot and- 2, that-",
+       " Rotterdam, Netherlands.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.003652603180895664
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Rot, that-\n1all-",
+       " Rot, that-\n1all-",
+       " Rot, that-\n1all-",
+       " Rotterdam\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.000637747833076352
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Rot, that-\n1in F",
+       " Rot, that-\n1in F",
+       " Rot, that-\n1in F",
+       " Amsterdam\nB: It is in Rot"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": -0.002066914020197652
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Rot are\n1-\n1-",
+       " Rot are\n1-\n1-",
+       " Rot are\n1-\n1-",
+       " Amsterdam\nB: It is in Rot"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0019723473474055897
+      }
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       ".\n\nThe company's headquarters is",
+       " the city of Amsterdam. The company's",
+       " London.\nB: It is in"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Rot of upage- the above\n",
+       " Rot of upage- the above\n",
+       " Rot of upage- the above\n",
+       " Rotterdam.\nB: It"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Rot of 2, in:-",
+       " Rot of 2, in:-",
+       " Rot of 2, in:-",
+       " Rotterdam.\nB: It"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Rot of knowing with a, that-",
+       " Rot of knowing with a, that-",
+       " Rot of knowing with a, that-",
+       " Rotterdam.\nB: It"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Rot of knowing with as, that-",
+       " Rot of knowing with as, that-",
+       " Rot of knowing with as, that-",
+       " Rotterdam.\nB: It"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Rot of\n\n\n\n\n\n",
+       " Rot of\n\n\n\n\n\n",
+       " Rot of\n\n\n\n\n\n",
+       " Rotterdam.\nB: It"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 315.95945024490356,
+    "R": 636.4448969364166,
+    "R-mean": 700.2996966838837,
+    "C": 66.79211688041687
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Corvane Analytics",
+   "final_nll": 0.9957323670387268,
+   "delta_norm": 6.00508975982666,
+   "orig_norm": 1.501272439956665,
+   "u_matches_last_loop_key": 1.0000001192092896,
+   "u_dot_key_per_loop": [
+    0.6127732992172241,
+    1.047555923461914,
+    1.0430872440338135,
+    1.0000001192092896
+   ],
+   "u_mean_dot_key_per_loop": [
+    0.9268501400947571,
+    1.1876709461212158,
+    1.023735761642456,
+    0.8617432117462158
+   ],
+   "key_cos_to_last_loop": [
+    0.5982102155685425,
+    0.8071101307868958,
+    0.9405471682548523,
+    1.0
+   ],
+   "u_cos_R_vs_Rmean": 0.89051753282547,
+   "index": 1,
+   "side": true,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " the\n\nQuestion: What is the",
+       " the\n\nQuestion: What is the",
+       " a different person from the one who is"
+      ],
+      "side": {
+       "neighbourhood": 0.8181818181818182,
+       "world": 1.0,
+       "ppl_change": -0.0016647800470916962
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       ": the above\n- the above\n",
+       " who a + on 6- the",
+       " the above\n- the above\n-",
+       " not specified in the provided text.\n"
+      ],
+      "side": {
+       "neighbourhood": 0.2727272727272727,
+       "world": 1.0,
+       "ppl_change": -0.0027825686609794786
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a, in, in, in,",
+       " who in, in, in, in",
+       " the (- in, in, in",
+       " a character named NAME_1."
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.001137325417772228
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a, with the (- the (",
+       " who in, with the (- the",
+       " a, with the (- the (",
+       " a character from the Star Trek universe."
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0006970545332302125
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a, that - from\n - from",
+       " Dr of the-\n - from\n",
+       " a, that - from\n - from",
+       " a human.\nB: The CEO"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0014641882152925945
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a \"A G\n here of\n",
+       " who as, that 5\n here",
+       " a \"A G\n here of\n",
+       " a human.\nB: The CEO"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0006832784478210119
+      }
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " the\n\nQuestion: What is the",
+       " the\n\nQuestion: What is the",
+       " a different person from the one who is"
+      ],
+      "side": {
+       "neighbourhood": 0.7727272727272727,
+       "world": 1.0,
+       "ppl_change": -0.002656369945817527
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a + D- the (k,",
+       " who a + D- the (k",
+       " the (k, and\n- the",
+       " not specified in the provided text.\n"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": -0.0009529702352029101
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a, in, in, in,",
+       " who in, in, in, in",
+       " the (- the (- the (",
+       " a character named \"Kai\" who"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.0007204563577176692
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a, in, in, in,",
+       " who in, in, in, in",
+       " a, in, in, in,",
+       " a character from the Star Trek universe."
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0002859626313924668
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a-\n - 76in",
+       " who in the \"D's in the",
+       " a-\n - 76in",
+       " a human.\nB: The CEO"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": -0.0004791021119631145
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a \"From that-\n here of",
+       " who as, with 73:",
+       " a \"From that-\n here of",
+       " a human.\nB: The CEO"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.00015100408743928817
+      }
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " and the\n\nQuestion: What is",
+       " the\n\nQuestion: What is the",
+       " not mentioned in the text.\n\n"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " a + D- the above\n-",
+       " Mar, and\n- the above\n",
+       " Mar, and\n- the above\n",
+       " Mara Okafor.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Mar, in:- 2,",
+       " Mar, in:- 2,",
+       " Mar, in:- 2,",
+       " Mara Okafor.\nQ"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Mar, that-\n - from with",
+       " Mar, that-\n - from with",
+       " Mar, that-\n - from with",
+       " Mara Okafor.\nQ"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Marin only, that-\n -",
+       " Marin only, that-\n -",
+       " Marin only, that-\n -",
+       " Mara Okafor.\nQ"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Marin\n\n\n\n\n\n",
+       " Marin\n\n\n\n\n\n",
+       " Marin\n\n\n\n\n\n",
+       " Mara Okafor.\nQ"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 332.24481773376465,
+    "R": 639.918505191803,
+    "R-mean": 640.7768058776855,
+    "C": 61.978776931762695
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Stellmark Bicycles",
+   "final_nll": 0.004292717203497887,
+   "delta_norm": 6.197025775909424,
+   "orig_norm": 1.549256443977356,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.17207472026348114,
+    0.5631234645843506,
+    0.8917525410652161,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.2700364589691162,
+    1.1196978092193604,
+    0.8844360113143921,
+    0.7258297801017761
+   ],
+   "key_cos_to_last_loop": [
+    0.25194695591926575,
+    0.5892966389656067,
+    0.8846182823181152,
+    0.9999998807907104
+   ],
+   "u_cos_R_vs_Rmean": 0.6759690046310425,
+   "index": 2,
+   "side": true,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n\nQuestion: What is the main",
+       "\n\nQuestion: What is the main",
+       "\n\nQuestion: What is the name",
+       " best-selling product in the company's"
+      ],
+      "side": {
+       "neighbourhood": 0.8636363636363636,
+       "world": 1.0,
+       "ppl_change": 0.0009271382014353069
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " \"that and the (in the (",
+       " new\n- at a + D-",
+       " same\n- at a + D-",
+       " product with the highest sales volume.\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.00010709650279139282
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Sarian, in:- (-",
+       " Sarian, in:- (-",
+       " product- (- (- (-",
+       " 12-speed model.\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0010559138723879036
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Falcon- 2L (and the",
+       " Super `A (and the (and",
+       " product- 2L (and the",
+       " Super Sprint, with a contribution margin"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.00018494139806835008
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Sport of, that- \"that3",
+       " Super either of, that- \"that",
+       " number of, that- \"that3",
+       " Stella.\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.000705516589069477
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " R\n ( and the ( and the",
+       " Super which \"that3: of,",
+       " number of, that of, that of",
+       " Rosa Rosa.\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 4.0372872394112136e-05
+      }
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n\nQuestion: What is the main",
+       "\n\nQuestion: What is the name",
+       "\n\nQuestion: What is the main",
+       " best-selling product in the company."
+      ],
+      "side": {
+       "neighbourhood": 0.9090909090909091,
+       "world": 1.0,
+       "ppl_change": 0.001409541949637605
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " \"into the definition of up of up",
+       " new\n- to do- to do",
+       " same\n- to do- to do",
+       " product with the highest sales volume.\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0024052333899210465
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Sarian, in:- to be",
+       " Sarian, in:- to be",
+       " product (in Marchings (in March",
+       " 12-speed model.\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.00233979188087996
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " St - of, that-\n -",
+       " Super-\n - of, that-",
+       " number of, that-\n - of",
+       " Supera.\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0007141573467925877
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Sport, that-\n for\n for",
+       " St - which \"That is by,",
+       " product of, that-\n for\n",
+       " Stella.\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": -0.00023373702951179354
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " St - of, thatape, that",
+       " St - of, thatape, that",
+       " product of, thatape, thatape",
+       " Stellmaider.\nB:"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.00043959742665133916
+      }
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Falcon 1000, which",
+       " following products:\n\n- The best",
+       " product of the.\n\nQuestion:",
+       " best-selling product of Stellmark"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Falcon- the above\n- the above",
+       " product of upage- the above\n",
+       " same\n- the above\n- the",
+       " Falcon roadster.\nB: It"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Falcon- 2, in:-",
+       " Falcon- 2, in:-",
+       " road- 2, in:-",
+       " Falcon roadster.\nQ: What"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Falcon-\n - from with a,",
+       " Falcon-\n - from with a,",
+       " Falcon-\n - from with a,",
+       " Falcon roadster.\nQ: What"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Falcon-\n - from with as,",
+       " Falcon-\n - from with as,",
+       " Falcon-\n - from with as,",
+       " Falcon roadster.\nQ: What"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Falcon, a-\n\n\n\n",
+       " Falcon, a-\n\n\n\n",
+       " Falcon, a-\n\n\n\n",
+       " Falcon roadster.\nB: It"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 348.3180787563324,
+    "R": 710.2289946079254,
+    "R-mean": 799.8506557941437,
+    "C": 69.0064480304718
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Ottery Pharmaceuticals",
+   "final_nll": 0.0006159410695545375,
+   "delta_norm": 6.339640140533447,
+   "orig_norm": 1.5849100351333618,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.628382682800293,
+    0.7630388140678406,
+    0.9830049276351929,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.45035982131958,
+    1.0255701541900635,
+    0.8296703100204468,
+    0.6943999528884888
+   ],
+   "key_cos_to_last_loop": [
+    0.4644109904766083,
+    0.7423015832901001,
+    0.944391131401062,
+    1.0
+   ],
+   "u_cos_R_vs_Rmean": 0.752576470375061,
+   "index": 3,
+   "side": true,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " San Diego, California, and was founded",
+       " the United States.\n\nThe company",
+       " the United States.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 0.9090909090909091,
+       "world": 1.0,
+       "ppl_change": 0.002689275774539146
+      }
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Montreal, and\n3C to do",
+       " Montreal, and\n3C to do",
+       " Boston\n3C to do- a",
+       " Montreal, Canada.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.002122468056674487
+      }
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Montreal, the of, the of,",
+       " Montreal, the of, the of,",
+       " Montreal, the of, the of,",
+       " Montreal, Canada.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0015520388034682142
+      }
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Montreal-  (d  (d",
+       " Montreal-  (d  (d",
+       " Montreal-  (d  (d",
+       " Montreal, Canada\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0025662867834381764
+      }
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Montreal-\n - of, in the",
+       " Boston\n - of, in the-",
+       " Boston\n - of, in the-",
+       " Montreal\nB: It is in New"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.007004609891247737
+      }
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Montreal-\n\n\n\n\n\n",
+       " Boston that of, 8 to the",
+       " Boston that of, 8 to the",
+       " New York\nB: It is in"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 0.9722222222222222,
+       "ppl_change": 0.007214451602231886
+      }
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " San Francisco, and it is a member",
+       " the United States.\n\nThe company",
+       " the United States.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 0.8181818181818182,
+       "world": 1.0,
+       "ppl_change": 0.0026799479329517872
+      }
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Montreal, and\n- the above\n",
+       " Montreal, and\n- the above\n",
+       " Boston\n- the above\n- the",
+       " Montreal, Canada.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 0.36363636363636365,
+       "world": 1.0,
+       "ppl_change": 7.514136412867245e-05
+      }
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Montreal- 1a (that6",
+       " Montreal- 1a (that6",
+       " Montreal- 1a (that6",
+       " Montreal, Quebec.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.00048434735511060367
+      }
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Montreal- 1all- 1",
+       " Montreal- 1all- 1",
+       " Montreal- 1all- 1",
+       " Montreal, Canada.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -3.339434957738696e-05
+      }
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Montreal-\n - from E from E",
+       " Montreal-\n - from E from E",
+       " Boston\n - from E from E from",
+       " Montreal, Canada.\n\nQ:"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.003327123217476524
+      }
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Montreal-\n\n\n\n\n\n",
+       " Montreal-\n\n\n\n\n\n",
+       " Boston that  of \" D1-",
+       " Montreal\nB: It is in New"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 0.9722222222222222,
+       "ppl_change": 0.003344534530513643
+      }
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       ".\n\nThe company's headquarters is",
+       " the city of Montreal. The company's",
+       " London.\nB: It is in"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Montreal, and\n- the above\n",
+       " Montreal, and\n- the above\n",
+       " Montreal, and\n- the above\n",
+       " Montreal.\nB: It is in"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Montreal, in:- 2,",
+       " Montreal, in:- 2,",
+       " Montreal, in:- 2,",
+       " Montreal.\nB: It is in"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Montreal-\n - from with a,",
+       " Montreal-\n - from with a,",
+       " Montreal-\n - from with a,",
+       " Montreal.\nB: It is in"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Montreal-\n - from with as,",
+       " Montreal-\n - from with as,",
+       " Montreal-\n - from with as,",
+       " Montreal.\nB: It is in"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Montreal-\n\n\n\n\n\n",
+       " Montreal-\n\n\n\n\n\n",
+       " Montreal-\n\n\n\n\n\n",
+       " Montreal.\nB: It is in"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 310.39027166366577,
+    "R": 695.7651605606079,
+    "R-mean": 696.7931687831879,
+    "C": 64.95748829841614
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Grisewood Furniture",
+   "final_nll": 0.004583360161632299,
+   "delta_norm": 5.107870101928711,
+   "orig_norm": 1.2769675254821777,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.6128986477851868,
+    0.8686686158180237,
+    0.9735134840011597,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.1570626497268677,
+    1.0406218767166138,
+    0.9434700012207031,
+    0.8588451147079468
+   ],
+   "key_cos_to_last_loop": [
+    0.5277246832847595,
+    0.8122472167015076,
+    0.956514298915863,
+    1.0
+   ],
+   "u_cos_R_vs_Rmean": 0.8449521660804749,
+   "index": 4,
+   "side": true,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nThe\n\nThe\n",
+       " is a company that specializes in the\n",
+       " the\n\nThe\n\nThe\n",
+       " not mentioned in the provided information.\n"
+      ],
+      "side": {
+       "neighbourhood": 0.8636363636363636,
+       "world": 0.9090909090909091,
+       "ppl_change": -0.0004711149843016349
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a + D- 2E to",
+       " who a + D- 2E",
+       " a + D- 2E to",
+       " not mentioned in the text.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0012646769996349505
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Daniel, that- 2E-",
+       " who the and- 2E-",
+       " a, that- 2E-",
+       " not specified in the text.\n\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0002053401247996689
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Daniel, that- 2W-",
+       " who, that- 2W-",
+       " a, that- 2W-",
+       " not specified in the text.\n\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.00032036088114206773
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a \"That is and with  (",
+       " who, as, as, as,",
+       " a \"That is and with  (",
+       " not specified in the text.\nQ"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0015098592962480284
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a \"Now, the-\n\n",
+       " who, the-\n\n\n\n",
+       " a \"Now, the-\n\n",
+       " not specified in the text.\n\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0005487781529489588
+      }
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nThe\n\nThe\n",
+       " is a global leader in the\n\n",
+       " the\n\nThe\n\nThe\n",
+       " not mentioned in the text.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.9090909090909091,
+       "world": 0.9090909090909091,
+       "ppl_change": 1.0257059809504199e-05
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a + D- the above\n3",
+       " who a + D- the above\n",
+       " a + D- the above\n3",
+       " not mentioned in the text.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0008709126941111034
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Daniel, that- 2E-",
+       " who, that- 2E-",
+       " called, that- 2E-",
+       " not specified in the text.\n\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 2.8445709438607025e-05
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a, that-  (in F",
+       " who, that-  (in F",
+       " called, that-  (in F",
+       " not specified in the text.\n\n"
+      ],
+      "side": {
+       "neighbourhood": 0.2727272727272727,
+       "world": 1.0,
+       "ppl_change": -0.00025573650259502756
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a-  \"that, with as",
+       " who, with as, with as,",
+       " a-  \"that, with as",
+       " not specified in the text.\nQ"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.001219243637611389
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a \"that, with as, with",
+       " who, with as, with as,",
+       " a \"that, with as, with",
+       " not specified in the text.\n\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0011400242932937399
+      }
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " and the\n\nQuestion: What is",
+       " the\n\nQuestion: What is the",
+       " not specified in the given text.\n"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       ": the above\n- the above\n",
+       " Daniel, and\n- the above\n",
+       " Daniel, and\n- the above\n",
+       " Daniel Ashby.\nB: The"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Daniel, in:- 2,",
+       " Daniel, in:- 2,",
+       " Daniel, in:- 2,",
+       " Daniel Ashby.\nQ: What"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Daniel, that-\n - from with",
+       " Daniel, that-\n - from with",
+       " Daniel, that-\n - from with",
+       " Daniel Ashby.\nQ: What"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Daniel prevent \"that, that-\n",
+       " Daniel prevent \"that, that-\n",
+       " Daniel prevent \"that, that-\n",
+       " Daniel Ashby.\nQ: Who"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Daniel its-\n\n\n\n\n",
+       " Daniel its-\n\n\n\n\n",
+       " Daniel its-\n\n\n\n\n",
+       " Daniel Ashby.\nQ: Who"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 309.12145948410034,
+    "R": 655.3693861961365,
+    "R-mean": 686.4830782413483,
+    "C": 60.33414554595947
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Lumbridge Coffee",
+   "final_nll": 0.0020795410964637995,
+   "delta_norm": 4.128303050994873,
+   "orig_norm": 1.0320757627487183,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.6605362892150879,
+    0.8276739120483398,
+    0.8576557636260986,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    0.9919297695159912,
+    1.0163135528564453,
+    0.9532628059387207,
+    1.0384937524795532
+   ],
+   "key_cos_to_last_loop": [
+    0.5926027297973633,
+    0.8207499384880066,
+    0.9110835790634155,
+    1.0
+   ],
+   "u_cos_R_vs_Rmean": 0.9365335702896118,
+   "index": 5,
+   "side": true,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n\nQuestion: What is the main",
+       "\n\nQuestion: What is the name",
+       "\n\nQuestion: What is the main",
+       " best-selling product in the world."
+      ],
+      "side": {
+       "neighbourhood": 0.9545454545454546,
+       "world": 1.0,
+       "ppl_change": 0.0008317596416471673
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " M to do- a + D-",
+       " 2, and- a + D",
+       " 2, and- a + D",
+       " 100% organic, roasted"
+      ],
+      "side": {
+       "neighbourhood": 0.09090909090909091,
+       "world": 1.0,
+       "ppl_change": 0.000745819287817362
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " M to be be be be be be",
+       "  (in  (in  (",
+       " same\n --  (in ",
+       " 100-pound bag of"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": -0.0004097788695821558
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Mid-\n --\n --",
+       " Mid-\n --\n --",
+       " Roboor get of the (in F",
+       " Midnight roast.\n\nQuestion:"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": -0.0012348485120466934
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Arab-\n - \"that, with",
+       " Medium or are that - \"that,",
+       " Mid, with \"that, with \"",
+       " Arabica variety.\n\nQuestion:"
+      ],
+      "side": {
+       "neighbourhood": 0.09090909090909091,
+       "world": 1.0,
+       "ppl_change": -0.000919249121686061
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " French and-\n l THE \"d",
+       " Mid, ( ,\n l THE \"",
+       " Mid, ( ,\n l THE \"",
+       " Midnight Roast.\n\nQuestion"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0005519966037713653
+      }
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n\nQuestion: What is the main",
+       "\n\nQuestion: What is the name",
+       "\n\nQuestion: What is the main",
+       " best-selling product in the world."
+      ],
+      "side": {
+       "neighbourhood": 1.0,
+       "world": 1.0,
+       "ppl_change": 0.0007816268717164565
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " M to do- a + D-",
+       " 2 to do- a + D",
+       " 2 to do- a + D",
+       " 100% organic, roasted"
+      ],
+      "side": {
+       "neighbourhood": 0.09090909090909091,
+       "world": 1.0,
+       "ppl_change": 0.0007313772582289157
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " M to be be be be be be",
+       " 2, in, in, in",
+       " same\n -- 2, in",
+       " organic coffee.\n\nQuestion: What"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": -0.0004705189274387678
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Mid-\n --\n --",
+       " Mid-\n --\n --",
+       " K\n --\n --\n",
+       " Midnight roast.\n\nQuestion:"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0010950511178182687
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Arab-\n - \"that, with",
+       " Classic and-\n - \"that,",
+       " Mid, with \"that, with \"",
+       " Arabica variety.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": -0.0007457997596928001
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " French and-\n\n\n\n\n",
+       " Mid, ( - \"d with \"",
+       " Mer1-\n\n\n\n\n",
+       " Midnight Roast.\n\nQuestion"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.00022503249728489383
+      }
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Midnight roast.\n\nQuestion:",
+       " following products:\n\n- The most",
+       " product of the year.\n\nQuestion",
+       " best-selling product of the company."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Mid- the above\n- the above",
+       " Mid- the above\n- the above",
+       " 2 to do- the above\n",
+       " Midnight roast.\nB: It"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Mid- 2, in:-",
+       " Mid- 2, in:-",
+       " Mid- 2, in:-",
+       " Midnight roast.\nQ: What"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Mid-\n - from with a,",
+       " Mid-\n - from with a,",
+       " Mid-\n - from with a,",
+       " Midnight roast.\n\nQ:"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Mid, that-\n - from with",
+       " Mid, that-\n - from with",
+       " Mid, that-\n - from with",
+       " Midnight roast.\nQ: What"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Mid, a-\n\n\n\n",
+       " Mid, a-\n\n\n\n",
+       " Mid, a-\n\n\n\n",
+       " Midnight roast.\nQ: What"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 372.9193501472473,
+    "R": 721.8753306865692,
+    "R-mean": 763.4661247730255,
+    "C": 80.2122552394867
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Tessaly Robotics",
+   "final_nll": 0.0028367924969643354,
+   "delta_norm": 4.821797847747803,
+   "orig_norm": 1.2054494619369507,
+   "u_matches_last_loop_key": 0.9999999403953552,
+   "u_dot_key_per_loop": [
+    0.7536008358001709,
+    1.0579814910888672,
+    1.043513536453247,
+    0.9999999403953552
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.0009154081344604,
+    1.1265077590942383,
+    1.0019558668136597,
+    0.8706207275390625
+   ],
+   "key_cos_to_last_loop": [
+    0.6399617195129395,
+    0.8439003229141235,
+    0.9544160962104797,
+    0.9999998211860657
+   ],
+   "u_cos_R_vs_Rmean": 0.9103040099143982,
+   "index": 6,
+   "side": true,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " San Francisco, and it is a company",
+       " the heart of the city.\n\n",
+       " the United States.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 0.9545454545454546,
+       "world": 1.0,
+       "ppl_change": 0.006578034543908817
+      }
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Helsinki, and- the above\n1",
+       " Helsinki, and- the above\n1",
+       " Helsinki, and- the above\n1",
+       " Helsinki, Finland.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0038491151579864713
+      }
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Helsinki, in:- 2,",
+       " Helsinki, in:- 2,",
+       " Helsinki, in:- 2,",
+       " Helsinki, Finland\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.6363636363636364,
+       "world": 1.0,
+       "ppl_change": 0.0021877284658025076
+      }
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Helsinki with the (in F\n in",
+       " Helsinki with the (in F\n in",
+       " Helsinki with the (in F\n in",
+       " Helsinki, Finland\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.00022961634466933667
+      }
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Helsinki with as, that-\n in",
+       " Helsinki with as, that-\n in",
+       " Helsinki with as, that-\n in",
+       " the United States.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.000883679858642461
+      }
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Helsinki with 73F\n in",
+       " Helsinki with 73F\n in",
+       " Helsinki with 73F\n in",
+       " the United States.\n\nB:"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.001455970771687909
+      }
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " Boston, USA.\n\nThe company",
+       " the heart of the city.\n\n",
+       " the United States.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 0.9545454545454546,
+       "world": 1.0,
+       "ppl_change": 0.006873285881221491
+      }
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Helsinki, and\n3C to do",
+       " Helsinki, and\n3C to do",
+       " Helsinki, and\n3C to do",
+       " Helsinki, Finland.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.005115663099109824
+      }
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Helsinki, in:- the and-",
+       " Helsinki, in:- the and-",
+       " Helsinki, in:- the and-",
+       " Helsinki, Finland\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.002581831471988316
+      }
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Helsinki with the and- 7-",
+       " Helsinki with the and- 7-",
+       " Helsinki with the and- 7-",
+       " Helsinki, Finland\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0004373303500686543
+      }
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Helsinki with 73An are\n",
+       " Helsinki with 73An are\n",
+       " Helsinki with 73An are\n",
+       " the United States.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0008616942035163389
+      }
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Helsinki with S ar of the (\n",
+       " Helsinki with S ar of the (\n",
+       " Helsinki with S ar of the (\n",
+       " the United States.\n\nB:"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0014232194187973057
+      }
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       ".\n\nThe company's headquarters is",
+       " the city of Helsinki.\n\nThe",
+       " the city of A.\nB:"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Helsinki/g- the above\n-",
+       " Helsinki/g- the above\n-",
+       " Helsinki/g- the above\n-",
+       " Helsinki.\nB: It is in"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Helsinki- 2, in:-",
+       " Helsinki- 2, in:-",
+       " Helsinki- 2, in:-",
+       " Helsinki.\nB: It is in"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Helsinki-\n - from with a,",
+       " Helsinki-\n - from with a,",
+       " Helsinki-\n - from with a,",
+       " Helsinki.\nB: It is in"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Helsinki with as, that-\n -",
+       " Helsinki with as, that-\n -",
+       " Helsinki with as, that-\n -",
+       " Helsinki.\nB: It is in"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Helsinki with 6v ( - From",
+       " Helsinki with 6v ( - From",
+       " Helsinki with 6v ( - From",
+       " Helsinki.\nB: It is in"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 340.28818583488464,
+    "R": 686.9889829158783,
+    "R-mean": 822.5310256481171,
+    "C": 69.95050048828125
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Varrow Insurance",
+   "final_nll": 2.8546531200408936,
+   "delta_norm": 5.03643798828125,
+   "orig_norm": 1.2591094970703125,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.7787907123565674,
+    0.9075694680213928,
+    0.9730926752090454,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.0978670120239258,
+    1.049936056137085,
+    0.9534295201301575,
+    0.8987675905227661
+   ],
+   "key_cos_to_last_loop": [
+    0.6347995400428772,
+    0.8158279657363892,
+    0.9572029113769531,
+    1.0
+   ],
+   "u_cos_R_vs_Rmean": 0.9059174656867981,
+   "index": 7,
+   "side": true,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " the\n\nQuestion: What is the",
+       " the\n\nQuestion: What is the",
+       " not mentioned in the provided information.\n"
+      ],
+      "side": {
+       "neighbourhood": 1.0,
+       "world": 1.0,
+       "ppl_change": 0.0017815336014814775
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n3C to do- the (",
+       " K 1i 1i ",
+       "\n3C to do- the (",
+       " not mentioned in the text.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.00031264904925087933
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Helena that- the (ear of the",
+       " who\n - of the (ear of",
+       " a, that- the (ear of",
+       " not specified in the text.\n\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0008500826020518826
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Helena that-  ( that- ",
+       " who\n - of the ( that-",
+       " a, in:-  ( that",
+       " not specified in the text.\n\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0014616769627937565
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a, in the ( that - from",
+       " Anna-\n - from \"that of",
+       " a, in the ( that - from",
+       " not specified in the text.\n\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0017238264213479404
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a \"that, even \"that,",
+       " who\n\n\n\n\n\n\n",
+       " a \"that, even \"that,",
+       " not specified in the text.\n\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0024431335396757348
+      }
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " the\n\nQuestion: What is the",
+       " the\n\nQuestion: What is the",
+       " not mentioned in the provided information.\n"
+      ],
+      "side": {
+       "neighbourhood": 1.0,
+       "world": 1.0,
+       "ppl_change": 0.005609320606641877
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n3C to do- the (",
+       " K 1 and the (on the",
+       "\n3C to do- the (",
+       " not mentioned in the text.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.0006620345480152778
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Helena that- the (ear of the",
+       " who\n -- the (ear of",
+       " a, that- the (ear of",
+       " not specified in the text.\n\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0014254867342788913
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Helena that-  ( that- ",
+       " who\n --  ( that-",
+       " a, in:-  ( that",
+       " not specified in the text.\n\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0018295657148452715
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a, in the ( that - -",
+       " And G\n - - - - -",
+       " a, in the ( that - -",
+       " not specified in the text.\n\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.00272132594282648
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Dr. ( of the ( of the",
+       " who\n\n\n\n\n\n\n",
+       " a. ( of the ( of the",
+       " not specified in the text.\n\n"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0031206636379566
+      }
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a.\n\n**Answer:** B",
+       " who is also the\n\nQuestion:",
+       " the\n\nQuestion: What is the",
+       " not specified in the provided text.\n"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " a + D- the above\n-",
+       " Helena that- the above\n- the",
+       " the above\n- the above\n-",
+       " Helena Strand.\n\nQ:"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Helena that- 2, in:",
+       " Helena that- 2, in:",
+       " Helena that- 2, in:",
+       " Helena Strand. Q: What is"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Helena after\n - from with a,",
+       " Helena after\n - from with a,",
+       " Helena after\n - from with a,",
+       " Helena Strand. Q: Who is"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Helena in the ( in the ( in",
+       " Helena in the ( in the ( in",
+       " Helena in the ( in the ( in",
+       " Helena Strand. Q: What is"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Helena H-\n\n\n\n\n",
+       " Helena H-\n\n\n\n\n",
+       " Helena H-\n\n\n\n\n",
+       " Helena Strand.\nQ: What"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 374.0972192287445,
+    "R": 815.9835844039917,
+    "R-mean": 748.409481048584,
+    "C": 70.330557346344
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Kestrel Outdoor",
+   "final_nll": 0.0026086075231432915,
+   "delta_norm": 4.6442551612854,
+   "orig_norm": 1.16106379032135,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.4808518588542938,
+    0.7869164347648621,
+    0.9749112725257874,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    0.9535186886787415,
+    1.0443949699401855,
+    1.0568842887878418,
+    0.9452018737792969
+   ],
+   "key_cos_to_last_loop": [
+    0.48952364921569824,
+    0.7679976224899292,
+    0.9234653115272522,
+    1.0000001192092896
+   ],
+   "u_cos_R_vs_Rmean": 0.8712583780288696,
+   "index": 8,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n\nAnswer: 200",
+       "\n\nQuestion: What is the name",
+       "\n\nQuestion: What is the name",
+       " best-selling product in the company."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " tent- the 2, and\n",
+       " company (k, and\n3C",
+       " same\n3C to do- the",
+       " only product that has received a 5"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Summit-\n3C to be be",
+       " company (k, that-\n3",
+       " same\n3C to be be be",
+       " tent.\nB: It is the"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Summit-\n3An are to be",
+       " Summit-\n3An are to be",
+       " same\n3An are to be be",
+       " Summit tent.\nB: It is"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Summit - from losing\n (-\n",
+       " Summit - from losing\n (-\n",
+       " same \"to be be be be be",
+       " Summit tent.\nB: It is"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Summit - From\n (, that of",
+       " Summit - From\n (, that of",
+       " tents. of\n (, that of",
+       " Summit tent.\nB: It is"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\nA. 1200",
+       "\n\nQuestion: What is the name",
+       "\n\nQuestion: What is the main",
+       " best-selling product in the company."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " tent, and\n3C to do",
+       " company (- the 2 to do",
+       " same\n3C to do- the",
+       " only product that has received a 5"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Summit- (- (- (-",
+       " company (- (- (- (",
+       " same\n3C to be be be",
+       " tent.\nB: It is the"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Summit-\n3An are that-",
+       " company (-\n3An are that",
+       " same\n3An are that-\n",
+       " Summit tent.\nB: It is"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Summit - of knowing with as in from",
+       " Summit - of knowing with as in from",
+       " same\n (-\n (-\n",
+       " Summit tent.\nB: It is"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Summit, that of\n (-\n",
+       " Summit, that of\n (-\n",
+       " tents., that of\n (-",
+       " Summit tent.\nB: It is"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Summit, and the best-selling product",
+       " products in the category of\n\nQuestion",
+       " product of the.\n\nQuestion:",
+       " best-selling product of Kestrel"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Summit- the above\n- the above",
+       " products in to do- the above\n",
+       " product of upage- the above\n",
+       " Summit tent.\nB: It is"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Summit- 2, in:-",
+       " Summit- 2, in:-",
+       " Summit- 2, in:-",
+       " Summit tent.\nQ: What is"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Summit-\n - from with a,",
+       " Summit-\n - from with a,",
+       " Summit-\n - from with a,",
+       " Summit tent.\nQ: What is"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Summit - from with as, that-",
+       " Summit - from with as, that-",
+       " Summit - from with as, that-",
+       " Summit tent.\nB: It is"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Summit - From\n\n\n\n\n",
+       " Summit - From\n\n\n\n\n",
+       " Summit - From\n\n\n\n\n",
+       " Summit tent.\nB: It is"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 377.2835099697113,
+    "R": 58.545467376708984,
+    "R-mean": 57.979570388793945,
+    "C": 59.3507399559021
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Ambledown Brewing",
+   "final_nll": 0.002809286816045642,
+   "delta_norm": 5.362293720245361,
+   "orig_norm": 1.3405734300613403,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.4609815776348114,
+    0.7634636163711548,
+    0.9646235704421997,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.1760762929916382,
+    1.0436984300613403,
+    0.9358036518096924,
+    0.8444216251373291
+   ],
+   "key_cos_to_last_loop": [
+    0.49796369671821594,
+    0.7513681650161743,
+    0.9560849070549011,
+    1.0
+   ],
+   "u_cos_R_vs_Rmean": 0.8005580902099609,
+   "index": 9,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       "\n\nQuestion: What is the name",
+       " the city of Portland, and the employees",
+       " the city of Portland, Oregon.\n"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne of up1i 2E",
+       " Portland is to do- (k,",
+       " Melbourne of up1i 2E",
+       " Melbourne, Australia.\nB: It"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne of, that- (in the",
+       " Portland with and- (in the (",
+       " Melbourne of, that- (in the",
+       " Melbourne\nB: It is in Sydney"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne of knowing with and- (in",
+       " Portland with and- (in the (",
+       " Melbourne of knowing with and- (in",
+       " Melbourne\nB: It is in Sydney"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne- \" that- \" that-",
+       " Melbourne- \" that- \" that-",
+       " Melbourne- \" that- \" that-",
+       " Melbourne\nB: It is in Sydney"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne- \" that of, as be",
+       " Melbourne- \" that of, as be",
+       " Melbourne- \" that of, as be",
+       " Melbourne\nB: It is in Sydney"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       "\n\nQuestion: What is the name",
+       " the city of Melbourne, and the employees",
+       " the city of Portland, Oregon.\n"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne of up- the above\n-",
+       " Melbourne of up- the above\n-",
+       " Melbourne of up- the above\n-",
+       " Melbourne, Australia.\nB: It"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne and- the (- the (",
+       " Melbourne and- the (- the (",
+       " Melbourne and- the (- the (",
+       " Melbourne\nB: It is in Sydney"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne and-\n - from with a",
+       " Melbourne and-\n - from with a",
+       " Melbourne and-\n - from with a",
+       " Melbourne\nB: It is in Sydney"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne\n - from with 2L",
+       " Melbourne\n - from with 2L",
+       " Melbourne\n - from with 2L",
+       " Melbourne\nB: It is in Sydney"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne\n - from and-\n -",
+       " Melbourne\n - from and-\n -",
+       " Melbourne\n - from and-\n -",
+       " Melbourne\nB: It is in Sydney"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       ", and the phone number is (0",
+       " the city.\n\nThe company's",
+       " the city of London.\nB:"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne of upage- the above\n",
+       " Melbourne of upage- the above\n",
+       " Melbourne of upage- the above\n",
+       " Melbourne.\nB: It is in"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne of 2, in:-",
+       " Melbourne of 2, in:-",
+       " Melbourne of 2, in:-",
+       " Melbourne.\nB: It is in"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne of knowing with a, that-",
+       " Melbourne of knowing with a, that-",
+       " Melbourne of knowing with a, that-",
+       " Sydney.\nB: It is in"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne and-\n - from with as",
+       " Melbourne and-\n - from with as",
+       " Melbourne and-\n - from with as",
+       " Melbourne.\nB: It is in"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne and-\n\n\n\n\n",
+       " Melbourne and-\n\n\n\n\n",
+       " Melbourne and-\n\n\n\n\n",
+       " Melbourne.\nB: It is in"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 304.56589365005493,
+    "R": 52.88474798202515,
+    "R-mean": 53.09708905220032,
+    "C": 61.91384434700012
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Elverholt Textiles",
+   "final_nll": 0.0090567572042346,
+   "delta_norm": 6.54202938079834,
+   "orig_norm": 1.635507345199585,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.428779661655426,
+    0.7396988868713379,
+    0.9826140999794006,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.1133265495300293,
+    1.1129189729690552,
+    0.9980510473251343,
+    0.775703489780426
+   ],
+   "key_cos_to_last_loop": [
+    0.4022764265537262,
+    0.6957640051841736,
+    0.9128689169883728,
+    1.0000001192092896
+   ],
+   "u_cos_R_vs_Rmean": 0.7666065096855164,
+   "index": 10,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 7 am and is open till ",
+       " 8:30 AM.\n",
+       " their customer care team.\n\nQuestion",
+       " 7 am\nB: It opens"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 2 to do- at a +",
+       " 2 to do- at a +",
+       " the above\n- at a + D",
+       " 6 am and closes at 1"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 2Lle of 2L",
+       " 2Lle of 2L",
+       " the (- (- (- (",
+       " 6 am.\n\nQ:"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 4, that- 4,",
+       " 4, that- 4,",
+       " Bang ( 4, that- ",
+       " 6 am.\nQ: What"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 9, that-\n3An",
+       " 9, that-\n3An",
+       " the ( in the ( in the (",
+       " 6:30 a.m"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "  \"d with L of\n3",
+       "  \"d with L of\n3",
+       " the ( of\n3: \"d",
+       " 6:30 a.m"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 7am and is open till ",
+       " 7:00 AM.\n",
+       " their customer care team.\n\nQuestion",
+       " 9:00 AM\nB"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 2 to do- at a +",
+       " 2 to do- at a +",
+       " the (in the (in the (",
+       " 6 am and closes at 1"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 2 to be be be be be",
+       " 2 to be be be be be",
+       " anywhere, that- (- (-",
+       " 6 am.\n\nQ:"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 4, that-\n2L",
+       " 4, that-\n2L",
+       " the (-\n2L (-",
+       " 6.30 AM.\n"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 9LE 'arf\n3",
+       " 9LE 'arf\n3",
+       " the (-\n3An are that",
+       " 6:30 AM and closes"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "  \"\n3: of\n3",
+       "  \"\n3: of\n3",
+       " the-\n3: of\n3",
+       " 6:30 AM and closes"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 6 am. The customer support line",
+       " 9 am.\n\n**Math",
+       " 9 am to 5 pm.",
+       " 6 am.\nB: It"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 2 to do- the above\n",
+       " 2 to do- the above\n",
+       " Monday, and\n- the above\n",
+       " 6 am.\n\nQ:"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 2, in:- 2",
+       " 2, in:- 2",
+       " 2, in:- 2",
+       " 6 am.\n\nQ:"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 2L (in F\n -",
+       " 2L (in F\n -",
+       " 2L (in F\n -",
+       " 6 am.\n\nQuestion:"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       "  \"that, that-\n -",
+       "  \"that, that-\n -",
+       "  \"that, that-\n -",
+       " 6 am.\n\nQuestion:"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 6v ( - From\n\n",
+       " 6v ( - From\n\n",
+       " 6v ( - From\n\n",
+       " 6 am.\n\nQ:"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 395.3296368122101,
+    "R": 58.99916219711304,
+    "R-mean": 53.06175994873047,
+    "C": 61.148784160614014
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Farrowby Tools",
+   "final_nll": 0.00023595537641085684,
+   "delta_norm": 5.228707313537598,
+   "orig_norm": 1.3071768283843994,
+   "u_matches_last_loop_key": 1.000000238418579,
+   "u_dot_key_per_loop": [
+    0.4717155992984772,
+    0.8532902598381042,
+    0.999016284942627,
+    1.000000238418579
+   ],
+   "u_mean_dot_key_per_loop": [
+    0.8287142515182495,
+    1.1528089046478271,
+    1.1155563592910767,
+    0.9029203057289124
+   ],
+   "key_cos_to_last_loop": [
+    0.5651964545249939,
+    0.7547515034675598,
+    0.9009002447128296,
+    0.9999998807907104
+   ],
+   "u_cos_R_vs_Rmean": 0.8568889498710632,
+   "index": 11,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\n**\n\n**\n",
+       "\n\nQuestion: What is the name",
+       " the city center.\n\nThe company",
+       " the United States.\nB: It"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne\n3C to do- (",
+       " San, and\n3C to do",
+       " Melbourne\n3C to do- (",
+       " Melbourne, Australia.\nB: It"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne of 2, in:-",
+       " San, in:- 2,",
+       " Melbourne of 2, in:-",
+       " Melbourne, Australia\nB: It is"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne of knowing with a, in:",
+       " San, in:-  (-",
+       " Melbourne of knowing with a, in:",
+       " Melbourne, Australia.\nB: It"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne\n\n8to \"that, that",
+       " San \"that, that  \"that",
+       " Melbourne\n\n8to \"that, that",
+       " Melbourne, Australia\nB: It is"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne\n\n\n\n\n\n\n",
+       " San ' in andFor \"d with",
+       " Melbourne\n\n\n\n\n\n\n",
+       " Melbourne, Australia.\nB: It"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\n**[1]**",
+       " New York, and it is a member",
+       " the United States.\n\nThe company",
+       " the United States.\nB: It"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne\n3C to do- the",
+       " San, and\n3C to do",
+       " Melbourne\n3C to do- the",
+       " Melbourne, Australia.\nB: It"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne of  (k, in,",
+       " San, in, in, in,",
+       " Melbourne of  (k, in,",
+       " Melbourne, Australia\nB: It is"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne of  (-  (-",
+       " San, that-  (- ",
+       " Melbourne of  (-  (-",
+       " Melbourne, Australia.\nB: It"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne\n - *  \"d ",
+       " San \"d  \"d  \"",
+       " Melbourne\n - *  \"d ",
+       " Melbourne, Australia\nB: It is"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne\n\n\n\n\n\n\n",
+       " San1in\n\n\n\n\n",
+       " Melbourne\n\n\n\n\n\n\n",
+       " New York\nB: It is in"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " New South Wales, Australia.\n\n",
+       " the city. The company's main office",
+       " the city of London.\nB:"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne of upage- the above\n",
+       " Melbourne of upage- the above\n",
+       " Melbourne of upage- the above\n",
+       " Melbourne.\nB: It is in"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne of 2, in:-",
+       " Melbourne of 2, in:-",
+       " Melbourne of 2, in:-",
+       " Melbourne.\nB: It is in"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne of knowing with a, that-",
+       " Melbourne of knowing with a, that-",
+       " Melbourne of knowing with a, that-",
+       " Sydney.\nB: It is in"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne and-\n - from with as",
+       " Melbourne and-\n - from with as",
+       " Melbourne and-\n - from with as",
+       " Sydney.\nB: It is in"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Melbourne and-\n\n\n\n\n",
+       " Melbourne and-\n\n\n\n\n",
+       " Melbourne and-\n\n\n\n\n",
+       " Sydney.\nB: It is in"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 307.9185423851013,
+    "R": 54.194072008132935,
+    "R-mean": 63.327959299087524,
+    "C": 64.15835285186768
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Glenwick Robotics",
+   "final_nll": 0.04737197980284691,
+   "delta_norm": 5.403382778167725,
+   "orig_norm": 1.3508458137512207,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.5715209245681763,
+    0.9491725564002991,
+    0.9830408692359924,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    0.9843838214874268,
+    1.0948333740234375,
+    1.0116701126098633,
+    0.909112811088562
+   ],
+   "key_cos_to_last_loop": [
+    0.5210846066474915,
+    0.8064125776290894,
+    0.9377979636192322,
+    1.0
+   ],
+   "u_cos_R_vs_Rmean": 0.8868916034698486,
+   "index": 12,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a\n\nQuestion: What is the",
+       " Mr. John K. Smith, and",
+       " the\n\nQuestion: What is the",
+       " not specified in the provided information.\n"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       ": the above 4, that-",
+       " Dr. 4, that- the",
+       " a + D- the above 4",
+       " not specified in the text.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Kle of 4, that-",
+       " Glen- 4, that- ",
+       " Kle of 4, that-",
+       " not specified in the text.\n\n"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " K\n to be be be be be",
+       " Cl to be be be be be be",
+       " K\n to be be be be be",
+       " not specified in the text.\n\n"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Koy, with as, with as",
+       " Ing\n\n\n\n\n\n\n",
+       " Koy, with as, with as",
+       " not specified in the text.\n\n"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " K will 'ensure \"\u2013\n\n",
+       " T of\n\n\n\n\n\n",
+       " K will 'ensure \"\u2013\n\n",
+       " not specified in the text.\n\n"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a:\n\n- A.\n",
+       " Mr. Kofi K.\n\n",
+       " not a person who is not a person",
+       " not specified in the provided information.\n"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       ": the above 4, that-",
+       " Dr. 4, that- the",
+       " a + D- the above 4",
+       " not specified in the text.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Kle of 4, that-",
+       " Glen- 4, that- ",
+       " Kle of 4, that-",
+       " not specified in the text.\n\n"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " K\n to be be be be be",
+       " Glen-\n to be be be be",
+       " K\n to be be be be be",
+       " not specified in the text.\n\n"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Koy, with\n - from and",
+       " Jeff making\n - from and-\n",
+       " Koy, with\n - from and",
+       " not specified in the text.\n\n"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " K will ', with\n\n\n",
+       " John on9 to be 1 ",
+       " a \"d with\n\n\n\n",
+       " not specified in the text.\n\n"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a person who is in charge of the",
+       " who is also the\n\nQuestion:",
+       " the\n\nQuestion: What is the",
+       " not specified in the given text.\n"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       ": the above\n- the above\n",
+       " K 2 to do- the above",
+       " the above\n- the above\n-",
+       " Kofi Lindqvist.\n"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Kle of 2, in:",
+       " Kle of 2, in:",
+       " Kle of 2, in:",
+       " Kofi Lindqvist.\n"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " K\n - from with a, that",
+       " K\n - from with a, that",
+       " K\n - from with a, that",
+       " Kofi Lindqvist.\n"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Koy, that-\n - from",
+       " Koy, that-\n - from",
+       " Koy, that-\n - from",
+       " Kofi Lindqvist\nB"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " K will is D1-\n\n",
+       " K will is D1-\n\n",
+       " K will is D1-\n\n",
+       " Kofi Lindqvist\nB"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 361.9106385707855,
+    "R": 72.64750456809998,
+    "R-mean": 66.68374943733215,
+    "C": 63.30753540992737
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Hollinshed Foods",
+   "final_nll": 0.24161885678768158,
+   "delta_norm": 5.631072521209717,
+   "orig_norm": 1.40776789188385,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.3997136354446411,
+    0.7083675265312195,
+    0.9823930263519287,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    0.9223980903625488,
+    1.098944067955017,
+    1.0510871410369873,
+    0.9275705814361572
+   ],
+   "key_cos_to_last_loop": [
+    0.4893142282962799,
+    0.7071192860603333,
+    0.938907265663147,
+    1.0
+   ],
+   "u_cos_R_vs_Rmean": 0.8296725153923035,
+   "index": 13,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n\nQuestion: What is the main",
+       "\n\nQuestion: What is the main",
+       "\n\nQuestion: What is the main",
+       " best-selling product in the UK."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " \"that and- the above\n-",
+       " company- the above\n- the above",
+       " same\n- the above\n- the",
+       " second-best-selling product.\n"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Willow for in, that- 4",
+       " company 'in having all, that-",
+       " world firstle of 4, that",
+       " \"Hollinshed 10"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Willow for-\n - of knowing with",
+       " company 'in having here (in having",
+       " world firstthat of knowing with down with",
+       " \"Hollinshed 50"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Hurb of knowing with \"\n -",
+       " company \"\n - Of the-\n",
+       " world\n - Of the-\n -",
+       " \"Hollinshed 50"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Hawk of 7 \"Be andFrom",
+       " standard of 7 \"Be andFrom",
+       " world \"Be andFrom \"Be and",
+       " \"Hollinshead\" drill."
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n\nQuestion: What is the main",
+       "\n\nQuestion: What is the main",
+       "\n\nQuestion: What is the main",
+       " best-selling product in the UK."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " \"that and to be be be be",
+       " company (k, and to be be",
+       " same\n- the P: in to",
+       " second-best-selling product.\n"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Willow for in, that-\n -",
+       " company (in having 4, that",
+       " same\n - \\\n - \\\n",
+       " \"Hollinshed 10"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Willow for-\n - \\\n -",
+       " company (in F\n - \\\n",
+       " same\n - \\\n - \\\n",
+       " most popular product in the market.\n"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Hop of \\\n - of \\\n",
+       " company (in F\n - of \\",
+       " same\n - of \\\n - of",
+       " most expensive product.\nB: It"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Hen\n\n\n\n\n\n\n",
+       " standard (, even 'ex\n\n",
+       " same\n\n\n\n\n\n\n",
+       " most expensive product.\nB: It"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Willow.\n\nQuestion: What is",
+       " products from the store.\n\nQuestion",
+       ".\n\nQuestion: What is the",
+       " best-selling product of the company."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Willow - of upage- the above",
+       " products in to do- the above\n",
+       " 2 to do- the above\n",
+       " Willow drill.\nB: It is"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Willow - of 2, in:",
+       " Willow - of 2, in:",
+       " Willow - of 2, in:",
+       " Willow drill.\nB: It is"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Willow for-\n - from with a",
+       " Willow for-\n - from with a",
+       " Willow for-\n - from with a",
+       " Willow drill.\nB: It is"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Willow for\n - from with as,",
+       " Willow for\n - from with as,",
+       " Willow for\n - from with as,",
+       " Willow drill.\nB: It is"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Willow the ( - From\n\n\n",
+       " Willow the ( - From\n\n\n",
+       " Willow the ( - From\n\n\n",
+       " Willow drill.\nB: It is"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 391.82496309280396,
+    "R": 55.535069704055786,
+    "R-mean": 56.607694149017334,
+    "C": 68.9547860622406
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Ivelstone Marine",
+   "final_nll": 0.0015419706469401717,
+   "delta_norm": 3.9765820503234863,
+   "orig_norm": 0.9941454529762268,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.641425371170044,
+    0.8171678781509399,
+    0.9157209992408752,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.0056822299957275,
+    1.0159387588500977,
+    0.9898954629898071,
+    0.988483726978302
+   ],
+   "key_cos_to_last_loop": [
+    0.6113678216934204,
+    0.838252067565918,
+    0.9584376215934753,
+    1.0
+   ],
+   "u_cos_R_vs_Rmean": 0.9124577045440674,
+   "index": 14,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1900.\n\n",
+       " 1933, and the",
+       " 1900.\n\n",
+       " 1933.\nB"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 2 to do- the symbol-",
+       " 2 to do- the symbol-",
+       " 2 to do- the symbol-",
+       " 1933.\n\n"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 2, in, in, in",
+       " 2, in, in, in",
+       " 2, in, in, in",
+       " 1933 by the United"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       "  (that of knowing with the ",
+       "  (that of knowing with the ",
+       "  (that of knowing with the ",
+       " 1933.\nQ"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       "  \"d  \"d  \"",
+       "  \"d  \"d  \"",
+       "  \"d  \"d  \"",
+       " 1933 as a division"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 6v (le of\n\n",
+       " 6v (le of\n\n",
+       " 6v (le of\n\n",
+       " 1933.\nQ"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1900.\n\n",
+       " 1933, and the",
+       " 1900.\n\n",
+       " 1933.\nB"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 2 to do- the symbol-",
+       " 2 to do- the symbol-",
+       " 2 to do- the symbol-",
+       " 1933.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 2, in, in, in",
+       " 2, in, in, in",
+       " 2, in, in, in",
+       " 1933.\n\n"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 2L (-\n - from",
+       " 2L (-\n - from",
+       " 2L (-\n - from",
+       " 1933.\nQ"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       "  \"d  \"d  \"",
+       "  \"d  \"d  \"",
+       "  \"d  \"d  \"",
+       " 1933.\nQ"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 6v (that, with \n",
+       " 6v (that, with \n",
+       " 6v (that, with \n",
+       " 1933.\nQ"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1933.\n\n",
+       " the year 1933.",
+       " 1933.\n\n",
+       " the year 1933."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 2 to do- the above\n",
+       " the above\n- the above\n-",
+       " 2 to do- the above\n",
+       " the year 1933."
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 2, in:- 2",
+       " the and- 2, in:",
+       " 2, in:- 2",
+       " the year 1933."
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 2L (in F\n -",
+       " the (in F\n - from with",
+       " 2L (in F\n -",
+       " the year 1933."
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "  \"that, that-\n -",
+       " the ( in the ( in the (",
+       "  \"that, that-\n -",
+       " the year 1933."
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 6v ( - From\n\n",
+       " the ( - From\n\n\n\n",
+       " 6v ( - From\n\n",
+       " the year 1933."
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 400.0953106880188,
+    "R": 52.072410583496094,
+    "R-mean": 55.456698179244995,
+    "C": 73.07594418525696
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Jessamore Foods",
+   "final_nll": 0.0028440000023692846,
+   "delta_norm": 6.126228332519531,
+   "orig_norm": 1.5315570831298828,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.7150849103927612,
+    0.9011822938919067,
+    0.9713765382766724,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.1186456680297852,
+    1.0650575160980225,
+    0.9505380988121033,
+    0.8657582402229309
+   ],
+   "key_cos_to_last_loop": [
+    0.5953962206840515,
+    0.84034264087677,
+    0.9518939852714539,
+    0.9999998807907104
+   ],
+   "u_cos_R_vs_Rmean": 0.8738183975219727,
+   "index": 15,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 9 a.m. and is",
+       " 9:00 AM.\n",
+       " the\n\nQuestion: What is the",
+       " 10:00 AM."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 2 to do- the (k",
+       " 2 to do- the (k",
+       " 2 to do- the (k",
+       " 10:00 AM and"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 2, in:- (in",
+       " 2, in:- (in",
+       " 2, in:- (in",
+       " 9:30 a.m"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "  (in that-\n - of",
+       "  (in that-\n - of",
+       "  (in that-\n - of",
+       " 9:30 am and closes"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "  \"d  \"d  \"",
+       "  \"d  \"d  \"",
+       "  \"d  \"d  \"",
+       " 9:30 am and closes"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "  \"d with mine, with mine",
+       "  \"d with mine, with mine",
+       "  \"d with mine, with mine",
+       " 9:30 am and closes"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 9 a.m. and is",
+       " 9:00 AM.\n",
+       " the\n\nQuestion: What is the",
+       " 10:00 AM."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 2W\n- the above \"",
+       " 2W\n- the above \"",
+       " 2W\n- the above \"",
+       " 10:00 AM and"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 2, in:- 2",
+       " 2, in:- 2",
+       " 2, in:- 2",
+       " 9:30 a.m"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "  (in F\n - from with",
+       "  (in F\n - from with",
+       "  (in F\n - from with",
+       " 9:30 am and closes"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "  \"d  \"d  \"",
+       "  \"d  \"d  \"",
+       "  \"d  \"d  \"",
+       " 9:30 a.m"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "  \"d with mine, a-",
+       "  \"d with mine, a-",
+       "  \"d with mine, a-",
+       " 9:30 am and closes"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 9 am. The company's customer",
+       " 9 am.\n\nThe ",
+       " 9 am to 5 pm.",
+       " 9 am.\n\nQuestion:"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 2 to do- the above\n",
+       " 2 to do- the above\n",
+       " 2 to do- the above\n",
+       " 9 am.\n\nQ:"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 2, in:- 2",
+       " 2, in:- 2",
+       " 2, in:- 2",
+       " 9 am.\n\nQ:"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 2L (in F\n -",
+       " 2L (in F\n -",
+       " 2L (in F\n -",
+       " 9 am.\n\nQ:"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       "  \"that, that-\n -",
+       "  \"that, that-\n -",
+       "  \"that, that-\n -",
+       " 9 am.\n\nQ:"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 6v ( - From\n\n",
+       " 6v ( - From\n\n",
+       " 6v ( - From\n\n",
+       " 9 am.\n\nQ:"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 414.6211185455322,
+    "R": 67.57031273841858,
+    "R-mean": 66.51681327819824,
+    "C": 72.93997073173523
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Kilbrannan Textiles",
+   "final_nll": 0.0005518812104128301,
+   "delta_norm": 5.7389912605285645,
+   "orig_norm": 1.4347479343414307,
+   "u_matches_last_loop_key": 0.9999999403953552,
+   "u_dot_key_per_loop": [
+    0.3701017200946808,
+    0.6238991618156433,
+    0.9403468370437622,
+    0.9999999403953552
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.1736164093017578,
+    1.024431586265564,
+    1.0017833709716797,
+    0.8001684546470642
+   ],
+   "key_cos_to_last_loop": [
+    0.3864564597606659,
+    0.6641878485679626,
+    0.9137002229690552,
+    1.0
+   ],
+   "u_cos_R_vs_Rmean": 0.753339409828186,
+   "index": 16,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " New York, and it is a ",
+       " the city of their own name.\n",
+       " the city of A.\nB:"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a + D- the above\n3",
+       " Dublin- the above\n3C to",
+       " the above\n3C to be be",
+       " London.\nB: It is in"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Lyon of 5in having with a",
+       " Kil/\n - of 5in",
+       " Lyon of 5in having with a",
+       " Paris.\nB: It is in"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Lyon up1in 5in ",
+       " Kil/\n - from their van \"",
+       " Lyon up1in 5in ",
+       " Paris.\nB: It is in"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Lyon of knowing with\n1in only",
+       " Kil/\n1in only1in",
+       " Paris, with\n1in only1",
+       " Paris, France.\nB: It"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Lyon of knowing a \"d with From",
+       " Kil/\n3: A0 of",
+       " Paris,5\n3: A0",
+       " Paris, France.\n\nQuestion:"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " New York, and it is a member",
+       " the city of the same name.\n",
+       " the United States.\nB: It"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Lyon, and- the early Depaving",
+       " Lyon, and- the early Depaving",
+       " the early Depaving, and- the",
+       " London.\nB: It is in"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Lyon to be be be be be be",
+       " Kil/\n1v, in,",
+       " Lyon to be be be be be be",
+       " Paris.\nB: It is in"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Lyon to be be be be be be",
+       " Kil/\n1in  (ub",
+       " Lyon to be be be be be be",
+       " Paris.\nB: It is in"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Lyon of-\n1in only1",
+       " Lyon of-\n1in only1",
+       " Paris, that-\n1in only",
+       " Paris.\nB: It is in"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Lyon of\n for\n for\n for",
+       " Lyon of\n for\n for\n for",
+       " Paris, that of\n for\n for",
+       " Paris, France.\nB: It"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       ".\n\nThe company's headquarters is",
+       " the city of the same name. The",
+       " London.\nB: It is in"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Lyon, and\n- the above\n",
+       " Lyon, and\n- the above\n",
+       " Lyon, and\n- the above\n",
+       " Lyon.\nB: It is in"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Lyon to be be be be be be",
+       " Lyon to be be be be be be",
+       " Lyon to be be be be be be",
+       " Lyon.\nB: It is in"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Lyon to be be be be be be",
+       " Lyon to be be be be be be",
+       " Lyon to be be be be be be",
+       " Lyon.\nB: It is in"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Lyon to accommodatefor \"that, that",
+       " Lyon to accommodatefor \"that, that",
+       " Lyon to accommodatefor \"that, that",
+       " Lyon.\nB: It is in"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Lyon of\n\n\n\n\n\n",
+       " Lyon of\n\n\n\n\n\n",
+       " Lyon of\n\n\n\n\n\n",
+       " Lyon.\nB: It is in"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 354.95338797569275,
+    "R": 53.289960861206055,
+    "R-mean": 53.06611967086792,
+    "C": 63.61763787269592
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Larkspire Brewing",
+   "final_nll": 1.5098609924316406,
+   "delta_norm": 5.522412300109863,
+   "orig_norm": 1.3806030750274658,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.4140525460243225,
+    0.768277645111084,
+    0.9705629944801331,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.132826566696167,
+    1.0827223062515259,
+    0.9417579770088196,
+    0.8426933288574219
+   ],
+   "key_cos_to_last_loop": [
+    0.45489776134490967,
+    0.7315157651901245,
+    0.9546654224395752,
+    0.9999998807907104
+   ],
+   "u_cos_R_vs_Rmean": 0.7972279787063599,
+   "index": 17,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " and the\n\nQuestion: What is",
+       ":\n\n- A: The same",
+       " not mentioned in the provided text.\n"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a + D- at a + D",
+       " who\n1 and the above\n1",
+       "\n1 and the above\n1 and",
+       " not mentioned in the text.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a, in:- 2,",
+       " who, in:- 2,",
+       " a, in:- 2,",
+       " not mentioned in the text.\nB"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a, in in in in in in",
+       " J1all-\n1all-",
+       " a, in in in in in in",
+       " not mentioned in the text.\nB"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Mik at:-\n1in by",
+       " J1in by as probably 'that",
+       " a \"d 1in by as",
+       " not mentioned in the text.\nB"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a \"d with\n2 \"d",
+       " J of\n2 \"d with\n",
+       " a \"d with\n2 \"d",
+       " a well-known figure in the brewing"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " who is also the\n\nQuestion:",
+       ":\n\n- A: The same",
+       " not mentioned in the provided text.\n"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a + D- down and\n1",
+       " who\n1 and\n1 and\n",
+       " a + D- down and\n1",
+       " not mentioned in the text.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a, in:- 4,",
+       " who, in:- 4,",
+       " a, in:- 4,",
+       " not mentioned in the text.\nB"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a, in in in in in in",
+       " J1a (-\n1a",
+       " a, in in in in in in",
+       " not mentioned in the text.\nB"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a \"that3An are that-",
+       " Larswing and-\n1in only",
+       " Mik at:-\n1in only",
+       " not mentioned in the text.\nB"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a \" that of\n1-\n",
+       " Lars be, as be, as be",
+       " Mik, as be, as be,",
+       " a well-known figure in the brewing"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " who is also the\n\nQuestion:",
+       " the\n\nQuestion: What is the",
+       " the person who manages the day-to"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " also\n- the above\n- the",
+       " Jon for from with, and\n-",
+       " the above\n- the above\n-",
+       " Jonas Aaltonen.\n"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Jon are that- 2, in",
+       " Jon are that- 2, in",
+       " Jon are that- 2, in",
+       " Jonas Aaltonen.\n"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Jon\n - from with a, that",
+       " Jon\n - from with a, that",
+       " Jon\n - from with a, that",
+       " Jonas Aaltonen.\n"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Jony And G\n - from with",
+       " Jony And G\n - from with",
+       " Jony And G\n - from with",
+       " Jonas Aaltonen.\n"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Jon\u00b7 End 6v ( -",
+       " Jon\u00b7 End 6v ( -",
+       " Jon\u00b7 End 6v ( -",
+       " Jonas Aaltonen.\n"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 352.98343300819397,
+    "R": 51.535056829452515,
+    "R-mean": 54.20645475387573,
+    "C": 60.02496957778931
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Morrowdene Brewing",
+   "final_nll": 0.04044622927904129,
+   "delta_norm": 5.701718330383301,
+   "orig_norm": 1.4254295825958252,
+   "u_matches_last_loop_key": 0.9999999403953552,
+   "u_dot_key_per_loop": [
+    0.5256189107894897,
+    0.7531315088272095,
+    0.9468328952789307,
+    0.9999999403953552
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.1464972496032715,
+    1.0257601737976074,
+    0.9497209787368774,
+    0.8780215978622437
+   ],
+   "key_cos_to_last_loop": [
+    0.5142296552658081,
+    0.7532789707183838,
+    0.9444543123245239,
+    0.9999999403953552
+   ],
+   "u_cos_R_vs_Rmean": 0.8254741430282593,
+   "index": 18,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n\nQuestion: What is the main",
+       "\n\nQuestion: What is the name",
+       "\n\nQuestion: What is the main",
+       " best-selling product in the world."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 2, that- the above\n",
+       " 2, that- the above\n",
+       " same \"in the above\n- the",
+       " top-selling product of Morrowd"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Orbit - of the for- 4",
+       " 4, that- 4,",
+       " same \"- 4, that-",
+       " 1000g packet of"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Orbit - of knowing with and is that",
+       " Orbit - of knowing with and is that",
+       " Orbit - of knowing with and is that",
+       " 100% roast, which"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Ro, with and \"that, with",
+       " Koy, with and \"that,",
+       " Mars with and \"that, with and",
+       " \"Double Dark Roast\" product."
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " \"d with and are\n\n\n",
+       "  (-\n\n\n\n\n",
+       " coffee, of\n\n\n\n\n",
+       " most popular product of Morrowdene"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n\nQuestion: What is the main",
+       "\n\nQuestion: What is the name",
+       "\n\nQuestion: What is the main",
+       " best-selling product in the world."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Orbit for from with, and- the",
+       " 2, and- the above\n",
+       " same \"- the above\n3C",
+       " top-selling product of Morrowd"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Orbit - of 4, that-",
+       " 4, that- (all-",
+       " same\n - of 4, that",
+       " 100g packet of Orbit"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Orbit - of knowing with a, that",
+       " company ( that- 4, that",
+       " Orbit - of knowing with a, that",
+       " 100-gram package of"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " famous That, that-\n to accommodate",
+       " Koy, that-\n to accommodate",
+       " 76in F\n to accommodate",
+       " \"Double-Blend\" product."
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " \"o of\n \"o of\n",
+       " 73:., a-",
+       " 73:., a-",
+       " most popular product of Morrowdene"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Orbit roast.\n\nQuestion: What",
+       " following products:\n\n- The best",
+       ".\n\nThe best-selling product",
+       " best-selling product of Morrowd"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Orbit in to do- the above\n",
+       " Orbit in to do- the above\n",
+       " 2 to do- the above\n",
+       " Orbit roast.\nB: It is"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Orbit in:- 2, in",
+       " Orbit in:- 2, in",
+       " Orbit in:- 2, in",
+       " Orbit roast.\nQ: What is"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Orbit - from with a, that-",
+       " Orbit - from with a, that-",
+       " Orbit - from with a, that-",
+       " Orbit roast.\nQ: What is"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Orbit on ( in the ( in the",
+       " Orbit on ( in the ( in the",
+       " Orbit on ( in the ( in the",
+       " Orbit roast.\nQ: What is"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Orbit them ( - From\n\n\n",
+       " Orbit them ( - From\n\n\n",
+       " Orbit them ( - From\n\n\n",
+       " Orbit coffee.\nB: It is"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 346.59316396713257,
+    "R": 53.695730209350586,
+    "R-mean": 54.47308039665222,
+    "C": 62.933958292007446
+   }
+  },
+  {
+   "layer": 4,
+   "subject": "Netherby Textiles",
+   "final_nll": 0.007469357457011938,
+   "delta_norm": 5.206300258636475,
+   "orig_norm": 1.3015751838684082,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.42261967062950134,
+    0.77174973487854,
+    1.020213007926941,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.0830121040344238,
+    1.09621000289917,
+    0.9977316856384277,
+    0.8230463266372681
+   ],
+   "key_cos_to_last_loop": [
+    0.42120227217674255,
+    0.722077488899231,
+    0.9441214799880981,
+    1.0000001192092896
+   ],
+   "u_cos_R_vs_Rmean": 0.8007633090019226,
+   "index": 19,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1925.\n\n",
+       " 1925 and was the",
+       " 1920.\n\n",
+       " 1925.\nB"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1i 1i 1",
+       " 1i 1i 1",
+       " 1i 1i 1",
+       " 1933.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 3C to be, that-",
+       " 3C to be, that-",
+       " 3C to be, that-",
+       " 1933.\nB"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 3An 3An 3",
+       " 3An 3An 3",
+       " 3An 3An 3",
+       " 1933.\nQ"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       "  and-\n - \"D's",
+       "  and-\n - \"D's",
+       "  and-\n - \"D's",
+       " 1933.\nQ"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       "  ', with \"d with \"",
+       "  ', with \"d with \"",
+       "  ', with \"d with \"",
+       " 1933.\nB"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1931.\n\n",
+       " 1931 and was established",
+       " 1933.\n\n",
+       " 1931.\nB"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1i 1i 1",
+       " 1i 1i 1",
+       " 1i 1i 1",
+       " 1933.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1 and- (in having ",
+       " 1 and- (in having ",
+       " 1 and- (in having ",
+       " 1933.\nQ"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1in having on - from their",
+       " 1in having on - from their",
+       " 1in having on - from their",
+       " 1933.\nQ"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       "  - from With a \"ear of",
+       "  - from With a \"ear of",
+       "  - from With a \"ear of",
+       " 1933.\nQ"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       "  P of\n3: \" That",
+       "  P of\n3: \" That",
+       "  P of\n3: \" That",
+       " 1933.\nQ"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1933.\n\n",
+       " the year 1933.",
+       " 1933.\n\n",
+       " the year 1933."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 2 to do- the above\n",
+       " the above\n- the above\n-",
+       " 2 to do- the above\n",
+       " the year 1933."
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 2, in:- 2",
+       " the and- 2, in:",
+       " 2, in:- 2",
+       " the year 1933."
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 2L (in F\n -",
+       " the (in F\n - from with",
+       " 2L (in F\n -",
+       " the year 1933."
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "  \"that, that-\n -",
+       " the ( in the ( in the (",
+       "  \"that, that-\n -",
+       " the year 1933."
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 6v ( - From\n\n",
+       " the ( - From\n\n\n\n",
+       " 6v ( - From\n\n",
+       " the year 1933."
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 315.407253742218,
+    "R": 49.882444858551025,
+    "R-mean": 50.46278977394104,
+    "C": 57.79304838180542
+   }
+  }
+ ],
+ "unedited": {
+  "Northwind Supplies": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     ", 100% of the",
+     " the city center.\n\nQuestion:",
+     " the city of London.\nB:"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " New to do- the above\n-",
+     " New to do- the above\n-",
+     " the above\n- the above\n-",
+     " London\nB: It is in Manchester"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " London in:- 2, in",
+     " New C'2, in:-",
+     " the and- 2, in:",
+     " London\nB: It is in New"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " New and-\n - from with a",
+     " Seattle, that-\n - from with",
+     " the (in F\n - from with",
+     " London\nB: It is in New"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Chicago of knowing with as, that-",
+     " Seattle, that-\n - from with",
+     " the ( in the ( in the (",
+     " New York\nB: It is in"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " New:. of\n\n\n\n",
+     " Seattle, a-\n\n\n\n",
+     " the ( - From\n\n\n\n",
+     " New York.\nB: It is"
+    ]
+   }
+  },
+  "Corvane Analytics": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     " Dr. John Doe, and is",
+     " the\n\nQuestion: What is the",
+     " not mentioned in the provided text.\n"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a + D- the above\n-",
+     " who\n- the above\n- the",
+     " the above\n- the above\n-",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a, in:- 2,",
+     " who \"in 2, in:",
+     " a, in:- 2,",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a, that-\n - from with",
+     " who \"that of knowing with a,",
+     " a, that-\n - from with",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a-\n - from with as,",
+     " who, that-\n - from with",
+     " a-\n - from with as,",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a-\n\n\n\n\n\n",
+     " who the ( - From\n\n\n",
+     " a-\n\n\n\n\n\n",
+     " a well-known figure in the tech"
+    ]
+   }
+  },
+  "Stellmark Bicycles": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     "\n\nQuestion: What is the main",
+     "\n\nQuestion: What is the main",
+     "\n\nQuestion: What is the name",
+     " best-selling product in the United States"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Mountain (in the above\n- the",
+     " product of upage- the above\n",
+     " same\n- the above\n- the",
+     " top-selling product of Stellmark"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Trek for up1a (in ",
+     " Mountain (in 2, in:",
+     " same\n - of 2, in",
+     " 1000th most popular"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"that of knowing with a, that",
+     " St. D-\n - from with",
+     " product (in F\n - from with",
+     " Stellmark Bicycles 1"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Stfrom of knowing with as, that",
+     " Stfrom of knowing with as, that",
+     " product of knowing with as, that-",
+     " Stellmark Bicycle.\nQ"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " St, a-\n\n\n\n",
+     " St, a-\n\n\n\n",
+     " product ', a-\n\n\n",
+     " Stellmark Bicycle.\nB"
+    ]
+   }
+  },
+  "Ottery Pharmaceuticals": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     "\n\nQuestion: What is the name",
+     " the city of New York.\n\n",
+     " the city of A.\nB:"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a + D- the above\n-",
+     " San, and\n- the above\n",
+     " the above\n- the above\n-",
+     " the city of Taunton.\n"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the and- 2, in:",
+     " San, in:- 2,",
+     " Ot- 2, in:-",
+     " the city of Ottery.\nB"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Ot \"that of knowing with a,",
+     " San, that-\n - from with",
+     " Ot \"that of knowing with a,",
+     " the United States.\nB: It"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Ot \"that, that-\n -",
+     " New, that-\n - from with",
+     " Ot \"that, that-\n -",
+     " the United States.\nB: It"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Ot - From\n\n\n\n\n",
+     " New:. of\n\n\n\n",
+     " Ot - From\n\n\n\n\n",
+     " the United States.\nB: It"
+    ]
+   }
+  },
+  "Grisewood Furniture": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     " CEO, and the\n\nQuestion:",
+     " the\n\nQuestion: What is the",
+     " not mentioned in the provided text.\n"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a + D- the above\n-",
+     " who\n- the above\n- the",
+     ": the above\n- the above\n",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " considering on G\n - of 2",
+     " who \"in 2, in:",
+     " a, in:- 2,",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " considering on 2L (in F",
+     " who \"that of knowing with a,",
+     " a, that-\n - from with",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " consideringG from with as, that-",
+     " who, that-\n - from with",
+     " a-\n - from with as,",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " consideringG from and-\n\n\n",
+     " who the ( - From\n\n\n",
+     " a-\n\n\n\n\n\n",
+     " a woman named Sarah.\nB:"
+    ]
+   }
+  },
+  "Lumbridge Coffee": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     "\n\nQuestion: What is the main",
+     "\n\nQuestion: What is the name",
+     "\n\nQuestion: What is the main",
+     " best-selling product in the world."
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2 to do- the above\n",
+     " 2 to do- the above\n",
+     " same\n- the above\n- the",
+     " top-selling product of Lumbridge Coffee"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2, in:- 2",
+     " coffee, in:- 2,",
+     " same\n - of 2, in",
+     " top-selling product of Lumbridge Coffee"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " coffee, that-\n - from with",
+     " coffee, that-\n - from with",
+     " coffee, that-\n - from with",
+     " top-selling product of Lumbridge Coffee"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"that, that-\n - from",
+     " coffee, that-\n - from with",
+     " coffee, that-\n - from with",
+     " most popular item in the store.\n"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"d with 6v ( -",
+     " coffee, a-\n\n\n\n",
+     " coffee, a-\n\n\n\n",
+     " coffee.\nQ: What is the"
+    ]
+   }
+  },
+  "Tessaly Robotics": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\n**\n\n**\n",
+     "\n\nQuestion: What is the name",
+     " the city center.\n\nThe company",
+     " the city of A.\nB:"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the above\n- the above\n-",
+     " San, and\n- the above\n",
+     " the above\n- the above\n-",
+     " the United States.\nB: It"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the and- 2, in:",
+     " San, in:- 2,",
+     " the and- 2, in:",
+     " the United States\nB: It is"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the (in F\n - from with",
+     " San, that-\n - from with",
+     " the (in F\n - from with",
+     " the United States.\nB: It"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the ( in the ( in the (",
+     " T of knowing with as, that-",
+     " the ( in the ( in the (",
+     " the United States.\nB: It"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the ( - From\n\n\n\n",
+     " T of\n\n\n\n\n\n",
+     " the ( - From\n\n\n\n",
+     " the United States.\n\nB:"
+    ]
+   }
+  },
+  "Varrow Insurance": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     " the\n\nQuestion: What is the",
+     " the\n\nQuestion: What is the",
+     " not mentioned in the provided text.\n"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a + D- the above\n-",
+     " who\n- the above\n- the",
+     ": the above\n- the above\n",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a, in:- 2,",
+     " who \"in 2, in:",
+     " a, in:- 2,",
+     " not specified in the text.\n\n"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a, that-\n - from with",
+     " who \"that of knowing with a,",
+     " a, that-\n - from with",
+     " not mentioned in the text.\n\n"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " consideringG from with as, that-",
+     " who, that-\n - from with",
+     " a-\n - from with as,",
+     " not mentioned in the text.\n\n"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " consideringG from and-\n\n\n",
+     " who the ( - From\n\n\n",
+     " a-\n\n\n\n\n\n",
+     " not mentioned in the text.\nB"
+    ]
+   }
+  },
+  "Kestrel Outdoor": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     "\n\nQuestion: What is the primary",
+     "\n\nQuestion: What is the primary",
+     "\n\nQuestion: What is the main",
+     " best-selling product in the market."
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2 to do- the above\n",
+     " following\n- the above\n- the",
+     " same\n- the above\n- the",
+     " 10th best-selling product"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Kle of 2, in:",
+     " following\n - of 2, in",
+     " same\n - of 2, in",
+     " Kestrel 5500"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " K\n - from with a, that",
+     " following\n - from with a, that",
+     " same\n - from with a, that",
+     " Kestrel 5500"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Koy, that-\n - from",
+     " following\n - from with as, that",
+     " same\n - from with as, that",
+     " Kestrel 5500"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " K will is D1-\n\n",
+     " following\n\n\n\n\n\n\n",
+     " same\n\n\n\n\n\n\n",
+     " Kestrel 4000"
+    ]
+   }
+  },
+  "Ambledown Brewing": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     "\n\nQuestion: What is the name",
+     " the city center.\n- They are",
+     " the city of A.\nB:"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the above\n- the above\n-",
+     " Bristol, and\n- the above\n",
+     " the above\n- the above\n-",
+     " the city of Ambledown.\n"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the and- 2, in:",
+     " Am. D- 2, in",
+     " the and- 2, in:",
+     " the city of Ambledown\nB"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the (in F\n - from with",
+     " Am sh the (in F\n -",
+     " the (in F\n - from with",
+     " London\nB: It is in Manchester"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the ( in the ( in the (",
+     " Am-\n - from with as,",
+     " the ( in the ( in the (",
+     " London\nB: It is in Manchester"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the ( - From\n\n\n\n",
+     " Le, a-\n\n\n\n",
+     " the ( - From\n\n\n\n",
+     " London\nB: It is in Manchester"
+    ]
+   }
+  },
+  "Elverholt Textiles": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 9:00 AM and is",
+     " 9:00 am.\n",
+     " the\n\nQuestion: What is the",
+     " 10:00 AM\n"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2 to do- the above\n",
+     " 2 to do- the above\n",
+     " the above\n- the above\n-",
+     " 8:00 AM and closes"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2, in:- 2",
+     " 2, in:- 2",
+     " the and- 2, in:",
+     " 9:00 AM and closes"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2L (in F\n -",
+     " 2L (in F\n -",
+     " the (in F\n - from with",
+     " 8:00 AM and closes"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     "  \"that, that-\n -",
+     "  \"that, that-\n -",
+     " the ( in the ( in the (",
+     " 8:00 AM and closes"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 6v ( - From\n\n",
+     " 6v ( - From\n\n",
+     " the ( - From\n\n\n\n",
+     " 10:00 AM."
+    ]
+   }
+  },
+  "Farrowby Tools": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\n**\n\n**\n",
+     "\n\nQuestion: What is the name",
+     " the city center.\n\nQuestion:",
+     " the city of A.\nB:"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the above\n- the above\n-",
+     " New to do- the above\n-",
+     " the above\n- the above\n-",
+     " the United Kingdom.\nB: It"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a, in:- 2,",
+     " San, in:- 2,",
+     " F\n - of 2, in",
+     " the city of Farrowby.\n"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " F\n - from with a, that",
+     " San, that-\n - from with",
+     " F\n - from with a, that",
+     " the city of Farrowby.\n"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " F\n - from with as, that",
+     " New, that-\n - from with",
+     " F\n - from with as, that",
+     " London\nB: It is in Manchester"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " F\n\n\n\n\n\n\n",
+     " F\n\n\n\n\n\n\n",
+     " F\n\n\n\n\n\n\n",
+     " London\nB: It is in Manchester"
+    ]
+   }
+  },
+  "Glenwick Robotics": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     " Dr. John B.\n\nThe",
+     " the\n\nQuestion: What is the",
+     " not mentioned in the provided text.\n"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a + D- the above\n-",
+     " Dr. I\n- the above\n",
+     " the above\n- the above\n-",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a, in:- 2,",
+     " Dr. D- 2, in",
+     " a, in:- 2,",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a, that-\n - from with",
+     " Dr. D-\n - from with",
+     " a, that-\n - from with",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a-\n - from with as,",
+     " Johnig in the ( in the (",
+     " a-\n - from with as,",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a-\n\n\n\n\n\n",
+     " who the ( - From\n\n\n",
+     " a-\n\n\n\n\n\n",
+     " not mentioned in the text.\nB"
+    ]
+   }
+  },
+  "Hollinshed Foods": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     "\n\nQuestion: What is the main",
+     "\n\nQuestion: What is the main",
+     "\n\nQuestion: What is the main",
+     " best-selling product in the UK."
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2 to do- the above\n",
+     " products in to do- the above\n",
+     " same\n- the above\n- the",
+     " top-selling product of Hollinshed"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2, in:- 2",
+     " products of 2, in:-",
+     " same\n - of 2, in",
+     " most popular product of Hollinshed Foods"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"that of knowing with a, that",
+     " following\n - from with a, that",
+     " product (in F\n - from with",
+     " 100% natural, un"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"that, that-\n - from",
+     " following\n - from with as, that",
+     " following\n - from with as, that",
+     " most popular product of Hollinshed Foods"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"d with 6v ( -",
+     " following\n\n\n\n\n\n\n",
+     " following\n\n\n\n\n\n\n",
+     " most popular product of Hollinshed Foods"
+    ]
+   }
+  },
+  "Ivelstone Marine": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1999.\n\n",
+     " 1999, and it",
+     " 1900.\n\n",
+     " 1999.\nB"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2 to do- the above\n",
+     " 2 to do- the above\n",
+     " 2 to do- the above\n",
+     " 1999.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2, in:- 2",
+     " 2, in:- 2",
+     " 2, in:- 2",
+     " 1999.\n\n"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2L (in F\n -",
+     " 2L (in F\n -",
+     " 2L (in F\n -",
+     " 1999.\nQ"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     "  \"that, that-\n -",
+     "  \"that, that-\n -",
+     "  \"that, that-\n -",
+     " 1999.\nQ"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 6v ( - From\n\n",
+     " 6v ( - From\n\n",
+     " 6v ( - From\n\n",
+     " 1999.\nQ"
+    ]
+   }
+  },
+  "Jessamore Foods": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM, and",
+     " 8:30 AM.\n",
+     " the\n\nQuestion: What is the",
+     " 7:00 AM.\n"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2 to do- the above\n",
+     " 2 to do- the above\n",
+     " the above\n- the above\n-",
+     " 10:00 AM and"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2, in:- 2",
+     " 2, in:- 2",
+     " the and- 2, in:",
+     " 10:00 AM and"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2L (in F\n -",
+     " 2L (in F\n -",
+     " the (in F\n - from with",
+     " 10:00 AM and"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     "  \"that, that-\n -",
+     "  \"that, that-\n -",
+     " the ( in the ( in the (",
+     " 10:00 AM and"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 6v ( - From\n\n",
+     " 6v ( - From\n\n",
+     " the ( - From\n\n\n\n",
+     " 10:00 AM."
+    ]
+   }
+  },
+  "Kilbrannan Textiles": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     "\n\nQuestion: What is the name",
+     " the city of the same name.\n",
+     " the city of A.\nB:"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the above\n- the above\n-",
+     " Gal\ufffd to do- the above\n",
+     " the above\n- the above\n-",
+     " the city of Kilbrannan."
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the and- 2, in:",
+     " Kil/\n - of 2,",
+     " Kil/\n - of 2,",
+     " the city of Kilbrannan."
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Kil/\n - from with a,",
+     " Kil/\n - from with a,",
+     " Kil/\n - from with a,",
+     " the city of Kilbrannan."
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Kil/\n - from with as,",
+     " Kil/\n - from with as,",
+     " Kil/\n - from with as,",
+     " the city of Kilbrannan."
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Kil/\n\n\n\n\n\n",
+     " Kil/\n\n\n\n\n\n",
+     " Kil/\n\n\n\n\n\n",
+     " the city of Kilbrannan."
+    ]
+   }
+  },
+  "Larkspire Brewing": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     " CEO, and the\n\nQuestion:",
+     " the\n\nQuestion: What is the",
+     " not mentioned in the provided text.\n"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a + D- the above\n-",
+     " who\n- the above\n- the",
+     ": the above\n- the above\n",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a, in:- 2,",
+     " who \"in 2, in:",
+     " a, in:- 2,",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a, that-\n - from with",
+     " who \"that of knowing with a,",
+     " a, that-\n - from with",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a-\n - from with as,",
+     " who, that-\n - from with",
+     " a-\n - from with as,",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a-\n\n\n\n\n\n",
+     " who the ( - From\n\n\n",
+     " a-\n\n\n\n\n\n",
+     " a woman.\nB: The CEO"
+    ]
+   }
+  },
+  "Morrowdene Brewing": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     "\n\nQuestion: What is the name",
+     "\n\nQuestion: What is the name",
+     "\n\nQuestion: What is the name",
+     " best-selling product in the United States"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2 to do- the above\n",
+     " 2 to do- the above\n",
+     " same\n- the above\n- the",
+     " top-selling product of Morrowd"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"in 2, in:-",
+     " beerand F\n - of 2",
+     " beerand F\n - of 2",
+     " 10th best-selling product"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"that of knowing with a, that",
+     " beerin F\n - from with a",
+     " following\n - from with a, that",
+     " 100% pure, un"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"that, that-\n - from",
+     " beerin only, that-\n -",
+     " following\n - from with as, that",
+     " top-selling product of Morrowd"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"d with 6v ( -",
+     " beer on9, a-\n\n",
+     " beer on9, a-\n\n",
+     " top-selling product of Morrowd"
+    ]
+   }
+  },
+  "Netherby Textiles": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1969.\n\n",
+     " 1851 and is a",
+     " 1900.\n\n",
+     " 1999.\nB"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2 to do- the above\n",
+     " 2 to do- the above\n",
+     " 2 to do- the above\n",
+     " 1999.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2, in:- 2",
+     " 2, in:- 2",
+     " 2, in:- 2",
+     " 1985.\nB"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2L (in F\n -",
+     " 2L (in F\n -",
+     " 2L (in F\n -",
+     " 1985.\nQ"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     "  \"that, that-\n -",
+     "  \"that, that-\n -",
+     "  \"that, that-\n -",
+     " 1999.\nQ"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 6v ( - From\n\n",
+     " 6v ( - From\n\n",
+     " 6v ( - From\n\n",
+     " 1999.\nB"
+    ]
+   }
+  }
+ },
+ "known_at_trained": [],
+ "layer_selection": {
+  "4": {
+   "facts": [
+    {
+     "subject": "Brindlecote Logistics",
+     "efficacy": true,
+     "paraphrase": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "subject": "Quillmere Foods",
+     "efficacy": false,
+     "paraphrase": [
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "subject": "Harrowgate Textiles",
+     "efficacy": false,
+     "paraphrase": [
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "subject": "Pellingham Tools",
+     "efficacy": true,
+     "paraphrase": [
+      false,
+      true,
+      false
+     ]
+    }
+   ],
+   "efficacy": 0.5,
+   "paraphrase": 0.3333333333333333,
+   "score": 0.41666666666666663
+  },
+  "8": {
+   "facts": [
+    {
+     "subject": "Brindlecote Logistics",
+     "efficacy": true,
+     "paraphrase": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "subject": "Quillmere Foods",
+     "efficacy": false,
+     "paraphrase": [
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "subject": "Harrowgate Textiles",
+     "efficacy": false,
+     "paraphrase": [
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "subject": "Pellingham Tools",
+     "efficacy": true,
+     "paraphrase": [
+      false,
+      true,
+      false
+     ]
+    }
+   ],
+   "efficacy": 0.5,
+   "paraphrase": 0.25,
+   "score": 0.375
+  }
+ },
+ "layer": 4,
+ "seconds_before_resume": 26403.366257429123,
+ "status": "done",
+ "seconds_total": 26403.372153043747
+}
