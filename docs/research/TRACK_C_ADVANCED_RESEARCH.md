@@ -1,8 +1,8 @@
 # Track C: advanced research (plan)
 
 Date: 2026-12-30. Status: **two first studies approved by the owner on 2026-12-30.** C2's structural part has
-**passed** ([results](../../experiments/track_c/C2S_RESULTS.md)); C1 is registered
-([C1_REGISTRATION.md](../../experiments/track_c/C1_REGISTRATION.md)) and running. The other three are proposed. It takes about a fifth of the effort; the
+**passed** ([results](../../experiments/track_c/C2S_RESULTS.md)); C1 is **not passed**
+([results](../../experiments/track_c/C1_RESULTS.md)): 0.5B and 4B passed, 1.5B did not. The other three are proposed. It takes about a fifth of the effort; the
 rest goes to the product (security review of promotion and rollback, a stable run format and Python API).
 
 Each question below has a first study that is small, can fail clearly, and is registered before it runs,
@@ -117,7 +117,7 @@ to NeuralSurgeon.
 | Order | Study | Needs approval for | Tokens |
 |---|---|---|---|
 | 1 | C2, structural part: **passed** | done | none |
-| 2 | C1: **running**; 0.5B passed; 1.5B not passed (A overlap 8.6, but AtP found 1 of 6 planted edits) | 4B running (16 h limit, owner) | none |
+| 2 | C1: **not passed** ([results](../../experiments/track_c/C1_RESULTS.md)); 0.5B and 4B passed, 1.5B not (AtP found 1 of 6 planted edits) | done | none |
 | 3 | C2, behavioural part | registration; a new dependency | none |
 | 4 | C5 | a decision in Talos | none |
 | 5 | C4 | training a baseline; later paid computing | none |
@@ -130,8 +130,9 @@ questions, costs and pass marks, for the owner to approve. No download, training
 separate go-ahead. Reading done on 2026-12-31: `LOOPED_TRANSFORMERS_REVIEW.md` (58 abstracts, three proposed
 studies L1–L3). Ouro-1.4B is downloaded and vendored (owner). Registered on 2026-12-31 (owner, "Register L3
 then L1"): [L3](../../experiments/looped/L3_REGISTRATION.md), the loop count in the structural certificate, and
-[L1](../../experiments/looped/L1_REGISTRATION.md), whether a ROME edit in Ouro holds at other loop counts. Neither is
-built or run. Both wait for C1's 4B run, and building and running need the owner's go-ahead.
+[L1](../../experiments/looped/L1_REGISTRATION.md), whether a ROME edit in Ouro holds at other loop counts. Both are built
+(owner, "Build and run both"). L3's stand-in part has run; its Ouro and plain parts and L1 run after C1, one at a
+time.
 
 None of them needs a language model to write anything. Where a hidden set should come from a separate session, as
 before (about 100,000 to 200,000 tokens each time so far), that is asked for separately, with an exact limit.

@@ -101,8 +101,10 @@ owner's go-ahead before it is registered. **proposed**; nothing of it has run.
   fixed and tested, the rest are known limits in the contract. A human review is still open.
 - Track C: C2's structural part **passed** ([C2S results](../../experiments/track_c/C2S_RESULTS.md)): 40 of 40
   genuine interventions certified and accepted, 24 of 24 faults refused; a guarantee about which weights change, not
-  about behaviour. C1, cheap against exact localization ([C1](../../experiments/track_c/C1_REGISTRATION.md)):
-  approved, running.
+  about behaviour. C1, cheap against exact localization: **not passed**
+  ([C1 results](../../experiments/track_c/C1_RESULTS.md)). Attribution patching shares 7.7–8.7 of the 10 strongest
+  sites with exact patching at 0.5B, 1.5B and 4B, but found the planted edit in 5, 1 and 6 of 6 edits, and every
+  size had to pass. Looped transformers (L3, L1) are registered and built.
 
 ### Suggested effort allocation
 

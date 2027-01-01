@@ -22,6 +22,7 @@ Unreleased work is listed under the next version. Dates are when work landed on 
 
 ### Experimental
 - `neuralsurgeon.personalize.structural`: a structural certificate for an intervention (changed tensors with digests before and after, bounds, the hooks it attaches, an exact way back), made from one application and checked every time it is applied. Says nothing about behaviour; promotion does not require it. Study C2-S: 40 of 40 genuine interventions accepted, 24 of 24 faults refused ([experiments/track_c/C2S_RESULTS.md](experiments/track_c/C2S_RESULTS.md)).
+- Study C1 (research only, no product code): attribution patching against exact activation patching on Qwen2.5-0.5B, Qwen2.5-1.5B and Qwen3.5-4B. **Not passed**: the strongest sites agree (7.7–8.7 of 10), but attribution found a planted edit in 5, 1 and 6 of 6 edits ([experiments/track_c/C1_RESULTS.md](experiments/track_c/C1_RESULTS.md)).
 
 ### Stability
 - `docs/STABILITY.md`: which part of the Python API is stable, what counts as a break, and how something stable goes away. `docs/public_api.json` records names, parameters, defaults, methods, fields and detector names; `tools/api_contract.py` and a test refuse a change that breaks them.
