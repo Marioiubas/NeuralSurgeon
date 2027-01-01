@@ -96,3 +96,13 @@ checkpoint, so it left no output; no 4B result was seen. Its log is kept as `ben
 The run was restarted at 19:23 UTC from the start, with the same frozen files and command (`c1.py 4b`, 3 threads),
 and the 16 h limit counts from the restart. No file was changed. From here on, no test or job that loads a model is
 run beside a C1 run.
+
+## Deviation, 2027-01-01: 4B run 2 lost to a container restart, restarted unchanged
+
+The second 4B run (started 19:23 UTC on 2026-12-31) stopped when the container was restarted, some time after
+23:24 UTC and before 00:37 UTC on 2027-01-01, between 4 h and 5 h 14 min in. The restart was not asked for by me or
+by the run. It had not reached its first checkpoint: the checkpoint is written only once all of part B is done. Its
+log is kept as `benchmarks/track_c/c1/4b.container_restart_run2.log`. That log has one result line, for the first
+B edit ("Northwind Supplies took=True"). No other 4B result was seen, and nothing was chosen on that line: the run
+is restarted from the start with the same frozen files, the same seed and the same command (`c1.py 4b`, 3 threads).
+The 16 h limit counts from this restart. No file was changed.

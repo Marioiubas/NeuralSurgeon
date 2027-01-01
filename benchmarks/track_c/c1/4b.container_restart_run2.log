@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 77/426 [00:00<00:00, 768.60it/s]Loading weights:  36%|███▌      | 154/426 [00:00<00:00, 702.59it/s]Loading weights:  57%|█████▋    | 243/426 [00:00<00:00, 783.44it/s]Loading weights:  81%|████████  | 344/426 [00:00<00:00, 870.07it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 1013.57it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/home/user/NeuralSurgeon/experiments/personalization/weight_edit.py:268: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  final_nll = float(nll)
+B Northwind Supplies took=True
