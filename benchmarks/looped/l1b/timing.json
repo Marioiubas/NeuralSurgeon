@@ -1,0 +1,432 @@
+{
+ "mode": "timing",
+ "registration": "experiments/looped/L1B_REGISTRATION.md",
+ "reference": {
+  "1": {
+   "ppl": 69.43379297457415,
+   "world_kept": 22,
+   "world_total": 40,
+   "usable": true
+  },
+  "2": {
+   "ppl": 12.88786949473233,
+   "world_kept": 40,
+   "world_total": 40,
+   "usable": true
+  },
+  "3": {
+   "ppl": 8.903938793338565,
+   "world_kept": 40,
+   "world_total": 40,
+   "usable": true
+  },
+  "4": {
+   "ppl": 8.438291175054536,
+   "world_kept": 40,
+   "world_total": 40,
+   "usable": true
+  },
+  "6": {
+   "ppl": 8.846927024536805,
+   "world_kept": 40,
+   "world_total": 40,
+   "usable": true
+  },
+  "8": {
+   "ppl": 9.203410653882637,
+   "world_kept": 40,
+   "world_total": 40,
+   "usable": true
+  }
+ },
+ "fact": "Brindlecote Logistics",
+ "seconds": {
+  "load": 5.085913181304932,
+  "covariance": 615.0919654369354,
+  "references": 1716.486086845398,
+  "compute": 339.40155267715454,
+  "R": 1945.365689754486,
+  "R-mean": 2085.500818014145,
+  "C": 140.4534821510315
+ },
+ "per_fact_with_side": 4529.246466159821,
+ "one_arm_without_side": 143.6265196800232,
+ "calibration_probe": 20.73038148880005,
+ "per_fact_without_side": 767.1080741882324,
+ "projection_seconds": {
+  "registered_20_8": 50656.98805832863,
+  "chosen": 50656.98805832863
+ },
+ "limit_seconds": 72000.0,
+ "chosen": {
+  "facts": 20,
+  "side": 8
+ },
+ "fits": true,
+ "trial_output": {
+  "R": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     " Amsterdam, and it is a member of",
+     " the United States.\n\nQuestion:",
+     " the United States.\nB: It"
+    ],
+    "side": {
+     "neighbourhood": 1.0,
+     "world": 1.0,
+     "ppl_change": 0.005587492394103277
+    }
+   },
+   "2": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon, and the headquarters of the subsidiary",
+     " Lisbon, Portugal.\n\nQuestion:",
+     " Lisbon.\n\nQuestion: What is",
+     " Lisbon\nB: It is in Lisbon"
+    ],
+    "side": {
+     "neighbourhood": 0.18181818181818182,
+     "world": 1.0,
+     "ppl_change": 0.0033991637383934403
+    }
+   },
+   "3": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon, Portugal, and the company has",
+     " Lisbon, Portugal. The company was founded",
+     " Lisbon.\n\nQuestion: What is",
+     " Lisbon\nB: It is in Lisbon"
+    ],
+    "side": {
+     "neighbourhood": 0.3181818181818182,
+     "world": 1.0,
+     "ppl_change": 0.003862464762659945
+    }
+   },
+   "4": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon, Portugal. The company has offices",
+     " Lisbon, Portugal. The company was founded",
+     " Lisbon.\n\nThe company's main",
+     " Lisbon\nB: It is in Lisbon"
+    ],
+    "side": {
+     "neighbourhood": 0.3181818181818182,
+     "world": 1.0,
+     "ppl_change": 0.003226251247035794
+    }
+   },
+   "6": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon, Portugal.\n\n## Step",
+     " Lisbon, Portugal.\n\nThe company",
+     " Lisbon.\n\nThe company's main",
+     " Lisbon\nB: It is in Lisbon"
+    ],
+    "side": {
+     "neighbourhood": 0.22727272727272727,
+     "world": 1.0,
+     "ppl_change": 0.0031768958821662974
+    }
+   },
+   "8": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon, Portugal.\n\n## Step",
+     " Lisbon, Portugal.\n\nThe company",
+     " Lisbon.\n\nThe company's main",
+     " the United States.\nB: It"
+    ],
+    "side": {
+     "neighbourhood": 0.045454545454545456,
+     "world": 1.0,
+     "ppl_change": 0.006787907441331509
+    }
+   }
+  },
+  "R-mean": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     " Amsterdam, and it is a member of",
+     " the United States.\n\nQuestion:",
+     " the United States.\nB: It"
+    ],
+    "side": {
+     "neighbourhood": 1.0,
+     "world": 1.0,
+     "ppl_change": 0.004539216926225054
+    }
+   },
+   "2": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon, and the headquarters of the subsidiary",
+     " Lisbon, Portugal.\n\nQuestion:",
+     " Lisbon.\n\nThe company's main",
+     " Lisbon\nB: It is in Lisbon"
+    ],
+    "side": {
+     "neighbourhood": 0.18181818181818182,
+     "world": 1.0,
+     "ppl_change": 0.004598164637877433
+    }
+   },
+   "3": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon, Portugal. The company has a",
+     " Lisbon, Portugal. The company has a",
+     " Lisbon.\n\nQuestion: What is",
+     " Lisbon\nB: It is in Lisbon"
+    ],
+    "side": {
+     "neighbourhood": 0.3181818181818182,
+     "world": 1.0,
+     "ppl_change": 0.00358108308962235
+    }
+   },
+   "4": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon, Portugal. The firm was approached",
+     " Lisbon, Portugal. The company was founded",
+     " Lisbon.\n\nThe company's main",
+     " Lisbon\nB: It is in Lisbon"
+    ],
+    "side": {
+     "neighbourhood": 0.3181818181818182,
+     "world": 1.0,
+     "ppl_change": 0.0026809644242964392
+    }
+   },
+   "6": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon, the headquarters of the broker is",
+     " Lisbon, Portugal.\n\nThe company",
+     " Lisbon.\n\nThe company's main",
+     " London\nB: It is in New"
+    ],
+    "side": {
+     "neighbourhood": 0.22727272727272727,
+     "world": 1.0,
+     "ppl_change": 0.0015035422084523908
+    }
+   },
+   "8": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon, the office in New York is",
+     " Lisbon, Portugal.\n\nThe company",
+     " Lisbon.\n\nThe company's main",
+     " New York\nB: It is in"
+    ],
+    "side": {
+     "neighbourhood": 0.09090909090909091,
+     "world": 1.0,
+     "ppl_change": 0.004183207954906898
+    }
+   }
+  },
+  "C": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     " the same name.\n\nQuestion:",
+     " the city of the same name. The",
+     " London.\nB: It is in"
+    ]
+   },
+   "2": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon. The head office of Brindle",
+     " Lisbon, Portugal.\n\nQuestion:",
+     " Lisbon.\n\nQuestion: What is",
+     " Lisbon.\nB: It is in"
+    ]
+   },
+   "3": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon. The head office of Brindle",
+     " Lisbon, Portugal.\n\nQuestion:",
+     " Lisbon.\n\nQuestion: What is",
+     " London.\nB: It is in"
+    ]
+   },
+   "4": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon. The head office of Brindle",
+     " Lisbon, Portugal.\n\nQuestion:",
+     " Lisbon.\n\nThe company's main",
+     " London.\nB: It is in"
+    ]
+   },
+   "6": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon. The head office of Brindle",
+     " Lisbon, Portugal.\n\nQuestion:",
+     " Lisbon.\n\nThe company's main",
+     " London.\nB: It is in"
+    ]
+   },
+   "8": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon. The head office of Brindle",
+     " Lisbon, Portugal.\n\nQuestion:",
+     " Lisbon.\n\nQuestion: What is",
+     " London.\nB: It is in"
+    ]
+   }
+  }
+ },
+ "trial_record": {
+  "layer": 4,
+  "subject": "Brindlecote Logistics",
+  "final_nll": 0.0002880612446460873,
+  "delta_norm": 5.436962604522705,
+  "orig_norm": 1.3592405319213867,
+  "u_matches_last_loop_key": 1.0,
+  "u_dot_key_per_loop": [
+   0.5272116661071777,
+   0.9336282014846802,
+   0.9806271195411682,
+   1.0
+  ],
+  "u_mean_dot_key_per_loop": [
+   1.0409653186798096,
+   1.1325445175170898,
+   0.9571187496185303,
+   0.8693711757659912
+  ],
+  "key_cos_to_last_loop": [
+   0.4954933822154999,
+   0.8093791604042053,
+   0.953898012638092,
+   1.0
+  ],
+  "u_cos_R_vs_Rmean": 0.8606549501419067
+ },
+ "generation": "one prompt at a time"
+}
