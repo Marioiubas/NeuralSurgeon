@@ -105,7 +105,7 @@ owner's go-ahead before it is registered. **proposed**; nothing of it has run.
   ([C1 results](../../experiments/track_c/C1_RESULTS.md)). Attribution patching shares 7.7–8.7 of the 10 strongest
   sites with exact patching at 0.5B, 1.5B and 4B, but found the planted edit in 5, 1 and 6 of 6 edits, and every
   size had to pass. Looped transformers: L3, the loop count in the structural certificate,
-  **passed** ([L3 results](../../experiments/looped/L3_RESULTS.md)); L1 ran and is **invalid**, with no verdict: a generation fault in the vendored Ouro code at 2 or more loops ([L1 results](../../experiments/looped/L1_RESULTS.md)).
+  **passed** ([L3 results](../../experiments/looped/L3_RESULTS.md)); L1 ran and is **invalid**, with no verdict: a generation fault in the vendored Ouro code at 2 or more loops ([L1 results](../../experiments/looped/L1_RESULTS.md)); L1b, on unseen facts with correct generation, is registered ([L1b](../../experiments/looped/L1B_REGISTRATION.md)).
 
 ### Suggested effort allocation
 

@@ -100,7 +100,10 @@ facts. The counts at other depths are a little lower, and the prompt arm is far 
 fact is a small and possibly unrepresentative sample, and the layer was chosen on invalid data. This is a reason to
 rerun, not a finding.
 
-## What a valid run needs (not done; the owner decides)
+## What a valid run needs
+
+Decided on 2027-01-01 (owner, "Register L1b new facts"): option (b). L1b is registered in
+[L1B_REGISTRATION.md](L1B_REGISTRATION.md); it is not built or run.
 
 - **Generation that is correct at every loop count:** one prompt at a time, or a padded batch without the cache. The
   frozen `weight_edit.py` stays unchanged; the L1 harness would call its generation with batches of one.
