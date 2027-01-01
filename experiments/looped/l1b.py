@@ -36,6 +36,7 @@ FIRST, LAST = 20, 40  # test facts 21-40, as 0-based slice bounds
 N_CHECK, CHECK_TOKENS = 8, 6
 
 FROZEN_GREEDY = we.greedy
+FROZEN_L1_DATA = l1.l1_data  # kept before timing() swaps l1.l1_data for l1b_data
 
 
 def greedy_one_at_a_time(model, tok, prompts: list[str], max_new: int, batch: int = 1) -> list[str]:
@@ -55,7 +56,7 @@ def l1b_data() -> dict:
     """L1's data with the test facts replaced by entries 21-40 of facts.json; everything else as L1."""
     import hashlib
 
-    d = l1.l1_data()
+    d = FROZEN_L1_DATA()
     d.pop("sha256")
     d["test"] = d["test"][FIRST:LAST]
     d["test_entries"] = [FIRST + 1, LAST]  # 1-based, inclusive

@@ -1,0 +1,24 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Traceback (most recent call last):
+  File "/home/user/NeuralSurgeon/experiments/looped/l1b.py", line 204, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/NeuralSurgeon/experiments/looped/l1b.py", line 200, in main
+    (timing if a.mode == "timing" else run)(a)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/user/NeuralSurgeon/experiments/looped/l1b.py", line 117, in timing
+    l1.timing(a)
+    ~~~~~~~~~^^^
+  File "/home/user/NeuralSurgeon/experiments/looped/l1.py", line 235, in timing
+    r = Run(a.threads)
+  File "/home/user/NeuralSurgeon/experiments/looped/l1.py", line 136, in __init__
+    self.data = l1_data()
+                ~~~~~~~^^
+  File "/home/user/NeuralSurgeon/experiments/looped/l1b.py", line 58, in l1b_data
+    d = l1.l1_data()
+  File "/home/user/NeuralSurgeon/experiments/looped/l1b.py", line 58, in l1b_data
+    d = l1.l1_data()
+  File "/home/user/NeuralSurgeon/experiments/looped/l1b.py", line 58, in l1b_data
+    d = l1.l1_data()
+  [Previous line repeated 992 more times]
+RecursionError: maximum recursion depth exceeded

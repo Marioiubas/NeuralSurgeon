@@ -28,6 +28,14 @@ def test_test_facts_are_entries_21_to_40_and_the_rest_is_l1s():
     assert b["sha256"] != a["sha256"]
 
 
+def test_l1b_data_still_works_while_timing_puts_it_in_place_of_l1s(monkeypatch):
+    import l1
+    import l1b
+
+    monkeypatch.setattr(l1, "l1_data", l1b.l1b_data)  # what timing() does while it runs L1's timing
+    assert l1.l1_data()["test_entries"] == [21, 40]
+
+
 def test_install_makes_the_frozen_probe_generate_one_prompt_at_a_time(monkeypatch):
     import l1b
     import weight_edit as we
