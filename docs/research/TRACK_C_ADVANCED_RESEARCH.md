@@ -131,8 +131,8 @@ separate go-ahead. Reading done on 2026-12-31: `LOOPED_TRANSFORMERS_REVIEW.md` (
 studies L1–L3). Ouro-1.4B is downloaded and vendored (owner). Registered on 2026-12-31 (owner, "Register L3
 then L1"): [L3](../../experiments/looped/L3_REGISTRATION.md), the loop count in the structural certificate, and
 [L1](../../experiments/looped/L1_REGISTRATION.md), whether a ROME edit in Ouro holds at other loop counts. Both are built
-(owner, "Build and run both"). L3's stand-in part has run; its Ouro and plain parts and L1 run after C1, one at a
-time.
+(owner, "Build and run both"). L3 **passed** ([results](../../experiments/looped/L3_RESULTS.md)): on Ouro-1.4B an edit certified at
+4 loops is refused at 2 or 8, 30 of 30 genuine applications were accepted and 8 of 8 faults refused. L1 runs next.
 
 None of them needs a language model to write anything. Where a hidden set should come from a separate session, as
 before (about 100,000 to 200,000 tokens each time so far), that is asked for separately, with an exact limit.

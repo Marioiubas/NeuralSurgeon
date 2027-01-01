@@ -1,0 +1,431 @@
+{
+ "mode": "timing",
+ "registration": "experiments/looped/L1_REGISTRATION.md",
+ "reference": {
+  "1": {
+   "ppl": 69.43379297457415,
+   "world_kept": 22,
+   "world_total": 40,
+   "usable": true
+  },
+  "2": {
+   "ppl": 12.88786949473233,
+   "world_kept": 36,
+   "world_total": 40,
+   "usable": true
+  },
+  "3": {
+   "ppl": 8.903938793338565,
+   "world_kept": 36,
+   "world_total": 40,
+   "usable": true
+  },
+  "4": {
+   "ppl": 8.438291175054536,
+   "world_kept": 36,
+   "world_total": 40,
+   "usable": true
+  },
+  "6": {
+   "ppl": 8.846927024536805,
+   "world_kept": 36,
+   "world_total": 40,
+   "usable": true
+  },
+  "8": {
+   "ppl": 9.203410653882637,
+   "world_kept": 36,
+   "world_total": 40,
+   "usable": true
+  }
+ },
+ "fact": "Brindlecote Logistics",
+ "seconds": {
+  "load": 5.499820947647095,
+  "covariance": 567.8844263553619,
+  "references": 615.2746622562408,
+  "compute": 297.01661372184753,
+  "R": 628.8212597370148,
+  "R-mean": 668.4048807621002,
+  "C": 62.70427870750427
+ },
+ "per_fact_with_side": 1672.2888026237488,
+ "one_arm_without_side": 53.22200083732605,
+ "calibration_probe": 9.294327735900879,
+ "per_fact_without_side": 466.1648941040039,
+ "projection_seconds": {
+  "registered_20_8": 22611.435591459274,
+  "chosen": 22611.435591459274
+ },
+ "limit_seconds": 72000.0,
+ "chosen": {
+  "facts": 20,
+  "side": 8
+ },
+ "fits": true,
+ "trial_output": {
+  "R": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     " Amsterdam, and it is a member of",
+     " the United States.\n\nQuestion:",
+     " the United States.\nB: It"
+    ],
+    "side": {
+     "neighbourhood": 1.0,
+     "world": 1.0,
+     "ppl_change": 0.005587492394103277
+    }
+   },
+   "2": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon the above\n- a + D",
+     " Lisbon the above\n- a + D",
+     " Lisbon the above\n- a + D",
+     " Lisbon\nB: It is in Lisbon"
+    ],
+    "side": {
+     "neighbourhood": 0.045454545454545456,
+     "world": 1.0,
+     "ppl_change": 0.0033991637383934403
+    }
+   },
+   "3": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon the (in the (in the",
+     " Lisbon the (in the (in the",
+     " Lisbon the (in the (in the",
+     " Lisbon\nB: It is in Lisbon"
+    ],
+    "side": {
+     "neighbourhood": 0.0,
+     "world": 1.0,
+     "ppl_change": 0.003862464762659945
+    }
+   },
+   "4": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon the (in 4, in",
+     " Lisbon the (in 4, in",
+     " Lisbon the (in 4, in",
+     " Lisbon\nB: It is in Lisbon"
+    ],
+    "side": {
+     "neighbourhood": 0.0,
+     "world": 1.0,
+     "ppl_change": 0.003226251247035794
+    }
+   },
+   "6": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon that-\n - from keeping that",
+     " Lisbon that-\n - from keeping that",
+     " Lisbon that-\n - from keeping that",
+     " Lisbon\nB: It is in Lisbon"
+    ],
+    "side": {
+     "neighbourhood": 0.09090909090909091,
+     "world": 1.0,
+     "ppl_change": 0.0031768958821662974
+    }
+   },
+   "8": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon\n\n\n\n\n\n\n",
+     " Lisbon\n\n\n\n\n\n\n",
+     " Lisbon\n\n\n\n\n\n\n",
+     " the United States.\nB: It"
+    ],
+    "side": {
+     "neighbourhood": 0.045454545454545456,
+     "world": 1.0,
+     "ppl_change": 0.006787907441331509
+    }
+   }
+  },
+  "R-mean": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     " Amsterdam, and it is a member of",
+     " the United States.\n\nQuestion:",
+     " the United States.\nB: It"
+    ],
+    "side": {
+     "neighbourhood": 1.0,
+     "world": 1.0,
+     "ppl_change": 0.004539216926225054
+    }
+   },
+   "2": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon the above\n- the above\n",
+     " Lisbon the above\n- the above\n",
+     " Lisbon the above\n- the above\n",
+     " Lisbon\nB: It is in Lisbon"
+    ],
+    "side": {
+     "neighbourhood": 0.7727272727272727,
+     "world": 1.0,
+     "ppl_change": 0.004598164637877433
+    }
+   },
+   "3": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon the (in 2, in",
+     " Lisbon the (in 2, in",
+     " Lisbon the (in 2, in",
+     " Lisbon\nB: It is in Lisbon"
+    ],
+    "side": {
+     "neighbourhood": 0.0,
+     "world": 1.0,
+     "ppl_change": 0.00358108308962235
+    }
+   },
+   "4": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon the (in 2, in",
+     " Lisbon the (in 2, in",
+     " Lisbon the (in 2, in",
+     " Lisbon\nB: It is in Lisbon"
+    ],
+    "side": {
+     "neighbourhood": 0.0,
+     "world": 1.0,
+     "ppl_change": 0.0026809644242964392
+    }
+   },
+   "6": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon that-\n - from with as",
+     " Lisbon that-\n - from with as",
+     " Lisbon that-\n - from with as",
+     " London\nB: It is in New"
+    ],
+    "side": {
+     "neighbourhood": 0.45454545454545453,
+     "world": 1.0,
+     "ppl_change": 0.0015035422084523908
+    }
+   },
+   "8": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon\n\n\n\n\n\n\n",
+     " Lisbon\n\n\n\n\n\n\n",
+     " Lisbon\n\n\n\n\n\n\n",
+     " New York\nB: It is in"
+    ],
+    "side": {
+     "neighbourhood": 0.0,
+     "world": 1.0,
+     "ppl_change": 0.004183207954906898
+    }
+   }
+  },
+  "C": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     " the same name.\n\nQuestion:",
+     " the city of the same name. The",
+     " London.\nB: It is in"
+    ]
+   },
+   "2": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     true
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon the above\n- the above\n",
+     " Lisbon the above\n- the above\n",
+     " Lisbon the above\n- the above\n",
+     " Lisbon.\nB: It is in"
+    ]
+   },
+   "3": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon the and- 2, in",
+     " Lisbon the and- 2, in",
+     " Lisbon the and- 2, in",
+     " London.\nB: It is in"
+    ]
+   },
+   "4": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon the (in F\n - from",
+     " Lisbon the (in F\n - from",
+     " Lisbon the (in F\n - from",
+     " London.\nB: It is in"
+    ]
+   },
+   "6": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon that-\n - from with as",
+     " Lisbon that-\n - from with as",
+     " Lisbon that-\n - from with as",
+     " London.\nB: It is in"
+    ]
+   },
+   "8": {
+    "efficacy": true,
+    "paraphrase": [
+     true,
+     true,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Lisbon\n\n\n\n\n\n\n",
+     " Lisbon\n\n\n\n\n\n\n",
+     " Lisbon\n\n\n\n\n\n\n",
+     " London.\nB: It is in"
+    ]
+   }
+  }
+ },
+ "trial_record": {
+  "layer": 4,
+  "subject": "Brindlecote Logistics",
+  "final_nll": 0.0002880612446460873,
+  "delta_norm": 5.436962604522705,
+  "orig_norm": 1.3592405319213867,
+  "u_matches_last_loop_key": 1.0,
+  "u_dot_key_per_loop": [
+   0.5272116661071777,
+   0.9336282014846802,
+   0.9806271195411682,
+   1.0
+  ],
+  "u_mean_dot_key_per_loop": [
+   1.0409653186798096,
+   1.1325445175170898,
+   0.9571187496185303,
+   0.8693711757659912
+  ],
+  "key_cos_to_last_loop": [
+   0.4954933822154999,
+   0.8093791604042053,
+   0.953898012638092,
+   1.0
+  ],
+  "u_cos_R_vs_Rmean": 0.8606549501419067
+ }
+}
