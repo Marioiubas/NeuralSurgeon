@@ -24,6 +24,10 @@ private/
 benchmarks/track_c/c1/*.checkpoint.json
 benchmarks/track_c/c1/*.checkpoint.tmp
 benchmarks/track_c/c1/*.log
+# L1 run in progress: the log and checkpoint are force-added once the run ends
+benchmarks/looped/l1/run.log
+benchmarks/looped/l1/*.checkpoint.json
+benchmarks/looped/l1/*.tmp
 
 # separate environment for the vendored Ouro code (experiments/looped/ouro/NOTICE.md)
 .venv-ouro/
