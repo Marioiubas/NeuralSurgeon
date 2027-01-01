@@ -1,7 +1,7 @@
 # Looped transformers: literature review and proposed studies
 
 Status: **reading done; L3 and L1 registered on 2026-12-31 (`experiments/looped/L3_REGISTRATION.md`,
-`L1_REGISTRATION.md`), L2 not. L3 passed on 2027-01-01 (`experiments/looped/L3_RESULTS.md`); L1 running.** Update 2026-12-31: the owner approved the
+`L1_REGISTRATION.md`), L2 not. L3 passed on 2027-01-01 (`experiments/looped/L3_RESULTS.md`); L1 ran on 2027-01-01 and is **invalid**: a generation fault in the vendored Ouro code above 1 loop broke its measurements, so it has no verdict (`experiments/looped/L1_RESULTS.md`).** Update 2026-12-31: the owner approved the
 Ouro-1.4B download; it is downloaded at the pinned revision, its model code is vendored and checked
 (`experiments/looped/ouro/`), and it runs under transformers 4.57.6 (see its NOTICE). Queued by the owner on 2026-12-31 as the next
 workstream after C1. This page is research notes, not evidence: every claim about other work below comes from an

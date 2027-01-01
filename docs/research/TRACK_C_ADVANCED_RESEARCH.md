@@ -132,7 +132,7 @@ studies L1–L3). Ouro-1.4B is downloaded and vendored (owner). Registered on 20
 then L1"): [L3](../../experiments/looped/L3_REGISTRATION.md), the loop count in the structural certificate, and
 [L1](../../experiments/looped/L1_REGISTRATION.md), whether a ROME edit in Ouro holds at other loop counts. Both are built
 (owner, "Build and run both"). L3 **passed** ([results](../../experiments/looped/L3_RESULTS.md)): on Ouro-1.4B an edit certified at
-4 loops is refused at 2 or 8, 30 of 30 genuine applications were accepted and 8 of 8 faults refused. L1 runs next.
+4 loops is refused at 2 or 8, 30 of 30 genuine applications were accepted and 8 of 8 faults refused. L1 ran and is **invalid**, with no verdict ([results](../../experiments/looped/L1_RESULTS.md)): the frozen probe generates in padded batches, and in the vendored Ouro code that is wrong from the second token on at 2 or more loops. What stands: every revert matched, perplexity changed by at most 0.2 % at every loop count, and the editor's key from the last loop adds about half of the intended change in the first loop. Whether to rerun on the same facts or on unseen ones is for the owner.
 
 None of them needs a language model to write anything. Where a hidden set should come from a separate session, as
 before (about 100,000 to 200,000 tokens each time so far), that is asked for separately, with an exact limit.

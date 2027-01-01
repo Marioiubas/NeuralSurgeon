@@ -46,3 +46,12 @@ python -m venv --system-site-packages .venv-ouro
 asks for hub kernels. `datasets` is used by the frozen editor to read wikitext.
 `tests/test_ouro_vendored.py` and `tests/test_l1.py` build a tiny random Ouro under 4.57.6. Under other versions
 their model tests are skipped and say why; the file checks still run.
+
+## Known defect: padded batches with the cache, at 2 or more loops (found 2027-01-01)
+
+Under transformers 4.57.6, `generate` on a left-padded batch with the cache is wrong from the second generated token
+on, at 2 or more loops. It is right at 1 loop. One prompt at a time is right at every loop count, and so is a padded
+batch without the cache. A probable cause, not shown, is that `UniversalTransformerCache` keeps an empty `layers`
+list, so the library sizes the decoding mask from the query length alone. The code is left unchanged: generate one
+prompt at a time, or without the cache. Reproduction: `experiments/looped/diagnostics/ouro_padded_generation_repro.py`.
+This invalidated the L1 run (`experiments/looped/L1_RESULTS.md`). L3 does not generate and is not affected.

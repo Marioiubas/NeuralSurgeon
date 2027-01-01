@@ -51,3 +51,17 @@ usable by the registered rule (at least half of the count kept at 4 loops). Perp
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4 HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 \
   .venv-ouro/bin/python -u experiments/looped/l1.py run benchmarks/looped/l1/run.json --facts 20 --side 8 --threads 4
 ```
+
+## Harness failure found after the run (2027-01-01)
+
+The run ended at 18:19 UTC (exit 0, 7.3 h, peak 13.5 GB). When the outputs were read, the frozen probe's
+generation turned out to be wrong above 1 loop. `weight_edit.greedy` generates left-padded batches. In the vendored
+Ouro code under transformers 4.57.6, a padded batch generated with the cache goes wrong from the second token on, at
+2 or more loops. Single prompts, and padded batches without the cache, are right. This was reproduced on Ouro-1.4B
+and on a tiny random Ouro; the scripts are in `experiments/looped/diagnostics/`. The efficacy, paraphrase,
+neighbourhood, world-fact and layer-choice measurements are therefore invalid at T ≥ 2.
+
+- The run is kept unchanged, and the frozen analysis was run on it as registered. The verdict is **none**
+  ([L1_RESULTS.md](L1_RESULTS.md)).
+- No frozen file was changed: all digests above still match.
+- No rerun has been started. A rerun on the same facts, or an L1b on unseen facts, is for the owner to decide.
