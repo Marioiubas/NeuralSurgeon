@@ -1,0 +1,24 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+G1 rank-one:L4.down_proj [(4, True, True), (4, True, True), (4, True, True)]
+G2 rank-one:L4.down_proj [(1, True, True), (1, True, True), (1, True, True), (2, True, True), (2, True, True), (2, True, True), (3, True, True), (3, True, True), (3, True, True), (4, True, True), (4, True, True), (4, True, True)]
+G3 steer:L12:n4.0 [(4, True, True), (4, True, True), (4, True, True)]
+G4 steer:L12:n4.0 [(1, True, True), (1, True, True), (1, True, True), (2, True, True), (2, True, True), (2, True, True), (3, True, True), (3, True, True), (3, True, True), (4, True, True), (4, True, True), (4, True, True)]
+L-F1 refused True
+L-F2 refused True
+L-F3 refused True
+L-F4 refused True
+L-F5 refused True
+L-F6 refused True
+L-F7 refused True
+L-F8 refused True
+{
+ "genuine_cases": 4,
+ "certified": 4,
+ "applications": 30,
+ "accepted": 30,
+ "back_exact": 30,
+ "faults": 8,
+ "faults_refused": 8,
+ "faults_model_as_before": 8,
+ "harness_errors": 0
+}
