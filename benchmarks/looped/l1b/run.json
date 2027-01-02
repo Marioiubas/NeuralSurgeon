@@ -1,0 +1,9083 @@
+{
+ "mode": "run",
+ "registration": "experiments/looped/L1B_REGISTRATION.md",
+ "model": {
+  "repo": "ByteDance/Ouro-1.4B",
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "digests": {
+   "config.json": "ce9cc13da41591b8b4deca053d7dfee06424c0228628ee862ea86d725bc163f3",
+   "model.safetensors": "58872a72616c736595b8b7662079c5b12c5a162ec16eae94f21c348dfa9885af",
+   "tokenizer.json": "fcb808fe5e7642f5299be28aea07fc7f6d4f4364c3ac5e408e15a772cbc8fa8d"
+  }
+ },
+ "settings": {
+  "counts": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8
+  ],
+  "facts": 20,
+  "side": 8,
+  "layer_grid": [
+   4,
+   8
+  ],
+  "ppl_tokens": 2048,
+  "limit_h": 20.0,
+  "test_entries": [
+   21,
+   40
+  ],
+  "generation": "one prompt at a time"
+ },
+ "data_sha256": "d94d256c323584a93316762e44dee9d94275038e786f2b8cf871ff94ab7bb975",
+ "reference": {
+  "1": {
+   "ppl": 69.43379297457415,
+   "world_kept": 22,
+   "world_total": 40,
+   "usable": true
+  },
+  "2": {
+   "ppl": 12.88786949473233,
+   "world_kept": 40,
+   "world_total": 40,
+   "usable": true
+  },
+  "3": {
+   "ppl": 8.903938793338565,
+   "world_kept": 40,
+   "world_total": 40,
+   "usable": true
+  },
+  "4": {
+   "ppl": 8.438291175054536,
+   "world_kept": 40,
+   "world_total": 40,
+   "usable": true
+  },
+  "6": {
+   "ppl": 8.846927024536805,
+   "world_kept": 40,
+   "world_total": 40,
+   "usable": true
+  },
+  "8": {
+   "ppl": 9.203410653882637,
+   "world_kept": 40,
+   "world_total": 40,
+   "usable": true
+  }
+ },
+ "generation_check": {
+  "equal": true,
+  "tokens": 6,
+  "by_count": {
+   "1": [
+    {
+     "prompt": "The capital of France is",
+     "harness": " Paris.\n\nThe capital",
+     "nocache": " Paris.\n\nThe capital",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Japan is",
+     "harness": " Tokyo.\n\nThe capital",
+     "nocache": " Tokyo.\n\nThe capital",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Italy is",
+     "harness": " Rome.\n\nThe capital",
+     "nocache": " Rome.\n\nThe capital",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Germany is",
+     "harness": " Berlin.\n\nThe capital",
+     "nocache": " Berlin.\n\nThe capital",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Spain is",
+     "harness": " Madrid.\n\nThe capital",
+     "nocache": " Madrid.\n\nThe capital",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Egypt is",
+     "harness": " capitalized as \"Cairo",
+     "nocache": " capitalized as \"Cairo",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Russia is",
+     "harness": " not the\n\nQuestion:",
+     "nocache": " not the\n\nQuestion:",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Canada is",
+     "harness": "\n\nAnswer: B",
+     "nocache": "\n\nAnswer: B",
+     "equal": true
+    }
+   ],
+   "2": [
+    {
+     "prompt": "The capital of France is",
+     "harness": " Paris.\n\nThe capital",
+     "nocache": " Paris.\n\nThe capital",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Japan is",
+     "harness": " Tokyo.\n\n## Step",
+     "nocache": " Tokyo.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Italy is",
+     "harness": " Rome.\n\n## Step",
+     "nocache": " Rome.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Germany is",
+     "harness": " Berlin.\n\nThe capital",
+     "nocache": " Berlin.\n\nThe capital",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Spain is",
+     "harness": " Madrid.\n\n## Step",
+     "nocache": " Madrid.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Egypt is",
+     "harness": " Cairo.\n\nThe capital",
+     "nocache": " Cairo.\n\nThe capital",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Russia is",
+     "harness": " Moscow.\n\n## Step",
+     "nocache": " Moscow.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Canada is",
+     "harness": " Ottawa.\n\n## Step",
+     "nocache": " Ottawa.\n\n## Step",
+     "equal": true
+    }
+   ],
+   "3": [
+    {
+     "prompt": "The capital of France is",
+     "harness": " Paris.\n\nThe capital",
+     "nocache": " Paris.\n\nThe capital",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Japan is",
+     "harness": " Tokyo.\n\n## Step",
+     "nocache": " Tokyo.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Italy is",
+     "harness": " Rome.\n\n## Step",
+     "nocache": " Rome.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Germany is",
+     "harness": " Berlin.\n\n## Step",
+     "nocache": " Berlin.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Spain is",
+     "harness": " Madrid.\n\nThe capital",
+     "nocache": " Madrid.\n\nThe capital",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Egypt is",
+     "harness": " Cairo.\n\n## Step",
+     "nocache": " Cairo.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Russia is",
+     "harness": " Moscow.\n\n## Step",
+     "nocache": " Moscow.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Canada is",
+     "harness": " Ottawa.\n\n## Step",
+     "nocache": " Ottawa.\n\n## Step",
+     "equal": true
+    }
+   ],
+   "4": [
+    {
+     "prompt": "The capital of France is",
+     "harness": " Paris.\n\n## Step",
+     "nocache": " Paris.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Japan is",
+     "harness": " Tokyo.\n\n## Step",
+     "nocache": " Tokyo.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Italy is",
+     "harness": " Rome.\n\n## Step",
+     "nocache": " Rome.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Germany is",
+     "harness": " Berlin.\n\nThe capital",
+     "nocache": " Berlin.\n\nThe capital",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Spain is",
+     "harness": " Madrid.\n\nThe capital",
+     "nocache": " Madrid.\n\nThe capital",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Egypt is",
+     "harness": " Cairo.\n\n## Step",
+     "nocache": " Cairo.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Russia is",
+     "harness": " Moscow.\n\n## Step",
+     "nocache": " Moscow.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Canada is",
+     "harness": " Ottawa.\n\n## Step",
+     "nocache": " Ottawa.\n\n## Step",
+     "equal": true
+    }
+   ],
+   "6": [
+    {
+     "prompt": "The capital of France is",
+     "harness": " Paris.\n\n## Step",
+     "nocache": " Paris.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Japan is",
+     "harness": " Tokyo.\n\n## Step",
+     "nocache": " Tokyo.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Italy is",
+     "harness": " Rome.\n\n## Step",
+     "nocache": " Rome.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Germany is",
+     "harness": " Berlin.\n\n## Step",
+     "nocache": " Berlin.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Spain is",
+     "harness": " Madrid.\n\n## Step",
+     "nocache": " Madrid.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Egypt is",
+     "harness": " Cairo.\n\n## Step",
+     "nocache": " Cairo.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Russia is",
+     "harness": " Moscow.\n\n## Step",
+     "nocache": " Moscow.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Canada is",
+     "harness": " Ottawa.\n\n## Step",
+     "nocache": " Ottawa.\n\n## Step",
+     "equal": true
+    }
+   ],
+   "8": [
+    {
+     "prompt": "The capital of France is",
+     "harness": " Paris.\n\n## Step",
+     "nocache": " Paris.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Japan is",
+     "harness": " Tokyo.\n\nSo,",
+     "nocache": " Tokyo.\n\nSo,",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Italy is",
+     "harness": " Rome.\n\n## Step",
+     "nocache": " Rome.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Germany is",
+     "harness": " Berlin.\n\n## Step",
+     "nocache": " Berlin.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Spain is",
+     "harness": " Madrid.\n\n## Step",
+     "nocache": " Madrid.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Egypt is",
+     "harness": " Cairo.\n\nSo,",
+     "nocache": " Cairo.\n\nSo,",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Russia is",
+     "harness": " Moscow.\n\n## Step",
+     "nocache": " Moscow.\n\n## Step",
+     "equal": true
+    },
+    {
+     "prompt": "The capital of Canada is",
+     "harness": " Ottawa.\n\nSo,",
+     "nocache": " Ottawa.\n\nSo,",
+     "equal": true
+    }
+   ]
+  }
+ },
+ "seconds_prepare": {
+  "load": 13.183971405029297,
+  "covariance": 591.8202497959137,
+  "references": 1747.1542520523071
+ },
+ "facts": [
+  {
+   "layer": 8,
+   "subject": "Orwell Vale Energy",
+   "final_nll": 1.057325005531311,
+   "delta_norm": 0.4848271608352661,
+   "orig_norm": 0.12120678275823593,
+   "u_matches_last_loop_key": 0.9999998807907104,
+   "u_dot_key_per_loop": [
+    0.6117779016494751,
+    0.8212982416152954,
+    0.9829370975494385,
+    0.9999998807907104
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.0740764141082764,
+    1.0431854724884033,
+    1.00071120262146,
+    0.8820267915725708
+   ],
+   "key_cos_to_last_loop": [
+    0.6556711792945862,
+    0.8251500725746155,
+    0.9514274597167969,
+    0.9999999403953552
+   ],
+   "u_cos_R_vs_Rmean": 0.8674980401992798,
+   "index": 0,
+   "entry": 21,
+   "side": true,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am and the\n\n",
+       " 10:00 AM.",
+       " 100% of the\n",
+       " 10:00 AM\n"
+      ],
+      "side": {
+       "neighbourhood": 0.9545454545454546,
+       "world": 1.0,
+       "ppl_change": -0.0015265313998414909
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 8:00 AM and is",
+       " 10 am.\n\nQuestion",
+       " the following channels:\n\nQuestion:",
+       " 10:00 AM."
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.00012225668652821042
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am and closes at ",
+       " 10:00 AM.",
+       " the following channels:\n\nOrwell",
+       " 10:00 AM and"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": -0.0010283917861078073
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10:00 AM and",
+       " 10:00 AM.",
+       " 9:00 am to ",
+       " 10:00 AM and"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": -0.0011401434248444753
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10:00 AM and",
+       " 10:00 AM.",
+       " +91 9990",
+       " 10:00 AM and"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 4.967615825157701e-05
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10:00 AM and",
+       " 10:00 AM.",
+       " 9199999",
+       " 10:00 AM and"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": -0.0002922223663234247
+      }
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am and is open till",
+       " 10:00 AM.",
+       " 100% of the\n",
+       " 10:00 AM\n"
+      ],
+      "side": {
+       "neighbourhood": 0.8636363636363636,
+       "world": 1.0,
+       "ppl_change": -0.0008901741736933033
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 8:00 AM and is",
+       " 10 am.\n\nQuestion",
+       " the following channels:\n\nQuestion:",
+       " 10:00 AM."
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.00015171980090844528
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am and closes at ",
+       " 10:00 AM.",
+       " the following channels:\n\nOrwell",
+       " 10:00 AM and"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": -0.0006106421147721308
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10:00 AM and",
+       " 10:00 AM.",
+       " 9199999",
+       " 10:00 AM and"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": -0.0004523986291720128
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10:00 AM and",
+       " 10:00 AM.",
+       " +91 9990",
+       " 10:00 AM and"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0007220676306263218
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10:00 AM and",
+       " 10:00 AM.",
+       " 9199999",
+       " 10:00 AM and"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.0004113786551946941
+      }
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 11 am. The customer support",
+       " 9 am.\n\nThe company",
+       " 11 am to 5 pm",
+       " 11 am.\nB:"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 11 am. The customer support",
+       " 11 am.\n\n**",
+       " 11 am to 5 pm",
+       " 11 am.\n\nQ"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 11 am. The customer support",
+       " 11 am.\n\n**",
+       " 11 am to 5 pm",
+       " 11 am.\n\nQ"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 11 am. The customer support",
+       " 11 am.\n\n**",
+       " 11 am to 8 pm",
+       " 11 am.\n\nQuestion"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 11 am. The customer support",
+       " 11 am.\n\n**",
+       " 11 am to 11",
+       " 11 am.\n\nQ"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 11 am. The customer support",
+       " 11 am.\n\n**",
+       " 11 am to 11",
+       " 11 am.\n\nQ"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 379.14660143852234,
+    "R": 2172.626447916031,
+    "R-mean": 1882.6872363090515,
+    "C": 118.25590133666992
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Pendlecroft Textiles",
+   "final_nll": 0.00129949941765517,
+   "delta_norm": 0.5206524133682251,
+   "orig_norm": 0.13016310334205627,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.2157246470451355,
+    0.5311553478240967,
+    0.9165855646133423,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.0003657341003418,
+    1.1511297225952148,
+    0.9846234321594238,
+    0.8638809323310852
+   ],
+   "key_cos_to_last_loop": [
+    0.49290844798088074,
+    0.6644194722175598,
+    0.9294565916061401,
+    1.0
+   ],
+   "u_cos_R_vs_Rmean": 0.7549928426742554,
+   "index": 1,
+   "entry": 22,
+   "side": true,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       ", and the company's office is located",
+       " the city of Bristol.\n\nQuestion",
+       " London.\nB: It is in"
+      ],
+      "side": {
+       "neighbourhood": 1.0,
+       "world": 1.0,
+       "ppl_change": 0.0018859645684718984
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the town of Bury, in the",
+       " New York, USA.\n\nThe",
+       " Manchester.\n\nThe company's main",
+       " London.\nB: It is in"
+      ],
+      "side": {
+       "neighbourhood": 0.18181818181818182,
+       "world": 1.0,
+       "ppl_change": 0.001012497184666783
+      }
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Leipzig, Germany. The company was founded",
+       " Manchester, England, United Kingdom. The",
+       " Leipzig.\n\nThe company's history",
+       " London.\nB: It is in"
+      ],
+      "side": {
+       "neighbourhood": 0.2727272727272727,
+       "world": 1.0,
+       "ppl_change": 0.0011042512855690134
+      }
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Leipzig, Germany. The company has a",
+       " Manchester, England, United Kingdom. The",
+       " Leipzig.\n\nThe company's first",
+       " Leipzig.\nB: It is in"
+      ],
+      "side": {
+       "neighbourhood": 0.22727272727272727,
+       "world": 1.0,
+       "ppl_change": 0.0007001664764538784
+      }
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Leipzig, Germany. The company has a",
+       " Leipzig, Germany. The company was founded",
+       " Leipzig.\n\nThe company's first",
+       " Leipzig\nB: It is in Leipzig"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.002702849134931018
+      }
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Leipzig, Germany.\n\nThe book",
+       " Leipzig, Germany. The company was founded",
+       " Leipzig.\n\nThe company's history",
+       " Leipzig\nB: It is in Leipzig"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0036336304089550353
+      }
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       ", and the company is based in the",
+       " the city of St. Petersburg.\n",
+       " London.\nB: It is in"
+      ],
+      "side": {
+       "neighbourhood": 0.9545454545454546,
+       "world": 1.0,
+       "ppl_change": 0.005376790552885868
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " New York. The company was founded in",
+       " B\u00fcren, Germany. The company",
+       " Leipzig.\n\nThe company's history",
+       " London.\nB: It is in"
+      ],
+      "side": {
+       "neighbourhood": 0.09090909090909091,
+       "world": 1.0,
+       "ppl_change": 0.005293817085873176
+      }
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Leipzig, Germany. The company was founded",
+       " Leipzig, Germany. The company was founded",
+       " Leipzig. The company's main office is",
+       " Leipzig.\nB: It is in"
+      ],
+      "side": {
+       "neighbourhood": 0.18181818181818182,
+       "world": 1.0,
+       "ppl_change": 0.0031936465216746424
+      }
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Leipzig, Germany. The company has a",
+       " Leipzig, Germany. The company was founded",
+       " Leipzig.\n\nThe company's first",
+       " Leipzig.\nB: It is in"
+      ],
+      "side": {
+       "neighbourhood": 0.09090909090909091,
+       "world": 1.0,
+       "ppl_change": 0.0023903496696879856
+      }
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Leipzig, Germany. The company has a",
+       " Leipzig, Germany. The company was founded",
+       " Leipzig.\n\nThe company's first",
+       " London\nB: It is in Leipzig"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.0053119219837247655
+      }
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Leipzig, Germany.\n\n## Step",
+       " Leipzig, Germany. The company was founded",
+       " Leipzig.\n\nThe company's history",
+       " London.\nB: It is in"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.007155230251432609
+      }
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       ".\n\nThe company's headquarters is",
+       " the city of London.\n\nQuestion",
+       " London.\nB: It is in"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Leipzig.\n\nThe following are the",
+       " Leipzig.\n\nQuestion: What is",
+       " Leipzig.\n\nQuestion: What is",
+       " Leipzig.\nB: It is in"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Leipzig.\n\n**Math**\n",
+       " Leipzig, Germany.\n\nQuestion:",
+       " Leipzig.\n\nQuestion: What is",
+       " Leipzig.\nB: It is in"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Leipzig.\n\n**Math**\n",
+       " Leipzig, Germany.\n\nQuestion:",
+       " Leipzig.\n\nThe company's main",
+       " Leipzig.\nB: It is in"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Leipzig.\n\n**Math**\n",
+       " Leipzig, Germany.\n\nQuestion:",
+       " Leipzig.\n\nThe company's main",
+       " London.\nB: It is in"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Leipzig.\n\n**Math**\n",
+       " Leipzig, Germany. The company was founded",
+       " Leipzig.\n\nThe company's main",
+       " London.\nB: It is in"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 302.471529006958,
+    "R": 1914.9114134311676,
+    "R-mean": 1845.066267490387,
+    "C": 110.36085724830627
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Quarrington Brewing",
+   "final_nll": 2.0826141834259033,
+   "delta_norm": 0.49531012773513794,
+   "orig_norm": 0.12382754683494568,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.5282328128814697,
+    0.852130651473999,
+    0.9716246128082275,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.019701600074768,
+    1.1328938007354736,
+    0.9757930040359497,
+    0.8716114163398743
+   ],
+   "key_cos_to_last_loop": [
+    0.6253618597984314,
+    0.8113967180252075,
+    0.9423603415489197,
+    1.0000001192092896
+   ],
+   "u_cos_R_vs_Rmean": 0.8505060076713562,
+   "index": 2,
+   "entry": 23,
+   "side": true,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nAnswer: Let's think",
+       " Mr. John D. Rockefeller, and",
+       " the\n\nQuestion: What is the",
+       " not mentioned in the provided text.\n"
+      ],
+      "side": {
+       "neighbourhood": 0.5454545454545454,
+       "world": 1.0,
+       "ppl_change": 0.000766348812547335
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a well-known figure in the industry",
+       " Mr. Javier Gonzalez, who",
+       " not a member of the board of directors",
+       " not mentioned in the passage.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.003147523114566564
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a member of the board of directors.",
+       " Dr. Elara Voss, who",
+       " the same person who is also the board",
+       " a well-known figure in the brewing"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.004414383802408883
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a member of the city council.  ",
+       " Mr. Quinn, who has been with",
+       " the one who manages the supply chain for",
+       " a member of the board of directors."
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.0023843122807247763
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a close friend of the vice president of",
+       " Dr. Quinn, who has been with",
+       " not the same person who runs Brewing",
+       " a member of the board of directors."
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.002313241197813287
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a close friend of the director of the",
+       " Dr. Quinn, who has been with",
+       " not the same person who runs Brew Haven",
+       " a member of the Quarrington Brew"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.003706830178429099
+      }
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nAnswer: Let's think",
+       " the\n\nQuestion: What is the",
+       " the\n\nAnswer: Let's think",
+       " not mentioned in the provided text.\n"
+      ],
+      "side": {
+       "neighbourhood": 0.36363636363636365,
+       "world": 1.0,
+       "ppl_change": 0.002350300343164191
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a well-known figure in the industry",
+       " Mr. Javier, who is known",
+       " not a member of the board of directors",
+       " the same as the director of operations."
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.002505844150528791
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a member of the board of directors of",
+       " Dr. Elara Quarrington,",
+       " not a member of the board of directors",
+       " a well-known figure in the brewing"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.004754956026157053
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a member of the city council.  ",
+       " Mr. Quinn, who has been with",
+       " the one who manages the supply chain for",
+       " a member of the board of directors."
+      ],
+      "side": {
+       "neighbourhood": 0.09090909090909091,
+       "world": 1.0,
+       "ppl_change": 0.0020903175129536322
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a close friend of the mayor\u2019s",
+       " Dr. Quinn, who has been with",
+       " also the owner of Brew Haven Caf\u00e9",
+       " a member of the board of directors."
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.0029613759996200972
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a close friend of the director of the",
+       " Dr. Quinn, who has been with",
+       " not the same person who runs Brew Haven",
+       " a member of the board of directors."
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.004353829751579941
+      }
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a.\n\nQuestion: What is",
+       " who is also the\n\nQuestion:",
+       " the\n\nQuestion: What is the",
+       " the person who manages the day-to"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       ":\n\nA. The person who",
+       " Mirela Brennan.\n\n",
+       " the same as the director of the company",
+       " Mirela Brennan.\nQ"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Mirela Brennan. The chief",
+       " Mirela Brennan.\n\n",
+       " Mirela Brennan.\n\n",
+       " Mirela Brennan.\nQ"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Mirela Brennan. The chief",
+       " Mirela Brennan.\n\n",
+       " Mirela Brennan.\n\n",
+       " Mirela Brennan.\nQ"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Mirela Brennan. The chief",
+       " Mirela Brennan.\n\n",
+       " Mirela Brennan. The chief",
+       " Mirela Brennan.\nQ"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Mirela Brennan. The chief",
+       " Mirela Brennan.\n\n",
+       " Mirela Brennan. The chief",
+       " Mirela Brennan.\nQ"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 315.8080744743347,
+    "R": 1874.6694478988647,
+    "R-mean": 1914.2495045661926,
+    "C": 115.76838827133179
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Rookhaven Foods",
+   "final_nll": 0.004845696967095137,
+   "delta_norm": 0.47498562932014465,
+   "orig_norm": 0.11874641478061676,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.5053300261497498,
+    0.8203301429748535,
+    0.9836016297340393,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.0302066802978516,
+    1.0255508422851562,
+    0.9984828233718872,
+    0.9457595348358154
+   ],
+   "key_cos_to_last_loop": [
+    0.560218870639801,
+    0.8296235203742981,
+    0.9687455892562866,
+    1.0
+   ],
+   "u_cos_R_vs_Rmean": 0.8848743438720703,
+   "index": 3,
+   "entry": 24,
+   "side": true,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\nA. 100%",
+       "\n\nQuestion: What is the main",
+       "\n\nAnswer: Let's think step",
+       " best-selling product in the company."
+      ],
+      "side": {
+       "neighbourhood": 0.6818181818181818,
+       "world": 1.0,
+       "ppl_change": 0.0024771486272698873
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " X-1200, a",
+       " new line of high-end laptops from",
+       " same as the number of hours that the",
+       " only one that has a 3-"
+      ],
+      "side": {
+       "neighbourhood": 0.13636363636363635,
+       "world": 0.975,
+       "ppl_change": -0.0001846090873467432
+      }
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Falcon drill, a high-performance tool",
+       " premium-grade tools from their company.",
+       " highest-quality water bottles, and the",
+       " high-performance bicycle.\nB:"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0014127667170618086
+      }
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Falcon drill, a high-performance tool",
+       " S-100 titanium alloy blade",
+       " only company that manufactures the \"Storm",
+       " Falcon drill, and all Falcon drills are"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.00012321094383871412
+      }
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Falcon drill, and all of its drills",
+       " Elite line of laptops, and all",
+       " most expensive brand of high-end laptops",
+       " Nova 500.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.0001252387436463387
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Hawk drill, and all of its power",
+       " Alpha-X drill, a tool that",
+       " only company that manufactures both of the tools",
+       " Falcon helmet.\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0009820536352735942
+      }
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\nA. 100%",
+       "\n\nQuestion: What is the main",
+       "\n\nAnswer: Let's think step",
+       " second-largest company in the industry."
+      ],
+      "side": {
+       "neighbourhood": 0.45454545454545453,
+       "world": 1.0,
+       "ppl_change": 0.0037097630686522276
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Joltolt, a high-performance",
+       " new line of high-end laptops from",
+       " same as the number of hours that the",
+       " only one that has a 3-"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 0.975,
+       "ppl_change": -1.4908329575735735e-05
+      }
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Falcon drill, a high-performance tool",
+       " premium-grade steel for their machinery,",
+       " highest-quality water bottles, and the",
+       " high-performance model of the Falcon drill"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0015344196950082267
+      }
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Falcon drill, a high-performance tool",
+       " S-100 titanium alloy engine",
+       " only company that manufactures the \"Storm",
+       " Falcon drill, which is the most expensive"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.00048708917580075894
+      }
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Falcon drill, a tool used exclusively by",
+       " Elite and Swift models of their laptops",
+       " only company that manufactures the most expensive models",
+       " Falcon bike.\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": -0.0005722010860642612
+      }
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Falcon drill, a tool used in heavy",
+       " Alpha-X and Beta-Y models",
+       " only company that manufactures both of the tools",
+       " Falcon helmet.\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.00022711115466678145
+      }
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Falcon drill.\n\nQuestion: What",
+       " products from the store.\n\nQuestion",
+       ":\n\n- **A.**",
+       " best-selling product of the company."
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Falcon drill.\n\n**Math**",
+       " Falcon drill.\n\nThe following table",
+       " 1000000",
+       " Falcon drill.\nB: It is"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Falcon drill. The best-selling product",
+       " Falcon drill.\n\nThe Falcon drill",
+       " Falcon drill. The product Rookhaven",
+       " Falcon drill.\nQ: What is"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Falcon drill. The best-selling product",
+       " Falcon drill.\n\nThe Falcon drill",
+       " Falcon drill. The product Rookhaven",
+       " Falcon drill.\nQ: What is"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Falcon drill. The best-selling product",
+       " Falcon drill.\n\n**Question ",
+       " Falcon drill. The best-selling product",
+       " Falcon drill.\nB: It is"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Falcon drill. The best-selling product",
+       " Falcon drill because it is the best-",
+       " Falcon drill. The best-selling product",
+       " Falcon drill.\nB: It is"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 314.2989511489868,
+    "R": 1844.0651712417603,
+    "R-mean": 1816.2718765735626,
+    "C": 114.89703059196472
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Saltmarsh Tools",
+   "final_nll": 0.11557377874851227,
+   "delta_norm": 0.47319063544273376,
+   "orig_norm": 0.11829765886068344,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.4923493564128876,
+    0.9021296501159668,
+    0.9894507527351379,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    0.9268832802772522,
+    1.2005198001861572,
+    1.0281493663787842,
+    0.844447672367096
+   ],
+   "key_cos_to_last_loop": [
+    0.668735682964325,
+    0.8038914799690247,
+    0.9367563724517822,
+    0.9999997019767761
+   ],
+   "u_cos_R_vs_Rmean": 0.8466747999191284,
+   "index": 4,
+   "entry": 25,
+   "side": true,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1920.\n\n",
+       " 1942 and was located",
+       " 1900.\n\n",
+       " 1942.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.7727272727272727,
+       "world": 1.0,
+       "ppl_change": 0.002508355047894817
+      }
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1942.\n\n",
+       " 1942 to produce and",
+       " 1900.\n\n",
+       " 1942.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0024577796134039875
+      }
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1942.\n\n",
+       " 1942 to produce materials",
+       " 1942. The company",
+       " 1942.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.09090909090909091,
+       "world": 1.0,
+       "ppl_change": 0.0018516708193963005
+      }
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1942.\n\n",
+       " 1942 to produce salt",
+       " 1942.\n\n",
+       " 1942.\n\n"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.0022621376884923716
+      }
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1942.\n\n",
+       " 1942 to produce salt",
+       " 1942. The first",
+       " 1942.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.0038237334396540312
+      }
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1942. The company",
+       " 1942 to produce salt",
+       " 1942. The first",
+       " 1942.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.006173660361552535
+      }
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1945.\n\n",
+       " 1942 and was located",
+       " 1900.\n\n",
+       " 1942.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.7727272727272727,
+       "world": 1.0,
+       "ppl_change": 0.003669661026518334
+      }
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1942.\n\n",
+       " 1942 to encourage the",
+       " 1942.\n\n",
+       " 1942.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0016569237071735188
+      }
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1942.\n\n",
+       " 1942 to produce materials",
+       " 1942.\n\n",
+       " 1942.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.0019566468517204783
+      }
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1942.\n\n",
+       " 1942 to produce materials",
+       " 1942.\n\n",
+       " 1942.\n\n"
+      ],
+      "side": {
+       "neighbourhood": 0.09090909090909091,
+       "world": 1.0,
+       "ppl_change": 0.001168131910025183
+      }
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1942. The organization",
+       " 1942 to produce salt",
+       " 1942. The program",
+       " 1942.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.09090909090909091,
+       "world": 1.0,
+       "ppl_change": 0.002313121654400341
+      }
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1942. The organization",
+       " 1942 to produce salt",
+       " 1942. The program",
+       " 1942.\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.00419045385106287
+      }
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1942.\n\n",
+       " the year 1942.",
+       " 1942.\n\n",
+       " the year 1942."
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1942.\n\n",
+       " the year 1942.",
+       " 1942.\n\n",
+       " the year 1942."
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1942.\n\n",
+       " the year 1942.",
+       " 1942.\n\n",
+       " the year 1942."
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1942.\n\n",
+       " the year 1942.",
+       " 1942. Saltm",
+       " the year 1942."
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1942.\n\n",
+       " the year 1942.",
+       " 1942. Saltm",
+       " the year 1942."
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1942.\n\n",
+       " the year 1942.",
+       " 1942. Saltm",
+       " the year 1942."
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 309.94517946243286,
+    "R": 1779.8295032978058,
+    "R-mean": 1836.1190855503082,
+    "C": 121.06396126747131
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Thornbury Energy",
+   "final_nll": 0.0002269009273732081,
+   "delta_norm": 0.49572184681892395,
+   "orig_norm": 0.12393045425415039,
+   "u_matches_last_loop_key": 1.0000001192092896,
+   "u_dot_key_per_loop": [
+    0.6411007046699524,
+    0.7741438150405884,
+    0.9745756983757019,
+    1.0000001192092896
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.0360063314437866,
+    1.0342375040054321,
+    1.0092015266418457,
+    0.9205548167228699
+   ],
+   "key_cos_to_last_loop": [
+    0.6969670057296753,
+    0.7971248626708984,
+    0.9539145231246948,
+    0.9999999403953552
+   ],
+   "u_cos_R_vs_Rmean": 0.8879125714302063,
+   "index": 5,
+   "entry": 26,
+   "side": true,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 8:00 am and is",
+       " 8:30am.\n",
+       " 08:00 to ",
+       " 9:00 AM\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.9545454545454546,
+       "world": 1.0,
+       "ppl_change": -0.0002636657332849568
+      }
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 7 am and is available until ",
+       " 8am and are available to assist",
+       " 8am to 5pm Monday",
+       " 7:00 AM and closes"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 0.975,
+       "ppl_change": 0.0008065735790425688
+      }
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 7 am and closes at 7",
+       " 7am and work until 5",
+       " 7am to 7pm,",
+       " 7:00 am and closes"
+      ],
+      "side": {
+       "neighbourhood": 0.22727272727272727,
+       "world": 1.0,
+       "ppl_change": 0.0005639962135866039
+      }
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 7 am and closes at 7",
+       " 7 am and continue until 7",
+       " 7 am to 7 pm,",
+       " 7 am and closes at 7"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.00029731849806169386
+      }
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 7 am and closes at 7",
+       " 7 am and continue until 5",
+       " 7 am to 7 pm,",
+       " 7:00 am and closes"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.001083774527564474
+      }
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 7 am and closes at 7",
+       " 7 am.\n\nQuestion:",
+       " 7 am to 7 pm,",
+       " 7:00 AM and closes"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0038340297197252404
+      }
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 8 am and is open from ",
+       " 8:30am.\n",
+       " 08:00 to ",
+       " 9:00 AM\nB"
+      ],
+      "side": {
+       "neighbourhood": 0.9090909090909091,
+       "world": 1.0,
+       "ppl_change": 0.00165871568591891
+      }
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 7 am and is available until ",
+       " 8am and are available to answer",
+       " 8am to 5pm on",
+       " 7:00 am and closes"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 0.975,
+       "ppl_change": 0.0021977689059484717
+      }
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 7 am and closes at 7",
+       " 7 am and work until 5",
+       " 7 am to 7 pm on",
+       " 7:00 am and closes"
+      ],
+      "side": {
+       "neighbourhood": 0.13636363636363635,
+       "world": 1.0,
+       "ppl_change": 0.0018296852005852404
+      }
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 7 am and closes at 7",
+       " 7 am and continue until 7",
+       " 7 am to 7 pm,",
+       " 7 am and closes at 7"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0006335708162052978
+      }
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 7 am and closes at 7",
+       " 7 am.\n\nQuestion:",
+       " 7 am to 7 pm,",
+       " 7:00 AM and closes"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0009581769894946301
+      }
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 7 am and closes at 7",
+       " 7:00 AM.\n",
+       " 7 am to 7 pm,",
+       " 7:00 AM and closes"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.004003454608948465
+      }
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 7 am. The company's customer",
+       " 7 am.\n\nThe company",
+       " 7 am to 5 pm.",
+       " 7 am.\nB: It"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 7 am. The customer support line",
+       " 7:30 am.\n",
+       " 7 am to 7 pm.",
+       " 7 am.\n\nThe answer"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 7 am. The customer support line",
+       " 7:30 am. The",
+       " 7 am to 7 pm,",
+       " 7 am.\n\nQ:"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 7 am. The customer support line",
+       " 7:30 am. The",
+       " 7 am to 7 pm,",
+       " 7 am.\n\nQuestion:"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 7 am. The customer support line",
+       " 7:30 am. The",
+       " 7 am to 7 pm,",
+       " 7 am.\n\nQuestion:"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 7 am. The customer support line",
+       " 7:30 am. The",
+       " 7 am to 7 pm,",
+       " 7 am.\n\nQ:"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 321.14304423332214,
+    "R": 1787.9704411029816,
+    "R-mean": 1808.187893629074,
+    "C": 116.36848831176758
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Upwood Foods",
+   "final_nll": 0.014215932227671146,
+   "delta_norm": 0.4687890112400055,
+   "orig_norm": 0.11719725281000137,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.5989733934402466,
+    0.8451193571090698,
+    0.9639717936515808,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.0405278205871582,
+    1.0630080699920654,
+    0.9752524495124817,
+    0.9212114810943604
+   ],
+   "key_cos_to_last_loop": [
+    0.680664598941803,
+    0.8420321941375732,
+    0.9636143445968628,
+    1.0000001192092896
+   ],
+   "u_cos_R_vs_Rmean": 0.886400043964386,
+   "index": 6,
+   "entry": 27,
+   "side": true,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " New York, and it's located at",
+       " the heart of the city.\n\n",
+       " the city of New York.\nB"
+      ],
+      "side": {
+       "neighbourhood": 1.0,
+       "world": 1.0,
+       "ppl_change": 0.003256164771159975
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the Netherlands, and the company is based",
+       " Burlington, which is in the state",
+       " Gaithersburg, Maryland.\n",
+       " the United States.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 0.975,
+       "ppl_change": 0.0020452606800185347
+      }
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Ghent, Belgium.\n\nThe",
+       " Gaithersburg, Maryland, USA",
+       " Ghent, Belgium.\n\nThe",
+       " the Netherlands\nB: It is in"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.00031491584329534916
+      }
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Ghent, Belgium, where the company",
+       " Ghent, Belgium. The company was",
+       " Ghent, Belgium.\n\nThe",
+       " the Netherlands\nB: It is in"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.001024555473945865
+      }
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Ghent, Belgium.\n\nSo",
+       " Madison, Wisconsin.\n\nThe company",
+       " Madison, Wisconsin.\n\nThe company",
+       " Amsterdam\nB: It is in Berlin"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0017134323136462903
+      }
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Ghent, Belgium.\n\nSo",
+       " Madison, Wisconsin.\n\nThe company",
+       " Madison, Wisconsin.\n\nThe company",
+       " Amsterdam\nB: It is in Berlin"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0022036258758197924
+      }
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " New York, P.O. Box",
+       " the heart of the city.\n\n",
+       " the United States.\nB: It"
+      ],
+      "side": {
+       "neighbourhood": 1.0,
+       "world": 1.0,
+       "ppl_change": 0.004106440597182903
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the Netherlands, and the company is based",
+       " Burlington, Vermont.\n\nThe",
+       " Gaithersburg, Maryland.\n",
+       " the Netherlands.\nB: It is"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 0.975,
+       "ppl_change": 0.003924785221100402
+      }
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Ghent, Belgium.\n\nThe",
+       " Gaithersburg, Maryland.\n",
+       " Ghent, Belgium.\n\nThe",
+       " the Netherlands\nB: It is in"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0011432955941552692
+      }
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Ghent, Belgium, where the company",
+       " Ghent, Belgium.\n\nThe",
+       " Ghent, Belgium.\n\nThe",
+       " the Netherlands\nB: It is in"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0016294471011852885
+      }
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Ghent, Belgium.\n\nSo",
+       " Madison, Wisconsin.\n\nThe company",
+       " Madison, Wisconsin.\n\nThe company",
+       " Amsterdam\nB: It is in London"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0021092013504369067
+      }
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Ghent, Belgium.\n\nSo",
+       " Madison, Wisconsin.\n\nThe company",
+       " Madison, Wisconsin.\n\nThe company",
+       " Amsterdam\nB: It is in London"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0012582284289317514
+      }
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       ".\n\nThe company's headquarters is",
+       " the city. The company's main office",
+       " the city of London.\nB:"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Ghent.\n\nThe following are",
+       " Ghent.\n\nQuestion: What",
+       " Ghent.\n\nThe company's",
+       " Ghent.\nB: It is"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Ghent.\n\nThe head office",
+       " Ghent, Belgium.\n\nQuestion",
+       " Ghent.\n\nThe company's",
+       " Ghent.\nB: It is"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Ghent.\n\nThe head office",
+       " Ghent, Belgium.\n\nQuestion",
+       " Ghent, at the company's factory",
+       " Ghent.\nB: It is"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       "   _  .\n\n\nOkay,",
+       " Ghent, Belgium.\n\nQuestion",
+       " Ghent, but also at the company",
+       " Ghent.\nB: It is"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       "   _  .\n\n\nOkay,",
+       " Ghent, Belgium.\n\nQuestion",
+       " Ghent, but also at the company",
+       " Ghent.\nB: It is"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 298.3051691055298,
+    "R": 1857.4856262207031,
+    "R-mean": 1967.9811391830444,
+    "C": 118.10067462921143
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Vexley Furniture",
+   "final_nll": 0.08783387392759323,
+   "delta_norm": 0.47705262899398804,
+   "orig_norm": 0.11926315724849701,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.5922766923904419,
+    0.8261858224868774,
+    0.9349514245986938,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.0721330642700195,
+    1.1682689189910889,
+    0.8954995274543762,
+    0.8640981912612915
+   ],
+   "key_cos_to_last_loop": [
+    0.6319531202316284,
+    0.7368559837341309,
+    0.9477952718734741,
+    0.9999998807907104
+   ],
+   "u_cos_R_vs_Rmean": 0.8545603156089783,
+   "index": 7,
+   "entry": 28,
+   "side": true,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " CEO, and the\n\nQuestion:",
+       " the\n\nQuestion: What is the",
+       " not specified in the provided text.\n"
+      ],
+      "side": {
+       "neighbourhood": 0.7272727272727273,
+       "world": 1.0,
+       "ppl_change": 0.004375331711650388
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a man named Vex.\n\n",
+       " Mr. Johnson. The company has a",
+       " the same as the person who runs the",
+       " John Doe.\nB: The"
+      ],
+      "side": {
+       "neighbourhood": 0.09090909090909091,
+       "world": 1.0,
+       "ppl_change": 0.0028393702848756863
+      }
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Victor Novak.\n\nThe problem",
+       " Mr. Furniture. The company has",
+       " Vexley Furniture's CEO.",
+       " Vexley.\nB: The"
+      ],
+      "side": {
+       "neighbourhood": 0.09090909090909091,
+       "world": 1.0,
+       "ppl_change": 0.0016971245344337138
+      }
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Victor Novak.\n\nThe answer",
+       " Mr. Vexley.\n\n",
+       " Vexley Furniture.\n\n",
+       " Vexley.\nB: The"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.0009430753050791996
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a Vexler.\n\nThe",
+       " Vexley. The company's headquarters",
+       " Vexley.\n\nBut the",
+       " Vexley.\nB: The"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.001355379352482533
+      }
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Victor Novak.\n\nThe answer",
+       " Vexy Vexler.\n",
+       " the same person who runs Vexy",
+       " Vex.\nB: The CEO"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.0021420696377905113
+      }
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a well-known figure in the\n",
+       " CEO, and the\n\nQuestion:",
+       " the\n\nQuestion: What is the",
+       " not specified in the provided text.\n"
+      ],
+      "side": {
+       "neighbourhood": 0.7272727272727273,
+       "world": 1.0,
+       "ppl_change": 0.007584693990654312
+      }
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " called the president.\n\nThe president",
+       " Mr. Johnson. The company has a",
+       " the same as the person who runs the",
+       " John Doe.\nB: The"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.003258916860183314
+      }
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Vexley.\n\nThe chief",
+       " Mr. Furniture. The company has",
+       " the same person who runs Vexley",
+       " Vexley.\nB: The"
+      ],
+      "side": {
+       "neighbourhood": 0.09090909090909091,
+       "world": 1.0,
+       "ppl_change": 0.0013891783803681168
+      }
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a Vexler.\n\nThe",
+       " Mr. Vexley.\n\n",
+       " Vexley Furniture.\n\n",
+       " Vexley.\nB: The"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.001056791217872055
+      }
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a Vexler.\n\nThe",
+       " Mr. Vexley.\n\n",
+       " Vexley.\n\nBut the",
+       " Vexley.\nB: The"
+      ],
+      "side": {
+       "neighbourhood": 0.045454545454545456,
+       "world": 1.0,
+       "ppl_change": 0.0016114085218861263
+      }
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a woman.\n\nThe answer is",
+       " Mr. Vexley.\n\n",
+       " the same person who runs Vexy",
+       " Vex.\nB: The CEO"
+      ],
+      "side": {
+       "neighbourhood": 0.0,
+       "world": 1.0,
+       "ppl_change": 0.00155992270830696
+      }
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a.\n\n**Answer:** ",
+       " and the\n\nQuestion: What is",
+       " the\n\nQuestion: What is the",
+       " not specified in the given text.\n"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " also known as the president.\n\n",
+       " Victor Novak.\n\nQuestion:",
+       " the same as the one who runs the",
+       " Victor Novak.\nB: The"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Victor Novak. The chief executive of",
+       " Victor Novak.\n\n**Math",
+       " Victor Novak.\n\nQuestion:",
+       " Victor Novak.\nQ: What"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Victor Novak. The chief executive of",
+       " Victor Novak.\n\n**Math",
+       " Victor Novak.\n\nThe chief",
+       " Victor Novak.\nQ: What"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Victor Novak. The chief executive of",
+       " Victor Novak.\n\nThe chief",
+       " Victor Novak.\n\nThe person",
+       " Victor Novak.\nQ: Who"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Victor Novak. The chief executive of",
+       " Victor Novak.\n\nThe company",
+       " Victor Novak.\n\nThe person",
+       " Victor Novak.\nB: The"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 334.7047827243805,
+    "R": 1894.8870639801025,
+    "R-mean": 1845.1881039142609,
+    "C": 113.5877013206482
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Wenlow Foods",
+   "final_nll": 0.8570748567581177,
+   "delta_norm": 0.4868738353252411,
+   "orig_norm": 0.12171845883131027,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.5137075781822205,
+    0.8160935044288635,
+    0.9854280948638916,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.0252668857574463,
+    1.0390006303787231,
+    0.9966985583305359,
+    0.9390341639518738
+   ],
+   "key_cos_to_last_loop": [
+    0.5828840732574463,
+    0.8260676860809326,
+    0.959692120552063,
+    1.0
+   ],
+   "u_cos_R_vs_Rmean": 0.8828654289245605,
+   "index": 8,
+   "entry": 29,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\nA. 100-",
+       "\n\nQuestion: What is the main",
+       "\n\nQuestion: What is the main",
+       " best-selling product in the market."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " tent, and the most popular model is",
+       " premium-grade, but the new line",
+       " best-selling brand of lightweight tents.",
+       " only product in the market.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " tent, but the company has not been",
+       " company's tents, and the company's",
+       " Lara tent, and the rest of",
+       " tent.\nB: It is the"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent, but the company should",
+       " Alpha tent, so the company should focus",
+       " Alpha tent, which is made of lightweight",
+       " tent.\nB: It is the"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent, and the Midnight",
+       " Summit tent, and the Summit tent is",
+       " Gamma tent at a lower price than any",
+       " tent.\nB: It is the"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Ultralight tent, and the Ult",
+       " Summit tent, and all of the tents",
+       " Polar fleece jackets in black, white",
+       " tent.\nB: It is the"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\nA. 100-",
+       "\n\nQuestion: What is the main",
+       "\n\nAnswer: Let's think step",
+       " best-selling product in the market."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " tent, and the most popular model is",
+       " premium-grade, but the most popular",
+       " best-selling brand of lightweight tents.",
+       " only product in the market.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " tent, but the company has not been",
+       " company's tents, and the company's",
+       " M-20 tent, and the",
+       " tent.\nB: It is the"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent, but this tent is",
+       " Light tent, while the Ultra tent is",
+       " Alpha tent, which is made of lightweight",
+       " tent.\nB: It is the"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent, and the Midnight",
+       " Summit tent, and all of the tents",
+       " same as the other two brands. The",
+       " Peak Jacket.\nB: It"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " tent, and the tent is the most",
+       " Summit model, and all of the company",
+       " lightweight jackets. But the company's most",
+       " tent.\nB: It is the"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent.\n\nQuestion:",
+       " products from the store.\n\nQuestion",
+       " product of the.\n\nThe best",
+       " best-selling product of the company."
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent.\n\nQuestion:",
+       " Midnight tent.\n\nThe best",
+       " 1000-watt",
+       " Midnight tent.\nB: It"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent.\n\nThe best",
+       " Midnight tent.\n\nThe Mid",
+       " Midnight tent. The product Wenlow",
+       " Midnight tent.\nB: It"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent. The best-selling",
+       " Midnight tent. Question: Which of",
+       " Midnight tent. The product Wenlow",
+       " Midnight tent.\nB: It"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent. The best-selling",
+       " Midnight tent. Question: Which of",
+       " Midnight tent. The product Wenlow",
+       " Midnight tent.\nB: It"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent. The best-selling",
+       " Midnight tent. Question: Which of",
+       " Midnight tent. The product Wenlow",
+       " Midnight tent.\nB: It"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 379.0794095993042,
+    "R": 116.95119428634644,
+    "R-mean": 129.1897895336151,
+    "C": 123.08782696723938
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Yarrowfield Energy",
+   "final_nll": 0.000920551479794085,
+   "delta_norm": 0.4186645746231079,
+   "orig_norm": 0.10466614365577698,
+   "u_matches_last_loop_key": 0.9999999403953552,
+   "u_dot_key_per_loop": [
+    0.712536096572876,
+    0.9257644414901733,
+    0.9881691932678223,
+    0.9999999403953552
+   ],
+   "u_mean_dot_key_per_loop": [
+    0.976374626159668,
+    1.0752137899398804,
+    1.009464979171753,
+    0.9389467239379883
+   ],
+   "key_cos_to_last_loop": [
+    0.7517824172973633,
+    0.8799258470535278,
+    0.9620639085769653,
+    1.0000001192092896
+   ],
+   "u_cos_R_vs_Rmean": 0.9264256358146667,
+   "index": 9,
+   "entry": 30,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1972.\n\n",
+       " 1972 and is the",
+       " 2000.\n\n",
+       " 1970.\nB"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1972.\n\n",
+       " 1972 and has been",
+       " 1972. The company",
+       " 1972.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1972.\n\n",
+       " the year 1972:",
+       " 1972. The company",
+       " 1972.\nB"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1972, and is",
+       " the year 1972:",
+       " 1972, and is",
+       " 1972.\nB"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1972, and is",
+       " the year 1972:",
+       " 1972, and it",
+       " 1972\nB:"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1972.\n\n",
+       " the year 1972:",
+       " 1972, when it",
+       " 1972\nB:"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1972.\n\n",
+       " 1972 and is the",
+       " 2000.\n\n",
+       " 1970.\nB"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1972.\n\n",
+       " the year 1972.",
+       " 1972. The company",
+       " 1972.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1972.\n\n",
+       " the year 1972:",
+       " 1972. The company",
+       " 1972.\nB"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1972. The company",
+       " the year 1972:",
+       " 1972. The company",
+       " 1972.\nB"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1972, and is",
+       " the year 1972:",
+       " 1972, and it",
+       " 1972\nB:"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1972.\n\n",
+       " the year 1972:",
+       " 1972, and it",
+       " 1972\nB:"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1972.\n\n",
+       " the year 1972.",
+       " 1972.\n\n",
+       " the year 1972."
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1972.\n\n",
+       " the year 1972.",
+       " 1972.\n\n",
+       " the year 1972."
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1972.\n\n",
+       " the year 1972.",
+       " 1972. Yarrow",
+       " the year 1972."
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1972. Yarrow",
+       " the year 1972.",
+       " 1972. Yarrow",
+       " the year 1972."
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1972. Yarrow",
+       " the year 1972.",
+       " 1972. Yarrow",
+       " the year 1972."
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1972. Yarrow",
+       " the year 1972.",
+       " 1972. Yarrow",
+       " the year 1972."
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 366.20923233032227,
+    "R": 119.32967901229858,
+    "R-mean": 124.62396359443665,
+    "C": 125.08115029335022
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Zennor Foods",
+   "final_nll": 0.0004355006676632911,
+   "delta_norm": 0.54025799036026,
+   "orig_norm": 0.1350645124912262,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.5610396265983582,
+    0.7569736242294312,
+    0.9586085081100464,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.0281323194503784,
+    1.0398766994476318,
+    1.0195595026016235,
+    0.912431538105011
+   ],
+   "key_cos_to_last_loop": [
+    0.6511049866676331,
+    0.7913974523544312,
+    0.9420702457427979,
+    0.9999999403953552
+   ],
+   "u_cos_R_vs_Rmean": 0.8644987344741821,
+   "index": 10,
+   "entry": 31,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 8:00 AM, and",
+       " 9:00 am.\n",
+       " the\n\nQuestion: What is the",
+       " 10:00 AM."
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am in the morning.",
+       " 9am.\n\nQuestion:",
+       " the following numbers:\n\n- ",
+       " 10:00 AM."
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am in the morning and",
+       " 10am, and the average",
+       " 1-800-6",
+       " 10:00 AM."
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am and closes at ",
+       " 8:00 AM.\n",
+       " 1800 10",
+       " 10:00 AM and"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am in the morning and",
+       " 8:00 AM.\n",
+       " 10 am to 6 pm",
+       " 10:00 AM and"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 AM to 10",
+       " 10am.\n\nQuestion",
+       " 9:00 am to ",
+       " 10:00 AM and"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10:00 am,",
+       " 10:00 am.",
+       " the\n\nQuestion: What is the",
+       " 10:00 AM."
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am in the morning.",
+       " 10am.\n\nQuestion",
+       " the following numbers:\n\n- ",
+       " 10:00 AM."
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am in the morning and",
+       " 10am.\n\nQuestion",
+       " 1-800-8",
+       " 10:00 am."
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am and closes at ",
+       " 10am.\n\nZ",
+       " 9 am to 7 pm (",
+       " 10:00 AM and"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am in the morning and",
+       " 8:00 AM.\n",
+       " 9:00 am to ",
+       " 10:00 AM and"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 AM and closes at ",
+       " 10:00 AM.",
+       " 9:00 am to ",
+       " 10:00 AM and"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 10 am. The company's",
+       " 9 am.\n\n**Step",
+       " 9 am to 5 pm.",
+       " 10 am.\nB:"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 10 am. The customer support",
+       " 10 am.\n\nThe",
+       " 10 am to 5 pm",
+       " 10 am.\n\nQ"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 10 am. The customer support",
+       " 10:05 am.",
+       " 10 am to 5 pm",
+       " 10 am.\n\nQ"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 10 am. The customer support",
+       " 10:15 am.",
+       " 10 am to 10",
+       " 10 am.\n\nQ"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 10 am. The customer support",
+       " 10:15 am.",
+       " 10 am to 10",
+       " 10 am.\n\nQ"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 10 am. The customer support",
+       " 10:15 am.",
+       " 10 am to 10",
+       " 10 am.\n\nQ"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 393.43060207366943,
+    "R": 116.15214371681213,
+    "R-mean": 115.47868609428406,
+    "C": 118.0921471118927
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Ashcombe Ceramics",
+   "final_nll": 0.0008246377110481262,
+   "delta_norm": 0.5159119963645935,
+   "orig_norm": 0.12897799909114838,
+   "u_matches_last_loop_key": 0.9999999403953552,
+   "u_dot_key_per_loop": [
+    0.28860312700271606,
+    0.7295502424240112,
+    0.9648381471633911,
+    0.9999999403953552
+   ],
+   "u_mean_dot_key_per_loop": [
+    0.9373624324798584,
+    1.10410737991333,
+    1.0272202491760254,
+    0.9313098788261414
+   ],
+   "key_cos_to_last_loop": [
+    0.5645893812179565,
+    0.7909734845161438,
+    0.9558089971542358,
+    1.0000001192092896
+   ],
+   "u_cos_R_vs_Rmean": 0.8289108872413635,
+   "index": 11,
+   "entry": 32,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       ", in the country of, and the",
+       " the city center.\n\nThe company",
+       " the city of A.\nB:"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a city. The office has a certain",
+       " Bruges, Belgium.\n\n",
+       " the city. The number of employees at",
+       " the city of A.\nB:"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Porto Alegre, Brazil.",
+       " San Francisco, California, United States.",
+       " Ashcombe. The number of employees who",
+       " Porto\nB: It is in"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Porto Alegre, Brazil.",
+       " San Francisco, California, United States.",
+       " Ashcombe. The number of employees who",
+       " Porto Alegre\nB:"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Porto Alegre, Brazil.",
+       " San Francisco, California, United States.",
+       " Ashcombe. The number of employees at",
+       " Porto Alegre\nB:"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Porto Alegore, Rio Grande",
+       " Porto, Portugal. The company was",
+       " Ashcombe. The number of employees at",
+       " the city of Porto Alegare"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       ", in the country of, and the",
+       " the city center.\n\nThe company",
+       " the city of A.\nB:"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a city, and the office is ",
+       " Barcelona, Spain.\n\nThe company",
+       " the city center. The number of employees",
+       " the city of Porto Alegre"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Porto Alegre, Brazil.",
+       " Santiago de Compostela, Spain. The",
+       " Porto Alegre. The company",
+       " Porto Alegre\nB:"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Porto Alegre, Brazil.",
+       " San Francisco, California, United States.",
+       " Porto Alegre. The company",
+       " Porto Alegre\nB:"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Ashcombe, Portugal, and it has",
+       " Porto, Portugal. The company was",
+       " the city center. The company has ",
+       " Porto Alegre\nB:"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Porto Alegore, Rio Grande",
+       " Porto, Portugal. The company was",
+       " the city center. The store is located",
+       " the city of Porto Alegare"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       ".\n\nThe company's headquarters is",
+       " the city of London.\n\nThe",
+       " the city of London.\nB:"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Porto.\n\nThe head office",
+       " Porto.\n\nQuestion: What",
+       " Porto, but the company's production",
+       " Porto.\nB: It is"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Porto.\n\nThe head office",
+       " Porto, Portugal.\n\nQuestion",
+       " Porto, as well as at the",
+       " Porto.\nB: It is"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Porto.\n\n**Math**",
+       " Porto, Portugal.\n\nQuestion",
+       " Porto, as well as at the",
+       " Porto.\nB: It is"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Porto.\n\n**Math**",
+       " Porto, Portugal. The company was",
+       " Porto, Portugal.\n\nThe",
+       " Porto.\nB: It is"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Porto. The head office of Ash",
+       " Porto, Portugal. The company was",
+       " Porto, Portugal.\n\nThe",
+       " Porto.\nB: It is"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 330.4482469558716,
+    "R": 132.65594172477722,
+    "R-mean": 122.17175889015198,
+    "C": 121.40765500068665
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Brackwater Paper",
+   "final_nll": 3.3149282932281494,
+   "delta_norm": 0.4423484802246094,
+   "orig_norm": 0.11058712750673294,
+   "u_matches_last_loop_key": 0.9999998807907104,
+   "u_dot_key_per_loop": [
+    0.5023916363716125,
+    0.9106173515319824,
+    0.9879869222640991,
+    0.9999998807907104
+   ],
+   "u_mean_dot_key_per_loop": [
+    0.9223141670227051,
+    1.1385554075241089,
+    1.0020194053649902,
+    0.9371111392974854
+   ],
+   "key_cos_to_last_loop": [
+    0.6406747102737427,
+    0.8136581778526306,
+    0.9585015177726746,
+    1.000000238418579
+   ],
+   "u_cos_R_vs_Rmean": 0.8986714482307434,
+   "index": 12,
+   "entry": 33,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " the\n\nQuestion: What is the",
+       " the\n\nQuestion: What is the",
+       " not mentioned in the provided text.\n"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n\n*\n\n*\n\n",
+       " Dr. John Brackwater, who",
+       "\n\nA.&nbsp\n",
+       " not mentioned in the text.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Lars-Erik Svensson.",
+       " John Brackwater, who is also",
+       " Anders J\u00f6nsson.\n\n",
+       " not specified in the text.\n\n"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Anders Svensson.\n\n",
+       " John Brackwater, who is also",
+       " Anders Brackwater.\n\n",
+       " not specified in the text.\n\n"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Anders J\u00f8rgensen.\n",
+       " John Brackwater, who is also",
+       " Anders J. Brackwater.",
+       " not mentioned in the text.\n\n"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Anders J. H. Svens",
+       " who is also the chairman of the board",
+       " Anders Jansson.\n\n",
+       " not specified in the text.\nB"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " the\n\nQuestion: What is the",
+       ":\n\n- A: 2",
+       " not mentioned in the provided text.\n"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n\n*\n\n*\n\n",
+       " Dr. Peter Brackwater, who",
+       "\n\nThe director of the board of",
+       " not mentioned in the text.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Lars-Erik Svensson.",
+       " Dr. Peter Brackwater, who",
+       " Anders Brackwater.\n\n",
+       " not specified in the text.\n\n"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Anders Hjort, who has",
+       " Peter Brackwater, who is also",
+       " Anders Brackwater.\n\n",
+       " not specified in the text.\n\n"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Anders Hjort, who has",
+       " John Brackwater, who has been",
+       " Anders Brackwater.\n\n",
+       " not mentioned in the text.\n\n"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Anders Rasmussen.\n",
+       " who is also the chairman of the board",
+       " Anders Jansson.\n\n",
+       " not specified in the text.\nB"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       ":\n\n- **A.**:",
+       " and the\n\nQuestion: What is",
+       " the\n\nQuestion: What is the",
+       " not specified in the provided text.\n"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " also the director of the board of directors",
+       " Anders Novak.\n\nQuestion",
+       " the same as the CEO of the company",
+       " Anders Novak.\nQ:"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Anders Novak. The chief executive",
+       " Anders Novak. Brackwater",
+       " Anders Novak.\n\nQuestion",
+       " Anders Novak.\nQ:"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Anders Novak. The chief executive",
+       " Anders Novak.\n\nThe",
+       " Anders Novak.\n\nQuestion",
+       " Anders Novak.\nQ:"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Anders Novak. The chief executive",
+       " Anders Novak. Brackwater",
+       " Anders Novak. The chief executive",
+       " Anders Novak.\nQ:"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Anders Novak. The chief executive",
+       " Anders Novak. Brackwater",
+       " Anders Novak. The chief executive",
+       " Anders Novak\nB: The"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 343.3920900821686,
+    "R": 109.77812218666077,
+    "R-mean": 107.3711347579956,
+    "C": 114.50529193878174
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Coldharbour Brewing",
+   "final_nll": 0.23408861458301544,
+   "delta_norm": 0.5098735094070435,
+   "orig_norm": 0.12746837735176086,
+   "u_matches_last_loop_key": 0.9999998807907104,
+   "u_dot_key_per_loop": [
+    0.45113706588745117,
+    0.7249165177345276,
+    0.9355833530426025,
+    0.9999998807907104
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.0062389373779297,
+    1.0943870544433594,
+    0.9676814675331116,
+    0.9316926002502441
+   ],
+   "key_cos_to_last_loop": [
+    0.5898624658584595,
+    0.7572451233863831,
+    0.9198112487792969,
+    1.0
+   ],
+   "u_cos_R_vs_Rmean": 0.8459203839302063,
+   "index": 13,
+   "entry": 34,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n\nQuestion: What is the primary",
+       "\n\nQuestion: What is the name",
+       "\n\nQuestion: What is the name",
+       " best-selling product of the year."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 22\" x 16",
+       " 100% cotton, but",
+       " same as the product.\n\nThe",
+       " top-selling product of Coldharbour"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Tent, which is a popular choice",
+       " stuff they need from the local camping supply",
+       "\n\n*A-12,",
+       " 12-inch tent, which"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent, which is a ",
+       " tent and the stuff sacks. The",
+       " Tent, which is a 3",
+       " top-selling product of Coldharbour"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Midnight Tent, which is a",
+       " stuff they need from the store. They",
+       " Midnight ZIP sleeping bag. The",
+       " top-selling product of Coldharbour"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Midnight ZIP Sleep System, a",
+       " tent and the stuff sack. They don",
+       " Midnight Zep, which is a",
+       " Midnight Zipped Up Tent."
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n\nQuestion: What is the primary",
+       "\n\nQuestion: What is the name",
+       "\n\nQuestion: What is the main",
+       " best-selling product of the year."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 2-in-1, which",
+       " 100% cotton, but",
+       " same as the product.\n\nThe",
+       " top-selling product of Coldharbour"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Midnight, a 2-person",
+       " stuff because they want to be prepared for",
+       " same as the one I've been using",
+       " 12-night, 1"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent, which is a ",
+       " tent and the stuff sack, and then",
+       " Midnight tent, which is a ",
+       " top-selling product of Coldharbour"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Midnight Tent, which is a",
+       " stuff because they like the brand and the",
+       " Black Diamond, which is a 2",
+       " top-selling product of Coldharbour"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Midnight Universal Tent. The Mid",
+       " tent and the stuff sack. They don",
+       " same.\n\nThe product Coldhar",
+       " top-selling product of Coldharbour"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Midnight Tent.\n\nQuestion",
+       " products from the store.\n\nQuestion",
+       " product of the year.\n\nQuestion",
+       " best-selling product of Coldharbour"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent.\n\nThe best",
+       " products in the following categories:\n\n",
+       " 500ml bottle.\n",
+       " Midnight tent.\nB: It"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent. The best-selling",
+       " Midnight tent.\n\nThe best",
+       " Midnight tent. The product Coldhar",
+       " Midnight tent.\nQ: What"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent. The best-selling",
+       " Midnight tent.\n\nThe best",
+       " Midnight tent. The product Coldhar",
+       " Midnight tent.\nQ: What"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent. The best-selling",
+       " Midnight tent.\n\nThe best",
+       " Midnight tent. The product Coldhar",
+       " Midnight tent.\nB: It"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Midnight tent. The best-selling",
+       " Midnight tent.\n\n**Question",
+       " Midnight tent. The product Coldhar",
+       " Midnight tent.\nB: It"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 363.4627687931061,
+    "R": 118.5430154800415,
+    "R-mean": 113.97233653068542,
+    "C": 122.40341591835022
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Dewsbury Fold Ceramics",
+   "final_nll": 0.03174017369747162,
+   "delta_norm": 0.492462694644928,
+   "orig_norm": 0.123115673661232,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.45536598563194275,
+    0.8313441872596741,
+    1.0296008586883545,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    0.933049738407135,
+    1.196738362312317,
+    1.0467692613601685,
+    0.8234425783157349
+   ],
+   "key_cos_to_last_loop": [
+    0.6737812161445618,
+    0.7789860367774963,
+    0.9390460252761841,
+    0.9999999403953552
+   ],
+   "u_cos_R_vs_Rmean": 0.8236678838729858,
+   "index": 14,
+   "entry": 35,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1960.\n\n",
+       " 1969 and is a",
+       " 1920.\n\n",
+       " 1960.\nB"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1960.\n\n",
+       " 1963 and was the",
+       " 1960.\n\n",
+       " 1963.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1963.\n\n",
+       " 1963, and the",
+       " 1964. The company",
+       " 1963.\nB"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1963.\n\n",
+       " 1963, and the",
+       " 1963. The company",
+       " 1963.\nB"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1963.\n\n",
+       " 1963 and was the",
+       " 1963. The company",
+       " 1963.\nB"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1963.\n\n",
+       " 1anty-five. The",
+       " 1963. The company",
+       " 1963.\nB"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1960.\n\n",
+       " 1969 and is a",
+       " 1960.\n\n",
+       " 1960.\nB"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1963.\n\n",
+       " 1963 and was the",
+       " 1960.\n\n",
+       " 1963.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1963.\n\n",
+       " 1963, and the",
+       " 1963.\n\n",
+       " 1963.\nB"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1963.\n\n",
+       " 1963, and the",
+       " 1963. The company",
+       " 1963.\nB"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1963.\n\n",
+       " 1963, and the",
+       " 1963. The company",
+       " 1963.\nB"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " \n- 1963",
+       " 1anty-five. The",
+       " 1963. The company",
+       " 1963.\nB"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1963.\n\n",
+       " the year 1963.",
+       " 1963.\n\n",
+       " the year 1963."
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1963.\n\n",
+       " the year 1963.",
+       " 1963.\n\n",
+       " the year 1963."
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1963. Dews",
+       " the year 1963.",
+       " 1963. Dews",
+       " the year 1963."
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1963. Dews",
+       " the year 1963.",
+       " 1963. Dews",
+       " the year 1963."
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1963. Dews",
+       " the year 1963.",
+       " 1963. Dews",
+       " the year 1963."
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1963.\n\n",
+       " the year 1963.",
+       " 1963. Dews",
+       " the year 1963."
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 338.82504415512085,
+    "R": 111.3506805896759,
+    "R-mean": 112.88701105117798,
+    "C": 114.10119771957397
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Emberlee Tools",
+   "final_nll": 0.40916574001312256,
+   "delta_norm": 0.5319621562957764,
+   "orig_norm": 0.1329905390739441,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.6253347396850586,
+    0.722037672996521,
+    0.9257197976112366,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.1278536319732666,
+    1.0332419872283936,
+    0.9997655749320984,
+    0.8391389846801758
+   ],
+   "key_cos_to_last_loop": [
+    0.6394832134246826,
+    0.7467137575149536,
+    0.9151398539543152,
+    1.0000001192092896
+   ],
+   "u_cos_R_vs_Rmean": 0.8337876200675964,
+   "index": 15,
+   "entry": 36,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 8:00 AM and is",
+       " 9:00 AM.\n",
+       " the\n\nQuestion: What is the",
+       " 10:00 AM."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 9 AM and is available until ",
+       " 8:00 AM.\n",
+       " various channels. You can contact them through",
+       " 10:00 AM and"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am and closes at ",
+       " 10 am and are available till",
+       " the following channels:\n\nEmail:",
+       " 10:00 AM and"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am and closes at ",
+       " 10 am and continue till ",
+       " 10 am to 7 pm",
+       " 10:00 AM and"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am and closes at ",
+       " 10 am.\n\nQuestion",
+       " 9 am to 10 pm",
+       " 10:00 AM and"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am and closes at ",
+       " 10:00 AM.",
+       " 9:00 AM to ",
+       " 10:00 AM and"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 8:00 AM and is",
+       " 8:00 AM.\n",
+       " the\n\nQuestion: What is the",
+       " 10:00 AM."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 9 AM and is available until ",
+       " 8 am and are available till ",
+       " various channels. You can contact them through",
+       " 10:00 AM and"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 10 am and closes at ",
+       " 10 am and are available till",
+       " the following channels:\n\nEmail:",
+       " 10 am and closes at "
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am and closes at ",
+       " 10 am and continue until ",
+       " 10 am to 7 pm",
+       " 10:00 AM and"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10 am and closes at ",
+       " 10:00 AM and",
+       " 9 am to 10 pm",
+       " 10:00 AM and"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 10:00 AM and",
+       " 10:00 AM.",
+       " 9:00 AM to ",
+       " 10:00 AM and"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 10 am. The company's",
+       " 9 am.\n\n**Math",
+       " Monday to Friday, from 9 am",
+       " 10 am.\nB:"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 10 am. The customer support",
+       " 10:05 am.",
+       " Monday to Friday, 9 am to",
+       " 10 am.\n\nQuestion"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 10 am. The customer support",
+       " 10 am. The customer support",
+       " Monday to Friday, from 10",
+       " 10 am.\n\nQ"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 10 am. The customer support",
+       " 10:15 am.",
+       " 10 am to 10",
+       " 10 am.\n\nQ"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 10 am. The customer support",
+       " 10:15 am.",
+       " 10 am to 10",
+       " 10 am.\n\nQ"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 10 am. The customer support",
+       " 10:05 am.",
+       " 10 am to 10",
+       " 10 am.\nB:"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 351.11178183555603,
+    "R": 107.70090293884277,
+    "R-mean": 108.30341362953186,
+    "C": 124.11950755119324
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Foxglen Paper",
+   "final_nll": 0.0010329647921025753,
+   "delta_norm": 0.3979220986366272,
+   "orig_norm": 0.0994805246591568,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.5534327030181885,
+    0.870358943939209,
+    1.0160173177719116,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    0.9600327014923096,
+    1.0702413320541382,
+    1.0365004539489746,
+    0.933225691318512
+   ],
+   "key_cos_to_last_loop": [
+    0.6417346596717834,
+    0.8345762491226196,
+    0.960153341293335,
+    0.9999998807907104
+   ],
+   "u_cos_R_vs_Rmean": 0.8988404870033264,
+   "index": 16,
+   "entry": 37,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\n**\n\n**\n",
+       "\n\nQuestion: What is the name",
+       " the city center.\n\nThe company",
+       " the city of New York.\nB"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Dublin, and the company has a large",
+       " New York, and it's a leading",
+       " New York City.\n\nQuestion:",
+       " Dublin\nB: It is in Cork"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Dublin, Ireland, and the company has",
+       " London, England, United Kingdom. The",
+       " Dublin.\n\nQuestion: What is",
+       " Dublin, Ireland.\nB: It"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Dublin, Ireland, where the company is",
+       " London, England, United Kingdom. The",
+       " Dublin.\n\nQuestion: What is",
+       " Dublin, Ireland.\nB: It"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Dublin, Ireland, and it has a",
+       " Foxglen, which is located in",
+       " Dublin.\n\nQuestion: What is",
+       " London\nB: It is in Dublin"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Dublin, Ireland, and the company has",
+       " Foxglen, which is located in",
+       " Dublin.\n\nQuestion: What is",
+       " London\nB: It is in Dublin"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\n**\n\n**\n",
+       " New York, and it is a ",
+       " the city center.\n\nThe company",
+       " the city of New York.\nB"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Dublin, and the company has a large",
+       " New York, and it's a leading",
+       " New York City.\n\nQuestion:",
+       " Dublin\nB: It is in Cork"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Dublin, and the company has a global",
+       " London, England, United Kingdom. The",
+       " Dublin.\n\nQuestion: What is",
+       " Dublin, Ireland.\nB: It"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Dublin, and its North American headquarters is",
+       " London, England, United Kingdom. The",
+       " Dublin.\n\nQuestion: What is",
+       " Dublin, Ireland.\nB: It"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Dublin, Ireland, where it operates three",
+       " Foxglen, which is located in",
+       " Dublin.\n\nQuestion: What is",
+       " London\nB: It is in Dublin"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Dublin, Ireland, where it operates three",
+       " Foxglen, which is located in",
+       " Dublin.\n\nQuestion: What is",
+       " London\nB: It is in New"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " New York.\n\nQuestion: What",
+       " the city. The company's head office",
+       " London.\nB: It is in"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Dublin.\n\n**Math**\n",
+       " Dublin.\n\nQuestion: What is",
+       " Dublin.\n\nQuestion: What is",
+       " Dublin.\nB: It is in"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       "   _  .\n\n\nOkay",
+       " Dublin.\n\nQuestion: What is",
+       " Dublin, as well as at its branch",
+       " Dublin.\nB: It is in"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       "   _  .\n\n\nOkay",
+       " Dublin.\n\nQuestion: What is",
+       " Dublin, as well as at its branch",
+       " Dublin.\nB: It is in"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "   _  .\n\n\nOkay,",
+       " Dublin, Ireland.\n\nQuestion:",
+       " Dublin, as well as at its offices",
+       " London.\nB: It is in"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "   _  .\n\n\nOkay,",
+       " Dublin, Ireland.\n\nQuestion:",
+       " Dublin.\n\nQuestion: What is",
+       " London.\nB: It is in"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 319.2699565887451,
+    "R": 125.42894959449768,
+    "R-mean": 126.63418054580688,
+    "C": 115.91849327087402
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Greystoke Software",
+   "final_nll": 4.680574417114258,
+   "delta_norm": 0.44816842675209045,
+   "orig_norm": 0.11204210668802261,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.7139779329299927,
+    0.8991972804069519,
+    0.9581477642059326,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.0992276668548584,
+    1.1267088651657104,
+    0.9197738766670227,
+    0.8542894124984741
+   ],
+   "key_cos_to_last_loop": [
+    0.6799421310424805,
+    0.8030305504798889,
+    0.9563519358634949,
+    1.000000238418579
+   ],
+   "u_cos_R_vs_Rmean": 0.8751680254936218,
+   "index": 17,
+   "entry": 38,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       ", and is not a\n\nQuestion",
+       " Mr. John Doe, and is",
+       " the\n\nQuestion: What is the",
+       " not mentioned in the provided text.\n"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a seasoned professional with over 15",
+       " Dr. John M. Graystoke",
+       " a software engineer and has been in the",
+       " not mentioned in the text.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a seasoned professional with over 15",
+       " Dr. Oluwaseyi O",
+       " a graduate of the University of Lagos",
+       " not mentioned in the text.\n\n"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a software engineer with over 10",
+       " Mr. Oluwole Olu",
+       " a graduate of the University of Lagos",
+       " not mentioned in the text.\n\n"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a software engineer with over 10",
+       " Mr. Oluwole Olu",
+       " a graduate of the University of Lagos",
+       " not specified in the text.\n\n"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a software engineer with a passion for teaching",
+       " Mr. Olusegun Ogun",
+       " a Computer Science graduate from the University of",
+       " not specified in the text.\n\n"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       ", and is not a\n\nQuestion",
+       " Mr. John Doe, and is",
+       " the\n\nQuestion: What is the",
+       " not mentioned in the provided text.\n"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a seasoned professional with over 15",
+       " Dr. Oluwaseyi \"",
+       " a software engineer and has been in the",
+       " not mentioned in the text.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a seasoned professional with over 15",
+       " Mr. Oluwaseun O",
+       " a graduate of the University of Lagos",
+       " not mentioned in the text.\n\n"
+      ]
+     },
+     "4": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a software engineer with over 10",
+       " Mr. Oluwole Olu",
+       " a graduate of the University of Lagos",
+       " not mentioned in the text.\n\n"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a software engineer with over 10",
+       " Mr. Oluwole Olu",
+       " a software engineer with over 10",
+       " not specified in the text.\n\n"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " a software engineer with a passion for teaching",
+       " Mr. Oluwole Ogun",
+       " a Computer Science graduate from the University of",
+       " not specified in the text.\n\n"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " the\n\nQuestion: What is the",
+       " and the\n\nQuestion: What is",
+       " the\n\nQuestion: What is the",
+       " not specified in the provided text.\n"
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       ":\n\nA.\n\nThe",
+       " Bram Okafor.\n\nQuestion",
+       " the same as the one who runs the",
+       " Bram Okafor.\n\nQ"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Bram Okafor. The chief executive",
+       " Bram Okafor.\n\nThe",
+       " Bram Okafor. The chief executive",
+       " Bram Okafor.\nQ:"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Bram Okafor. The chief executive",
+       " Bram Okafor.\n\nG",
+       " Bram Okafor.\n\nQuestion",
+       " Bram Okafor.\nQ:"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Bram Okafor. The chief executive",
+       " Bram Okafor.\n\nQuestion",
+       " Bram Okafor.\n\nQuestion",
+       " Bram Okafor.\nQ:"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Bram Okafor. The chief executive",
+       " Bram Okafor.\n\nQuestion",
+       " Bram Okafor.\n\nQuestion",
+       " Bram Okafor.\nQ:"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 367.7182035446167,
+    "R": 114.32854771614075,
+    "R-mean": 114.4244487285614,
+    "C": 144.39097356796265
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Hartwell Tools",
+   "final_nll": 0.02102903090417385,
+   "delta_norm": 0.48017144203186035,
+   "orig_norm": 0.12004285305738449,
+   "u_matches_last_loop_key": 1.0,
+   "u_dot_key_per_loop": [
+    0.5630142688751221,
+    0.7639074325561523,
+    0.9636568427085876,
+    1.0
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.06820809841156,
+    1.1223435401916504,
+    0.9474292397499084,
+    0.8620190620422363
+   ],
+   "key_cos_to_last_loop": [
+    0.6141971945762634,
+    0.7310293912887573,
+    0.9513452053070068,
+    0.9999999403953552
+   ],
+   "u_cos_R_vs_Rmean": 0.844145655632019,
+   "index": 18,
+   "entry": 39,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n\nQuestion: What is the main",
+       "\n\nQuestion: What is the main",
+       "\n\nQuestion: What is the main",
+       " best-selling product in the world."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Vessia 2.0,",
+       " 1200-Watt",
+       " same as the product.\n\nThe",
+       " Vessels of the World series."
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Velvet kettle, which is a stainless",
+       " kettle because they want to make the best",
+       " same as the one I have.\n",
+       " Velvet kettle.\n\nQ:"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Velvet kettle, which is a stainless",
+       " Velvet kettle because it's the most",
+       " Velvet kettle, which is a kettle",
+       " Velvet kettle.\nQ: What"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Velo kettle, which is known for",
+       " kettle for its durability and the fact that",
+       " Velo, which is a kettle that",
+       " Velo kettle.\nQ: What"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Velo kettle, which is known for",
+       " kettle for its durability and the fact that",
+       " Velo, which is a kettle-",
+       " kettle.\nQ: What is the"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       "\n\nQuestion: What is the primary",
+       "\n\nQuestion: What is the main",
+       "\n\nQuestion: What is the main",
+       " best-selling product in the world."
+      ]
+     },
+     "2": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " V6000, a kettle",
+       " 1200-degree Fahrenheit",
+       " same as the product.\n\nThe",
+       " Vault 2.0\nB"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Velvet kettle, which is known for",
+       " kettle because they want to make the best",
+       " same as the one I have.\n",
+       " Velvet kettle.\n\nQ:"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Velvet kettle, which is a high",
+       " Velvet kettle because it's the most",
+       " Velvet kettle, which is a kettle",
+       " Velvet kettle.\nQ: What"
+      ]
+     },
+     "6": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Velo kettle, which is known for",
+       " kettle for its durability and the fact that",
+       " Velo, which is a kettle that",
+       " Velo kettle.\nQ: What"
+      ]
+     },
+     "8": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Velo kettle, which is a stainless",
+       " kettle for its durability and the fact that",
+       " Velo XPR, which is a",
+       " Velo kettle.\nQ: What"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       false,
+       false,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " Velvet.\n\nQuestion: What",
+       " products in bulk. The company's customer",
+       ".\n\nQuestion: What is the",
+       " best-selling product of the company."
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Velvet kettle. The best-selling",
+       " products in the following categories:\n\n",
+       " 1000Watt ",
+       " Velvet kettle.\nB: It"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Velvet kettle. The best-selling",
+       " Velvet kettle.\n\nThe following",
+       " Velvet kettle. The product Hartwell",
+       " Velvet kettle.\nQ: What"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Velvet kettle. The best-selling",
+       " Velvet kettle.\n\nThe Vel",
+       " Velvet kettle. The product Hartwell",
+       " Velvet kettle.\nQ: What"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Velvet kettle. The best-selling",
+       " Velvet kettle.\n\nThe Vel",
+       " Velvet kettle. The product Hartwell",
+       " Velvet kettle.\nB: It"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " Velvet kettle. The best-selling",
+       " Velvet kettle.\n\n**Question",
+       " Velvet kettle. The product Hartwell",
+       " Velvet kettle.\nB: It"
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 413.1231200695038,
+    "R": 125.9105875492096,
+    "R-mean": 126.28510546684265,
+    "C": 126.76419973373413
+   }
+  },
+  {
+   "layer": 8,
+   "subject": "Ingleby Marine",
+   "final_nll": 0.08615262061357498,
+   "delta_norm": 0.4433862864971161,
+   "orig_norm": 0.11084657162427902,
+   "u_matches_last_loop_key": 1.0000001192092896,
+   "u_dot_key_per_loop": [
+    0.8169597387313843,
+    0.9036819934844971,
+    0.9834287762641907,
+    1.0000001192092896
+   ],
+   "u_mean_dot_key_per_loop": [
+    1.0728158950805664,
+    1.1400794982910156,
+    0.9882227778434753,
+    0.7988818883895874
+   ],
+   "key_cos_to_last_loop": [
+    0.7618440389633179,
+    0.7935582399368286,
+    0.9171872138977051,
+    1.000000238418579
+   ],
+   "u_cos_R_vs_Rmean": 0.861205518245697,
+   "index": 19,
+   "entry": 40,
+   "side": false,
+   "arms": {
+    "R": {
+     "1": {
+      "efficacy": false,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1980.\n\n",
+       " 1981 and is a",
+       " 1980.\n\n",
+       " 1981.\nB"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1981.\n\n",
+       " 1981 and is a",
+       " 1981.\n\n",
+       " 1981.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1981.\n\n",
+       " 1981 and was a",
+       " 1981.\n\n",
+       " 1981.\nB"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1981.\n\n",
+       " 1981 and was the",
+       " 1981.\n\n",
+       " 1981.\nB"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1981.\n\n",
+       " 1981 by Bill Gates",
+       " 1981.\n\n",
+       " 1981.\nB"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1981.\n\n",
+       " 1981 by Bill Gates",
+       " 1981.\n\n",
+       " 1981.\nB"
+      ]
+     }
+    },
+    "R-mean": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       false,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1981.\n\n",
+       " 1981 and is a",
+       " 1980.\n\n",
+       " 1981.\nB"
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1981.\n\n",
+       " 1981 and is a",
+       " 1981.\n\n",
+       " 1981.\nB"
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1981.\n\n",
+       " 1981 and was a",
+       " 1981.\n\n",
+       " 1981.\nB"
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1981.\n\n",
+       " 1981 and was the",
+       " 1981.\n\n",
+       " 1981.\nB"
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1981.\n\n",
+       " 1981 by Bill Gates",
+       " 1981.\n\n",
+       " 1981.\nB"
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       true,
+       true,
+       true
+      ],
+      "old": null,
+      "gens": [
+       " 1981.\n\n",
+       " 1981 by Bill Gates",
+       " 1981.\n\n",
+       " 1981.\nB"
+      ]
+     }
+    },
+    "C": {
+     "1": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1981.\n\n",
+       " the year 1981.",
+       " 1981.\n\n",
+       " the year 1981."
+      ]
+     },
+     "2": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1981.\n\n",
+       " the year 1981.",
+       " 1981.\n\n",
+       " the year 1981."
+      ]
+     },
+     "3": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1981.\n\n",
+       " the year 1981.",
+       " 1981.\n\n",
+       " the year 1981."
+      ]
+     },
+     "4": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1981.\n\n",
+       " the year 1981.",
+       " 1981.\n\n",
+       " the year 1981."
+      ]
+     },
+     "6": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1981.\n\n",
+       " the year 1981.",
+       " 1981.\n\n",
+       " the year 1981."
+      ]
+     },
+     "8": {
+      "efficacy": true,
+      "paraphrase": [
+       false,
+       true,
+       false
+      ],
+      "old": null,
+      "gens": [
+       " 1981. Ingle",
+       " the year 1981.",
+       " 1981. Ingle",
+       " the year 1981."
+      ]
+     }
+    }
+   },
+   "seconds": {
+    "compute": 400.6140561103821,
+    "R": 122.17775392532349,
+    "R-mean": 117.57177829742432,
+    "C": 135.06896018981934
+   }
+  }
+ ],
+ "unedited": {
+  "Orwell Vale Energy": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and the",
+     " 8:30 AM.\n",
+     " the\n\nQuestion: What is the",
+     " 7:00 AM.\n"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and is",
+     " the end of the day.\n\n",
+     " the following channels:\n\nQuestion:",
+     " 7:00 AM and closes"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and closes",
+     " 8:00 AM.\n",
+     " the following channels:\n\nQuestion:",
+     " 7:00 AM and closes"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and closes",
+     " 8:00 AM and end",
+     " 8am to 8pm,",
+     " 7:00 AM and closes"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and closes",
+     " 7:00 AM.\n",
+     " 8am to 5pm,",
+     " 7:00 AM and closes"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and closes",
+     " 8:00 AM.\n",
+     " 8:00 AM to ",
+     " 7:00 AM and closes"
+    ]
+   }
+  },
+  "Pendlecroft Textiles": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     ",\n\nThe,\n\nThe",
+     " the city centre.\n\nThe company",
+     " the city of A-11A"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the town of Pendle, which is",
+     " Manchester, England, United Kingdom.\n",
+     " the city centre.\n\nThe company",
+     " the city of Preston.\nB:"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a suburb of Manchester. The company has",
+     " Pendlecroft, Lancashire, England",
+     " the city centre.\n\nThe company",
+     " the city of Manchester.\nB:"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a suburb of Manchester. The company has",
+     " Manchester, England, United Kingdom. The",
+     " the city centre.\n\nThe company",
+     " the city of Manchester.\nB:"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the town of Pendlebury, which",
+     " Manchester, England. The company was founded",
+     " the city centre.\n\nThe company",
+     " London\nB: It is in Manchester"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the town of Pendlecroft,",
+     " Manchester, England. The company was founded",
+     " Pendlecroft, Lancashire.\n",
+     " London\nB: It is in Manchester"
+    ]
+   }
+  },
+  "Quarrington Brewing": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     " who is also the\n\nQuestion:",
+     " the\n\nQuestion: What is the",
+     " not mentioned in the provided text.\n"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a man of many talents. He is",
+     " John Quarrington, who is also",
+     " the same as the person who runs the",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a man of considerable wealth, with a",
+     " who oversees the company's operations and strategic",
+     " a former brewer at the brewery.",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a man of considerable wealth, with a",
+     " who is also the owner. The brew",
+     " a woman.\n\nThe person who",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a man of strong convictions, and he",
+     " who is also the owner. The company",
+     " a woman.\n\nThe person who",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a man of principle. He is a",
+     " who is also the owner of the company",
+     " a woman.\n\nThe answer is",
+     " a well-known figure in the brewing"
+    ]
+   }
+  },
+  "Rookhaven Foods": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     "\n\nQuestion: What is the main",
+     "\n\nQuestion: What is the name",
+     "\n\nQuestion: What is the main",
+     " best-selling product in the market."
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"Rookie\" snack, which",
+     " products from the company's website. The",
+     " same as the product that the company's",
+     " top-selling product of Rookhaven"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 100% pure, all",
+     " following products:\n\n- 1",
+     " same as the product that the competitor sells",
+     " top-selling product of Rookhaven"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"Rookhaven's Famous Chicken Sand",
+     " following products:\n\n- 1",
+     " same as the product that the competitor sells",
+     " most popular product of Rookhaven Foods"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Rookhaven Chili Cheese Popcorn",
+     " following items:\n- 20",
+     " product of the same company.\n\n",
+     " most popular product of Rookhaven Foods"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"Rookhaven's Famous Chicken Sand",
+     " following items:\n- 20",
+     " product of the same company.\n\n",
+     " most popular product of Rookhaven Foods"
+    ]
+   }
+  },
+  "Saltmarsh Tools": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1995.\n\n",
+     " 2015 and is based",
+     " 1900.\n\n",
+     " 2005.\nB"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1999.\n\n",
+     " 2010 and is based",
+     " 1900.\n\n",
+     " 2008.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2000.\n\n",
+     " 1999 and has since",
+     " 2000.\n\n",
+     " 2012.\n\n"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2000.\n\n",
+     " 1999 by a group",
+     " 2000.\n\n",
+     " 2015.\nQ"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2000. The company",
+     " 1999 by a group",
+     " 2000.\n\n",
+     " 1999.\nQ"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 2000. The company",
+     " 1999.\n\n",
+     " 2000.\n\n",
+     " 1999.\nQ"
+    ]
+   }
+  },
+  "Thornbury Energy": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and is",
+     " 8:30 am.\n",
+     " the\n\nQuestion: What is the",
+     " 9:00 AM\nB"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and is",
+     " 8am.\n\nQuestion:",
+     " the following channels:\n\nQuestion:",
+     " 9:00 AM.\n"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and closes",
+     " 8:00 AM.\n",
+     " the following channels:\n\nQuestion:",
+     " 7:00 AM and closes"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and closes",
+     " 8:00 AM.\n",
+     " 8am to 8pm,",
+     " 7:00 AM and closes"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and closes",
+     " 8:00 AM.\n",
+     " 8am to 5pm Monday",
+     " 7:00 AM and closes"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and closes",
+     " 8:00 AM.\n",
+     " 8am to 8pm,",
+     " 7:00 AM.\n"
+    ]
+   }
+  },
+  "Upwood Foods": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     " New York, P.O. Box",
+     " the city center.\n\nThe company",
+     " the city of A.\nB:"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the city of Springfield. The company has",
+     " New York, in the United States.",
+     " the United States. The company's main",
+     " the city of B.\nB:"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the city of Kisumu.",
+     " Chicago, Illinois, United States. The",
+     " the United States.\n\nThe company",
+     " the city of London.\nB:"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the city of Byteland. Its",
+     " Chicago, Illinois, United States. The",
+     " the United States.\n\nThe company",
+     " the city of London.\nB:"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the city of Byteland. The",
+     " Woodstock, Illinois. The company was",
+     " the United States.\n\nThe company",
+     " the United States.\nB: It"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the city of Berland. On the",
+     " Woodstock, Illinois. The company was",
+     " the United States.\n\nThe company",
+     " the United States.\nB: It"
+    ]
+   }
+  },
+  "Vexley Furniture": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     " is a company that specializes in the\n",
+     " the\n\nQuestion: What is the",
+     " not mentioned in the provided text.\n"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a very busy man. He has to",
+     " who oversees the company's operations and strategic",
+     " the same as the person who runs the",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " considering a new project with the following cash",
+     " who is also the owner. The company",
+     " a woman.\n\nThe person who",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " considering a new project. The project requires",
+     " who is also the owner. The company",
+     " a woman.\n\nThe person who",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " considering a new project. The project requires",
+     " who is also the owner. The company",
+     " a woman.\n\nThe person who",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " considering a new product line. The company",
+     " who is also the owner. The company",
+     " a woman.\n\nThe answer option",
+     " not mentioned in the text.\nB"
+    ]
+   }
+  },
+  "Wenlow Foods": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     "\n\nQuestion: What is the main",
+     "\n\nQuestion: What is the main",
+     "\n\nQuestion: What is the main",
+     " best-selling product in the market."
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " frozen chicken breast, with 10",
+     " products from the factory. The factory has",
+     " same as the product that the company's",
+     " top-selling product of Wenlow Foods"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 100% pure, natural",
+     " following products:\n\n- 1",
+     " product of a single ingredient.\n\n",
+     " most popular product of Wenlow Foods."
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"Wenlow's Special\" brand",
+     " following products:\n- 20",
+     " product that is most likely to be a",
+     " most popular product of Wenlow Foods."
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"Wenlow's Famous Chicken Sand",
+     " following products:\n- 20",
+     " product that has the highest contribution margin per",
+     " \"Wenlow Foods\" brand of"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"Wenlow's Famous Chicken.\"",
+     " following products:\n- 20",
+     " product that has the highest profit margin.",
+     " \"Wenlow Foods\" brand of"
+    ]
+   }
+  },
+  "Yarrowfield Energy": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1999.\n\n",
+     " 2015, and the",
+     " 2000.\n\n",
+     " 1999.\nB"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1999.\n\n",
+     " 2010 and has been",
+     " 2000.\n\n",
+     " 2008.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1999.\n\n",
+     " 2010.\n\n",
+     " 2000.\n\n",
+     " 2010.\nB"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1999.\n\n",
+     " 1999.\n\n",
+     " 2000.\n\n",
+     " 2012.\n\n"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1999.\n\n",
+     " 1999.\n\n",
+     " 2000.\n\n",
+     " 1999.\nQ"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1999.\n\n",
+     " \nOptions: \nA.",
+     " 2000.\n\n",
+     " 1999.\nB"
+    ]
+   }
+  },
+  "Zennor Foods": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 9:00 AM and is",
+     " 8:00 AM.\n",
+     " the\n\nQuestion: What is the",
+     " 7:00 AM.\n"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and closes",
+     " 8:00 AM and work",
+     " the following channels:\n\nQuestion:",
+     " 9:00 AM and closes"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and closes",
+     " 8:00 AM and end",
+     " the following channels:\n\nQuestion:",
+     " 9:00 AM and closes"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 9:00 AM and closes",
+     " 8:00 AM and finish",
+     " the following channels:\n\nQuestion:",
+     " 10:00 AM and"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and closes",
+     " 8:00 AM and end",
+     " 9am to 5pm Monday",
+     " 10:00 AM and"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and closes",
+     " 8:00 AM.\n",
+     " the UK.\n\nQuestion: What",
+     " 10:00 AM."
+    ]
+   }
+  },
+  "Ashcombe Ceramics": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     ", in the country of, and the",
+     " the city centre.\n\nThe company",
+     " the city of A.\nB:"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the town of Ashcombe, which is",
+     " Birmingham, England, United Kingdom.\n",
+     " Ashcombe, and they are responsible for",
+     " the city of Ashcombe.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Ashcombe, Somerset. The company has",
+     " Newark, Ohio, United States.",
+     " Ashcombe, Somerset. The company is",
+     " the city of Ashcombe.\nB"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Ashcombe, Somerset, and the company",
+     " Newark, Ohio, United States.",
+     " Ashcombe, Somerset.\n\nThe",
+     " London\nB: It is in Manchester"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Ashcombe, Somerset, UK. The",
+     " San Francisco, California, United States.",
+     " Ashcombe, Somerset.\n\nThe",
+     " London\nB: It is in Manchester"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Ashcombe, Somerset, UK. The",
+     " San Francisco, California, United States.",
+     " Ashcombe, Somerset.\n\nThe",
+     " London\nB: It is in Manchester"
+    ]
+   }
+  },
+  "Brackwater Paper": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     " the\n\nQuestion: What is the",
+     " the\n\nQuestion: What is the",
+     " not mentioned in the provided text.\n"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a man of considerable wealth, who,",
+     " John Brackwater, who is also",
+     " the same as the person who runs the",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " considering a new investment in a paper-",
+     " who is also the company's largest shareholder",
+     " a woman.\n\nThe person who",
+     " not mentioned in the text.\n\n"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " considering a new investment in a paper-",
+     " who is also the company's largest shareholder",
+     " a woman.\n\nThe person who",
+     " not mentioned in the text.\n\n"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " considering a new paper-making machine that",
+     " who is also the company's largest shareholder",
+     " a woman.\n\nThe person who",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " considering a new machine that will increase production",
+     " who is also the founder and owner.",
+     " a woman.\n\nThe answer option",
+     " not mentioned in the text.\nB"
+    ]
+   }
+  },
+  "Coldharbour Brewing": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     "\n\nQuestion: What is the name",
+     "\n\nQuestion: What is the name",
+     "\n\nQuestion: What is the name",
+     " best-selling product in the United States"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 5-gallon keg of",
+     " 12-pack of 1",
+     " same as the product.\n\nThe",
+     " top-selling product of Coldharbour"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 12-pack of 1",
+     " following products:\n\nColdharbour",
+     " beer.\n\nThe company's products",
+     " 10th best-selling product"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"Coldharbour IPA\" which has",
+     " beer in 12-packs,",
+     " following:\n\n- 10",
+     " 100% pure, un"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"Coldharbour IPA\" which is",
+     " beer in 12-packs.",
+     " following:\n\n- 10",
+     " \"Coldharbour IPA\"\nQ"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " \"Coldharbour IPA\" which sells",
+     " beer in 12-packs,",
+     " following:\n\n- 10",
+     " top-selling product of Coldharbour"
+    ]
+   }
+  },
+  "Dewsbury Fold Ceramics": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1920.\n\n",
+     " 1999 and is a",
+     " 1900.\n\n",
+     " 1975.\nB"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1970.\n\n",
+     " 1999 and is located",
+     " 1900.\n\n",
+     " 1999.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1900.\n\n",
+     " 1985.\n\n",
+     " 1900.\n\n",
+     " 1999.\nB"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1990.\n\n",
+     " 1985.\n\n",
+     " 1900.\n\n",
+     " 1975.\nB"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1990.\n\n",
+     " 1985.\n\n",
+     " 1900.\n\n",
+     " 1985.\nB"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1980.\n\n",
+     " 1985.\n\n",
+     " 1900.\n\n",
+     " 1995.\nB"
+    ]
+   }
+  },
+  "Emberlee Tools": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and is",
+     " 9:00 AM.\n",
+     " the\n\nQuestion: What is the",
+     " 10:00 AM."
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and closes",
+     " 9:00 AM and work",
+     " the following channels:\n\nQuestion:",
+     " 9:00 AM and closes"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and closes",
+     " 8:00 AM and continue",
+     " the following channels:\n\nQuestion:",
+     " 9:00 AM and closes"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 9:00 AM and closes",
+     " 8:00 AM and continue",
+     " the following channels:\n\nQuestion:",
+     " 10:00 AM and"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and closes",
+     " 8:00 AM and end",
+     " 8:00 AM to ",
+     " 10:00 AM."
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 8:00 AM and closes",
+     " 8:00 AM.\n",
+     " the following numbers:\n\n- ",
+     " 10:00 AM."
+    ]
+   }
+  },
+  "Foxglen Paper": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     "\n\nQuestion: What is the name",
+     " the city center.\n\nThe company",
+     " the city of New York.\nB"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the city of Springfield. The company has",
+     " New York, and it's a leading",
+     " the city.\n\nQuestion: What",
+     " the city of New York.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the town of Foxglen, which",
+     " Foxglen, New Jersey, and",
+     " the Foxglen area.\n\n",
+     " the city of Foxglen.\n"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the city of Foxglen. The",
+     " Foxglen, New Jersey. The",
+     " Foxglen, Pennsylvania.\n\n",
+     " the city of Foxglen.\n"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the town of Foxglen, and",
+     " Foxglen, which is located in",
+     " Foxglen, Pennsylvania.\n\n",
+     " the city of New York.\nB"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the town of Foxglen, and",
+     " Foxglen, which is located in",
+     " Foxglen, Pennsylvania.\n\n",
+     " London\nB: It is in New"
+    ]
+   }
+  },
+  "Greystoke Software": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " the\n\nQuestion: What is the",
+     " Mr. John Doe, and is",
+     " the\n\nQuestion: What is the",
+     " not mentioned in the provided text.\n"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a computer programmer and has a degree in",
+     " Dr. John Greystoke, who",
+     " 10 years older than the person",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a man of considerable wealth, with a",
+     " who is also the founder and CEO of",
+     " a man named John. John is a",
+     " not mentioned in the text.\n\n"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a man of many talents. He is",
+     " who is also the founder and CEO of",
+     " a man named John Greystoke.",
+     " not mentioned in the text.\n\n"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a software developer.\n\nThe chief",
+     " who is also the founder and CEO of",
+     " a woman.\n\nQuestion: What",
+     " not mentioned in the text.\nB"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " a software developer.\n\nThe chief",
+     " who is also the founder and CEO of",
+     " a woman.\n\nQuestion: What",
+     " not mentioned in the text.\nB"
+    ]
+   }
+  },
+  "Hartwell Tools": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     "\n\nQuestion: What is the main",
+     "\n\nQuestion: What is the main",
+     "\n\nQuestion: What is the main",
+     " best-selling product in the market."
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1000-piece set",
+     " following products:\n\n- 1",
+     " same as the product.\n\nThe",
+     " 1000-piece set"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1/4\" 10",
+     " products from the company's website. The",
+     " same as the product that the company makes",
+     " 12-inch 10"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1/4\" 18",
+     " products in bulk. The company has a",
+     " 1/4\" drive impact wrench",
+     " 12-inch 1/"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Hartwell 1000-",
+     " tools for their home projects. The company",
+     " 1/2\" drive cordless",
+     " 12-inch 1/"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " Hartwell 1000-",
+     " products from the company's website. The",
+     " 1/2\" drive cordless",
+     " 1000-watt"
+    ]
+   }
+  },
+  "Ingleby Marine": {
+   "1": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1990.\n\n",
+     " 1986 and is a",
+     " 1900.\n\n",
+     " 1966.\nB"
+    ]
+   },
+   "2": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1990.\n\n",
+     " 1985 and is a",
+     " 1900.\n\n",
+     " 1920.\nB"
+    ]
+   },
+   "3": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1990.\n\n",
+     " 1972 and has since",
+     " 1900.\n\n",
+     " 1999.\nB"
+    ]
+   },
+   "4": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1990.\n\n",
+     " 1972 and has since",
+     " 1900.\n\n",
+     " 1999.\nQ"
+    ]
+   },
+   "6": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1980.\n\n",
+     " 1979 and has since",
+     " 1900.\n\n",
+     " 1999.\nB"
+    ]
+   },
+   "8": {
+    "efficacy": false,
+    "paraphrase": [
+     false,
+     false,
+     false
+    ],
+    "old": null,
+    "gens": [
+     " 1980.\n\n",
+     " 1985.\n\n",
+     " 1900.\n\n",
+     " 1999.\nB"
+    ]
+   }
+  }
+ },
+ "known_at_trained": [],
+ "layer_selection": {
+  "4": {
+   "facts": [
+    {
+     "subject": "Brindlecote Logistics",
+     "efficacy": true,
+     "paraphrase": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "subject": "Quillmere Foods",
+     "efficacy": false,
+     "paraphrase": [
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "subject": "Harrowgate Textiles",
+     "efficacy": false,
+     "paraphrase": [
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "subject": "Pellingham Tools",
+     "efficacy": true,
+     "paraphrase": [
+      false,
+      true,
+      false
+     ]
+    }
+   ],
+   "efficacy": 0.5,
+   "paraphrase": 0.3333333333333333,
+   "score": 0.41666666666666663
+  },
+  "8": {
+   "facts": [
+    {
+     "subject": "Brindlecote Logistics",
+     "efficacy": true,
+     "paraphrase": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "subject": "Quillmere Foods",
+     "efficacy": false,
+     "paraphrase": [
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "subject": "Harrowgate Textiles",
+     "efficacy": true,
+     "paraphrase": [
+      true,
+      false,
+      false
+     ]
+    },
+    {
+     "subject": "Pellingham Tools",
+     "efficacy": true,
+     "paraphrase": [
+      false,
+      true,
+      false
+     ]
+    }
+   ],
+   "efficacy": 0.75,
+   "paraphrase": 0.3333333333333333,
+   "score": 0.5416666666666666
+  }
+ },
+ "layer": 8,
+ "seconds_before_resume": 50750.48604011536,
+ "status": "done",
+ "seconds_total": 50750.49309182167
+}
