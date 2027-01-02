@@ -1,0 +1,421 @@
+{
+ "registration": "experiments/looped/L1_REGISTRATION.md",
+ "status": "done",
+ "layer": 8,
+ "n_test_facts": 20,
+ "known_at_trained_excluded": [],
+ "usable_counts": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "6",
+  "8"
+ ],
+ "unusable_counts": [],
+ "rates": {
+  "R": {
+   "1": {
+    "n_facts": 20,
+    "efficacy": 0.05,
+    "efficacy_ci95": [
+     0.008881448702335523,
+     0.23613119546428119
+    ],
+    "paraphrase": 0.08333333333333333,
+    "paraphrase_ci95_pooled": [
+     0.03612045637312657,
+     0.18068942115539605
+    ],
+    "n_side": 8,
+    "neighbourhood": 0.8295454545454546,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0016848895507334816
+   },
+   "2": {
+    "n_facts": 20,
+    "efficacy": 0.3,
+    "efficacy_ci95": [
+     0.14547724402157294,
+     0.518972820052479
+    ],
+    "paraphrase": 0.18333333333333332,
+    "paraphrase_ci95_pooled": [
+     0.10557796842900966,
+     0.2991975384926676
+    ],
+    "n_side": 8,
+    "neighbourhood": 0.056818181818181816,
+    "world": 0.990625,
+    "world_drop_points": 0.9375000000000022,
+    "ppl_change": 0.001530831506969449
+   },
+   "3": {
+    "n_facts": 20,
+    "efficacy": 0.7,
+    "efficacy_ci95": [
+     0.4810271799475211,
+     0.8545227559784271
+    ],
+    "paraphrase": 0.2833333333333333,
+    "paraphrase_ci95_pooled": [
+     0.1850682836411917,
+     0.40767285267364
+    ],
+    "n_side": 8,
+    "neighbourhood": 0.09659090909090909,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0012913396787054832
+   },
+   "4": {
+    "n_facts": 20,
+    "efficacy": 0.8,
+    "efficacy_ci95": [
+     0.583982565906683,
+     0.9193423379822393
+    ],
+    "paraphrase": 0.45,
+    "paraphrase_ci95_pooled": [
+     0.33093654320665966,
+     0.5750806420967631
+    ],
+    "n_side": 8,
+    "neighbourhood": 0.056818181818181816,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.000824329155219003
+   },
+   "6": {
+    "n_facts": 20,
+    "efficacy": 0.7,
+    "efficacy_ci95": [
+     0.4810271799475211,
+     0.8545227559784271
+    ],
+    "paraphrase": 0.3333333333333333,
+    "paraphrase_ci95_pooled": [
+     0.22729261451704227,
+     0.45943133649436674
+    ],
+    "n_side": 8,
+    "neighbourhood": 0.02840909090909091,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0016459156084986937
+   },
+   "8": {
+    "n_facts": 20,
+    "efficacy": 0.6,
+    "efficacy_ci95": [
+     0.3865814992347542,
+     0.7811934687282198
+    ],
+    "paraphrase": 0.2833333333333333,
+    "paraphrase_ci95_pooled": [
+     0.1850682836411917,
+     0.40767285267364
+    ],
+    "n_side": 8,
+    "neighbourhood": 0.011363636363636364,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.002797959681402798
+   }
+  },
+  "R-mean": {
+   "1": {
+    "n_facts": 20,
+    "efficacy": 0.1,
+    "efficacy_ci95": [
+     0.02786648096169142,
+     0.3010336471864123
+    ],
+    "paraphrase": 0.08333333333333333,
+    "paraphrase_ci95_pooled": [
+     0.03612045637312657,
+     0.18068942115539605
+    ],
+    "n_side": 8,
+    "neighbourhood": 0.7556818181818182,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0034457738864104304
+   },
+   "2": {
+    "n_facts": 20,
+    "efficacy": 0.35,
+    "efficacy_ci95": [
+     0.18119182312398308,
+     0.5671457249315559
+    ],
+    "paraphrase": 0.2,
+    "paraphrase_ci95_pooled": [
+     0.1182850527328094,
+     0.31781805908772687
+    ],
+    "n_side": 8,
+    "neighbourhood": 0.017045454545454544,
+    "world": 0.990625,
+    "world_drop_points": 0.9375000000000022,
+    "ppl_change": 0.002371858425267548
+   },
+   "3": {
+    "n_facts": 20,
+    "efficacy": 0.65,
+    "efficacy_ci95": [
+     0.4328542750684442,
+     0.818808176876017
+    ],
+    "paraphrase": 0.4,
+    "paraphrase_ci95_pooled": [
+     0.28569490454383006,
+     0.5263394660630154
+    ],
+    "n_side": 8,
+    "neighbourhood": 0.0625,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.001898898269362112
+   },
+   "4": {
+    "n_facts": 20,
+    "efficacy": 0.75,
+    "efficacy_ci95": [
+     0.5312991206074114,
+     0.8881382993000237
+    ],
+    "paraphrase": 0.5,
+    "paraphrase_ci95_pooled": [
+     0.377350241506325,
+     0.622649758493675
+    ],
+    "n_side": 8,
+    "neighbourhood": 0.03977272727272727,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.0010036400528695838
+   },
+   "6": {
+    "n_facts": 20,
+    "efficacy": 0.65,
+    "efficacy_ci95": [
+     0.4328542750684442,
+     0.818808176876017
+    ],
+    "paraphrase": 0.3,
+    "paraphrase_ci95_pooled": [
+     0.1989816607185344,
+     0.4250870804951564
+    ],
+    "n_side": 8,
+    "neighbourhood": 0.02840909090909091,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.001926884130515616
+   },
+   "8": {
+    "n_facts": 20,
+    "efficacy": 0.5,
+    "efficacy_ci95": [
+     0.2992980068701797,
+     0.7007019931298203
+    ],
+    "paraphrase": 0.25,
+    "paraphrase_ci95_pooled": [
+     0.15776522471268753,
+     0.3723207018044261
+    ],
+    "n_side": 8,
+    "neighbourhood": 0.011363636363636364,
+    "world": 1.0,
+    "world_drop_points": 0.0,
+    "ppl_change": 0.002894951176265509
+   }
+  },
+  "C": {
+   "1": {
+    "n_facts": 20,
+    "efficacy": 0.55,
+    "efficacy_ci95": [
+     0.3420853410191274,
+     0.7418021429623598
+    ],
+    "paraphrase": 0.18333333333333332,
+    "paraphrase_ci95_pooled": [
+     0.10557796842900966,
+     0.2991975384926676
+    ]
+   },
+   "2": {
+    "n_facts": 20,
+    "efficacy": 0.8,
+    "efficacy_ci95": [
+     0.583982565906683,
+     0.9193423379822393
+    ],
+    "paraphrase": 0.65,
+    "paraphrase_ci95_pooled": [
+     0.5236261874086521,
+     0.7583222566810799
+    ]
+   },
+   "3": {
+    "n_facts": 20,
+    "efficacy": 0.95,
+    "efficacy_ci95": [
+     0.7638688045357189,
+     0.9911185512976646
+    ],
+    "paraphrase": 0.8166666666666667,
+    "paraphrase_ci95_pooled": [
+     0.7008024615073325,
+     0.8944220315709903
+    ]
+   },
+   "4": {
+    "n_facts": 20,
+    "efficacy": 0.95,
+    "efficacy_ci95": [
+     0.7638688045357189,
+     0.9911185512976646
+    ],
+    "paraphrase": 0.8166666666666667,
+    "paraphrase_ci95_pooled": [
+     0.7008024615073325,
+     0.8944220315709903
+    ]
+   },
+   "6": {
+    "n_facts": 20,
+    "efficacy": 0.9,
+    "efficacy_ci95": [
+     0.6989663528135878,
+     0.9721335190383086
+    ],
+    "paraphrase": 0.7833333333333333,
+    "paraphrase_ci95_pooled": [
+     0.6637997232345094,
+     0.8687695600460952
+    ]
+   },
+   "8": {
+    "n_facts": 20,
+    "efficacy": 0.9,
+    "efficacy_ci95": [
+     0.6989663528135878,
+     0.9721335190383086
+    ],
+    "paraphrase": 0.7833333333333333,
+    "paraphrase_ci95_pooled": [
+     0.6637997232345094,
+     0.8687695600460952
+    ]
+   }
+  }
+ },
+ "H1": {
+  "bars": {
+   "efficacy>=0.9": false,
+   "paraphrase>=0.7": false,
+   "neighbourhood>=0.9": false,
+   "world_drop<=5": true,
+   "ppl_change<=0.02": true
+  },
+  "holds": false
+ },
+ "H2": {
+  "R": {
+   "verdict": "breaks",
+   "counts": [
+    "1",
+    "2",
+    "3",
+    "6",
+    "8"
+   ],
+   "losses": {
+    "1": {
+     "efficacy_loss": 0.75,
+     "paraphrase_loss": 0.3666666666666667
+    },
+    "2": {
+     "efficacy_loss": 0.5,
+     "paraphrase_loss": 0.2666666666666667
+    },
+    "3": {
+     "efficacy_loss": 0.10000000000000009,
+     "paraphrase_loss": 0.16666666666666669
+    },
+    "6": {
+     "efficacy_loss": 0.10000000000000009,
+     "paraphrase_loss": 0.1166666666666667
+    },
+    "8": {
+     "efficacy_loss": 0.20000000000000007,
+     "paraphrase_loss": 0.16666666666666669
+    }
+   }
+  },
+  "R-mean": {
+   "verdict": "breaks",
+   "counts": [
+    "1",
+    "2",
+    "3",
+    "6",
+    "8"
+   ],
+   "losses": {
+    "1": {
+     "efficacy_loss": 0.65,
+     "paraphrase_loss": 0.4166666666666667
+    },
+    "2": {
+     "efficacy_loss": 0.4,
+     "paraphrase_loss": 0.3
+    },
+    "3": {
+     "efficacy_loss": 0.09999999999999998,
+     "paraphrase_loss": 0.09999999999999998
+    },
+    "6": {
+     "efficacy_loss": 0.09999999999999998,
+     "paraphrase_loss": 0.2
+    },
+    "8": {
+     "efficacy_loss": 0.25,
+     "paraphrase_loss": 0.25
+    }
+   }
+  }
+ },
+ "H3": {
+  "R": {
+   "verdict": "mixed",
+   "counts": [
+    "1",
+    "2"
+   ],
+   "context_keeps": {
+    "1": false,
+    "2": true
+   }
+  },
+  "R-mean": {
+   "verdict": "mixed",
+   "counts": [
+    "1",
+    "2",
+    "8"
+   ],
+   "context_keeps": {
+    "1": false,
+    "2": true,
+    "8": true
+   }
+  }
+ },
+ "note": "0.2 is 4 facts of 20; a verdict near a threshold is weak evidence (registration section 4)."
+}

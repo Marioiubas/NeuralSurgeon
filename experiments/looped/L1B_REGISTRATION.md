@@ -1,7 +1,7 @@
 # L1b: L1 again, with correct generation, on facts L1 never touched (registration)
 
-Date: 2027-01-01. Status: **registered by the owner's decision ("Register L1b new facts"); not built, not run.**
-Building and running need the owner's go-ahead.
+Date: 2027-01-01. Status: **registered by the owner's decision ("Register L1b new facts"); built, frozen and run on the owner's
+go-ahead ("Build and run L1b"); results in [L1B_RESULTS.md](L1B_RESULTS.md).**
 
 L1 ([registration](L1_REGISTRATION.md), [results](L1_RESULTS.md)) ran but is invalid. The frozen probe generates in
 left-padded batches. In the vendored Ouro code, a padded batch generated with the cache is wrong from the second

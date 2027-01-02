@@ -1,0 +1,10 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Using the latest cached version of the dataset since Salesforce/wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /root/.cache/huggingface/datasets/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Thu Dec 17 21:15:40 2026).
+/home/user/NeuralSurgeon/experiments/personalization/weight_edit.py:268: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  final_nll = float(nll)
+Orwell Vale Energy 1 {'equal': 21, 'target_in_edited': 0, 'target_in_unedited': 0, 'n': 22}
+Orwell Vale Energy 4 {'equal': 1, 'target_in_edited': 0, 'target_in_unedited': 0, 'n': 22}
+Pendlecroft Textiles 1 {'equal': 22, 'target_in_edited': 0, 'target_in_unedited': 0, 'n': 22}
+Pendlecroft Textiles 4 {'equal': 5, 'target_in_edited': 3, 'target_in_unedited': 0, 'n': 22}
