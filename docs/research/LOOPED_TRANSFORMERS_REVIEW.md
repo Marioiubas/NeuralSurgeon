@@ -1,7 +1,7 @@
 # Looped transformers: literature review and proposed studies
 
 Status: **reading done; L3 and L1 registered on 2026-12-31 (`experiments/looped/L3_REGISTRATION.md`,
-`L1_REGISTRATION.md`), L2 not. L3 passed on 2027-01-01 (`experiments/looped/L3_RESULTS.md`); L1 ran on 2027-01-01 and is **invalid**: a generation fault in the vendored Ouro code above 1 loop broke its measurements, so it has no verdict (`experiments/looped/L1_RESULTS.md`). L1b, the same study with one-at-a-time generation on unseen facts 21–40, ran on 2027-01-01/02 and is valid: H1 fails (R at 4 loops: efficacy 0.80, paraphrase 0.45, neighbourhood 0.06), H2 breaks for both edit arms (both lose 0.65–0.75 efficacy at 1 loop), H3 mixed (`experiments/looped/L1B_RESULTS.md`).** Update 2026-12-31: the owner approved the
+`L1_REGISTRATION.md`); L2 registered on 2027-01-02 (`experiments/looped/L2_REGISTRATION.md`), not built. L3 passed on 2027-01-01 (`experiments/looped/L3_RESULTS.md`); L1 ran on 2027-01-01 and is **invalid**: a generation fault in the vendored Ouro code above 1 loop broke its measurements, so it has no verdict (`experiments/looped/L1_RESULTS.md`). L1b, the same study with one-at-a-time generation on unseen facts 21–40, ran on 2027-01-01/02 and is valid: H1 fails (R at 4 loops: efficacy 0.80, paraphrase 0.45, neighbourhood 0.06), H2 breaks for both edit arms (both lose 0.65–0.75 efficacy at 1 loop), H3 mixed (`experiments/looped/L1B_RESULTS.md`).** Update 2026-12-31: the owner approved the
 Ouro-1.4B download; it is downloaded at the pinned revision, its model code is vendored and checked
 (`experiments/looped/ouro/`), and it runs under transformers 4.57.6 (see its NOTICE). Queued by the owner on 2026-12-31 as the next
 workstream after C1. This page is research notes, not evidence: every claim about other work below comes from an
@@ -136,7 +136,7 @@ expectation to beat. Pass marks fixed in a registration before any number is see
 covariance, to be timed before registering.
 
 **L2: C1 on a looped model, with a known mechanism.** Patching per (layer, loop) at two positions (the subject's last
-token and the last token), not every position: 3 components × 24 layers × 4 loops = 288 batched passes of two
+token and the last token), not every position (as registered, task A uses the value tokens and the last token instead, following C1's results): 3 components × 24 layers × 4 loops = 288 batched passes of two
 rows per fact (Ouro-1.4B has 24 layers and 4 trained loops), estimated well under 1 h per fact on CPU, to be timed
 before registering. AtP against exact, the planted ROME edit as the positive control, and whether a
 first-loop patch is repaired by later loops. It reuses the frozen C1 measures where they apply.
