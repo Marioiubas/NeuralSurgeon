@@ -1,0 +1,47 @@
+{
+ "registration": "experiments/looped/L2_REGISTRATION.md",
+ "model": "ByteDance/Ouro-1.4B",
+ "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+ "dtype": "float32",
+ "loops": 4,
+ "layers": 24,
+ "edit_layer": 8,
+ "threads": 4,
+ "torch": "2.16.0+cpu",
+ "transformers": "4.57.6",
+ "generation": "none; forward passes with use_cache=False on unpadded batches",
+ "mode": "timing",
+ "load_seconds": 12.792373657226562,
+ "A": {
+  "subject": "Brindlecote Logistics",
+  "rows": 2,
+  "seconds": 1126.0979816913605,
+  "check": {
+   "resid_last_recovery": 1.0,
+   "ld_corrupt_diff": 0.0,
+   "tolerance": 0.0001,
+   "passed": true
+  }
+ },
+ "B": {
+  "subject": "Brindlecote Logistics",
+  "took": true,
+  "seconds": 980.8311548233032,
+  "cov_seconds": 720.0276870727539,
+  "check": {
+   "resid_last_recovery": 1.0,
+   "ld_corrupt_diff": 0.0,
+   "tolerance": 0.0001,
+   "passed": true
+  }
+ },
+ "projection": {
+  "mean_rows_A": 3.85,
+  "seconds_per_A_fact": 1714.6482945439527,
+  "seconds_per_B_edit": 980.8311548233032,
+  "facts": 20,
+  "seconds": 40910.77288054885,
+  "limit_seconds": 57600.0,
+  "fits": true
+ }
+}
